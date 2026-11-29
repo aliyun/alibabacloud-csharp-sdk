@@ -30,12 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The type of the pipeline. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>PROCESSING: Data processing.</description></item>
-        /// <item><description>ORCHESTRATION: Orchestration task.
-        /// Default value: PROCESSING.</description></item>
-        /// </list>
+        /// <para>The pipeline type used for filtering. Valid values: PROCESSING (data processing) and ORCHESTRATION (orchestration task). Default value: PROCESSING.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ORCHESTRATION</para>
@@ -45,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string PipelineKind { get; set; }
 
         /// <summary>
-        /// <para>The name of the pipeline for exact match filtering. If you do not specify this parameter, no filtering is applied.</para>
+        /// <para>The pipeline name used for filtering. Exact match is supported. If you do not specify this parameter, pipelines are not filtered by name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-pipeline</para>
@@ -55,14 +50,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string PipelineName { get; set; }
 
         /// <summary>
-        /// <para>The schedule status of the pipeline. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>None: No schedule.</description></item>
-        /// <item><description>Active: Active.</description></item>
-        /// <item><description>Paused: Paused.</description></item>
-        /// <item><description>Terminated: Terminated.
-        /// If you do not specify this parameter, no filtering is applied.</description></item>
-        /// </list>
+        /// <para>The schedule status used for filtering. Valid values: None (no schedule), Active, Paused, and Terminated. If you do not specify this parameter, pipelines are not filtered by schedule status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Active</para>
@@ -72,13 +60,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ScheduleStatus { get; set; }
 
         /// <summary>
-        /// <para>The schedule type of the pipeline. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>RunOnce: Single execution.</description></item>
-        /// <item><description>Scheduled: Periodic scheduling.</description></item>
-        /// <item><description>Continuous: Continuous execution driven by trace source signals.
-        /// If you do not specify this parameter, no filtering is applied.</description></item>
-        /// </list>
+        /// <para>The schedule type used for filtering. Valid values: RunOnce (single execution) and Scheduled (periodic scheduling). If you do not specify this parameter, pipelines are not filtered by schedule type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RunOnce</para>
@@ -88,7 +70,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ScheduleType { get; set; }
 
         /// <summary>
-        /// <para>The name of the output dataset for exact match filtering. This matches standard sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, no filtering is applied.</para>
+        /// <para>The name of the output dataset used for exact match filtering. This parameter matches regular sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, pipelines are not filtered by sink name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-dataset</para>

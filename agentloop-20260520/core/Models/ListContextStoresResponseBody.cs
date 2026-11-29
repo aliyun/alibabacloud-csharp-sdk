@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListContextStoresResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries per page specified in the request.</para>
+        /// <para>The maximum number of entries per page specified in the request. This value is echoed in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page. An empty string indicates that the last page is reached.</para>
+        /// <para>The token for the next page. An empty string indicates that the current page is the last page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MTIzNDU2Nzg5MA==</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to locate the request during troubleshooting.</para>
+        /// <para>The request ID, which can be used to locate the request during troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string ContextType { get; set; }
 
             /// <summary>
-            /// <para>The time when the context store was created. The time is in the ISO 8601 UTC format.</para>
+            /// <para>The time when the context store was created. The time is displayed in ISO 8601 UTC format.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
             /// 
             /// <b>Example:</b>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public List<string> ServiceNames { get; set; }
 
             /// <summary>
-            /// <para>The data source type of the memory context store. Valid values: manual, trajectory, and dataset. This parameter has a value only for the memory type.</para>
+            /// <para>The memory data source type. Valid values: manual, trajectory, and dataset. This parameter has a value only for the memory type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>trajectory</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The storage mode of the memory context store. Valid values: event and upsert. This parameter has a value only for the memory type.</para>
+            /// <para>The memory storage mode. Valid values: event and upsert. This parameter has a value only for the memory type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>upsert</para>
@@ -148,14 +148,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string StorageMode { get; set; }
 
             /// <summary>
-            /// <para>The actual storage modes of each policy. A hybrid context store includes both event and upsert.</para>
+            /// <para>The actual storage modes of each policy. A hybrid store includes both event and upsert.</para>
             /// </summary>
             [NameInMap("storageModes")]
             [Validation(Required=false)]
             public List<string> StorageModes { get; set; }
 
             /// <summary>
-            /// <para>The time when the context store was last updated. The time is in the ISO 8601 UTC format.</para>
+            /// <para>The time when the context store was last updated. The time is displayed in ISO 8601 UTC format.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
             /// 
             /// <b>Example:</b>

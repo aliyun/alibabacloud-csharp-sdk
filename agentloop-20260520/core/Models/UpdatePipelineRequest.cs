@@ -20,17 +20,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The scheduling policy. If this parameter is specified, the existing policy is completely overwritten.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;mode&quot;:&quot;RunOnce&quot;,&quot;runOnce&quot;:{&quot;fromTime&quot;:1735660800,&quot;toTime&quot;:1735664400}}</para>
+        /// <para>The scheduling configuration is merged based on the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.</para>
         /// </summary>
         [NameInMap("executePolicy")]
         [Validation(Required=false)]
         public UpdatePipelineRequestExecutePolicy ExecutePolicy { get; set; }
         public class UpdatePipelineRequestExecutePolicy : TeaModel {
             /// <summary>
-            /// <para>The continuous execution configuration. This parameter is used when the type is trace. The processing frequency is a fixed value managed by the server.</para>
+            /// <para>The continuous execution configuration. This parameter is used when type is set to trace. The processing frequency is a fixed value managed by the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;fromTime&quot;:1735660800}</para>
@@ -40,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public UpdatePipelineRequestExecutePolicyContinuous Continuous { get; set; }
             public class UpdatePipelineRequestExecutePolicyContinuous : TeaModel {
                 /// <summary>
-                /// <para>The bootstrap start time, specified as a UNIX timestamp in seconds. The precision is the same as that of runOnce or scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted to seconds. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, the cursor starts from the current time and processes only incremental data.</para>
+                /// <para>The bootstrap start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1735660800</para>
@@ -52,7 +49,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The scheduling mode. Valid values: RunOnce (single execution), Scheduled (periodic execution), and Continuous (continuous execution, applicable only to trace data sources). For Continuous mode, the processing frequency is a fixed value managed by the server, and data is automatically processed at minute intervals after the trace is completed.</para>
+            /// <para>The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned.</para>
+            /// <para>The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Scheduled</para>
@@ -62,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Mode { get; set; }
 
             /// <summary>
-            /// <para>The single execution configuration. This parameter is required only when the mode is set to RunOnce.</para>
+            /// <para>The configuration for one-time execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;fromTime&quot;:1735660800,&quot;toTime&quot;:1735664400}</para>
@@ -72,20 +70,20 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public UpdatePipelineRequestExecutePolicyRunOnce RunOnce { get; set; }
             public class UpdatePipelineRequestExecutePolicyRunOnce : TeaModel {
                 /// <summary>
-                /// <para>The start time of the data processing window, specified as a UNIX timestamp in seconds. The value must be less than the value of toTime.</para>
+                /// <para>The start time of data processing. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1735660800</para>
+                /// <para>1735660800000</para>
                 /// </summary>
                 [NameInMap("fromTime")]
                 [Validation(Required=false)]
                 public long? FromTime { get; set; }
 
                 /// <summary>
-                /// <para>The end time of the data processing window, specified as a UNIX timestamp in seconds. The value must be greater than the value of fromTime.</para>
+                /// <para>The end time of data processing. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1735747200</para>
+                /// <para>1735747200000</para>
                 /// </summary>
                 [NameInMap("toTime")]
                 [Validation(Required=false)]
@@ -94,7 +92,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The periodic scheduling configuration. This parameter is required only when the mode is set to Scheduled.</para>
+            /// <para>The timed scheduling configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;interval&quot;:&quot;1h&quot;,&quot;fromTime&quot;:1735660800}</para>
@@ -104,17 +102,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public UpdatePipelineRequestExecutePolicyScheduled Scheduled { get; set; }
             public class UpdatePipelineRequestExecutePolicyScheduled : TeaModel {
                 /// <summary>
-                /// <para>The scheduling start time, specified as a UNIX timestamp in seconds. The precision is the same as that of runOnce.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted to seconds.</para>
+                /// <para>The start time of scheduling. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1735660800</para>
+                /// <para>1735660800000</para>
                 /// </summary>
                 [NameInMap("fromTime")]
                 [Validation(Required=false)]
                 public long? FromTime { get; set; }
 
                 /// <summary>
-                /// <para>The scheduling interval. Valid values: 1h, 6h, 12h, and 1d.</para>
+                /// <para>The scheduling interval, such as 1h.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1h</para>
@@ -128,7 +126,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The pipeline configuration, which defines node orchestration. If this parameter is specified, the existing configuration is completely overwritten.</para>
+        /// <para>The pipeline configuration for node orchestration. If provided, it overwrites the entire existing configuration.</para>
         /// </summary>
         [NameInMap("pipeline")]
         [Validation(Required=false)]
@@ -155,7 +153,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The parameters of the node. The parameters use a key-value structure and vary based on the node type.</para>
+                /// <para>The parameters of the node. This is a key-value structure that varies based on the node type.</para>
                 /// </summary>
                 [NameInMap("parameters")]
                 [Validation(Required=false)]
@@ -176,7 +174,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The pipeline sink (data write destination). Passing this parameter overwrites the entire configuration.</para>
+        /// <para>The pipeline destination (data write destination). If specified, the entire destination configuration is overwritten.</para>
         /// </summary>
         [NameInMap("sink")]
         [Validation(Required=false)]
@@ -190,7 +188,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public UpdatePipelineRequestSinkCondition Condition { get; set; }
             public class UpdatePipelineRequestSinkCondition : TeaModel {
                 /// <summary>
-                /// <para>The default sink used when no conditional route is matched.</para>
+                /// <para>The default write destination used when no conditional route is matched.</para>
                 /// </summary>
                 [NameInMap("defaultSink")]
                 [Validation(Required=false)]
@@ -277,14 +275,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The sink for the route.</para>
+                    /// <para>The write destination of the route.</para>
                     /// </summary>
                     [NameInMap("sink")]
                     [Validation(Required=false)]
                     public UpdatePipelineRequestSinkConditionRoutesSink Sink { get; set; }
                     public class UpdatePipelineRequestSinkConditionRoutesSink : TeaModel {
                         /// <summary>
-                        /// <para>The destination dataset for the route.</para>
+                        /// <para>The route destination dataset.</para>
                         /// </summary>
                         [NameInMap("dataset")]
                         [Validation(Required=false)]
@@ -329,7 +327,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The destination dataset configuration for the dataset sink. This parameter is used only when sink.type is set to dataset.</para>
+            /// <para>The destination dataset configuration.</para>
             /// </summary>
             [NameInMap("dataset")]
             [Validation(Required=false)]
@@ -358,10 +356,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The destination type. Valid values: dataset and condition.</para>
+            /// <para>The destination type, such as Dataset.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>condition</para>
+            /// <para>Dataset</para>
             /// </summary>
             [NameInMap("type")]
             [Validation(Required=false)]
@@ -370,7 +368,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The pipeline data source. Passing this parameter overwrites the entire configuration.</para>
+        /// <para>The data source of the pipeline. The OSS source is fixed after creation and can be omitted when updating an OSS pipeline. If provided, it must match the saved source. To change the source or processing chain, create a new OSS import.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;logstore&quot;,&quot;logstore&quot;:{&quot;project&quot;:&quot;my-sls-project&quot;,&quot;logstore&quot;:&quot;agent-logs&quot;},&quot;inputFields&quot;:[{&quot;name&quot;:&quot;question&quot;,&quot;type&quot;:&quot;text&quot;}]}</para>
@@ -380,7 +378,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public UpdatePipelineRequestSource Source { get; set; }
         public class UpdatePipelineRequestSource : TeaModel {
             /// <summary>
-            /// <para>The dataset datasource config in the current AgentSpace.</para>
+            /// <para>The Dataset datasource config under the current AgentSpace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;dataset&quot;:&quot;my-dataset&quot;,&quot;filter&quot;:&quot;status = &quot;pending&quot;&quot;}</para>
@@ -400,7 +398,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string Dataset { get; set; }
 
                 /// <summary>
-                /// <para>The data filter condition for the dataset.</para>
+                /// <para>The data filtering conditions for the dataset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>status = &quot;pending&quot;</para>
@@ -412,7 +410,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The input fields and their types. This parameter applies to all data source types.</para>
+            /// <para>The input fields and their types. For OSS sources, fields are inferred from the file structure. Omit this field for OSS sources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;name&quot;:&quot;question&quot;,&quot;type&quot;:&quot;text&quot;}]</para>
@@ -444,7 +442,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The Simple Log Service (SLS) Logstore datasource config.</para>
+            /// <para>The SLS Logstore datasource config.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;project&quot;:&quot;my-sls-project&quot;,&quot;logstore&quot;:&quot;agent-logs&quot;}</para>
@@ -474,7 +472,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string Project { get; set; }
 
                 /// <summary>
-                /// <para>The filtered query statement in SLS query and analysis syntax.</para>
+                /// <para>The filtered query statement (SLS query and analysis syntax).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -488,7 +486,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The trajectory data configuration. This parameter is optional and takes effect only when type is set to trace. It obtains ATIF standard trajectory data from the trajectory scrubbing service and extends it by feature.</para>
+            /// <para>The OSS data source configuration. This can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When <c>source.type</c> is <c>oss</c>, the <c>format</c>, <c>region</c>, <c>roleArn</c>, and <c>uri</c> fields in <c>source.oss</c> are required. <c>formatOptions</c> can be omitted or passed as an empty object <c>{}</c>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;format&quot;:&quot;lerobot&quot;,&quot;region&quot;:&quot;cn-beijing&quot;,&quot;roleArn&quot;:&quot;acs:ram::1234567890123456:role/oss-reader&quot;,&quot;uri&quot;:&quot;oss://example-bucket/robot-datasets/example/&quot;}</para>
+            /// </summary>
+            [NameInMap("oss")]
+            [Validation(Required=false)]
+            public PipelineOssSource Oss { get; set; }
+
+            /// <summary>
+            /// <para>The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It retrieves ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;enrich&quot;:{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}}</para>
@@ -498,7 +506,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public UpdatePipelineRequestSourceTrajectory Trajectory { get; set; }
             public class UpdatePipelineRequestSourceTrajectory : TeaModel {
                 /// <summary>
-                /// <para>The trajectory enrichment. It mounts trajectory data into the scrubbing result by trace_id. When writing to a dataset, the data is carried in the fixed column agent_trajectory, where the column value is the trajectory JSON content.</para>
+                /// <para>The trajectory enrichment configuration. It mounts trajectory data into the cleaning results by trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}</para>
@@ -508,7 +516,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public UpdatePipelineRequestSourceTrajectoryEnrich Enrich { get; set; }
                 public class UpdatePipelineRequestSourceTrajectoryEnrich : TeaModel {
                     /// <summary>
-                    /// <para>The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column agent_trajectory, and this parameter no longer affects the output.</para>
+                    /// <para>The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column named agent_trajectory, and this parameter no longer affects the output.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>[&quot;input&quot;,&quot;output&quot;,&quot;session_id&quot;]</para>
@@ -532,10 +540,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The data source type. Valid values: logstore, dataset, and trace. The trace value indicates a trajectory signal-driven processing mode. The validity of the enum values is verified by the server.</para>
+            /// <para>The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates a trace signal-driven processing mode. The server validates the enum values.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>dataset</para>
+            /// <para>logstore</para>
             /// </summary>
             [NameInMap("type")]
             [Validation(Required=false)]

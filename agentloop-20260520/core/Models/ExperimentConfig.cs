@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
     public class ExperimentConfig : TeaModel {
         /// <summary>
         /// <para>The endpoint connector ID, which is required in user or agent mode.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>otv-odezh-1x1h75w7330v19783f2n4ootvro96751</para>
         /// </summary>
         [NameInMap("endpointConnectorId")]
         [Validation(Required=false)]

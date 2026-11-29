@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListPipelineRunsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries per page specified in the request. This value is echoed in the response.</para>
+        /// <para>The maximum number of entries per page specified in the request. This is an echoed value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<ListPipelineRunsResponseBodyRuns> Runs { get; set; }
         public class ListPipelineRunsResponseBodyRuns : TeaModel {
             /// <summary>
-            /// <para>The name of the AgentSpace to which the run belongs.</para>
+            /// <para>The name of the AgentSpace where the run is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-agent-space</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The error message.</para>
+            /// <para>The error message. When an OSS import fails or partially succeeds, this field may contain a failure summary and up to three examples, including the package root or object path and the cause.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Failed to evaluate filter expression in node &quot;node-1&quot;: column &quot;score&quot; does not exist.</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string NextRetryTime { get; set; }
 
             /// <summary>
-            /// <para>The pipeline name.</para>
+            /// <para>The name of the pipeline.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-pipeline</para>
@@ -160,7 +160,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The run statistics, including processedRows (number of processed rows), processedBytes (number of processed bytes), outputRows (number of output rows), outputBytes (number of output bytes), elapsedMs (elapsed time in milliseconds), cpuSec (CPU seconds), cpuCores (number of CPU cores), and tokenCount (number of consumed tokens).</para>
+            /// <para>The run statistics, including processedRows (processed rows), processedBytes (processed bytes), outputRows (output rows), outputBytes (output bytes), elapsedMs (elapsed milliseconds), cpuSec (CPU seconds), cpuCores (CPU cores), and tokenCount (consumed tokens).</para>
+            /// <para>For OSS import row-level billing, <c>work_total</c> (billed), <c>work_success</c> (successful), <c>work_failed</c> (failed), and <c>work_skipped</c> (skipped) are used. Package-level failures are billed separately. <c>work_failed</c> can be <c>0</c> only when there are package-level failures.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;processedRows&quot;:1000,&quot;elapsedMs&quot;:2500}</para>
@@ -233,7 +234,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The total number of pipeline runs that meet the filtering conditions.</para>
+        /// <para>The total number of pipeline runs that meet the filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class PreviewPipelineResponseBody : TeaModel {
         /// <summary>
-        /// <para>The collection of sample rows. This array of maps includes only the first N rows (up to 5 rows by default) and does not reflect the complete write plan.</para>
+        /// <para>data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;type&quot;: &quot;saturation&quot;, &quot;value&quot;: 0}, {&quot;type&quot;: &quot;load&quot;, &quot;value&quot;: 0}, {&quot;type&quot;: &quot;latency&quot;, &quot;value&quot;: 1}, {&quot;type&quot;: &quot;error&quot;, &quot;value&quot;: 0}]</para>
+        /// <para>[{&quot;status&quot;:&quot;200&quot;,&quot;method&quot;:&quot;POST&quot;}]</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public PreviewPipelineResponseBodyMeta Meta { get; set; }
         public class PreviewPipelineResponseBodyMeta : TeaModel {
             /// <summary>
-            /// <para>The SPL statement for aggregation analysis.</para>
+            /// <para>The Search Processing Language (SPL) statement for aggregation analysis.</para>
             /// 
             /// <b>Example:</b>
             /// <list type="bullet">
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string AggQuery { get; set; }
 
             /// <summary>
-            /// <para>The mapping from column names to data types, such as string, long, double, or json.</para>
+            /// <para>meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;long&quot;,&quot;string&quot;]</para>
@@ -89,7 +89,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? ElapsedMillisecond { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether an SQL query is used.</para>
+            /// <para>The number of rows that failed to be processed in the preview sample. This field is omitted if it is not counted or the count is 0.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1</para>
+            /// </summary>
+            [NameInMap("failedRows")]
+            [Validation(Required=false)]
+            public long? FailedRows { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether an SQL query is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -99,7 +109,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public bool? HasSQL { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether nanosecond-level ordering is enabled.</para>
+            /// <para>Specifies whether nanosecond-level ordering is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -119,7 +129,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public List<string> Keys { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of returned rows.</para>
+            /// <para>The maximum number of returned result rows.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -139,7 +149,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public int? Mode { get; set; }
 
             /// <summary>
-            /// <para>The number of processed data bytes.</para>
+            /// <para>The number of bytes of processed data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>524288</para>
@@ -159,7 +169,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? ProcessedRows { get; set; }
 
             /// <summary>
-            /// <para>The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is finished.</para>
+            /// <para>The SLS query progress. A value of Complete indicates that the query is completed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Complete</para>
@@ -169,7 +179,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Progress { get; set; }
 
             /// <summary>
-            /// <para>The number of scanned raw data bytes.</para>
+            /// <para>The number of bytes of scanned raw data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1048576</para>
@@ -179,7 +189,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? ScanBytes { get; set; }
 
             /// <summary>
-            /// <para>The dataset schema for the final output of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is determined by the keys field.</para>
+            /// <para>The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is determined by keys.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;status&quot;:{&quot;type&quot;:&quot;long&quot;}}</para>
@@ -187,6 +197,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             [NameInMap("schema")]
             [Validation(Required=false)]
             public Dictionary<string, MetaSchemaValue> Schema { get; set; }
+
+            /// <summary>
+            /// <para>The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This field is omitted if it is not counted or the count is 0.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
+            [NameInMap("skippedRows")]
+            [Validation(Required=false)]
+            public long? SkippedRows { get; set; }
 
             /// <summary>
             /// <para>The column types and aggregation information.</para>
@@ -199,7 +219,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public List<Dictionary<string, object>> Terms { get; set; }
 
             /// <summary>
-            /// <para>The SPL statement for the filter condition.</para>
+            /// <para>The SPL statement for filter conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>status: 200</para>

@@ -42,6 +42,180 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Adds an audit transformation object to the list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.</description></item>
+        /// <item><description>Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.</description></item>
+        /// <item><description>If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.</description></item>
+        /// <item><description>Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.</description></item>
+        /// <item><description>An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.</description></item>
+        /// <item><description>The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.</description></item>
+        /// <item><description>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddAuditConversionSourceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddAuditConversionSourceResponse
+        /// </returns>
+        public AddAuditConversionSourceResponse AddAuditConversionSourceWithOptions(string agentSpace, string type, string instanceID, AddAuditConversionSourceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddAuditConversionSource",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/audit/sources/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(type) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceID),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "none",
+            };
+            return TeaModel.ToObject<AddAuditConversionSourceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds an audit transformation object to the list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.</description></item>
+        /// <item><description>Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.</description></item>
+        /// <item><description>If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.</description></item>
+        /// <item><description>Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.</description></item>
+        /// <item><description>An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.</description></item>
+        /// <item><description>The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.</description></item>
+        /// <item><description>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddAuditConversionSourceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddAuditConversionSourceResponse
+        /// </returns>
+        public async Task<AddAuditConversionSourceResponse> AddAuditConversionSourceWithOptionsAsync(string agentSpace, string type, string instanceID, AddAuditConversionSourceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddAuditConversionSource",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/audit/sources/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(type) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceID),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "none",
+            };
+            return TeaModel.ToObject<AddAuditConversionSourceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds an audit transformation object to the list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.</description></item>
+        /// <item><description>Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.</description></item>
+        /// <item><description>If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.</description></item>
+        /// <item><description>Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.</description></item>
+        /// <item><description>An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.</description></item>
+        /// <item><description>The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.</description></item>
+        /// <item><description>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddAuditConversionSourceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddAuditConversionSourceResponse
+        /// </returns>
+        public AddAuditConversionSourceResponse AddAuditConversionSource(string agentSpace, string type, string instanceID, AddAuditConversionSourceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return AddAuditConversionSourceWithOptions(agentSpace, type, instanceID, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds an audit transformation object to the list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.</description></item>
+        /// <item><description>Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.</description></item>
+        /// <item><description>If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.</description></item>
+        /// <item><description>Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.</description></item>
+        /// <item><description>An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.</description></item>
+        /// <item><description>The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.</description></item>
+        /// <item><description>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddAuditConversionSourceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddAuditConversionSourceResponse
+        /// </returns>
+        public async Task<AddAuditConversionSourceResponse> AddAuditConversionSourceAsync(string agentSpace, string type, string instanceID, AddAuditConversionSourceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await AddAuditConversionSourceWithOptionsAsync(agentSpace, type, instanceID, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Appends structured data rows to a specified dataset without requiring the client to construct SQL statements.</para>
         /// </summary>
         /// 
@@ -2703,6 +2877,26 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <para>Creates a pipeline.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>OSS import</h2>
+        /// <list type="bullet">
+        /// <item><description>When <c>source.type</c> is <c>oss</c>, <c>format</c>, <c>region</c>, <c>roleArn</c>, and <c>uri</c> in <c>source.oss</c> are required. You can omit <c>formatOptions</c> or pass an empty object <c>{}</c>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit <c>source.inputFields</c>. When LeRobot has no processing nodes, you can pass <c>pipeline.nodes: []</c>. For MCAP, you must pass an empty array.</description></item>
+        /// <item><description><c>sink.type</c> must be <c>dataset</c>, and <c>sink.dataset</c> must point to an existing dataset.</description></item>
+        /// <item><description><c>executePolicy.mode</c> must be <c>RunOnce</c>. You can omit <c>runOnce</c>. OSS ignores time windows. If a time field is passed, the value must be an integer.</description></item>
+        /// <item><description>A successful creation indicates that the submission has been accepted. Call <c>ListPipelineRuns</c> by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.</description></item>
+        /// </list>
+        /// <h3>Sample OSS creation request</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;pipelineName&quot;: &quot;robot_import_example&quot;,
+        ///   &quot;pipeline&quot;: {&quot;nodes&quot;: []},
+        ///   &quot;source&quot;: {&quot;type&quot;: &quot;oss&quot;, &quot;oss&quot;: {&quot;format&quot;: &quot;lerobot&quot;, &quot;region&quot;: &quot;cn-beijing&quot;, &quot;roleArn&quot;: &quot;acs:ram::1234567890123456:role/oss-reader&quot;, &quot;uri&quot;: &quot;oss://example-bucket/robot-datasets/&quot;}},
+        ///   &quot;sink&quot;: {&quot;type&quot;: &quot;dataset&quot;, &quot;dataset&quot;: {&quot;agentSpace&quot;: &quot;my-agent-space&quot;, &quot;dataset&quot;: &quot;robot-import-target&quot;}},
+        ///   &quot;executePolicy&quot;: {&quot;mode&quot;: &quot;RunOnce&quot;}
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreatePipelineRequest
         /// </param>
@@ -2778,6 +2972,26 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <summary>
         /// <para>Creates a pipeline.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>OSS import</h2>
+        /// <list type="bullet">
+        /// <item><description>When <c>source.type</c> is <c>oss</c>, <c>format</c>, <c>region</c>, <c>roleArn</c>, and <c>uri</c> in <c>source.oss</c> are required. You can omit <c>formatOptions</c> or pass an empty object <c>{}</c>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit <c>source.inputFields</c>. When LeRobot has no processing nodes, you can pass <c>pipeline.nodes: []</c>. For MCAP, you must pass an empty array.</description></item>
+        /// <item><description><c>sink.type</c> must be <c>dataset</c>, and <c>sink.dataset</c> must point to an existing dataset.</description></item>
+        /// <item><description><c>executePolicy.mode</c> must be <c>RunOnce</c>. You can omit <c>runOnce</c>. OSS ignores time windows. If a time field is passed, the value must be an integer.</description></item>
+        /// <item><description>A successful creation indicates that the submission has been accepted. Call <c>ListPipelineRuns</c> by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.</description></item>
+        /// </list>
+        /// <h3>Sample OSS creation request</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;pipelineName&quot;: &quot;robot_import_example&quot;,
+        ///   &quot;pipeline&quot;: {&quot;nodes&quot;: []},
+        ///   &quot;source&quot;: {&quot;type&quot;: &quot;oss&quot;, &quot;oss&quot;: {&quot;format&quot;: &quot;lerobot&quot;, &quot;region&quot;: &quot;cn-beijing&quot;, &quot;roleArn&quot;: &quot;acs:ram::1234567890123456:role/oss-reader&quot;, &quot;uri&quot;: &quot;oss://example-bucket/robot-datasets/&quot;}},
+        ///   &quot;sink&quot;: {&quot;type&quot;: &quot;dataset&quot;, &quot;dataset&quot;: {&quot;agentSpace&quot;: &quot;my-agent-space&quot;, &quot;dataset&quot;: &quot;robot-import-target&quot;}},
+        ///   &quot;executePolicy&quot;: {&quot;mode&quot;: &quot;RunOnce&quot;}
+        /// }
+        /// </c></pre>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreatePipelineRequest
@@ -2855,6 +3069,26 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <para>Creates a pipeline.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>OSS import</h2>
+        /// <list type="bullet">
+        /// <item><description>When <c>source.type</c> is <c>oss</c>, <c>format</c>, <c>region</c>, <c>roleArn</c>, and <c>uri</c> in <c>source.oss</c> are required. You can omit <c>formatOptions</c> or pass an empty object <c>{}</c>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit <c>source.inputFields</c>. When LeRobot has no processing nodes, you can pass <c>pipeline.nodes: []</c>. For MCAP, you must pass an empty array.</description></item>
+        /// <item><description><c>sink.type</c> must be <c>dataset</c>, and <c>sink.dataset</c> must point to an existing dataset.</description></item>
+        /// <item><description><c>executePolicy.mode</c> must be <c>RunOnce</c>. You can omit <c>runOnce</c>. OSS ignores time windows. If a time field is passed, the value must be an integer.</description></item>
+        /// <item><description>A successful creation indicates that the submission has been accepted. Call <c>ListPipelineRuns</c> by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.</description></item>
+        /// </list>
+        /// <h3>Sample OSS creation request</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;pipelineName&quot;: &quot;robot_import_example&quot;,
+        ///   &quot;pipeline&quot;: {&quot;nodes&quot;: []},
+        ///   &quot;source&quot;: {&quot;type&quot;: &quot;oss&quot;, &quot;oss&quot;: {&quot;format&quot;: &quot;lerobot&quot;, &quot;region&quot;: &quot;cn-beijing&quot;, &quot;roleArn&quot;: &quot;acs:ram::1234567890123456:role/oss-reader&quot;, &quot;uri&quot;: &quot;oss://example-bucket/robot-datasets/&quot;}},
+        ///   &quot;sink&quot;: {&quot;type&quot;: &quot;dataset&quot;, &quot;dataset&quot;: {&quot;agentSpace&quot;: &quot;my-agent-space&quot;, &quot;dataset&quot;: &quot;robot-import-target&quot;}},
+        ///   &quot;executePolicy&quot;: {&quot;mode&quot;: &quot;RunOnce&quot;}
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreatePipelineRequest
         /// </param>
@@ -2873,6 +3107,26 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <summary>
         /// <para>Creates a pipeline.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>OSS import</h2>
+        /// <list type="bullet">
+        /// <item><description>When <c>source.type</c> is <c>oss</c>, <c>format</c>, <c>region</c>, <c>roleArn</c>, and <c>uri</c> in <c>source.oss</c> are required. You can omit <c>formatOptions</c> or pass an empty object <c>{}</c>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit <c>source.inputFields</c>. When LeRobot has no processing nodes, you can pass <c>pipeline.nodes: []</c>. For MCAP, you must pass an empty array.</description></item>
+        /// <item><description><c>sink.type</c> must be <c>dataset</c>, and <c>sink.dataset</c> must point to an existing dataset.</description></item>
+        /// <item><description><c>executePolicy.mode</c> must be <c>RunOnce</c>. You can omit <c>runOnce</c>. OSS ignores time windows. If a time field is passed, the value must be an integer.</description></item>
+        /// <item><description>A successful creation indicates that the submission has been accepted. Call <c>ListPipelineRuns</c> by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.</description></item>
+        /// </list>
+        /// <h3>Sample OSS creation request</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;pipelineName&quot;: &quot;robot_import_example&quot;,
+        ///   &quot;pipeline&quot;: {&quot;nodes&quot;: []},
+        ///   &quot;source&quot;: {&quot;type&quot;: &quot;oss&quot;, &quot;oss&quot;: {&quot;format&quot;: &quot;lerobot&quot;, &quot;region&quot;: &quot;cn-beijing&quot;, &quot;roleArn&quot;: &quot;acs:ram::1234567890123456:role/oss-reader&quot;, &quot;uri&quot;: &quot;oss://example-bucket/robot-datasets/&quot;}},
+        ///   &quot;sink&quot;: {&quot;type&quot;: &quot;dataset&quot;, &quot;dataset&quot;: {&quot;agentSpace&quot;: &quot;my-agent-space&quot;, &quot;dataset&quot;: &quot;robot-import-target&quot;}},
+        ///   &quot;executePolicy&quot;: {&quot;mode&quot;: &quot;RunOnce&quot;}
+        /// }
+        /// </c></pre>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreatePipelineRequest
@@ -5030,6 +5284,172 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries whether an audit transformation object is selected.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.</description></item>
+        /// <item><description>Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.</description></item>
+        /// <item><description>Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.</description></item>
+        /// <item><description>An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.</description></item>
+        /// <item><description>The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAuditConversionSourceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAuditConversionSourceResponse
+        /// </returns>
+        public GetAuditConversionSourceResponse GetAuditConversionSourceWithOptions(string agentSpace, string type, string instanceID, GetAuditConversionSourceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAuditConversionSource",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/audit/sources/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(type) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceID),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAuditConversionSourceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries whether an audit transformation object is selected.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.</description></item>
+        /// <item><description>Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.</description></item>
+        /// <item><description>Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.</description></item>
+        /// <item><description>An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.</description></item>
+        /// <item><description>The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAuditConversionSourceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAuditConversionSourceResponse
+        /// </returns>
+        public async Task<GetAuditConversionSourceResponse> GetAuditConversionSourceWithOptionsAsync(string agentSpace, string type, string instanceID, GetAuditConversionSourceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAuditConversionSource",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/audit/sources/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(type) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceID),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAuditConversionSourceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries whether an audit transformation object is selected.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.</description></item>
+        /// <item><description>Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.</description></item>
+        /// <item><description>Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.</description></item>
+        /// <item><description>An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.</description></item>
+        /// <item><description>The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAuditConversionSourceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAuditConversionSourceResponse
+        /// </returns>
+        public GetAuditConversionSourceResponse GetAuditConversionSource(string agentSpace, string type, string instanceID, GetAuditConversionSourceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetAuditConversionSourceWithOptions(agentSpace, type, instanceID, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries whether an audit transformation object is selected.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.</description></item>
+        /// <item><description>Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.</description></item>
+        /// <item><description>Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.</description></item>
+        /// <item><description>An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.</description></item>
+        /// <item><description>The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAuditConversionSourceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAuditConversionSourceResponse
+        /// </returns>
+        public async Task<GetAuditConversionSourceResponse> GetAuditConversionSourceAsync(string agentSpace, string type, string instanceID, GetAuditConversionSourceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetAuditConversionSourceWithOptionsAsync(agentSpace, type, instanceID, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the context store.</para>
         /// </summary>
         /// 
@@ -6538,12 +6958,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</para>
+        /// <para>Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</para>
+        /// <para>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <list type="bullet">
+        /// <item><description>For OSS imports, use <c>status</c> to query the run status, and use <c>work_total</c>, <c>work_success</c>, <c>work_failed</c>, and <c>work_skipped</c> under <c>stats</c> to view the processed row counts and results.</description></item>
+        /// <item><description>If an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <c>work_failed</c> may still be 0.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -6583,12 +7007,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</para>
+        /// <para>Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</para>
+        /// <para>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <list type="bullet">
+        /// <item><description>For OSS imports, use <c>status</c> to query the run status, and use <c>work_total</c>, <c>work_success</c>, <c>work_failed</c>, and <c>work_skipped</c> under <c>stats</c> to view the processed row counts and results.</description></item>
+        /// <item><description>If an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <c>work_failed</c> may still be 0.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -6628,12 +7056,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</para>
+        /// <para>Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</para>
+        /// <para>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <list type="bullet">
+        /// <item><description>For OSS imports, use <c>status</c> to query the run status, and use <c>work_total</c>, <c>work_success</c>, <c>work_failed</c>, and <c>work_skipped</c> under <c>stats</c> to view the processed row counts and results.</description></item>
+        /// <item><description>If an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <c>work_failed</c> may still be 0.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -6652,12 +7084,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</para>
+        /// <para>Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</para>
+        /// <para>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <list type="bullet">
+        /// <item><description>For OSS imports, use <c>status</c> to query the run status, and use <c>work_total</c>, <c>work_success</c>, <c>work_failed</c>, and <c>work_skipped</c> under <c>stats</c> to view the processed row counts and results.</description></item>
+        /// <item><description>If an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <c>work_failed</c> may still be 0.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -7154,7 +7590,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of context stores.</para>
+        /// <para>Queries a list of context stores.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7216,7 +7652,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of context stores.</para>
+        /// <para>Queries a list of context stores.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7278,7 +7714,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of context stores.</para>
+        /// <para>Queries a list of context stores.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7297,7 +7733,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of context stores.</para>
+        /// <para>Queries a list of context stores.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8996,7 +9432,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
+        /// <para>Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9067,7 +9503,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
+        /// <para>Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9138,7 +9574,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
+        /// <para>Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9162,7 +9598,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
+        /// <para>Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9186,8 +9622,13 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.</para>
+        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListPipelinesRequest
@@ -9256,8 +9697,13 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.</para>
+        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListPipelinesRequest
@@ -9326,8 +9772,13 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.</para>
+        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListPipelinesRequest
@@ -9345,8 +9796,13 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.</para>
+        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListPipelinesRequest
@@ -9675,11 +10131,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>agentSpace</b> must be an existing AgentSpace instance under the current account.</description></item>
-        /// <item><description><b>source.type</b> currently supports only the <c>logstore</c> type. The <c>logstore.project</c> and <c>logstore.logstore</c> must be authorized within the AgentSpace and reside in the same region.</description></item>
-        /// <item><description><b>pipeline.nodes</b> must contain at least one <c>Source</c> node and cannot be empty.</description></item>
-        /// <item><description><b>fromTime</b> and <b>toTime</b> are UNIX timestamps in seconds. <b>fromTime</b> must be earlier than <b>toTime</b>.</description></item>
-        /// <item><description>A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.</description></item>
+        /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
+        /// <item><description>source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.</description></item>
+        /// <item><description>The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9745,11 +10201,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>agentSpace</b> must be an existing AgentSpace instance under the current account.</description></item>
-        /// <item><description><b>source.type</b> currently supports only the <c>logstore</c> type. The <c>logstore.project</c> and <c>logstore.logstore</c> must be authorized within the AgentSpace and reside in the same region.</description></item>
-        /// <item><description><b>pipeline.nodes</b> must contain at least one <c>Source</c> node and cannot be empty.</description></item>
-        /// <item><description><b>fromTime</b> and <b>toTime</b> are UNIX timestamps in seconds. <b>fromTime</b> must be earlier than <b>toTime</b>.</description></item>
-        /// <item><description>A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.</description></item>
+        /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
+        /// <item><description>source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.</description></item>
+        /// <item><description>The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9815,11 +10271,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>agentSpace</b> must be an existing AgentSpace instance under the current account.</description></item>
-        /// <item><description><b>source.type</b> currently supports only the <c>logstore</c> type. The <c>logstore.project</c> and <c>logstore.logstore</c> must be authorized within the AgentSpace and reside in the same region.</description></item>
-        /// <item><description><b>pipeline.nodes</b> must contain at least one <c>Source</c> node and cannot be empty.</description></item>
-        /// <item><description><b>fromTime</b> and <b>toTime</b> are UNIX timestamps in seconds. <b>fromTime</b> must be earlier than <b>toTime</b>.</description></item>
-        /// <item><description>A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.</description></item>
+        /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
+        /// <item><description>source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.</description></item>
+        /// <item><description>The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9846,11 +10302,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>agentSpace</b> must be an existing AgentSpace instance under the current account.</description></item>
-        /// <item><description><b>source.type</b> currently supports only the <c>logstore</c> type. The <c>logstore.project</c> and <c>logstore.logstore</c> must be authorized within the AgentSpace and reside in the same region.</description></item>
-        /// <item><description><b>pipeline.nodes</b> must contain at least one <c>Source</c> node and cannot be empty.</description></item>
-        /// <item><description><b>fromTime</b> and <b>toTime</b> are UNIX timestamps in seconds. <b>fromTime</b> must be earlier than <b>toTime</b>.</description></item>
-        /// <item><description>A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.</description></item>
+        /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
+        /// <item><description>source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.</description></item>
+        /// <item><description>The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9866,6 +10322,176 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await PreviewPipelineWithOptionsAsync(agentSpace, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes an audit transformation object from the list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.</description></item>
+        /// <item><description>Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</description></item>
+        /// <item><description>If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.</description></item>
+        /// <item><description>An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.</description></item>
+        /// <item><description>The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.</description></item>
+        /// <item><description>The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveAuditConversionSourceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveAuditConversionSourceResponse
+        /// </returns>
+        public RemoveAuditConversionSourceResponse RemoveAuditConversionSourceWithOptions(string agentSpace, string type, string instanceID, RemoveAuditConversionSourceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveAuditConversionSource",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/audit/sources/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(type) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceID),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "none",
+            };
+            return TeaModel.ToObject<RemoveAuditConversionSourceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes an audit transformation object from the list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.</description></item>
+        /// <item><description>Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</description></item>
+        /// <item><description>If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.</description></item>
+        /// <item><description>An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.</description></item>
+        /// <item><description>The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.</description></item>
+        /// <item><description>The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveAuditConversionSourceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveAuditConversionSourceResponse
+        /// </returns>
+        public async Task<RemoveAuditConversionSourceResponse> RemoveAuditConversionSourceWithOptionsAsync(string agentSpace, string type, string instanceID, RemoveAuditConversionSourceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveAuditConversionSource",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/audit/sources/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(type) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceID),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "none",
+            };
+            return TeaModel.ToObject<RemoveAuditConversionSourceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes an audit transformation object from the list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.</description></item>
+        /// <item><description>Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</description></item>
+        /// <item><description>If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.</description></item>
+        /// <item><description>An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.</description></item>
+        /// <item><description>The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.</description></item>
+        /// <item><description>The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveAuditConversionSourceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveAuditConversionSourceResponse
+        /// </returns>
+        public RemoveAuditConversionSourceResponse RemoveAuditConversionSource(string agentSpace, string type, string instanceID, RemoveAuditConversionSourceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return RemoveAuditConversionSourceWithOptions(agentSpace, type, instanceID, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes an audit transformation object from the list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.</description></item>
+        /// <item><description>Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</description></item>
+        /// <item><description>If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.</description></item>
+        /// <item><description>An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.</description></item>
+        /// <item><description>The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.</description></item>
+        /// <item><description>The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveAuditConversionSourceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveAuditConversionSourceResponse
+        /// </returns>
+        public async Task<RemoveAuditConversionSourceResponse> RemoveAuditConversionSourceAsync(string agentSpace, string type, string instanceID, RemoveAuditConversionSourceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await RemoveAuditConversionSourceWithOptionsAsync(agentSpace, type, instanceID, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

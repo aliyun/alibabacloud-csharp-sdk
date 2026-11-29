@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? OutputTokens { get; set; }
 
             /// <summary>
-            /// <para>The total number of records in the stage.</para>
+            /// <para>The total number of stage records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? RecordCount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the node has been routed to the downstream stage.</para>
+            /// <para>Specifies whether the node is routed to the downstream stage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The task version.</para>
+            /// <para>The task version number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The end time in ISO 8601 UTC format.</para>
+        /// <para>The finish time in ISO 8601 UTC format.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ</para>
         /// 
         /// <b>Example:</b>
@@ -598,7 +598,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The task version.</para>
+            /// <para>The task version number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -688,7 +688,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The inline run results. This parameter is returned only when output.inline is set to true during triggering.</para>
+        /// <para>The inline run results. This field is returned only when output.inline is set to true during triggering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;outputRows&quot;: 100, &quot;summary&quot;: &quot;processed 100 rows, 92 matched&quot;, &quot;passed&quot;: true}</para>
@@ -739,7 +739,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The frozen task version.</para>
+        /// <para>The frozen task version number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

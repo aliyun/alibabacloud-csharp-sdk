@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class RunPipelineResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the AgentSpace.</para>
+        /// <para>The name of the AgentSpace where the pipeline is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-agent-space</para>
