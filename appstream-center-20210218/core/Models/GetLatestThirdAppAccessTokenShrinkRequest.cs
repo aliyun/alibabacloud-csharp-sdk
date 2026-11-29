@@ -11,7 +11,6 @@ namespace AlibabaCloud.SDK.Appstream_center20210218.Models
     public class GetLatestThirdAppAccessTokenShrinkRequest : TeaModel {
         /// <summary>
         /// <para>The WyId of the user used when the token was created. It must correspond to the current account and the target cloud desktop, and cannot be replaced by a username.</para>
-        /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f1e2d3c4b5a6****</para>
@@ -21,7 +20,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210218.Models
         public string AuthorizerId { get; set; }
 
         /// <summary>
-        /// <para>The business channel. Valid values: Enterprise and Business. The value is case-insensitive. If omitted, the default value is Enterprise. If an empty string or other value is explicitly passed, a parameter error is returned. This parameter does not replace user identity verification.</para>
+        /// <para>The business channel. Valid values: Enterprise and Business. The value is case-insensitive. If omitted, the default value is Enterprise. If an empty string or any other value is explicitly passed, a parameter error is returned. This parameter does not replace user identity verification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Enterprise</para>
@@ -29,6 +28,16 @@ namespace AlibabaCloud.SDK.Appstream_center20210218.Models
         [NameInMap("BusinessChannel")]
         [Validation(Required=false)]
         public string BusinessChannel { get; set; }
+
+        /// <summary>
+        /// <para>The convenience username under the current tenant. Used when AuthorizerId is not provided or is empty.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>test</para>
+        /// </summary>
+        [NameInMap("EndUserId")]
+        [Validation(Required=false)]
+        public string EndUserId { get; set; }
 
         /// <summary>
         /// <para>The target single cloud desktop resource. You must provide this object along with ResourceType and ResourceId when calling this operation. Pass it as a JSON object to specify only one cloud desktop. Wildcards or authorization for all cloud desktops are not supported.</para>

@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210218
         /// <description>
         /// <para>When you call this operation, you must provide Resource and specify both ResourceType and ResourceId. Only a single cloud desktop is supported. You cannot omit Resource to authorize or query all cloud desktops.
         /// AuthorizerId is the WyId of the user and cannot be replaced by a username. BusinessChannel supports Enterprise and Business. If omitted, the default value is Enterprise.
-        /// Before creation, the user must belong to the current calling account and have access permissions for the target cloud desktop. This operation only creates an access token. It does not create a user or add an authorization relationship between the user and the cloud desktop. Each successful call creates a new time-limited token. To obtain an existing token, call GetLatestThirdAppAccessToken and pass the same AuthorizerId and Resource.
+        /// Before creation, the user must belong to the current calling account and have access permissions to the target cloud desktop. This operation only creates an access token. It does not create users or add authorization relationships between users and cloud desktops. Each successful call creates a new time-limited token. To obtain an existing token, call GetLatestThirdAppAccessToken and pass the same AuthorizerId and Resource.
         /// The unit of Expiration is seconds. Valid values: 1 to 15552000. If omitted, the default value is 15552000, which equals 180 days. Permanent validity is not supported. Keep the returned AccessToken secure and avoid displaying the full token in logs or public content.</para>
         /// </description>
         /// 
@@ -80,6 +80,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210218
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessChannel))
             {
                 body["BusinessChannel"] = request.BusinessChannel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
+            {
+                body["EndUserId"] = request.EndUserId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Expiration))
             {
@@ -117,7 +121,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210218
         /// <description>
         /// <para>When you call this operation, you must provide Resource and specify both ResourceType and ResourceId. Only a single cloud desktop is supported. You cannot omit Resource to authorize or query all cloud desktops.
         /// AuthorizerId is the WyId of the user and cannot be replaced by a username. BusinessChannel supports Enterprise and Business. If omitted, the default value is Enterprise.
-        /// Before creation, the user must belong to the current calling account and have access permissions for the target cloud desktop. This operation only creates an access token. It does not create a user or add an authorization relationship between the user and the cloud desktop. Each successful call creates a new time-limited token. To obtain an existing token, call GetLatestThirdAppAccessToken and pass the same AuthorizerId and Resource.
+        /// Before creation, the user must belong to the current calling account and have access permissions to the target cloud desktop. This operation only creates an access token. It does not create users or add authorization relationships between users and cloud desktops. Each successful call creates a new time-limited token. To obtain an existing token, call GetLatestThirdAppAccessToken and pass the same AuthorizerId and Resource.
         /// The unit of Expiration is seconds. Valid values: 1 to 15552000. If omitted, the default value is 15552000, which equals 180 days. Permanent validity is not supported. Keep the returned AccessToken secure and avoid displaying the full token in logs or public content.</para>
         /// </description>
         /// 
@@ -148,6 +152,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210218
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessChannel))
             {
                 body["BusinessChannel"] = request.BusinessChannel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
+            {
+                body["EndUserId"] = request.EndUserId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Expiration))
             {
@@ -185,7 +193,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210218
         /// <description>
         /// <para>When you call this operation, you must provide Resource and specify both ResourceType and ResourceId. Only a single cloud desktop is supported. You cannot omit Resource to authorize or query all cloud desktops.
         /// AuthorizerId is the WyId of the user and cannot be replaced by a username. BusinessChannel supports Enterprise and Business. If omitted, the default value is Enterprise.
-        /// Before creation, the user must belong to the current calling account and have access permissions for the target cloud desktop. This operation only creates an access token. It does not create a user or add an authorization relationship between the user and the cloud desktop. Each successful call creates a new time-limited token. To obtain an existing token, call GetLatestThirdAppAccessToken and pass the same AuthorizerId and Resource.
+        /// Before creation, the user must belong to the current calling account and have access permissions to the target cloud desktop. This operation only creates an access token. It does not create users or add authorization relationships between users and cloud desktops. Each successful call creates a new time-limited token. To obtain an existing token, call GetLatestThirdAppAccessToken and pass the same AuthorizerId and Resource.
         /// The unit of Expiration is seconds. Valid values: 1 to 15552000. If omitted, the default value is 15552000, which equals 180 days. Permanent validity is not supported. Keep the returned AccessToken secure and avoid displaying the full token in logs or public content.</para>
         /// </description>
         /// 
@@ -211,7 +219,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210218
         /// <description>
         /// <para>When you call this operation, you must provide Resource and specify both ResourceType and ResourceId. Only a single cloud desktop is supported. You cannot omit Resource to authorize or query all cloud desktops.
         /// AuthorizerId is the WyId of the user and cannot be replaced by a username. BusinessChannel supports Enterprise and Business. If omitted, the default value is Enterprise.
-        /// Before creation, the user must belong to the current calling account and have access permissions for the target cloud desktop. This operation only creates an access token. It does not create a user or add an authorization relationship between the user and the cloud desktop. Each successful call creates a new time-limited token. To obtain an existing token, call GetLatestThirdAppAccessToken and pass the same AuthorizerId and Resource.
+        /// Before creation, the user must belong to the current calling account and have access permissions to the target cloud desktop. This operation only creates an access token. It does not create users or add authorization relationships between users and cloud desktops. Each successful call creates a new time-limited token. To obtain an existing token, call GetLatestThirdAppAccessToken and pass the same AuthorizerId and Resource.
         /// The unit of Expiration is seconds. Valid values: 1 to 15552000. If omitted, the default value is 15552000, which equals 180 days. Permanent validity is not supported. Keep the returned AccessToken secure and avoid displaying the full token in logs or public content.</para>
         /// </description>
         /// 
@@ -613,6 +621,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210218
             {
                 body["BusinessChannel"] = request.BusinessChannel;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
+            {
+                body["EndUserId"] = request.EndUserId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceShrink))
             {
                 body["Resource"] = request.ResourceShrink;
@@ -676,6 +688,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210218
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessChannel))
             {
                 body["BusinessChannel"] = request.BusinessChannel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
+            {
+                body["EndUserId"] = request.EndUserId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceShrink))
             {
