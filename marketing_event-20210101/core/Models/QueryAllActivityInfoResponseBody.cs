@@ -33,6 +33,16 @@ namespace AlibabaCloud.SDK.Marketing_event20210101.Models
             [Validation(Required=false)]
             public string CompanyName { get; set; }
 
+            /// <summary>
+            /// <para>返回当前报名实际关联的有效标签。无标签时为空数组。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[&quot;VIP&quot;, &quot;思辨场&quot;]</para>
+            /// </summary>
+            [NameInMap("CustomerLabels")]
+            [Validation(Required=false)]
+            public List<string> CustomerLabels { get; set; }
+
             [NameInMap("CustomerName")]
             [Validation(Required=false)]
             public string CustomerName { get; set; }
