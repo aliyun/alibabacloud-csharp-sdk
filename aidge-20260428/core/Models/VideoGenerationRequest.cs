@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
             public List<VideoGenerationRequestInputAssetBindings> AssetBindings { get; set; }
             public class VideoGenerationRequestInputAssetBindings : TeaModel {
                 /// <summary>
-                /// <para>The asset index, such as 0, 1, 2, or 3, which must be consistent with the index of the image URL.</para>
+                /// <para>The asset index, such as 0, 1, 2, or 3. The index must be consistent with the number of the image URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -37,30 +37,20 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
                 /// <summary>
                 /// <para>The description of the image. Examples:   </para>
                 /// <ol>
-                /// <item><description>Description for look_reference: front full-body try-on reference image of the person.   </description></item>
-                /// <item><description>Description for scene_reference: specified apparel showcase scene.   </description></item>
-                /// <item><description>Description for garment_reference:</description></item>
+                /// <item><description>Description for look_reference: front full-body outfit reference image of the person.   </description></item>
+                /// <item><description>Description for scene_reference: specified apparel display scene.   </description></item>
+                /// <item><description>Description for garment_reference:<br>● Front of the top.<br>● Back of the bottom.<br>● Side of the shoes.</description></item>
                 /// </ol>
-                /// <list type="bullet">
-                /// <item><description>Front view of the top.   </description></item>
-                /// <item><description>Back view of the bottom.   </description></item>
-                /// <item><description>Side view of the shoes.</description></item>
-                /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Front full-body try-on reference image of the person</para>
+                /// <para>Front full-body outfit reference image of the person</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The asset slot. Select one of the following three values: look_reference, scene_reference, or garment_reference.<br>Description:   </para>
-                /// <list type="bullet">
-                /// <item><description>look_reference: corresponds to the full-body try-on effect image of the person (overall visual).   </description></item>
-                /// <item><description>scene_reference: corresponds to the scene reference image (usually the cover main image).   </description></item>
-                /// <item><description>garment_reference: corresponds to all product detail images (including front, back, and side views of clothes, shoes, skirts, and other partial close-ups).</description></item>
-                /// </list>
+                /// <para>The asset usage. Select one of the following three values: look_reference, scene_reference, or garment_reference.<br>Description:<br>look_reference: corresponds to the full outfit effect image of the person wearing the clothes (overall visual).<br>scene_reference: corresponds to the scene reference image (usually the cover main image).<br>garment_reference: corresponds to all product detail images (including partial close-ups such as the front, back, and side of clothes, shoes, and skirts).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>look_reference</para>
@@ -82,7 +72,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
             public Dictionary<string, object> Extra { get; set; }
 
             /// <summary>
-            /// <para>The list of product image URLs (1 to 8 images), which must be accessible over the Internet.</para>
+            /// <para>The list of product image URLs (1 to 8 images). The URLs must be accessible over the Internet.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("Images")]
@@ -90,7 +80,22 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
             public List<string> Images { get; set; }
 
             /// <summary>
-            /// <para>The product title. Only the first 60 characters are used.</para>
+            /// <para>The 360-degree video camera movement mode. This parameter is optional and valid only when Intent.Goal is set to camera_motion. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>model-spin: model self-rotation.</description></item>
+            /// <item><description>camera-orbit: 360° camera orbit.
+            /// If this parameter is not specified, two videos are generated simultaneously: one for model self-rotation and one for camera orbit, with each video lasting 5 seconds.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>model-spin</para>
+            /// </summary>
+            [NameInMap("OrbitProfile")]
+            [Validation(Required=false)]
+            public string OrbitProfile { get; set; }
+
+            /// <summary>
+            /// <para>The product title. A maximum of the first 60 characters are captured.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -103,14 +108,14 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         }
 
         /// <summary>
-        /// <para>The intent parameters. Currently unavailable.</para>
+        /// <para>The intent parameters. This parameter is currently unavailable.</para>
         /// </summary>
         [NameInMap("Intent")]
         [Validation(Required=false)]
         public VideoGenerationRequestIntent Intent { get; set; }
         public class VideoGenerationRequestIntent : TeaModel {
             /// <summary>
-            /// <para>The placement channel.</para>
+            /// <para>The delivery channel.</para>
             /// 
             /// <b>Example:</b>
             /// <list type="bullet">
@@ -124,9 +129,9 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
             /// <summary>
             /// <para>The business goal. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>camera_motion: camera movement mode. Generates the video based on a fixed 360° camera movement logic.</description></item>
-            /// <item><description>scripted_video: scripted mode. Generates the video based on the provided script or prompt.</description></item>
-            /// <item><description>auto_video: scriptless mode. Automatically plans the script and generates the video without a provided script.</description></item>
+            /// <item><description>camera_motion: 360-degree display mode. Supports model self-rotation and camera orbit. You can use Input.OrbitProfile to select the generation method.</description></item>
+            /// <item><description>scripted_video: scripted mode. You provide a script or prompt, and the system generates the video according to the script.</description></item>
+            /// <item><description>auto_video: scriptless mode. You do not provide a script, and the system automatically plans the script and generates the video.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -168,7 +173,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public VideoGenerationRequestOutput Output { get; set; }
         public class VideoGenerationRequestOutput : TeaModel {
             /// <summary>
-            /// <para>The video duration, which varies based on Intent.goal: auto_video supports 5 to 15 seconds, scripted_video supports 5 to 30 seconds, and camera_motion generates a fixed 10-second video and returns two 5-second videos.</para>
+            /// <para>The video duration in seconds, which varies based on Intent.Goal. auto_video supports 5 to 15 seconds, and scripted_video supports 5 to 30 seconds. In camera_motion mode, effects for other durations cannot be guaranteed. Therefore, the video duration is not adjusted based on user input. The default duration of 5 seconds per stream is used, and no error is reported for this. If a single stream is selected through Input.OrbitProfile, one 5-second video is generated. If this parameter is not specified, two 5-second videos are generated, totaling 10 seconds, and they are not spliced into a single video.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -190,7 +195,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
             public string Quality { get; set; }
 
             /// <summary>
-            /// <para>The aspect ratio, which varies based on Intent.goal: auto_video and scripted_video only support 9:16, and camera_motion only supports 3:4.</para>
+            /// <para>The aspect ratio, which varies based on Intent.Goal. auto_video and scripted_video support only 9:16. camera_motion does not use this field to specify the aspect ratio. The output ratio follows the main image of the person, and no error is reported if the requested ratio differs from the recommended ratio. Upload a 3:4 main image of the person. Other ratios such as 9:16 cannot guarantee the effect and are not recommended.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9:16</para>

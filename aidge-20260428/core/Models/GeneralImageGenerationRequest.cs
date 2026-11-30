@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
 {
     public class GeneralImageGenerationRequest : TeaModel {
         /// <summary>
-        /// <para>The task type. Select the generation method.<br>text_to_image: Generate images using only text descriptions.<br>image_to_image: Generate or edit images based on existing images.</para>
+        /// <para>The task type. Select the generation method. Valid values:   </para>
+        /// <list type="bullet">
+        /// <item><description>text_to_image: Generates an image using only text descriptions.   </description></item>
+        /// <item><description>image_to_image: Generates or edits an image based on an existing image.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +25,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string JobType { get; set; }
 
         /// <summary>
-        /// <para>The generation mode. The lite mode is faster and more cost-effective. The plus mode produces finer visual effects and supports more reference images.</para>
+        /// <para>The generation mode. The lite mode is faster and more cost-effective. The plus mode produces finer image effects and supports more reference images.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,35 +46,29 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public int? N { get; set; }
 
         /// <summary>
-        /// <para>The specific operation for image generation or editing. Only one operation can be selected. Valid values:<br>[general] scenario</para>
+        /// <para>The specific operation for image generation or editing. Only one operation can be selected. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>general_generate (General generation)</para>
-        /// </description></item>
-        /// <item><description><para>outpaint (AI outpainting)</para>
-        /// </description></item>
+        /// <item><description>For the general scenario:<list type="bullet">
+        /// <item><description>general_generate: General generation.</description></item>
+        /// <item><description>outpaint: AI outpainting.</description></item>
         /// </list>
-        /// <para>[product_ecommerce] scenario</para>
-        /// <list type="bullet">
-        /// <item><description><para>scene_generate (Scene image generation)</para>
         /// </description></item>
-        /// <item><description><para>product_replace (Product replacement)</para>
-        /// </description></item>
+        /// <item><description>For the product_ecommerce scenario:<list type="bullet">
+        /// <item><description>scene_generate: Scene image generation.</description></item>
+        /// <item><description>product_replace: Product replacement.</description></item>
         /// </list>
-        /// <para>[cloth_ecommerce] scenario</para>
-        /// <list type="bullet">
-        /// <item><description>model_generate (Model image generation)</description></item>
+        /// </description></item>
+        /// <item><description>For the cloth_ecommerce scenario:<list type="bullet">
+        /// <item><description>model_generate: Model image generation.</description></item>
         /// </list>
-        /// <para>[product_ecommerce] scenario &amp; [cloth_ecommerce] scenario</para>
-        /// <list type="bullet">
-        /// <item><description><para>detail_generate (Detail image generation)</para>
         /// </description></item>
-        /// <item><description><para>selling_point_generate (Selling point image generation)</para>
-        /// </description></item>
-        /// <item><description><para>scene_variation (Scene variation)</para>
-        /// </description></item>
-        /// <item><description><para>subject_extract (Subject extraction)</para>
-        /// </description></item>
-        /// <item><description><para>recolor (Recolor)</para>
+        /// <item><description>For both the product_ecommerce and cloth_ecommerce scenarios:<list type="bullet">
+        /// <item><description>detail_generate: Detail image generation.</description></item>
+        /// <item><description>selling_point_generate: Selling point image generation.</description></item>
+        /// <item><description>scene_variation: Scene variation.</description></item>
+        /// <item><description>subject_extract: Subject extraction.</description></item>
+        /// <item><description>recolor: Recolor.</description></item>
+        /// </list>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -94,7 +92,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string Prompt { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether automatic optimization is enabled for the entered prompt. When the optimization is enabled, it completes image details to make the generated effect closer to the description. Default value: true.</para>
+        /// <para>Specifies whether automatic optimization is enabled for the entered prompt. When enabled, image details are completed to make the generation effect closer to the description. Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -114,8 +112,8 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string Ratio { get; set; }
 
         /// <summary>
-        /// <para>The URLs of the reference images. Enter publicly accessible links.
-        /// Used only for image-to-image generation. Not supported for text-to-image generation.
+        /// <para>The URLs of the reference images. Enter publicly accessible URLs.
+        /// This parameter is used only when generating images from images. It is not supported for generating images from text.
         /// The number of images that can be uploaded varies by mode: up to 3 images in lite mode, and up to 9 images in plus mode.</para>
         /// 
         /// <b>Example:</b>
@@ -136,12 +134,14 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string Resolution { get; set; }
 
         /// <summary>
-        /// <para>The scenario. Valid values: general (general scenario), product_ecommerce (general product scenario), and cloth_ecommerce (apparel and accessories scenario). Only one scenario can be selected.</para>
+        /// <para>The scenario. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>If the task type is text_to_image, only general is supported.</para>
-        /// </description></item>
-        /// <item><description><para>If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.</para>
-        /// </description></item>
+        /// <item><description>general: General scenario.</description></item>
+        /// <item><description>product_ecommerce: General product scenario.</description></item>
+        /// <item><description>cloth_ecommerce: Apparel and accessories scenario.
+        /// Only one scenario can be selected.</description></item>
+        /// <item><description>If the task type is text_to_image, only general is supported.</description></item>
+        /// <item><description>If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

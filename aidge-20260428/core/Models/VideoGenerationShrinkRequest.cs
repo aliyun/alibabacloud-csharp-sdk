@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string InputShrink { get; set; }
 
         /// <summary>
-        /// <para>The intent parameters. Currently unavailable.</para>
+        /// <para>The intent parameters. This parameter is currently unavailable.</para>
         /// </summary>
         [NameInMap("Intent")]
         [Validation(Required=false)]

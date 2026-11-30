@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The asynchronous task submission result.</para>
+        /// <para>The submission result of the asynchronous task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public GeneralImageGenerationResponseBodyData Data { get; set; }
         public class GeneralImageGenerationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the asynchronous task used to query the result by calling QueryAsyncTaskResult.</para>
+            /// <para>The ID of the asynchronous task, which is used to query the task result by calling QueryAsyncTaskResult.</para>
             /// 
             /// <b>Example:</b>
             /// <para>task_778fa8bd21804828a5d147050e30edac</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. It is used to identify a unique request.</para>
+        /// <para>The request ID, which is used to identify a unique request call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E1AD60F1-BAC7-546B-9533-E7AD02B16E3F</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
 {
     public class VideoGenerationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. This parameter is not returned for successful calls. A value of success indicates a successful call, and a value of failed indicates a failed call.</para>
+        /// <para>The response code. A value of success indicates that the call is successful, and a value of failed indicates that the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The metering and usage information.</para>
+            /// <para>The metering and usage information. For the camera_motion mode, ProcessedVideoDurationSeconds indicates the total duration of the actually generated video: 5 seconds when a single stream is successfully generated, and 10 seconds when both streams are successfully generated. It is not calculated based on the value of Output.Duration in the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;ProcessedVideoDurationSeconds&quot;:10}</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         }
 
         /// <summary>
-        /// <para>The return message. This parameter is not returned for successful calls. An error message is returned when the call fails.</para>
+        /// <para>The returned message. An error message is returned when the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
