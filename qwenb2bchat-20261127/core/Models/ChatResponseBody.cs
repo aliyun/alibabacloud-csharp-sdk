@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
 {
     public class ChatResponseBody : TeaModel {
         /// <summary>
-        /// <para>开通 HTTP 音频输出后，完整 JSON 可在 audioFrames 中返回音频帧。type 为 audio 时，data 为 Base64 音频数据，last 为布尔末帧标识。type 为 error 时可含 code、requestId 和 message。无音频时可为空或省略。</para>
+        /// <para>After HTTP audio output is enabled, the complete JSON can return audio frames in audioFrames. When type is audio, data is Base64 audio data, and last is a Boolean identifier for the last frame. When type is error, it may contain code, requestId, and message. It can be empty or omitted when no audio is available.</para>
         /// </summary>
         [NameInMap("audioFrames")]
         [Validation(Required=false)]
         public List<ChatResponseBodyAudioFrames> AudioFrames { get; set; }
         public class ChatResponseBodyAudioFrames : TeaModel {
             /// <summary>
-            /// <para>音频处理失败时可能提供。</para>
+            /// <para>The error code, which may be provided when audio processing fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DOWNSTREAM_ERROR</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>音频帧的 Base64 数据。末帧的值可以为空字符串。</para>
+            /// <para>The Base64 data of the audio frame. The value for the last frame can be an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SUQz</para>
@@ -37,24 +37,27 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public string Data { get; set; }
 
             /// <summary>
-            /// <para>true 表示本路音频的最后一帧。</para>
+            /// <para>Indicates whether this is the last frame of the current audio stream. A value of true indicates the last frame.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
             /// </summary>
             [NameInMap("last")]
             [Validation(Required=false)]
             public bool? Last { get; set; }
 
             /// <summary>
-            /// <para>音频处理失败时按实际错误返回。</para>
+            /// <para>The error message returned based on the actual error when audio processing fails.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>语音合成暂不可用</para>
+            /// <para>Speech synthesis is temporarily unavailable</para>
             /// </summary>
             [NameInMap("message")]
             [Validation(Required=false)]
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>用于关联音频错误与本次业务请求。</para>
+            /// <para>The request ID used to associate the audio error with the current business request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>req-example-001</para>
@@ -64,7 +67,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>audio 表示音频，error 表示处理失败。</para>
+            /// <para>The frame type. audio indicates an audio frame, and error indicates a processing failure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>audio</para>
@@ -76,14 +79,14 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         }
 
         /// <summary>
-        /// <para>用于关联响应帧与原业务请求和会话的信息。</para>
+        /// <para>The information used to associate the response frame with the original business request and session.</para>
         /// </summary>
         [NameInMap("communication")]
         [Validation(Required=false)]
         public ChatResponseBodyCommunication Communication { get; set; }
         public class ChatResponseBodyCommunication : TeaModel {
             /// <summary>
-            /// <para>当前响应所属的业务请求 ID，返回时与请求中的 communication.requestId 一致。</para>
+            /// <para>The business request ID to which the current response belongs. When returned, it is consistent with communication.requestId in the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>req-example-001</para>
@@ -93,7 +96,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>可选整数，业务响应帧标识；网关多帧聚合可为0。不代表可对所有网络帧排序的序列号，也不是会话或请求ID。</para>
+            /// <para>The optional integer that identifies the business response frame. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -103,7 +106,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public long? ResponseId { get; set; }
 
             /// <summary>
-            /// <para>当前响应所属的客户会话 ID。</para>
+            /// <para>The customer session ID to which the current response belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>session-example-001</para>
@@ -115,14 +118,14 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         }
 
         /// <summary>
-        /// <para>可选业务对象，字段按实际响应出现。单帧 HTTP 音频响应的 data 也可能直接为 Base64 字符串；多态音频完整形状见接口说明。客户端不得假定固定字段全部存在。</para>
+        /// <para>The optional business object. Fields appear based on the actual response. For single-frame HTTP audio responses, the data field may directly be a Base64 string. For the complete polymorphic audio structure, refer to the API description. Clients must not assume that all fixed fields are present.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ChatResponseBodyData Data { get; set; }
         public class ChatResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>可选业务调试信息，可省略或为 null。在支持的联调场景中可能包含 intentLabel；具体结构和返回时机按实际响应读取。</para>
+            /// <para>The optional business debug information, which can be omitted or null. In supported joint debugging scenarios, it may contain intentLabel. Read the specific structure and return timing based on the actual response.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;intentLabel&quot;:&quot;image_search&quot;}</para>
@@ -132,21 +135,21 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public object Debug { get; set; }
 
             /// <summary>
-            /// <para>业务响应附带的可选扩展信息。inputResources 是本轮输入资源的处理结果数组，元素可含 contentIndex、type、resourceId、url 和 fileName。contentIndex 是原始消息 content 数组的零起始下标，文本块也计数。</para>
+            /// <para>The optional extra information attached to the business response. inputResources is an array of processing results for the input resources in the current round. Elements may contain contentIndex, type, resourceId, url, and fileName. contentIndex is the zero-based index of the original message content array, and text blocks are also counted.</para>
             /// </summary>
             [NameInMap("extraInfo")]
             [Validation(Required=false)]
             public ChatResponseBodyDataExtraInfo ExtraInfo { get; set; }
             public class ChatResponseBodyDataExtraInfo : TeaModel {
                 /// <summary>
-                /// <para>仅在响应提供本轮输入资源处理结果时返回。</para>
+                /// <para>Returned only when the response provides the processing results of the input resources in the current round.</para>
                 /// </summary>
                 [NameInMap("inputResources")]
                 [Validation(Required=false)]
                 public List<ChatResponseBodyDataExtraInfoInputResources> InputResources { get; set; }
                 public class ChatResponseBodyDataExtraInfoInputResources : TeaModel {
                     /// <summary>
-                    /// <para>从零开始，按原始 content 数组计数，包含文本块。</para>
+                    /// <para>The zero-based index in the original content array, including text blocks.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -156,7 +159,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                     public int? ContentIndex { get; set; }
 
                     /// <summary>
-                    /// <para>有文件名时返回。</para>
+                    /// <para>The file name, returned when available.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cat.png</para>
@@ -166,7 +169,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                     public string FileName { get; set; }
 
                     /// <summary>
-                    /// <para>本轮输入资源的标识，用于关联对应资源。</para>
+                    /// <para>The ID of the input resource in the current round, used to associate the corresponding resource.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ws_example_001</para>
@@ -176,7 +179,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                     public string ResourceId { get; set; }
 
                     /// <summary>
-                    /// <para>原始内容块对应的资源类型。</para>
+                    /// <para>The resource type corresponding to the original content block.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>image</para>
@@ -186,7 +189,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>本轮输入资源的可访问地址。</para>
+                    /// <para>The accessible URL of the input resource in the current round.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://cdn.example.com/uploads/cat.png">https://cdn.example.com/uploads/cat.png</a></para>
@@ -200,58 +203,58 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             }
 
             /// <summary>
-            /// <para>可选数组，可能含多条正文、过程或卡片消息。multi_load/iframe 文本为累计快照，不将每帧全文重复拼接；不要固定只取 messages[0]。</para>
+            /// <para>The optional array that may contain multiple body, process, or card messages. The multi_load/iframe text is a cumulative snapshot. Do not concatenate the full text of each frame repeatedly. Do not always retrieve only messages[0].</para>
             /// </summary>
             [NameInMap("messages")]
             [Validation(Required=false)]
             public List<ChatResponseBodyDataMessages> Messages { get; set; }
             public class ChatResponseBodyDataMessages : TeaModel {
                 /// <summary>
-                /// <para>可选多态内容，按 mimeType 解析。multi_load/iframe 常为累计文本快照；后帧更新当前内容。过程、卡片按各自类型处理，不把任意 content 强转字符串。</para>
+                /// <para>The optional polymorphic content, parsed based on mimeType. The multi_load/iframe content is typically a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled based on their respective types. Do not force-cast arbitrary content to a string.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>图片如下[(image_waterfall_1)]</para>
+                /// <para>The image is as follows [(image_waterfall_1)]</para>
                 /// </summary>
                 [NameInMap("content")]
                 [Validation(Required=false)]
                 public object Content { get; set; }
 
                 /// <summary>
-                /// <para>可选、可扩展的消息元数据。正文消息可通过 multiLoad 提供卡片；过程消息可按类型包含 sourceSeq、type、barTitle、content，用于关联和展示相应内容。</para>
+                /// <para>The optional and extensible message metadata. Body messages can provide cards through multiLoad. Process messages can include sourceSeq, type, barTitle, and content based on the type to associate and display the corresponding content.</para>
                 /// </summary>
                 [NameInMap("metaData")]
                 [Validation(Required=false)]
                 public ChatResponseBodyDataMessagesMetaData MetaData { get; set; }
                 public class ChatResponseBodyDataMessagesMetaData : TeaModel {
                     /// <summary>
-                    /// <para>用于展示当前过程的上下文标题。处理状态见对应消息的 status。</para>
+                    /// <para>The context title used to display the current process. For the processing status, refer to the status of the corresponding message.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>问题分析</para>
+                    /// <para>Issue analysis</para>
                     /// </summary>
                     [NameInMap("barTitle")]
                     [Validation(Required=false)]
                     public string BarTitle { get; set; }
 
                     /// <summary>
-                    /// <para>数据结构随模块类型变化。bar/progress 中，思考过程使用 body，工具和结束提示使用 title，过程中检索资料或图片分别使用 docs、images。完整键和示例见接入说明。</para>
+                    /// <para>The data structure varies based on the module type. In bar/progress, the thinking process uses body, tools and completion prompts use title, and retrieved materials or images during the process use docs and images respectively. For complete keys and examples, refer to the integration guide.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>{&quot;body&quot;:&quot;正在分析问题&quot;,&quot;status&quot;:&quot;processing&quot;}</para>
+                    /// <para>{&quot;body&quot;:&quot;Analyzing the issue&quot;,&quot;status&quot;:&quot;processing&quot;}</para>
                     /// </summary>
                     [NameInMap("content")]
                     [Validation(Required=false)]
                     public object Content { get; set; }
 
                     /// <summary>
-                    /// <para>与正文关联的结构化内容列表，例如图文卡片，按消息类型返回。</para>
+                    /// <para>The list of structured content associated with the body, such as image-text cards, returned based on the message type.</para>
                     /// </summary>
                     [NameInMap("multiLoad")]
                     [Validation(Required=false)]
                     public List<ChatResponseBodyDataMessagesMetaDataMultiLoad> MultiLoad { get; set; }
                     public class ChatResponseBodyDataMessagesMetaDataMultiLoad : TeaModel {
                         /// <summary>
-                        /// <para>可选，结构随卡片类型变化。图文卡片可含资源列表。</para>
+                        /// <para>The optional content. The structure varies based on the card type. Image-text cards may contain resources.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>{&quot;list&quot;:[{&quot;imageUrl&quot;:&quot;<a href="https://images.example.com/cat.png%22%7D%5D%7D">https://images.example.com/cat.png&quot;}]}</a></para>
@@ -261,7 +264,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                         public object Content { get; set; }
 
                         /// <summary>
-                        /// <para>与正文中的卡片引用关联。相同标识代表同一卡片。</para>
+                        /// <para>Associates with the card reference in the body. The same ID represents the same card.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>image_waterfall_1</para>
@@ -271,7 +274,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                         public string SourceSeq { get; set; }
 
                         /// <summary>
-                        /// <para>按类型选择卡片展示组件。</para>
+                        /// <para>Selects the card display component based on the type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>image_waterfall</para>
@@ -283,7 +286,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                     }
 
                     /// <summary>
-                    /// <para>按本次请求和 sourceSeq 关联同一模块的更新。新的完整快照替换旧快照。</para>
+                    /// <para>Associates updates of the same module based on the current request and sourceSeq. A new complete snapshot replaces the old snapshot.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>thinking-1</para>
@@ -293,7 +296,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                     public string SourceSeq { get; set; }
 
                     /// <summary>
-                    /// <para>例如 bar_thinking、bar_tool、bar_think_finish、bar_ref_source_inline 或 bar_image_inline。按实际类型选择展示组件。</para>
+                    /// <para>The process module type, such as bar_thinking, bar_tool, bar_think_finish, bar_ref_source_inline, or bar_image_inline. Select the display component based on the actual type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>bar_thinking</para>
@@ -305,7 +308,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                 }
 
                 /// <summary>
-                /// <para>消息类型，按此值解析正文、进度及可选信号和追问。常见类型见接入说明。</para>
+                /// <para>The message type. Parse the body, progress, and optional signals and follow-up questions based on this value. For common types, refer to the integration guide.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>multi_load/iframe</para>
@@ -315,7 +318,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                 public string MimeType { get; set; }
 
                 /// <summary>
-                /// <para>可选消息状态，如 processing、complete；complete 只结束该消息，不替代 SSE event:complete。HTTP200 或单条消息complete都不足以判定整次流成功。</para>
+                /// <para>The optional message status, such as processing or complete. The complete status only ends the current message and does not replace the SSE event:complete. An HTTP 200 status code or a single message complete status is not sufficient to determine the success of the entire stream.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>complete</para>
@@ -329,14 +332,14 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         }
 
         /// <summary>
-        /// <para>可选错误对象，出现时按失败处理。准备阶段可用错误HTTP状态+JSON返回；已识别业务错误可保留HTTP200，SSE首帧提交后用错误终帧表达。优先结合HTTP X-Request-Id关联。</para>
+        /// <para>The optional error object. If present, treat the request as failed. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize using the HTTP X-Request-Id for correlation.</para>
         /// </summary>
         [NameInMap("error")]
         [Validation(Required=false)]
         public ChatResponseBodyError Error { get; set; }
         public class ChatResponseBodyError : TeaModel {
             /// <summary>
-            /// <para>可选的错误码，可为字符串或数值，表示服务或 Agent 的具体错误类型。程序应按 code 判断，不依赖 message 全文；数值业务码 500 不代表 HTTP 状态一定为 500。</para>
+            /// <para>The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on code rather than relying on the full text of message. A numeric business code of 500 does not necessarily mean the HTTP status code is 500.</para>
             /// 
             /// <b>Example:</b>
             /// <para>INVALID_REQUEST</para>
@@ -346,17 +349,17 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public object Code { get; set; }
 
             /// <summary>
-            /// <para>业务错误的说明文本。</para>
+            /// <para>The descriptive text of the business error.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>请求参数无效</para>
+            /// <para>Invalid request parameters</para>
             /// </summary>
             [NameInMap("message")]
             [Validation(Required=false)]
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>失败调用的业务请求关联号，用于定位问题。</para>
+            /// <para>The business request correlation ID for failed calls, used to troubleshoot issues.</para>
             /// 
             /// <b>Example:</b>
             /// <para>req-example-001</para>
@@ -368,7 +371,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         }
 
         /// <summary>
-        /// <para>可选字符串或数值，成功业务响应可为数字0；非零或失败码按错误处理。未返回本字段不自动判失败，须综合 error、HTTP 和流终帧。</para>
+        /// <para>The optional string or numeric value. A value of 0 indicates a successful business response, whereas non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must evaluate the error, HTTP status, and stream end frame to determine the overall result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -378,7 +381,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public object ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>与响应顶层业务状态码对应的说明。</para>
+        /// <para>The description that corresponds to the top-level business status code in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -388,7 +391,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>响应顶层可选的业务请求关联号。POP 请求号由响应头 x-acs-request-id 提供。</para>
+        /// <para>The optional business request correlation ID at the top level of the response. The POP request ID is provided in the x-acs-request-id response header.</para>
         /// 
         /// <b>Example:</b>
         /// <para>req-example-001</para>
