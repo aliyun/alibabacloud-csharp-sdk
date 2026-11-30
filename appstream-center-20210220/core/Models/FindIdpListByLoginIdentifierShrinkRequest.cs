@@ -9,11 +9,19 @@ using Tea;
 namespace AlibabaCloud.SDK.Appstream_center20210220.Models
 {
     public class FindIdpListByLoginIdentifierShrinkRequest : TeaModel {
+        /// <summary>
+        /// <para>The features supported by the client.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;Business&quot;:&quot;1&quot;}</para>
+        /// </summary>
         [NameInMap("AvailableFeatures")]
         [Validation(Required=false)]
         public string AvailableFeaturesShrink { get; set; }
 
         /// <summary>
+        /// <para>The custom client identifier used to distinguish different applications.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>pc</para>
         /// </summary>
@@ -22,6 +30,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210220.Models
         public string ClientChannel { get; set; }
 
         /// <summary>
+        /// <para>The custom unique ID of the client.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>370b56f8-2812-4b6c-bfa6-2560791c****</para>
         /// </summary>
@@ -30,6 +40,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210220.Models
         public string ClientId { get; set; }
 
         /// <summary>
+        /// <para>The IP address of the client.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>22.21.XX.XX</para>
         /// </summary>
@@ -38,14 +50,18 @@ namespace AlibabaCloud.SDK.Appstream_center20210220.Models
         public string ClientIp { get; set; }
 
         /// <summary>
+        /// <para>The operating system of the client.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>windows_\&quot;Windows 10 Enterprise\&quot; 10.0 (Build 14393)</para>
+        /// <para>windows_&quot;Windows 10 Enterprise&quot; 10.0 (Build 14393)</para>
         /// </summary>
         [NameInMap("ClientOS")]
         [Validation(Required=false)]
         public string ClientOS { get; set; }
 
         /// <summary>
+        /// <para>The client version of the application.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2.0.1-D-20211008.101607</para>
         /// </summary>
@@ -54,6 +70,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220.Models
         public string ClientVersion { get; set; }
 
         /// <summary>
+        /// <para>The enterprise identifier.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,11 +80,16 @@ namespace AlibabaCloud.SDK.Appstream_center20210220.Models
         [Validation(Required=false)]
         public string LoginIdentifier { get; set; }
 
+        /// <summary>
+        /// <para>The supported logon types.</para>
+        /// </summary>
         [NameInMap("SupportTypes")]
         [Validation(Required=false)]
         public List<string> SupportTypes { get; set; }
 
         /// <summary>
+        /// <para>The unique identifier of the client. If you use the Wuying client, you can view this parameter in the About dialog box on the client logon page.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2943802884B27030B6759F9132B2****</para>
         /// </summary>

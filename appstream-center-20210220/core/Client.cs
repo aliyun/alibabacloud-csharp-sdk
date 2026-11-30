@@ -18,7 +18,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
-            this._endpointRule = "";
+            this._productId = "appstream-center";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
+            this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("appstream-center", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -39,7 +42,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>终端用户登出</para>
+        /// <para>Logs out the client and destroys the logon credential.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97,7 +100,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>终端用户登出</para>
+        /// <para>Logs out the client and destroys the logon credential.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -155,7 +158,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>终端用户登出</para>
+        /// <para>Logs out the client and destroys the logon credential.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -173,7 +176,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>终端用户登出</para>
+        /// <para>Logs out the client and destroys the logon credential.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -191,7 +194,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about identity providers by logon identifier.</para>
+        /// <para>Queries the logon configuration information of an office network or enterprise identifier for a client.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -273,7 +276,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about identity providers by logon identifier.</para>
+        /// <para>Queries the logon configuration information of an office network or enterprise identifier for a client.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -355,7 +358,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about identity providers by logon identifier.</para>
+        /// <para>Queries the logon configuration information of an office network or enterprise identifier for a client.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -373,7 +376,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about identity providers by logon identifier.</para>
+        /// <para>Queries the logon configuration information of an office network or enterprise identifier for a client.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -391,7 +394,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a logon token using an enterprise identifier.</para>
+        /// <para>Retrieves logon credentials by using an enterprise identifier.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -461,6 +464,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentStage))
             {
                 query["CurrentStage"] = request.CurrentStage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeviceInvitationCode))
+            {
+                query["DeviceInvitationCode"] = request.DeviceInvitationCode;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DirectoryId))
             {
@@ -595,7 +602,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a logon token using an enterprise identifier.</para>
+        /// <para>Retrieves logon credentials by using an enterprise identifier.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -665,6 +672,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentStage))
             {
                 query["CurrentStage"] = request.CurrentStage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeviceInvitationCode))
+            {
+                query["DeviceInvitationCode"] = request.DeviceInvitationCode;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DirectoryId))
             {
@@ -799,7 +810,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a logon token using an enterprise identifier.</para>
+        /// <para>Retrieves logon credentials by using an enterprise identifier.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -817,7 +828,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a logon token using an enterprise identifier.</para>
+        /// <para>Retrieves logon credentials by using an enterprise identifier.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -835,7 +846,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains an STS token.</para>
+        /// <para>Retrieves the Wuying STS token (temporary identity credential).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -897,7 +908,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains an STS token.</para>
+        /// <para>Retrieves the Wuying STS token (temporary identity credential).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -959,7 +970,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains an STS token.</para>
+        /// <para>Retrieves the Wuying STS token (temporary identity credential).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -977,7 +988,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains an STS token.</para>
+        /// <para>Retrieves the Wuying STS token (temporary identity credential).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -995,8 +1006,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes a logon token.</para>
+        /// <para>Refreshes a logon credential.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RefreshLoginTokenRequest
@@ -1069,8 +1085,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes a logon token.</para>
+        /// <para>Refreshes a logon credential.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RefreshLoginTokenRequest
@@ -1143,8 +1164,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes a logon token.</para>
+        /// <para>Refreshes a logon credential.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RefreshLoginTokenRequest
@@ -1161,8 +1187,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210220
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes a logon token.</para>
+        /// <para>Refreshes a logon credential.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RefreshLoginTokenRequest
