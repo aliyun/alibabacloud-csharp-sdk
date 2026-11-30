@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateRecognitionLibResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the recognition library created.</para>
+        /// <para>The ID of the created recognition library.</para>
         /// 
         /// <b>Example:</b>
         /// <para><em><b><b><b><b><b><b>24b47865c6</b></b></b></b></b></b></em>*</para>

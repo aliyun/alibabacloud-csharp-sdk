@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AIAgentId { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query in ISO 8601 format. No default value.</para>
+        /// <para>The end time of the query in ISO 8601 format. Default value: none.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-01-02T00:00:00Z</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query in ISO 8601 format. No default value.</para>
+        /// <para>The start time of the query in ISO 8601 format. Default value: none.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-01-01T00:00:00Z</para>

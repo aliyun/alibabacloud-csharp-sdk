@@ -36,15 +36,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The index type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>mm: large model visual state. Used to describe complex visual features and actions in videos. This type helps identify and search for specific actions, movements, and events in videos, such as a soccer player scoring a goal or a basketball player getting injured.<remarks>
-        /// <para>The shared instance type supports up to 1,000 hours of video. After the limit is exceeded, the system no longer performs large model visual state analysis.</para>
+        /// <item><description>mm: large model visual state. Describes complex visual features and actions in videos, which helps identify and search for specific actions, movements, and events in videos, such as a football player scoring a goal or a basketball player getting injured.<remarks>
+        /// <para>The shared edition supports 1,000 hours of video. After the quota is exceeded, the system no longer performs large model visual state analysis.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description>face: automatic face recognition. Used to describe facial features in videos. Through face recognition technology, faces in videos can be automatically tagged and searched.<remarks>
-        /// <para>The shared instance type supports up to 1,000,000 face analyses. After the limit is exceeded, the system no longer performs face analysis.</para>
+        /// <item><description>face: automatic face recognition. Describes facial features in videos. By using face recognition technology, faces in videos can be automatically tagged and searched.<remarks>
+        /// <para>The shared edition supports 1 million face analyses. After the quota is exceeded, the system no longer performs face analysis.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description>aiLabel: intelligent tagging. The intelligent tagging index type is used to describe subtitles, speech, and other content in videos. Through text and speech recognition technology, language information such as subtitles and dialogues in videos can be automatically extracted for tagging and searching. This helps users quickly search for and locate content related to specific topics or keywords in videos.</description></item>
+        /// <item><description>aiLabel: intelligent tag. Describes subtitles, speech, and other content in videos. By using text and speech recognition technologies, language information such as subtitles and dialogues in videos can be automatically extracted for tagging and searching. This helps users quickly search for and locate content involving specific topics or keywords in videos.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -58,8 +58,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The name of the search library.</para>
         /// <list type="bullet">
-        /// <item><description>If you do not specify a search library name, the search index is created in the default IMS search library. Default value: ims-default-search-lib.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/2584455.html">QuerySearchLib</a> operation to query information about existing search libraries.</description></item>
+        /// <item><description>If you do not specify a search library name, the search index is created in the default search library of IMS by default. Default value: ims-default-search-lib.</description></item>
+        /// <item><description>You can also call the <a href="https://help.aliyun.com/document_detail/2584455.html">QuerySearchLib</a> operation to query existing search library information.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -17,11 +17,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public GetPlayInfoResponseBodyMediaBase MediaBase { get; set; }
         public class GetPlayInfoResponseBodyMediaBase : TeaModel {
             /// <summary>
-            /// <para>The category ID. You can obtain the category ID by using the following methods:</para>
+            /// <para>The category ID. You can obtain the category ID by using one of the following methods:</para>
             /// <list type="bullet">
-            /// <item><description>Log on to the <a href="https://ims.console.aliyun.com">IMS console</a> and choose <b>Media Asset Management</b> &gt; <b>Category Management</b> to view the category ID.</description></item>
-            /// <item><description>When you create a category by calling the create category operation, the category ID is the value of CateId in the response.</description></item>
-            /// <item><description>When you query a category by calling the get category operation, the category ID is the value of CateId in the response.</description></item>
+            /// <item><description>Log on to the <a href="https://ims.console.aliyun.com">IMS console</a> and choose <b>Media Assets</b> &gt; <b>Categories</b> to view the category ID.</description></item>
+            /// <item><description>Call the API operation for creating a category. The category ID is the value of the CateId response parameter.</description></item>
+            /// <item><description>Call the API operation for querying a category. The category ID is the value of the CateId response parameter.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? CateId { get; set; }
 
             /// <summary>
-            /// <para>The cover URL.</para>
+            /// <para>The URL of the cover image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>https://***.oss-cn-shanghai.aliyuncs.com/cover/281c64d6-b5fb-4c57-97cd-84da56a8b151_large_cover_url.jpg</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CoverURL { get; set; }
 
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time. The time is in the ISO 8601 format and includes the time zone offset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-09-22T10:07:31+08:00</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The media asset ID.</para>
+            /// <para>The media ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2eea77a61c7b4ddd95bec34a6f65b***</para>
@@ -76,11 +76,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <list type="bullet">
             /// <item><description><para>A maximum of 16 tags are supported.</para>
             /// </description></item>
-            /// <item><description><para>Separate multiple tags with commas (,).</para>
+            /// <item><description><para>Separate multiple tags with commas.</para>
             /// </description></item>
-            /// <item><description><para>Each tag can be up to 32 bytes in length.</para>
+            /// <item><description><para>Each tag cannot exceed 32 bytes in size.</para>
             /// </description></item>
-            /// <item><description><para>UTF-8 encoding is used.</para>
+            /// <item><description><para>The tags are encoded in UTF-8.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -93,8 +93,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
             /// <summary>
             /// <para>The media file type. Valid values:</para>
-            /// <para>video: video.
-            /// audio: audio only.</para>
+            /// <para>video: Video.
+            /// audio: Audio only.</para>
             /// 
             /// <b>Example:</b>
             /// <para>video</para>
@@ -106,13 +106,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The resource status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Init: The source file is not ready.</para>
+            /// <item><description><para>Init: The initial state. The source file is not ready.</para>
             /// </description></item>
-            /// <item><description><para>Preparing: The source file is being prepared, for example, being uploaded or composed.</para>
+            /// <item><description><para>Preparing: The source file is being prepared, such as being uploaded or edited and produced.</para>
             /// </description></item>
-            /// <item><description><para>PrepareFail: The source file failed to be prepared, for example, failed to obtain source file information.</para>
+            /// <item><description><para>PrepareFail: The preparation of the source file failed, such as a failure to obtain the source file information.</para>
             /// </description></item>
-            /// <item><description><para>Normal: The source file is ready.</para>
+            /// <item><description><para>Normal: The normal state. The source file is ready.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The audio or video playback information (stream information).</para>
+        /// <para>The playback information (stream information) of the audio or video.</para>
         /// </summary>
         [NameInMap("PlayInfoList")]
         [Validation(Required=false)]
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Bitrate { get; set; }
 
             /// <summary>
-            /// <para>The creation time. The time follows the format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The creation time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-05-10T02:28:49Z</para>
@@ -175,16 +175,16 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The definition of the video stream. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>FD</b>: low definition.</description></item>
-            /// <item><description><b>LD</b>: standard definition.</description></item>
-            /// <item><description><b>SD</b>: high definition.</description></item>
-            /// <item><description><b>HD</b>: ultra-high definition.</description></item>
-            /// <item><description><b>OD</b>: original quality.</description></item>
+            /// <item><description><b>FD</b>: Smooth.</description></item>
+            /// <item><description><b>LD</b>: Standard definition.</description></item>
+            /// <item><description><b>SD</b>: High definition.</description></item>
+            /// <item><description><b>HD</b>: Ultra high definition.</description></item>
+            /// <item><description><b>OD</b>: Original definition.</description></item>
             /// <item><description><b>2K</b>: 2K.</description></item>
             /// <item><description><b>4K</b>: 4K.</description></item>
-            /// <item><description><b>SQ</b>: standard sound quality.</description></item>
-            /// <item><description><b>HQ</b>: high sound quality.</description></item>
-            /// <item><description><b>AUTO</b>: adaptive bitrate.</description></item>
+            /// <item><description><b>SQ</b>: Standard audio quality.</description></item>
+            /// <item><description><b>HQ</b>: High audio quality.</description></item>
+            /// <item><description><b>AUTO</b>: Adaptive bitrate.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -205,10 +205,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Duration { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the media stream is encrypted. Valid values:</para>
+            /// <para>Specifies whether the media stream is encrypted. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: not encrypted.</description></item>
-            /// <item><description><b>1</b>: encrypted.</description></item>
+            /// <item><description><b>0</b>: No.</description></item>
+            /// <item><description><b>1</b>: Yes.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <item><description><b>HLSEncryption</b>: HLS standard encryption.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>If the encryption type is <b>AliyunVoDEncryption</b>, only the Alibaba Cloud Player SDK can be used for playback.</para>
+            /// <para>If the encryption type is <b>AliyunVoDEncryption</b>, the media stream can be played only by using the ApsaraVideo Player SDK.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -249,7 +249,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The format of the media stream.</para>
             /// <list type="bullet">
             /// <item><description>If the media file is a video, valid values are <b>mp4</b> and <b>m3u8</b>.</description></item>
-            /// <item><description>If the media file is audio only, the value is <b>mp3</b>.</description></item>
+            /// <item><description>If the media file is an audio file, the value is <b>mp3</b>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The modification time. The time follows the format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The update time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-05-13T11:39:41.714+08:00</para>
@@ -320,11 +320,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The Narrowband HD type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: normal.</description></item>
+            /// <item><description><b>0</b>: Standard.</description></item>
             /// <item><description><b>1.0</b>: Narrowband HD 1.0.</description></item>
             /// <item><description><b>2.0</b>: Narrowband HD 2.0.</description></item>
             /// </list>
-            /// <para>This parameter takes effect only when the definition of a Narrowband HD 1.0 built-in transcoding template is configured. For more information, see <a href="https://help.aliyun.com/document_detail/52839.html">Transcoding template configuration - Definition</a>.</para>
+            /// <para>This parameter takes effect only when the definition of the built-in transcoding template for Narrowband HD 1.0 is configured. For more information, see <a href="https://help.aliyun.com/document_detail/52839.html">Transcoding template configuration - Definition</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -354,10 +354,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? Size { get; set; }
 
             /// <summary>
-            /// <para>The media stream status. Valid values:</para>
+            /// <para>The status of the media stream. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Normal</b>: normal.</description></item>
-            /// <item><description><b>Invisible</b>: invisible.</description></item>
+            /// <item><description><b>Normal</b>: Normal.</description></item>
+            /// <item><description><b>Invisible</b>: Invisible.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -368,17 +368,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The stream tag that identifies the transcoding processing type.</para>
+            /// <para>The stream tag, which is used to identify the transcoding processing type.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>&quot;{\&quot;ims.audioServiceType\&quot;: \&quot;AudioEnhancement\&quot;}&quot;</para>
+            /// <para>&quot;{&quot;ims.audioServiceType&quot;: &quot;AudioEnhancement&quot;}&quot;</para>
             /// </summary>
             [NameInMap("StreamTags")]
             [Validation(Required=false)]
             public string StreamTags { get; set; }
 
             /// <summary>
-            /// <para>The media stream type. If the media stream is a video, the value is <b>video</b>. If the media stream is audio only, the value is <b>audio</b>.</para>
+            /// <para>The type of the media stream. If the media stream is a video, the value is <b>video</b>. If the media stream is an audio file, the value is <b>audio</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>video</para>
@@ -390,12 +390,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The transcoding templatetype. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Normal: normal template.</description></item>
-            /// <item><description>AudioTranscode: audio transcoding.</description></item>
-            /// <item><description>Remux: encapsulation conversion.</description></item>
+            /// <item><description>Normal: Standard template.</description></item>
+            /// <item><description>AudioTranscode: Audio transcoding.</description></item>
+            /// <item><description>Remux: Re-encapsulation.</description></item>
             /// <item><description>NarrowBandV1: Narrowband HD 1.0.</description></item>
             /// <item><description>NarrowBandV2: Narrowband HD 2.0.</description></item>
-            /// <item><description>UHD: audio and video enhancement (ultra-high definition).</description></item>
+            /// <item><description>UHD: Audio and video enhancement (Ultra HD).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -406,7 +406,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TransTemplateType { get; set; }
 
             /// <summary>
-            /// <para>The watermark ID associated with the current media stream.</para>
+            /// <para>The ID of the watermark associated with the current media stream.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5bed88672b1e2520ead228935ed51***</para>

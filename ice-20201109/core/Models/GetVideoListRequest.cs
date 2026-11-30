@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetVideoListRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the category.</para>
+        /// <para>The category ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>781111</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? CateId { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. The end time must be later than the start time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The end time for the creation time filter. The end time must be later than the start time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-01-11T12:59:00Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: 1.</para>
+        /// <para>The current page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Maximum value: 50.</para>
+        /// <para>The number of entries to return on each page. Default value: 10. Maximum value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -50,12 +50,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The sorting method of the results. Valid values:</para>
+        /// <para>The sorting method for query results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>CreationTime:Desc (default): sorts results in reverse chronological order.</para>
-        /// </description></item>
-        /// <item><description><para>CreationTime:Asc: sorts results in chronological order.</para>
-        /// </description></item>
+        /// <item><description>CreationTime:Desc: Sorts query results by creation time in descending order. This is the default value.</description></item>
+        /// <item><description>CreationTime:Asc: Sorts query results by creation time in ascending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The start time for the creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-01-11T12:00:00Z</para>
@@ -76,32 +74,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The status of the video. You can specify multiple video statuses and separate them with commas (,).</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>PrepareFail: The file is abnormal.</para>
-        /// </description></item>
-        /// <item><description><para>UploadFail: The video failed to be uploaded.</para>
-        /// </description></item>
-        /// <item><description><para>UploadSucc: The video is uploaded.</para>
-        /// </description></item>
-        /// <item><description><para>Transcoding: The video is being transcoded.</para>
-        /// </description></item>
-        /// <item><description><para>TranscodeFail: The video failed to be transcoded.</para>
-        /// </description></item>
-        /// <item><description><para>ProduceFail: The video failed to be produced.</para>
-        /// </description></item>
-        /// <item><description><para>Normal: The video is normal.</para>
-        /// </description></item>
-        /// <item><description><para>Uploading: The video is being uploaded.</para>
-        /// </description></item>
-        /// <item><description><para>Preparing: The file is being generated.</para>
-        /// </description></item>
-        /// <item><description><para>Blocked: The video is blocked.</para>
-        /// </description></item>
-        /// <item><description><para>checking: The video is being reviewed.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The video status. You can specify multiple statuses separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Uploading,Normal</para>

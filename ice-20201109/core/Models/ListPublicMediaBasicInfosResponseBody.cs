@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListPublicMediaBasicInfosResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries returned.</para>
+        /// <para>The maximum number of records returned for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The media assets that meet the specified conditions.</para>
+        /// <para>The collection of matching media assets.</para>
         /// </summary>
         [NameInMap("MediaInfos")]
         [Validation(Required=false)]
         public List<ListPublicMediaBasicInfosResponseBodyMediaInfos> MediaInfos { get; set; }
         public class ListPublicMediaBasicInfosResponseBodyMediaInfos : TeaModel {
             /// <summary>
-            /// <para>The file information of the media asset.</para>
+            /// <para>The file information.</para>
             /// </summary>
             [NameInMap("FileInfoList")]
             [Validation(Required=false)]
             public List<ListPublicMediaBasicInfosResponseBodyMediaInfosFileInfoList> FileInfoList { get; set; }
             public class ListPublicMediaBasicInfosResponseBodyMediaInfosFileInfoList : TeaModel {
                 /// <summary>
-                /// <para>The basic information of the file, such as the duration and size.</para>
+                /// <para>The basic file information, including duration and size.</para>
                 /// </summary>
                 [NameInMap("FileBasicInfo")]
                 [Validation(Required=false)]
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string FileName { get; set; }
 
                     /// <summary>
-                    /// <para>The file size. Unit: bytes.</para>
+                    /// <para>The file size in bytes.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>338990717</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string FileType { get; set; }
 
                     /// <summary>
-                    /// <para>The Object Storage Service (OSS) URL of the file.</para>
+                    /// <para>The OSS URL of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4?Expires=">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4?Expires=</a><ExpireTime>&amp;OSSAccessKeyId=<OSSAccessKeyId>&amp;Signature=<Signature>&amp;security-token=<SecurityToken></para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Height { get; set; }
 
                     /// <summary>
-                    /// <para>The region in which the file resides.</para>
+                    /// <para>The storage region of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-shanghai</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The basic information of the media asset.</para>
+            /// <para>The basic media asset information.</para>
             /// </summary>
             [NameInMap("MediaBasicInfo")]
             [Validation(Required=false)]
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string BusinessType { get; set; }
 
                 /// <summary>
-                /// <para>The category of the media asset.</para>
+                /// <para>The category.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>video</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Category { get; set; }
 
                 /// <summary>
-                /// <para>The thumbnail URL of the media asset.</para>
+                /// <para>The URL of the cover image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=</a><ExpireTime>&amp;OSSAccessKeyId=<OSSAccessKeyId>&amp;Signature=<Signature>&amp;security-token=<SecurityToken></para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string CoverURL { get; set; }
 
                 /// <summary>
-                /// <para>The time when the media asset was created.</para>
+                /// <para>The time when the media asset was created. The time follows the ISO 8601 standard and is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-01-08T16:52:04Z</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The time when the media asset was deleted.</para>
+                /// <para>The time when the media asset was deleted. The time follows the ISO 8601 standard and is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-01-08T16:52:04Z</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string DeletedTime { get; set; }
 
                 /// <summary>
-                /// <para>The description of the media asset.</para>
+                /// <para>The description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>description</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The URL of the media asset in another service.</para>
+                /// <para>The URL of the media asset to be registered in the corresponding system.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4">https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4</a></para>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string InputURL { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the media asset.</para>
+                /// <para>The media asset ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>019b82e24b37a1c2958dec38</b></b></para>
@@ -242,7 +242,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string MediaId { get; set; }
 
                 /// <summary>
-                /// <para>The tags of the media asset.</para>
+                /// <para>The tags.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sticker-daily</para>
@@ -252,7 +252,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string MediaTags { get; set; }
 
                 /// <summary>
-                /// <para>The type of the media asset.</para>
+                /// <para>The media type of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>video</para>
@@ -262,7 +262,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string MediaType { get; set; }
 
                 /// <summary>
-                /// <para>The time when the media asset was last modified.</para>
+                /// <para>The time when the media asset was modified. The time follows the ISO 8601 standard and is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-01-08T16:52:04Z</para>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string ModifiedTime { get; set; }
 
                 /// <summary>
-                /// <para>The snapshots of the media asset.</para>
+                /// <para>The snapshots.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>null</para>
@@ -282,7 +282,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Snapshots { get; set; }
 
                 /// <summary>
-                /// <para>The source of the media asset.</para>
+                /// <para>The source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss</para>
@@ -292,7 +292,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>The status of the media asset.</para>
+                /// <para>The status of the resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Normal</para>
@@ -302,17 +302,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The title of the media asset.</para>
+                /// <para>The title.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>My video title</para>
+                /// <para>Sample title</para>
                 /// </summary>
                 [NameInMap("Title")]
                 [Validation(Required=false)]
                 public string Title { get; set; }
 
                 /// <summary>
-                /// <para>The transcoding status of the media asset.</para>
+                /// <para>The transcoding status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Init</para>
@@ -334,7 +334,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The ID of the media asset.</para>
+            /// <para>The media asset ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>019b82e24b37a1c2958dec38</b></b></para>
@@ -346,7 +346,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.</para>
+        /// <para>The token that indicates the position from which the next query starts. An empty value indicates that all data has been read.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8EqYpQbZ6Eh7+Zz8DxVYoQ==</para>
@@ -366,7 +366,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of media assets that meet the specified conditions.</para>
+        /// <para>The total number of matching media assets.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

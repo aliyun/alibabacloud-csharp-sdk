@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListSearchLibResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code.</para>
+        /// <para>The return code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Search library information.</para>
+        /// <para>The list of search library information.</para>
         /// </summary>
         [NameInMap("SearchLibInfoList")]
         [Validation(Required=false)]
@@ -44,14 +44,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<ListSearchLibResponseBodySearchLibInfoListIndexInfo> IndexInfo { get; set; }
             public class ListSearchLibResponseBodySearchLibInfoListIndexInfo : TeaModel {
                 /// <summary>
-                /// <para>The readiness status of the index. Valid values:</para>
+                /// <para>The index readiness status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>Initializing: The index is being initialized.</para>
-                /// </description></item>
-                /// <item><description><para>Normal: The index is ready.</para>
-                /// </description></item>
-                /// <item><description><para>Fail: The index failed to be created.</para>
-                /// </description></item>
+                /// <item><description>Initializing: Active.</description></item>
+                /// <item><description>Normal: Inactive.</description></item>
+                /// <item><description>Fail: Failed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -62,13 +59,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string IndexReadiness { get; set; }
 
                 /// <summary>
-                /// <para>The index status.</para>
-                /// <para>Default value: Active. Valid values:</para>
+                /// <para>The index status. Default value: Active. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>Active: The index is active.</para>
-                /// </description></item>
-                /// <item><description><para>Deactive: The index is inactive.</para>
-                /// </description></item>
+                /// <item><description>Active: Active.</description></item>
+                /// <item><description>Deactive: Inactive.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -81,12 +75,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The index type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>mm: Large language model (LLM).</para>
-                /// </description></item>
-                /// <item><description><para>face: Face recognition.</para>
-                /// </description></item>
-                /// <item><description><para>aiLabel: Smart tagging.</para>
-                /// </description></item>
+                /// <item><description>mm: Large model.</description></item>
+                /// <item><description>face: Face.</description></item>
+                /// <item><description>aiLabel: Intelligent tag.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -109,7 +100,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string SearchLibConfig { get; set; }
 
             /// <summary>
-            /// <para>The search library.</para>
+            /// <para>The search library name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>faceSearchLib</para>
@@ -119,7 +110,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string SearchLibName { get; set; }
 
             /// <summary>
-            /// <para>The status of the search library.</para>
+            /// <para>The status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>normal: Normal.</description></item>
+            /// <item><description>deleting: Deleting.</description></item>
+            /// <item><description>deleteFail: Deletion failed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>normal</para>
@@ -131,7 +127,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -141,7 +137,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries.</para>
+        /// <para>The total count.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>

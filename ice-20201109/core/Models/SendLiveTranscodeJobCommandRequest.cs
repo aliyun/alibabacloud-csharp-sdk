@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SendLiveTranscodeJobCommandRequest : TeaModel {
         /// <summary>
-        /// <para>The operation command. Only the stop command is supported. This command is used to stop a transcoding job.</para>
+        /// <para>The operation instruction. Currently, only stop is supported, which is used to shut down a video transcoding task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Command { get; set; }
 
         /// <summary>
-        /// <para>The ID of the transcoding job.</para>
+        /// <para>The video transcoding task ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

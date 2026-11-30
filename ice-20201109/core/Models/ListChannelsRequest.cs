@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListChannelsRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the channel.</para>
+        /// <para>The channel name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MyChannel</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelName { get; set; }
 
         /// <summary>
-        /// <para>The tier of the channel. Valid values: basic and standard.</para>
+        /// <para>The channel tier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>basic</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelTier { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: 1.</para>
+        /// <para>The current page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 100. Default value: 10.</para>
+        /// <para>The number of entries per page. Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The playback mode. Valid values: loop and linear.</para>
+        /// <para>The playback mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>loop</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string PlaybackMode { get; set; }
 
         /// <summary>
-        /// <para>The sorting order by creation time. Valid values: asc and desc.</para>
+        /// <para>Sorts the results by creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The sorting order by modification time. Valid values: asc and desc.</para>
+        /// <para>Sorts the results by modification time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortByModifiedTime { get; set; }
 
         /// <summary>
-        /// <para>The channel status. A value of 0 specifies stopped. A value of 1 specifies started.</para>
+        /// <para>The channel state. Valid values: 0: Stopped. 1: Started.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

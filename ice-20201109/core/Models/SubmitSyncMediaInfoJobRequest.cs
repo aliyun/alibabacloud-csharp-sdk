@@ -18,15 +18,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitSyncMediaInfoJobRequestInput Input { get; set; }
         public class SubmitSyncMediaInfoJobRequestInput : TeaModel {
             /// <summary>
-            /// <para>The media object.</para>
+            /// <para>The media value.</para>
             /// <list type="bullet">
-            /// <item><description>If Type is set to OSS, set this parameter to the URL of an OSS object. Both the OSS and HTTP protocols are supported.</description></item>
-            /// </list>
+            /// <item><description><para>If Type is set to OSS, the value is a URL. Both OSS and HTTP protocols are supported.</para>
             /// <remarks>
-            /// <para>Before you use the OSS bucket in the URL, you must add the bucket on the <a href="https://help.aliyun.com/document_detail/609918.html">Storage Management</a> page of the Intelligent Media Services (IMS) console.</para>
+            /// <para>The OSS bucket in the URL must be added to <a href="https://help.aliyun.com/document_detail/609918.html">Storage Management</a> in IMS before use.</para>
             /// </remarks>
-            /// <list type="bullet">
-            /// <item><description>If Type is set to Media, set this parameter to the ID of a media asset.</description></item>
+            /// </description></item>
+            /// <item><description><para>If Type is set to Media, the value is a media asset ID.</para>
+            /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -38,12 +38,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Media { get; set; }
 
             /// <summary>
-            /// <para>The type of the media object.</para>
+            /// <para>The media object type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>OSS: an Object Storage Service (OSS) object.</para>
-            /// </description></item>
-            /// <item><description><para>Media: a media asset.</para>
-            /// </description></item>
+            /// <item><description>OSS: OSS file.</description></item>
+            /// <item><description>Media: media asset ID.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -57,7 +55,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The job name.</para>
+        /// <para>The name of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>job-name</para>
@@ -74,7 +72,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitSyncMediaInfoJobRequestScheduleConfig ScheduleConfig { get; set; }
         public class SubmitSyncMediaInfoJobRequestScheduleConfig : TeaModel {
             /// <summary>
-            /// <para>The ID of the MPS queue to which the job was submitted.</para>
+            /// <para>The ID of the pipeline.</para>
             /// 
             /// <b>Example:</b>
             /// <para>e37ebee5d98b4781897f6086e89f9c56</para>
@@ -84,7 +82,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The priority of the job. Valid values: 1 to 10. The greater the value, the higher the priority.</para>
+            /// <para>The priority of the job. A larger value indicates a higher priority. Valid values: 1 to 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>

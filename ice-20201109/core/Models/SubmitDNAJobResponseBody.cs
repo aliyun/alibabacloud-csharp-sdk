@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitDNAJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the DNA job. Save this ID for subsequent API calls.</para>
+        /// <para>The ID of the video DNA job. Save this ID for subsequent calls to other related operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>88c6ca184c0e47098a5b665e2****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25818875-5F78-4A13-BEF6-D7393642CA58</para>

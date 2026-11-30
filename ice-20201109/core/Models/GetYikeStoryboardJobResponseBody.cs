@@ -120,8 +120,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
             /// <summary>
             /// <para>The job title.</para>
-            /// <para>\- Maximum length: 128 bytes.</para>
-            /// <para>\- UTF-8 encoded.</para>
+            /// <para>- Maximum length: 128 bytes.</para>
+            /// <para>- UTF-8 encoded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-title</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The list of exception storyboard IDs.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;st_2053348871\&quot;]</para>
+            /// <para>[&quot;st_2053348871&quot;]</para>
             /// </summary>
             [NameInMap("ExceptionStoryboardIds")]
             [Validation(Required=false)]
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The list of failed shots.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;errorCode\&quot;:\&quot;NoMediaData\&quot;,\&quot;storyboardId\&quot;:\&quot;st_2118280473\&quot;,\&quot;shotId\&quot;:\&quot;54\&quot;}]</para>
+            /// <para>[{&quot;errorCode&quot;:&quot;NoMediaData&quot;,&quot;storyboardId&quot;:&quot;st_2118280473&quot;,&quot;shotId&quot;:&quot;54&quot;}]</para>
             /// </summary>
             [NameInMap("FailureShotList")]
             [Validation(Required=false)]
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The detailed storyboard information for the storyboard generation task.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;storyboardId\&quot;:\&quot;st_1541525214\&quot;,\&quot;title\&quot;:\&quot;test_1\&quot;,\&quot;status\&quot;:\&quot;Produced\&quot;,\&quot;subStatus\&quot;:\&quot;ProduceSucc\&quot;},{\&quot;storyboardId\&quot;:\&quot;st_1633435355\&quot;,\&quot;title\&quot;:\&quot;test_2\&quot;,\&quot;status\&quot;:\&quot;Produced\&quot;,\&quot;subStatus\&quot;:\&quot;ProduceSucc\&quot;}]</para>
+            /// <para>[{&quot;storyboardId&quot;:&quot;st_1541525214&quot;,&quot;title&quot;:&quot;test_1&quot;,&quot;status&quot;:&quot;Produced&quot;,&quot;subStatus&quot;:&quot;ProduceSucc&quot;},{&quot;storyboardId&quot;:&quot;st_1633435355&quot;,&quot;title&quot;:&quot;test_2&quot;,&quot;status&quot;:&quot;Produced&quot;,&quot;subStatus&quot;:&quot;ProduceSucc&quot;}]</para>
             /// </summary>
             [NameInMap("StoryboardInfoList")]
             [Validation(Required=false)]
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The list of successful storyboards.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;st_2118280473\&quot;]</para>
+            /// <para>[&quot;st_2118280473&quot;]</para>
             /// </summary>
             [NameInMap("SuccessStoryboardList")]
             [Validation(Required=false)]

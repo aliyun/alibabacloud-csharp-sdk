@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListHotwordLibrariesRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range to query.</para>
+        /// <para>The end time for filtering. The time is in ISO 8601 format and uses UTC time (ending with Z).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-12-26T04:11:10Z</para>
@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return.</para>
-        /// <para>Default value: 10. Valid values: 1 to 100.</para>
+        /// <para>The maximum number of records returned for the current request.</para>
+        /// <para>Maximum value: 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results.</para>
+        /// <para>The position from which to start reading.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>73f33c91-d59383e8280b</b></b></para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Valid values: 1 to 100.</para>
+        /// <para>The number of entries per page. Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The sorting order. By default, the query results are sorted by creation time in descending order.</para>
+        /// <para>The sorting parameter. By default, the results are sorted in descending order of creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CreationTime:Desc</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query.</para>
+        /// <para>The start time for filtering. The time is in ISO 8601 format and uses UTC time (ending with Z).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-12-26T04:11:10Z</para>
@@ -91,14 +91,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The usage scenario of the hotword library. Valid values:</para>
+        /// <para>The scenarios of the hotword library. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ASR: Automatic Speech Recognition</para>
-        /// </description></item>
-        /// <item><description><para>StructuredMediaAssets: structured media analysis</para>
-        /// </description></item>
-        /// <item><description><para>VideoTranslation: Video translation. This field cannot be modified after the hotword library is created.</para>
-        /// </description></item>
+        /// <item><description>ASR: ASR intelligent text recognition.</description></item>
+        /// <item><description>StructuredMediaAssets: Structured media assets.</description></item>
+        /// <item><description>VideoTranslation: Video translation.
+        /// Once a hotword library is created, this field cannot be modified.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

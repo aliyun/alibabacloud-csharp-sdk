@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateHotwordLibraryRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the hotword library. It can be up to 200 characters in length.</para>
+        /// <para>The description of the hotword library. The maximum length is 200 characters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Lexicon containing celebrity names</para>
+        /// <para>A lexicon of celebrity names</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The hotword list. You can add up to 300 hotword entries to a single library.</para>
+        /// <para>The list of hotwords. The maximum number of hotwords is 300.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Hotwords")]
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<Hotword> Hotwords { get; set; }
 
         /// <summary>
-        /// <para>The name of the hotword library. It can be up to 100 characters in length.</para>
+        /// <para>The name of the hotword library. The maximum length is 100 characters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -39,10 +39,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The usage scenario of the hotword library. Valid values:</para>
-        /// <para>· ASR: Automatic Speech Recognition</para>
-        /// <para>· StructuredMediaAssets: structured media analysis</para>
-        /// <para>· VideoTranslation: Video translation.</para>
+        /// <para>The scenarios of the hotword library. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para>ASR: ASR intelligent text recognition.</para>
+        /// </description></item>
+        /// <item><description><para>StructuredMediaAssets: structured media assets.</para>
+        /// </description></item>
+        /// <item><description><para>VideoTranslation: video translation.</para>
+        /// </description></item>
+        /// </list>
         /// <para>This field cannot be modified after the hotword library is created.</para>
         /// <para>This parameter is required.</para>
         /// 

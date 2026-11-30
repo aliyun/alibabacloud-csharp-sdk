@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The template configuration.</para>
         /// <remarks>
-        /// <para>The pass parameter requirements vary based on the templatetype (Type). When Type is set to normal, at least one of the width and height parameters must be specified, and the frame rate and bitrate parameters are required. For other template types, specify the parameters based on your requirements.</para>
+        /// <para>The parameter requirements vary based on the template type (Type). If the Type parameter is set to normal, you must specify at least one of the width and height parameters, and the frame rate and bitrate parameters are required. For other template types, specify parameters as needed.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("TemplateConfig")]
@@ -33,10 +33,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The template type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>normal: standard.</description></item>
-        /// <item><description>narrow-band: narrowband HD.</description></item>
-        /// <item><description>audio-only: audio only.</description></item>
-        /// <item><description>origin: original quality.</description></item>
+        /// <item><description>normal: Normal template.</description></item>
+        /// <item><description>narrow-band: Narrowband HD template.</description></item>
+        /// <item><description>audio-only: Audio-only template.</description></item>
+        /// <item><description>origin: Original quality template.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

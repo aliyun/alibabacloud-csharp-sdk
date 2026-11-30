@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The call description.</para>
+        /// <para>The description of the API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11AA9E73-FBA0-58DC-97BA-D606D847BCB6</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned error code. A value of 0 indicates that the call is successful.</para>
+        /// <para>The returned error code. A value of 0 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

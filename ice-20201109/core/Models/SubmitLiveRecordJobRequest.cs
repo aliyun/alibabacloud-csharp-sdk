@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string NotifyUrl { get; set; }
 
         /// <summary>
-        /// <para>The recording storage address.</para>
+        /// <para>The storage URL for the recording.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("RecordOutput")]
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Bucket { get; set; }
 
             /// <summary>
-            /// <para>The storage service endpoint.</para>
+            /// <para>The endpoint of the storage service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss-cn-hangzhou.aliyuncs.com</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Endpoint { get; set; }
 
             /// <summary>
-            /// <para>The type of the storage address.</para>
+            /// <para>The type of the storage URL.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The live stream address.</para>
+        /// <para>The live stream URL.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("StreamInput")]
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitLiveRecordJobRequestStreamInput StreamInput { get; set; }
         public class SubmitLiveRecordJobRequestStreamInput : TeaModel {
             /// <summary>
-            /// <para>The type of the live stream address. Currently, only rtmp is supported.</para>
+            /// <para>The type of the live stream URL. Valid value: rtmp.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The live stream address.</para>
+            /// <para>The live stream URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rtmp://example.com/live/stream1</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The recording template ID.</para>
+        /// <para>The ID of the recording template.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

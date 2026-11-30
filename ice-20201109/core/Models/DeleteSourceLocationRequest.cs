@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DeleteSourceLocationRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to use delete markers.</para>
+        /// <para>The soft delete flag.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

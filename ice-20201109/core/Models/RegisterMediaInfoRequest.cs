@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <list type="bullet">
         /// <item><description>VOD media asset:</description></item>
         /// </list>
-        /// <para>vod://\<em>\</em>\<em>20b48fb04483915d4f2cd8ac</em>***</para>
+        /// <para>vod://***20b48fb04483915d4f2cd8ac****</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QuerySmarttagJobRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the smart tagging job. You can obtain this ID from the response to the <a href="https://help.aliyun.com/document_detail/478786.html">SubmitSmarttagJob</a> call.</para>
+        /// <para>The ID of the smart tag job to query. You can obtain the ID from the response parameters of the <a href="https://help.aliyun.com/document_detail/478786.html">SubmitSmarttagJob</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,11 +21,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>Additional request parameters, formatted as a JSON string. For example: <c>{&quot;labelResultType&quot;:&quot;auto&quot;}</c>. The <c>labelResultType</c> parameter supports the following values:</para>
+        /// <para>The additional request parameters, represented as a JSON string. Example: {&quot;labelResultType&quot;:&quot;auto&quot;}. The labelResultType parameter is of the String type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>auto</c>: machine-generated tagging results</para>
+        /// <item><description><para>auto: machine tagging results.</para>
         /// </description></item>
-        /// <item><description><para><c>hmi</c>: human-in-the-loop tagging results</para>
+        /// <item><description><para>hmi: human-machine collaboration results.</para>
         /// </description></item>
         /// </list>
         /// 

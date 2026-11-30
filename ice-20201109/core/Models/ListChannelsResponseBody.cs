@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListChannelsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The channels.</para>
+        /// <para>The channel list.</para>
         /// </summary>
         [NameInMap("ChannelList")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para><b>Request ID</b></para>
+        /// <para><b>The request ID.</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx-xxxx-xxxxx-xxxx</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of channels returned.</para>
+        /// <para>The total number of channels.</para>
         /// 
         /// <b>Example:</b>
         /// <para>180</para>

@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetCustomizedVoiceJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned if the request was successful.</para>
+        /// <para>The data returned when the call is successful.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetCustomizedVoiceJobResponseBodyData Data { get; set; }
         public class GetCustomizedVoiceJobResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The information about the human voice cloning job.</para>
+            /// <para>The voice cloning task.</para>
             /// </summary>
             [NameInMap("CustomizedVoiceJob")]
             [Validation(Required=false)]
             public GetCustomizedVoiceJobResponseBodyDataCustomizedVoiceJob CustomizedVoiceJob { get; set; }
             public class GetCustomizedVoiceJobResponseBodyDataCustomizedVoiceJob : TeaModel {
                 /// <summary>
-                /// <para>The time when the job was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+                /// <para>The creation time in UTC format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-06-07T02:27:08Z</para>
@@ -36,10 +36,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The gender. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>female</para>
-                /// </description></item>
-                /// <item><description><para>male</para>
-                /// </description></item>
+                /// <item><description>female: Female.</description></item>
+                /// <item><description>male: Male.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -50,7 +48,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Gender { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the human voice cloning job.</para>
+                /// <para>The ID of the voice cloning task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>571c704445f9a0ee011406c2</b></b></para>
@@ -60,7 +58,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string JobId { get; set; }
 
                 /// <summary>
-                /// <para>The status description.</para>
+                /// <para>The additional description of the status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Training failed</para>
@@ -72,12 +70,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The scenario. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>story</para>
-                /// </description></item>
-                /// <item><description><para>interaction</para>
-                /// </description></item>
-                /// <item><description><para>navigation</para>
-                /// </description></item>
+                /// <item><description>story: Story.</description></item>
+                /// <item><description>interaction: Interaction.</description></item>
+                /// <item><description>navigation: Navigation.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -88,20 +83,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Scenario { get; set; }
 
                 /// <summary>
-                /// <para>The job state. Valid values:</para>
+                /// <para>The task status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>Initialization</para>
-                /// </description></item>
-                /// <item><description><para>AudioDetecting</para>
-                /// </description></item>
-                /// <item><description><para>PreTraining</para>
-                /// </description></item>
-                /// <item><description><para>Training</para>
-                /// </description></item>
-                /// <item><description><para>Success</para>
-                /// </description></item>
-                /// <item><description><para>Fail</para>
-                /// </description></item>
+                /// <item><description>Initialization: Initialized.</description></item>
+                /// <item><description>AudioDetecting: Audio detection is in progress.</description></item>
+                /// <item><description>PreTraining: Submitted for training and pending.</description></item>
+                /// <item><description>Training: Training is in progress.</description></item>
+                /// <item><description>Success: Training succeeded.</description></item>
+                /// <item><description>Fail: Training failed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -112,12 +101,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The type of the human voice cloning job. Valid values:</para>
+                /// <para>The type of the voice cloning task. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>Basic</para>
-                /// </description></item>
-                /// <item><description><para>Standard</para>
-                /// </description></item>
+                /// <item><description>Basic: Basic edition.</description></item>
+                /// <item><description>Standard: Standard edition.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -131,7 +118,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The voice description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>这是一个专属人声</para>
+                /// <para>This is an exclusive human voice</para>
                 /// </summary>
                 [NameInMap("VoiceDesc")]
                 [Validation(Required=false)]
@@ -151,7 +138,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The voice name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Basic</para>
+                /// <para>The voice name.</para>
                 /// </summary>
                 [NameInMap("VoiceName")]
                 [Validation(Required=false)]
@@ -172,12 +159,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true: The call is successful.</description></item>
+        /// <item><description>false: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

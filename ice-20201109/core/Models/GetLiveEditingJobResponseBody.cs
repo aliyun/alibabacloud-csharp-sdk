@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The clips.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;StartTime\&quot;: \&quot; 2021-06-21T08:01:00Z\&quot;,  \&quot;EndTime\&quot;: \&quot; 2021-06-21T08:03:00Z\&quot; }]</para>
+            /// <para>[{&quot;StartTime&quot;: &quot; 2021-06-21T08:01:00Z&quot;,  &quot;EndTime&quot;: &quot; 2021-06-21T08:03:00Z&quot; }]</para>
             /// </summary>
             [NameInMap("Clips")]
             [Validation(Required=false)]
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string MediaURL { get; set; }
 
                 /// <summary>
-                /// <para>If OutputMediaTarget is set to vod-media, this parameter indicates the storage location of the media asset in ApsaraVideo VOD. The storage location is the path of the file in ApsaraVideo VOD, excluding the prefix http\://. Example: outin-xxxxxx.oss-cn-shanghai.aliyuncs.com.</para>
+                /// <para>If OutputMediaTarget is set to vod-media, this parameter indicates the storage location of the media asset in ApsaraVideo VOD. The storage location is the path of the file in ApsaraVideo VOD, excluding the prefix http://. Example: outin-xxxxxx.oss-cn-shanghai.aliyuncs.com.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>outin-xxxxxx.oss-cn-shanghai.aliyuncs.com</para>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The user-defined data.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;key&quot;: &quot;value\&quot;}</para>
+            /// <para>{&quot;key&quot;: &quot;value&quot;}</para>
             /// </summary>
             [NameInMap("UserData")]
             [Validation(Required=false)]

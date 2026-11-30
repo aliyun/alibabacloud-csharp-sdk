@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListEditingProjectsRequest : TeaModel {
         /// <summary>
-        /// <para>The method for creating the online editing project. Valid values:</para>
-        /// <para>\- OpenAPI</para>
-        /// <para>\- AliyunConsole</para>
-        /// <para>\- WebSDK</para>
+        /// <para>The creation source. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>OpenAPI</description></item>
+        /// <item><description>AliyunConsole</description></item>
+        /// <item><description>WebSDK</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>OpenAPI</para>
@@ -23,7 +25,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CreateSource { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The end time of the creation time range. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-02-02T23:59:59Z</para>
@@ -33,7 +35,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. You can search by job ID.</para>
+        /// <para>The search keyword. You can search for projects by task ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>6f36bc45d09a9d5cde49</b></b></b></para>
@@ -43,7 +45,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. A maximum of 100 entries can be returned on each page.</para>
+        /// <para>The number of entries per page. Maximum value: 100.</para>
         /// <para>Default value: 10.</para>
         /// 
         /// <b>Example:</b>
@@ -54,7 +56,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results.</para>
+        /// <para>The pagination token for the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8EqYpQbZ6Eh7+Zz8DxVYoQ==</para>
@@ -66,10 +68,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The type of the editing project. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>EditingProject: a regular editing project.</para>
-        /// </description></item>
-        /// <item><description><para>LiveEditingProject: a live stream editing project.</para>
-        /// </description></item>
+        /// <item><description>EditingProject: regular editing project.</description></item>
+        /// <item><description>LiveEditingProject: live editing project.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -80,12 +80,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ProjectType { get; set; }
 
         /// <summary>
-        /// <para>The order of sorting of the results. Valid values:</para>
+        /// <para>The sorting method of the query results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>CreationTime:Desc (default): sorts the results in reverse chronological order.</para>
-        /// </description></item>
-        /// <item><description><para>CreationTime:Asc: sorts the results in chronological order.</para>
-        /// </description></item>
+        /// <item><description>CreationTime:Desc: sorts the results in descending order of creation time. This is the default value.</description></item>
+        /// <item><description>CreationTime:Asc: sorts the results in ascending order of creation time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -96,7 +94,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The start time of the creation time range. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-12-21T08:00:01Z</para>
@@ -106,7 +104,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The status of the online editing project. By default, online editing projects in all states are queried.</para>
+        /// <para>The status of the cloud editing project. By default, all cloud editing projects are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Produced</para>
@@ -116,20 +114,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The template type. This parameter is required if you create a template-based online editing project. Default value: Timeline.</para>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// <item><description></description></item>
-        /// </list>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>Timeline: a regular template.</para>
-        /// </description></item>
-        /// <item><description><para>VETemplate: an advanced template.</para>
-        /// </description></item>
-        /// <item><description><para>None: general editing.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The templatetype. This parameter is required when you create a template-based cloud editing project. Default value: Timeline.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetLiveRecordJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the recording job.</para>
+        /// <para>The recording job.</para>
         /// </summary>
         [NameInMap("RecordJob")]
         [Validation(Required=false)]
         public GetLiveRecordJobResponseBodyRecordJob RecordJob { get; set; }
         public class GetLiveRecordJobResponseBodyRecordJob : TeaModel {
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The creation time. The time is in the ISO 8601 format and in UTC (ending with Z).</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The name of the recording job.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Live event recording task 1</para>
+            /// <para>Live Event Recording Task 1</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string NotifyUrl { get; set; }
 
             /// <summary>
-            /// <para>The storage address of the recording.</para>
+            /// <para>The recording storage URL.</para>
             /// </summary>
             [NameInMap("RecordOutput")]
             [Validation(Required=false)]
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Bucket { get; set; }
 
                 /// <summary>
-                /// <para>The endpoint of the storage service.</para>
+                /// <para>The storage service endpoint.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss-cn-shanghai.aliyuncs.com</para>
@@ -85,14 +85,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Endpoint { get; set; }
 
                 /// <summary>
-                /// <para>The type of the storage address.</para>
-                /// <para>Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><para>vod</para>
-                /// </description></item>
-                /// <item><description><para>oss</para>
-                /// </description></item>
-                /// </list>
+                /// <para>The storage URL type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss</para>
@@ -104,16 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The state of the recording job.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>paused: The job is paused.</para>
-            /// </description></item>
-            /// <item><description><para>initial: The job is not started.</para>
-            /// </description></item>
-            /// <item><description><para>started: The job is in progress.</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The status of the recording job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>paused</para>
@@ -123,14 +107,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The URL of the live stream.</para>
+            /// <para>The live stream URL.</para>
             /// </summary>
             [NameInMap("StreamInput")]
             [Validation(Required=false)]
             public GetLiveRecordJobResponseBodyRecordJobStreamInput StreamInput { get; set; }
             public class GetLiveRecordJobResponseBodyRecordJobStreamInput : TeaModel {
                 /// <summary>
-                /// <para>The type of the live stream. The value can only be rtmp.</para>
+                /// <para>The live stream type. Currently, only RTMP is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rtmp</para>
@@ -140,7 +124,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The URL of the live stream.</para>
+                /// <para>The live stream URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rtmp://example.com/app/stream</para>
@@ -174,7 +158,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B57A046C-CE33-5FBB-B57A-D2B89ACF6907</para>

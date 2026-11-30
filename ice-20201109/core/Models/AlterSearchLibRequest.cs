@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class AlterSearchLibRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration of the search library, in JSON string format. The fields include the following:</para>
+        /// <para>The search library configuration in JSON string format. The configuration includes the following fields:</para>
         /// <list type="bullet">
-        /// <item><description>faceGroupIds: The IDs of custom face recognition libraries. You can create these libraries by calling the CreateRecognitionLib operation. You can specify up to three library IDs, separated by commas (,).</description></item>
+        /// <item><description>faceGroupIds: the IDs of the self-registered face libraries created by calling CreateRecognitionLib. You can specify up to three self-registered face libraries, separated by commas (,).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

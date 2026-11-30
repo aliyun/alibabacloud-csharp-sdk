@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListLiveSnapshotTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The page number. The value must be greater than or equal to 1. Default value: 1.</para>
+        /// <para>The page number. Valid values: [1, n). Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 100. Default value: 10.</para>
+        /// <para>The number of items per page. Valid values: [1, 100]. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,9 +30,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. You can perform a fuzzy search by template ID or template name.</para>
+        /// <para>The search keyword. You can search by template ID or name. Fuzzy match is supported for template names.</para>
         /// <list type="bullet">
-        /// <item><description>Maximum length: 128 characters.</description></item>
+        /// <item><description>The maximum length is 128 characters.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SearchKeyWord { get; set; }
 
         /// <summary>
-        /// <para>The sorting method. By default, results are sorted by creation time in descending order.</para>
+        /// <para>The sort order. By default, the results are sorted by CreateTime in descending order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -53,12 +53,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The template IDs.</para>
+        /// <para>The template IDs used for the query.</para>
         /// <list type="bullet">
-        /// <item><description><para>This parameter does not take effect if <c>SearchKeyWord</c> is specified.</para>
-        /// </description></item>
-        /// <item><description><para>You can specify a maximum of 200 template IDs.</para>
-        /// </description></item>
+        /// <item><description>If SearchKeyWord is specified, this parameter does not take effect.</description></item>
+        /// <item><description>The maximum array length is 200.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("TemplateIds")]
@@ -66,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<string> TemplateIds { get; set; }
 
         /// <summary>
-        /// <para>The type of the template. By default, templates of all types are queried.</para>
+        /// <para>The templatetype. By default, all types are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom</para>

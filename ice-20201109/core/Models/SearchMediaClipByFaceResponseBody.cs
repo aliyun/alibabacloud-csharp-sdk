@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The collection of media asset clips that meet the requirements.</para>
+        /// <para>The collection of matched media asset clips.</para>
         /// </summary>
         [NameInMap("MediaClipList")]
         [Validation(Required=false)]
@@ -29,11 +29,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The person type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>celebrity: celebrity.</description></item>
-            /// <item><description>sensitive: sensitive person.</description></item>
-            /// <item><description>politician: political figure.</description></item>
-            /// <item><description>custom: custom person.</description></item>
-            /// <item><description>unknown: unknown person.</description></item>
+            /// <item><description>celebrity: Celebrity.</description></item>
+            /// <item><description>sensitive: Sensitive person.</description></item>
+            /// <item><description>politician: Politician.</description></item>
+            /// <item><description>custom: Custom person.</description></item>
+            /// <item><description>unknown: Unknown person.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Category { get; set; }
 
             /// <summary>
-            /// <para>The entity ID, which corresponds to the entity ID in the label analysis results.</para>
+            /// <para>The entity ID, which corresponds to the entity ID in the tag analysis result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1031025****</para>
@@ -57,21 +57,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The entity name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>John Doe</para>
+            /// <para>ZhangSan</para>
             /// </summary>
             [NameInMap("LabelName")]
             [Validation(Required=false)]
             public string LabelName { get; set; }
 
             /// <summary>
-            /// <para>The clustering information of person clips.</para>
+            /// <para>The clustering information of the person clips.</para>
             /// </summary>
             [NameInMap("OccurrencesInfos")]
             [Validation(Required=false)]
             public List<SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos> OccurrencesInfos { get; set; }
             public class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos : TeaModel {
                 /// <summary>
-                /// <para>The end time of the matched clip, in seconds. The value is of the Float type.</para>
+                /// <para>The end time of the matched clip, in seconds. The value is a floating-point number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>69.06635</para>
@@ -84,14 +84,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The facial expression.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Calm</para>
+                /// <para>peaceful</para>
                 /// </summary>
                 [NameInMap("Expression")]
                 [Validation(Required=false)]
                 public string Expression { get; set; }
 
                 /// <summary>
-                /// <para>The start time of the matched clip, in seconds. The value is of the Float type.</para>
+                /// <para>The start time of the matched clip, in seconds. The value is a floating-point number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>61.066353</para>
@@ -101,14 +101,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public float? StartTime { get; set; }
 
                 /// <summary>
-                /// <para>The detailed information of the face in the clip.</para>
+                /// <para>The specific information of the face in the clip.</para>
                 /// </summary>
                 [NameInMap("TrackData")]
                 [Validation(Required=false)]
                 public List<SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackData> TrackData { get; set; }
                 public class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackData : TeaModel {
                     /// <summary>
-                    /// <para>The face coordinate information.</para>
+                    /// <para>The coordinate information of the face.</para>
                     /// </summary>
                     [NameInMap("BoxPosition")]
                     [Validation(Required=false)]
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>The timestamp when the face appears in the media asset, in seconds. The value is of the Float type.</para>
+                    /// <para>The timestamp when the face appears in the media asset, in seconds. The value is a floating-point number.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>62.03302</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The score of the matched clip. The value is of the Float type and ranges from 0 to 1.</para>
+            /// <para>The score of the matched clip. The value is a floating-point number in the range of [0, 1].</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.99041677</para>
@@ -193,7 +193,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.</para>
+        /// <para>Indicates whether the operation is successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -203,7 +207,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of media asset clips that meet the conditions.</para>
+        /// <para>The total number of matched media asset clips.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetCustomTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The template details.</para>
+        /// <para>The template information.</para>
         /// </summary>
         [NameInMap("CustomTemplate")]
         [Validation(Required=false)]
         public GetCustomTemplateResponseBodyCustomTemplate CustomTemplate { get; set; }
         public class GetCustomTemplateResponseBodyCustomTemplate : TeaModel {
             /// <summary>
-            /// <para>The time when the template was created.</para>
+            /// <para>The time when the template was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-01-01T10:00:00Z</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Reserved for frontend display.</para>
+            /// <para>The reserved information for frontend display.</para>
             /// </summary>
             [NameInMap("FrontendHint")]
             [Validation(Required=false)]
             public GetCustomTemplateResponseBodyCustomTemplateFrontendHint FrontendHint { get; set; }
             public class GetCustomTemplateResponseBodyCustomTemplateFrontendHint : TeaModel {
                 /// <summary>
-                /// <para>Hint for transcoding templates.</para>
+                /// <para>The hint information for the transcoding template.</para>
                 /// </summary>
                 [NameInMap("TranscodeTemplateHint")]
                 [Validation(Required=false)]
@@ -42,6 +42,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public class GetCustomTemplateResponseBodyCustomTemplateFrontendHintTranscodeTemplateHint : TeaModel {
                     /// <summary>
                     /// <para>The bitrate control type.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>CFR</para>
                     /// </summary>
                     [NameInMap("BitrateControlType")]
                     [Validation(Required=false)]
@@ -52,7 +55,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the template is a default template.</para>
+            /// <para>Indicates whether the template is the default template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -62,7 +65,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? IsDefault { get; set; }
 
             /// <summary>
-            /// <para>The time when the template was last modified.</para>
+            /// <para>The time when the template was modified. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-01-01T11:00:00Z</para>
@@ -72,7 +75,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The status of the template.</para>
+            /// <para>The template status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Normal</para>
@@ -82,7 +85,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The ID of the template subtype.</para>
+            /// <para>The template subtype ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -92,7 +95,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Subtype { get; set; }
 
             /// <summary>
-            /// <para>The name of the template subtype.</para>
+            /// <para>The template subtype name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Normal</para>
@@ -102,7 +105,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string SubtypeName { get; set; }
 
             /// <summary>
-            /// <para>The template configuration, in a JSON string.</para>
+            /// <para>The template configurations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;Type&quot;:&quot;Normal&quot;,&quot;FrameType&quot;:&quot;normal&quot;,&quot;Time&quot;:0,&quot;Count&quot;:10}</para>
@@ -125,14 +128,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The template name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Test screenshot template</para>
+            /// <para>Test snapshot template</para>
             /// </summary>
             [NameInMap("TemplateName")]
             [Validation(Required=false)]
             public string TemplateName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the template type.</para>
+            /// <para>The templatetype ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -142,7 +145,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Type { get; set; }
 
             /// <summary>
-            /// <para>The name of the template type.</para>
+            /// <para>The templatetype name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SnapshotTemplate</para>

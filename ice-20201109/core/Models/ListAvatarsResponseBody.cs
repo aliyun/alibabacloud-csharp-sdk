@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAvatarsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListAvatarsResponseBodyData Data { get; set; }
         public class ListAvatarsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The queried digital humans.</para>
+            /// <para>The list of digital humans.</para>
             /// </summary>
             [NameInMap("AvatarList")]
             [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The description of the digital human.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>This is a digital human used for a specific scenario.</para>
+                /// <para>This is a digital human, intended for use in a certain scenario.</para>
                 /// </summary>
                 [NameInMap("AvatarDescription")]
                 [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The name of the digital human.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Decimal</para>
+                /// <para>The name of the digital human.</para>
                 /// </summary>
                 [NameInMap("AvatarName")]
                 [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string AvatarType { get; set; }
 
                 /// <summary>
-                /// <para>The media asset ID of the portrait image.</para>
+                /// <para>The media asset ID of the profile picture.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>571c704445f9a0ee011406c2</b></b></para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Portrait { get; set; }
 
                 /// <summary>
-                /// <para>The thumbnail URL.</para>
+                /// <para>The URL of the thumbnail.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://your-bucket.oss-cn-hangzhou.aliyuncs.com/thumbnail.png">https://your-bucket.oss-cn-hangzhou.aliyuncs.com/thumbnail.png</a></para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Thumbnail { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the digital human image supports the alpha channels.</para>
+                /// <para>Indicates whether the current digital human image supports an alpha channel.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -118,12 +118,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,15 +10,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateEditingProjectRequest : TeaModel {
         /// <summary>
-        /// <para>The business configuration of the project. This parameter can be ignored for standard editing projects.</para>
+        /// <para>The business configuration of the project. You can ignore this parameter for standard editing projects.</para>
         /// <list type="bullet">
-        /// <item><description><para>For live editing projects, OutputMediaConfig.StorageLocation is required.</para>
+        /// <item><description><para>If the project is a live streaming editing project, OutputMediaConfig.StorageLocation is required.</para>
         /// </description></item>
-        /// <item><description><para>If OutputMediaConfig.Path is not specified, the produced live clips are stored in the root path by default. </para>
+        /// <item><description><para>If OutputMediaConfig.Path is not specified, the produced live streaming clips are stored in the root directory by default. </para>
         /// </description></item>
-        /// <item><description><para>OutputMediaTarget can be set to vod-media or oss-object. Default value: oss-object.</para>
+        /// <item><description><para>OutputMediaTarget can be set to vod-media or oss-object. If not specified, the default value is oss-object.</para>
         /// </description></item>
-        /// <item><description><para>When OutputMediaTarget is set to vod-media, Path does not take effect.</para>
+        /// <item><description><para>If OutputMediaTarget is set to vod-media, the Path parameter does not take effect.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -30,17 +30,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string BusinessConfig { get; set; }
 
         /// <summary>
-        /// <para>The material parameters corresponding to the template in JSON format. If TemplateId is specified, ClipsParam must also be specified. For more information about the format, see <a href="https://help.aliyun.com/document_detail/445399.html">Create and use a standard template</a> and <a href="https://help.aliyun.com/document_detail/445389.html">Create and use an advanced template</a>.</para>
+        /// <para>The material parameters for the template in JSON format. If TemplateId is specified, ClipsParam must also be specified. For more information about the format, see <a href="https://help.aliyun.com/document_detail/445399.html">Create and use standard templates</a> and <a href="https://help.aliyun.com/document_detail/445389.html">Create and use advanced templates</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>See the template user guide.</para>
+        /// <para>See the template documentation</para>
         /// </summary>
         [NameInMap("ClipsParam")]
         [Validation(Required=false)]
         public string ClipsParam { get; set; }
 
         /// <summary>
-        /// <para>The cover URL of the cloud editing project.</para>
+        /// <para>The cover of the cloud editing project.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/example.png">https://example.com/example.png</a></para>
@@ -60,10 +60,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The materials associated with the project. Separate multiple materials with commas (,). A maximum of 10 material IDs are supported for each type.</para>
+        /// <para>The materials associated with the project. Separate multiple material IDs with commas (,). You can associate up to 10 material IDs of each type.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;video&quot;:&quot;<em><b><b>2e057304fcd9b145c5cafc</b></b></em>&quot;, &quot;image&quot;:&quot;<b><b>8021a8d493da643c8acd98</b></b>*,<em><b><b>cb6307a4edea614d8b3f3c</b></b></em>&quot;, &quot;liveStream&quot;: &quot;[{\&quot;appName\&quot;:\&quot;testrecord\&quot;,\&quot;domainName\&quot;:\&quot;test.alivecdn.com\&quot;,\&quot;liveUrl\&quot;:\&quot;rtmp://test.alivecdn.com/testrecord/teststream\&quot;,\&quot;streamName\&quot;:\&quot;teststream\&quot;}]&quot;, &quot;editingProject&quot;: &quot;<em><b><b>9b145c5cafc2e057304fcd</b></b></em>&quot;}</para>
+        /// <para>{&quot;video&quot;:&quot;<em><b><b>2e057304fcd9b145c5cafc</b></b></em>&quot;, &quot;image&quot;:&quot;<b><b>8021a8d493da643c8acd98</b></b>*,<em><b><b>cb6307a4edea614d8b3f3c</b></b></em>&quot;, &quot;liveStream&quot;: &quot;[{&quot;appName&quot;:&quot;testrecord&quot;,&quot;domainName&quot;:&quot;test.alivecdn.com&quot;,&quot;liveUrl&quot;:&quot;rtmp://test.alivecdn.com/testrecord/teststream&quot;,&quot;streamName&quot;:&quot;teststream&quot;}]&quot;, &quot;editingProject&quot;: &quot;<em><b><b>9b145c5cafc2e057304fcd</b></b></em>&quot;}</para>
         /// </summary>
         [NameInMap("MaterialMaps")]
         [Validation(Required=false)]
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <list type="bullet">
         /// <item><description><para>EditingProject: standard editing project.</para>
         /// </description></item>
-        /// <item><description><para>LiveEditingProject: live editing project.</para>
+        /// <item><description><para>LiveEditingProject: live streaming editing project.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -86,9 +86,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ProjectType { get; set; }
 
         /// <summary>
-        /// <para>The template ID, which is used to quickly build a timeline with minimal effort.</para>
+        /// <para>The template ID. You can use a template to quickly build a timeline.</para>
         /// <remarks>
-        /// <para>Notice: Either Timeline or TemplateId must be specified, but not both. If TemplateId is specified, ClipsParam must also be specified.</para>
+        /// <para>Notice: You must specify either Timeline or TemplateId, but not both. If TemplateId is specified, ClipsParam must also be specified.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -99,8 +99,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The templatetype. Specify this parameter when you create a template-based cloud editing project. Default value: Timeline.</para>
-        /// <para>Valid values:</para>
+        /// <para>The templatetype. This parameter is required when you create a cloud editing project based on a template. Default value: Timeline.
+        /// Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Timeline: standard template.</description></item>
         /// <item><description>VETemplate: advanced template.</description></item>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class BatchCreateVodPackagingAssetRequest : TeaModel {
         /// <summary>
-        /// <para>The assets that you want to ingest.</para>
+        /// <para>The list of VOD packaging asset configurations.</para>
         /// </summary>
         [NameInMap("Assets")]
         [Validation(Required=false)]
         public List<BatchCreateVodPackagingAssetRequestAssets> Assets { get; set; }
         public class BatchCreateVodPackagingAssetRequestAssets : TeaModel {
             /// <summary>
-            /// <para>The name of the asset. The name must be unique and can be up to 128 characters in length. Letters, digits, underscores (_), and hyphens (-) are supported.</para>
+            /// <para>The name of the asset. It must be unique per user and can be up to 128 characters in length. The value must match the regular expression [A-Za-z0-9_-]+.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30min_movie</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AssetName { get; set; }
 
             /// <summary>
-            /// <para>The content ID in the digital rights management (DRM) system. The maximum length is 256 characters. Letters, digits, underscores (_), and hyphens (-) are supported.</para>
+            /// <para>The content ID in the digital rights management (DRM) system. It can be up to 256 characters in length and must match the regular expression [A-Za-z0-9_-]+.</para>
             /// 
             /// <b>Example:</b>
             /// <para>movie</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ContentId { get; set; }
 
             /// <summary>
-            /// <para>The asset input configurations.</para>
+            /// <para>The asset input configuration.</para>
             /// </summary>
             [NameInMap("Input")]
             [Validation(Required=false)]
             public BatchCreateVodPackagingAssetRequestAssetsInput Input { get; set; }
             public class BatchCreateVodPackagingAssetRequestAssetsInput : TeaModel {
                 /// <summary>
-                /// <para>The URL of the media file. You can only specify a M3U8 file stored in Object Storage Service (OSS).</para>
+                /// <para>The input media asset. Only Object Storage Service (OSS) paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.</para>
                 /// </summary>
                 [NameInMap("Media")]
                 [Validation(Required=false)]
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The name of the packaging group.</para>
+        /// <para>The name of the VOD packaging group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vod_hls</para>

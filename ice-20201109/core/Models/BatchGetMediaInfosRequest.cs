@@ -10,9 +10,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class BatchGetMediaInfosRequest : TeaModel {
         /// <summary>
-        /// <para>The additional information about the media asset to return in the batch query. By default, only BasicInfo is returned. The additional information includes:</para>
-        /// <para>\-FileInfo</para>
-        /// <para>\-DynamicMetaData</para>
+        /// <para>The additional information about the media assets to query. By default, only BasicInfo is returned. Additional file information includes:</para>
+        /// <list type="bullet">
+        /// <item><description><para>FileInfo</para>
+        /// </description></item>
+        /// <item><description><para>DynamicMetaData</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>FileInfo,DynamicMetaData</para>
@@ -22,7 +26,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AdditionType { get; set; }
 
         /// <summary>
-        /// <para>The authentication expiration time. Unit: seconds.</para>
+        /// <para>The authentication expiration time, in seconds.</para>
         /// <list type="bullet">
         /// <item><description>Minimum value: <b>1</b>.</description></item>
         /// <item><description>Maximum value: 86400.</description></item>

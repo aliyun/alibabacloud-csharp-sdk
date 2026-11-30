@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AIAgentId { get; set; }
 
         /// <summary>
-        /// <para>The interval, in milliseconds, at which to submit captured frames to the AI agent. Valid values: 0 to 5000. Default value: 3000. If it is set to 0, all captured frames are sent to the model in a single batch request. Otherwise, frames are sent sequentially with the specified interval between each request.</para>
+        /// <para>The moderation interval, in milliseconds. Valid values: 0 to 5000. Default value: 3000. If you set this parameter to 0, all captured frame data specified in CapturePolicies is sent to the large model in the corresponding agent at a time. If you set this parameter to a non-zero value, such as 3000, all captured frame data is sent to the large model in sequence at an interval of 3,000 milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3000</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? AuditInterval { get; set; }
 
         /// <summary>
-        /// <para>Callback configurations.</para>
+        /// <para>The callback configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Url&quot;:&quot;<a href="https://yourcallback%22,%22Token%22:%22yourtoken%22%7D">https://yourcallback&quot;,&quot;Token&quot;:&quot;yourtoken&quot;}</a></para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CallbackConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>An array of frame-capturing policies. Each policy defines a set of frames to be analyzed and will generate a separate result from the model.</para>
+        /// <para>The array of moderation policies. Each policy generates a model result.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("CapturePolicies")]
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CapturePoliciesShrink { get; set; }
 
         /// <summary>
-        /// <para>The details of the input file.</para>
+        /// <para>The input file.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Input")]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputShrink { get; set; }
 
         /// <summary>
-        /// <para>The user-defined data.</para>
+        /// <para>The custom user data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Custom&quot;:&quot;hello&quot;}</para>

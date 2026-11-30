@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public GetMediaConvertJobResponseBodyJob Job { get; set; }
         public class GetMediaConvertJobResponseBodyJob : TeaModel {
             /// <summary>
-            /// <para>The idempotency parameter for the job creation request.</para>
+            /// <para>The idempotency parameter for the media transcoding job creation request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>780018cb-55ba-466d-8acc-946c0c319a0e</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ClientToken { get; set; }
 
             /// <summary>
-            /// <para>The error code if the job fails.</para>
+            /// <para>The media transcoding failure code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InvalidParameter.ResourceContentBad</para>
@@ -37,21 +37,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The job configuration.</para>
+            /// <para>The configuration of the media transcoding job.</para>
             /// </summary>
             [NameInMap("Config")]
             [Validation(Required=false)]
             public GetMediaConvertJobResponseBodyJobConfig Config { get; set; }
             public class GetMediaConvertJobResponseBodyJobConfig : TeaModel {
                 /// <summary>
-                /// <para>The job inputs.</para>
+                /// <para>The list of inputs for the media transcoding job.</para>
                 /// </summary>
                 [NameInMap("Inputs")]
                 [Validation(Required=false)]
                 public List<MediaConvertInput> Inputs { get; set; }
 
                 /// <summary>
-                /// <para>The job name.</para>
+                /// <para>The name of the job.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>job-1-20241205-102045</para>
@@ -61,14 +61,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string JobName { get; set; }
 
                 /// <summary>
-                /// <para>The job output group configurations.</para>
+                /// <para>The list of output group configurations for the media transcoding job.</para>
                 /// </summary>
                 [NameInMap("OutputGroups")]
                 [Validation(Required=false)]
                 public List<MediaConvertOutputGroup> OutputGroups { get; set; }
 
                 /// <summary>
-                /// <para>The job output configurations.</para>
+                /// <para>The list of output configurations for the media transcoding job.</para>
                 /// </summary>
                 [NameInMap("Outputs")]
                 [Validation(Required=false)]
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The time when the job was created, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
+            /// <para>The creation time of the job, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-07T13:01:07Z</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the job finished, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
+            /// <para>The completion time of the job, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-07T13:01:07Z</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The job ID. This is a 32-character string.</para>
+            /// <para>The ID of the media transcoding job, which is a 32-character string.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b><b>4579b5e748b99a27f6d6</b></b></b></para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The error message detailing the failure.</para>
+            /// <para>The detailed information about the media transcoding failure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The resource operated InputFile is bad</para>
@@ -117,21 +117,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The execution results of the outputs specified in the job configuration.</para>
+            /// <para>The list of media transcoding output result details, which correspond to the execution results of the transcoding output list in the transcoding configuration.</para>
             /// </summary>
             [NameInMap("OutputDetails")]
             [Validation(Required=false)]
             public List<MediaConvertOutputDetail> OutputDetails { get; set; }
 
             /// <summary>
-            /// <para>The execution results of the output groups specified in the job configuration.</para>
+            /// <para>The list of media transcoding output group results, which correspond to the execution results of the transcoding output group list in the transcoding configuration.</para>
             /// </summary>
             [NameInMap("OutputGroupDetails")]
             [Validation(Required=false)]
             public List<MediaConvertOutputGroupDetail> OutputGroupDetails { get; set; }
 
             /// <summary>
-            /// <para>The completion percentage.</para>
+            /// <para>The completion percentage of the job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the job creation request.</para>
+            /// <para>The request ID for creating the media transcoding job.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b><b>11-DB8D-4A9A-875B-275798</b></b></b></para>
@@ -161,18 +161,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The job state. Valid values:</para>
+            /// <para>The status of the media transcoding job. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Inited: The job is initialized.</para>
-            /// </description></item>
-            /// <item><description><para>Running: The job is in progress.</para>
-            /// </description></item>
-            /// <item><description><para>Complete: The job finished successfully.</para>
-            /// </description></item>
-            /// <item><description><para>Error: The job failed.</para>
-            /// </description></item>
-            /// <item><description><para>Cancelled: The job was cancelled.</para>
-            /// </description></item>
+            /// <item><description>Inited: Initialized.</description></item>
+            /// <item><description>Running: Running.</description></item>
+            /// <item><description>Complete: Transcoding completed.</description></item>
+            /// <item><description>Error: Transcoding error.</description></item>
+            /// <item><description>Cancelled: Canceled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

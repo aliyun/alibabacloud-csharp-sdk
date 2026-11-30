@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class StopMediaLiveChannelRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the channel.</para>
+        /// <para>The channel ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateStreamToSearchLibRequest : TeaModel {
         /// <summary>
-        /// <para>The URL of the live stream to be ingested and analyzed.</para>
+        /// <para>The URL of the live stream.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rtmp://xxx</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ClearAIAgentVoiceprintRequest : TeaModel {
         /// <summary>
-        /// <para>The registration mode. The default is <c>Explicit</c>.</para>
+        /// <para>The voiceprint registration mode. Default value: Explicit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Explicit</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RegistrationMode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the voiceprint to clear.</para>
+        /// <para>The identity identifier used to uniquely identify a voiceprint.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vp_1699123456_8527</para>

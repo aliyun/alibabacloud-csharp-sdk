@@ -12,12 +12,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The user role. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>SuperAdmin: Super Admin.</para>
-        /// </description></item>
-        /// <item><description><para>Admin: Admin.</para>
-        /// </description></item>
-        /// <item><description><para>RegularUser: Regular User.</para>
-        /// </description></item>
+        /// <item><description>SuperAdmin: Primary administrator.</description></item>
+        /// <item><description>Admin: Administrator.</description></item>
+        /// <item><description>RegularUser: Regular member.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,7 +25,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RoleName { get; set; }
 
         /// <summary>
-        /// <para>The sub-account user ID.</para>
+        /// <para>The ID of the RAM user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>id</para>

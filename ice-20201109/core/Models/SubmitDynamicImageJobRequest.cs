@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitDynamicImageJobRequest : TeaModel {
         /// <summary>
-        /// <para>The job input.</para>
+        /// <para>The task input.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Input")]
@@ -18,23 +18,23 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitDynamicImageJobRequestInput Input { get; set; }
         public class SubmitDynamicImageJobRequestInput : TeaModel {
             /// <summary>
-            /// <para>The input media resource.</para>
+            /// <para>The input media.</para>
             /// <list type="bullet">
-            /// <item><description><para>If <c>Type</c> is set to <c>OSS</c>, specify the OSS URL of the input file.</para>
+            /// <item><description><para>If Type is set to OSS, specify an OSS URL.</para>
             /// </description></item>
-            /// <item><description><para>If <c>Type</c> is set to <c>Media</c>, specify the media asset ID.</para>
+            /// <item><description><para>If Type is set to Media, specify a media asset ID.</para>
             /// </description></item>
             /// </list>
-            /// <para>An OSS URL must be in one of the following formats:</para>
+            /// <para>OSS URL format:</para>
             /// <ol>
-            /// <item><description><para><c>oss://bucket/object</c></para>
+            /// <item><description><para>oss://bucket/object</para>
             /// </description></item>
-            /// <item><description><para><c>http(s)://bucket.oss-[RegionId].aliyuncs.com/object</c></para>
+            /// <item><description><para>http(s)://bucket.oss-[RegionId].aliyuncs.com/object</para>
             /// </description></item>
             /// </ol>
-            /// <para>In these formats, <c>bucket</c> is the name of an OSS bucket in the same region as the current project, and <c>object</c> is the file path.</para>
+            /// <para>In the URL, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</para>
             /// <remarks>
-            /// <para>The specified OSS bucket must be registered in IMS <a href="https://help.aliyun.com/document_detail/609918.html">storage management</a>.</para>
+            /// <para>Before you use the OSS bucket in the URL, add it to IMS <a href="https://help.aliyun.com/document_detail/609918.html">storage management</a>.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -46,11 +46,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Media { get; set; }
 
             /// <summary>
-            /// <para>The type of the job input. Valid values:</para>
+            /// <para>The input type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>OSS</c>: An Object Storage Service (OSS) file URL.</para>
+            /// <item><description><para>OSS: an OSS file URL.</para>
             /// </description></item>
-            /// <item><description><para><c>Media</c>: A media asset ID.</para>
+            /// <item><description><para>Media: a media asset ID.</para>
             /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The job name.</para>
+        /// <para>The task name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SampleJob</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The job output.</para>
+        /// <para>The task output.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Output")]
@@ -83,16 +83,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitDynamicImageJobRequestOutput Output { get; set; }
         public class SubmitDynamicImageJobRequestOutput : TeaModel {
             /// <summary>
-            /// <para>The destination OSS URL for the output file. This parameter is required when <c>Type</c> is set to <c>OSS</c>. The URL must be in one of the following formats:</para>
+            /// <para>The output media. Both OSS URLs and media asset IDs are supported.
+            /// OSS URL format:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>oss://bucket/object</c></para>
-            /// </description></item>
-            /// <item><description><para><c>http(s)://bucket.oss-[regionId].aliyuncs.com/object</c></para>
-            /// </description></item>
+            /// <item><description>oss://bucket/object</description></item>
+            /// <item><description>http(s)://bucket.oss-[regionId].aliyuncs.com/object</description></item>
             /// </list>
-            /// <para>In these formats, <c>bucket</c> is the name of an OSS bucket in the same region as the current project, and <c>object</c> is the file path.</para>
+            /// <para>In the URL, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</para>
             /// <remarks>
-            /// <para>The specified OSS bucket must be registered in IMS <a href="https://help.aliyun.com/document_detail/609918.html">storage management</a>.</para>
+            /// <para>Before you use the OSS bucket in the URL, add it to IMS <a href="https://help.aliyun.com/document_detail/609918.html">storage management</a>.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -104,11 +103,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Media { get; set; }
 
             /// <summary>
-            /// <para>The type of the job output. Valid values:</para>
+            /// <para>The output type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>OSS</c>: The output is an OSS file.</para>
+            /// <item><description><para>OSS: an OSS file URL.</para>
             /// </description></item>
-            /// <item><description><para><c>Media</c>: The output is a new media asset.</para>
+            /// <item><description><para>Media: a media asset ID.</para>
             /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
@@ -140,7 +139,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The priority of the job. Valid range: [1, 10]. A higher value indicates a higher priority. Default value: 6.</para>
+            /// <para>The priority. Valid values: 1 to 10. Default value: 6. A larger value indicates a higher priority.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -160,7 +159,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitDynamicImageJobRequestTemplateConfig TemplateConfig { get; set; }
         public class SubmitDynamicImageJobRequestTemplateConfig : TeaModel {
             /// <summary>
-            /// <para>The overwrite parameters.</para>
+            /// <para>The override parameters.</para>
             /// </summary>
             [NameInMap("OverwriteParams")]
             [Validation(Required=false)]
@@ -169,10 +168,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The animated image format. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>gif</c></para>
-                /// </description></item>
-                /// <item><description><para><c>webp</c></para>
-                /// </description></item>
+                /// <item><description>gif</description></item>
+                /// <item><description>webp</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -183,7 +180,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Format { get; set; }
 
                 /// <summary>
-                /// <para>The frame rate. Valid range: [1, 60].</para>
+                /// <para>The frame rate. Valid values: 1 to 60.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>15</para>
@@ -193,7 +190,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? Fps { get; set; }
 
                 /// <summary>
-                /// <para>The height of the output animated image. Valid range: [128, 4096].</para>
+                /// <para>The height of the output animated image. Valid values: 128 to 4096.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>720</para>
@@ -203,16 +200,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? Height { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable adaptive orientation based on the long and short edges of the video. Valid values:</para>
+                /// <para>Specifies whether to enable auto-rotation (long-short side mode). Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>true</b>: Enables adaptive orientation.</para>
-                /// </description></item>
-                /// <item><description><para><b>false</b>: Disables adaptive orientation.</para>
-                /// </description></item>
+                /// <item><description><b>true</b>: Enables auto-rotation.</description></item>
+                /// <item><description><b>false</b>: Disables auto-rotation.</description></item>
                 /// </list>
                 /// <para>Default value: <b>true</b>.</para>
                 /// <remarks>
-                /// <para>When enabled, this mode sets the output width to the source video\&quot;s long edge and the output height to its short edge. For a portrait video, its height is treated as the long edge and its width as the short edge.</para>
+                /// <para>The width of the transcoding output corresponds to the long side of the input source (the height for portrait videos), and the height corresponds to the short side of the input source (the width for portrait videos).</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -225,9 +220,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The scan mode. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>interlaced</b>: Interlaced scanning.</para>
+                /// <item><description><para><b>interlaced</b>: interlaced scan.</para>
                 /// </description></item>
-                /// <item><description><para><b>progressive</b>: Progressive scanning. This is the default value.</para>
+                /// <item><description><para><b>progressive</b>: progressive scan. This is the default value.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -239,19 +234,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string ScanMode { get; set; }
 
                 /// <summary>
-                /// <para>Specifies the time range of the video to process for the animated image.</para>
+                /// <para>The timeline parameters.</para>
                 /// </summary>
                 [NameInMap("TimeSpan")]
                 [Validation(Required=false)]
                 public SubmitDynamicImageJobRequestTemplateConfigOverwriteParamsTimeSpan TimeSpan { get; set; }
                 public class SubmitDynamicImageJobRequestTemplateConfigOverwriteParamsTimeSpan : TeaModel {
                     /// <summary>
-                    /// <para>The duration of the video segment to be processed.</para>
+                    /// <para>The duration.</para>
                     /// <list type="bullet">
-                    /// <item><description><para>Format: <c>hh:mm:ss[.SSS]</c> or <c>sssss[.SSS]</c>.</para>
-                    /// </description></item>
-                    /// <item><description><para>Valid range: <c>[00:00:00.000,23:59:59.999]</c> or <c>[0.000,86399.999]</c>.</para>
-                    /// </description></item>
+                    /// <item><description>Format: <c>hh:mm:ss[.SSS]</c> or <c>sssss[.SSS]</c>.</description></item>
+                    /// <item><description>Valid values: <c>[00:00:00.000,23:59:59.999]</c> or <c>[0.000,86399.999]</c>.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -262,12 +255,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Duration { get; set; }
 
                     /// <summary>
-                    /// <para>The end time of the video segment to be processed. If this parameter is set, the <c>Duration</c> parameter is ignored.</para>
+                    /// <para>The tail trimming duration, which specifies the length of time to trim from the end. When this parameter is set, the Duration parameter becomes invalid.</para>
                     /// <list type="bullet">
-                    /// <item><description><para>Format: <c>hh:mm:ss[.SSS]</c> or <c>sssss[.SSS]</c>.</para>
-                    /// </description></item>
-                    /// <item><description><para>Valid range: <c>[00:00:00.000,23:59:59.999]</c> or <c>[0.000,86399.999]</c>.</para>
-                    /// </description></item>
+                    /// <item><description>Format: <c>hh:mm:ss[.SSS]</c> or <c>sssss[.SSS]</c>.</description></item>
+                    /// <item><description>Valid values: <c>[00:00:00.000,23:59:59.999]</c> or <c>[0.000,86399.999]</c>.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -278,12 +269,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string End { get; set; }
 
                     /// <summary>
-                    /// <para>The start time of the video segment to be processed.</para>
+                    /// <para>The start time.  </para>
                     /// <list type="bullet">
-                    /// <item><description><para>Format: <c>hh:mm:ss[.SSS]</c> or <c>sssss[.SSS]</c>.</para>
-                    /// </description></item>
-                    /// <item><description><para>Valid range: <c>[00:00:00.000,23:59:59.999]</c> or <c>[0.000,86399.999]</c>.</para>
-                    /// </description></item>
+                    /// <item><description>Format: <c>hh:mm:ss[.SSS]</c> or <c>sssss[.SSS]</c>.</description></item>
+                    /// <item><description>Valid values: <c>[00:00:00.000,23:59:59.999]</c> or <c>[0.000,86399.999]</c>.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -296,7 +285,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The width of the output animated image. Valid range: [128, 4096].</para>
+                /// <para>The width of the output animated image. Valid values: 128 to 4096.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1024</para>
@@ -321,7 +310,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The user-defined data.</para>
+        /// <para>The custom user data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;SampleKey&quot;: &quot;SampleValue&quot;}</para>

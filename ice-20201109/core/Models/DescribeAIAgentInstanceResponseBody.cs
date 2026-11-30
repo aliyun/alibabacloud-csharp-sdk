@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DescribeAIAgentInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>Information about the AI agent instance.</para>
+        /// <para>The agent instance information.</para>
         /// </summary>
         [NameInMap("Instance")]
         [Validation(Required=false)]
         public DescribeAIAgentInstanceResponseBodyInstance Instance { get; set; }
         public class DescribeAIAgentInstanceResponseBodyInstance : TeaModel {
             /// <summary>
-            /// <para>The configuration of the AI agent.</para>
+            /// <para>The template configuration of the agent.</para>
             /// </summary>
             [NameInMap("AgentConfig")]
             [Validation(Required=false)]
             public AIAgentConfig AgentConfig { get; set; }
 
             /// <summary>
-            /// <para>Information about the call.</para>
+            /// <para>The PSTN call details. This parameter may be empty if the call has not ended.</para>
             /// </summary>
             [NameInMap("CallInfo")]
             [Validation(Required=false)]
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The runtime configuration of the AI agent.</para>
+            /// <para>The runtime configuration of the agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;VoiceChat&quot;:{&quot;AgentUserId&quot;:&quot;voice_agent_001&quot;,&quot;ChannelId&quot;:&quot;voice_channel_001&quot;,&quot;AuthToken&quot;:&quot;your_voice_chat_auth_token&quot;}}</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public AIAgentRuntimeConfig RuntimeConfig { get; set; }
 
             /// <summary>
-            /// <para>The session ID for the conversation. This parameter is empty by default.</para>
+            /// <para>The unique identifier of the conversation. Default value: none.</para>
             /// 
             /// <b>Example:</b>
             /// <para>955535**************</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string SessionId { get; set; }
 
             /// <summary>
-            /// <para>The status of the AI agent instance, such as <c>Finished</c> or <c>Executing</c>.</para>
+            /// <para>The status of the agent instance, such as Finished and Executing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Finished</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The AI agent template configuration.</para>
+            /// <para>The template configuration of the agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;VoiceChat&quot;: {&quot;AppId&quot;: &quot;your_voice_chat_app_id&quot;}}</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public AIAgentTemplateConfig TemplateConfig { get; set; }
 
             /// <summary>
-            /// <para>The user data.</para>
+            /// <para>The custom user data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;Email&quot;:&quot;<a href="mailto:johndoe@example.com">johndoe@example.com</a>&quot;,&quot;Preferences&quot;:{&quot;Language&quot;:&quot;en&quot;}}</para>

@@ -10,19 +10,22 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAlertsRequest : TeaModel {
         /// <summary>
-        /// <para>The alert type.</para>
+        /// <para>The alert type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Scheduling Error: An error occurred while building the schedule.</description></item>
+        /// <item><description>PlayBack Warning: An exception occurred while pulling the address when adding a source.</description></item>
+        /// <item><description>info: Information.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>Scheduling Error: An error occurred when building the schedule.
-        /// PlayBack Warning: Address pull exception when adding source.
-        /// info: Information.</para>
+        /// <para>Scheduling Error</para>
         /// </summary>
         [NameInMap("Category")]
         [Validation(Required=false)]
         public string Category { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query.</para>
+        /// <para>The end time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-11-22T16:10:45Z</para>
@@ -32,7 +35,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string GmtEnd { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query.</para>
+        /// <para>The start time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-11-21T16:10:45Z</para>
@@ -42,7 +45,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string GmtStart { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: 1.</para>
+        /// <para>The current page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -52,7 +55,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -62,7 +65,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ARN of the source or program.</para>
+        /// <para>The resource ARN of the source or program.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -73,7 +76,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ResourceArn { get; set; }
 
         /// <summary>
-        /// <para>The sorting order. By default, the query results are sorted by creation time in descending order. Valid values: asc and desc.</para>
+        /// <para>The sorting parameter. By default, items are sorted in descending order of creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>
@@ -83,7 +86,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The sorting order by modification time. Valid values: asc and desc.</para>
+        /// <para>Sorts items by modification time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>

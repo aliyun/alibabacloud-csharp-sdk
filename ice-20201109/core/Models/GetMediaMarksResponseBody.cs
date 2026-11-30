@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetMediaMarksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the media asset.</para>
+        /// <para>The media asset ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>20b48fb04483915d4f2cd8ac</b></b></para>
@@ -20,10 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MediaId { get; set; }
 
         /// <summary>
-        /// <para>The queried marks.</para>
-        /// <list type="bullet">
-        /// <item><description>The value is in the JSONArray format.</description></item>
-        /// </list>
+        /// <para>The list of mark information. The string content must be in JSON array format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[

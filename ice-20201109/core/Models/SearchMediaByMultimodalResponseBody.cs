@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SearchMediaByMultimodalResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned.</para>
+        /// <para>The return code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The media assets that contain the specified content.</para>
+        /// <para>The collection of media assets that meet the search criteria.</para>
         /// </summary>
         [NameInMap("MediaList")]
         [Validation(Required=false)]
         public List<SearchMediaByMultimodalResponseBodyMediaList> MediaList { get; set; }
         public class SearchMediaByMultimodalResponseBodyMediaList : TeaModel {
             /// <summary>
-            /// <para>The information about the clip.</para>
+            /// <para>The clip information.</para>
             /// </summary>
             [NameInMap("ClipInfo")]
             [Validation(Required=false)]
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The ID of the media asset.</para>
+            /// <para>The media asset ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>a18936e0e28771edb59ae6f6f47a****</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>63E8B7C7-4812-46AD-0FA56029AC86</b></b></para>
@@ -88,7 +88,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values: true false</para>
+        /// <para>Indicates whether the operation is successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: The operation is successful.</description></item>
+        /// <item><description>false: The operation fails.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -98,7 +102,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of data records that meet the specified filter condition.</para>
+        /// <para>The total number of media assets that meet the search criteria.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

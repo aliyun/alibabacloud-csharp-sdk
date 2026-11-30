@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Valid values: 1 to 100.</para>
+        /// <para>The number of entries per page. Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,17 +30,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The voice type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>The voice type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>Basic</para>
-        /// </description></item>
-        /// <item><description><para>Standard</para>
-        /// </description></item>
-        /// </list>
-        /// </description></item>
-        /// <item><description><para>If you do not specify this parameter, the default value Basic is used.</para>
-        /// </description></item>
+        /// <item><description>Basic: Basic edition.</description></item>
+        /// <item><description>Standard: Standard edition.
+        /// If you do not specify this parameter, the default value Basic is used.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SetAIAgentVoiceprintShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The input file.</para>
+        /// <para>The input media.</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
         public string InputShrink { get; set; }
 
         /// <summary>
-        /// <para>A unique identifier for the voiceprint. Generate this ID based on your own business rules. Requirement: 1 to 127 characters in length.</para>
+        /// <para>The unique identifier of a voiceprint. Generate this ID based on your business rules. Character length: 1-127.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vp_1699123456_8527</para>

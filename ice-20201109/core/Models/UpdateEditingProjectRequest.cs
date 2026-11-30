@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string BusinessStatus { get; set; }
 
         /// <summary>
-        /// <para>The material parameters for the template in JSON format. If TemplateId is specified, ClipsParam must also be specified.&lt;props=&quot;china&quot;&gt;For more information about the format, see <a href="https://help.aliyun.com/document_detail/328557.html">Create and use a common template</a> and <a href="https://help.aliyun.com/document_detail/291418.html">Create and use an advanced template</a>.</para>
+        /// <para>The material parameters for the template in JSON format. If TemplateId is specified, ClipsParam must also be specified. &lt;props=&quot;china&quot;&gt;For more information about the format, see <a href="https://help.aliyun.com/document_detail/328557.html">Create and use standard templates</a> and <a href="https://help.aliyun.com/document_detail/291418.html">Create and use advanced templates</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>See the template user guide.</para>
+        /// <para>See the template documentation</para>
         /// </summary>
         [NameInMap("ClipsParam")]
         [Validation(Required=false)]
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The template ID, which is used to quickly build a timeline with minimal effort.&gt;Notice: Exactly one of ProjectId, Timeline, and TemplateId must be specified. If TemplateId is specified, ClipsParam must also be specified.</para>
+        /// <para>The template ID, which is used to quickly and easily build a timeline. <notice>Only one of ProjectId, Timeline, and TemplateId can be specified. If TemplateId is specified, ClipsParam must also be specified.</notice></para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>96e8864746a0b6f3</b></b></para>
@@ -76,6 +76,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
         /// <summary>
         /// <para>The timeline of the cloud editing project in JSON format.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;VideoTracks&quot;:[{&quot;VideoTrackClips&quot;:[{&quot;MediaId&quot;:&quot;0123456789abcdef0123456789abcdef&quot;}]}]}</para>
         /// </summary>
         [NameInMap("Timeline")]
         [Validation(Required=false)]

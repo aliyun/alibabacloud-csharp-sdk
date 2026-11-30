@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListCustomizedVoicesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListCustomizedVoicesResponseBodyData Data { get; set; }
         public class ListCustomizedVoicesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The queried personalized human voices.</para>
+            /// <para>The list of personalized voices.</para>
             /// </summary>
             [NameInMap("CustomizedVoiceList")]
             [Validation(Required=false)]
             public List<ListCustomizedVoicesResponseBodyDataCustomizedVoiceList> CustomizedVoiceList { get; set; }
             public class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList : TeaModel {
                 /// <summary>
-                /// <para>The media asset ID of the sample audio file.</para>
+                /// <para>The media asset ID of the demo audio.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>4d5e829d498aaf966b119348</b></b></para>
@@ -36,10 +36,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The gender. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>female</para>
-                /// </description></item>
-                /// <item><description><para>male</para>
-                /// </description></item>
+                /// <item><description>female: Female.</description></item>
+                /// <item><description>male: Male.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -52,12 +50,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The scenario. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>story</para>
-                /// </description></item>
-                /// <item><description><para>interaction</para>
-                /// </description></item>
-                /// <item><description><para>navigation</para>
-                /// </description></item>
+                /// <item><description>story: Story.</description></item>
+                /// <item><description>interaction: Interaction.</description></item>
+                /// <item><description>navigation: Navigation.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -68,15 +63,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Scenario { get; set; }
 
                 /// <summary>
+                /// <para>The voice type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>The voice type. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><para>Basic</para>
-                /// </description></item>
-                /// <item><description><para>Standard</para>
-                /// </description></item>
-                /// </list>
-                /// </description></item>
+                /// <item><description>Basic: Basic edition.</description></item>
+                /// <item><description>Standard: Standard edition.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -90,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The voice description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>这是一个个性化人声小专</para>
+                /// <para>This is a personalized vocal small special</para>
                 /// </summary>
                 [NameInMap("VoiceDesc")]
                 [Validation(Required=false)]
@@ -107,10 +97,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string VoiceId { get; set; }
 
                 /// <summary>
-                /// <para>The voice name.</para>
+                /// <para>The voice name, which is typically in Chinese.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>小专</para>
+                /// <para>The voice name.</para>
                 /// </summary>
                 [NameInMap("VoiceName")]
                 [Validation(Required=false)]
@@ -119,7 +109,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>41</para>
@@ -141,12 +131,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

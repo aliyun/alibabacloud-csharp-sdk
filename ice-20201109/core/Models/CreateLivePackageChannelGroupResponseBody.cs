@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateLivePackageChannelGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the channel group.</para>
+        /// <para>The channel group.</para>
         /// </summary>
         [NameInMap("LivePackageChannelGroup")]
         [Validation(Required=false)]
         public CreateLivePackageChannelGroupResponseBodyLivePackageChannelGroup LivePackageChannelGroup { get; set; }
         public class CreateLivePackageChannelGroupResponseBodyLivePackageChannelGroup : TeaModel {
             /// <summary>
-            /// <para>The time when the channel group was created. It is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.</para>
+            /// <para>The time when the channel group was created. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-01T12:00:00Z</para>
@@ -27,17 +27,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The channel group description.</para>
+            /// <para>The description of the channel group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>This is an example description.</para>
+            /// <para>This is a sample description</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The channel group name.</para>
+            /// <para>The name of the channel group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example-group</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The time when the channel group was last modified. It is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.</para>
+            /// <para>The time when the channel group was created. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-01T12:00:00Z</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string LastModified { get; set; }
 
             /// <summary>
-            /// <para>The origin domain.</para>
+            /// <para>The origin domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example.com</para>

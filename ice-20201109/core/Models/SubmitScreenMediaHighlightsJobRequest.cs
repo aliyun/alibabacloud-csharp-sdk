@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitScreenMediaHighlightsJobRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the editing configuration. For more information, see <a href="~~2863940#9b05519d46e0x~~">EditingConfig Parameter Description</a>.</para>
+        /// <para>The editing configuration. For more information, see <a href="~~2863940#9b05519d46e0x~~">EditingConfig parameter description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EditingConfig { get; set; }
 
         /// <summary>
-        /// <para>Specifies the input configuration. For more information, see <a href="~~2863940#dda38bf6ec2pk~~">InputConfig Parameter Description</a>.</para>
+        /// <para>The input configuration. For more information, see <a href="~~2863940#dda38bf6ec2pk~~">InputConfig parameter description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputConfig { get; set; }
 
         /// <summary>
-        /// <para>Specifies the output configuration. For more information, see <a href="~~2863940#4111a373d0xbz~~">OutputConfig Parameter Description</a>.</para>
+        /// <para>The output configuration. For more information, see <a href="~~2863940#4111a373d0xbz~~">OutputConfig parameter description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -58,10 +58,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputConfig { get; set; }
 
         /// <summary>
-        /// <para>Specifies the user data and callback configuration. For details about the structure, see <a href="https://help.aliyun.com/document_detail/357745.html">UserData Configuration</a>.</para>
+        /// <para>The user business configuration and callback configuration. For the specific structure definition, see <a href="https://help.aliyun.com/document_detail/357745.html">UserData configuration</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;<a href="https://xx.xx.xxx%22%7D">https://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;ice-callback-demo&quot;}</para>
+        /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a></para>
         /// </summary>
         [NameInMap("UserData")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DeleteLiveSnapshotFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The list of creation timestamps. A maximum of 200 entries can be deleted at a time.</para>
+        /// <para>The list of creation timestamps. You can delete up to 200 files at a time.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("CreateTimestampList")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<long?> CreateTimestampList { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to delete the original files. Default value: false.</para>
+        /// <para>Specifies whether to delete the original file. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

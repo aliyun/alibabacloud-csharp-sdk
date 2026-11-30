@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class MediaConvertOutputDetail : TeaModel {
         /// <summary>
-        /// <para>The error code for a failed task.</para>
+        /// <para>The error code for a transcoding failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter.ResourceContentBad</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The time the output task was created, in UTC format (<em>yyyy-MM-dd</em>T<em>HH:mm:ss</em>Z)</para>
+        /// <para>The time when the output was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-12-07T06:06:58Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time the output task finished, in UTC format (<em>yyyy-MM-dd</em>T<em>HH:mm:ss</em>Z)</para>
+        /// <para>The time when the output was completed. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-12-07T13:01:07Z</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FinishTime { get; set; }
 
         /// <summary>
-        /// <para>The reason for a task failure.</para>
+        /// <para>The detailed cause of the transcoding failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The resource operated InputFile is bad</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The name of the output.</para>
+        /// <para>The name of the transcoding output.</para>
         /// 
         /// <b>Example:</b>
         /// <para>720P-mp4</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The detailed output results.</para>
+        /// <para>The details of the output result.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -74,17 +74,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public MediaConvertOutputDetailFileMeta OutFileMeta { get; set; }
 
             /// <summary>
-            /// <para>Details about the generated output file.</para>
+            /// <para>The details of the output file.</para>
             /// </summary>
             [NameInMap("OutputFile")]
             [Validation(Required=false)]
             public MediaConvertOutputDetailResultOutputFile OutputFile { get; set; }
             public class MediaConvertOutputDetailResultOutputFile : TeaModel {
                 /// <summary>
-                /// <para>The value depends on the Type field:</para>
+                /// <para>The media value.</para>
                 /// <list type="bullet">
-                /// <item><description>If Type is set to OSS, the value is the URL of the output file. The following formats are supported: oss://... and https://...</description></item>
-                /// <item><description>If Type is set to Media, the value is the ID of the media asset.</description></item>
+                /// <item><description>When Type is set to OSS, the URL supports the OSS and HTTP protocols.</description></item>
+                /// <item><description>When Type is set to Media, the value is the media asset ID.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -95,10 +95,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>The type of the output file. Valid values:</para>
+                /// <para>The media object type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>OSS: an Object Storage Service (OSS) object.</description></item>
-                /// <item><description>Media: a media asset.</description></item>
+                /// <item><description>OSS: OSS file.</description></item>
+                /// <item><description>Media: Media asset ID.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>If Type is set to Media, this field provides the actual storage URL of the media asset.</para>
+                /// <para>The actual file URL when Type is set to Media.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss://bucket/path/to/video.mp4</para>
@@ -125,11 +125,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The task status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Init: Initializing the task.</description></item>
-        /// <item><description>Scheduled: The task is scheduled for processing.</description></item>
-        /// <item><description>Success: The task is completed.</description></item>
-        /// <item><description>Failed: The task failed.</description></item>
-        /// <item><description>Skipped: The task was skipped.</description></item>
+        /// <item><description>Init: Initialized.</description></item>
+        /// <item><description>Scheduled: Scheduled.</description></item>
+        /// <item><description>Success: Succeeded.</description></item>
+        /// <item><description>Failed: Failed.</description></item>
+        /// <item><description>Skipped: Skipped.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The task ID.</para>
+        /// <para>The ID of the transcoding output task.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>4215e042b3966ca5441e</b></b></b></para>

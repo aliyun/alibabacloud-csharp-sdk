@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListYikeProductionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of results to return.</para>
+        /// <para>The maximum number of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page.</para>
+        /// <para>The next token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Token</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The project list.</para>
+        /// <para>The list of projects.</para>
         /// </summary>
         [NameInMap("ProductionList")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CoverUrl { get; set; }
 
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard and is in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-07T02:21:36Z</para>

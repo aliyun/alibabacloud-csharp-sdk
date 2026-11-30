@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The category name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>First-level category</para>
+            /// <para>一级分类</para>
             /// </summary>
             [NameInMap("CateName")]
             [Validation(Required=false)]

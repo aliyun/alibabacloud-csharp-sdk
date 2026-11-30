@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string KeyUri { get; set; }
 
         /// <summary>
-        /// <para>The OSS destination for the output M3U8 file.</para>
+        /// <para>The OSS output address of the m3u8 file.</para>
         /// <remarks>
-        /// <para>The OSS bucket must be in the same region as your MPS service.</para>
+        /// <para>The region of the OSS bucket must be the same as the region of the current MPS.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>
@@ -31,13 +31,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputShrink { get; set; }
 
         /// <summary>
-        /// <para>A JSON string that contains parameters for the watermarking job. The following parameter is supported:</para>
+        /// <para>The watermark job parameters. The value is a JSON string. The following parameters are supported:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>m3u8Type</c>: The algorithm type. The default value is <c>v1</c>.</para>
+        /// <item><description><para>m3u8Type: the algorithm type. Default value: v1.</para>
         /// <list type="bullet">
-        /// <item><description><para><c>v1</c>: Generates an M3U8 file that uses an absolute path. The file can be played directly. The signature is valid for 24 hours. After expiration, you must submit a new job to get a new M3U8 file.</para>
+        /// <item><description><para>v1: generates an m3u8 file with an absolute path, which can be played directly. The signature authentication is valid for 24 hours. After the authentication expires, you must resubmit the job to obtain the m3u8 file.</para>
         /// </description></item>
-        /// <item><description><para><c>v2</c>: Generates an M3U8 file that uses a relative path. This file must be stored in the same directory as the TS files.</para>
+        /// <item><description><para>v2: generates an m3u8 file with a relative path, which must be placed in the same directory as the TS files.</para>
         /// </description></item>
         /// </list>
         /// </description></item>
@@ -51,17 +51,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Params { get; set; }
 
         /// <summary>
-        /// <para>The watermark content to embed.</para>
+        /// <para>The tracing watermark information.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Trace watermark test</para>
+        /// <para>Traceability Watermark Test</para>
         /// </summary>
         [NameInMap("Trace")]
         [Validation(Required=false)]
         public string Trace { get; set; }
 
         /// <summary>
-        /// <para>The media ID of the processed A/B stream for video watermarking for tracing. This ID is returned in the response when you submit the A/B stream job.</para>
+        /// <para>The media ID of the processed tracing watermark AB stream. You can obtain this ID from the response parameters of the operation that submits a video tracing watermark AB stream job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>437bd2b516ffda105d07b12a9a82****</para>

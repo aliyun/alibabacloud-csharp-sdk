@@ -10,14 +10,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QuerySearchIndexRequest : TeaModel {
         /// <summary>
-        /// <para>The category of the index. Valid values:</para>
+        /// <para>The index type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>mm: large visual model.</para>
-        /// </description></item>
-        /// <item><description><para>face: face recognition.</para>
-        /// </description></item>
-        /// <item><description><para>aiLabel: smart tagging.</para>
-        /// </description></item>
+        /// <item><description>mm: Large model.</description></item>
+        /// <item><description>face: Face.</description></item>
+        /// <item><description>aiLabel: Smart tag.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -31,10 +28,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The name of the search library.</para>
         /// <list type="bullet">
-        /// <item><description><para>If you leave this parameter empty, the search index is created in the default search library of Intelligent Media Service (IMS). Default value: ims-default-search-lib.</para>
-        /// </description></item>
-        /// <item><description><para>To query information about an existing search library, call the <a href="https://help.aliyun.com/document_detail/2584455.html">QuerySearchLib</a> API operation.</para>
-        /// </description></item>
+        /// <item><description>If you do not specify a search library name, the search index is created in the default search library of IMS by default. Default value: ims-default-search-lib.</description></item>
+        /// <item><description>You can also call the <a href="https://help.aliyun.com/document_detail/2584455.html">QuerySearchLib</a> operation to query existing search libraries.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

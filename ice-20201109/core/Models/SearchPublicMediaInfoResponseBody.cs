@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<SearchPublicMediaInfoResponseBodyPublicMediaInfos> PublicMediaInfos { get; set; }
         public class SearchPublicMediaInfoResponseBodyPublicMediaInfos : TeaModel {
             /// <summary>
-            /// <para>Indicates whether a resource plan that includes this media asset has been purchased.</para>
+            /// <para>Indicates whether the user has purchased a resource plan that includes the media asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     /// <para>The metadata JSON string.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>&quot;{\&quot;AuditionUrl\&quot;: \&quot;<a href="http://xxx%5C%5C">http://xxx\\</a>&quot;, \&quot;AuditionCount\&quot;: 3...}&quot;</para>
+                    /// <para>&quot;{&quot;AuditionUrl&quot;: &quot;<a href="http://xxx%5C">http://xxx\</a>&quot;, &quot;AuditionCount&quot;: 3...}&quot;</para>
                     /// </summary>
                     [NameInMap("Data")]
                     [Validation(Required=false)]
@@ -63,9 +63,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     /// <summary>
                     /// <para>The type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>&quot;ai&quot;: AI data that is generated after unified processing of AI raw results.</description></item>
-                    /// <item><description>&quot;user-defined&quot;: user-defined metadata.</description></item>
-                    /// <item><description>&quot;system&quot;: system built-in metadata.</description></item>
+                    /// <item><description>ai: AI data processed from original AI results.</description></item>
+                    /// <item><description>user-defined: user-defined metadata.</description></item>
+                    /// <item><description>system: system-provided metadata.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string BusinessType { get; set; }
 
                     /// <summary>
-                    /// <para>The category of the media asset.</para>
+                    /// <para>The category.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>category</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Category { get; set; }
 
                     /// <summary>
-                    /// <para>The cover URL of the media asset.</para>
+                    /// <para>The cover URL.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=</a><ExpireTime>&amp;OSSAccessKeyId=<OSSAccessKeyId>&amp;Signature=<Signature>&amp;security-token=<SecurityToken></para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CoverURL { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the media asset was created.</para>
+                    /// <para>The creation time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2020-12-26T06:04:49Z</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CreateTime { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the media asset was deleted.</para>
+                    /// <para>The deletion time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2020-12-29T06:04:49Z</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string DeletedTime { get; set; }
 
                     /// <summary>
-                    /// <para>The content description of the media asset.</para>
+                    /// <para>The content description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>description</para>
@@ -155,10 +155,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string MediaId { get; set; }
 
                     /// <summary>
-                    /// <para>The tags of the media asset.</para>
+                    /// <para>The tags.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>tag1</para>
+                    /// <para>tag,tag1</para>
                     /// </summary>
                     [NameInMap("MediaTags")]
                     [Validation(Required=false)]
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string MediaType { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the media asset was last modified.</para>
+                    /// <para>The modification time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2020-12-26T06:04:50Z</para>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string ModifiedTime { get; set; }
 
                     /// <summary>
-                    /// <para>The source of the media asset.</para>
+                    /// <para>The source.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oss</para>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Source { get; set; }
 
                     /// <summary>
-                    /// <para>The sprite images of the media asset.</para>
+                    /// <para>The sprite images.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>[{&quot;bucket&quot;:&quot;example-bucket&quot;,&quot;count&quot;:&quot;32&quot;,&quot;iceJobId&quot;:&quot;<b><b><b>83ec44d58b2069def2e</b></b></b>&quot;,&quot;location&quot;:&quot;oss-cn-shanghai&quot;,&quot;snapshotRegular&quot;:&quot;example/example-{Count}.jpg&quot;,&quot;spriteRegular&quot;:&quot;example/example-{TileCount}.jpg&quot;,&quot;templateId&quot;:&quot;<b><b><b>e438b14ff39293eaec25</b></b></b>&quot;,&quot;tileCount&quot;:&quot;1&quot;}]</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string SpriteImages { get; set; }
 
                     /// <summary>
-                    /// <para>The status of the resource.</para>
+                    /// <para>The resource status.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Normal</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Status { get; set; }
 
                     /// <summary>
-                    /// <para>The title of the media asset.</para>
+                    /// <para>The title.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>title</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Title { get; set; }
 
                     /// <summary>
-                    /// <para>The user data of the media asset.</para>
+                    /// <para>The user data.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>userDataTest</para>

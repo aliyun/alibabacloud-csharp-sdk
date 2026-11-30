@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitSportsHighlightsJobRequest : TeaModel {
         /// <summary>
-        /// <para>A client-generated token to ensure request idempotency.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>12e8864746a0a398</b></b></para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The input configuration. For more information, see <a href="~~2843158#5cbc796a9cuu8~~">input configuration parameters</a>.</para>
+        /// <para>The input configuration. For more information, see <a href="~~2843158#5cbc796a9cuu8~~">InputConfig parameter description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         ///   &quot;TransferNameRegister&quot;: [
         ///     {
         ///       &quot;OriginalName&quot;: &quot;IND&quot;,
-        ///       &quot;TransferName&quot;: &quot;印第安纳步行者&quot;
+        ///       &quot;TransferName&quot;: &quot;Indiana Pacers&quot;
         ///     }
         ///   ]
         /// }</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputConfig { get; set; }
 
         /// <summary>
-        /// <para>The output configuration. For more information, see <a href="~~2843158#b7dad99fe5q0r~~">output configuration parameters</a>.</para>
+        /// <para>The output configuration. For more information, see <a href="~~2843158#b7dad99fe5q0r~~">OutputConfig parameter description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputConfig { get; set; }
 
         /// <summary>
-        /// <para>The user data, containing business and callback configurations. For more information about the structure, see <a href="https://help.aliyun.com/document_detail/357745.html">user data configuration</a>.</para>
+        /// <para>The user business configuration and callback configuration. For more information about the structure, see <a href="https://help.aliyun.com/document_detail/357745.html">UserData configuration</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;<a href="https://xx.xx.xxx%22%7D">https://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;ice-callback-demo&quot;}</para>

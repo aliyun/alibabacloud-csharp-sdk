@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListLiveRecordJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of live stream recording jobs.</para>
+        /// <para>The list of real-time recording jobs.</para>
         /// </summary>
         [NameInMap("LiveRecordJobs")]
         [Validation(Required=false)]
         public List<ListLiveRecordJobsResponseBodyLiveRecordJobs> LiveRecordJobs { get; set; }
         public class ListLiveRecordJobsResponseBodyLiveRecordJobs : TeaModel {
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard and is in UTC (ending with Z).</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The name of the recording job.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Live event recording task 1</para>
+            /// <para>Live event recording job 1</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
@@ -58,14 +58,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string NotifyUrl { get; set; }
 
             /// <summary>
-            /// <para>The storage address of the recording.</para>
+            /// <para>The storage address for the recording.</para>
             /// </summary>
             [NameInMap("RecordOutput")]
             [Validation(Required=false)]
             public ListLiveRecordJobsResponseBodyLiveRecordJobsRecordOutput RecordOutput { get; set; }
             public class ListLiveRecordJobsResponseBodyLiveRecordJobsRecordOutput : TeaModel {
                 /// <summary>
-                /// <para>The bucket name.</para>
+                /// <para>The name of the bucket.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>imsbucket1</para>
@@ -86,13 +86,6 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
                 /// <summary>
                 /// <para>The type of the storage address.</para>
-                /// <para>Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><para>vod</para>
-                /// </description></item>
-                /// <item><description><para>oss</para>
-                /// </description></item>
-                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss</para>
@@ -104,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The state of the recording job.</para>
+            /// <para>The status of the recording job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>paused</para>
@@ -195,7 +188,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The sorting order. By default, the query results are sorted by creation time in descending order.</para>
+        /// <para>The sorting parameter. By default, jobs are sorted in descending order of creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -205,7 +198,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>180</para>

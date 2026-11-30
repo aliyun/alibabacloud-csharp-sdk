@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class BatchCreateVodPackagingAssetResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the packaging group.</para>
+        /// <para>The name of the VOD packaging group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vod_hls</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>3B-0E1A-586A-AC29-742247</b></b></b></para>
@@ -30,21 +30,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The results of asset ingestion.</para>
+        /// <para>The list of creation results.</para>
         /// </summary>
         [NameInMap("ResultList")]
         [Validation(Required=false)]
         public List<BatchCreateVodPackagingAssetResponseBodyResultList> ResultList { get; set; }
         public class BatchCreateVodPackagingAssetResponseBodyResultList : TeaModel {
             /// <summary>
-            /// <para>The information about the ingested asset.</para>
+            /// <para>The information about the successfully created asset.</para>
             /// </summary>
             [NameInMap("Asset")]
             [Validation(Required=false)]
             public VodPackagingAsset Asset { get; set; }
 
             /// <summary>
-            /// <para>The error code for failed ingestion.</para>
+            /// <para>The error code for the creation failure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InvalidParameter.PackagingAssetAlreadyExists</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The error message for failed ingestion.</para>
+            /// <para>The detailed information about the creation failure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The specified packagingAsset &quot;inputMovie&quot; already exists</para>

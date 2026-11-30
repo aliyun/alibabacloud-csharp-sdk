@@ -10,14 +10,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SearchMediaByMultimodalRequest : TeaModel {
         /// <summary>
-        /// <para>Custom filters. A JSON string. Supported backing fields include integer field intField1 and string fields strField1 and strField2. Only one matching condition can be applied per field, and filters across different fields are combined with a logical AND relationship.</para>
+        /// <para>The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND logical operator. Examples:</para>
         /// <list type="bullet">
-        /// <item><description><para>Exact match example: {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}</para>
-        /// </description></item>
-        /// <item><description><para>Multi-value match example: {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}</para>
-        /// </description></item>
-        /// <item><description><para>Range match example: {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}</para>
-        /// </description></item>
+        /// <item><description>Exact match, such as {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}</description></item>
+        /// <item><description>Multi-value match, such as {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}</description></item>
+        /// <item><description>Range match, such as {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,13 +25,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CustomFilters { get; set; }
 
         /// <summary>
-        /// <para>The type of the media assets.</para>
-        /// <para>Valid values:</para>
+        /// <para>The media asset type. Default value: video. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>image</para>
-        /// </description></item>
-        /// <item><description><para>video (default)</para>
-        /// </description></item>
+        /// <item><description>image: Images.</description></item>
+        /// <item><description>video: Videos.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -45,7 +39,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MediaType { get; set; }
 
         /// <summary>
-        /// <para>Namespace.</para>
+        /// <para>The namespace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>name-1</para>
@@ -55,7 +49,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: 1.</para>
+        /// <para>The current page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -65,7 +59,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Maximum value: 50.</para>
+        /// <para>The number of entries to return on each page. Default value: 10. Maximum value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -85,19 +79,19 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SearchLibName { get; set; }
 
         /// <summary>
-        /// <para>The content that you want to query. You can describe the content in natural language.</para>
+        /// <para>The search content. It can be a natural language description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Two pandas are fighting.</para>
+        /// <para>Two pandas are fighting</para>
         /// </summary>
         [NameInMap("Text")]
         [Validation(Required=false)]
         public string Text { get; set; }
 
         /// <summary>
-        /// <para>Creation time, in milliseconds UNIX timestamp. gte indicates greater than or equal to, and lte indicates less than or equal to.</para>
+        /// <para>The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.</para>
         /// <list type="bullet">
-        /// <item><description>Range example: {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}</description></item>
+        /// <item><description>Range match, such as {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

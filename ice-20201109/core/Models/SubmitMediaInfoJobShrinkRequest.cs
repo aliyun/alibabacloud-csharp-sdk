@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitMediaInfoJobShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The input for the job.</para>
+        /// <para>The task input.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputShrink { get; set; }
 
         /// <summary>
-        /// <para>The job name.</para>
+        /// <para>The task name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>job-name</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The scheduling settings.</para>
+        /// <para>The scheduling parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user-data</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ScheduleConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>The custom user data.</para>
+        /// <para>The user data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user-data</para>

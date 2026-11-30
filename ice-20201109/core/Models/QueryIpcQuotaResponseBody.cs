@@ -10,21 +10,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QueryIpcQuotaResponseBody : TeaModel {
         /// <summary>
-        /// <para>List of IPC usage information.</para>
+        /// <para>The list of IPC usage information.</para>
         /// </summary>
         [NameInMap("IpcQuotaInfos")]
         [Validation(Required=false)]
         public List<QueryIpcQuotaResponseBodyIpcQuotaInfos> IpcQuotaInfos { get; set; }
         public class QueryIpcQuotaResponseBodyIpcQuotaInfos : TeaModel {
             /// <summary>
-            /// <para>Capability. Valid values:</para>
+            /// <para>The capability. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>understand: understanding</para>
-            /// </description></item>
-            /// <item><description><para>understand-reid: understanding with reid</para>
-            /// </description></item>
-            /// <item><description><para>search: search</para>
-            /// </description></item>
+            /// <item><description>understand: Understanding.</description></item>
+            /// <item><description>understand-reid: Understanding with ReID.</description></item>
+            /// <item><description>search: Search.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -35,7 +32,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Capability { get; set; }
 
             /// <summary>
-            /// <para>Consumed quota.</para>
+            /// <para>The consumed quota.</para>
             /// 
             /// <b>Example:</b>
             /// <para>32</para>
@@ -45,7 +42,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? ConsumedQuota { get; set; }
 
             /// <summary>
-            /// <para>Corresponding time. UTC time in the format: yyyy-MM-ddTHH:mm:ssZ.</para>
+            /// <para>The corresponding time. The time must be in UTC and follow the yyyy-MM-ddTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-12-21T16:00:00Z</para>
@@ -55,7 +52,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string DateTime { get; set; }
 
             /// <summary>
-            /// <para>Maximum available quota.</para>
+            /// <para>The maximum available quota.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10000</para>
@@ -67,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>11-DB8D-4A9A-875B-275798</b></b></b></para>
@@ -77,7 +74,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Total number of records.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>39</para>

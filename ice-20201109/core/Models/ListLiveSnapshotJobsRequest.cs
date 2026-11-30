@@ -10,11 +10,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListLiveSnapshotJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range to query. Specify the time in the ISO 8601 format: <c>yyyy-MM-ddTHH:mm:ssZ</c>. The time must be in UTC.</para>
+        /// <para>The end time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// <list type="bullet">
-        /// <item><description><para>If this parameter is not specified, the default is the current time.</para>
-        /// </description></item>
-        /// <item><description></description></item>
+        /// <item><description>Default value: 7 days after the start time.</description></item>
+        /// <item><description>The interval between StartTime and EndTime cannot exceed 30 days.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,7 +24,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The page number to return. The value must be an integer greater than or equal to 1. Default value: 1.</para>
+        /// <para>The page number. Valid values: [1, n). Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -35,7 +34,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of jobs to return on each page. Valid values: 1 to 100. Default value: 10.</para>
+        /// <para>The number of entries per page. Valid values: [1, 100]. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -45,7 +44,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. You can search by Job ID or Job Name. Fuzzy search is supported for Job Name.</para>
+        /// <para>The search keyword. You can search by job ID or job name. Fuzzy match is supported for job names.</para>
         /// <list type="bullet">
         /// <item><description>The maximum length is 128 characters.</description></item>
         /// </list>
@@ -58,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SearchKeyWord { get; set; }
 
         /// <summary>
-        /// <para>The sort order. The results are sorted by <c>CreateTime</c>. Default: <c>desc</c> (Descending).</para>
+        /// <para>The sort order. Jobs are sorted by creation time. Default value: desc.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -68,12 +67,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range to query. Specify the time in the ISO 8601 format: <c>yyyy-MM-ddTHH:mm:ssZ</c>. The time must be in UTC.</para>
+        /// <para>The start time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// <list type="bullet">
-        /// <item><description><para>If this parameter is not specified, the default is 7 days ago.</para>
-        /// </description></item>
-        /// <item><description><para>The interval between <c>StartTime</c> and <c>EndTime</c> cannot exceed 30 days.</para>
-        /// </description></item>
+        /// <item><description>Default value: 7 days ago.</description></item>
+        /// <item><description>The interval between StartTime and EndTime cannot exceed 30 days.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -84,7 +81,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The job status to filter by. If omitted, jobs of all statuses are returned.</para>
+        /// <para>The status used to filter jobs. By default, jobs in all states are queried.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>started</para>
         /// </summary>
         [NameInMap("Status")]
         [Validation(Required=false)]

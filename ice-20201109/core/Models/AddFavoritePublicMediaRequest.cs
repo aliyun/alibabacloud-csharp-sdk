@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class AddFavoritePublicMediaRequest : TeaModel {
         /// <summary>
-        /// <para>The IMS media asset IDs.</para>
+        /// <para>The IDs of the IMS media assets.</para>
         /// <list type="bullet">
         /// <item><description>Separate multiple IDs with commas (,).</description></item>
         /// </list>

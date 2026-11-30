@@ -10,8 +10,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateLiveRecordTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The template name.</para>
+        /// <para>The name of the template.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>test-record-template</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -26,14 +29,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<CreateLiveRecordTemplateRequestRecordFormat> RecordFormat { get; set; }
         public class CreateLiveRecordTemplateRequestRecordFormat : TeaModel {
             /// <summary>
-            /// <para>The cycle recording duration. Unit: seconds. If this parameter is not specified, the default value is 6 hours.</para>
+            /// <para>The duration of a recording cycle. Unit: seconds. If you do not specify this parameter, the default value is 6 hours.</para>
             /// <remarks>
             /// <list type="bullet">
             /// <item><description>If a live stream is interrupted during a recording cycle but resumes within 3 minutes, the recording continues in the same recording file.</description></item>
             /// </list>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>A live stream must be interrupted for more than 3 minutes before the last recording file is generated. If you need to modify the default 3-minute interruption time, submit a ticket.</description></item>
+            /// <item><description>A live stream must be interrupted for more than 3 minutes before the last recording file is generated. If you need to change the default 3-minute interruption threshold, submit a ticket.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -46,7 +49,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The format.</para>
             /// <remarks>
-            /// <para>If you select the m3u8 format, you must also set the request parameters SliceOssObjectPrefix and SliceDuration.</para>
+            /// <para>If you select the m3u8 format, you must also set the SliceOssObjectPrefix and SliceDuration request parameters.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -60,9 +63,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The name of the recording file stored in OSS.</para>
             /// <list type="bullet">
-            /// <item><description><para>The file name must be less than 256 bytes and supports variable matching, including {JobId}, {Sequence}, {StartTime}, {EndTime}, {EscapedStartTime}, and {EscapedEndTime}.</para>
+            /// <item><description><para>The file name must be less than 256 bytes in size and supports variable matching. Supported variables include {JobId}, {Sequence}, {StartTime}, {EndTime}, {EscapedStartTime}, and {EscapedEndTime}.</para>
             /// </description></item>
-            /// <item><description><para>The parameter value must contain {StartTime} or {EscapedStartTime} and {EndTime} or {EscapedEndTime}.</para>
+            /// <item><description><para>The parameter value must contain {StartTime} or {EscapedStartTime}, and {EndTime} or {EscapedEndTime}.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -76,9 +79,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The duration of a single slice. Unit: seconds.</para>
             /// <remarks>
-            /// <para>This parameter takes effect only when Format is set to m3u8.</para>
+            /// <para>This parameter is valid only when Format is set to m3u8.</para>
             /// </remarks>
-            /// <para>If this parameter is not specified, the default value is 30 seconds. Valid values: 5 to 30.</para>
+            /// <para>If you do not specify this parameter, the default value is 30 seconds. Valid values: 5 to 30.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -90,10 +93,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The name of the TS slice.</para>
             /// <remarks>
-            /// <para>This parameter is required only when Format is set to m3u8.</para>
+            /// <para>You need to configure this parameter only when Format is set to m3u8.</para>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>The default slice duration is 30 seconds. The name must be less than 256 bytes and supports variable matching, including {JobId}, {UnixTimestamp}, and {Sequence}.</description></item>
+            /// <item><description>By default, a slice is generated every 30 seconds. The name must be less than 256 bytes in size and supports variable matching. Supported variables include {JobId}, {UnixTimestamp}, and {Sequence}.</description></item>
             /// <item><description>The parameter value must contain the {UnixTimestamp} and {Sequence} variables.</description></item>
             /// </list>
             /// 

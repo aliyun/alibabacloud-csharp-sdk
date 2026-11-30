@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MediaId { get; set; }
 
         /// <summary>
-        /// <para>The message body.</para>
+        /// <para>The message body of the media asset information.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The name of the search library. Default value: ims-default-search-lib.</para>
+        /// <para>The name of the search library. You must call the CreateSearchLib operation to create the search library in advance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test1</para>

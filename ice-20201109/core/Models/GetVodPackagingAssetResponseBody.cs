@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetVodPackagingAssetResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the asset.</para>
+        /// <para>The details of the VOD packaging asset.</para>
         /// </summary>
         [NameInMap("Asset")]
         [Validation(Required=false)]
         public GetVodPackagingAssetResponseBodyAsset Asset { get; set; }
         public class GetVodPackagingAssetResponseBodyAsset : TeaModel {
             /// <summary>
-            /// <para>The name of the asset.</para>
+            /// <para>The name of the packaging asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30min_movie</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AssetName { get; set; }
 
             /// <summary>
-            /// <para>The content ID in the DRM system. The maximum length is 256 characters. Letters, digits, underscores (_), and hyphens (-) are supported.</para>
+            /// <para>The content ID in the Digital Rights Management (DRM) system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>movie</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ContentId { get; set; }
 
             /// <summary>
-            /// <para>The time when the asset was created. It follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The time when the asset was created. The format is 2024-11-21T06:45:32Z, which indicates 2024-11-21 14:45:32 in UTC+8.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-11-21T06:45:32Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The egress endpoints, each corresponding to a packaging configuration.</para>
+            /// <para>The list of output endpoints for asset packaging and playback. Each packaging configuration corresponds to one packaging playback endpoint.</para>
             /// </summary>
             [NameInMap("EgressEndpoints")]
             [Validation(Required=false)]
@@ -64,14 +64,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string ConfigurationName { get; set; }
 
                 /// <summary>
-                /// <para>The asset status. Valid values:</para>
+                /// <para>The status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>Queuing: The asset is waiting for packaging.</para>
-                /// </description></item>
-                /// <item><description><para>Playable: The asset is packaged and playable.</para>
-                /// </description></item>
-                /// <item><description><para>Failed: The asset fails to be packaged.</para>
-                /// </description></item>
+                /// <item><description>Queuing: Queued for processing.</description></item>
+                /// <item><description>Playable: Playable.</description></item>
+                /// <item><description>Failed: Packaging failed and playback is unavailable.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -82,7 +79,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The playback URL. If the asset fails to be packaged, no playback URL is returned.</para>
+                /// <para>The playback URL. If asset packaging fails, the corresponding playback URL is not returned.</para>
                 /// </summary>
                 [NameInMap("Url")]
                 [Validation(Required=false)]
@@ -101,21 +98,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The asset input configurations.</para>
+            /// <para>The input of the packaging asset.</para>
             /// </summary>
             [NameInMap("Input")]
             [Validation(Required=false)]
             public GetVodPackagingAssetResponseBodyAssetInput Input { get; set; }
             public class GetVodPackagingAssetResponseBodyAssetInput : TeaModel {
                 /// <summary>
-                /// <para>The URL of the media file. Only M3U8 files stored in OSS are supported.</para>
+                /// <para>The input media asset. Currently, only OSS paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.</para>
                 /// </summary>
                 [NameInMap("Media")]
                 [Validation(Required=false)]
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>The input type. Only Object Storage Service (OSS) is supported.</para>
+                /// <para>The input type. Currently, only Object Storage Service (OSS) is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OSS</para>
@@ -129,7 +126,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0622C702-41BE-467E-AF2E-883D4517962E</para>

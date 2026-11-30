@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetLivePackageOriginEndpointResponseBody : TeaModel {
         /// <summary>
-        /// <para>The origin endpoint type.</para>
+        /// <para>The type of the origin endpoint.</para>
         /// </summary>
         [NameInMap("LivePackageOriginEndpoint")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AuthorizationCode { get; set; }
 
             /// <summary>
-            /// <para>The channel name.</para>
+            /// <para>The name of the channel.</para>
             /// 
             /// <b>Example:</b>
             /// <para>channel-1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ChannelName { get; set; }
 
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-01T12:00:00Z</para>
@@ -47,17 +47,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The endpoint description.</para>
+            /// <para>The description of the endpoint.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>This is an origin endpoint.</para>
+            /// <para>This is an origin endpoint</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The endpoint name.</para>
+            /// <para>The name of the endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>endpoint-1</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string EndpointName { get; set; }
 
             /// <summary>
-            /// <para>The endpoint URL.</para>
+            /// <para>The URL of the endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://xxx.packagepull-abcxxx.ap-southeast-1.aliyuncsiceintl.com/v1/group01/1/ch01/manifest">https://xxx.packagepull-abcxxx.ap-southeast-1.aliyuncsiceintl.com/v1/group01/1/ch01/manifest</a></para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string EndpointUrl { get; set; }
 
             /// <summary>
-            /// <para>The channel group name.</para>
+            /// <para>The name of the channel group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>channel-group-1</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public LivePackagingConfig LivePackagingConfig { get; set; }
 
             /// <summary>
-            /// <para>The manifest name.</para>
+            /// <para>The name of the manifest.</para>
             /// 
             /// <b>Example:</b>
             /// <para>manifest</para>

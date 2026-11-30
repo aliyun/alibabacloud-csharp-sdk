@@ -13,8 +13,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <para>The ad markers supported in the playlist. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>NONE: removes ad markers.</description></item>
-        /// <item><description>DATE_RANGE: uses the EXT-X-DATERANGE tag defined in the HLS specification. This value is available when the endpoint protocol is HLS/HLS_CMAF.</description></item>
-        /// <item><description>XML: uses the XML ad markers defined in the DASH specification. This value is available when the endpoint protocol is DASH.</description></item>
+        /// <item><description>DATE_RANGE: uses the EXT-X-DATERANGE marker in the HLS specification. Available when the endpoint protocol is HLS or HLS_CMAF.</description></item>
+        /// <item><description>XML: uses XML ad markers in the DASH specification. Available when the endpoint protocol is DASH.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AdMarkers { get; set; }
 
         /// <summary>
-        /// <para>The interval (in seconds) for inserting the EXT-X-PROGRAM-DATE-TIME time tag. By default, the tag is not inserted. Valid values: 1 to 3600. This parameter applies to the HLS/HLS_CMAF protocol.</para>
+        /// <para>The interval at which the EXT-X-PROGRAM-DATE-TIME time tag is inserted, in seconds. By default, no tag is inserted. Valid values: 1 to 3600. Applicable to the HLS and HLS_CMAF protocols.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? DateTimeInterval { get; set; }
 
         /// <summary>
-        /// <para>The maximum time-shift duration during live streaming. Unit: seconds. Valid values: 1 to 3600. Default value: 60. This parameter applies to DASH.</para>
+        /// <para>The maximum time-shift duration during live streaming, in seconds. Valid values: 1 to 3600. Default value: 60. Applicable to DASH.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? ManifestDuration { get; set; }
 
         /// <summary>
-        /// <para>The maximum input bitrate threshold (unit: bit/s). A video track must have a bitrate less than or equal to this threshold to be played from this endpoint. Valid values: integers greater than 0. By default, this parameter is empty and no maximum bitrate limit is set.</para>
+        /// <para>The maximum input bitrate threshold, in bit/s. The video track must have a bitrate less than or equal to this threshold to be played from this endpoint. Valid values: integers greater than 0. Default value: empty, which indicates that no maximum bitrate is set.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8000000</para>
@@ -55,10 +55,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxVideoBitrate { get; set; }
 
         /// <summary>
-        /// <para>The minimum buffer time. Unit: seconds. Valid values: 1 to 30. Default value: 2 segment durations. This parameter applies only to DASH.</para>
-        /// <remarks>
-        /// <para> An excessively small minimum buffer time may cause playback stuttering. Set this parameter to a value no less than 2 segment durations.</para>
-        /// </remarks>
+        /// <para>The minimum buffer time, in seconds. Valid values: 1 to 30. Default value: the duration of two segments. Applicable only to DASH. Note: A small minimum buffer time may cause stuttering during playback. Set this value to no less than the duration of two segments.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>
@@ -68,10 +65,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MinBufferTime { get; set; }
 
         /// <summary>
-        /// <para>The minimum update interval. Unit: seconds. Valid values: 1 to 3600. Default value: 2 segment durations. This parameter applies to DASH.</para>
-        /// <remarks>
-        /// <para> Set this parameter to a value less than the minimum buffer time. An excessively large value may cause DASH playback stuttering.</para>
-        /// </remarks>
+        /// <para>The minimum update interval, in seconds. Valid values: 1 to 3600. Default value: the duration of two segments. Applicable to DASH. Note: Set this parameter to a value less than the minimum buffer time. A large value may cause stuttering during DASH playback.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>
@@ -81,7 +75,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MinUpdatePeriod { get; set; }
 
         /// <summary>
-        /// <para>The minimum input bitrate threshold (unit: bit/s). A video track must have a bitrate greater than or equal to this threshold to be played from this endpoint. Valid values: integers greater than 0. By default, this parameter is empty and no minimum bitrate is set.</para>
+        /// <para>The minimum input bitrate threshold, in bit/s. The video track must have a bitrate greater than or equal to this threshold to be played from this endpoint. Valid values: integers greater than 0. Default value: empty, which indicates that no minimum bitrate is set.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000000</para>
@@ -90,12 +84,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         [Validation(Required=false)]
         public int? MinVideoBitrate { get; set; }
 
+        /// <summary>
+        /// <para>The part segment cache duration, in milliseconds. The minimum value is twice the PartDurationMs, and the maximum value is three times the SegmentDuration. Applicable only to LL_HLS_CMAF.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1100</para>
+        /// </summary>
         [NameInMap("PartHoldBackMs")]
         [Validation(Required=false)]
         public int? PartHoldBackMs { get; set; }
 
         /// <summary>
-        /// <para>The suggested presentation delay. Unit: seconds. Valid values: 1 to 60. Default value: 3 segment durations.</para>
+        /// <para>The recommended playback start delay, in seconds. Valid values: 1 to 60. Default value: the duration of three segments.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PresentationDelay { get; set; }
 
         /// <summary>
-        /// <para>The number of segments. This parameter applies to the HLS/HLS_CMAF protocol. By default, the channel configuration is used. Valid values: 2 to 100.</para>
+        /// <para>The number of segments. Applicable to the HLS and HLS_CMAF protocols. By default, the configuration of the channel is used. Valid values: 2 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? SegmentCount { get; set; }
 
         /// <summary>
-        /// <para>The segment template. Currently, only NUMBER_TIMELINE (default) is supported. This parameter applies to DASH.</para>
+        /// <para>The segment template. Currently, only NUMBER_TIMELINE is supported. Default value: NUMBER_TIMELINE. Applicable to DASH.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NUMBER_TIMELINE</para>
@@ -127,9 +127,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The stream sorting rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ORIGINAL: retains the original order of the input sub-manifest.</description></item>
-        /// <item><description>VIDEO_BITRATE_ASCENDING: sorts by video stream bitrate in ascending order.</description></item>
-        /// <item><description>VIDEO_BITRATE_DESCENDING: sorts by video stream bitrate in descending order.</description></item>
+        /// <item><description>ORIGINAL: keeps the sorting of the input sub-playlists.</description></item>
+        /// <item><description>VIDEO_BITRATE_ASCENDING: sorts video streams in ascending order of bitrate.</description></item>
+        /// <item><description>VIDEO_BITRATE_DESCENDING: sorts video streams in descending order of bitrate.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

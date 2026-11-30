@@ -58,8 +58,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The identifier for the input file. You can specify either an OSS URL or a media ID.
             /// Valid OSS URL formats:</para>
-            /// <para>1\. <c>oss://bucket/object</c></para>
-            /// <para>2\. <c>http(s)://bucket.oss-[regionId].aliyuncs.com/object</c></para>
+            /// <para>1. <c>oss://bucket/object</c></para>
+            /// <para>2. <c>http(s)://bucket.oss-[regionId].aliyuncs.com/object</c></para>
             /// <para>The <c>bucket</c> must be in the same region as the project, and <c>object</c> is the path to the file.</para>
             /// 
             /// <b>Example:</b>

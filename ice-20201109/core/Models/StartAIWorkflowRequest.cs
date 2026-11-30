@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class StartAIWorkflowRequest : TeaModel {
         /// <summary>
-        /// <para>The tag for the task.</para>
+        /// <para>The task tag. This parameter is optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string DispatchTag { get; set; }
 
         /// <summary>
-        /// <para>A JSON string containing the specific input parameters, such as information about the media assets, standard live streams, or RTC streams.</para>
+        /// <para>The startup parameters for the intelligent workflow. The value is a JSON string, such as media asset information or live streaming/RTC stream information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Inputs { get; set; }
 
         /// <summary>
-        /// <para>A user-defined parameter for passing custom metadata.</para>
+        /// <para>The custom user data. This parameter is optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string UserData { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workflow template.</para>
+        /// <para>The ID of the intelligent workflow template.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>3f44-f1f6-477e-9364-c5e6c49e</b></b></para>

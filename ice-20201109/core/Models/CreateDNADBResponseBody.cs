@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateDNADBResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the DNA database.</para>
+        /// <para>The details of the DNA library.</para>
         /// </summary>
         [NameInMap("DBInfo")]
         [Validation(Required=false)]
         public CreateDNADBResponseBodyDBInfo DBInfo { get; set; }
         public class CreateDNADBResponseBodyDBInfo : TeaModel {
             /// <summary>
-            /// <para>The DNA database ID. Save this ID for use in subsequent API calls.</para>
+            /// <para>The ID of the DNA library. Save this ID for subsequent calls to related operations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>88c6ca184c0e47098a5b665e2a12****</para>
@@ -27,17 +27,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string DBId { get; set; }
 
             /// <summary>
-            /// <para>The description of the DNA database.</para>
+            /// <para>The description of the DNA library.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>这是一个视频DNA库。</para>
+            /// <para>This is a video DNA library.</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The DNA database model.</para>
+            /// <para>The model of the DNA library.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Video</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Model { get; set; }
 
             /// <summary>
-            /// <para>The name of the DNA database.</para>
+            /// <para>The name of the DNA library.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example name</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>After you create the database, its status is <c>offline</c> by default. The status automatically changes to <c>active</c> after the backend completes processing.</para>
+            /// <para>The status of the DNA library. After the library is created, the default status is offline. The status automatically transforms to active after spooling is complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>offline</para>

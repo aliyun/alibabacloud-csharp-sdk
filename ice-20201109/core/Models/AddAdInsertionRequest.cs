@@ -10,14 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class AddAdInsertionRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable ad marker passthrough. Default value: OFF.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>OFF: Disable.</para>
-        /// </description></item>
-        /// <item><description><para>ON: Enable.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>Specifies whether to pass through ad markers. Default value: OFF.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ON</para>
@@ -27,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AdMarkerPassthrough { get; set; }
 
         /// <summary>
-        /// <para>The request URL of the ad decision server (ADS). HTTP and HTTPS are supported. The maximum length is 2,048 characters.</para>
+        /// <para>The URL of the ad decision server. The URL supports the HTTP and HTTPS protocols. It can be up to 2,048 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,7 +31,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AdsUrl { get; set; }
 
         /// <summary>
-        /// <para>The CDN prefix for ad segments. HTTP and HTTPS are supported. The maximum length is 512 characters.</para>
+        /// <para>The CDN prefix for ad segments. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://cdn.com/">http://cdn.com/</a></para>
@@ -48,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CdnAdSegmentUrlPrefix { get; set; }
 
         /// <summary>
-        /// <para>The CDN prefix for content segments. HTTP and HTTPS are supported. The maximum length is 512 characters.</para>
+        /// <para>The CDN prefix for video content segments. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://cdn.com/">http://cdn.com/</a></para>
@@ -58,7 +51,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CdnContentSegmentUrlPrefix { get; set; }
 
         /// <summary>
-        /// <para>The idempotency key that is used to avoid repeated submission. The value can be up to 200 characters in length.</para>
+        /// <para>The client token that is used to ensure idempotence. The token must be unique for each request to prevent duplicate submissions. It can be up to 200 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>0311a423d11a5f7dee713535</b></b></para>
@@ -68,7 +61,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>A JSON string that specifies the player parameter variables and aliases. You can add up to 20 player_params.{name} entries. The name field can be up to 150 characters in length. Each player parameter can include up to 50 key-value pairs. A key can be up to 150 characters long, and a value can be up to 500 characters. Example: { &quot;player_params.{name}&quot;: { &quot;{key}&quot;: &quot;{value}&quot; } }</para>
+        /// <para>The dynamic configuration aliases. The value is a JSON string. You can add up to 20 player_params.{name} entries. The name part can be up to 150 characters in length. Under each player_params.xxx, you can add up to 50 key-value pairs. The key can be up to 150 characters in length, and the value can be up to 500 characters in length. Example:
+        /// {
+        ///   &quot;player_params.{name}&quot;: {
+        ///     &quot;{key}&quot;: &quot;{value}&quot;
+        ///   }
+        /// }</para>
         /// 
         /// <b>Example:</b>
         /// <para>{ &quot;player_params.p1&quot;: { &quot;1&quot;: &quot;abc&quot; } }</para>
@@ -78,7 +76,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ConfigAliases { get; set; }
 
         /// <summary>
-        /// <para>The URL prefix for the source content. HTTP and HTTPS are supported. The maximum length is 512 characters.</para>
+        /// <para>The prefix of the content URL. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -89,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ContentUrlPrefix { get; set; }
 
         /// <summary>
-        /// <para>The name of the configuration. The name must be unique and can be up to 128 characters in length. Letters, digits, underscores (_), and hyphens (-) are supported.</para>
+        /// <para>The name of the configuration. The name must be unique within the same account. It can be up to 128 characters in length and must match the regular expression [A-Za-z0-9_-]+.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -100,7 +98,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Specifies the maximum duration of underfilled time allowed in an ad break. Unit: seconds. Default value: 8 seconds.</para>
+        /// <para>The personalization threshold. Unit: seconds. Default value: 8.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -110,7 +108,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PersonalizationThreshold { get; set; }
 
         /// <summary>
-        /// <para>The HTTP or HTTPS URL of the slate ad. Only MP4 format is supported. The maximum length is 2,048 characters.</para>
+        /// <para>The URL of the slate ad. The URL supports the HTTP and HTTPS protocols and only MP4 files (.mp4). It can be up to 2,048 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://storage.com/slate1.mp4">http://storage.com/slate1.mp4</a></para>

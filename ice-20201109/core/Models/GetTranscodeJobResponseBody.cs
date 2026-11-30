@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetTranscodeJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9EDC30DC-0050-5459-B788-F761B2BE359B</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public GetTranscodeJobResponseBodyTranscodeParentJob TranscodeParentJob { get; set; }
         public class GetTranscodeJobResponseBodyTranscodeParentJob : TeaModel {
             /// <summary>
-            /// <para>Job creation time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
+            /// <para>The job creation time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-01-12T08:49:41Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Job completion time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
+            /// <para>The job completion time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-01-12T08:49:41Z</para>
@@ -47,19 +47,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>Job input group. A single input represents a transcoding job. Multiple inputs represent an audio-video merging job.</para>
+            /// <para>The job input group. A single input indicates a transcoding job, whereas multiple inputs indicate an audio and video merging job.</para>
             /// </summary>
             [NameInMap("InputGroup")]
             [Validation(Required=false)]
             public List<GetTranscodeJobResponseBodyTranscodeParentJobInputGroup> InputGroup { get; set; }
             public class GetTranscodeJobResponseBodyTranscodeParentJobInputGroup : TeaModel {
                 /// <summary>
-                /// <para>Media value:</para>
+                /// <para>The media value:</para>
                 /// <list type="bullet">
-                /// <item><description><para>If Type is OSS, this field is a URL that supports OSS and HTTP protocols.</para>
-                /// </description></item>
-                /// <item><description><para>If Type is Media, this field is a media asset ID.</para>
-                /// </description></item>
+                /// <item><description>If type is OSS, the value is a URL, which supports the OSS and HTTP protocols.</description></item>
+                /// <item><description>If type is Media, the value is a media asset ID.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -70,13 +68,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>Media object type.
-                /// Valid values:</para>
+                /// <para>The media object type. Valid values: </para>
                 /// <list type="bullet">
-                /// <item><description><para>OSS: OSS file.</para>
-                /// </description></item>
-                /// <item><description><para>Media: Media asset ID.</para>
-                /// </description></item>
+                /// <item><description>OSS: OSS file.</description></item>
+                /// <item><description>Media: Media asset ID.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -89,7 +84,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>Number of sub-jobs.</para>
+            /// <para>The number of child jobs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -99,7 +94,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? JobCount { get; set; }
 
             /// <summary>
-            /// <para>Job name.</para>
+            /// <para>The job name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>transcode-job</para>
@@ -109,26 +104,24 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>Job output group.</para>
+            /// <para>The job output group.</para>
             /// </summary>
             [NameInMap("OutputGroup")]
             [Validation(Required=false)]
             public List<GetTranscodeJobResponseBodyTranscodeParentJobOutputGroup> OutputGroup { get; set; }
             public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroup : TeaModel {
                 /// <summary>
-                /// <para>Output media configuration.</para>
+                /// <para>The output media configuration.</para>
                 /// </summary>
                 [NameInMap("Output")]
                 [Validation(Required=false)]
                 public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupOutput Output { get; set; }
                 public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupOutput : TeaModel {
                     /// <summary>
-                    /// <para>Media value:</para>
+                    /// <para>The media value:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>If Type is OSS, this field is a URL that supports OSS and HTTP protocols.</para>
-                    /// </description></item>
-                    /// <item><description><para>If Type is Media, this field is a media asset ID.</para>
-                    /// </description></item>
+                    /// <item><description>If type is OSS, the value is a URL, which supports the OSS and HTTP protocols.</description></item>
+                    /// <item><description>If type is Media, the value is a media asset ID.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -139,7 +132,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Media { get; set; }
 
                     /// <summary>
-                    /// <para>Output stream URL.</para>
+                    /// <para>The output stream URL.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oss://bucket/path/to/video.mp4</para>
@@ -149,13 +142,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string OutputUrl { get; set; }
 
                     /// <summary>
-                    /// <para>Media object type.
-                    /// Valid values:</para>
+                    /// <para>The media object type. Valid values: </para>
                     /// <list type="bullet">
-                    /// <item><description><para>OSS: OSS file.</para>
-                    /// </description></item>
-                    /// <item><description><para>Media: Media asset ID.</para>
-                    /// </description></item>
+                    /// <item><description>OSS: OSS file.</description></item>
+                    /// <item><description>Media: Media asset ID.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -168,21 +158,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>Job processing configuration.</para>
+                /// <para>The job processing configuration.</para>
                 /// </summary>
                 [NameInMap("ProcessConfig")]
                 [Validation(Required=false)]
                 public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfig ProcessConfig { get; set; }
                 public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfig : TeaModel {
                     /// <summary>
-                    /// <para>Multi-input merging configuration</para>
+                    /// <para>The multi-input stream mixing configuration.</para>
                     /// </summary>
                     [NameInMap("CombineConfigs")]
                     [Validation(Required=false)]
                     public List<GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigCombineConfigs> CombineConfigs { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigCombineConfigs : TeaModel {
                         /// <summary>
-                        /// <para>Audio stream index</para>
+                        /// <para>The audio stream index.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -193,7 +183,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string AudioIndex { get; set; }
 
                         /// <summary>
-                        /// <para>Duration of the input stream. Default: video duration.</para>
+                        /// <para>The duration of the input stream. Default value: the video duration.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>20.0</para>
@@ -203,7 +193,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public double? Duration { get; set; }
 
                         /// <summary>
-                        /// <para>Start time of the input stream. Default: 0</para>
+                        /// <para>The start time of the input stream. Default value: 0.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0.0</para>
@@ -213,7 +203,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public double? Start { get; set; }
 
                         /// <summary>
-                        /// <para>Video stream index</para>
+                        /// <para>The video stream index.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -226,14 +216,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Encryption configuration.</para>
+                    /// <para>The encryption configuration.</para>
                     /// </summary>
                     [NameInMap("Encryption")]
                     [Validation(Required=false)]
                     public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigEncryption Encryption { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigEncryption : TeaModel {
                         /// <summary>
-                        /// <para>Ciphertext of the encryption key for standard encryption.</para>
+                        /// <para>The ciphertext of the standard encryption key.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>MTYi00NDU0LTg5O****</para>
@@ -243,7 +233,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CipherText { get; set; }
 
                         /// <summary>
-                        /// <para>Decryption service endpoint for standard encryption.</para>
+                        /// <para>The decryption service URL for standard encryption.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para><a href="https://sample.com/path?CipherText=MTYi00NDU0LTg5O">https://sample.com/path?CipherText=MTYi00NDU0LTg5O</a>****</para>
@@ -253,7 +243,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string DecryptKeyUri { get; set; }
 
                         /// <summary>
-                        /// <para>Encryption type.</para>
+                        /// <para>The encryption type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>PrivateEncryption</para>
@@ -263,7 +253,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string EncryptType { get; set; }
 
                         /// <summary>
-                        /// <para>Key service type. Only KMS and Base64 are supported.</para>
+                        /// <para>The key service type. Currently, only KMS and Base64 are supported.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>KMS</para>
@@ -275,21 +265,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Image watermark configuration.</para>
+                    /// <para>The image watermark configuration.</para>
                     /// </summary>
                     [NameInMap("ImageWatermarks")]
                     [Validation(Required=false)]
                     public List<GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarks> ImageWatermarks { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarks : TeaModel {
                         /// <summary>
-                        /// <para>Override parameters. If specified, these parameters override the corresponding template parameters.</para>
+                        /// <para>The override parameters. If specified, these parameters override the corresponding parameters in the template.</para>
                         /// </summary>
                         [NameInMap("OverwriteParams")]
                         [Validation(Required=false)]
                         public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParams OverwriteParams { get; set; }
                         public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParams : TeaModel {
                             /// <summary>
-                            /// <para>Watermark position, x.</para>
+                            /// <para>The X-coordinate of the watermark position.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -299,7 +289,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Dx { get; set; }
 
                             /// <summary>
-                            /// <para>Watermark position, y.</para>
+                            /// <para>The Y-coordinate of the watermark position.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -309,19 +299,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Dy { get; set; }
 
                             /// <summary>
-                            /// <para>Watermark image file.</para>
+                            /// <para>The watermark image file.</para>
                             /// </summary>
                             [NameInMap("File")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParamsFile File { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParamsFile : TeaModel {
                                 /// <summary>
-                                /// <para>Media value:</para>
+                                /// <para>The media value.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>If Type is OSS, this field is a URL that supports OSS and HTTP protocols.</para>
-                                /// </description></item>
-                                /// <item><description><para>If Type is Media, this field is a media asset ID.</para>
-                                /// </description></item>
+                                /// <item><description>If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.</description></item>
+                                /// <item><description>If the type is Media, the value is a media asset ID.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -332,13 +320,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Media { get; set; }
 
                                 /// <summary>
-                                /// <para>Media object type.
-                                /// Valid values:</para>
+                                /// <para>The media object type. Valid values: </para>
                                 /// <list type="bullet">
-                                /// <item><description><para>OSS: OSS file.</para>
-                                /// </description></item>
-                                /// <item><description><para>Media: Media asset ID.</para>
-                                /// </description></item>
+                                /// <item><description>OSS: OSS file.</description></item>
+                                /// <item><description>Media: Media asset ID.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -351,7 +336,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Height.</para>
+                            /// <para>The height.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>32</para>
@@ -361,7 +346,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Height { get; set; }
 
                             /// <summary>
-                            /// <para>Reference position: TopLeft, TopRight, BottomLeft, BottomRight. Default: TopLeft.</para>
+                            /// <para>The reference position. Valid values: TopLeft, TopRight, BottomLeft, and BottomRight. Default value: TopLeft.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>TopLeft</para>
@@ -371,14 +356,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string ReferPos { get; set; }
 
                             /// <summary>
-                            /// <para>Display time settings.</para>
+                            /// <para>The display time settings.</para>
                             /// </summary>
                             [NameInMap("Timeline")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParamsTimeline Timeline { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParamsTimeline : TeaModel {
                                 /// <summary>
-                                /// <para>Display duration in seconds or &quot;ToEND&quot;.</para>
+                                /// <para>The display duration, in seconds, or ToEND.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>ToEND</para>
@@ -388,7 +373,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Duration { get; set; }
 
                                 /// <summary>
-                                /// <para>Start time.</para>
+                                /// <para>The start time.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>00:00:05</para>
@@ -400,7 +385,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Width.</para>
+                            /// <para>The width.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>32</para>
@@ -412,7 +397,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         }
 
                         /// <summary>
-                        /// <para>Template ID.</para>
+                        /// <para>The template ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>9547c6ad97cb4f2aaa29683ebd18d410</para>
@@ -424,21 +409,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Subtitle embedding configuration.</para>
+                    /// <para>The subtitle burn-in configuration.</para>
                     /// </summary>
                     [NameInMap("Subtitles")]
                     [Validation(Required=false)]
                     public List<GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigSubtitles> Subtitles { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigSubtitles : TeaModel {
                         /// <summary>
-                        /// <para>Override parameters. If specified, these parameters override the corresponding template parameters.</para>
+                        /// <para>The override parameters. If specified, these parameters override the corresponding parameters in the template.</para>
                         /// </summary>
                         [NameInMap("OverwriteParams")]
                         [Validation(Required=false)]
                         public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigSubtitlesOverwriteParams OverwriteParams { get; set; }
                         public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigSubtitlesOverwriteParams : TeaModel {
                             /// <summary>
-                            /// <para>File encoding format.</para>
+                            /// <para>The file encoding format.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>UTF-8</para>
@@ -448,19 +433,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string CharEnc { get; set; }
 
                             /// <summary>
-                            /// <para>Subtitle file.</para>
+                            /// <para>The subtitle file.</para>
                             /// </summary>
                             [NameInMap("File")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigSubtitlesOverwriteParamsFile File { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigSubtitlesOverwriteParamsFile : TeaModel {
                                 /// <summary>
-                                /// <para>Media value:</para>
+                                /// <para>The media value.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>If Type is OSS, this field is a URL that supports OSS and HTTP protocols.</para>
-                                /// </description></item>
-                                /// <item><description><para>If Type is Media, this field is a media asset ID.</para>
-                                /// </description></item>
+                                /// <item><description>If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.</description></item>
+                                /// <item><description>If the type is Media, the value is a media asset ID.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -471,13 +454,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Media { get; set; }
 
                                 /// <summary>
-                                /// <para>Media object type.
-                                /// Valid values:</para>
+                                /// <para>The media object type. Valid values: </para>
                                 /// <list type="bullet">
-                                /// <item><description><para>OSS: OSS file.</para>
-                                /// </description></item>
-                                /// <item><description><para>Media: Media asset ID.</para>
-                                /// </description></item>
+                                /// <item><description>OSS: OSS file.</description></item>
+                                /// <item><description>Media: Media asset ID.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -490,7 +470,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Subtitle file format.</para>
+                            /// <para>The subtitle file format.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>vtt</para>
@@ -502,7 +482,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         }
 
                         /// <summary>
-                        /// <para>Template ID.</para>
+                        /// <para>The template ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>9547c6ad97cb4f2aaa29683ebd18d410</para>
@@ -514,21 +494,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Text watermark configuration.</para>
+                    /// <para>The text watermark configuration.</para>
                     /// </summary>
                     [NameInMap("TextWatermarks")]
                     [Validation(Required=false)]
                     public List<GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTextWatermarks> TextWatermarks { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTextWatermarks : TeaModel {
                         /// <summary>
-                        /// <para>Override parameters. If specified, these parameters override the corresponding template parameters.</para>
+                        /// <para>The override parameters. If specified, these parameters override the corresponding parameters in the template.</para>
                         /// </summary>
                         [NameInMap("OverwriteParams")]
                         [Validation(Required=false)]
                         public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTextWatermarksOverwriteParams OverwriteParams { get; set; }
                         public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTextWatermarksOverwriteParams : TeaModel {
                             /// <summary>
-                            /// <para>Adjust font size based on output video size. Valid values: true / false. Default: false.</para>
+                            /// <para>Specifies whether to adjust the font size based on the output video size. Default value: false.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>false</para>
@@ -538,7 +518,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Adaptive { get; set; }
 
                             /// <summary>
-                            /// <para>Border color.</para>
+                            /// <para>The border color.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>#006400</para>
@@ -548,7 +528,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string BorderColor { get; set; }
 
                             /// <summary>
-                            /// <para>Border width.</para>
+                            /// <para>The border width.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>0</para>
@@ -558,7 +538,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public int? BorderWidth { get; set; }
 
                             /// <summary>
-                            /// <para>Watermark text. Do not Base64 encode. The string must be UTF-8 encoded.</para>
+                            /// <para>The watermark text. Base64 encoding is not required. The string must be UTF-8 encoded.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>test watermark</para>
@@ -568,7 +548,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Content { get; set; }
 
                             /// <summary>
-                            /// <para>Transparency.</para>
+                            /// <para>The transparency.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1.0</para>
@@ -578,7 +558,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string FontAlpha { get; set; }
 
                             /// <summary>
-                            /// <para>Color.</para>
+                            /// <para>The color.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>#006400</para>
@@ -588,7 +568,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string FontColor { get; set; }
 
                             /// <summary>
-                            /// <para>Font.</para>
+                            /// <para>The font.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>SimSun</para>
@@ -598,7 +578,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string FontName { get; set; }
 
                             /// <summary>
-                            /// <para>Font size.</para>
+                            /// <para>The font size.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>16</para>
@@ -608,7 +588,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public int? FontSize { get; set; }
 
                             /// <summary>
-                            /// <para>Watermark position, distance from the left.</para>
+                            /// <para>The left margin of the watermark.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -618,7 +598,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Left { get; set; }
 
                             /// <summary>
-                            /// <para>Watermark position, distance from the top.</para>
+                            /// <para>The top margin of the watermark.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -630,7 +610,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         }
 
                         /// <summary>
-                        /// <para>Template ID.</para>
+                        /// <para>The template ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>9547c6ad97cb4f2aaa29683ebd18d410</para>
@@ -642,35 +622,32 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Transcoding configuration.</para>
+                    /// <para>The transcoding configuration.</para>
                     /// </summary>
                     [NameInMap("Transcode")]
                     [Validation(Required=false)]
                     public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscode Transcode { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscode : TeaModel {
                         /// <summary>
-                        /// <para>Override parameters. If specified, these parameters override the corresponding template parameters.</para>
+                        /// <para>The override parameters. If specified, these parameters override the corresponding parameters in the template.</para>
                         /// </summary>
                         [NameInMap("OverwriteParams")]
                         [Validation(Required=false)]
                         public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParams OverwriteParams { get; set; }
                         public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParams : TeaModel {
                             /// <summary>
-                            /// <para>Audio settings.</para>
+                            /// <para>The audio settings.</para>
                             /// </summary>
                             [NameInMap("Audio")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsAudio Audio { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsAudio : TeaModel {
                                 /// <summary>
-                                /// <para>Audio bitrate of the output file.</para>
+                                /// <para>The audio bitrate of the output file.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Valid range: [8, 1000]</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Kbps</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: 128</para>
-                                /// </description></item>
+                                /// <item><description>Valid values: 8 to 1000.</description></item>
+                                /// <item><description>Unit: Kbit/s.</description></item>
+                                /// <item><description>Default value: 128.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -681,8 +658,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Bitrate { get; set; }
 
                                 /// <summary>
-                                /// <para>Number of sound channels.
-                                /// Default value: 2</para>
+                                /// <para>The number of audio channels. Default value: 2.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>2</para>
@@ -692,8 +668,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Channels { get; set; }
 
                                 /// <summary>
-                                /// <para>Audio codec format: AAC, MP3, VORBIS, FLAC.
-                                /// Default value: AAC</para>
+                                /// <para>The audio codec format. Valid values: AAC, MP3, VORBIS, and FLAC.
+                                /// Default value: AAC.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>AAC</para>
@@ -703,8 +679,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Codec { get; set; }
 
                                 /// <summary>
-                                /// <para>Audio encoding preset.
-                                /// When Codec is AAC, valid values are aac_low, aac_he, aac_he_v2, aac_ld, aac_eld.</para>
+                                /// <para>The audio encoding profile. When Codec is set to AAC, valid values are aac_low, aac_he, aac_he_v2, aac_ld, and aac_eld.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>aac_low</para>
@@ -714,7 +689,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Profile { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to remove the audio stream.</para>
+                                /// <para>Specifies whether to remove the audio stream.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>false</para>
@@ -724,14 +699,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Remove { get; set; }
 
                                 /// <summary>
-                                /// <para>Sample rate.</para>
+                                /// <para>The sample rate.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Default value: 44100</para>
-                                /// </description></item>
-                                /// <item><description><para>Supported values: 22050, 32000, 44100, 48000, 96000,</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Hz</para>
-                                /// </description></item>
+                                /// <item><description>Default value: 44100.</description></item>
+                                /// <item><description>Valid values: 22050, 32000, 44100, 48000, and 96000.</description></item>
+                                /// <item><description>Unit: Hz.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -742,14 +714,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Samplerate { get; set; }
 
                                 /// <summary>
-                                /// <para>Volume control.</para>
+                                /// <para>The volume control settings.</para>
                                 /// </summary>
                                 [NameInMap("Volume")]
                                 [Validation(Required=false)]
                                 public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsAudioVolume Volume { get; set; }
                                 public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsAudioVolume : TeaModel {
                                     /// <summary>
-                                    /// <para>Target volume.</para>
+                                    /// <para>The target volume.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>-6</para>
@@ -759,7 +731,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                     public string IntegratedLoudnessTarget { get; set; }
 
                                     /// <summary>
-                                    /// <para>Volume range.</para>
+                                    /// <para>The loudness range.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>8</para>
@@ -769,7 +741,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                     public string LoudnessRangeTarget { get; set; }
 
                                     /// <summary>
-                                    /// <para>Volume adjustment method.</para>
+                                    /// <para>The volume adjustment method.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>auto</para>
@@ -779,7 +751,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                     public string Method { get; set; }
 
                                     /// <summary>
-                                    /// <para>Peak volume.</para>
+                                    /// <para>The peak volume.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>-1</para>
@@ -793,14 +765,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Container format settings.</para>
+                            /// <para>The container format settings.</para>
                             /// </summary>
                             [NameInMap("Container")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsContainer Container { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsContainer : TeaModel {
                                 /// <summary>
-                                /// <para>Container format.</para>
+                                /// <para>The container format.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>mp4</para>
@@ -812,21 +784,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Muxing settings.</para>
+                            /// <para>The muxing settings.</para>
                             /// </summary>
                             [NameInMap("MuxConfig")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsMuxConfig MuxConfig { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsMuxConfig : TeaModel {
                                 /// <summary>
-                                /// <para>Segmentation settings.</para>
+                                /// <para>The segmentation settings.</para>
                                 /// </summary>
                                 [NameInMap("Segment")]
                                 [Validation(Required=false)]
                                 public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsMuxConfigSegment Segment { get; set; }
                                 public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsMuxConfigSegment : TeaModel {
                                     /// <summary>
-                                    /// <para>Segment length.</para>
+                                    /// <para>The segment duration.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>10</para>
@@ -836,7 +808,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                     public string Duration { get; set; }
 
                                     /// <summary>
-                                    /// <para>Forced segmentation time points.</para>
+                                    /// <para>The forced segmentation time.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>2,3</para>
@@ -850,16 +822,16 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Conditional transcoding parameters.</para>
+                            /// <para>The conditional transcoding parameters.</para>
                             /// </summary>
                             [NameInMap("TransConfig")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsTransConfig TransConfig { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsTransConfig : TeaModel {
                                 /// <summary>
-                                /// <para>Resolution adjustment method. This parameter takes effect only when both Width and Height are specified. It can be used together with LongShortMode.</para>
-                                /// <para>Valid values: rescale, crop, pad, none.</para>
-                                /// <para>Default value: none.</para>
+                                /// <para>The method for adjusting the display aspect ratio (DAR). This parameter takes effect only when both Width and Height are specified. It can be used together with LongShortMode.
+                                /// Valid values: rescale, crop, pad, and none.
+                                /// Default value: none.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>none</para>
@@ -869,18 +841,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string AdjDarMethod { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check audio bitrate. IsCheckAudioBitrate and IsCheckAudioBitrateFail are mutually exclusive. IsCheckAudioBitrateFail takes precedence.</para>
+                                /// <para>Specifies whether to check the audio bitrate. You can specify only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail. IsCheckAudioBitrateFail has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input audio bitrate is lower than the output setting, transcode using the input audio bitrate.</para>
+                                /// <item><description><para>true: Check. If the input audio bitrate is lower than the output setting, the audio is transcoded based on the input audio bitrate.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
                                 /// </list>
                                 /// <para>Default value:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>If this parameter is empty and the codec differs from the input source: false.</para>
+                                /// <item><description><para>false if the parameter is empty and the codec is different from the input source.</para>
                                 /// </description></item>
-                                /// <item><description><para>If this parameter is empty and the codec matches the input source: true.</para>
+                                /// <item><description><para>true if the parameter is empty and the codec is the same as the input source.</para>
                                 /// </description></item>
                                 /// </list>
                                 /// 
@@ -892,9 +864,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckAudioBitrate { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check audio bitrate. IsCheckAudioBitrate and IsCheckAudioBitrateFail are mutually exclusive. This parameter takes precedence.</para>
+                                /// <para>Specifies whether to check the audio bitrate. You can specify only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail. This parameter has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input audio bitrate is lower than the output setting, return a transcoding failure.</para>
+                                /// <item><description><para>true: Check. If the input audio bitrate is lower than the output setting, a transcoding failure is returned.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
@@ -909,9 +881,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckAudioBitrateFail { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check video resolution. IsCheckReso and IsCheckResoFail are mutually exclusive. IsCheckResoFail takes precedence.</para>
+                                /// <para>Specifies whether to check the video resolution. You can specify only one of IsCheckReso and IsCheckResoFail. IsCheckResoFail has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input video resolution (width or height) is smaller than the output setting, transcode using the input video resolution.</para>
+                                /// <item><description><para>true: Check. If the width or height of the input video resolution is smaller than the output setting, the video is transcoded based on the input video resolution.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
@@ -926,9 +898,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckReso { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check video resolution. IsCheckReso and IsCheckResoFail are mutually exclusive. This parameter takes precedence.</para>
+                                /// <para>Specifies whether to check the video resolution. You can specify only one of IsCheckReso and IsCheckResoFail. This parameter has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input video resolution (width or height) is smaller than the output setting, return a transcoding failure.</para>
+                                /// <item><description><para>true: Check. If the width or height of the input video resolution is smaller than the output setting, a transcoding failure is returned.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
@@ -943,9 +915,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckResoFail { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check video bitrate. IsCheckVideoBitrate and IsCheckVideoBitrateFail are mutually exclusive. IsCheckVideoBitrateFail takes precedence.</para>
+                                /// <para>Specifies whether to check the video bitrate. You can specify only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail. IsCheckVideoBitrateFail has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input video bitrate is lower than the output setting, transcode using the input video bitrate.</para>
+                                /// <item><description><para>true: Check. If the input video bitrate is lower than the output setting, the video is transcoded based on the input video bitrate.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
@@ -960,9 +932,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckVideoBitrate { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check video bitrate. IsCheckVideoBitrate and IsCheckVideoBitrateFail are mutually exclusive. This parameter takes precedence.</para>
+                                /// <para>Specifies whether to check the video bitrate. You can specify only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail. This parameter has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input video bitrate is lower than the output setting, return a transcoding failure.</para>
+                                /// <item><description><para>true: Check. If the input video bitrate is lower than the output setting, a transcoding failure is returned.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
@@ -977,13 +949,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckVideoBitrateFail { get; set; }
 
                                 /// <summary>
-                                /// <para>Video transcoding mode. Valid values:</para>
+                                /// <para>The video transcoding mode. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>onepass: generally used for ABR. Faster encoding than twopass.</para>
+                                /// <item><description><para>onepass: Typically used for ABR. The encoding speed is faster than twopass.</para>
                                 /// </description></item>
-                                /// <item><description><para>twopass: generally used for VBR. Slower encoding than onepass.</para>
+                                /// <item><description><para>twopass: Typically used for VBR. The encoding speed is slower than onepass.</para>
                                 /// </description></item>
-                                /// <item><description><para>CBR: constant bitrate mode.</para>
+                                /// <item><description><para>CBR: Constant bitrate mode.</para>
                                 /// </description></item>
                                 /// </list>
                                 /// <para>Default value: onepass.</para>
@@ -998,19 +970,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Video settings.</para>
+                            /// <para>The video settings.</para>
                             /// </summary>
                             [NameInMap("Video")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsVideo Video { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsVideo : TeaModel {
                                 /// <summary>
-                                /// <para>Maximum ABR bitrate (valid only for narrow-high 1)</para>
+                                /// <para>The maximum bitrate for ABR. This parameter is valid only for Narrowband HD 1.0.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Valid range: [10, 50000],</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Kbps.</para>
-                                /// </description></item>
+                                /// <item><description>Valid values: 10 to 50000.</description></item>
+                                /// <item><description>Unit: Kbit/s.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -1021,13 +991,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string AbrMax { get; set; }
 
                                 /// <summary>
-                                /// <para>Video average bitrate.</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Valid range: [10, 50000].</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Kbps.</para>
-                                /// </description></item>
-                                /// </list>
+                                /// <para>The average video bitrate. Valid values: 10 to 50000. Unit: Kbps.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>3000</para>
@@ -1037,14 +1001,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Bitrate { get; set; }
 
                                 /// <summary>
-                                /// <para>Buffer size</para>
+                                /// <para>The buffer size.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Valid range: [1000, 128000]</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: 6000</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Kb</para>
-                                /// </description></item>
+                                /// <item><description>Valid values: 1000 to 128000.</description></item>
+                                /// <item><description>Default value: 6000.</description></item>
+                                /// <item><description>Unit: Kbit.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -1055,7 +1016,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Bufsize { get; set; }
 
                                 /// <summary>
-                                /// <para>Encoding format.</para>
+                                /// <para>The encoding format.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>H.264</para>
@@ -1065,14 +1026,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Codec { get; set; }
 
                                 /// <summary>
-                                /// <para>Bitrate-quality control factor.</para>
+                                /// <para>The constant rate factor (CRF) for bitrate-quality control.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Valid range: [0, 51].</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: 23 for H.264, 26 for H.265.</para>
-                                /// </description></item>
-                                /// <item><description><para>If Crf is set, the Bitrate setting is ignored.</para>
-                                /// </description></item>
+                                /// <item><description>Valid values: 0 to 51.</description></item>
+                                /// <item><description>Default value: 23 for H.264 and 26 for H.265.</description></item>
+                                /// <item><description>If Crf is specified, the Bitrate parameter does not take effect.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -1083,11 +1041,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Crf { get; set; }
 
                                 /// <summary>
-                                /// <para>Video cropping.
-                                /// Two methods are supported.
-                                /// Automatically detect and crop black bars by setting this parameter to &quot;border&quot;.
-                                /// Custom cropping in the format: width:height:left:top.
-                                /// Example: 1280:800:0:140</para>
+                                /// <para>The cropping settings for the video.
+                                /// Two methods are supported:</para>
+                                /// <list type="bullet">
+                                /// <item><description>Automatic detection and cropping of black borders: set the value to border.</description></item>
+                                /// <item><description>Custom cropping: use the format width:height:left:top.
+                                /// Example: 1280:800:0:140.</description></item>
+                                /// </list>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>1280:800:0:140</para>
@@ -1097,14 +1057,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Crop { get; set; }
 
                                 /// <summary>
-                                /// <para>Frame rate.</para>
+                                /// <para>The frame rate.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Valid range: (0, 60].</para>
-                                /// </description></item>
-                                /// <item><description><para>If the input file frame rate exceeds 60, use 60.</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: input file frame rate.</para>
-                                /// </description></item>
+                                /// <item><description>Valid values: greater than 0 and less than or equal to 60.</description></item>
+                                /// <item><description>If the frame rate of the input file exceeds 60, the value 60 is used.</description></item>
+                                /// <item><description>Default value: the frame rate of the input file.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -1115,12 +1072,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Fps { get; set; }
 
                                 /// <summary>
-                                /// <para>Maximum number of frames between keyframes.</para>
+                                /// <para>The maximum number of frames between two keyframes.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Valid range: [1, 1080000].</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: 250.</para>
-                                /// </description></item>
+                                /// <item><description>Valid values: 1 to 1080000.</description></item>
+                                /// <item><description>Default value: 250.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -1131,14 +1086,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Gop { get; set; }
 
                                 /// <summary>
-                                /// <para>Height.</para>
+                                /// <para>The height of the video.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Valid range: [128, 4096].</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: px.</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: original video height.</para>
-                                /// </description></item>
+                                /// <item><description>Valid values: 128 to 4096.</description></item>
+                                /// <item><description>Unit: pixels.</description></item>
+                                /// <item><description>Default value: the original height of the video.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -1149,7 +1101,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Height { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to enable automatic rotation (long-short edge mode).</para>
+                                /// <para>Specifies whether to enable adaptive screen orientation (long-short side mode).</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>false</para>
@@ -1159,12 +1111,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string LongShortMode { get; set; }
 
                                 /// <summary>
-                                /// <para>Peak video bitrate</para>
+                                /// <para>The peak video bitrate.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Valid range: [10, 50000]</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Kbps.</para>
-                                /// </description></item>
+                                /// <item><description>Valid values: 10 to 50000.</description></item>
+                                /// <item><description>Unit: Kbit/s.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -1175,12 +1125,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Maxrate { get; set; }
 
                                 /// <summary>
-                                /// <para>Black bar padding parameters</para>
+                                /// <para>The padding settings for adding black borders to the video.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Format: width:height:left:top.</para>
-                                /// </description></item>
-                                /// <item><description><para>Example: 1280:800:0:140</para>
-                                /// </description></item>
+                                /// <item><description>Format: width:height:left:top.</description></item>
+                                /// <item><description>Example: 1280:800:0:140.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -1191,8 +1139,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Pad { get; set; }
 
                                 /// <summary>
-                                /// <para>Video color format.
-                                /// Valid values: yuv420p, yuvj420p, and other standard color formats.</para>
+                                /// <para>The video color format. Valid values: standard color formats such as yuv420p and yuvj420p.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>yuv420p</para>
@@ -1202,8 +1149,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string PixFmt { get; set; }
 
                                 /// <summary>
-                                /// <para>Video encoder preset. This parameter is supported only for H.264.
-                                /// Supported values: veryfast, fast, medium, slow, slower.
+                                /// <para>The preset for the video algorithm. This parameter is supported only for H.264.
+                                /// Valid values: veryfast, fast, medium, slow, and slower.
                                 /// Default value: medium.</para>
                                 /// 
                                 /// <b>Example:</b>
@@ -1214,15 +1161,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Preset { get; set; }
 
                                 /// <summary>
-                                /// <para>Encoding profile.
-                                /// Supported values: baseline, main, high.</para>
+                                /// <para>The encoding profile. Supported values: baseline, main, and high.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>baseline: for mobile devices.</para>
-                                /// </description></item>
-                                /// <item><description><para>main: for standard-resolution devices.</para>
-                                /// </description></item>
-                                /// <item><description><para>high: for high-resolution devices.</para>
-                                /// </description></item>
+                                /// <item><description>baseline: For shift devices.</description></item>
+                                /// <item><description>main: For standard resolution devices.</description></item>
+                                /// <item><description>high: For high resolution devices.</description></item>
                                 /// </list>
                                 /// <para>Default value: high.</para>
                                 /// 
@@ -1234,7 +1177,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Profile { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to remove the video.</para>
+                                /// <para>Specifies whether to remove the video.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>false</para>
@@ -1244,8 +1187,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Remove { get; set; }
 
                                 /// <summary>
-                                /// <para>Scan mode.
-                                /// Supported values: interlaced, progressive.</para>
+                                /// <para>The scan mode. Valid values: interlaced and progressive.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>progressive</para>
@@ -1255,14 +1197,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string ScanMode { get; set; }
 
                                 /// <summary>
-                                /// <para>Width.</para>
+                                /// <para>The width of the video.</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Valid range: [128, 4096].</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: px.</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: original video width.</para>
-                                /// </description></item>
+                                /// <item><description>Valid values: 128 to 4096.</description></item>
+                                /// <item><description>Unit: pixels.</description></item>
+                                /// <item><description>Default value: the original width of the video.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -1277,7 +1216,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         }
 
                         /// <summary>
-                        /// <para>Template ID.</para>
+                        /// <para>The template ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>9547c6ad97cb4f2aaa29683ebd18d410</para>
@@ -1293,7 +1232,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>Parent job ID.</para>
+            /// <para>The parent job ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8b2198504dd340b7b3c9842a74fc9baa</para>
@@ -1303,7 +1242,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ParentJobId { get; set; }
 
             /// <summary>
-            /// <para>Job completion percentage.</para>
+            /// <para>The job completion percentage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -1313,7 +1252,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Percent { get; set; }
 
             /// <summary>
-            /// <para>Request ID at job submission.</para>
+            /// <para>The request ID for the job submission.</para>
             /// 
             /// <b>Example:</b>
             /// <para>31E30781-9495-5E2D-A84D-759B0A01E262</para>
@@ -1323,14 +1262,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>Job scheduling configuration.</para>
+            /// <para>The job scheduling configuration.</para>
             /// </summary>
             [NameInMap("ScheduleConfig")]
             [Validation(Required=false)]
             public GetTranscodeJobResponseBodyTranscodeParentJobScheduleConfig ScheduleConfig { get; set; }
             public class GetTranscodeJobResponseBodyTranscodeParentJobScheduleConfig : TeaModel {
                 /// <summary>
-                /// <para>Pipeline ID.</para>
+                /// <para>The pipeline ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>e37ebee5d98b4781897f6086e89f9c56</para>
@@ -1340,7 +1279,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string PipelineId { get; set; }
 
                 /// <summary>
-                /// <para>Job priority. Higher numbers indicate higher priority. Valid range: 1–10.</para>
+                /// <para>The job priority. A larger value indicates a higher priority. Valid values: 1 to 10.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -1352,12 +1291,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>Job status.</para>
+            /// <para>The job status. Valid values: </para>
             /// <list type="bullet">
-            /// <item><description><para>Success: All sub-jobs completed successfully.</para>
-            /// </description></item>
-            /// <item><description><para>Fail: All sub-jobs failed.</para>
-            /// </description></item>
+            /// <item><description>Success: At least one child job succeeds after all child jobs are completed.</description></item>
+            /// <item><description>Fail: All child jobs fail.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1368,7 +1305,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>Job submission time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
+            /// <para>The job submission time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-01-12T08:49:41Z</para>
@@ -1378,14 +1315,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string SubmitTime { get; set; }
 
             /// <summary>
-            /// <para>List of sub-jobs.</para>
+            /// <para>The child job list.</para>
             /// </summary>
             [NameInMap("TranscodeJobList")]
             [Validation(Required=false)]
             public List<GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobList> TranscodeJobList { get; set; }
             public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobList : TeaModel {
                 /// <summary>
-                /// <para>Job creation time.</para>
+                /// <para>The job creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-01-12T08:49:41Z</para>
@@ -1395,7 +1332,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>Job completion time.</para>
+                /// <para>The job completion time. The time is in ISO 8601 format and displayed in UTC (ending with Z).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-01-12T08:49:41Z</para>
@@ -1405,14 +1342,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string FinishTime { get; set; }
 
                 /// <summary>
-                /// <para>Job input group. A single input represents a transcoding job. Multiple inputs represent an audio-video merging job.</para>
+                /// <para>The job input group. A single input indicates a transcoding job, whereas multiple inputs indicate an audio and video merging job.</para>
                 /// </summary>
                 [NameInMap("InputGroup")]
                 [Validation(Required=false)]
                 public List<GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListInputGroup> InputGroup { get; set; }
                 public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListInputGroup : TeaModel {
                     /// <summary>
-                    /// <para>Media stream URL. Specify this parameter only when transcoding a media stream.</para>
+                    /// <para>The media asset stream URL. This parameter is returned only when a media asset stream is transcoded.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oss://bucket/path/to/video.mp4</para>
@@ -1422,13 +1359,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string InputUrl { get; set; }
 
                     /// <summary>
-                    /// <para>Media value:</para>
-                    /// <list type="bullet">
-                    /// <item><description><para>If Type is OSS, this field is a URL that supports OSS and HTTP protocols.</para>
-                    /// </description></item>
-                    /// <item><description><para>If Type is Media, this field is a media asset ID.</para>
-                    /// </description></item>
-                    /// </list>
+                    /// <para>The media value. If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols. If Type is set to Media, the value is a media asset ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oss://bucket/path/to/video.mp4</para>
@@ -1438,13 +1369,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Media { get; set; }
 
                     /// <summary>
-                    /// <para>Media object type.
-                    /// Valid values:</para>
+                    /// <para>The media object type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>OSS: OSS file.</para>
-                    /// </description></item>
-                    /// <item><description><para>Media: Media asset ID.</para>
-                    /// </description></item>
+                    /// <item><description>OSS: OSS file.</description></item>
+                    /// <item><description>Media: media asset ID.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -1457,7 +1385,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>Sub-job ID.</para>
+                /// <para>The child job ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7d6a7e0d4db2457a8d45ff5d43e1bf0a</para>
@@ -1467,7 +1395,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string JobId { get; set; }
 
                 /// <summary>
-                /// <para>Index of the sub-job within the entire job.</para>
+                /// <para>The index number of the child job within the parent job.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -1477,7 +1405,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? JobIndex { get; set; }
 
                 /// <summary>
-                /// <para>Job name.</para>
+                /// <para>The job name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>transcode-job</para>
@@ -1487,21 +1415,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>Generated video media information.</para>
+                /// <para>The media information of the generated video.</para>
                 /// </summary>
                 [NameInMap("OutFileMeta")]
                 [Validation(Required=false)]
                 public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta OutFileMeta { get; set; }
                 public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta : TeaModel {
                     /// <summary>
-                    /// <para>Audio stream information.</para>
+                    /// <para>The audio stream information.</para>
                     /// </summary>
                     [NameInMap("AudioStreamInfoList")]
                     [Validation(Required=false)]
                     public List<GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMetaAudioStreamInfoList> AudioStreamInfoList { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMetaAudioStreamInfoList : TeaModel {
                         /// <summary>
-                        /// <para>Bitrate.</para>
+                        /// <para>The bitrate.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0.f</para>
@@ -1511,7 +1439,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Bitrate { get; set; }
 
                         /// <summary>
-                        /// <para>Channel layout.</para>
+                        /// <para>The channel layout.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>stereo</para>
@@ -1521,7 +1449,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string ChannelLayout { get; set; }
 
                         /// <summary>
-                        /// <para>Number of sound channels.</para>
+                        /// <para>The number of audio channels.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -1531,7 +1459,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Channels { get; set; }
 
                         /// <summary>
-                        /// <para>Encoding format name.</para>
+                        /// <para>The long name of the codec.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>AAC (Advanced Audio Coding)</para>
@@ -1541,7 +1469,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CodecLongName { get; set; }
 
                         /// <summary>
-                        /// <para>Encoding format.</para>
+                        /// <para>The encoding format.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>aac</para>
@@ -1551,7 +1479,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CodecName { get; set; }
 
                         /// <summary>
-                        /// <para>Codec tag.</para>
+                        /// <para>The codec tag.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0x000f</para>
@@ -1561,7 +1489,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CodecTag { get; set; }
 
                         /// <summary>
-                        /// <para>Codec tag name.</para>
+                        /// <para>The codec tag string.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>[15][0][0][0]</para>
@@ -1571,7 +1499,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CodecTagString { get; set; }
 
                         /// <summary>
-                        /// <para>Codec time base.</para>
+                        /// <para>The time base of the codec.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1/44100</para>
@@ -1581,7 +1509,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CodecTimeBase { get; set; }
 
                         /// <summary>
-                        /// <para>Duration (unit: seconds).</para>
+                        /// <para>The duration in seconds.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>403.039989</para>
@@ -1591,7 +1519,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Duration { get; set; }
 
                         /// <summary>
-                        /// <para>Stream index.</para>
+                        /// <para>The stream index.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -1601,7 +1529,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Index { get; set; }
 
                         /// <summary>
-                        /// <para>Language.</para>
+                        /// <para>The language.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>cn</para>
@@ -1611,7 +1539,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Lang { get; set; }
 
                         /// <summary>
-                        /// <para>Sample format.</para>
+                        /// <para>The sample format.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>fltp</para>
@@ -1621,7 +1549,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string SampleFmt { get; set; }
 
                         /// <summary>
-                        /// <para>Sample rate (unit: Hz).</para>
+                        /// <para>The sample rate in Hz.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>44100</para>
@@ -1631,7 +1559,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string SampleRate { get; set; }
 
                         /// <summary>
-                        /// <para>Start time.</para>
+                        /// <para>The start time in seconds.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1.473556</para>
@@ -1641,7 +1569,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string StartTime { get; set; }
 
                         /// <summary>
-                        /// <para>Time base.</para>
+                        /// <para>The time base.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1/90000</para>
@@ -1653,14 +1581,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Basic file information.</para>
+                    /// <para>The basic file information.</para>
                     /// </summary>
                     [NameInMap("FileBasicInfo")]
                     [Validation(Required=false)]
                     public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMetaFileBasicInfo FileBasicInfo { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMetaFileBasicInfo : TeaModel {
                         /// <summary>
-                        /// <para>Video bitrate.</para>
+                        /// <para>The video bitrate.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>888.563</para>
@@ -1670,7 +1598,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Bitrate { get; set; }
 
                         /// <summary>
-                        /// <para>Video duration (unit: seconds).</para>
+                        /// <para>The video duration in seconds.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>403.039999</para>
@@ -1680,7 +1608,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Duration { get; set; }
 
                         /// <summary>
-                        /// <para>File name.</para>
+                        /// <para>The file name.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>file.m3u8</para>
@@ -1690,7 +1618,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string FileName { get; set; }
 
                         /// <summary>
-                        /// <para>File size. Unit: Byte.</para>
+                        /// <para>The file size in bytes.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>31737</para>
@@ -1700,7 +1628,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string FileSize { get; set; }
 
                         /// <summary>
-                        /// <para>File status.</para>
+                        /// <para>The file status.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Normal</para>
@@ -1710,7 +1638,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string FileStatus { get; set; }
 
                         /// <summary>
-                        /// <para>File type. Valid values: source_file, transcode_file</para>
+                        /// <para>The file type. Valid values: source_file, transcode_file.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>source_file</para>
@@ -1720,7 +1648,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string FileType { get; set; }
 
                         /// <summary>
-                        /// <para>File URL.</para>
+                        /// <para>The file URL.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para><a href="http://bucket.oss-cn-shanghai.aliyuncs.com/path/to/file.m3u8">http://bucket.oss-cn-shanghai.aliyuncs.com/path/to/file.m3u8</a></para>
@@ -1730,7 +1658,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string FileUrl { get; set; }
 
                         /// <summary>
-                        /// <para>Video format name.</para>
+                        /// <para>The name of the video format.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>hls,applehttp</para>
@@ -1740,7 +1668,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string FormatName { get; set; }
 
                         /// <summary>
-                        /// <para>Height.</para>
+                        /// <para>The height.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>478</para>
@@ -1750,7 +1678,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Height { get; set; }
 
                         /// <summary>
-                        /// <para>Media asset ID.</para>
+                        /// <para>The media asset ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>486c2890096871edba6f81848c016303</para>
@@ -1760,7 +1688,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string MediaId { get; set; }
 
                         /// <summary>
-                        /// <para>File region.</para>
+                        /// <para>The region where the file is located.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>cn-shanghai</para>
@@ -1770,7 +1698,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Region { get; set; }
 
                         /// <summary>
-                        /// <para>Width.</para>
+                        /// <para>The width.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>848</para>
@@ -1782,14 +1710,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Video stream information.</para>
+                    /// <para>The video stream information.</para>
                     /// </summary>
                     [NameInMap("VideoStreamInfoList")]
                     [Validation(Required=false)]
                     public List<GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMetaVideoStreamInfoList> VideoStreamInfoList { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMetaVideoStreamInfoList : TeaModel {
                         /// <summary>
-                        /// <para>Average frame rate.</para>
+                        /// <para>The average frame rate.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>25.0</para>
@@ -1799,7 +1727,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string AvgFps { get; set; }
 
                         /// <summary>
-                        /// <para>Bitrate.</para>
+                        /// <para>The bitrate.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>888.563</para>
@@ -1809,7 +1737,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string BitRate { get; set; }
 
                         /// <summary>
-                        /// <para>Encoding format name.</para>
+                        /// <para>The long name of the codec.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</para>
@@ -1819,7 +1747,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CodecLongName { get; set; }
 
                         /// <summary>
-                        /// <para>Encoding format.</para>
+                        /// <para>The encoding format.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>h264</para>
@@ -1829,7 +1757,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CodecName { get; set; }
 
                         /// <summary>
-                        /// <para>Codec tag.</para>
+                        /// <para>The codec tag.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0x001b</para>
@@ -1839,7 +1767,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CodecTag { get; set; }
 
                         /// <summary>
-                        /// <para>Codec tag string.</para>
+                        /// <para>The codec tag string.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>[27][0][0][0]</para>
@@ -1849,7 +1777,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CodecTagString { get; set; }
 
                         /// <summary>
-                        /// <para>Codec time base.</para>
+                        /// <para>The codec time base.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1/50</para>
@@ -1859,7 +1787,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CodecTimeBase { get; set; }
 
                         /// <summary>
-                        /// <para>Display aspect ratio.</para>
+                        /// <para>The display aspect ratio.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>16:9</para>
@@ -1869,7 +1797,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Dar { get; set; }
 
                         /// <summary>
-                        /// <para>Duration (unit: seconds).</para>
+                        /// <para>The duration in seconds.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>403.039989</para>
@@ -1879,7 +1807,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Duration { get; set; }
 
                         /// <summary>
-                        /// <para>Frame rate.</para>
+                        /// <para>The frame rate.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>25.0</para>
@@ -1889,15 +1817,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Fps { get; set; }
 
                         /// <summary>
-                        /// <para>Whether B-frames exist.
-                        /// Valid values:</para>
+                        /// <para>Indicates whether the video stream contains B-frames. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><para>0: No B-frames,</para>
-                        /// </description></item>
-                        /// <item><description><para>1: One B-frame,</para>
-                        /// </description></item>
-                        /// <item><description><para>2: Multiple consecutive B-frames.</para>
-                        /// </description></item>
+                        /// <item><description>0: No B-frames.</description></item>
+                        /// <item><description>1: One B-frame.</description></item>
+                        /// <item><description>2: Multiple consecutive B-frames.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -1908,7 +1832,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string HasBFrames { get; set; }
 
                         /// <summary>
-                        /// <para>Height.</para>
+                        /// <para>The height.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>478</para>
@@ -1918,7 +1842,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Height { get; set; }
 
                         /// <summary>
-                        /// <para>Stream index.</para>
+                        /// <para>The stream index.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0</para>
@@ -1928,7 +1852,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Index { get; set; }
 
                         /// <summary>
-                        /// <para>Language.</para>
+                        /// <para>The language.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>cn</para>
@@ -1938,7 +1862,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Lang { get; set; }
 
                         /// <summary>
-                        /// <para>Encoding level.</para>
+                        /// <para>The codec level.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>31</para>
@@ -1948,7 +1872,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Level { get; set; }
 
                         /// <summary>
-                        /// <para>Total number of frames.</para>
+                        /// <para>The total number of frames.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>10040</para>
@@ -1958,7 +1882,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string NumFrames { get; set; }
 
                         /// <summary>
-                        /// <para>Color storage format.</para>
+                        /// <para>The pixel format.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>yuv420p</para>
@@ -1968,7 +1892,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string PixFmt { get; set; }
 
                         /// <summary>
-                        /// <para>Encoder preset.</para>
+                        /// <para>The codec profile.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>High</para>
@@ -1978,9 +1902,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Profile { get; set; }
 
                         /// <summary>
-                        /// <para>Video rotation angle.
-                        /// Valid values: 0, 90, 180, 270.
-                        /// Default value: 0</para>
+                        /// <para>The video rotation angle. Valid values: 0, 90, 180, and 270. Default value: 0.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0</para>
@@ -1990,7 +1912,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Rotate { get; set; }
 
                         /// <summary>
-                        /// <para>Sample aspect ratio.</para>
+                        /// <para>The sample aspect ratio.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>478:477</para>
@@ -2000,7 +1922,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Sar { get; set; }
 
                         /// <summary>
-                        /// <para>Start time.</para>
+                        /// <para>The start time. Unit: seconds.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1.473556</para>
@@ -2010,7 +1932,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string StartTime { get; set; }
 
                         /// <summary>
-                        /// <para>Time base.</para>
+                        /// <para>The time base.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1/90000</para>
@@ -2020,7 +1942,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string TimeBase { get; set; }
 
                         /// <summary>
-                        /// <para>Width.</para>
+                        /// <para>The width.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>848</para>
@@ -2034,19 +1956,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>Output media configuration.</para>
+                /// <para>The output media configuration.</para>
                 /// </summary>
                 [NameInMap("Output")]
                 [Validation(Required=false)]
                 public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutput Output { get; set; }
                 public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutput : TeaModel {
                     /// <summary>
-                    /// <para>Media value:</para>
+                    /// <para>The media value:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>If Type is OSS, this field is a URL that supports OSS and HTTP protocols.</para>
-                    /// </description></item>
-                    /// <item><description><para>If Type is Media, this field is a media asset ID.</para>
-                    /// </description></item>
+                    /// <item><description>If type is OSS, the value is a URL, which supports the OSS and HTTP protocols.</description></item>
+                    /// <item><description>If type is Media, the value is a media asset ID.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -2057,7 +1977,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Media { get; set; }
 
                     /// <summary>
-                    /// <para>Transcoded stream URL. Specify this parameter only when outputting to a media stream.</para>
+                    /// <para>The URL of the transcoded output stream. This parameter is required only when the output is a media asset stream.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oss://bucket/path/to/{MediaId}/{JobId}.mp4</para>
@@ -2067,13 +1987,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string OutputUrl { get; set; }
 
                     /// <summary>
-                    /// <para>Media object type.
-                    /// Valid values:</para>
+                    /// <para>The media object type. Valid values: </para>
                     /// <list type="bullet">
-                    /// <item><description><para>OSS: OSS file.</para>
-                    /// </description></item>
-                    /// <item><description><para>Media: Media asset ID.</para>
-                    /// </description></item>
+                    /// <item><description>OSS: OSS file.</description></item>
+                    /// <item><description>Media: Media asset ID.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -2086,7 +2003,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>Parent job ID.</para>
+                /// <para>The parent job ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8b2198504dd340b7b3c9842a74fc9baa</para>
@@ -2096,21 +2013,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string ParentJobId { get; set; }
 
                 /// <summary>
-                /// <para>Transcoding processing configuration.</para>
+                /// <para>The transcoding processing configuration.</para>
                 /// </summary>
                 [NameInMap("ProcessConfig")]
                 [Validation(Required=false)]
                 public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfig ProcessConfig { get; set; }
                 public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfig : TeaModel {
                     /// <summary>
-                    /// <para>Multi-input merging configuration</para>
+                    /// <para>The multi-input stream mixing configuration.</para>
                     /// </summary>
                     [NameInMap("CombineConfigs")]
                     [Validation(Required=false)]
                     public List<GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigCombineConfigs> CombineConfigs { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigCombineConfigs : TeaModel {
                         /// <summary>
-                        /// <para>Audio stream index</para>
+                        /// <para>The audio stream index.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -2121,7 +2038,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string AudioIndex { get; set; }
 
                         /// <summary>
-                        /// <para>Duration of the input stream. Default: video duration.</para>
+                        /// <para>The duration of the input stream. Default value: the video duration.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>20.0</para>
@@ -2131,7 +2048,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public double? Duration { get; set; }
 
                         /// <summary>
-                        /// <para>Start time of the input stream. Default: 0</para>
+                        /// <para>The start time of the input stream. Default value: 0.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0.0</para>
@@ -2141,7 +2058,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public double? Start { get; set; }
 
                         /// <summary>
-                        /// <para>Video stream index</para>
+                        /// <para>The video stream index.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -2154,14 +2071,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Encryption configuration.</para>
+                    /// <para>The encryption configuration.</para>
                     /// </summary>
                     [NameInMap("Encryption")]
                     [Validation(Required=false)]
                     public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigEncryption Encryption { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigEncryption : TeaModel {
                         /// <summary>
-                        /// <para>Ciphertext of the encryption key for standard encryption.</para>
+                        /// <para>The ciphertext of the standard encryption key.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>MTYi00NDU0LTg5O****</para>
@@ -2171,7 +2088,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string CipherText { get; set; }
 
                         /// <summary>
-                        /// <para>Decryption service endpoint for standard encryption.</para>
+                        /// <para>The decryption service URL for standard encryption.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para><a href="https://sample.com/path?CipherText=MTYi00NDU0LTg5O">https://sample.com/path?CipherText=MTYi00NDU0LTg5O</a>****</para>
@@ -2181,7 +2098,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string DecryptKeyUri { get; set; }
 
                         /// <summary>
-                        /// <para>Encryption type.</para>
+                        /// <para>The encryption type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>PrivateEncryption</para>
@@ -2191,7 +2108,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string EncryptType { get; set; }
 
                         /// <summary>
-                        /// <para>Key service type. Only KMS and Base64 are supported.</para>
+                        /// <para>The key service type. Currently, only KMS and Base64 are supported.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>KMS</para>
@@ -2203,21 +2120,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Image watermark configuration.</para>
+                    /// <para>The image watermark configuration.</para>
                     /// </summary>
                     [NameInMap("ImageWatermarks")]
                     [Validation(Required=false)]
                     public List<GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarks> ImageWatermarks { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarks : TeaModel {
                         /// <summary>
-                        /// <para>Override parameters. If specified, these parameters override the corresponding template parameters.</para>
+                        /// <para>The override parameters. If specified, these parameters override the corresponding parameters in the template.</para>
                         /// </summary>
                         [NameInMap("OverwriteParams")]
                         [Validation(Required=false)]
                         public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParams OverwriteParams { get; set; }
                         public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParams : TeaModel {
                             /// <summary>
-                            /// <para>Watermark position, x.</para>
+                            /// <para>The X-coordinate of the watermark position.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -2227,7 +2144,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Dx { get; set; }
 
                             /// <summary>
-                            /// <para>Watermark position, y.</para>
+                            /// <para>The Y-coordinate of the watermark position.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -2237,19 +2154,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Dy { get; set; }
 
                             /// <summary>
-                            /// <para>Watermark image file.</para>
+                            /// <para>The watermark image file.</para>
                             /// </summary>
                             [NameInMap("File")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParamsFile File { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParamsFile : TeaModel {
                                 /// <summary>
-                                /// <para>Media value:</para>
+                                /// <para>The media value:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>If Type is OSS, this field is a URL that supports OSS and HTTP protocols.</para>
-                                /// </description></item>
-                                /// <item><description><para>If Type is Media, this field is a media asset ID.</para>
-                                /// </description></item>
+                                /// <item><description>If type is OSS, the value is a URL, which supports the OSS and HTTP protocols.</description></item>
+                                /// <item><description>If type is Media, the value is a media asset ID.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -2260,13 +2175,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Media { get; set; }
 
                                 /// <summary>
-                                /// <para>Media object type.
-                                /// Valid values:</para>
+                                /// <para>The media object type. Valid values: </para>
                                 /// <list type="bullet">
-                                /// <item><description><para>OSS: OSS file.</para>
-                                /// </description></item>
-                                /// <item><description><para>Media: Media asset ID.</para>
-                                /// </description></item>
+                                /// <item><description>OSS: OSS file.</description></item>
+                                /// <item><description>Media: Media asset ID.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -2279,7 +2191,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>The height of the image watermark.</para>
+                            /// <para>The height.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>32</para>
@@ -2289,8 +2201,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Height { get; set; }
 
                             /// <summary>
-                            /// <para>Reference position: TopLeft, TopRight, BottomLeft, BottomRight.<br>
-                            /// Default value: TopLeft.<br></para>
+                            /// <para>The reference position. Valid values: TopLeft, TopRight, BottomLeft, and BottomRight. Default value: TopLeft.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>TopLeft</para>
@@ -2300,14 +2211,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string ReferPos { get; set; }
 
                             /// <summary>
-                            /// <para>Display time settings.</para>
+                            /// <para>The display time settings.</para>
                             /// </summary>
                             [NameInMap("Timeline")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParamsTimeline Timeline { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParamsTimeline : TeaModel {
                                 /// <summary>
-                                /// <para>Display duration in seconds or &quot;ToEND&quot;.</para>
+                                /// <para>The display duration, in seconds, or ToEND.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>ToEND</para>
@@ -2317,7 +2228,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Duration { get; set; }
 
                                 /// <summary>
-                                /// <para>Start time.</para>
+                                /// <para>The start time.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>00:00:05</para>
@@ -2329,7 +2240,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Width.</para>
+                            /// <para>The width.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>32</para>
@@ -2341,7 +2252,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         }
 
                         /// <summary>
-                        /// <para>Template ID.</para>
+                        /// <para>The template ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>9547c6ad97cb4f2aaa29683ebd18d410</para>
@@ -2353,9 +2264,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Whether to inherit tags from the input stream.
+                    /// <para>Specifies whether to inherit the tags of the input stream.
                     /// This parameter does not take effect if the input is not a media asset.
-                    /// Default value: false</para>
+                    /// Default value: false.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -2365,21 +2276,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public bool? IsInheritTags { get; set; }
 
                     /// <summary>
-                    /// <para>Subtitle embedding configuration.</para>
+                    /// <para>The subtitle burn-in configuration.</para>
                     /// </summary>
                     [NameInMap("Subtitles")]
                     [Validation(Required=false)]
                     public List<GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigSubtitles> Subtitles { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigSubtitles : TeaModel {
                         /// <summary>
-                        /// <para>Override parameters. If specified, these parameters override the corresponding template parameters.</para>
+                        /// <para>The override parameters. If specified, these parameters override the corresponding parameters in the template.</para>
                         /// </summary>
                         [NameInMap("OverwriteParams")]
                         [Validation(Required=false)]
                         public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigSubtitlesOverwriteParams OverwriteParams { get; set; }
                         public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigSubtitlesOverwriteParams : TeaModel {
                             /// <summary>
-                            /// <para>File encoding format.</para>
+                            /// <para>The file encoding format.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>UTF-8</para>
@@ -2389,19 +2300,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string CharEnc { get; set; }
 
                             /// <summary>
-                            /// <para>Subtitle file.</para>
+                            /// <para>The subtitle file.</para>
                             /// </summary>
                             [NameInMap("File")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigSubtitlesOverwriteParamsFile File { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigSubtitlesOverwriteParamsFile : TeaModel {
                                 /// <summary>
-                                /// <para>Media value:</para>
+                                /// <para>The media value:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>If Type is OSS, this field is a URL that supports OSS and HTTP protocols.</para>
-                                /// </description></item>
-                                /// <item><description><para>If Type is Media, this field is a media asset ID.</para>
-                                /// </description></item>
+                                /// <item><description>If type is OSS, the value is a URL, which supports the OSS and HTTP protocols.</description></item>
+                                /// <item><description>If type is Media, the value is a media asset ID.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -2412,13 +2321,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Media { get; set; }
 
                                 /// <summary>
-                                /// <para>Media object type.
-                                /// Valid values:</para>
+                                /// <para>The media object type. Valid values: </para>
                                 /// <list type="bullet">
-                                /// <item><description><para>OSS: OSS file.</para>
-                                /// </description></item>
-                                /// <item><description><para>Media: Media asset ID.</para>
-                                /// </description></item>
+                                /// <item><description>OSS: OSS file.</description></item>
+                                /// <item><description>Media: Media asset ID.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -2431,7 +2337,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Subtitle file format.</para>
+                            /// <para>The subtitle file format.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>vtt</para>
@@ -2443,7 +2349,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         }
 
                         /// <summary>
-                        /// <para>Template ID</para>
+                        /// <para>The template ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>9547c6ad97cb4f2aaa29683ebd18d410</para>
@@ -2455,21 +2361,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Text watermark configuration.</para>
+                    /// <para>The text watermark configuration.</para>
                     /// </summary>
                     [NameInMap("TextWatermarks")]
                     [Validation(Required=false)]
                     public List<GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTextWatermarks> TextWatermarks { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTextWatermarks : TeaModel {
                         /// <summary>
-                        /// <para>Override parameters. If specified, these parameters override the corresponding template parameters.</para>
+                        /// <para>The override parameters. If specified, these parameters override the corresponding parameters in the template.</para>
                         /// </summary>
                         [NameInMap("OverwriteParams")]
                         [Validation(Required=false)]
                         public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTextWatermarksOverwriteParams OverwriteParams { get; set; }
                         public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTextWatermarksOverwriteParams : TeaModel {
                             /// <summary>
-                            /// <para>Adjust font size based on output video size. Valid values: true / false. Default: false.</para>
+                            /// <para>Specifies whether to adjust the font size based on the output video size. Default value: false.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>false</para>
@@ -2479,7 +2385,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Adaptive { get; set; }
 
                             /// <summary>
-                            /// <para>Border color.</para>
+                            /// <para>The border color.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>#006400</para>
@@ -2489,7 +2395,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string BorderColor { get; set; }
 
                             /// <summary>
-                            /// <para>Border width.</para>
+                            /// <para>The border width.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>0</para>
@@ -2499,17 +2405,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public int? BorderWidth { get; set; }
 
                             /// <summary>
-                            /// <para>Watermark text. Do not Base64 encode. The string must be UTF-8 encoded.</para>
+                            /// <para>The watermark text. Base64 encoding is not required. The string must be UTF-8 encoded.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>Test watermark</para>
+                            /// <para>test watermark</para>
                             /// </summary>
                             [NameInMap("Content")]
                             [Validation(Required=false)]
                             public string Content { get; set; }
 
                             /// <summary>
-                            /// <para>Transparency.</para>
+                            /// <para>The transparency.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1.0</para>
@@ -2519,7 +2425,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string FontAlpha { get; set; }
 
                             /// <summary>
-                            /// <para>Color.</para>
+                            /// <para>The color.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>#006400</para>
@@ -2529,7 +2435,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string FontColor { get; set; }
 
                             /// <summary>
-                            /// <para>Font.</para>
+                            /// <para>The font.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>SimSun</para>
@@ -2539,7 +2445,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string FontName { get; set; }
 
                             /// <summary>
-                            /// <para>Font size.</para>
+                            /// <para>The font size.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>16</para>
@@ -2549,7 +2455,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public int? FontSize { get; set; }
 
                             /// <summary>
-                            /// <para>Watermark position, distance from the left.</para>
+                            /// <para>The left margin of the watermark.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -2559,7 +2465,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Left { get; set; }
 
                             /// <summary>
-                            /// <para>Watermark position, distance from the top.</para>
+                            /// <para>The top margin of the watermark.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -2571,7 +2477,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         }
 
                         /// <summary>
-                        /// <para>Template ID.</para>
+                        /// <para>The template ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>9547c6ad97cb4f2aaa29683ebd18d410</para>
@@ -2583,36 +2489,28 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>Transcoding configuration.</para>
+                    /// <para>The transcoding configuration.</para>
                     /// </summary>
                     [NameInMap("Transcode")]
                     [Validation(Required=false)]
                     public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscode Transcode { get; set; }
                     public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscode : TeaModel {
                         /// <summary>
-                        /// <para>Override parameters. If specified, these parameters override the corresponding template parameters.</para>
+                        /// <para>The override parameters. If specified, these parameters override the corresponding parameters in the template.</para>
                         /// </summary>
                         [NameInMap("OverwriteParams")]
                         [Validation(Required=false)]
                         public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParams OverwriteParams { get; set; }
                         public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParams : TeaModel {
                             /// <summary>
-                            /// <para>Audio settings.</para>
+                            /// <para>The audio settings.</para>
                             /// </summary>
                             [NameInMap("Audio")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsAudio Audio { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsAudio : TeaModel {
                                 /// <summary>
-                                /// <para>Audio bitrate of the output file.</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Valid range: [8, 1000]</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Kbps</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: 128</para>
-                                /// </description></item>
-                                /// </list>
+                                /// <para>The audio bitrate of the output file. Valid values: 8 to 1000. Default value: 128. Unit: Kbit/s.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>128</para>
@@ -2622,8 +2520,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Bitrate { get; set; }
 
                                 /// <summary>
-                                /// <para>Number of sound channels.
-                                /// Default value: 2</para>
+                                /// <para>The number of audio channels. Default value: 2.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>2</para>
@@ -2633,9 +2530,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Channels { get; set; }
 
                                 /// <summary>
-                                /// <para>Audio codec format: AAC, MP3, VORBIS, FLAC.
-                                /// Default value: AAC</para>
-                                /// <para>Default value: AAC.</para>
+                                /// <para>The audio codec. Valid values: AAC, MP3, VORBIS, and FLAC. Default value: AAC.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>AAC</para>
@@ -2645,8 +2540,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Codec { get; set; }
 
                                 /// <summary>
-                                /// <para>Audio encoding preset.
-                                /// When Codec is AAC, valid values are aac_low, aac_he, aac_he_v2, aac_ld, aac_eld.</para>
+                                /// <para>The audio encoding profile. When Codec is set to AAC, valid values are aac_low, aac_he, aac_he_v2, aac_ld, and aac_eld.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>aac_low</para>
@@ -2656,7 +2550,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Profile { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to remove the audio stream.</para>
+                                /// <para>Specifies whether to remove the audio stream.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>false</para>
@@ -2666,13 +2560,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Remove { get; set; }
 
                                 /// <summary>
-                                /// <para>Sample rate.</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Supported values: 22050, 32000, 44100, 48000, 96000,</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Hz</para>
-                                /// </description></item>
-                                /// </list>
+                                /// <para>The sample rate. Valid values: 22050, 32000, 44100, 48000, and 96000. Default value: 44100. Unit: Hz.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>44100</para>
@@ -2682,14 +2570,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Samplerate { get; set; }
 
                                 /// <summary>
-                                /// <para>Volume control.</para>
+                                /// <para>The volume control settings.</para>
                                 /// </summary>
                                 [NameInMap("Volume")]
                                 [Validation(Required=false)]
                                 public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsAudioVolume Volume { get; set; }
                                 public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsAudioVolume : TeaModel {
                                     /// <summary>
-                                    /// <para>Target volume.</para>
+                                    /// <para>The target volume.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>-6</para>
@@ -2699,7 +2587,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                     public string IntegratedLoudnessTarget { get; set; }
 
                                     /// <summary>
-                                    /// <para>Volume range.</para>
+                                    /// <para>The loudness range.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>8</para>
@@ -2709,7 +2597,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                     public string LoudnessRangeTarget { get; set; }
 
                                     /// <summary>
-                                    /// <para>Volume adjustment method.</para>
+                                    /// <para>The volume adjustment method.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>auto</para>
@@ -2719,7 +2607,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                     public string Method { get; set; }
 
                                     /// <summary>
-                                    /// <para>Peak volume.</para>
+                                    /// <para>The peak volume.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>-1</para>
@@ -2733,14 +2621,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Container format settings.</para>
+                            /// <para>The container format settings.</para>
                             /// </summary>
                             [NameInMap("Container")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsContainer Container { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsContainer : TeaModel {
                                 /// <summary>
-                                /// <para>Container format.</para>
+                                /// <para>The container format.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>mp4</para>
@@ -2752,21 +2640,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Muxing settings.</para>
+                            /// <para>The muxing settings.</para>
                             /// </summary>
                             [NameInMap("MuxConfig")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsMuxConfig MuxConfig { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsMuxConfig : TeaModel {
                                 /// <summary>
-                                /// <para>Segmentation settings.</para>
+                                /// <para>The segmentation settings.</para>
                                 /// </summary>
                                 [NameInMap("Segment")]
                                 [Validation(Required=false)]
                                 public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsMuxConfigSegment Segment { get; set; }
                                 public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsMuxConfigSegment : TeaModel {
                                     /// <summary>
-                                    /// <para>Segment length.</para>
+                                    /// <para>The segment duration.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>10</para>
@@ -2776,7 +2664,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                     public string Duration { get; set; }
 
                                     /// <summary>
-                                    /// <para>Forced segmentation time points.</para>
+                                    /// <para>The forced segmentation time.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>2,3</para>
@@ -2789,22 +2677,22 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
                             }
 
+                            /// <summary>
+                            /// <para>Adds tags to the media stream.</para>
+                            /// </summary>
                             [NameInMap("Tags")]
                             [Validation(Required=false)]
                             public Dictionary<string, string> Tags { get; set; }
 
                             /// <summary>
-                            /// <para>Conditional transcoding parameters.</para>
+                            /// <para>The conditional transcoding parameters.</para>
                             /// </summary>
                             [NameInMap("TransConfig")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsTransConfig TransConfig { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsTransConfig : TeaModel {
                                 /// <summary>
-                                /// <para>Resolution adjustment method. This parameter takes effect only when both Width and Height are specified. It can be used together with LongShortMode.</para>
-                                /// <para>Valid values: rescale, crop, pad, none.</para>
-                                /// <para>Default value: none.</para>
-                                /// <para>Example: See how to set resolution.</para>
+                                /// <para>The resolution adjustment method. This parameter takes effect only when both Width and Height are specified. It can be used together with LongShortMode. Valid values: rescale, crop, pad, and none. Default value: none. Example: See how to set the resolution.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>none</para>
@@ -2814,18 +2702,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string AdjDarMethod { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check audio bitrate. IsCheckAudioBitrate and IsCheckAudioBitrateFail are mutually exclusive. IsCheckAudioBitrateFail takes precedence.</para>
+                                /// <para>Specifies whether to check the audio bitrate. You can specify only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail. IsCheckAudioBitrateFail has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input audio bitrate is lower than the output setting, transcode using the input audio bitrate.</para>
+                                /// <item><description><para>true: Check. If the input audio bitrate is lower than the output setting, the audio is transcoded based on the input audio bitrate.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
                                 /// </list>
                                 /// <para>Default value:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>If this parameter is empty and the codec differs from the input source: false.</para>
+                                /// <item><description><para>false if the parameter is empty and the codec is different from the input source.</para>
                                 /// </description></item>
-                                /// <item><description><para>If this parameter is empty and the codec matches the input source: true.</para>
+                                /// <item><description><para>true if the parameter is empty and the codec is the same as the input source.</para>
                                 /// </description></item>
                                 /// </list>
                                 /// 
@@ -2837,9 +2725,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckAudioBitrate { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check audio bitrate. IsCheckAudioBitrate and IsCheckAudioBitrateFail are mutually exclusive. This parameter takes precedence.</para>
+                                /// <para>Specifies whether to check the audio bitrate. You can specify only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail. This parameter has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input audio bitrate is lower than the output setting, return a transcoding failure.</para>
+                                /// <item><description><para>true: Check. If the input audio bitrate is lower than the output setting, a transcoding failure is returned.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
@@ -2854,9 +2742,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckAudioBitrateFail { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check video resolution. IsCheckReso and IsCheckResoFail are mutually exclusive. IsCheckResoFail takes precedence.</para>
+                                /// <para>Specifies whether to check the video resolution. You can specify only one of IsCheckReso and IsCheckResoFail. IsCheckResoFail has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input video resolution (width or height) is smaller than the output setting, transcode using the input video resolution.</para>
+                                /// <item><description><para>true: Check. If the width or height of the input video resolution is smaller than the output setting, the video is transcoded based on the input video resolution.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
@@ -2871,9 +2759,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckReso { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check video resolution. IsCheckReso and IsCheckResoFail are mutually exclusive. This parameter takes precedence.</para>
+                                /// <para>Specifies whether to check the video resolution. You can specify only one of IsCheckReso and IsCheckResoFail. This parameter has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input video resolution (width or height) is smaller than the output setting, return a transcoding failure.</para>
+                                /// <item><description><para>true: Check. If the width or height of the input video resolution is smaller than the output setting, a transcoding failure is returned.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
@@ -2888,9 +2776,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckResoFail { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check video bitrate. IsCheckVideoBitrate and IsCheckVideoBitrateFail are mutually exclusive. IsCheckVideoBitrateFail takes precedence.</para>
+                                /// <para>Specifies whether to check the video bitrate. You can specify only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail. IsCheckVideoBitrateFail has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input video bitrate is lower than the output setting, transcode using the input video bitrate.</para>
+                                /// <item><description><para>true: Check. If the input video bitrate is lower than the output setting, the video is transcoded based on the input video bitrate.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
@@ -2905,9 +2793,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckVideoBitrate { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to check video bitrate. IsCheckVideoBitrate and IsCheckVideoBitrateFail are mutually exclusive. This parameter takes precedence.</para>
+                                /// <para>Specifies whether to check the video bitrate. You can specify only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail. This parameter has a higher priority. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>true: Check. If the input video bitrate is lower than the output setting, return a transcoding failure.</para>
+                                /// <item><description><para>true: Check. If the input video bitrate is lower than the output setting, a transcoding failure is returned.</para>
                                 /// </description></item>
                                 /// <item><description><para>false: Do not check.</para>
                                 /// </description></item>
@@ -2922,13 +2810,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string IsCheckVideoBitrateFail { get; set; }
 
                                 /// <summary>
-                                /// <para>Video transcoding mode. Valid values:</para>
+                                /// <para>The video transcoding mode. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>onepass: generally used for ABR. Faster encoding than twopass.</para>
+                                /// <item><description><para>onepass: Typically used for ABR. The encoding speed is faster than twopass.</para>
                                 /// </description></item>
-                                /// <item><description><para>twopass: generally used for VBR. Slower encoding than onepass.</para>
+                                /// <item><description><para>twopass: Typically used for VBR. The encoding speed is slower than onepass.</para>
                                 /// </description></item>
-                                /// <item><description><para>CBR: constant bitrate mode.</para>
+                                /// <item><description><para>CBR: Constant bitrate mode.</para>
                                 /// </description></item>
                                 /// </list>
                                 /// <para>Default value: onepass.</para>
@@ -2943,20 +2831,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             }
 
                             /// <summary>
-                            /// <para>Video settings.</para>
+                            /// <para>The video settings.</para>
                             /// </summary>
                             [NameInMap("Video")]
                             [Validation(Required=false)]
                             public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsVideo Video { get; set; }
                             public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsVideo : TeaModel {
                                 /// <summary>
-                                /// <para>Maximum ABR bitrate (valid only for narrow-high 1):</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Valid range: [10, 50000].</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Kbps.</para>
-                                /// </description></item>
-                                /// </list>
+                                /// <para>The maximum adaptive bitrate (ABR). This parameter is valid only for Narrowband HD 1.0. Valid values: 10 to 50000. Unit: Kbit/s.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>6000</para>
@@ -2966,13 +2848,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string AbrMax { get; set; }
 
                                 /// <summary>
-                                /// <para>Video average bitrate.</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Valid range: [10, 50000].</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Kbps.</para>
-                                /// </description></item>
-                                /// </list>
+                                /// <para>The average video bitrate. Valid values: 10 to 50000. Unit: Kbit/s.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>3000</para>
@@ -2982,15 +2858,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Bitrate { get; set; }
 
                                 /// <summary>
-                                /// <para>Buffer size:</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Valid range: [1000, 128000].</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: 6000.</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Kb.</para>
-                                /// </description></item>
-                                /// </list>
+                                /// <para>The buffer size. Valid values: 1000 to 128000. Default value: 6000. Unit: KB.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>6000</para>
@@ -3000,7 +2868,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Bufsize { get; set; }
 
                                 /// <summary>
-                                /// <para>Encoding format.</para>
+                                /// <para>The encoding format.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>H.264</para>
@@ -3010,14 +2878,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Codec { get; set; }
 
                                 /// <summary>
-                                /// <para>Bitrate-quality control factor.</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Valid range: [0, 51].</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: 23 for H.264, 26 for H.265.</para>
-                                /// </description></item>
-                                /// </list>
-                                /// <para>If Crf is set, the Bitrate setting is ignored.</para>
+                                /// <para>The constant rate factor (CRF) for bitrate-quality control. Valid values: 0 to 51. Default value: 23 for H.264 and 26 for H.265. If this parameter is specified, the Bitrate parameter becomes invalid.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>23</para>
@@ -3027,12 +2888,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Crf { get; set; }
 
                                 /// <summary>
-                                /// <para>Video cropping. Two methods are supported:</para>
+                                /// <para>The video cropping settings. Two methods are supported:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>Automatically detect and crop black bars by setting this parameter to &quot;border&quot;.</para>
-                                /// </description></item>
-                                /// <item><description><para>Custom cropping in the format: width:height:left:top.</para>
-                                /// </description></item>
+                                /// <item><description>Automatic detection and cropping of black borders: set the value to border.</description></item>
+                                /// <item><description>Custom cropping: use the format width:height:left:top.</description></item>
                                 /// </list>
                                 /// 
                                 /// <b>Example:</b>
@@ -3043,14 +2902,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Crop { get; set; }
 
                                 /// <summary>
-                                /// <para>Frame rate.</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Valid range: (0, 60].
-                                /// If the input file frame rate exceeds 60, use 60.</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: input file frame rate.</para>
-                                /// </description></item>
-                                /// </list>
+                                /// <para>The frame rate. Valid values: (0,60]. If the frame rate of the input file exceeds 60, the value 60 is used. Default value: the frame rate of the input file.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>25</para>
@@ -3060,13 +2912,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Fps { get; set; }
 
                                 /// <summary>
-                                /// <para>Maximum number of frames between keyframes.</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Valid range: [1, 1080000].</para>
-                                /// </description></item>
-                                /// <item><description><para>Default value: 250.</para>
-                                /// </description></item>
-                                /// </list>
+                                /// <para>The maximum number of frames between keyframes. Valid values: 1 to 1080000. Default value: 250.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>250</para>
@@ -3076,14 +2922,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Gop { get; set; }
 
                                 /// <summary>
-                                /// <para>Height.</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Valid range: [128, 4096].</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: px.</para>
-                                /// </description></item>
-                                /// </list>
-                                /// <para>Default value: original video height.</para>
+                                /// <para>The height. Valid values: 128 to 4096. Unit: pixels. Default value: the original height of the video.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>1080</para>
@@ -3093,7 +2932,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Height { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to enable automatic rotation (long-short edge mode).</para>
+                                /// <para>Specifies whether to enable adaptive screen orientation (long-short side mode).</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>false</para>
@@ -3103,13 +2942,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string LongShortMode { get; set; }
 
                                 /// <summary>
-                                /// <para>Peak video bitrate:</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Valid range: [10, 50000].</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: Kbps.</para>
-                                /// </description></item>
-                                /// </list>
+                                /// <para>The maximum video bitrate. Valid values: 10 to 50000. Unit: Kbit/s.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>9000</para>
@@ -3119,7 +2952,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Maxrate { get; set; }
 
                                 /// <summary>
-                                /// <para>Add black bars to the video in the format: width:height:left:top.</para>
+                                /// <para>The video padding settings for adding black borders. Use the format width:height:left:top.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>1280:800:0:140</para>
@@ -3129,8 +2962,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Pad { get; set; }
 
                                 /// <summary>
-                                /// <para>Video color format.
-                                /// Valid values: yuv420p, yuvj420p, and other standard color formats.</para>
+                                /// <para>The video color format. Valid values: standard color formats such as yuv420p and yuvj420p.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>yuv420p</para>
@@ -3140,10 +2972,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string PixFmt { get; set; }
 
                                 /// <summary>
-                                /// <para>Video encoder preset. This parameter is supported only for H.264.
-                                /// Supported values: veryfast, fast, medium, slow, slower.
-                                /// Default value: medium.</para>
-                                /// <para>Default value: medium.</para>
+                                /// <para>The video algorithm preset. This parameter is supported only for H.264. Valid values: veryfast, fast, medium, slow, and slower. Default value: medium.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>medium</para>
@@ -3153,15 +2982,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Preset { get; set; }
 
                                 /// <summary>
-                                /// <para>Encoding profile.
-                                /// Supported values: baseline, main, high.</para>
+                                /// <para>The encoding profile. Valid values:</para>
                                 /// <list type="bullet">
-                                /// <item><description><para>baseline: for mobile devices.</para>
-                                /// </description></item>
-                                /// <item><description><para>main: for standard-resolution devices.</para>
-                                /// </description></item>
-                                /// <item><description><para>high: for high-resolution devices.</para>
-                                /// </description></item>
+                                /// <item><description>baseline: for mobile devices.</description></item>
+                                /// <item><description>main: for standard resolution devices.</description></item>
+                                /// <item><description>high: for high resolution devices.</description></item>
                                 /// </list>
                                 /// <para>Default value: high.</para>
                                 /// 
@@ -3173,7 +2998,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Profile { get; set; }
 
                                 /// <summary>
-                                /// <para>Whether to remove the video.</para>
+                                /// <para>Specifies whether to remove the video.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>false</para>
@@ -3183,8 +3008,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string Remove { get; set; }
 
                                 /// <summary>
-                                /// <para>Scan mode.
-                                /// Supported values: interlaced, progressive.</para>
+                                /// <para>The scan mode. Valid values: interlaced and progressive.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>progressive</para>
@@ -3194,14 +3018,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                                 public string ScanMode { get; set; }
 
                                 /// <summary>
-                                /// <para>Width.</para>
-                                /// <list type="bullet">
-                                /// <item><description><para>Valid range: [128, 4096].</para>
-                                /// </description></item>
-                                /// <item><description><para>Unit: px.</para>
-                                /// </description></item>
-                                /// </list>
-                                /// <para>Default value: original video width.</para>
+                                /// <para>The width. Valid values: 128 to 4096. Unit: pixels. Default value: the original width of the video.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>1920</para>
@@ -3215,7 +3032,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         }
 
                         /// <summary>
-                        /// <para>Template ID.</para>
+                        /// <para>The template ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>9547c6ad97cb4f2aaa29683ebd18d410</para>
@@ -3229,7 +3046,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>Request ID at job submission.</para>
+                /// <para>The request ID for the job submission.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>31E30781-9495-5E2D-A84D-759B0A01E262</para>
@@ -3239,14 +3056,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string RequestId { get; set; }
 
                 /// <summary>
-                /// <para>Job scheduling information.</para>
+                /// <para>The job scheduling information.</para>
                 /// </summary>
                 [NameInMap("ScheduleConfig")]
                 [Validation(Required=false)]
                 public GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListScheduleConfig ScheduleConfig { get; set; }
                 public class GetTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListScheduleConfig : TeaModel {
                     /// <summary>
-                    /// <para>Pipeline ID.</para>
+                    /// <para>The pipeline ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>e37ebee5d98b4781897f6086e89f9c56</para>
@@ -3256,7 +3073,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string PipelineId { get; set; }
 
                     /// <summary>
-                    /// <para>Job priority. Higher numbers indicate higher priority. Valid range: 1–10.</para>
+                    /// <para>The job priority. A larger value indicates a higher priority. Valid values: 1 to 10.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5</para>
@@ -3268,7 +3085,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>Transcoding job status</para>
+                /// <para>The transcoding job status. Valid values: </para>
                 /// <list type="bullet">
                 /// <item><description><para>Init: Submitted.</para>
                 /// </description></item>
@@ -3290,7 +3107,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>Job submission result.</para>
+                /// <para>The job submission result.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{}</para>
@@ -3300,7 +3117,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public Dictionary<string, object> SubmitResultJson { get; set; }
 
                 /// <summary>
-                /// <para>Job submission time.</para>
+                /// <para>The job submission time. The time is in ISO 8601 format and displayed in UTC (ending with Z).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-01-12T08:49:41Z</para>
@@ -3310,7 +3127,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string SubmitTime { get; set; }
 
                 /// <summary>
-                /// <para>User data.</para>
+                /// <para>The user data.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user-data</para>
@@ -3322,14 +3139,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>Job source.</para>
+            /// <para>The job source. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>API: API</para>
-            /// </description></item>
-            /// <item><description><para>WorkFlow: Workflow</para>
-            /// </description></item>
-            /// <item><description><para>Console: Console</para>
-            /// </description></item>
+            /// <item><description>API: API.</description></item>
+            /// <item><description>WorkFlow: Workflow.</description></item>
+            /// <item><description>Console: Console.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -3340,7 +3154,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TriggerSource { get; set; }
 
             /// <summary>
-            /// <para>User data.</para>
+            /// <para>The user data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user-data</para>

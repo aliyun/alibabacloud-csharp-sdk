@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DeleteLiveTranscodeJobRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the transcoding job.</para>
+        /// <para>The transcoding task ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

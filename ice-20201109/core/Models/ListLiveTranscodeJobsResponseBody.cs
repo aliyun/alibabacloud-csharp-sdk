@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListLiveTranscodeJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of transcoding tasks.</para>
+        /// <para>The list of transcoding jobs.</para>
         /// </summary>
         [NameInMap("JobList")]
         [Validation(Required=false)]
         public List<ListLiveTranscodeJobsResponseBodyJobList> JobList { get; set; }
         public class ListLiveTranscodeJobsResponseBodyJobList : TeaModel {
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-20T02:48:58Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The task ID.</para>
+            /// <para>The job ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>a046-263c-3560-978a-fb287782</b></b></para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The name of the transcoding task.</para>
+            /// <para>The name of the transcoding job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mytask</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? StartMode { get; set; }
 
             /// <summary>
-            /// <para>The task status.</para>
+            /// <para>The job status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The template ID corresponding to the transcoding task.</para>
+            /// <para>The ID of the template corresponding to the transcoding job.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>a046-263c-3560-978a-fb287666</b></b></para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The template name.</para>
+            /// <para>The name of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Template 1</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateName { get; set; }
 
             /// <summary>
-            /// <para>The type of the transcoding template corresponding to the transcoding task.</para>
+            /// <para>The type of the transcoding template corresponding to the transcoding job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>normal</para>

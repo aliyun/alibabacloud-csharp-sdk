@@ -10,32 +10,28 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class AIAgentTemplateConfig : TeaModel {
         /// <summary>
-        /// <para>3D avatar parameters.</para>
+        /// <para>The 3D digital human parameters.</para>
         /// </summary>
         [NameInMap("AvatarChat3D")]
         [Validation(Required=false)]
         public AIAgentTemplateConfigAvatarChat3D AvatarChat3D { get; set; }
         public class AIAgentTemplateConfigAvatarChat3D : TeaModel {
             /// <summary>
-            /// <para>A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.</para>
+            /// <para>The ASR hot word list. The hot word list supports a maximum of 128 words.</para>
             /// </summary>
             [NameInMap("AsrHotWords")]
             [Validation(Required=false)]
             public List<string> AsrHotWords { get; set; }
 
             /// <summary>
-            /// <para>The language ID for Automatic Speech Recognition (ASR). Possible values:</para>
+            /// <para>The ASR language ID.
+            /// Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>zh_mandarin</c>: Chinese</para>
-            /// </description></item>
-            /// <item><description><para><c>en</c>: English</para>
-            /// </description></item>
-            /// <item><description><para><c>zh_en</c>: Chinese-English</para>
-            /// </description></item>
-            /// <item><description><para><c>es</c>: Spanish</para>
-            /// </description></item>
-            /// <item><description><para><c>jp</c>: Japanese</para>
-            /// </description></item>
+            /// <item><description>zh_mandarin: Chinese.</description></item>
+            /// <item><description>en: English.</description></item>
+            /// <item><description>zh_en: Mixed Chinese and English.</description></item>
+            /// <item><description>es: Spanish.</description></item>
+            /// <item><description>jp: Japanese.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -46,7 +42,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AsrLanguageId { get; set; }
 
             /// <summary>
-            /// <para>The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.</para>
+            /// <para>The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</para>
             /// 
             /// <b>Example:</b>
             /// <para>400</para>
@@ -56,7 +52,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? AsrMaxSilence { get; set; }
 
             /// <summary>
-            /// <para>The ID of the avatar model.</para>
+            /// <para>The ID of the digital human model.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1231</para>
@@ -66,7 +62,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AvatarId { get; set; }
 
             /// <summary>
-            /// <para>Parameters for Alibaba Cloud Bailian. For details, see <a href="https://help.aliyun.com/document_detail/2858132.html">Bailian App Params</a>.</para>
+            /// <para>The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to <a href="https://help.aliyun.com/document_detail/2858132.html">Alibaba Cloud Model Studio Application Center parameters</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -75,12 +71,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             [Validation(Required=false)]
             public string BailianAppParams { get; set; }
 
+            /// <summary>
+            /// <para>Specifies whether to enable the single-character interruption filtering policy. Default value: <c>true</c>.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
             [NameInMap("CharBreak")]
             [Validation(Required=false)]
             public bool? CharBreak { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\&quot;s speech into a single, complete sentence. Default: <c>true</c>.</para>
+            /// <para>Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -90,7 +92,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EnableIntelligentSegment { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable Push-to-Talk mode. Default: <c>false</c>.</para>
+            /// <para>Specifies whether to enable the push-to-talk mode. Default value: false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -100,7 +102,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EnablePushToTalk { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable voice interruption. Default: <c>true</c>.</para>
+            /// <para>Specifies whether to support voice interruption. Default value: true.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -110,9 +112,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EnableVoiceInterrupt { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable graceful shutdown. Default: <c>false</c>.</para>
+            /// <para>Specifies whether to enable graceful shutdown. Default value: false.</para>
             /// <list type="bullet">
-            /// <item><description>If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.</description></item>
+            /// <item><description>Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -123,34 +125,34 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? GracefulShutdown { get; set; }
 
             /// <summary>
-            /// <para>The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.</para>
+            /// <para>The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>早上好，我的朋友！</para>
+            /// <para>Good morning, my friend!</para>
             /// </summary>
             [NameInMap("Greeting")]
             [Validation(Required=false)]
             public string Greeting { get; set; }
 
             /// <summary>
-            /// <para>A list of specific words or phrases that trigger a conversation interruption.</para>
+            /// <para>The list of specific words or phrases that trigger conversation interruption.</para>
             /// </summary>
             [NameInMap("InterruptWords")]
             [Validation(Required=false)]
             public List<string> InterruptWords { get; set; }
 
             /// <summary>
-            /// <para>The LLM/MLLM conversation history.</para>
+            /// <para>The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.</para>
             /// </summary>
             [NameInMap("LlmHistory")]
             [Validation(Required=false)]
             public List<AIAgentTemplateConfigAvatarChat3DLlmHistory> LlmHistory { get; set; }
             public class AIAgentTemplateConfigAvatarChat3DLlmHistory : TeaModel {
                 /// <summary>
-                /// <para>The text content of the message.</para>
+                /// <para>The actual text of the conversation content, which records the specific expression or response of the role in the conversation.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>你好</para>
+                /// <para>hello</para>
                 /// </summary>
                 [NameInMap("Content")]
                 [Validation(Required=false)]
@@ -159,17 +161,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The role of the conversation participant. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>user</c>: The user.</para>
+                /// <item><description><para>user: User.</para>
                 /// </description></item>
-                /// <item><description><para><c>assistant</c>: The AI assistant.</para>
+                /// <item><description><para>assistant: Assistant.</para>
                 /// </description></item>
-                /// <item><description><para><c>system</c>: The system.</para>
+                /// <item><description><para>system: System.</para>
                 /// </description></item>
-                /// <item><description><para><c>function</c>: A function call.</para>
+                /// <item><description><para>function: Function.</para>
                 /// </description></item>
-                /// <item><description><para><c>plugin</c>: A plugin.</para>
+                /// <item><description><para>plugin: Plug-in.</para>
                 /// </description></item>
-                /// <item><description><para><c>tool</c>: A tool.</para>
+                /// <item><description><para>tool: Tool.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -183,7 +185,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.</para>
+            /// <para>The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -193,17 +195,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? LlmHistoryLimit { get; set; }
 
             /// <summary>
-            /// <para>The system prompt for the LLM, applied when the call starts.</para>
+            /// <para>The system prompt for the LLM after the call starts.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>你是一位友好且乐于助人的助手，专注于为用户提供准确的信息和建议。</para>
+            /// <para>You are a friendly and helpful assistant, focused on providing users with accurate information and advice.</para>
             /// </summary>
             [NameInMap("LlmSystemPrompt")]
             [Validation(Required=false)]
             public string LlmSystemPrompt { get; set; }
 
             /// <summary>
-            /// <para>The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.</para>
+            /// <para>The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.</para>
             /// 
             /// <b>Example:</b>
             /// <para>600</para>
@@ -213,7 +215,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? MaxIdleTime { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to use voiceprint recognition. Default: <c>false</c>.</para>
+            /// <para>Specifies whether to enable voiceprint recognition. Default value: false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -223,7 +225,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? UseVoiceprint { get; set; }
 
             /// <summary>
-            /// <para>The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.</para>
+            /// <para>The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -233,7 +235,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? UserOfflineTimeout { get; set; }
 
             /// <summary>
-            /// <para>The time in seconds that the agent waits for a user to join before closing the task. Default: 60.</para>
+            /// <para>The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -243,14 +245,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? UserOnlineTimeout { get; set; }
 
             /// <summary>
-            /// <para>The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.</para>
+            /// <para>The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.</para>
             /// <list type="bullet">
-            /// <item><description><para><c>0</c>: Disables VAD.</para>
-            /// </description></item>
-            /// <item><description><para><c>1</c> to <c>10</c>: A higher value makes it more difficult to interrupt the agent.</para>
-            /// </description></item>
-            /// <item><description><para><c>11</c>: Offers lower audio distortion and stronger resistance to interference.</para>
-            /// </description></item>
+            /// <item><description>0: Disables the VAD feature.</description></item>
+            /// <item><description>1 to 10: A higher value indicates that it is more difficult to interrupt.</description></item>
+            /// <item><description>11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -261,7 +260,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? VadLevel { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent voice effect samples</a>.</para>
+            /// <para>The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent speech effect examples</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>zhixiaoxia</para>
@@ -271,14 +270,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string VoiceId { get; set; }
 
             /// <summary>
-            /// <para>A list of available voices.</para>
+            /// <para>The list of available voices.</para>
             /// </summary>
             [NameInMap("VoiceIdList")]
             [Validation(Required=false)]
             public List<string> VoiceIdList { get; set; }
 
             /// <summary>
-            /// <para>The unique ID for voiceprint recognition. Default: not specified.</para>
+            /// <para>The unique identity ID for voiceprint recognition. Default value: none.</para>
             /// 
             /// <b>Example:</b>
             /// <para>uniqueId</para>
@@ -288,19 +287,19 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string VoiceprintId { get; set; }
 
             /// <summary>
-            /// <para>The speaking volume of the agent.</para>
+            /// <para>The volume of the agent&quot;s speech.</para>
             /// <list type="bullet">
-            /// <item><description><para>If omitted, the system uses adaptive volume mode.</para>
+            /// <item><description><para>If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.</para>
             /// </description></item>
-            /// <item><description><para>If specified, the valid range is 0 to 400. The output volume is calculated as: <c>Output Volume in Workflow</c> \* (<c>volume</c>/100). For example:</para>
+            /// <item><description><para>If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:</para>
             /// </description></item>
             /// </list>
             /// <ol>
-            /// <item><description><para>If <c>volume</c> is <c>0</c>, the output is silent.</para>
+            /// <item><description><para>If volume is set to 0, the output volume is 0.</para>
             /// </description></item>
-            /// <item><description><para>If <c>volume</c> is <c>100</c>, the output volume is the original volume.</para>
+            /// <item><description><para>If volume is set to 100, the output volume is the original volume.</para>
             /// </description></item>
-            /// <item><description><para>If <c>volume</c> is <c>200</c>, the output volume is twice the original volume.</para>
+            /// <item><description><para>If volume is set to 200, the output volume is twice the original volume.</para>
             /// </description></item>
             /// </ol>
             /// 
@@ -312,17 +311,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? Volume { get; set; }
 
             /// <summary>
-            /// <para>An initial user query that the agent addresses immediately when the call starts.</para>
+            /// <para>The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>今天天气怎么样？</para>
+            /// <para>How’s the weather today?</para>
             /// </summary>
             [NameInMap("WakeUpQuery")]
             [Validation(Required=false)]
             public string WakeUpQuery { get; set; }
 
             /// <summary>
-            /// <para>Workflow override parameters. Default: empty.</para>
+            /// <para>The workflow override parameters. Default value: none.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -334,32 +333,28 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>Vision agent parameters.</para>
+        /// <para>The visual agent parameters.</para>
         /// </summary>
         [NameInMap("VisionChat")]
         [Validation(Required=false)]
         public AIAgentTemplateConfigVisionChat VisionChat { get; set; }
         public class AIAgentTemplateConfigVisionChat : TeaModel {
             /// <summary>
-            /// <para>A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.</para>
+            /// <para>The ASR hot word list. The hot word list supports a maximum of 128 words.</para>
             /// </summary>
             [NameInMap("AsrHotWords")]
             [Validation(Required=false)]
             public List<string> AsrHotWords { get; set; }
 
             /// <summary>
-            /// <para>The language ID for Automatic Speech Recognition (ASR). Possible values:</para>
+            /// <para>The ASR language ID.
+            /// Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>zh_mandarin</c>: Chinese</para>
-            /// </description></item>
-            /// <item><description><para><c>en</c>: English</para>
-            /// </description></item>
-            /// <item><description><para><c>zh_en</c>: Chinese-English</para>
-            /// </description></item>
-            /// <item><description><para><c>es</c>: Spanish</para>
-            /// </description></item>
-            /// <item><description><para><c>jp</c>: Japanese</para>
-            /// </description></item>
+            /// <item><description>zh_mandarin: Chinese.</description></item>
+            /// <item><description>en: English.</description></item>
+            /// <item><description>zh_en: Mixed Chinese and English.</description></item>
+            /// <item><description>es: Spanish.</description></item>
+            /// <item><description>jp: Japanese.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -370,7 +365,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AsrLanguageId { get; set; }
 
             /// <summary>
-            /// <para>The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.</para>
+            /// <para>The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</para>
             /// 
             /// <b>Example:</b>
             /// <para>400</para>
@@ -380,7 +375,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? AsrMaxSilence { get; set; }
 
             /// <summary>
-            /// <para>Parameters for Alibaba Cloud Bailian. For details, see <a href="https://help.aliyun.com/document_detail/2858132.html">Bailian App Params</a>.</para>
+            /// <para>The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to <a href="https://help.aliyun.com/document_detail/2858132.html">Alibaba Cloud Model Studio Application Center parameters</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -389,12 +384,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             [Validation(Required=false)]
             public string BailianAppParams { get; set; }
 
+            /// <summary>
+            /// <para>Specifies whether to enable the single-character interruption filtering policy. Default value: <c>true</c>.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
             [NameInMap("CharBreak")]
             [Validation(Required=false)]
             public bool? CharBreak { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\&quot;s speech into a single, complete sentence. Default: <c>true</c>.</para>
+            /// <para>Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -404,7 +405,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EnableIntelligentSegment { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable Push-to-Talk mode. Default: <c>false</c>.</para>
+            /// <para>Specifies whether to enable the push-to-talk mode. Default value: false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -414,7 +415,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EnablePushToTalk { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable voice interruption. Default: <c>true</c>.</para>
+            /// <para>Specifies whether to support voice interruption. Default value: true.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -424,10 +425,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EnableVoiceInterrupt { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable graceful shutdown. Default: <c>false</c>.</para>
-            /// <list type="bullet">
-            /// <item><description>If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.</description></item>
-            /// </list>
+            /// <para>Specifies whether to enable graceful shutdown. Default value: false.</para>
+            /// <para>Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -437,34 +436,34 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? GracefulShutdown { get; set; }
 
             /// <summary>
-            /// <para>The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.</para>
+            /// <para>The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>早上好，我的朋友！</para>
+            /// <para>Good morning, my friend!</para>
             /// </summary>
             [NameInMap("Greeting")]
             [Validation(Required=false)]
             public string Greeting { get; set; }
 
             /// <summary>
-            /// <para>A list of specific words or phrases that trigger a conversation interruption.</para>
+            /// <para>The list of specific words or phrases that trigger conversation interruption.</para>
             /// </summary>
             [NameInMap("InterruptWords")]
             [Validation(Required=false)]
             public List<string> InterruptWords { get; set; }
 
             /// <summary>
-            /// <para>The LLM/MLLM conversation history.</para>
+            /// <para>The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.</para>
             /// </summary>
             [NameInMap("LlmHistory")]
             [Validation(Required=false)]
             public List<AIAgentTemplateConfigVisionChatLlmHistory> LlmHistory { get; set; }
             public class AIAgentTemplateConfigVisionChatLlmHistory : TeaModel {
                 /// <summary>
-                /// <para>The text content of the message.</para>
+                /// <para>The actual text of the conversation content, which records the specific expression or response of the role in the conversation.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>你好</para>
+                /// <para>hello</para>
                 /// </summary>
                 [NameInMap("Content")]
                 [Validation(Required=false)]
@@ -473,17 +472,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The role of the conversation participant. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>user</c>: The user.</para>
+                /// <item><description><para>user: User.</para>
                 /// </description></item>
-                /// <item><description><para><c>assistant</c>: The AI assistant.</para>
+                /// <item><description><para>assistant: Assistant.</para>
                 /// </description></item>
-                /// <item><description><para><c>system</c>: The system.</para>
+                /// <item><description><para>system: System.</para>
                 /// </description></item>
-                /// <item><description><para><c>function</c>: A function call.</para>
+                /// <item><description><para>function: Function.</para>
                 /// </description></item>
-                /// <item><description><para><c>plugin</c>: A plugin.</para>
+                /// <item><description><para>plugin: Plug-in.</para>
                 /// </description></item>
-                /// <item><description><para><c>tool</c>: A tool.</para>
+                /// <item><description><para>tool: Tool.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -497,7 +496,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.</para>
+            /// <para>The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -507,17 +506,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? LlmHistoryLimit { get; set; }
 
             /// <summary>
-            /// <para>The system prompt for the LLM, applied when the call starts.</para>
+            /// <para>The system prompt for the LLM after the call starts.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>你是一位友好且乐于助人的助手，专注于为用户提供准确的信息和建议。</para>
+            /// <para>You are a friendly and helpful assistant, focused on providing users with accurate information and advice.</para>
             /// </summary>
             [NameInMap("LlmSystemPrompt")]
             [Validation(Required=false)]
             public string LlmSystemPrompt { get; set; }
 
             /// <summary>
-            /// <para>The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.</para>
+            /// <para>The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.</para>
             /// 
             /// <b>Example:</b>
             /// <para>600</para>
@@ -527,7 +526,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? MaxIdleTime { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to use voiceprint recognition. Default: <c>false</c>.</para>
+            /// <para>Specifies whether to enable voiceprint recognition. Default value: false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -537,7 +536,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? UseVoiceprint { get; set; }
 
             /// <summary>
-            /// <para>The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.</para>
+            /// <para>The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -547,7 +546,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? UserOfflineTimeout { get; set; }
 
             /// <summary>
-            /// <para>The time in seconds that the agent waits for a user to join before closing the task. Default: 60.</para>
+            /// <para>The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -557,14 +556,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? UserOnlineTimeout { get; set; }
 
             /// <summary>
-            /// <para>The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.</para>
+            /// <para>The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.</para>
             /// <list type="bullet">
-            /// <item><description><para><c>0</c>: Disables VAD.</para>
-            /// </description></item>
-            /// <item><description><para><c>1</c> to <c>10</c>: A higher value makes it more difficult to interrupt the agent.</para>
-            /// </description></item>
-            /// <item><description><para><c>11</c>: Offers lower audio distortion and stronger resistance to interference.</para>
-            /// </description></item>
+            /// <item><description>0: Disables the VAD feature.</description></item>
+            /// <item><description>1 to 10: A higher value indicates that it is more difficult to interrupt.</description></item>
+            /// <item><description>11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -575,7 +571,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? VadLevel { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent voice effect samples</a>.</para>
+            /// <para>The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent speech effect examples</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>zhixiaoxia</para>
@@ -585,14 +581,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string VoiceId { get; set; }
 
             /// <summary>
-            /// <para>A list of available voices.</para>
+            /// <para>The list of available voices.</para>
             /// </summary>
             [NameInMap("VoiceIdList")]
             [Validation(Required=false)]
             public List<string> VoiceIdList { get; set; }
 
             /// <summary>
-            /// <para>The unique ID for voiceprint recognition. Default: not specified.</para>
+            /// <para>The unique identity ID for voiceprint recognition. Default value: none.</para>
             /// 
             /// <b>Example:</b>
             /// <para>uniqueId</para>
@@ -602,21 +598,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string VoiceprintId { get; set; }
 
             /// <summary>
-            /// <para>The speaking volume of the agent.</para>
-            /// <list type="bullet">
-            /// <item><description><para>If omitted, the system uses adaptive volume mode.</para>
-            /// </description></item>
-            /// <item><description><para>If specified, the valid range is 0 to 400. The output volume is calculated as: <c>Output Volume in Workflow</c> \* (<c>volume</c>/100). For example:</para>
-            /// </description></item>
-            /// </list>
-            /// <ol>
-            /// <item><description><para>If <c>volume</c> is <c>0</c>, the output is silent.</para>
-            /// </description></item>
-            /// <item><description><para>If <c>volume</c> is <c>100</c>, the output volume is the original volume.</para>
-            /// </description></item>
-            /// <item><description><para>If <c>volume</c> is <c>200</c>, the output volume is twice the original volume.</para>
-            /// </description></item>
-            /// </ol>
+            /// <para>The volume of the agent&quot;s speech.</para>
+            /// <para>If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.</para>
+            /// <para>If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:</para>
+            /// <para>If volume is set to 0, the output volume is 0.</para>
+            /// <para>If volume is set to 100, the output volume is the original volume.</para>
+            /// <para>If volume is set to 200, the output volume is twice the original volume.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -626,17 +613,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? Volume { get; set; }
 
             /// <summary>
-            /// <para>An initial user query that the agent addresses immediately when the call starts.</para>
+            /// <para>The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>今天天气怎么样？</para>
+            /// <para>How’s the weather today?</para>
             /// </summary>
             [NameInMap("WakeUpQuery")]
             [Validation(Required=false)]
             public string WakeUpQuery { get; set; }
 
             /// <summary>
-            /// <para>Workflow override parameters. Default: empty.</para>
+            /// <para>The workflow override parameters. Default value: none.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -648,33 +635,28 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>Voice chat parameters.</para>
+        /// <para>The voice call parameters.</para>
         /// </summary>
         [NameInMap("VoiceChat")]
         [Validation(Required=false)]
         public AIAgentTemplateConfigVoiceChat VoiceChat { get; set; }
         public class AIAgentTemplateConfigVoiceChat : TeaModel {
             /// <summary>
-            /// <para>A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.</para>
+            /// <para>The ASR hot word list. The hot word list supports a maximum of 128 words.</para>
             /// </summary>
             [NameInMap("AsrHotWords")]
             [Validation(Required=false)]
             public List<string> AsrHotWords { get; set; }
 
             /// <summary>
-            /// <para>The language ID for Automatic Speech Recognition (ASR).
-            /// Possible values:</para>
+            /// <para>The ASR language ID.
+            /// Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>zh_mandarin</c>: Chinese</para>
-            /// </description></item>
-            /// <item><description><para><c>en</c>: English</para>
-            /// </description></item>
-            /// <item><description><para><c>zh_en</c>: Chinese-English</para>
-            /// </description></item>
-            /// <item><description><para><c>es</c>: Spanish</para>
-            /// </description></item>
-            /// <item><description><para><c>jp</c>: Japanese</para>
-            /// </description></item>
+            /// <item><description>zh_mandarin: Chinese.</description></item>
+            /// <item><description>en: English.</description></item>
+            /// <item><description>zh_en: Mixed Chinese and English.</description></item>
+            /// <item><description>es: Spanish.</description></item>
+            /// <item><description>jp: Japanese.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -685,7 +667,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AsrLanguageId { get; set; }
 
             /// <summary>
-            /// <para>The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.</para>
+            /// <para>The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</para>
             /// 
             /// <b>Example:</b>
             /// <para>400</para>
@@ -695,7 +677,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? AsrMaxSilence { get; set; }
 
             /// <summary>
-            /// <para>The URL of the agent\&quot;s avatar for voice chat. Default: none.</para>
+            /// <para>The avatar URL of the agent for voice calls. Default value: none.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://example.com/a.jpg">http://example.com/a.jpg</a></para>
@@ -705,7 +687,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AvatarUrl { get; set; }
 
             /// <summary>
-            /// <para>The type of the agent\&quot;s avatar URL. Default: none.</para>
+            /// <para>The type of the avatar URL for the agent. Default value: none.</para>
             /// 
             /// <b>Example:</b>
             /// <para>USER</para>
@@ -715,7 +697,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AvatarUrlType { get; set; }
 
             /// <summary>
-            /// <para>Parameters for Alibaba Cloud Bailian. For details, see <a href="https://help.aliyun.com/document_detail/2858132.html">Bailian App Params</a>.</para>
+            /// <para>The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to <a href="https://help.aliyun.com/document_detail/2858132.html">Alibaba Cloud Model Studio Application Center parameters</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -724,12 +706,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             [Validation(Required=false)]
             public string BailianAppParams { get; set; }
 
+            /// <summary>
+            /// <para>Specifies whether to enable the single-character interruption filtering policy. Default value: <c>true</c>.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
             [NameInMap("CharBreak")]
             [Validation(Required=false)]
             public bool? CharBreak { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\&quot;s speech into a single, complete sentence. Default: <c>true</c>.</para>
+            /// <para>Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -739,7 +727,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EnableIntelligentSegment { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable Push-to-Talk mode. Default: <c>false</c>.</para>
+            /// <para>Specifies whether to enable the push-to-talk mode. Default value: false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -749,7 +737,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EnablePushToTalk { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable voice interruption. Default: <c>true</c>.</para>
+            /// <para>Specifies whether to support voice interruption. Default value: true.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -759,9 +747,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EnableVoiceInterrupt { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable graceful shutdown. Default: <c>false</c>.</para>
+            /// <para>Specifies whether to enable graceful shutdown. Default value: false.</para>
             /// <list type="bullet">
-            /// <item><description>If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.</description></item>
+            /// <item><description>Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -772,34 +760,34 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? GracefulShutdown { get; set; }
 
             /// <summary>
-            /// <para>The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.</para>
+            /// <para>The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>早上好，我的朋友</para>
+            /// <para>Good morning, my friend</para>
             /// </summary>
             [NameInMap("Greeting")]
             [Validation(Required=false)]
             public string Greeting { get; set; }
 
             /// <summary>
-            /// <para>A list of specific words or phrases that trigger a conversation interruption.</para>
+            /// <para>The list of specific words or phrases that trigger conversation interruption.</para>
             /// </summary>
             [NameInMap("InterruptWords")]
             [Validation(Required=false)]
             public List<string> InterruptWords { get; set; }
 
             /// <summary>
-            /// <para>The LLM/MLLM conversation history.</para>
+            /// <para>The historical conversation context of the LLM or MLLM.</para>
             /// </summary>
             [NameInMap("LlmHistory")]
             [Validation(Required=false)]
             public List<AIAgentTemplateConfigVoiceChatLlmHistory> LlmHistory { get; set; }
             public class AIAgentTemplateConfigVoiceChatLlmHistory : TeaModel {
                 /// <summary>
-                /// <para>The text content of the message.</para>
+                /// <para>The actual text of the conversation content, which records the specific expression or response of the role in the conversation.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>你好</para>
+                /// <para>hello</para>
                 /// </summary>
                 [NameInMap("Content")]
                 [Validation(Required=false)]
@@ -808,17 +796,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The role of the conversation participant. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>user</c>: The user.</para>
+                /// <item><description><para>user: The user.</para>
                 /// </description></item>
-                /// <item><description><para><c>assistant</c>: The AI assistant.</para>
+                /// <item><description><para>assistant: The assistant.</para>
                 /// </description></item>
-                /// <item><description><para><c>system</c>: The system.</para>
+                /// <item><description><para>system: The system.</para>
                 /// </description></item>
-                /// <item><description><para><c>function</c>: A function call.</para>
+                /// <item><description><para>function: The function.</para>
                 /// </description></item>
-                /// <item><description><para><c>plugin</c>: A plugin.</para>
+                /// <item><description><para>plugin: The plug-in.</para>
                 /// </description></item>
-                /// <item><description><para><c>tool</c>: A tool.</para>
+                /// <item><description><para>tool: The tool.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -832,7 +820,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.</para>
+            /// <para>The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -842,17 +830,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? LlmHistoryLimit { get; set; }
 
             /// <summary>
-            /// <para>The system prompt for the LLM, applied when the call starts.</para>
+            /// <para>The system prompt for the LLM after the call starts.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>你是一位友好且乐于助人的助手，专注于为用户提供准确的信息和建议。</para>
+            /// <para>You are a friendly and helpful assistant, focused on providing users with accurate information and advice.</para>
             /// </summary>
             [NameInMap("LlmSystemPrompt")]
             [Validation(Required=false)]
             public string LlmSystemPrompt { get; set; }
 
             /// <summary>
-            /// <para>The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.</para>
+            /// <para>The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.</para>
             /// 
             /// <b>Example:</b>
             /// <para>600</para>
@@ -862,7 +850,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? MaxIdleTime { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to use voiceprint recognition. Default: <c>false</c>.</para>
+            /// <para>Specifies whether to enable voiceprint recognition. Default value: false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -872,7 +860,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? UseVoiceprint { get; set; }
 
             /// <summary>
-            /// <para>The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.</para>
+            /// <para>The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -882,7 +870,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? UserOfflineTimeout { get; set; }
 
             /// <summary>
-            /// <para>The time in seconds that the agent waits for a user to join before closing the task. Default: 60.</para>
+            /// <para>The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -892,14 +880,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? UserOnlineTimeout { get; set; }
 
             /// <summary>
-            /// <para>The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.</para>
+            /// <para>The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.</para>
             /// <list type="bullet">
-            /// <item><description><para><c>0</c>: Disables Voice Activity Detection (VAD).</para>
-            /// </description></item>
-            /// <item><description><para><c>1</c> to <c>10</c>: A higher value makes it more difficult to interrupt the agent.</para>
-            /// </description></item>
-            /// <item><description><para><c>11</c>: Offers lower audio distortion and stronger resistance to interference.</para>
-            /// </description></item>
+            /// <item><description>0: Disables the VAD feature.</description></item>
+            /// <item><description>1 to 10: A higher value indicates that it is more difficult to interrupt.</description></item>
+            /// <item><description>11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -910,7 +895,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? VadLevel { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent voice effect samples</a>.</para>
+            /// <para>The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent speech effect examples</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>zhixiaoxia</para>
@@ -920,14 +905,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string VoiceId { get; set; }
 
             /// <summary>
-            /// <para>A list of available voices.</para>
+            /// <para>The list of available voices.</para>
             /// </summary>
             [NameInMap("VoiceIdList")]
             [Validation(Required=false)]
             public List<string> VoiceIdList { get; set; }
 
             /// <summary>
-            /// <para>The unique ID for voiceprint recognition. Default: not specified.</para>
+            /// <para>The unique identity ID for voiceprint recognition. Default value: none.</para>
             /// 
             /// <b>Example:</b>
             /// <para>uniqueId</para>
@@ -937,19 +922,19 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string VoiceprintId { get; set; }
 
             /// <summary>
-            /// <para>The speaking volume of the agent.</para>
+            /// <para>The volume of the agent&quot;s speech.</para>
             /// <list type="bullet">
-            /// <item><description><para>If omitted, the system uses adaptive volume mode.</para>
+            /// <item><description><para>If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.</para>
             /// </description></item>
-            /// <item><description><para>If specified, the valid range is 0 to 400. The output volume is calculated as: <c>Output Volume in Workflow</c> \* (<c>volume</c>/100). For example:</para>
+            /// <item><description><para>If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:</para>
             /// </description></item>
             /// </list>
             /// <ol>
-            /// <item><description><para>If <c>volume</c> is <c>0</c>, the output is silent.</para>
+            /// <item><description><para>If volume is set to 0, the output volume is 0.</para>
             /// </description></item>
-            /// <item><description><para>If <c>volume</c> is <c>100</c>, the output volume is the original volume.</para>
+            /// <item><description><para>If volume is set to 100, the output volume is the original volume.</para>
             /// </description></item>
-            /// <item><description><para>If <c>volume</c> is <c>200</c>, the output volume is twice the original volume.</para>
+            /// <item><description><para>If volume is set to 200, the output volume is twice the original volume.</para>
             /// </description></item>
             /// </ol>
             /// 
@@ -961,17 +946,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? Volume { get; set; }
 
             /// <summary>
-            /// <para>An initial user query that the agent addresses immediately when the call starts.</para>
+            /// <para>The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>今天天气怎么样？</para>
+            /// <para>How’s the weather today?</para>
             /// </summary>
             [NameInMap("WakeUpQuery")]
             [Validation(Required=false)]
             public string WakeUpQuery { get; set; }
 
             /// <summary>
-            /// <para>Workflow override parameters. Default: empty.</para>
+            /// <para>The workflow override parameters. Default value: none.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>

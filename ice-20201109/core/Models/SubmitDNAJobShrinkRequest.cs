@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitDNAJobShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The DNA configuration in JSON format. If specified, these settings override the corresponding template parameters.</para>
+        /// <para>The DNA configuration, which is a JSON object.
+        /// If you specify this parameter, it overwrites the template parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;SaveType&quot;: &quot;save&quot;,&quot;MediaType&quot;:&quot;video&quot;}</para>
@@ -20,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The DNA library ID. To create a DNA library, see <a href="https://help.aliyun.com/document_detail/479275.html">CreateDNADB</a>.</para>
+        /// <para>The ID of the DNA library. To create a DNA library, see <a href="https://help.aliyun.com/document_detail/479275.html">CreateDNADB - Create a DNA library</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -47,7 +48,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The pipeline ID.</para>
+        /// <para>The ID of the pipeline.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5246b8d12a62433ab77845074039****</para>
@@ -57,7 +58,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string PipelineId { get; set; }
 
         /// <summary>
-        /// <para>The unique primary key for the video. You are responsible for ensuring its uniqueness.</para>
+        /// <para>The unique primary key of the video. You must ensure its uniqueness.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -76,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The template ID.</para>
+        /// <para>The ID of the template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>S00000101-100060</para>
@@ -86,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The user-defined data. The maximum length is 128 bytes.</para>
+        /// <para>The custom user data. The maximum length is 128 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>userData</para>

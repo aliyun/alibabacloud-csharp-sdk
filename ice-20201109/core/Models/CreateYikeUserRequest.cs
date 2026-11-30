@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateYikeUserRequest : TeaModel {
         /// <summary>
-        /// <para>The user\&quot;s nickname.</para>
+        /// <para>The user&quot;s nickname.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Nickname { get; set; }
 
         /// <summary>
-        /// <para>The user\&quot;s password.</para>
+        /// <para>The user&quot;s password.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

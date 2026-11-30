@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QueryVideoCognitionJobShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>A container for parameters that determine which algorithm results to include in the response.</para>
+        /// <para>Specifies whether to include the complete algorithm results in the query results.</para>
         /// </summary>
         [NameInMap("IncludeResults")]
         [Validation(Required=false)]
         public string IncludeResultsShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the intelligent tagging job. You can obtain this ID from the response of the <a href="https://help.aliyun.com/document_detail/478786.html">SubmitIntelligentTaggingJob</a> operation.</para>
+        /// <para>The ID of the intelligent tagging job to query. You can obtain the ID from the response parameters of the <a href="https://help.aliyun.com/document_detail/478786.html">Submit a smart tagging job</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>Additional request parameters, specified as a JSON string.</para>
+        /// <para>The additional request parameters, represented as a JSON string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>

@@ -10,12 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SendLiveSnapshotJobCommandRequest : TeaModel {
         /// <summary>
-        /// <para>The operation instruction. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>start: starts the task.</description></item>
-        /// <item><description>stop: stops the task.</description></item>
-        /// <item><description>restart: restarts the task.</description></item>
-        /// </list>
+        /// <para>The operation command.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

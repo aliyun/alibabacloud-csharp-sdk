@@ -10,19 +10,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DetectAudioForCustomizedVoiceJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DetectAudioForCustomizedVoiceJobResponseBodyData Data { get; set; }
         public class DetectAudioForCustomizedVoiceJobResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the audio file passes the check. Valid values:</para>
+            /// <para>Indicates whether the audio passed the check. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>true</para>
-            /// </description></item>
-            /// <item><description><para>false</para>
-            /// </description></item>
+            /// <item><description>true: The audio passed the check.</description></item>
+            /// <item><description>false: The audio failed the check.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -33,10 +31,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? Pass { get; set; }
 
             /// <summary>
-            /// <para>The reason returned if the audio file failed to pass the check.</para>
+            /// <para>The specific reason why the audio failed the check.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>发音错误，请准确读出文案中的内容</para>
+            /// <para>Pronunciation error, please read the contents of the copy accurately</para>
             /// </summary>
             [NameInMap("Reason")]
             [Validation(Required=false)]
@@ -55,7 +53,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values: true false</para>
+        /// <para>Indicates whether the operation was successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: The operation was successful.</description></item>
+        /// <item><description>false: The operation failed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

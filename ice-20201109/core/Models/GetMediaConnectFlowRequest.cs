@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetMediaConnectFlowRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the MediaConnect Flow instance.</para>
+        /// <para>The flow instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

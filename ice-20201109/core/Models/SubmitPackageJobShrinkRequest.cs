@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitPackageJobShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The input of the job.</para>
+        /// <para>The inputs for the job.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Inputs")]
@@ -36,14 +36,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputShrink { get; set; }
 
         /// <summary>
-        /// <para>The scheduling settings.</para>
+        /// <para>The scheduling configuration.</para>
         /// </summary>
         [NameInMap("ScheduleConfig")]
         [Validation(Required=false)]
         public string ScheduleConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>The user-defined data.</para>
+        /// <para>The custom user data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;param&quot;: &quot;value&quot;}</para>

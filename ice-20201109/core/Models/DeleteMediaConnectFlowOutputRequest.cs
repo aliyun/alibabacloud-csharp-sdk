@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DeleteMediaConnectFlowOutputRequest : TeaModel {
         /// <summary>
-        /// <para>The flow ID.</para>
+        /// <para>The instance ID of the flow.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FlowId { get; set; }
 
         /// <summary>
-        /// <para>The name of the output that you want to delete.</para>
+        /// <para>The name of the output.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

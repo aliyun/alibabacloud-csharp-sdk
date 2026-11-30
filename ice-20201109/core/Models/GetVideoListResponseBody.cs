@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetVideoListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned.</para>
+        /// <para>The return code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The information about the audio and video files.</para>
+        /// <para>The list of media asset information.</para>
         /// </summary>
         [NameInMap("MediaList")]
         [Validation(Required=false)]
         public List<GetVideoListResponseBodyMediaList> MediaList { get; set; }
         public class GetVideoListResponseBodyMediaList : TeaModel {
             /// <summary>
-            /// <para>The ID of the application. Default value: app-1000000.</para>
+            /// <para>The application ID. Default value: app-1000000.</para>
             /// 
             /// <b>Example:</b>
             /// <para>app-1000000</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AppId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the category.</para>
+            /// <para>The category ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3679</para>
@@ -47,17 +47,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? CateId { get; set; }
 
             /// <summary>
-            /// <para>The name of the category.</para>
+            /// <para>The category name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Category1</para>
+            /// <para>Cate1</para>
             /// </summary>
             [NameInMap("CateName")]
             [Validation(Required=false)]
             public string CateName { get; set; }
 
             /// <summary>
-            /// <para>The URL of the thumbnail.</para>
+            /// <para>The URL of the cover image.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://example.aliyundoc.com/snapshot/****.jpg?auth_key=1498476426-0-0-f00b9455c49a423ce69cf4e27333">http://example.aliyundoc.com/snapshot/****.jpg?auth_key=1498476426-0-0-f00b9455c49a423ce69cf4e27333</a>****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CoverUrl { get; set; }
 
             /// <summary>
-            /// <para>The time when the audio or video file was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-11-14T09:15:50Z</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the audio or video file.</para>
+            /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Alibaba Cloud VOD video description</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public float? Duration { get; set; }
 
             /// <summary>
-            /// <para>The ID of the audio or video file.</para>
+            /// <para>The media asset ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1c6ce34007d571ed94667630a6bc****</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string MediaId { get; set; }
 
             /// <summary>
-            /// <para>The time when the audio or video file was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The update time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-11-14T09:16:50Z</para>
@@ -134,32 +134,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<string> Snapshots { get; set; }
 
             /// <summary>
-            /// <para>The status of the video.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>PrepareFail: The file is abnormal.</para>
-            /// </description></item>
-            /// <item><description><para>UploadFail: The video failed to be uploaded.</para>
-            /// </description></item>
-            /// <item><description><para>UploadSucc: The video is uploaded.</para>
-            /// </description></item>
-            /// <item><description><para>Transcoding: The video is being transcoded.</para>
-            /// </description></item>
-            /// <item><description><para>TranscodeFail: The video failed to be transcoded.</para>
-            /// </description></item>
-            /// <item><description><para>ProduceFail: The video failed to be produced.</para>
-            /// </description></item>
-            /// <item><description><para>Normal: The video is normal.</para>
-            /// </description></item>
-            /// <item><description><para>Uploading: The video is being uploaded.</para>
-            /// </description></item>
-            /// <item><description><para>Preparing: The file is being generated.</para>
-            /// </description></item>
-            /// <item><description><para>Blocked: The video is blocked.</para>
-            /// </description></item>
-            /// <item><description><para>checking: The video is being reviewed.</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The video status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Normal</para>
@@ -169,7 +144,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The storage address.</para>
+            /// <para>The storage location.</para>
             /// 
             /// <b>Example:</b>
             /// <para>out-****.oss-cn-shanghai.aliyuncs.com</para>
@@ -179,20 +154,20 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string StorageLocation { get; set; }
 
             /// <summary>
-            /// <para>The tags of the audio or video file.</para>
+            /// <para>The list of tags.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Tag 1, Tag 2</para>
+            /// <para>Tag1, Tag2</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
             public string Tags { get; set; }
 
             /// <summary>
-            /// <para>The title of the audio or video file.</para>
+            /// <para>The title.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The best music player ever</para>
+            /// <para>The greatest music player in history</para>
             /// </summary>
             [NameInMap("Title")]
             [Validation(Required=false)]
@@ -213,10 +188,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -227,7 +200,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of audio and video files that meet the conditions.</para>
+        /// <para>The total number of media assets that meet the filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>163</para>

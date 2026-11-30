@@ -10,15 +10,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListRecognitionSamplesRequest : TeaModel {
         /// <summary>
-        /// <para>The type of recognition algorithm. Valid values:</para>
+        /// <para>The recognition type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>landmark</para>
+        /// <item><description><para>landmark: custom landmark</para>
         /// </description></item>
-        /// <item><description><para>object</para>
+        /// <item><description><para>object: custom object</para>
         /// </description></item>
-        /// <item><description><para>logo</para>
+        /// <item><description><para>logo: custom logo</para>
         /// </description></item>
-        /// <item><description><para>face</para>
+        /// <item><description><para>face: custom face</para>
+        /// </description></item>
+        /// <item><description><para>label: custom label</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -31,7 +33,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>The entity ID. If you set this parameter to ANY, the system queries by EntityName.</para>
+        /// <para>The entity ID. If you set this parameter to ANY, the system queries the entity name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EntityName { get; set; }
 
         /// <summary>
-        /// <para>The library ID. If you specify this parameter, the system performs an exact match. You can specify multiple library IDs. Separate them with commas (,).</para>
+        /// <para>The library ID. If you specify this parameter, the system queries the specified library. You can specify multiple IDs and separate them with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -82,7 +84,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries to return on each page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

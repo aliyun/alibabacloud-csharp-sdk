@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public GetAdInsertionResponseBodyConfig Config { get; set; }
         public class GetAdInsertionResponseBodyConfig : TeaModel {
             /// <summary>
-            /// <para>Indicates whether ad marker passthrough is enabled.</para>
+            /// <para>The ad marker passthrough.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ON</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AdMarkerPassthrough { get; set; }
 
             /// <summary>
-            /// <para>The URL of the ad decision server (ADS).</para>
+            /// <para>The URL of the ad policy server.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://ads.com/ad1?param1=%5Bpalyer_params.p1%5D">http://ads.com/ad1?param1=[palyer_params.p1]</a></para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AdsUrl { get; set; }
 
             /// <summary>
-            /// <para>The CDN configurations.</para>
+            /// <para>The CDN configuration.</para>
             /// </summary>
             [NameInMap("CdnConfig")]
             [Validation(Required=false)]
             public GetAdInsertionResponseBodyConfigCdnConfig CdnConfig { get; set; }
             public class GetAdInsertionResponseBodyConfigCdnConfig : TeaModel {
                 /// <summary>
-                /// <para>The CDN prefix for accessing ad segments.</para>
+                /// <para>The CDN prefix for ad segments.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://cdn.com/">http://cdn.com/</a></para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string AdSegmentUrlPrefix { get; set; }
 
                 /// <summary>
-                /// <para>The CDN prefix for accessing content segments.</para>
+                /// <para>The CDN prefix for video content segments.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://cdn.com/">http://cdn.com/</a></para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The aliases for dynamic variable replacement.</para>
+            /// <para>The dynamic configuration aliases.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ConfigAliases { get; set; }
 
             /// <summary>
-            /// <para>The prefix of the source URL.</para>
+            /// <para>The content URL prefix.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://source.com/">https://source.com/</a></para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ContentUrlPrefix { get; set; }
 
             /// <summary>
-            /// <para>The time when the configuration was created.</para>
+            /// <para>The creation time in ISO 8601 format in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-13T08:26:09Z</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the configuration was last modified.</para>
+            /// <para>The last modified time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-13T08:26:09Z</para>
@@ -110,21 +110,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string LastModified { get; set; }
 
             /// <summary>
-            /// <para>The playback endpoint prefix for accessing manifests.</para>
+            /// <para>The manifest endpoint configuration.</para>
             /// </summary>
             [NameInMap("ManifestEndpointConfig")]
             [Validation(Required=false)]
             public GetAdInsertionResponseBodyConfigManifestEndpointConfig ManifestEndpointConfig { get; set; }
             public class GetAdInsertionResponseBodyConfigManifestEndpointConfig : TeaModel {
                 /// <summary>
-                /// <para>DASH manifest playback endpoint prefix</para>
+                /// <para>The DASH manifest endpoint prefix.</para>
                 /// </summary>
                 [NameInMap("DashPrefix")]
                 [Validation(Required=false)]
                 public string DashPrefix { get; set; }
 
                 /// <summary>
-                /// <para>The playback endpoint prefix for accessing HLS manifests.</para>
+                /// <para>The HLS manifest endpoint prefix.</para>
                 /// </summary>
                 [NameInMap("HlsPrefix")]
                 [Validation(Required=false)]
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The name of the configuration.</para>
+            /// <para>The name of the ad insertion configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my_ad</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The personalization threshold.</para>
+            /// <para>The personalization configuration threshold.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? PersonalizationThreshold { get; set; }
 
             /// <summary>
-            /// <para>The URL of the slate ad.</para>
+            /// <para>The slate ad URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://storage.com/slate1.mp4">http://storage.com/slate1.mp4</a></para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>3B-0E1A-586A-AC29-742247</b></b></b></para>

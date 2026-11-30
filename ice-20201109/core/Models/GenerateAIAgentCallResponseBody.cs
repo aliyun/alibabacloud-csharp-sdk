@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GenerateAIAgentCallResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the agent in the Alibaba Real-time Communication (ARTC) channel.</para>
+        /// <para>The name of the agent in the ARTC channel.</para>
         /// 
         /// <b>Example:</b>
         /// <para>877ae632caae49b1afc81c2e8194ffb4</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AIAgentUserId { get; set; }
 
         /// <summary>
-        /// <para>The user ID of the avatar in the channel.</para>
+        /// <para>The user ID of the digital human joining the channel.</para>
         /// 
         /// <b>Example:</b>
         /// <para>avatar_39f8e0bc005e4f309379701645f4****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AvatarUserId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ARTC channel.</para>
+        /// <para>The ARTC channel ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>70f22d5784194938a7e387052f2b3208</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the generated agent instance.</para>
+        /// <para>The instance ID of the generated agent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>39f8e0bc005e4f309379701645f4****</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The client-side ARTC token.</para>
+        /// <para>The ARTC token on the client side.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJhcHBpZCI6ICIxMjM0MTIzNxxxxx</para>

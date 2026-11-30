@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAdInsertionsRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration name. Fuzzy match is supported.</para>
+        /// <para>The keyword used to query ad insertion configurations by name. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ad</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to retrieve in a subsequent request. If this parameter is used, the pagination parameters become invalid. Default value: 10.</para>
+        /// <para>The maximum number of entries to return for the next page of results. When this parameter is specified, pagination parameters are ignored. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used in the next request to retrieve a new page of results. If this parameter is used, the pagination parameters become invalid.</para>
+        /// <para>The token used to retrieve the next page of results. When this parameter is specified, pagination parameters are ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>*<em><b><b>8EqYpQbZ6Eh7+Zz8DxVYoQ</b></b></em></para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The sorting order of the configurations by creation time. asc: ascending. desc: descending.</para>
+        /// <para>The sort order. Valid values: asc (ascending order by creation time) and desc (descending order by creation time).</para>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>

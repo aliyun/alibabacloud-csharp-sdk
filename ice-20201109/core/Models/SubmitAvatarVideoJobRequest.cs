@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitAvatarVideoJobRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the job. The description can be up to 128 bytes in length.</para>
+        /// <para>The description of the task. The description can be up to 128 bytes in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test description</para>
+        /// <para>Test Description</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The configurations for the avatar job, such as the avatar ID, voice, and speech rate.</para>
+        /// <para>The configuration information for the digital human task. You can configure information such as the digital human ID, voice, and speech rate.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;AvatarId&quot;:&quot;yunqiao&quot;}</para>
@@ -30,17 +30,20 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EditingConfig { get; set; }
 
         /// <summary>
-        /// <para>Input can be text, an audio file from Object Storage Service (OSS), or a <a href="">media asset</a>. Only MP3 and WAV audio formats are supported.&gt;Notice:  The value of the <c>Text</c> parameter must contain at least five characters.</para>
+        /// <para>The input parameters for the digital human task. Text, audio files stored in OSS, and media assets are supported as input. Audio files support only the MP3 or WAV format.</para>
+        /// <remarks>
+        /// <para>Notice: The length of the input text cannot be less than 5 characters.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;Text&quot;: &quot;To be or not to be, that is the question.&quot;}</para>
+        /// <para>{&quot;Text&quot;: &quot;Do you not see the Yellow River&quot;s waters descending from heaven, rushing to the sea never to return.Do you not see in the bright mirror of the high hall, the sad sight of white hair,Hair turns from black to white in the course of a day.&quot;}</para>
         /// </summary>
         [NameInMap("InputConfig")]
         [Validation(Required=false)]
         public string InputConfig { get; set; }
 
         /// <summary>
-        /// <para>Specifies the output configuration, including the destination URL for the rendered video.</para>
+        /// <para>The output information of the task. You can configure the output address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;MediaURL&quot;:&quot;<a href="https://your-bucket.oss-cn-shanghai.aliyuncs.com/xxx.mp4%22%7D">https://your-bucket.oss-cn-shanghai.aliyuncs.com/xxx.mp4&quot;}</a></para>
@@ -50,17 +53,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputConfig { get; set; }
 
         /// <summary>
-        /// <para>The title of the job. The title can be up to 128 bytes in length.</para>
+        /// <para>The title of the task. The title can be up to 128 bytes in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test title</para>
+        /// <para>Test Title</para>
         /// </summary>
         [NameInMap("Title")]
         [Validation(Required=false)]
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>A user-defined JSON string for passing custom business information, such as environment details or job metadata.</para>
+        /// <para>The custom settings of the user. You can pass in customer business information, such as the business environment and task information, in JSON string format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;user&quot;:&quot;data&quot;,&quot;env&quot;:&quot;prod&quot;}</para>

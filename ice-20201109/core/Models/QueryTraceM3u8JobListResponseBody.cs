@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QueryTraceM3u8JobListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<QueryTraceM3u8JobListResponseBodyData> Data { get; set; }
         public class QueryTraceM3u8JobListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The creation time of the job.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1627357322</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The last modification time of the job.</para>
+            /// <para>The modification time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1627357322</para>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The output video.</para>
+            /// <para>The output of the watermarked video.</para>
             /// </summary>
             [NameInMap("Output")]
             [Validation(Required=false)]
             public QueryTraceM3u8JobListResponseBodyDataOutput Output { get; set; }
             public class QueryTraceM3u8JobListResponseBodyDataOutput : TeaModel {
                 /// <summary>
-                /// <para>The specific output information.</para>
+                /// <para>The output file information.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss://bucket/object</para>
@@ -64,12 +64,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>The type of the output file. Valid values:</para>
+                /// <para>The media object type. Valid values: </para>
                 /// <list type="bullet">
-                /// <item><description><para>OSS: an OSS object.</para>
-                /// </description></item>
-                /// <item><description><para>Media: a media asset.</para>
-                /// </description></item>
+                /// <item><description>OSS: OSS file.</description></item>
+                /// <item><description>Media: media asset ID.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -82,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The current status of the job.</para>
+            /// <para>The status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>success</para>
@@ -102,7 +100,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Trace { get; set; }
 
             /// <summary>
-            /// <para>The media ID for the trace watermark.</para>
+            /// <para>The tracing media ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>437bd2b105d07b12a9a82</b></b></para>
@@ -112,7 +110,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TraceMediaId { get; set; }
 
             /// <summary>
-            /// <para>The user-defined data.</para>
+            /// <para>The user data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>112</para>
@@ -122,7 +120,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string UserData { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who initiated the job.</para>
+            /// <para>The user ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1346693276****</para>
@@ -134,7 +132,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The message returned.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -144,7 +142,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>11-DB8D-4A9A-875B-275798</b></b></b></para>

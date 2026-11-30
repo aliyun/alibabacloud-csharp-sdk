@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetEditingProjectRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the online editing project.</para>
+        /// <para>The ID of the cloud editing project.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,9 +21,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request source. Valid values:</para>
-        /// <para>\- OpenAPI (default): Timeline conversion is not performed.</para>
-        /// <para>\- WebSDK: If you specify this value, the project timeline is automatically converted into the frontend style, and the materials in the timeline are associated with the project to enable preview by using frontend web SDKs.</para>
+        /// <para>The identifier of the request source. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>OpenAPI: Default. No timeline conversion is performed.</description></item>
+        /// <item><description>WebSDK: If this field is passed, the project timeline is automatically converted to the frontend style, and the associated media assets in the timeline are bound to the project for preview in the frontend WebSDK.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>WebSDK</para>

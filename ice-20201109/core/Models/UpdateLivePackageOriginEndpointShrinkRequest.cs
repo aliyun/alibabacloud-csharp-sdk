@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class UpdateLivePackageOriginEndpointShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The authorization code. You must specify at least one of AuthorizationCode and IpWhitelist. Maximum length: 200 characters. Format: [A-Za-z0-9-_.]+</para>
+        /// <para>The authorization code. You must specify at least one of AuthorizationCode and IpWhitelist. The code can be up to 200 characters in length. Format: [A-Za-z0-9-_.]+.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Abc123Def456</para>
@@ -34,14 +34,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <para>The description of the endpoint.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>This is an origin endpoint.</para>
+        /// <para>This is an origin endpoint</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The name of the origin endpoint. The name can contain uppercase and lowercase letters, digits, hyphens (-), and underscores (<em>). The name must be 1 to 200 characters in length. Format: [A-Za-z0-9</em>-]+</para>
+        /// <para>The name of the origin endpoint. The name must be 1 to 200 characters in length and can contain only uppercase and lowercase letters, digits, hyphens (-), and underscores (<em>). Format: [A-Za-z0-9</em>-]+.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The IP blacklist. Subnet masks are supported. Separate multiple IP addresses with commas (,).</para>
+        /// <para>The IP blacklist. CIDR blocks are supported. Separate multiple IP addresses or CIDR blocks with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>103.0.0.0/8</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string IpBlacklist { get; set; }
 
         /// <summary>
-        /// <para>The IP whitelist. Subnet masks are supported. The value 0.0.0.0/0 is not allowed. Separate multiple IP addresses with commas (,). You must specify at least one of IpWhitelist and AuthorizationCode. Maximum length: 1000 characters.</para>
+        /// <para>The IP whitelist. CIDR blocks are supported. You cannot configure 0.0.0.0/0. Separate multiple IP addresses or CIDR blocks with commas (,). You must specify at least one of IpWhitelist and AuthorizationCode. The whitelist can be up to 1,000 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.1.0/24,10.0.0.1</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string LivePackagingConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>The playlist name. Default value: manifest.</para>
+        /// <para>The name of the playlist. Default value: manifest.</para>
         /// 
         /// <b>Example:</b>
         /// <para>manifest</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ManifestName { get; set; }
 
         /// <summary>
-        /// <para>The protocol. Currently, only HLS is supported.</para>
+        /// <para>The protocol. Only HTTP Live Streaming (HLS) is supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Protocol { get; set; }
 
         /// <summary>
-        /// <para>The number of time-shifting days. Maximum value: 30.</para>
+        /// <para>The number of time-shift days. Maximum value: 30.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

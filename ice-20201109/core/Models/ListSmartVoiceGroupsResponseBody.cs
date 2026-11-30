@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListSmartVoiceGroupsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>627B30EB-1D0A-5C6D-8467-431626E0FA10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>An array of voice groups.</para>
+        /// <para>The result set of voice groups.</para>
         /// </summary>
         [NameInMap("VoiceGroups")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The voice list.</para>
+            /// <para>The list of voices.</para>
             /// </summary>
             [NameInMap("VoiceList")]
             [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The description of the voice.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>甜美女声</para>
+                /// <para>Female Voice</para>
                 /// </summary>
                 [NameInMap("Desc")]
                 [Validation(Required=false)]
@@ -57,24 +57,24 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The name of the voice.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Zhi Tian</para>
+                /// <para>zhitian</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>Notes for the voice.</para>
+                /// <para>The remarks for the voice.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>中文及中英文混合场景</para>
+                /// <para>Chinese and English mixed</para>
                 /// </summary>
                 [NameInMap("Remark")]
                 [Validation(Required=false)]
                 public string Remark { get; set; }
 
                 /// <summary>
-                /// <para>The sample rates supported by the voice.</para>
+                /// <para>The sample rates supported by the current voice.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>48000</para>
@@ -84,17 +84,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string SupportSampleRate { get; set; }
 
                 /// <summary>
-                /// <para>The tag for the voice category.</para>
+                /// <para>The voice type tag.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>General scenario</para>
+                /// <para>General</para>
                 /// </summary>
                 [NameInMap("Tag")]
                 [Validation(Required=false)]
                 public string Tag { get; set; }
 
                 /// <summary>
-                /// <para>The voice ID.</para>
+                /// <para>The ID of the voice.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>zhitian</para>
@@ -103,6 +103,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 [Validation(Required=false)]
                 public string Voice { get; set; }
 
+                /// <summary>
+                /// <para>The speech service source of the voice.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>CosyVoice</para>
+                /// </summary>
                 [NameInMap("VoiceSource")]
                 [Validation(Required=false)]
                 public string VoiceSource { get; set; }
@@ -118,7 +124,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string VoiceType { get; set; }
 
                 /// <summary>
-                /// <para>The URL of the sample audio.</para>
+                /// <para>The URL of the sample audio for the voice.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>https://***.com/zhitian.mp3</para>

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public GetYikeUserResponseBodyUserInfo UserInfo { get; set; }
         public class GetYikeUserResponseBodyUserInfo : TeaModel {
             /// <summary>
-            /// <para>The user\&quot;s nickname.</para>
+            /// <para>The nickname.</para>
             /// 
             /// <b>Example:</b>
             /// <para>nick</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Nickname { get; set; }
 
             /// <summary>
-            /// <para>The user name.</para>
+            /// <para>The username.</para>
             /// 
             /// <b>Example:</b>
             /// <para>name</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string UserName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the workspace.</para>
+            /// <para>The workspace ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>spaceId</para>

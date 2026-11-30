@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>A list of system digital avatars.</para>
+        /// <para>The list of digital humans.</para>
         /// </summary>
         [NameInMap("SmartSysAvatarModelList")]
         [Validation(Required=false)]
         public List<ListSmartSysAvatarModelsResponseBodySmartSysAvatarModelList> SmartSysAvatarModelList { get; set; }
         public class ListSmartSysAvatarModelsResponseBodySmartSysAvatarModelList : TeaModel {
             /// <summary>
-            /// <para>The digital avatar ID. Use this ID when you submit a rendering job or use the digital avatar in an intelligent timeline.</para>
+            /// <para>The ID of the digital human. This ID is used to submit a standalone digital human rendering task or use the digital human avatar in an intelligent timeline.</para>
             /// 
             /// <b>Example:</b>
             /// <para>yunqiao</para>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AvatarId { get; set; }
 
             /// <summary>
-            /// <para>The digital avatar name.</para>
+            /// <para>The name of the digital human.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Yun Qiao</para>
+            /// <para>Yunqiao</para>
             /// </summary>
             [NameInMap("AvatarName")]
             [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Bitrate { get; set; }
 
             /// <summary>
-            /// <para>The URL of the sample cover for the digital avatar.</para>
+            /// <para>The URL of the sample cover image for the digital human.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://ice-pub-media.myalicdn.com/smart/avatarModel/coverDemo/yunqiao.mp4">http://ice-pub-media.myalicdn.com/smart/avatarModel/coverDemo/yunqiao.mp4</a></para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CoverUrl { get; set; }
 
             /// <summary>
-            /// <para>The video height.</para>
+            /// <para>The height of the video resolution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1920</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Height { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether portrait mask rendering is supported.</para>
+            /// <para>Specifies whether portrait mask rendering is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? OutputMask { get; set; }
 
             /// <summary>
-            /// <para>The URL of the sample video for the digital avatar.</para>
+            /// <para>The URL of the sample video for the digital human.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://ice-pub-media.myalicdn.com/smart/avatarModel/videoDemo/yunqiao.mp4">http://ice-pub-media.myalicdn.com/smart/avatarModel/videoDemo/yunqiao.mp4</a></para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string VideoUrl { get; set; }
 
             /// <summary>
-            /// <para>The video width.</para>
+            /// <para>The width of the video resolution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1080</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The total number of system digital avatars.</para>
+        /// <para>The total number of system digital human avatars.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>

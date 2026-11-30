@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class UpdateLivePackageChannelResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the live packaging channel.</para>
+        /// <para>The detailed information about the live packaging channel.</para>
         /// </summary>
         [NameInMap("LivePackageChannel")]
         [Validation(Required=false)]
         public UpdateLivePackageChannelResponseBodyLivePackageChannel LivePackageChannel { get; set; }
         public class UpdateLivePackageChannelResponseBodyLivePackageChannel : TeaModel {
             /// <summary>
-            /// <para>The channel name.</para>
+            /// <para>The name of the channel.</para>
             /// 
             /// <b>Example:</b>
             /// <para>channel-1</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ChannelName { get; set; }
 
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The time when the channel was created. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-07-16T02:24:42Z</para>
@@ -37,17 +37,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description. Maximum length: 1000 characters.</para>
+            /// <para>The description of the channel. The description can be up to 1,000 characters in length.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>This is a test channel.</para>
+            /// <para>This is a test channel</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The channel group name.</para>
+            /// <para>The name of the channel group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>channel-group-1</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<UpdateLivePackageChannelResponseBodyLivePackageChannelIngestEndpoints> IngestEndpoints { get; set; }
             public class UpdateLivePackageChannelResponseBodyLivePackageChannelIngestEndpoints : TeaModel {
                 /// <summary>
-                /// <para>The ingest endpoint ID.</para>
+                /// <para>The ID of the ingest endpoint.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ingest1</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Password { get; set; }
 
                 /// <summary>
-                /// <para>The ingest endpoint URL.</para>
+                /// <para>The URL of the ingest endpoint.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://xxx-1.packagepush-abcxxx.ap-southeast-1.aliyuncsiceintl.com/v1/group01/1/ch01/manifest">http://xxx-1.packagepush-abcxxx.ap-southeast-1.aliyuncsiceintl.com/v1/group01/1/ch01/manifest</a></para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The last modified time.</para>
+            /// <para>The time when the channel was last modified.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-07-16T02:24:42Z</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string LastModified { get; set; }
 
             /// <summary>
-            /// <para>The input stream protocol. HLS is supported.</para>
+            /// <para>The input stream protocol. Valid values: HLS, HLS_CMAF, and SRT_RTMP.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HLS</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? SegmentCount { get; set; }
 
             /// <summary>
-            /// <para>The segment duration of the input stream.</para>
+            /// <para>The duration of each segment in the input stream.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>

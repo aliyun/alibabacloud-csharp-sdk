@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Cidrs { get; set; }
 
         /// <summary>
-        /// <para>The flow ID.</para>
+        /// <para>The flow instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FlowId { get; set; }
 
         /// <summary>
-        /// <para>The output name.</para>
+        /// <para>The name of the output.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,20 +42,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputName { get; set; }
 
         /// <summary>
-        /// <para>The output type.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>RTMP-PUSH</para>
-        /// </description></item>
-        /// <item><description><para>SRT-Caller</para>
-        /// </description></item>
-        /// <item><description><para>RTMP-PULL</para>
-        /// </description></item>
-        /// <item><description><para>SRT-Listener</para>
-        /// </description></item>
-        /// <item><description><para>Flow</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The output protocol.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -66,7 +53,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputProtocol { get; set; }
 
         /// <summary>
-        /// <para>The output URL. This parameter is required when OutputProtocol is set to RTMP-PUSH or SRT-Caller.</para>
+        /// <para>The output URL. This parameter is required when the output type is RTMP-PUSH or SRT-Caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rtmp://push.test.alivecdn.com/live/alitest</para>
@@ -76,7 +63,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputToUrl { get; set; }
 
         /// <summary>
-        /// <para>The ID of the destination flow. This parameter is required when OutputProtocol is set to Flow.</para>
+        /// <para>The peer flow instance ID. This parameter is required when the output type is Flow.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8666ec062190f00e263012666319a5be</para>
@@ -86,7 +73,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string PairFlowId { get; set; }
 
         /// <summary>
-        /// <para>The source name of the destination flow. This parameter is required when OutputProtocol is set to Flow.</para>
+        /// <para>The input name of the peer flow. This parameter is required when the output type is Flow.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AliTestInput</para>
@@ -96,7 +83,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string PairInputName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of viewers.</para>
+        /// <para>The maximum number of concurrent players.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -106,7 +93,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PlayerLimit { get; set; }
 
         /// <summary>
-        /// <para>The latency for the SRT stream. This parameter is required when the source type is SRT-Listener or SRT-Caller.</para>
+        /// <para>The SRT latency. This parameter is required only when the input type is SRT-Listener or SRT-Caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -116,7 +103,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? SrtLatency { get; set; }
 
         /// <summary>
-        /// <para>The SRT key. This parameter is required when the source type is SRT-Listener or SRT-Caller.</para>
+        /// <para>The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BETTERG08S01</para>
@@ -126,7 +113,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SrtPassphrase { get; set; }
 
         /// <summary>
-        /// <para>The encryption key length. This parameter is required when the source type is SRT-Listener or SRT-Caller.</para>
+        /// <para>The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>32</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListDynamicImageJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of jobs.</para>
+        /// <para>The list of tasks.</para>
         /// </summary>
         [NameInMap("Jobs")]
         [Validation(Required=false)]
         public List<ListDynamicImageJobsResponseBodyJobs> Jobs { get; set; }
         public class ListDynamicImageJobsResponseBodyJobs : TeaModel {
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The creation time. The time is in ISO 8601 format and uses UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:17:54Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was complete.</para>
+            /// <para>The task completion time. The time is in ISO 8601 format and uses UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:30:54Z</para>
@@ -37,20 +37,19 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The input of the job.</para>
+            /// <para>The task input.</para>
             /// </summary>
             [NameInMap("Input")]
             [Validation(Required=false)]
             public ListDynamicImageJobsResponseBodyJobsInput Input { get; set; }
             public class ListDynamicImageJobsResponseBodyJobsInput : TeaModel {
                 /// <summary>
-                /// <para>The input file. The file can be an OSS object or a media asset. The URL of an OSS object can be in one of the following formats:</para>
-                /// <ol>
-                /// <item><description><para>OSS://bucket/object</para>
-                /// </description></item>
-                /// <item><description><para>http(s)://bucket.oss-[regionId].aliyuncs.com/object In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS.</para>
-                /// </description></item>
-                /// </ol>
+                /// <para>The input media. OSS URLs and media asset IDs are supported. OSS URL formats:</para>
+                /// <list type="bullet">
+                /// <item><description>OSS://bucket/object</description></item>
+                /// <item><description>http(s)://bucket.oss-[regionId].aliyuncs.com/object
+                /// In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss://bucket/object</para>
@@ -60,16 +59,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>The type of the input file. Valid values:</para>
-                /// <ol>
-                /// <item><description><para>OSS: an Object Storage Service (OSS) object.</para>
-                /// </description></item>
-                /// <item><description><para>Media: a media asset.</para>
-                /// </description></item>
-                /// </ol>
+                /// <para>The input type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description></description></item>
-                /// <item><description></description></item>
+                /// <item><description>OSS: the OSS file URL.</description></item>
+                /// <item><description>Media: the media asset ID.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -82,7 +75,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The job ID.</para>
+            /// <para>The animated image task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>cdb3e74639973036bc84</b></b></para>
@@ -92,7 +85,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was last modified.</para>
+            /// <para>The last modification time. The time is in ISO 8601 format and uses UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:30:54Z</para>
@@ -102,7 +95,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the job.</para>
+            /// <para>The task name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SampleJob</para>
@@ -112,20 +105,19 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The output of the job.</para>
+            /// <para>The task output.</para>
             /// </summary>
             [NameInMap("Output")]
             [Validation(Required=false)]
             public ListDynamicImageJobsResponseBodyJobsOutput Output { get; set; }
             public class ListDynamicImageJobsResponseBodyJobsOutput : TeaModel {
                 /// <summary>
-                /// <para>The input file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats:</para>
-                /// <ol>
-                /// <item><description><para>OSS://bucket/object</para>
-                /// </description></item>
-                /// <item><description><para>http(s)://bucket.oss-[RegionId].aliyuncs.com/object In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS.</para>
-                /// </description></item>
-                /// </ol>
+                /// <para>The output media. If Type is set to OSS, enter an OSS URL. If Type is set to Media, enter a media asset ID. OSS URL formats:</para>
+                /// <list type="bullet">
+                /// <item><description>OSS://bucket/object</description></item>
+                /// <item><description>http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+                /// In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>cdb3e74639973036bc84</b></b></para>
@@ -135,16 +127,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>The type of the output file. Valid values:</para>
-                /// <ol>
-                /// <item><description><para>OSS: an OSS object.</para>
-                /// </description></item>
-                /// <item><description><para>Media: a media asset.</para>
-                /// </description></item>
-                /// </ol>
+                /// <para>The output type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description></description></item>
-                /// <item><description></description></item>
+                /// <item><description>OSS: the OSS file URL.</description></item>
+                /// <item><description>Media: the media asset ID.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -157,7 +143,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The ID of the MPS queue to which the job was submitted.</para>
+            /// <para>The pipeline ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>cdb3e74639973036bc84</b></b></para>
@@ -167,13 +153,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The state of the job.</para>
+            /// <para>The task status.</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Success</b>: The job is successful.</para>
+            /// <item><description><para><b>Success</b>: Succeeded.</para>
             /// </description></item>
-            /// <item><description><para><b>Fail</b>: The job failed.</para>
+            /// <item><description><para><b>Fail</b>: Failed.</para>
             /// </description></item>
-            /// <item><description><para><b>Init</b>: The job is submitted.</para>
+            /// <item><description><para><b>Init</b>: Submitted.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -185,7 +171,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was submitted.</para>
+            /// <para>The task submission time. The time is in ISO 8601 format and uses UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:17:54Z</para>
@@ -206,15 +192,6 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
             /// <summary>
             /// <para>The request trigger source.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>Console</para>
-            /// </description></item>
-            /// <item><description><para>Workflow</para>
-            /// </description></item>
-            /// <item><description><para>API</para>
-            /// </description></item>
-            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>API</para>
@@ -226,7 +203,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results.</para>
+        /// <para>The pagination token for the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>cdb3e74639973036bc84</b></b></para>

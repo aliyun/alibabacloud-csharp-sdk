@@ -49,8 +49,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
         /// <summary>
         /// <para>The sorting rule of results. Valid values:</para>
-        /// <para>\- CreationTime:Desc (default): The results are sorted in reverse chronological order based on the creation time.</para>
-        /// <para>\- CreationTime:Asc: The results are sorted in chronological order based on the creation time.</para>
+        /// <para>- CreationTime:Desc (default): The results are sorted in reverse chronological order based on the creation time.</para>
+        /// <para>- CreationTime:Asc: The results are sorted in chronological order based on the creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CreationTime:Desc</para>

@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Type\&quot;:\&quot;video\&quot;,\&quot;Name\&quot;:\&quot;test\&quot;,\&quot;Size\&quot;:108078336,\&quot;Ext\&quot;:\&quot;mp4\&quot;}</para>
+        /// <para>{&quot;Type&quot;:&quot;video&quot;,&quot;Name&quot;:&quot;test&quot;,&quot;Size&quot;:108078336,&quot;Ext&quot;:&quot;mp4&quot;}</para>
         /// </summary>
         [NameInMap("FileInfo")]
         [Validation(Required=false)]
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <para>DynamicMetaData: the dynamic metadata. The value is a string.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Title\&quot;: \&quot;UploadTest\&quot;, \&quot;Description\&quot;: \&quot;UploadImageTest\&quot;, \&quot;Tags\&quot;: \&quot;tag1,tag2\&quot;,\&quot;BusinessType\&quot;:\&quot;cover\&quot;}</para>
+        /// <para>{&quot;Title&quot;: &quot;UploadTest&quot;, &quot;Description&quot;: &quot;UploadImageTest&quot;, &quot;Tags&quot;: &quot;tag1,tag2&quot;,&quot;BusinessType&quot;:&quot;cover&quot;}</para>
         /// </summary>
         [NameInMap("MediaMetaData")]
         [Validation(Required=false)]
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;ProcessType\&quot;:\&quot;Workflow\&quot;,\&quot;ProcessID\&quot;:\&quot;74ba870f1a4873a3ba238e0bf6fa9***\&quot;}</para>
+        /// <para>{&quot;ProcessType&quot;:&quot;Workflow&quot;,&quot;ProcessID&quot;:&quot;74ba870f1a4873a3ba238e0bf6fa9***&quot;}</para>
         /// </summary>
         [NameInMap("PostProcessConfig")]
         [Validation(Required=false)]
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;StorageType\&quot;:\&quot;oss\&quot;,\&quot;StorageLocation\&quot;:\&quot;outin-***.oss-cn-shanghai.aliyuncs.com\&quot;}</para>
+        /// <para>{&quot;StorageType&quot;:&quot;oss&quot;,&quot;StorageLocation&quot;:&quot;outin-***.oss-cn-shanghai.aliyuncs.com&quot;}</para>
         /// </summary>
         [NameInMap("UploadTargetConfig")]
         [Validation(Required=false)]

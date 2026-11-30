@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitMediaInfoJobRequest : TeaModel {
         /// <summary>
-        /// <para>The input for the job.</para>
+        /// <para>The task input.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,15 +21,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitMediaInfoJobRequestInput Input { get; set; }
         public class SubmitMediaInfoJobRequestInput : TeaModel {
             /// <summary>
-            /// <para>The source of the input media:</para>
+            /// <para>The media value.</para>
             /// <list type="bullet">
-            /// <item><description>If <c>Type</c> is <c>OSS</c>, set this parameter to the URL of the input file. You can use OSS (<c>oss://</c>), HTTP, or HTTPS URLs.</description></item>
-            /// </list>
+            /// <item><description><para>If Type is set to OSS, this parameter specifies the URL, which supports the OSS and HTTP protocols.</para>
             /// <remarks>
-            /// <para>You must first add the OSS bucket specified in the URL to Intelligent Media Management Service (IMS) by using <a href="https://help.aliyun.com/document_detail/609918.html">Storage Management</a>.</para>
+            /// <para>The OSS bucket in the URL must be added to the IMS <a href="https://help.aliyun.com/document_detail/609918.html">storage management</a> before use.</para>
             /// </remarks>
-            /// <list type="bullet">
-            /// <item><description>If <c>Type</c> is <c>Media</c>, set this parameter to the media asset ID.</description></item>
+            /// </description></item>
+            /// <item><description><para>If Type is set to Media, this parameter specifies the media asset ID.</para>
+            /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -41,12 +41,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Media { get; set; }
 
             /// <summary>
-            /// <para>The type of the input media.</para>
+            /// <para>The media object type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>OSS</c>: The input is an OSS file.</para>
-            /// </description></item>
-            /// <item><description><para><c>Media</c>: The input is a media asset ID.</para>
-            /// </description></item>
+            /// <item><description>OSS: OSS file.</description></item>
+            /// <item><description>Media: media asset ID.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -60,7 +58,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The job name.</para>
+        /// <para>The task name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>job-name</para>
@@ -70,7 +68,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The scheduling settings.</para>
+        /// <para>The scheduling parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user-data</para>
@@ -90,7 +88,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The job priority. A higher value means a higher priority. Valid values range from 1 to 10.</para>
+            /// <para>The task priority. A larger value indicates a higher priority. Valid values: 1 to 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -102,7 +100,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The custom user data.</para>
+        /// <para>The user data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user-data</para>

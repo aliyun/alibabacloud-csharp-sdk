@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CallbackUrl { get; set; }
 
         /// <summary>
-        /// <para>The time when the file was created.</para>
+        /// <para>The creation time. The time is in ISO 8601 format and in UTC (ending with Z).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-02-02T22:22:22Z</para>
@@ -40,17 +40,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The name of the job.</para>
+        /// <para>The job name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Screenshot task 1</para>
+        /// <para>Snapshot job 1</para>
         /// </summary>
         [NameInMap("JobName")]
         [Validation(Required=false)]
         public string JobName { get; set; }
 
         /// <summary>
-        /// <para>The time when the file was last modified.</para>
+        /// <para>The last modified time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-02-02T22:22:22Z</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string LastModified { get; set; }
 
         /// <summary>
-        /// <para>The naming format of the snapshot captured in overwrite mode.</para>
+        /// <para>The overwrite snapshot format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>snapshot/{JobId}.jpg</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The naming format of the snapshot captured in time series mode.</para>
+        /// <para>The sequence snapshot format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>snapshot/{JobId}/{UnixTimestamp}.jpg</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public GetLiveSnapshotJobResponseBodySnapshotOutput SnapshotOutput { get; set; }
         public class GetLiveSnapshotJobResponseBodySnapshotOutput : TeaModel {
             /// <summary>
-            /// <para>The bucket of the output endpoint. If the storage type is set to oss, the OSS bucket is returned.</para>
+            /// <para>The bucket of the output endpoint. The OSS bucket is returned when the type is oss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testbucket</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Bucket { get; set; }
 
             /// <summary>
-            /// <para>The output endpoint. If the storage type is set to oss, the Object Storage Service (OSS) domain name is returned.</para>
+            /// <para>The output endpoint. The OSS domain name is returned when the type is oss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss-cn-shanghai.aliyuncs.com</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Endpoint { get; set; }
 
             /// <summary>
-            /// <para>The storage type. The value can only be oss.</para>
+            /// <para>The storage type. Currently, only OSS is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss</para>
@@ -129,16 +129,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The state of the job.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>init: The job is not started.</para>
-        /// </description></item>
-        /// <item><description><para>paused: The job is paused.</para>
-        /// </description></item>
-        /// <item><description><para>started: The job is in progress.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The job status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>started</para>
@@ -155,7 +146,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public GetLiveSnapshotJobResponseBodyStreamInput StreamInput { get; set; }
         public class GetLiveSnapshotJobResponseBodyStreamInput : TeaModel {
             /// <summary>
-            /// <para>The type of the input stream. The value can only be rtmp.</para>
+            /// <para>The input type. Currently, only RTMP is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rtmp</para>
@@ -165,7 +156,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The URL of the input stream.</para>
+            /// <para>The input URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rtmp://<a href="http://www.aliyun.com/stream">www.aliyun.com/stream</a></para>
@@ -187,7 +178,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The name of the template.</para>
+        /// <para>The template name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Template 1</para>
@@ -197,7 +188,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateName { get; set; }
 
         /// <summary>
-        /// <para>The interval between two adjacent snapshots.</para>
+        /// <para>The snapshot interval. Unit: seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

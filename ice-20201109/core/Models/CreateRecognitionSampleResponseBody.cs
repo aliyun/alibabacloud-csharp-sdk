@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateRecognitionSampleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>11-DB8D-4A9A-875B-275798</b></b></b></para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the sample.</para>
+        /// <para>The ID of the created sample.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b><b><b><b><b>4d2ba728e2f</b></b></b></b></b></b></b></para>

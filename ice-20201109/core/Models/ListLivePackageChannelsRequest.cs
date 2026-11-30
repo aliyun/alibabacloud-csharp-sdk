@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListLivePackageChannelsRequest : TeaModel {
         /// <summary>
-        /// <para>The channel group name.</para>
+        /// <para>The name of the channel group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,14 +51,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The sort order by creation time. Default value: desc.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>asc</para>
-        /// </description></item>
-        /// <item><description><para>desc</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The sorting order by creation time. Default value: desc (descending order).</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>

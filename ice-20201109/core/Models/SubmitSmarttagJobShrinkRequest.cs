@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitSmarttagJobShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the video content can contain Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and must not exceed 1 KB.</para>
+        /// <para>The description of the video content. It supports Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and can be up to 1 KB in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example content ****</para>
@@ -20,28 +20,34 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>Deprecated.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>This parameter is deprecated</para>
         /// </summary>
         [NameInMap("ContentAddr")]
         [Validation(Required=false)]
         public string ContentAddr { get; set; }
 
         /// <summary>
-        /// <para>Deprecated.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>This parameter is deprecated</para>
         /// </summary>
         [NameInMap("ContentType")]
         [Validation(Required=false)]
         public string ContentType { get; set; }
 
         /// <summary>
-        /// <para>The input file for the job.</para>
+        /// <para>input</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
         public string InputShrink { get; set; }
 
         /// <summary>
-        /// <para>The callback URL. Only HTTP and HTTPS URLs are supported.</para>
+        /// <para>The callback URL. Only HTTP and HTTPS are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/endpoint/aliyun/ai?id=76401125000">https://example.com/endpoint/aliyun/ai?id=76401125000</a>***</para>
@@ -51,15 +57,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string NotifyUrl { get; set; }
 
         /// <summary>
-        /// <para>Additional request parameters, specified as a JSON string. For example: <c>{&quot;needAsrData&quot;:true, &quot;needOcrData&quot;:false}</c>.</para>
+        /// <para>The additional request parameters, represented as a JSON string. Example: {&quot;needAsrData&quot;:true, &quot;needOcrData&quot;:false}. Field descriptions:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>needAsrData</c>: Specifies whether to include the raw Automatic Speech Recognition (ASR) results in the analysis output. The default is <c>false</c>.</para>
+        /// <item><description><para>needAsrData: a Boolean value that specifies whether to include the original ASR results in the analysis results. Default value: false. Set the value to true to include the original ASR results.</para>
         /// </description></item>
-        /// <item><description><para><c>needOcrData</c>: Specifies whether to include the raw Optical Character Recognition (OCR) results in the analysis output. The default is <c>false</c>.</para>
+        /// <item><description><para>needOcrData: a Boolean value that specifies whether to include the original OCR results in the analysis results. Default value: false. Set the value to true to include the original OCR results.</para>
         /// </description></item>
-        /// <item><description><para><c>needMetaData</c>: Specifies whether to include metadata in the analysis output. The default is <c>false</c>.</para>
+        /// <item><description><para>needMetaData: a Boolean value that specifies whether to include metadata in the analysis results. Default value: false. Set the value to true to include metadata.</para>
         /// </description></item>
-        /// <item><description><para><c>nlpParams</c>: A JSON object that specifies the input parameters for the Natural Language Processing (NLP) operator. If left empty, the operator is not used. For details, see the <c>nlpParams</c> table below.</para>
+        /// <item><description><para>nlpParams: a JSON object that specifies the input parameters for the NLP operator. Default value: empty (the NLP operator is not used). For more information, see the supplementary description of request parameters below.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -71,31 +77,30 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Params { get; set; }
 
         /// <summary>
-        /// <para>The scheduling configurations.</para>
+        /// <para>scheduleConfig</para>
         /// </summary>
         [NameInMap("ScheduleConfig")]
         [Validation(Required=false)]
         public string ScheduleConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>Dynamic parameters for the job, which temporarily override or supplement the base template specified by <c>TemplateId</c>. The service merges the dynamic and template parameters to generate the final configuration for the current job and validates it before execution.</para>
+        /// <para>The template parameters that are dynamically passed when the job is started. These parameters are used to temporarily override or supplement the configured parameters in the template specified by TemplateId. The server merges these parameters with the original template parameters by field to generate the final template configuration for the current job, and validates the configuration before execution.</para>
         /// <list type="bullet">
         /// <item><description>Merge rules:</description></item>
         /// </list>
         /// <ol>
-        /// <item><description><para>Values in the request override corresponding values in the template.</para>
-        /// </description></item>
-        /// <item><description><para>Fields in the request that do not exist in the template are added to the configuration.</para>
-        /// </description></item>
+        /// <item><description>If a field already exists in the template, the value provided by the caller overrides the template value (caller takes precedence).</description></item>
+        /// <item><description>If a field does not exist in the template, it is appended as a new field.</description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>Currently supported dynamic fields:</description></item>
+        /// <item><description>Supported dynamic fields:</description></item>
         /// </list>
         /// <ol>
-        /// <item><description><c>FaceCategoryIds</c>: A list of face library IDs for recognition, separated by commas (,). You can include both system and custom library IDs.</description></item>
+        /// <item><description>FaceCategoryIds: the list of face library IDs that participate in recognition (separated by commas, which can include system library IDs and custom library IDs).</description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>Note: These dynamic parameters affect only the current job and do not modify the template itself.</description></item>
+        /// <item><description>Precautions:
+        /// This configuration affects only the execution of the current job and does not modify the template itself.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -106,7 +111,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateConfig { get; set; }
 
         /// <summary>
-        /// <para>The ID of the template that specifies the analysis algorithms to use.</para>
+        /// <para>The ID of the template that is used to specify the analysis algorithm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>39f8e0bc005e4f309379701645f4</para>
@@ -116,7 +121,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The video title can contain Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and must not exceed 256 bytes.</para>
+        /// <para>The video title. It supports Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and can be up to 256 bytes in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-title-****</para>
@@ -126,7 +131,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>Custom data to include in the callback. If you use Message Service (MNS) for callbacks, this data is included in the message. The maximum length is 1 KB.</para>
+        /// <para>The custom data that is returned in an MNS callback. It can be up to 1 KB in length. For more information about how to configure an MNS callback queue, see the relevant documentation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{“a”:&quot;test&quot;}</para>

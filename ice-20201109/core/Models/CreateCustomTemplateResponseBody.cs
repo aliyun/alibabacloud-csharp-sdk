@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public CreateCustomTemplateResponseBodyCustomTemplate CustomTemplate { get; set; }
         public class CreateCustomTemplateResponseBodyCustomTemplate : TeaModel {
             /// <summary>
-            /// <para>The time when the template was created.</para>
+            /// <para>The time when the template was created. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-04-19T02:04:31Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the template is a default template.</para>
+            /// <para>Indicates whether the template is the default template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? IsDefault { get; set; }
 
             /// <summary>
-            /// <para>The time when the template was last modified.</para>
+            /// <para>The time when the template was modified. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-04-19T02:04:31Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The template status.</para>
+            /// <para>The status of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Normal</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The template subtype name.</para>
+            /// <para>The name of the template subtype.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Remux</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateConfig { get; set; }
 
             /// <summary>
-            /// <para>The template ID.</para>
+            /// <para>The ID of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>20b48fb04483915d4f2cd8ac</b></b></para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The template name.</para>
+            /// <para>The name of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-template</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>11-DB8D-4A9A-875B-275798</b></b></b></para>

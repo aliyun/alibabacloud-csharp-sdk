@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetCustomizedVoiceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetCustomizedVoiceResponseBodyData Data { get; set; }
         public class GetCustomizedVoiceResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The personalized human voice.</para>
+            /// <para>The customized voice.</para>
             /// </summary>
             [NameInMap("CustomizedVoice")]
             [Validation(Required=false)]
             public GetCustomizedVoiceResponseBodyDataCustomizedVoice CustomizedVoice { get; set; }
             public class GetCustomizedVoiceResponseBodyDataCustomizedVoice : TeaModel {
                 /// <summary>
-                /// <para>The media asset ID of the sample audio file.</para>
+                /// <para>The ID of the sample audio media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>42d3c312402982be65975f5b</b></b></para>
@@ -36,9 +36,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The gender. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>female</para>
+                /// <item><description><para>female: Female.</para>
                 /// </description></item>
-                /// <item><description><para>male</para>
+                /// <item><description><para>male: Male.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -50,15 +50,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Gender { get; set; }
 
                 /// <summary>
-                /// <para>The demonstration scenario.</para>
-                /// <para>Valid values:</para>
+                /// <para>The demonstration scenario. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>story</b></para>
-                /// </description></item>
-                /// <item><description><para><b>interaction</b></para>
-                /// </description></item>
-                /// <item><description><para><b>navigation</b></para>
-                /// </description></item>
+                /// <item><description><b>story</b>: Story.</description></item>
+                /// <item><description><b>interaction</b>: Interaction.</description></item>
+                /// <item><description><b>navigation</b>: Navigation.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -72,7 +68,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The voice description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>这是一个个性化人声</para>
+                /// <para>It&quot;s a personalized vocal</para>
                 /// </summary>
                 [NameInMap("VoiceDesc")]
                 [Validation(Required=false)]
@@ -92,7 +88,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The voice name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Basic</para>
+                /// <para>The voice name.</para>
                 /// </summary>
                 [NameInMap("VoiceName")]
                 [Validation(Required=false)]
@@ -113,12 +109,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

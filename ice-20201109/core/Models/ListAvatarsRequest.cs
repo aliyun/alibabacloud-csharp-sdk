@@ -10,12 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAvatarsRequest : TeaModel {
         /// <summary>
-        /// <list type="bullet">
-        /// <item><description><para>The type of the digital human.</para>
-        /// </description></item>
-        /// <item><description><para>2DAvatar</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The type of the digital human. Valid value: 2DAvatar.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2DAvatar</para>
@@ -25,12 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AvatarType { get; set; }
 
         /// <summary>
-        /// <list type="bullet">
-        /// <item><description><para>The page number.</para>
-        /// </description></item>
-        /// <item><description><para>Default value: 1.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,12 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <list type="bullet">
-        /// <item><description><para>The number of entries per page.</para>
-        /// </description></item>
-        /// <item><description><para>Default value: 10.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The number of entries per page. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

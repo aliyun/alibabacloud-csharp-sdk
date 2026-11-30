@@ -10,14 +10,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QueryIProductionJobRequest : TeaModel {
         /// <summary>
-        /// <para>A token that ensures request idempotence.</para>
+        /// <para>The idempotency parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para><b><b>12e8864746a0a398</b></b></para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The intelligent job ID.</para>
+        /// <para>The ID of the intelligent job.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

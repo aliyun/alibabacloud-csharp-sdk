@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GenerateAIAgentCallShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The AI agent ID.</para>
+        /// <para>The agent ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,9 +21,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AIAgentId { get; set; }
 
         /// <summary>
-        /// <para>The agent template configuration. The configuration you provide merges with the agent template configuration in the console. If you omit this parameter, the agent uses the default configuration from the console.</para>
+        /// <para>The agent template configurations. The specified configurations are merged and updated with the agent template configurations in the console. If you do not specify this parameter, the default configurations of the agent in the console are used.</para>
         /// <remarks>
-        /// <para>Compatibility with <c>TemplateConfig</c>: Fields in <c>AgentConfig</c> take precedence. If a field is specified in <c>TemplateConfig</c> but not in <c>AgentConfig</c>, the system uses the value from <c>TemplateConfig</c>. We recommend using <c>AgentConfig</c> instead of <c>TemplateConfig</c>.</para>
+        /// <para>Compatibility rules for TemplateConfig: The fields in AgentConfig take precedence. If TemplateConfig contains fields that are not specified in AgentConfig, the fields in TemplateConfig are used. We recommend that you use AgentConfig instead of TemplateConfig.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("AgentConfig")]
@@ -31,14 +31,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AgentConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>The chat synchronization configuration.</para>
+        /// <para>The configurations for synchronizing chat records.</para>
         /// </summary>
         [NameInMap("ChatSyncConfig")]
         [Validation(Required=false)]
         public string ChatSyncConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>Optional. The expiration time of the token in seconds. Default value: 3600. Value range: 0 to 604800.</para>
+        /// <para>Optional. The expiration time of the token. Unit: seconds. Default value: 3600. Valid values: 0 to 604800.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3600</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? Expire { get; set; }
 
         /// <summary>
-        /// <para>A unique identifier for the session. If not provided, a new session is created.</para>
+        /// <para>The unique identifier of the conversation. Default value: none.</para>
         /// 
         /// <b>Example:</b>
         /// <para>fw1gr0bc005e4f309379701645f4****</para>
@@ -61,13 +61,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>This configuration merges with the agent template configuration in the console.</para>
+        /// <item><description><para>The specified configurations are merged and updated with the agent template configurations in the console.</para>
         /// </description></item>
-        /// <item><description><para>If you omit this parameter, the agent uses the default configuration from the console.</para>
+        /// <item><description><para>If you do not specify this parameter, the default configurations of the agent in the console are used.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>The agent template configuration. This parameter is deprecated. Use the AgentConfig parameter instead.</para>
+        /// <para>The agent template configurations. <b>[Deprecated]</b> This parameter is deprecated. For more information, see the AgentConfig parameter.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("TemplateConfig")]
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>User data.</para>
+        /// <para>The custom user information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Email&quot;:&quot;<a href="mailto:johndoe@example.com">johndoe@example.com</a>&quot;,&quot;Preferences&quot;:{&quot;Language&quot;:&quot;en&quot;}}</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string UserData { get; set; }
 
         /// <summary>
-        /// <para>The username in the channel. If you do not specify a username, one is automatically generated. The username can be up to 64 characters in length.</para>
+        /// <para>The username in the conversation channel. If you do not specify this parameter, the system automatically generates a username. The username can be up to 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>877ae632caae49b1afc81c2e8194ffb4</para>

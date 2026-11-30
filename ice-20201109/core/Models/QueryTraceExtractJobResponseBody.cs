@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QueryTraceExtractJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QueryTraceExtractJobResponseBodyData Data { get; set; }
         public class QueryTraceExtractJobResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The trace watermark information.</para>
+            /// <para>The tracing watermark information.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>测试溯源水印</para>
+            /// <para>Trace extract test</para>
             /// </summary>
             [NameInMap("Trace")]
             [Validation(Required=false)]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The message returned.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para><em><b><b>ACB-44F2-5F2D-88D7-1283E70</b></b></em></para>

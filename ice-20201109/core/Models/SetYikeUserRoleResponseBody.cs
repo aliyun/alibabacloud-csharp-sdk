@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation succeeded.</para>
+        /// <para>Indicates whether the user role is set successfully. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Success</para>
-        /// </description></item>
-        /// <item><description><para>false: Failure</para>
-        /// </description></item>
+        /// <item><description>true: Success.</description></item>
+        /// <item><description>false: Failure.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

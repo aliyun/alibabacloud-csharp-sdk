@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAIAgentDialoguesRequest : TeaModel {
         /// <summary>
-        /// <para>The end Unix timestamp (inclusive), in milliseconds.</para>
+        /// <para>The end UNIX timestamp in milliseconds. The value is inclusive.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values: <c>ASC</c> (ascending) and <c>DESC</c> (descending). Default value: <c>DESC</c>.</para>
+        /// <para>The sort order. Valid values: ASC for ascending order and DESC for descending order. Default value: DESC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DESC</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of items per page. Maximum value: 100. Default value: 20.</para>
+        /// <para>The page size. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The number of most recent dialogue rounds to return. This value must be a positive integer. This parameter is mutually exclusive with pagination parameters; if specified, it overrides them.</para>
+        /// <para>The limit on dialogue rounds. Specifies the number of most recent dialogue rounds to return. The value must be a positive integer. This parameter is mutually exclusive with pagination parameters. If this parameter is specified, pagination parameters are ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SessionId { get; set; }
 
         /// <summary>
-        /// <para>The start Unix timestamp (inclusive), in milliseconds.</para>
+        /// <para>The start UNIX timestamp in milliseconds. The value is inclusive.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

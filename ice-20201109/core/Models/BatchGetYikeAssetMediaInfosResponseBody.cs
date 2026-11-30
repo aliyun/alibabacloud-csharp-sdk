@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<string> IgnoredList { get; set; }
 
         /// <summary>
-        /// <para>The collection of media assets that meet the requirements.</para>
+        /// <para>The collection of media assets that meet the specified criteria.</para>
         /// </summary>
         [NameInMap("MediaInfos")]
         [Validation(Required=false)]
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public BatchGetYikeAssetMediaInfosResponseBodyMediaInfosBizData BizData { get; set; }
             public class BatchGetYikeAssetMediaInfosResponseBodyMediaInfosBizData : TeaModel {
                 /// <summary>
-                /// <para>The audit label.</para>
+                /// <para>The moderation label.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Label</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string AuditBlockedLabel { get; set; }
 
                 /// <summary>
-                /// <para>The audit status.</para>
+                /// <para>The moderation status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pass</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string AuditStatus { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the creation task.</para>
+                /// <para>The ID of the creation job.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ID</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string FolderId { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the media asset is marked as a favorite.</para>
+                /// <para>Specifies whether the media asset is favorited.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string IsFavorite { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the media asset is logically deleted.</para>
+                /// <para>Indicates whether the item is logically deleted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<BatchGetYikeAssetMediaInfosResponseBodyMediaInfosFileInfoList> FileInfoList { get; set; }
             public class BatchGetYikeAssetMediaInfosResponseBodyMediaInfosFileInfoList : TeaModel {
                 /// <summary>
-                /// <para>The basic file information, including duration and size.</para>
+                /// <para>The basic file information, including the duration and size.</para>
                 /// </summary>
                 [NameInMap("FileBasicInfo")]
                 [Validation(Required=false)]
@@ -281,7 +281,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The basic information about the media asset.</para>
+            /// <para>The basic information of the media asset.</para>
             /// </summary>
             [NameInMap("MediaBasicInfo")]
             [Validation(Required=false)]
@@ -348,7 +348,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string DeletedTime { get; set; }
 
                 /// <summary>
-                /// <para>The content description.</para>
+                /// <para>The description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sample_description</para>
@@ -358,7 +358,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The address of the media asset to be registered in the corresponding system.</para>
+                /// <para>The URL of the media asset to be registered in the corresponding system.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4">https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4</a></para>
@@ -398,7 +398,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string MediaType { get; set; }
 
                 /// <summary>
-                /// <para>The time when the media asset was last modified.</para>
+                /// <para>The time when the media asset was modified.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-01-08T16:52:04Z</para>

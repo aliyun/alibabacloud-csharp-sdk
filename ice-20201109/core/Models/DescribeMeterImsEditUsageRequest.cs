@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DescribeMeterImsEditUsageRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range to query. The value is a 10-digit timestamp.</para>
+        /// <para>The end timestamp. The value is a 10-digit UNIX timestamp.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? EndTs { get; set; }
 
         /// <summary>
-        /// <para>The time granularity of the query. Valid values: 3600 (hour) and 86400 (day).</para>
+        /// <para>The time granularity of the query. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>3600: hourly</description></item>
+        /// <item><description>86400: daily</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +36,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? Interval { get; set; }
 
         /// <summary>
-        /// <para>This parameter does not take effect. By default, the usage data of all regions is returned.</para>
+        /// <para>This parameter does not take effect. By default, the usage of all regions is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>
@@ -42,7 +46,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. The value is a 10-digit timestamp.</para>
+        /// <para>The start timestamp. The value is a 10-digit UNIX timestamp.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

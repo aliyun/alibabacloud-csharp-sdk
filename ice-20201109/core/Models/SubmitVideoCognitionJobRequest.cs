@@ -10,16 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitVideoCognitionJobRequest : TeaModel {
         /// <summary>
-        /// <para>The input media object.</para>
+        /// <para>The input media structure.</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
         public SubmitVideoCognitionJobRequestInput Input { get; set; }
         public class SubmitVideoCognitionJobRequestInput : TeaModel {
             /// <summary>
-            /// <para>If <c>Type</c> is <c>OSS</c>, specify the Object Storage Service (OSS) URL of the media file. Example: <c>OSS://test-bucket/video/202208/test.mp4</c></para>
-            /// <para>If <c>Type</c> is <c>Media</c>, specify the media ID. Example: <c>c5c62d8f0361337cab312dce8e77dc6d</c></para>
-            /// <para>If <c>Type</c> is <c>URL</c>, specify the HTTP URL of the media file. Example: <c>https://zc-test.oss-cn-shanghai.aliyuncs.com/test/unknowFace.mp4</c></para>
+            /// <para>The media address. If the Type parameter is set to OSS, specify an OSS address, such as OSS://test-bucket/video/202208/test.mp4. If the Type parameter is set to Media, specify a mediaId, such as c5c62d8f0361337cab312dce8e77dc6d. If the Type parameter is set to URL, specify an HTTP URL, such as <a href="https://zc-test.oss-cn-shanghai.aliyuncs.com/test/unknowFace.mp4">https://zc-test.oss-cn-shanghai.aliyuncs.com/test/unknowFace.mp4</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c5c62d8f03613************c6d</para>
@@ -29,13 +27,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Media { get; set; }
 
             /// <summary>
-            /// <para>The type of the input media. Valid values:</para>
+            /// <para>The media type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>OSS</c></para>
+            /// <item><description><para>OSS</para>
             /// </description></item>
-            /// <item><description><para><c>Media</c></para>
+            /// <item><description><para>Media</para>
             /// </description></item>
-            /// <item><description><para><c>URL</c></para>
+            /// <item><description><para>URL</para>
             /// </description></item>
             /// </list>
             /// 
@@ -49,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>A JSON string containing additional parameters for operators such as natural language processing, shot detection, custom tagging, and action recognition.</para>
+        /// <para>The additional request parameters, represented as a JSON string. This parameter supports additional parameters for operators such as natural language processing, shot segmentation, custom tagging, and action recognition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -72,13 +70,16 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
         /// <summary>
         /// <para>The template configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;AnalyseTypes&quot;:&quot;ocr,face&quot;}</para>
         /// </summary>
         [NameInMap("TemplateConfig")]
         [Validation(Required=false)]
         public string TemplateConfig { get; set; }
 
         /// <summary>
-        /// <para>The ID of the template that specifies the analysis algorithms to use. For more information about managing templates, see <a href="https://help.aliyun.com/zh/ims/developer-reference/api-ice-2020-11-09-createcustomtemplate?spm=a2c4g.11186623.help-menu-193643.d_5_0_3_3_0_0.17b66afamjKySv">Create Custom Template</a> and <a href="https://help.aliyun.com/zh/ims/user-guide/smart-tagging-template?spm=a2c4g.11186623.0.i15">AI-powered tagging template</a>.</para>
+        /// <para>The ID of the template used to specify the analysis algorithm. For related operations, see <a href="https://www.alibabacloud.com/help/en/ims/developer-reference/api-ice-2020-11-09-createcustomtemplate">Create a custom template</a> and <a href="https://www.alibabacloud.com/help/en/ims/user-guide/smart-tagging-template">Smart label templates</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>39f8e0bc00***************</para>
@@ -88,7 +89,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The title of the video. The title can contain Chinese characters, English letters, digits, and hyphens (-). The title cannot start with a special character and must not exceed 256 bytes in length.</para>
+        /// <para>The video title. The title supports Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and cannot exceed 256 bytes in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-title-****</para>
@@ -98,7 +99,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>The user-defined data. The service returns this data unmodified in the callback notification. This parameter cannot exceed 1,024 bytes.</para>
+        /// <para>The user-defined data. This data is returned as-is when the result is retrieved. The length cannot exceed 1,024 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;test&quot;:1}</para>

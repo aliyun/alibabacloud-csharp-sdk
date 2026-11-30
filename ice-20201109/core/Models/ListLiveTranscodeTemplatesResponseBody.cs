@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<ListLiveTranscodeTemplatesResponseBodyTemplateContentList> TemplateContentList { get; set; }
         public class ListLiveTranscodeTemplatesResponseBodyTemplateContentList : TeaModel {
             /// <summary>
-            /// <para>The category of the template. Valid values:</para>
+            /// <para>The category of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>system</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Category { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-20T03:26:36Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The template name.</para>
+            /// <para>The name of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my_template</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The configuration of the template.</para>
+            /// <para>The template configuration.</para>
             /// </summary>
             [NameInMap("TemplateConfig")]
             [Validation(Required=false)]
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Bitrate { get; set; }
 
                     /// <summary>
-                    /// <para>The number of sound channels.</para>
+                    /// <para>The number of audio channels.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Codec { get; set; }
 
                     /// <summary>
-                    /// <para>The encoding profile.</para>
+                    /// <para>The codec profile.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>aac_low</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Profile { get; set; }
 
                     /// <summary>
-                    /// <para>The audio sampling rate.</para>
+                    /// <para>The audio sample rate.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>44100</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Bitrate { get; set; }
 
                     /// <summary>
-                    /// <para>The encoding format.</para>
+                    /// <para>The video codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>264</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Fps { get; set; }
 
                     /// <summary>
-                    /// <para>The group of pictures (GOP) of the output video. Unit: frame.</para>
+                    /// <para>The video GOP. Unit: frames.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1000</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Gop { get; set; }
 
                     /// <summary>
-                    /// <para>The vertical resolution of the video.</para>
+                    /// <para>The video height.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1280</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Height { get; set; }
 
                     /// <summary>
-                    /// <para>The encoding profile.</para>
+                    /// <para>The codec profile.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Profile { get; set; }
 
                     /// <summary>
-                    /// <para>The horizontal resolution of the video.</para>
+                    /// <para>The video width.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>720</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The template ID.</para>
+            /// <para>The ID of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9b1571b513cb44f7a1ba6ae561ff46f7</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The type of the template.</para>
+            /// <para>The templatetype.</para>
             /// 
             /// <b>Example:</b>
             /// <para>normal</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

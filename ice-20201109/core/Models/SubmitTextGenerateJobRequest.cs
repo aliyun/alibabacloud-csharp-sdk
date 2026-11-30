@@ -10,62 +10,56 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitTextGenerateJobRequest : TeaModel {
         /// <summary>
-        /// <para>The job description, with a maximum length of 1,024 bytes (UTF-8 encoded).</para>
+        /// <para>The description of the task. The description can be up to 1,024 bytes in length and must be encoded in UTF-8.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test description</para>
+        /// <para>Test Description</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The generation configuration, in JSON format.</para>
-        /// <para>If <c>Type</c> is set to <c>Title</c> or <c>MarketingCopy</c>, specify the following fields:</para>
+        /// <para>The generation configuration. When Type is set to Title or MarketingCopy, you must specify the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>keywords</c>: The keywords used to generate the title or marketing copy. This parameter is required.</para>
-        /// </description></item>
-        /// <item><description><para><c>textLength</c>: The target length of the generated text, in characters. Valid values: 5 to 1,000. The actual length of the output is less than or equal to this value. This parameter is required.</para>
-        /// </description></item>
-        /// <item><description><para><c>targetCount</c>: The number of copy variations to generate. Valid values: 1 to 1,000. This parameter is required.</para>
-        /// </description></item>
+        /// <item><description>keywords: the keywords used to generate the title or marketing copy. Required.</description></item>
+        /// <item><description>textLength: the word count of the generated copy. Valid values: 5 to 1000. The actual word count of the generated copy may be slightly less than or equal to this value, but will not exceed it. Required.</description></item>
+        /// <item><description>targetCount: the number of copies to generate. Valid values: 1 to 1000. Required.</description></item>
         /// </list>
-        /// <para>If <c>Type</c> is set to <c>StoryboardScript</c>, specify the following field:</para>
+        /// <para>When Type is set to StoryboardScript, you must specify the following field:</para>
         /// <list type="bullet">
-        /// <item><description><c>originText</c>: The original text used to generate the storyboard script. This parameter is required.</description></item>
+        /// <item><description>originText: the original copy used to generate the storyboard script. Required.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;keywords&quot;:&quot;New cake shop, animal cream&quot;,&quot;textLength&quot;:100,&quot;targetCount&quot;:3}
-        /// or
-        /// {&quot;originText&quot;: &quot;A new cake shop just opened on the street, selling cream cakes, fruit cakes, bread, muffins, etc. A coffee shop opened across from the cake shop, with a steady stream of customers.&quot;}</para>
+        /// <para>{&quot;keywords&quot;:&quot;New store cake,Animal cream&quot;,&quot;textLength&quot;:100,&quot;targetCount&quot;:3} or {&quot;originText&quot;: &quot;A new cake shop has opened on the street,Selling cream cakes,Fruit cake,Bread,Muffins, etc..A coffee shop has opened across from the cake shop,An endless stream of customers.&quot;}</para>
         /// </summary>
         [NameInMap("GenerateConfig")]
         [Validation(Required=false)]
         public string GenerateConfig { get; set; }
 
         /// <summary>
-        /// <para>The job title.</para>
-        /// <para>\- The maximum length is 128 bytes.</para>
-        /// <para>\- UTF-8 encoding is required.</para>
+        /// <para>The title of the task.</para>
+        /// <list type="bullet">
+        /// <item><description><para>The length cannot exceed 128 bytes.</para>
+        /// </description></item>
+        /// <item><description><para>The title must be encoded in UTF-8.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>Test title</para>
+        /// <para>Test Title</para>
         /// </summary>
         [NameInMap("Title")]
         [Validation(Required=false)]
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>The job type.</para>
-        /// <para><b>Valid values:</b></para>
+        /// <para>The type of the task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>MarketingCopy</c>: Generates marketing copy.</para>
-        /// </description></item>
-        /// <item><description><para><c>Title</c>: Generates a short video title.</para>
-        /// </description></item>
-        /// <item><description><para><c>StoryboardScript</c>: Generates a storyboard script from text.</para>
-        /// </description></item>
+        /// <item><description>MarketingCopy: marketing copy</description></item>
+        /// <item><description>Title: short video title</description></item>
+        /// <item><description>StoryboardScript: storyboard script generated from copy</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -76,10 +70,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The custom settings in JSON format. The maximum length is 512 bytes. You can use this parameter to specify a <a href="https://help.aliyun.com/document_detail/451631.html">custom callback address</a>.</para>
+        /// <para>The custom settings in JSON format. The length cannot exceed 512 bytes. <a href="https://help.aliyun.com/document_detail/451631.html">Custom callback URL configuration</a> is supported.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;<a href="https://xx.xx.xxx%22%7D">https://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;ice-callback-demo&quot;}</para>
+        /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a></para>
         /// </summary>
         [NameInMap("UserData")]
         [Validation(Required=false)]

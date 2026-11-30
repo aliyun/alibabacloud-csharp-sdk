@@ -27,12 +27,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public GetTemplateResponseBodyTemplate Template { get; set; }
         public class GetTemplateResponseBodyTemplate : TeaModel {
             /// <summary>
-            /// <para>The clip parameters for submitting a video production job. You can replace mediaId and text with real values to submit a job. References:</para>
+            /// <para>The ClipsParam parameter template for submitting a synthesis task. You can replace mediaId and text with actual parameters to submit the synthesis task. For usage methods, refer to:</para>
             /// <list type="bullet">
-            /// <item><description><para><a href="https://help.aliyun.com/document_detail/445399.html">Create and use a regular template</a></para>
-            /// </description></item>
-            /// <item><description><para><a href="https://help.aliyun.com/document_detail/445389.html">Create and use advanced templates</a></para>
-            /// </description></item>
+            /// <item><description><a href="https://help.aliyun.com/document_detail/445399.html">Create and use standard templates</a></description></item>
+            /// <item><description><a href="https://help.aliyun.com/document_detail/445389.html">Create and use advanced templates</a></description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -43,23 +41,22 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ClipsParam { get; set; }
 
             /// <summary>
-            /// <para>The template configurations.</para>
+            /// <para>The template configuration.</para>
             /// <list type="bullet">
-            /// <item><description><para>For more information about the configurations of a regular template, see <a href="https://help.aliyun.com/document_detail/456193.html">Config object of a regular template</a>.</para>
-            /// </description></item>
-            /// <item><description><para>For more information about the configurations of an advanced template, see <a href="https://help.aliyun.com/document_detail/445389.html">Create and use advanced templates</a>.</para>
-            /// </description></item>
+            /// <item><description>For standard template configuration, refer to <a href="https://help.aliyun.com/document_detail/456193.html">Timeline template configuration details</a>.</description></item>
+            /// <item><description>For advanced template configuration, refer to <a href="https://help.aliyun.com/document_detail/445389.html">Create advanced templates</a>.</description></item>
+            /// <item><description>For one-click video production template configuration, refer to <a href="https://help.aliyun.com/document_detail/2878274.html">One-click video production template configuration parameter description</a>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>See Timeline template configuration details.</para>
+            /// <para>Refer to Timeline template configuration details</para>
             /// </summary>
             [NameInMap("Config")]
             [Validation(Required=false)]
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The thumbnail URL.</para>
+            /// <para>The cover URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/cover.jpg">http://example-bucket.oss-cn-shanghai.aliyuncs.com/cover.jpg</a></para>
@@ -69,14 +66,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CoverURL { get; set; }
 
             /// <summary>
-            /// <para>The source from which the template was created. Valid values:</para>
+            /// <para>The creation source. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>AliyunConsole</para>
-            /// </description></item>
-            /// <item><description><para>OpenAPI</para>
-            /// </description></item>
-            /// <item><description><para>WebSDK</para>
-            /// </description></item>
+            /// <item><description>AliyunConsole    </description></item>
+            /// <item><description>OpenAPI</description></item>
+            /// <item><description>WebSDK</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -87,7 +81,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateSource { get; set; }
 
             /// <summary>
-            /// <para>The time when the template was created.</para>
+            /// <para>The creation time. The time is in the ISO 8601 format and uses UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-26T04:11:10Z</para>
@@ -97,14 +91,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The source from which the template was modified. Valid values:</para>
+            /// <para>The modification source. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>AliyunConsole</para>
-            /// </description></item>
-            /// <item><description><para>OpenAPI</para>
-            /// </description></item>
-            /// <item><description><para>WebSDK</para>
-            /// </description></item>
+            /// <item><description>AliyunConsole    </description></item>
+            /// <item><description>OpenAPI</description></item>
+            /// <item><description>WebSDK</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -115,7 +106,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedSource { get; set; }
 
             /// <summary>
-            /// <para>The time when the template was last modified.</para>
+            /// <para>The modification time. The time is in the ISO 8601 format and uses UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-26T04:11:10Z</para>
@@ -145,16 +136,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PreviewMedia { get; set; }
 
             /// <summary>
-            /// <para>The state of the preview media asset. Valid values:</para>
+            /// <para>The preview media asset status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Init: the initial state, which indicates that the source file is not ready.</para>
-            /// </description></item>
-            /// <item><description><para>Preparing: The source file is being prepared. For example, the file is being uploaded or edited.</para>
-            /// </description></item>
-            /// <item><description><para>PrepareFail: The source file failed to be prepared. For example, the information about the source file failed to be obtained.</para>
-            /// </description></item>
-            /// <item><description><para>Normal: The source file is ready.</para>
-            /// </description></item>
+            /// <item><description>Init (initial status: the source file is not ready)</description></item>
+            /// <item><description>Preparing (the source file is being prepared, such as being uploaded or undergoing editing and synthesis)</description></item>
+            /// <item><description>PrepareFail (the source file preparation failed, such as a failure to obtain the source file information)</description></item>
+            /// <item><description>Normal (normal: the source file is ready)</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -165,7 +152,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PreviewMediaStatus { get; set; }
 
             /// <summary>
-            /// <para>The IDs of the materials associated with the template for use by the regular template editor.</para>
+            /// <para>The media assets associated with the template. Used by the standard template editor.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;video&quot;:[&quot;<b><b><b>c04f1d4a06996144cc1a</b></b></b>&quot;],&quot;audio&quot;:[&quot;<b><b><b>c04f1d4a06996144cc1a</b></b></b>&quot;],&quot;image&quot;:[&quot;<b><b><b>c04f1d4a06996144cc1a</b></b></b>&quot;]}</para>
@@ -175,20 +162,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string RelatedMediaids { get; set; }
 
             /// <summary>
-            /// <para>The template state. Valid values:</para>
+            /// <para>The template status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Available</para>
-            /// </description></item>
-            /// <item><description><para>Created</para>
-            /// </description></item>
-            /// <item><description><para>Uploading</para>
-            /// </description></item>
-            /// <item><description><para>Processing</para>
-            /// </description></item>
-            /// <item><description><para>UploadFailed</para>
-            /// </description></item>
-            /// <item><description><para>ProcessFailed</para>
-            /// </description></item>
+            /// <item><description>Available</description></item>
+            /// <item><description>Created</description></item>
+            /// <item><description>Uploading</description></item>
+            /// <item><description>Processing</description></item>
+            /// <item><description>UploadFailed</description></item>
+            /// <item><description>ProcessFailed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -209,12 +190,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The template type. Valid values:</para>
+            /// <para>The templatetype. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Timeline</para>
-            /// </description></item>
-            /// <item><description><para>VETemplate</para>
-            /// </description></item>
+            /// <item><description>Timeline: standard template</description></item>
+            /// <item><description>VETemplate: advanced template</description></item>
+            /// <item><description>BatchEditing: one-click video production template</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

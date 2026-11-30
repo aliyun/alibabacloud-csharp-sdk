@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetWorkflowTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>0C-7870-15FE-B96F-8880BB</b></b></b></para>
@@ -20,24 +20,24 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The information about the workflow task.</para>
+        /// <para>The workflow task information.</para>
         /// </summary>
         [NameInMap("WorkflowTask")]
         [Validation(Required=false)]
         public GetWorkflowTaskResponseBodyWorkflowTask WorkflowTask { get; set; }
         public class GetWorkflowTaskResponseBodyWorkflowTask : TeaModel {
             /// <summary>
-            /// <para>The results for all nodes of the workflow task.</para>
+            /// <para>The results of each node in the workflow task, in JSON format. The content varies based on the workflow configuration.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Json格式，内容根据工作流配置有变化。</para>
+            /// <para>{&quot;ActivityResults&quot;: &quot;Success&quot;}</para>
             /// </summary>
             [NameInMap("ActivityResults")]
             [Validation(Required=false)]
             public string ActivityResults { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The task creation time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-01-04T02:05:17Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was complete. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The task completion time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-01-04T02:06:19Z</para>
@@ -57,20 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The task state.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>Init: The task is being initialized.</para>
-            /// </description></item>
-            /// <item><description><para>Failed: The task failed.</para>
-            /// </description></item>
-            /// <item><description><para>Canceled: The task is canceled.</para>
-            /// </description></item>
-            /// <item><description><para>Processing: The task is in progress.</para>
-            /// </description></item>
-            /// <item><description><para>Succeed: The task is successful.</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The task status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Succeed</para>
@@ -80,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The ID of the workflow task.</para>
+            /// <para>The workflow task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b><b>4215e042b3966ca5441e</b></b></b></para>
@@ -90,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The input of the workflow task.</para>
+            /// <para>The workflow task input.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -103,7 +90,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TaskInput { get; set; }
 
             /// <summary>
-            /// <para>The user-defined field that was specified when the workflow task was submitted.</para>
+            /// <para>The custom fields specified when the workflow task was submitted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a></para>
@@ -113,14 +100,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string UserData { get; set; }
 
             /// <summary>
-            /// <para>The workflow Information.</para>
+            /// <para>The workflow information.</para>
             /// </summary>
             [NameInMap("Workflow")]
             [Validation(Required=false)]
             public GetWorkflowTaskResponseBodyWorkflowTaskWorkflow Workflow { get; set; }
             public class GetWorkflowTaskResponseBodyWorkflowTaskWorkflow : TeaModel {
                 /// <summary>
-                /// <para>The time when the workflow was created.</para>
+                /// <para>The workflow creation time. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-11-27T10:02:12Z</para>
@@ -130,7 +117,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The time when the workflow was last modified.</para>
+                /// <para>The time when the workflow was last modified. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-11-29T02:06:19Z</para>
@@ -150,14 +137,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The workflow state.</para>
-                /// <para>Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><para>Active</para>
-                /// </description></item>
-                /// <item><description><para>Inactive</para>
-                /// </description></item>
-                /// </list>
+                /// <para>The workflow status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Active</para>
@@ -168,15 +148,6 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
                 /// <summary>
                 /// <para>The workflow type.</para>
-                /// <para>Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><para>Customize: custom workflow.</para>
-                /// </description></item>
-                /// <item><description><para>System: system workflow.</para>
-                /// </description></item>
-                /// <item><description><para>Common: user-created workflow.</para>
-                /// </description></item>
-                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Common</para>

@@ -10,18 +10,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitIProductionJobShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the algorithm function to use. Valid values:</para>
+        /// <para>The name of the algorithm feature to be used. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Cover</b>: intelligent cover</description></item>
         /// <item><description><b>VideoClip</b>: video synopsis</description></item>
-        /// <item><description><b>VideoDelogo</b>: video logo removal</description></item>
+        /// <item><description><b>VideoDelogo</b>: video icon removal</description></item>
         /// <item><description><b>VideoDetext</b>: video subtitle removal</description></item>
-        /// <item><description><b>CaptionExtraction</b>: caption extraction</description></item>
+        /// <item><description><b>CaptionExtraction</b>: subtitle fetch</description></item>
         /// <item><description><b>VideoGreenScreenMatting</b>: image matting</description></item>
         /// <item><description><b>FaceBeauty</b>: video face beautification</description></item>
-        /// <item><description><b>VideoH2V</b>: intelligent landscape-to-portrait</description></item>
+        /// <item><description><b>VideoH2V</b>: video horizontal-to-vertical conversion</description></item>
         /// <item><description><b>MusicSegmentDetect</b>: chorus detection</description></item>
-        /// <item><description><b>AudioBeatDetection</b>: beat detection</description></item>
+        /// <item><description><b>AudioBeatDetection</b>: audio beat detection</description></item>
         /// <item><description><b>AudioQualityAssessment</b>: audio quality assessment</description></item>
         /// <item><description><b>SpeechDenoise</b>: speech denoising</description></item>
         /// <item><description><b>AudioMixing</b>: audio mixing</description></item>
@@ -37,8 +37,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FunctionName { get; set; }
 
         /// <summary>
-        /// <para>The input media. Object Storage Service (OSS) paths and media asset IDs are supported.</para>
-        /// <para>Different algorithm functions have different input file requirements. For more information, see the supplementary description below.</para>
+        /// <para>The input media. OSS paths and media asset IDs are supported.</para>
+        /// <para>The file requirements for the Input parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Input")]
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputShrink { get; set; }
 
         /// <summary>
-        /// <para>The algorithm job parameters. This is a JSON object. The parameters vary depending on the algorithm. For more information, see the supplementary description.</para>
+        /// <para>The algorithm job parameters. The value is a JSON object. The parameters vary based on the algorithm. For more information, see the supplementary instructions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Model&quot;:&quot;gif&quot;}</para>
@@ -56,24 +56,27 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobParams { get; set; }
 
         /// <summary>
-        /// <para>The algorithm model ID. If this parameter is left empty, the default model for the corresponding function is used. In most cases, leave this parameter empty to use the default model.</para>
-        /// <para>The following algorithm functions have non-default models available:</para>
+        /// <para>The algorithm model ID. If this parameter is left empty, the default model for the corresponding feature is selected. You can leave this parameter empty and use the default model.</para>
+        /// <para>Currently, the following algorithm features support non-default models:</para>
         /// <list type="bullet">
         /// <item><description>VideoDetext<list type="bullet">
-        /// <item><description>ModelId = algo-video-detext-new: a subtitle removal algorithm with better results but slower speed and higher cost than the default algorithm.</description></item>
+        /// <item><description>ModelId = algo-video-detext-new: a subtitle removal algorithm with better effects. It is slower and more expensive than the default algorithm.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>algo-video-detext-new</para>
         /// </summary>
         [NameInMap("ModelId")]
         [Validation(Required=false)]
         public string ModelId { get; set; }
 
         /// <summary>
-        /// <para>The job name. The name can be up to 100 characters in length.</para>
+        /// <para>The name of the job. The name can be up to 100 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test task</para>
+        /// <para>Test job</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -81,7 +84,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
         /// <summary>
         /// <para>The output media. OSS paths and media asset IDs are supported.</para>
-        /// <para>Different algorithm functions produce different output files. For more information, see the supplementary description below.</para>
+        /// <para>The output files for the Output parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Output")]
@@ -106,7 +109,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The custom user data, which is returned as-is when you retrieve the result. The value can be up to 256 characters in length.</para>
+        /// <para>The custom user data. The data is returned as is when the result is obtained. The value can be up to 256 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;test&quot;:1}</para>

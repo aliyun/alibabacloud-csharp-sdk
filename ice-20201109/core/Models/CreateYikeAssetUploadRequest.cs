@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateYikeAssetUploadRequest : TeaModel {
         /// <summary>
-        /// <para>The file name extension.</para>
+        /// <para>The file extension.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,6 +21,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FileExt { get; set; }
 
         /// <summary>
+        /// <para>The file type. Default value: Media.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>StoryboardInput</para>
         /// </summary>

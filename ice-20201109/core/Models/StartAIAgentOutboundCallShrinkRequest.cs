@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class StartAIAgentOutboundCallShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The AI agent ID configured in the <a href="https://ims.console.aliyun.com/ai/robot/list">IMS console</a>.</para>
+        /// <para>The ID of the AI agent configured in the <a href="https://ims.console.aliyun.com/ai/robot/list">IMS console</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AIAgentId { get; set; }
 
         /// <summary>
-        /// <para>The called number.</para>
+        /// <para>The callee number.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CalledNumber { get; set; }
 
         /// <summary>
-        /// <para>The caller number. Only numbers from mainland China are supported.</para>
+        /// <para>The caller number. Only phone numbers in the Chinese mainland are supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,14 +43,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CallerNumber { get; set; }
 
         /// <summary>
-        /// <para>The AI agent outbound call configuration.</para>
+        /// <para>The outbound call configuration of the AI agent.</para>
         /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]
         public string ConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>A reserved parameter.</para>
+        /// <para>The reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xx</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ImsAIAgentFreeObCall { get; set; }
 
         /// <summary>
-        /// <para>A unique identifier for the session. You can use this ID to store, query, and synchronize chat history across multiple calls. This parameter is optional.</para>
+        /// <para>The unique identifier of the conversation, which can be used to store, query, and synchronize chat records across multiple calls. Default value: none.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f213fbc005e4f309379701645f4****</para>
@@ -70,10 +70,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SessionId { get; set; }
 
         /// <summary>
-        /// <para>The user-defined data.</para>
+        /// <para>The user-defined message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;city&quot;:&quot;Hangzhou&quot;}</para>
+        /// <para>{&quot;city&quot;:&quot;hangzhou&quot;}</para>
         /// </summary>
         [NameInMap("UserData")]
         [Validation(Required=false)]

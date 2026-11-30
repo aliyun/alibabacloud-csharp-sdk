@@ -10,14 +10,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SearchMediaByAILabelRequest : TeaModel {
         /// <summary>
-        /// <para>Custom filters. A JSON string. The following backing fields are supported: intField1 (integer type), strField1 and strField2 (string type). For the same field, only one matching method can be specified. Filters on different fields are combined with a logical AND relationship.</para>
+        /// <para>The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can select at most one matching method for the same field. Filters for different fields use the AND logical operator.</para>
         /// <list type="bullet">
-        /// <item><description><para>Exact match, for example: {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}</para>
-        /// </description></item>
-        /// <item><description><para>Multi-value match, for example: {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}</para>
-        /// </description></item>
-        /// <item><description><para>Range match, for example: {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}</para>
-        /// </description></item>
+        /// <item><description>Exact match, such as {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}.</description></item>
+        /// <item><description>Multi-value match, such as {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}.</description></item>
+        /// <item><description>Range match, such as {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,12 +25,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CustomFilters { get; set; }
 
         /// <summary>
-        /// <para>Matching pattern. The default value is fuzzy for Fuzzy Matching. Valid values:</para>
+        /// <para>The matching mode. Default value: fuzzy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>fuzzy: Fuzzy Matching</para>
-        /// </description></item>
-        /// <item><description><para>precise: Precise matching. This pattern applies only to newly added media assets.</para>
-        /// </description></item>
+        /// <item><description>fuzzy: Fuzzy match.</description></item>
+        /// <item><description>precise: Exact match. This mode takes effect only for newly added media assets.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +39,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MatchingMode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the media asset. This parameter is required if you want to query media asset clips.</para>
+        /// <para>The media asset ID. This parameter is required for fine search.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>c469e944b5a856828dc2</b></b></para>
@@ -54,14 +49,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MediaId { get; set; }
 
         /// <summary>
-        /// <para>The type of the media assets. Valid values:</para>
+        /// <para>The media asset type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>image</para>
-        /// </description></item>
-        /// <item><description><para>video</para>
-        /// </description></item>
-        /// <item><description><para>audio</para>
-        /// </description></item>
+        /// <item><description>image: Image.</description></item>
+        /// <item><description>video: Video.</description></item>
+        /// <item><description>audio: Audio.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -72,16 +64,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MediaType { get; set; }
 
         /// <summary>
-        /// <para>The type of query. Valid values:</para>
+        /// <para>The multimodal search type. Default value: FullSearch. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>PersonName: queries media assets based on character names.</para>
-        /// </description></item>
-        /// <item><description><para>Ocr: queries media assets based on subtitles.</para>
-        /// </description></item>
-        /// <item><description><para>AiCategory: queries media assets based on AI categories.</para>
-        /// </description></item>
-        /// <item><description><para>FullSearch (default): queries all media assets.</para>
-        /// </description></item>
+        /// <item><description>PersonName: Search by person name.</description></item>
+        /// <item><description>Ocr: Search by subtitle.</description></item>
+        /// <item><description>AiCategory: Search by AI categorization.</description></item>
+        /// <item><description>FullSearch: full text search.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -92,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MultimodalSearchType { get; set; }
 
         /// <summary>
-        /// <para>Namespace.</para>
+        /// <para>The namespace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>name-1</para>
@@ -102,7 +90,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: 1.</para>
+        /// <para>The current page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -112,7 +100,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Maximum value: 50.</para>
+        /// <para>The number of entries to return on each page. Default value: 10. Maximum value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -132,12 +120,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SearchLibName { get; set; }
 
         /// <summary>
-        /// <para>The sorting method of the results. Valid values:</para>
+        /// <para>The sorting method for query results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>CreationTime:Desc (default): sorts results in reverse chronological order.</para>
-        /// </description></item>
-        /// <item><description><para>CreationTime:Asc: sorts results in chronological order.</para>
-        /// </description></item>
+        /// <item><description>CreationTime:Desc: Sorts by creation time in descending order. This is the default value.</description></item>
+        /// <item><description>CreationTime:Asc: Sorts by creation time in ascending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -148,12 +134,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query media asset clips. Valid values:</para>
+        /// <para>Specifies whether to perform a fine search. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true: Performs a fine search.</description></item>
+        /// <item><description>false: Performs a coarse search.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -164,19 +148,19 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public bool? SpecificSearch { get; set; }
 
         /// <summary>
-        /// <para>The content that you want to query.</para>
+        /// <para>The search content.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Kite</para>
+        /// <para>kite</para>
         /// </summary>
         [NameInMap("Text")]
         [Validation(Required=false)]
         public string Text { get; set; }
 
         /// <summary>
-        /// <para>Creation time, in milliseconds UNIX timestamp. Use gte for greater than or equal to, and lte for less than or equal to.</para>
+        /// <para>The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.</para>
         /// <list type="bullet">
-        /// <item><description>Example range: {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}</description></item>
+        /// <item><description>Range match, such as {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitSnapshotJobRequest : TeaModel {
         /// <summary>
-        /// <para>The input for the snapshot job.</para>
+        /// <para>The snapshot input.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Input")]
@@ -18,23 +18,23 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitSnapshotJobRequestInput Input { get; set; }
         public class SubmitSnapshotJobRequestInput : TeaModel {
             /// <summary>
-            /// <para>The input media asset.</para>
+            /// <para>The input media.</para>
             /// <list type="bullet">
-            /// <item><description><para>If <c>Type</c> is <c>OSS</c>, specify the OSS URL of the input file.</para>
+            /// <item><description><para>If Type is set to OSS, enter the OSS URL.</para>
             /// </description></item>
-            /// <item><description><para>If <c>Type</c> is <c>Media</c>, specify the ID of the media asset.</para>
+            /// <item><description><para>If Type is set to Media, enter the media asset ID.</para>
             /// </description></item>
             /// </list>
-            /// <para>The OSS URL must be in one of the following formats:</para>
+            /// <para>The OSS URL must follow these rules:</para>
             /// <ol>
-            /// <item><description><para><c>oss://bucket/object</c></para>
+            /// <item><description><para>oss://bucket/object</para>
             /// </description></item>
-            /// <item><description><para><c>http(s)://bucket.oss-[RegionId].aliyuncs.com/object</c>
-            /// <br>In these formats, <c>bucket</c> is the name of an OSS bucket located in the same region as the current project, and <c>object</c> is the file path.<br></para>
+            /// <item><description><para>http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+            /// In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</para>
             /// </description></item>
             /// </ol>
             /// <remarks>
-            /// <para>The OSS bucket specified in the URL must be added to IMS <a href="https://help.aliyun.com/document_detail/609918.html">storage management</a> before use.</para>
+            /// <para>The OSS bucket in the URL must be added to the IMS <a href="https://help.aliyun.com/document_detail/609918.html">storage management</a> before it can be used.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -46,11 +46,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Media { get; set; }
 
             /// <summary>
-            /// <para>The type of the input. Valid values:</para>
+            /// <para>The input type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>OSS</c>: an OSS file URL.</para>
+            /// <item><description><para>OSS: the URL of an OSS object.</para>
             /// </description></item>
-            /// <item><description><para><c>Media</c>: a media asset ID.</para>
+            /// <item><description><para>Media: the ID of a media asset.</para>
             /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The name of the snapshot job.</para>
+        /// <para>The name of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SampleJob</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The output destination for the snapshot job.</para>
+        /// <para>The snapshot output.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Output")]
@@ -83,31 +83,31 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitSnapshotJobRequestOutput Output { get; set; }
         public class SubmitSnapshotJobRequestOutput : TeaModel {
             /// <summary>
-            /// <para>The output media asset.</para>
+            /// <para>The output media.</para>
             /// <list type="bullet">
-            /// <item><description><para>If <c>Type</c> is <c>OSS</c>, specify the OSS URL for the output file.</para>
+            /// <item><description><para>If Type is set to OSS, enter the OSS URL.</para>
             /// </description></item>
-            /// <item><description><para>If <c>Type</c> is <c>Media</c>, specify the ID of the output media asset.</para>
+            /// <item><description><para>If Type is set to Media, enter the media asset ID.</para>
             /// </description></item>
             /// </list>
-            /// <para>The OSS URL must be in one of the following formats:</para>
+            /// <para>The OSS URL must follow these rules:</para>
             /// <ol>
-            /// <item><description><para><c>oss://bucket/object</c></para>
+            /// <item><description><para>oss://bucket/object</para>
             /// </description></item>
-            /// <item><description><para><c>http(s)://bucket.oss-[RegionId].aliyuncs.com/object</c></para>
+            /// <item><description><para>http(s)://bucket.oss-[RegionId].aliyuncs.com/object</para>
             /// </description></item>
             /// </ol>
-            /// <para>In these formats, <c>bucket</c> is the name of an OSS bucket located in the same region as the current project, and <c>object</c> is the file path.</para>
+            /// <para>In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</para>
             /// <list type="bullet">
-            /// <item><description><para>When capturing multiple static snapshots, the <c>object</c> must contain the <c>{Count}</c> placeholder.</para>
+            /// <item><description><para>When capturing multiple static snapshots, the object must contain the &quot;{Count}&quot; placeholder.</para>
             /// </description></item>
-            /// <item><description><para>When capturing a sprite, the <c>object</c> must contain the <c>{TileCount}</c> placeholder.</para>
+            /// <item><description><para>When capturing a sprite snapshot, the object must contain the &quot;{TileCount}&quot; placeholder.</para>
             /// </description></item>
-            /// <item><description><para>For WebVTT snapshots, the filename in the <c>object</c> path must end with <c>.vtt</c>.</para>
+            /// <item><description><para>For WebVTT snapshots, the object suffix must be &quot;.vtt&quot;.</para>
             /// </description></item>
             /// </list>
             /// <remarks>
-            /// <para>The OSS bucket specified in the URL must be added to IMS <a href="https://help.aliyun.com/document_detail/609918.html">storage management</a> before use.</para>
+            /// <para>The OSS bucket in the URL must be added to the IMS <a href="https://help.aliyun.com/document_detail/609918.html">storage management</a> before it can be used.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -119,11 +119,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Media { get; set; }
 
             /// <summary>
-            /// <para>The type of the output. Valid values:</para>
+            /// <para>The input type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>OSS</c>: an OSS file URL.</para>
+            /// <item><description><para>OSS: the URL of an OSS object.</para>
             /// </description></item>
-            /// <item><description><para><c>Media</c>: a media asset ID.</para>
+            /// <item><description><para>Media: the ID of a media asset.</para>
             /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitSnapshotJobRequestScheduleConfig ScheduleConfig { get; set; }
         public class SubmitSnapshotJobRequestScheduleConfig : TeaModel {
             /// <summary>
-            /// <para>The pipeline ID.</para>
+            /// <para>The ID of the pipeline.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>96e8864746a0b6f3</b></b></para>
@@ -165,14 +165,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitSnapshotJobRequestTemplateConfig TemplateConfig { get; set; }
         public class SubmitSnapshotJobRequestTemplateConfig : TeaModel {
             /// <summary>
-            /// <para>Parameters used to override settings in the specified template.</para>
+            /// <para>The override parameters.</para>
             /// </summary>
             [NameInMap("OverwriteParams")]
             [Validation(Required=false)]
             public SubmitSnapshotJobRequestTemplateConfigOverwriteParams OverwriteParams { get; set; }
             public class SubmitSnapshotJobRequestTemplateConfigOverwriteParams : TeaModel {
                 /// <summary>
-                /// <para>The threshold for detecting and filtering black content in the first frame. This applies only to multi-frame snapshots.</para>
+                /// <para>The threshold for filtering black screen images in the first frame of multi-frame snapshots.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>30</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? BlackLevel { get; set; }
 
                 /// <summary>
-                /// <para>The number of snapshots to capture.</para>
+                /// <para>The number of snapshots.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string FrameType { get; set; }
 
                 /// <summary>
-                /// <para>The output image height.</para>
+                /// <para>The height of the output image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>480</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? Height { get; set; }
 
                 /// <summary>
-                /// <para>The interval between snapshots.</para>
+                /// <para>The snapshot interval. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public long? Interval { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to stitch snapshots into a single sprite. This applies only to WebVTT snapshots.</para>
+                /// <para>The WebVTT snapshot configuration. Specifies whether to stitch the output.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public bool? IsSptFrag { get; set; }
 
                 /// <summary>
-                /// <para>The threshold for determining whether a pixel is black.</para>
+                /// <para>The threshold for determining whether a pixel is a black pixel.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>70</para>
@@ -242,14 +242,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? PixelBlackThreshold { get; set; }
 
                 /// <summary>
-                /// <para>The sprite configuration.</para>
+                /// <para>The sprite snapshot configuration.</para>
                 /// </summary>
                 [NameInMap("SpriteSnapshotConfig")]
                 [Validation(Required=false)]
                 public SubmitSnapshotJobRequestTemplateConfigOverwriteParamsSpriteSnapshotConfig SpriteSnapshotConfig { get; set; }
                 public class SubmitSnapshotJobRequestTemplateConfigOverwriteParamsSpriteSnapshotConfig : TeaModel {
                     /// <summary>
-                    /// <para>The height of each tile. Default: the height of the output snapshot.</para>
+                    /// <para>The height of a single image. Default value: the height of the snapshot output resolution.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>480</para>
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public int? CellHeight { get; set; }
 
                     /// <summary>
-                    /// <para>The width of each tile. Default: the width of the output snapshot.</para>
+                    /// <para>The width of a single image. Default value: the width of the snapshot output resolution.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>720</para>
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Color { get; set; }
 
                     /// <summary>
-                    /// <para>The number of columns in the sprite grid.</para>
+                    /// <para>The number of columns for image stitching.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>20</para>
@@ -289,7 +289,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public int? Columns { get; set; }
 
                     /// <summary>
-                    /// <para>The number of rows in the sprite grid.</para>
+                    /// <para>The number of rows for image stitching.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>20</para>
@@ -299,7 +299,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public int? Lines { get; set; }
 
                     /// <summary>
-                    /// <para>The margin around the sprite, in pixels. Default value: 0.</para>
+                    /// <para>The margin width. Default value: 0. Unit: pixels.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>20</para>
@@ -309,7 +309,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public int? Margin { get; set; }
 
                     /// <summary>
-                    /// <para>The padding between tiles, in pixels. Default value: 0.</para>
+                    /// <para>The spacing between images. Default value: 0. Unit: pixels.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>20</para>
@@ -321,7 +321,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The start time for capturing snapshots.</para>
+                /// <para>The start time of the snapshot. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -341,7 +341,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The output image width.</para>
+                /// <para>The width of the output image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>720</para>
@@ -353,7 +353,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The snapshot template ID.</para>
+            /// <para>The ID of the template.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -366,7 +366,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>Custom user data, passed as a JSON-formatted string.</para>
+        /// <para>The custom user data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;test parameter&quot;: &quot;test value&quot;}</para>

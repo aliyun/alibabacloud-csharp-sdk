@@ -27,17 +27,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public AddTemplateResponseBodyTemplate Template { get; set; }
         public class AddTemplateResponseBodyTemplate : TeaModel {
             /// <summary>
-            /// <para>See the Timeline template Config documentation.</para>
+            /// <para>The Timeline template Config documentation.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>See the Config documentation</para>
+            /// <para>See Config documentation</para>
             /// </summary>
             [NameInMap("Config")]
             [Validation(Required=false)]
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The template cover URL.</para>
+            /// <para>The template cover.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/cover.jpg">http://example-bucket.oss-cn-shanghai.aliyuncs.com/cover.jpg</a></para>
@@ -70,14 +70,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The template name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Template name</para>
+            /// <para>TemplateName</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The media asset ID of the preview video.</para>
+            /// <para>The media ID of the preview video.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>01bf24bf41c78b2754cb3187</b></b></para>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class UpdateHotwordLibraryRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the hotword library. It can be up to 200 characters in length.</para>
+        /// <para>The description of the hotword library. Maximum length: 200 characters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Lexicon containing celebrity names</para>
+        /// <para>Store the thesaurus of celebrities</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
@@ -31,17 +31,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string HotwordLibraryId { get; set; }
 
         /// <summary>
-        /// <para>The hotword list. You can add up to 300 hotword entries to a single library.</para>
+        /// <para>The list of hotwords. Maximum length: 300 items.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Lexicon containing celebrity names</para>
+        /// <para>Hotword library for celebrities</para>
         /// </summary>
         [NameInMap("Hotwords")]
         [Validation(Required=false)]
         public List<Hotword> Hotwords { get; set; }
 
         /// <summary>
-        /// <para>The name of the hotword library. It can be up to 100 characters in length.</para>
+        /// <para>The name of the hotword library. Maximum length: 100 characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my_hotwords</para>

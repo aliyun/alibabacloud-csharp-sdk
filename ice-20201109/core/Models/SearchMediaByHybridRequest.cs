@@ -10,14 +10,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SearchMediaByHybridRequest : TeaModel {
         /// <summary>
-        /// <para>Custom filters. A JSON string. Supported backing fields include integer field intField1 and string fields strField1 and strField2. Only one matching condition can be applied per field, and filters across different fields are combined with a logical AND relationship.</para>
+        /// <para>The custom filter. The value is a JSON string. The supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND logical operator.</para>
         /// <list type="bullet">
-        /// <item><description><para>Exact match example: {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}</para>
-        /// </description></item>
-        /// <item><description><para>Multi-value example: {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}</para>
-        /// </description></item>
-        /// <item><description><para>Range example: {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}</para>
-        /// </description></item>
+        /// <item><description>Exact match. Example: {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}.</description></item>
+        /// <item><description>Multi-value match. Example: {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}.</description></item>
+        /// <item><description>Range match. Example: {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,7 +25,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CustomFilters { get; set; }
 
         /// <summary>
-        /// <para>The ID of the media asset. If provided, the details of the media asset are returned.</para>
+        /// <para>The media asset ID. If specified, the detailed hit information of the media asset is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>c469e944b5a856828dc2</b></b></para>
@@ -38,13 +35,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MediaId { get; set; }
 
         /// <summary>
-        /// <para>The type of media assets. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>image</para>
-        /// </description></item>
-        /// <item><description><para>video</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The media asset type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>video</para>
@@ -64,7 +55,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: 1.</para>
+        /// <para>The current page number. Default value: 1.</para>
+        /// <para>Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>image: Images.</description></item>
+        /// <item><description>video: Videos.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -74,7 +70,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 50. Default value: 10.</para>
+        /// <para>The number of entries returned per page. Default value: 10. Maximum value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -84,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The name of the search library</para>
+        /// <para>The search library.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-1</para>
@@ -94,19 +90,19 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SearchLibName { get; set; }
 
         /// <summary>
-        /// <para>The natural language search query.</para>
+        /// <para>The search content.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Two pandas are fighting.</para>
+        /// <para>Two pandas are fighting</para>
         /// </summary>
         [NameInMap("Text")]
         [Validation(Required=false)]
         public string Text { get; set; }
 
         /// <summary>
-        /// <para>Creation time, in milliseconds UNIX timestamp. gte means greater than or equal to, and lte means less than or equal to.</para>
+        /// <para>The creation time. The value is a millisecond timestamp. gte indicates greater than or equal to, and lte indicates less than or equal to.</para>
         /// <list type="bullet">
-        /// <item><description>Range example: {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}</description></item>
+        /// <item><description>Range match. Example: {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

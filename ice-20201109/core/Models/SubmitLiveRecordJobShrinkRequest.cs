@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string NotifyUrl { get; set; }
 
         /// <summary>
-        /// <para>The recording storage address.</para>
+        /// <para>The storage URL for the recording.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("RecordOutput")]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RecordOutputShrink { get; set; }
 
         /// <summary>
-        /// <para>The live stream address.</para>
+        /// <para>The live stream URL.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("StreamInput")]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string StreamInputShrink { get; set; }
 
         /// <summary>
-        /// <para>The recording template ID.</para>
+        /// <para>The ID of the recording template.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

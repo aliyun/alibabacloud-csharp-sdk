@@ -12,11 +12,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The business type of the media asset. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>sticker</para>
+        /// <item><description><para>sticker: sticker</para>
         /// </description></item>
-        /// <item><description><para>bgm</para>
+        /// <item><description><para>bgm: background music</para>
         /// </description></item>
-        /// <item><description><para>bgi</para>
+        /// <item><description><para>bgi: background image</para>
         /// </description></item>
         /// </list>
         /// 
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string BusinessType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the basic information of the media asset.</para>
+        /// <para>Specifies whether to include basic file information in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public bool? IncludeFileBasicInfo { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return.</para>
+        /// <para>The maximum number of entries to return for a single request.</para>
         /// <para>Maximum value: 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
@@ -49,52 +49,32 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The media tag. All media assets that contain the specified media tag are returned. Valid values:</para>
+        /// <para>The media asset tag. The system matches media assets based on this mediaTagId and returns all media assets that contain this tag. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Sticker tags:</para>
-        /// <list type="bullet">
-        /// <item><description><para>sticker-atmosphere</para>
-        /// </description></item>
-        /// <item><description><para>sticker-bubble</para>
-        /// </description></item>
-        /// <item><description><para>sticker-cute</para>
-        /// </description></item>
-        /// <item><description><para>sticker-daily</para>
-        /// </description></item>
-        /// <item><description><para>sticker-expression</para>
-        /// </description></item>
-        /// <item><description><para>sticker-gif</para>
-        /// </description></item>
+        /// <item><description>sticker: stickers<list type="bullet">
+        /// <item><description>sticker-atmosphere: atmosphere</description></item>
+        /// <item><description>sticker-bubble: bubble</description></item>
+        /// <item><description>sticker-cute: cute</description></item>
+        /// <item><description>sticker-daily: daily</description></item>
+        /// <item><description>sticker-expression: expression</description></item>
+        /// <item><description>sticker-gif: GIF</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>Background music (BGM) tags:</para>
-        /// <list type="bullet">
-        /// <item><description><para>bgm-romantic</para>
-        /// </description></item>
-        /// <item><description><para>bgm-cuisine</para>
-        /// </description></item>
-        /// <item><description><para>bgm-chinese-style</para>
-        /// </description></item>
-        /// <item><description><para>bgm-upbeat</para>
-        /// </description></item>
-        /// <item><description><para>bgm-dynamic</para>
-        /// </description></item>
-        /// <item><description><para>bgm-relaxing</para>
-        /// </description></item>
-        /// <item><description><para>bgm-quirky</para>
-        /// </description></item>
-        /// <item><description><para>bgm-beauty</para>
-        /// </description></item>
+        /// <item><description>bgm: background music<list type="bullet">
+        /// <item><description>bgm-romantic: romantic</description></item>
+        /// <item><description>bgm-cuisine: cuisine</description></item>
+        /// <item><description>bgm-chinese-style: Chinese style</description></item>
+        /// <item><description>bgm-upbeat: upbeat</description></item>
+        /// <item><description>bgm-dynamic: dynamic</description></item>
+        /// <item><description>bgm-relaxing: relaxing</description></item>
+        /// <item><description>bgm-quirky: quirky</description></item>
+        /// <item><description>bgm-beauty: fashion and beauty</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>Background image (BGI) tags:</para>
-        /// <list type="bullet">
-        /// <item><description><para>bgi-grad</para>
-        /// </description></item>
-        /// <item><description><para>bgi-solid</para>
-        /// </description></item>
-        /// <item><description><para>bgi-pic</para>
-        /// </description></item>
+        /// <item><description>bgi: background images<list type="bullet">
+        /// <item><description>bgi-grad: gradient background</description></item>
+        /// <item><description>bgi-solid: solid color background</description></item>
+        /// <item><description>bgi-pic: image background</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -107,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MediaTagId { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextToken.</para>
+        /// <para>The token that indicates the position from which the next query starts. An empty value indicates that all data has been read.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pSa1SQ0wCe5pzVrQ6mWZEw==</para>
@@ -117,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: 1</para>
+        /// <para>The current page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -127,7 +107,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Maximum value: 100.</para>
+        /// <para>The number of entries to return on each page. Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

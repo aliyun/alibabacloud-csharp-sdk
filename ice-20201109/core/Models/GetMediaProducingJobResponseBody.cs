@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetMediaProducingJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The media producing job information.</para>
+        /// <para>The cloud editing project information.</para>
         /// </summary>
         [NameInMap("MediaProducingJob")]
         [Validation(Required=false)]
         public GetMediaProducingJobResponseBodyMediaProducingJob MediaProducingJob { get; set; }
         public class GetMediaProducingJobResponseBodyMediaProducingJob : TeaModel {
             /// <summary>
-            /// <para>The template parameters of the media producing job.</para>
+            /// <para>The template parameters corresponding to the video editing and producing job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;VideoArray&quot;:[&quot;<b><b>05512043f49f697f7425</b></b>&quot;,&quot;<b><b>05512043f49f697f7425</b></b>&quot;,&quot;<b><b>05512043f49f697f7425</b></b>&quot;]}</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ClipsParam { get; set; }
 
             /// <summary>
-            /// <para>The error code of the media producing job.</para>
+            /// <para>The error code of the video editing and producing job.</para>
             /// <remarks>
             /// <para>Notice: Check this field when the job fails.</para>
             /// </remarks>
@@ -40,8 +40,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The time when the media producing job was completed, in UTC.</para>
-            /// <para>Format: &quot;YYYY-MM-DD\&quot;T\&quot;hh:mm:ss\&quot;Z\&quot;&quot;.</para>
+            /// <para>The time when the video editing and producing job was completed. The time is displayed in UTC.</para>
+            /// <para>Format: &quot;YYYY-MM-DD&quot;T&quot;hh:mm:ss&quot;Z&quot;&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-23T13:33:52Z</para>
@@ -51,8 +51,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CompleteTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the media producing job was created, in UTC.</para>
-            /// <para>Format: &quot;YYYY-MM-DD\&quot;T\&quot;hh:mm:ss\&quot;Z\&quot;&quot;.</para>
+            /// <para>The time when the video editing and producing job was created. The time is displayed in UTC.</para>
+            /// <para>Format: &quot;YYYY-MM-DD&quot;T&quot;hh:mm:ss&quot;Z&quot;&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-23T13:33:40Z</para>
@@ -62,9 +62,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The duration of the output media asset.</para>
+            /// <para>The duration of the produced media asset.</para>
             /// <remarks>
-            /// <para>Notice: This field has a value only when the producing job succeeds and the output media asset type is audio or video.</para>
+            /// <para>Notice: This field has a value only when the producing task is successful and the produced media asset is an audio or video file.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public float? Duration { get; set; }
 
             /// <summary>
-            /// <para>The ID of the media producing job.</para>
+            /// <para>The ID of the video editing and producing job.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>cdb3e74639973036bc84</b></b></para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The resource ID of the output media asset.</para>
+            /// <para>The resource ID of the produced media asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>0cc6ba49eab379332c5b</b></b></para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string MediaId { get; set; }
 
             /// <summary>
-            /// <para>The resource file URL of the output media asset.</para>
+            /// <para>The URL of the resource file for the produced media asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example2.mp4">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example2.mp4</a></para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string MediaURL { get; set; }
 
             /// <summary>
-            /// <para>The error message of the media producing job.</para>
+            /// <para>The error message of the video editing and producing job.</para>
             /// <remarks>
             /// <para>Notice: Check this field when the job fails.</para>
             /// </remarks>
@@ -118,8 +118,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The time when the media producing job was last modified, in UTC.</para>
-            /// <para>Format: &quot;YYYY-MM-DD\&quot;T\&quot;hh:mm:ss\&quot;Z\&quot;&quot;.</para>
+            /// <para>The time when the video editing and producing job was modified. The time is displayed in UTC.</para>
+            /// <para>Format: &quot;YYYY-MM-DD&quot;T&quot;hh:mm:ss&quot;Z&quot;&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-23T13:33:49Z</para>
@@ -128,6 +128,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             [Validation(Required=false)]
             public string ModifiedTime { get; set; }
 
+            /// <summary>
+            /// <para>The processing progress of the task. Valid values: 0 to 100. A value of 0 indicates that the task has not started, and a value of 100 indicates that the task is completed.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>100</para>
+            /// </summary>
             [NameInMap("Progress")]
             [Validation(Required=false)]
             public int? Progress { get; set; }
@@ -143,13 +149,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The status of the media producing job. Valid values:</para>
+            /// <para>The status of the video editing and producing job. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Init: init state.</description></item>
-            /// <item><description>Queuing: queuing.</description></item>
-            /// <item><description>Processing: processing.</description></item>
-            /// <item><description>Success: succeeded.</description></item>
-            /// <item><description>Failed: failed.</description></item>
+            /// <item><description>Init: Initial state.</description></item>
+            /// <item><description>Queuing: Queuing.</description></item>
+            /// <item><description>Processing: Processing.</description></item>
+            /// <item><description>Success: Succeeded.</description></item>
+            /// <item><description>Failed: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -160,17 +166,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>If this media producing job is a subtask of a batch intelligent one-click video production job, this field returns the material information used by the subtask, such as the narration text and title.</para>
+            /// <para>The material information used by the subtask, such as the voiceover script and title. This field is returned when the editing task is a subtask of a batch intelligent one-click video producing task.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;Title&quot;: &quot;Title&quot;, &quot;SpeechText&quot;: &quot;Narration text for batch intelligent one-click video production&quot;}</para>
+            /// <para>{&quot;Title&quot;: &quot;title&quot;, &quot;SpeechText&quot;: &quot;Batch intelligent one-click into a piece of oral copy&quot;}</para>
             /// </summary>
             [NameInMap("SubJobMaterials")]
             [Validation(Required=false)]
             public string SubJobMaterials { get; set; }
 
             /// <summary>
-            /// <para>The template ID of the media producing job.</para>
+            /// <para>The ID of the template corresponding to the video editing and producing job.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>6e76134d739cc3e85d3e</b></b></para>
@@ -180,7 +186,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The timeline of the media producing job.</para>
+            /// <para>The timeline corresponding to the video editing and producing job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;VideoTracks&quot;:[{&quot;VideoTrackClips&quot;:[{&quot;MediaId&quot;:&quot;<b><b>4d7cf14dc7b83b0e801c</b></b>&quot;},{&quot;MediaId&quot;:&quot;<b><b>4d7cf14dc7b83b0e801c</b></b>&quot;}]}]}</para>
@@ -190,7 +196,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Timeline { get; set; }
 
             /// <summary>
-            /// <para>The custom settings in JSON format.</para>
+            /// <para>The custom user settings in JSON format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22,%22Key%22:%22Valuexxx%22%7D">http://xx.xx.xxx&quot;,&quot;Key&quot;:&quot;Valuexxx&quot;}</a></para>
@@ -200,7 +206,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string UserData { get; set; }
 
             /// <summary>
-            /// <para>If the output of the media producing job is delivered to ApsaraVideo VOD, the output is registered as a VOD media asset. The vodMediaId is the media asset ID in VOD.</para>
+            /// <para>The media asset ID in ApsaraVideo VOD. If the produced media asset of the editing task is exported to ApsaraVideo VOD, the produced media asset is registered as a media asset in ApsaraVideo VOD. This field indicates the ID of the media asset in ApsaraVideo VOD.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>332c5b0cc6ba49eab379</b></b></para>

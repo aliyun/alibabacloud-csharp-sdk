@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DescribeMeterImsEditUsageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The usage statistics of IMS on VOD editing.</para>
+        /// <para>The usage data of IMS VOD video editing.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<DescribeMeterImsEditUsageResponseBodyData> Data { get; set; }
         public class DescribeMeterImsEditUsageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The usage duration, in minutes.</para>
+            /// <para>The duration. Unit: minutes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.23</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? Duration { get; set; }
 
             /// <summary>
-            /// <para>The video profile.</para>
+            /// <para>The specification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1080P</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Profile { get; set; }
 
             /// <summary>
-            /// <para>The beginning time of usage. The value is a 10-digit timestamp.</para>
+            /// <para>The start timestamp of the time period. The value is a 10-digit UNIX timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1656950400</para>

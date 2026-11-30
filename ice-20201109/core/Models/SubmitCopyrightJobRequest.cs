@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitCopyrightJobRequest : TeaModel {
         /// <summary>
-        /// <para>A description of the watermark job.</para>
+        /// <para>The description of the watermark information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Task description</para>
@@ -20,26 +20,28 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The input video file to be watermarked.</para>
+        /// <para>The video file to which the watermark is to be added.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The OSS object or media asset must be in the same region as the service call.</description></item>
+        /// <item><description>The region of the OSS file or media asset must be the same as the region of the current IMS.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;example.mp4&quot;}</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
         public SubmitCopyrightJobRequestInput Input { get; set; }
         public class SubmitCopyrightJobRequestInput : TeaModel {
             /// <summary>
-            /// <para>The input file, specified as either an OSS URL or a media asset ID. The following formats are supported for OSS URLs:</para>
-            /// <para>1\. <c>oss://bucket/object</c></para>
-            /// <para>2\. <c>http(s)://bucket.oss-[regionId].aliyuncs.com/object</c></para>
-            /// <para>In these formats, <c>bucket</c> specifies the name of an OSS bucket in the same region as the service, and <c>object</c> specifies the file path.</para>
+            /// <para>The information about the input file. Both OSS URLs and media asset IDs are supported.
+            /// The OSS URL rules are as follows:</para>
+            /// <ol>
+            /// <item><description><para>oss://bucket/object</para>
+            /// </description></item>
+            /// <item><description><para>http(s)://bucket.oss-[regionId].aliyuncs.com/object</para>
+            /// </description></item>
+            /// </ol>
+            /// <para>In the URLs, bucket is the name of the OSS bucket that is in the same region as the current project, and object is the file path.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -52,10 +54,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The type of the input file. Valid values:</para>
             /// <ol>
-            /// <item><description><para><c>OSS</c>: The URL of an OSS object.</para>
-            /// </description></item>
-            /// <item><description><para><c>Media</c>: The media asset ID.</para>
-            /// </description></item>
+            /// <item><description>OSS: the URL of the OSS file.</description></item>
+            /// <item><description>Media: the ID of the media asset.</description></item>
             /// </ol>
             /// <para>This parameter is required.</para>
             /// 
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The watermark level, which specifies the embedding channel. Valid values are 0, 1, and 2, which correspond to the U, UV, and YUV channels, respectively.</para>
+        /// <para>The watermark level, which indicates the embedding channel. Valid values: 0 (0u), 1 (1uv), and 2 (2yuv).</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? Level { get; set; }
 
         /// <summary>
-        /// <para>The watermark content to embed.</para>
+        /// <para>The watermark information to be added.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -90,25 +90,27 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The location of the output file.</para>
+        /// <para>The URL of the output file.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The OSS bucket must be in the same region as the service call.</description></item>
+        /// <item><description>The region of OSS must be the same as the region of the current IMS.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;example_result.mp4&quot;}</para>
         /// </summary>
         [NameInMap("Output")]
         [Validation(Required=false)]
         public SubmitCopyrightJobRequestOutput Output { get; set; }
         public class SubmitCopyrightJobRequestOutput : TeaModel {
             /// <summary>
-            /// <para>The OSS URL for the output file. The following formats are supported:</para>
-            /// <para>1\. <c>oss://bucket/object</c></para>
-            /// <para>2\. <c>http(s)://bucket.oss-[regionId].aliyuncs.com/object</c><br>In these formats, <c>bucket</c> specifies the name of an OSS bucket in the same region as the service, and <c>object</c> specifies the file path.<br></para>
+            /// <para>The information about the output file. Only OSS URLs are supported. The OSS URL rules are as follows:</para>
+            /// <ol>
+            /// <item><description><para>oss://bucket/object</para>
+            /// </description></item>
+            /// <item><description><para>http(s)://bucket.oss-[regionId].aliyuncs.com/object
+            /// In the URLs, bucket is the name of the OSS bucket that is in the same region as the current project, and object is the file path.</para>
+            /// </description></item>
+            /// </ol>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -119,9 +121,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Media { get; set; }
 
             /// <summary>
-            /// <para>The type of the output file. Valid value:</para>
+            /// <para>The type of the output file. Valid values:</para>
             /// <ol>
-            /// <item><description><c>OSS</c>: The URL of an OSS object.</description></item>
+            /// <item><description>OSS: the URL of the OSS file.</description></item>
             /// </ol>
             /// <para>This parameter is required.</para>
             /// 
@@ -135,14 +137,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The parameters for the watermark job, specified as a JSON string. The following parameter is supported:</para>
+        /// <para>The parameters of the watermark job, in the JSON string format. The following parameters are supported:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>algoType</c>: The algorithm type. Defaults to <c>v1</c>.</para>
-        /// <list type="bullet">
-        /// <item><description><para><c>v1</c>: For videos 3 minutes or longer.</para>
-        /// </description></item>
-        /// <item><description><para><c>v2</c>: For short videos.</para>
-        /// </description></item>
+        /// <item><description>algoType: the algorithm type. Default value: v1.<list type="bullet">
+        /// <item><description>v1: long video copyright watermark, which supports only videos longer than 3 minutes.</description></item>
+        /// <item><description>v2: short video copyright watermark.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -155,7 +154,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Params { get; set; }
 
         /// <summary>
-        /// <para>The start time of the watermark in seconds. Defaults to 0.</para>
+        /// <para>The start time of the watermark, in seconds. If you do not specify this parameter, the default value is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -165,7 +164,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The end time of the watermark in seconds. If unspecified, the watermark is applied until the video ends.</para>
+        /// <para>The end time of the watermark, in seconds. If you do not specify this parameter, the default value is the duration of the video.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -175,7 +174,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? TotalTime { get; set; }
 
         /// <summary>
-        /// <para>The user data. The value can be up to 1,024 bytes in length.</para>
+        /// <para>The user-defined data, with a maximum length of 1,024 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123</para>

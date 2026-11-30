@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitDNAJobRequest : TeaModel {
         /// <summary>
-        /// <para>The DNA configuration in JSON format. If specified, these settings override the corresponding template parameters.</para>
+        /// <para>The DNA configuration, which is a JSON object.
+        /// If you specify this parameter, it overwrites the template parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;SaveType&quot;: &quot;save&quot;,&quot;MediaType&quot;:&quot;video&quot;}</para>
@@ -20,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The DNA library ID. To create a DNA library, see <a href="https://help.aliyun.com/document_detail/479275.html">CreateDNADB</a>.</para>
+        /// <para>The ID of the DNA library. To create a DNA library, see <a href="https://help.aliyun.com/document_detail/479275.html">CreateDNADB - Create a DNA library</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -39,10 +40,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitDNAJobRequestInput Input { get; set; }
         public class SubmitDNAJobRequestInput : TeaModel {
             /// <summary>
-            /// <para>The media ID or OSS file url of the input file.</para>
-            /// <para>1\. <c>oss://bucket/object</c></para>
-            /// <para>2\. <c>http(s)://bucket.oss-[regionId].aliyuncs.com/object</c></para>
-            /// <para>In these formats, <c>bucket</c> is the name of an OSS bucket in the same region as your project, and <c>object</c> is the file path.</para>
+            /// <para>The information about the input file. OSS URLs and media asset IDs are supported.
+            /// OSS URL formats:</para>
+            /// <list type="bullet">
+            /// <item><description><para>oss://bucket/object</para>
+            /// </description></item>
+            /// <item><description><para>http(s)://bucket.oss-[regionId].aliyuncs.com/object</para>
+            /// </description></item>
+            /// </list>
+            /// <para>In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -54,12 +60,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
             /// <summary>
             /// <para>The type of the input file. Valid values:</para>
-            /// <ol>
-            /// <item><description><para><c>OSS</c>: The input is an OSS file url.</para>
-            /// </description></item>
-            /// <item><description><para><c>Media</c>: The input is a media ID.</para>
-            /// </description></item>
-            /// </ol>
+            /// <list type="bullet">
+            /// <item><description>OSS: the URL of an OSS file.</description></item>
+            /// <item><description>Media: the ID of a media asset.</description></item>
+            /// </list>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -80,7 +84,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The pipeline ID.</para>
+        /// <para>The ID of the pipeline.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5246b8d12a62433ab77845074039****</para>
@@ -90,7 +94,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string PipelineId { get; set; }
 
         /// <summary>
-        /// <para>The unique primary key for the video. You are responsible for ensuring its uniqueness.</para>
+        /// <para>The unique primary key of the video. You must ensure its uniqueness.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -109,7 +113,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The template ID.</para>
+        /// <para>The ID of the template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>S00000101-100060</para>
@@ -119,7 +123,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The user-defined data. The maximum length is 128 bytes.</para>
+        /// <para>The custom user data. The maximum length is 128 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>userData</para>

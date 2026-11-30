@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListPackageJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range during which the jobs to be queried were created. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The end time for filtering by job creation time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-07-15T00:00:00Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EndOfCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The job ID.</para>
+        /// <para>Filters by job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7b38a5d86f1e47838927b6e7ccb1****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request.</para>
+        /// <para>The token for the next page in continuous paging query. This parameter is not required for the first page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ab4802364a2e49208c99efab82df****</para>
@@ -40,12 +40,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string NextPageToken { get; set; }
 
         /// <summary>
-        /// <para>The order that you use to sort the query results. Valid values:</para>
+        /// <para>The sort order. Only two values are supported:</para>
         /// <list type="bullet">
-        /// <item><description><para>CreateTimeDesc: sorts the jobs by creation time in descending order.</para>
-        /// </description></item>
-        /// <item><description><para>CreateTimeAsc: sorts the jobs by creation time in ascending order.</para>
-        /// </description></item>
+        /// <item><description>CreateTimeDesc: descending by creation time.</description></item>
+        /// <item><description>CreateTimeAsc: ascending by creation time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 0 to 100. Default value: 20.</para>
+        /// <para>The page size. Valid values: 0 to 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -66,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range during which the jobs to be queried were created. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The start time for filtering by job creation time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-07-01T00:00:00Z</para>
@@ -76,14 +74,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string StartOfCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The state of the job.</para>
+        /// <para>The job status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Init: The job is submitted.</para>
-        /// </description></item>
-        /// <item><description><para>Success: The job is successful.</para>
-        /// </description></item>
-        /// <item><description><para>Fail: The job failed.</para>
-        /// </description></item>
+        /// <item><description>Init: Submitted.</description></item>
+        /// <item><description>Success: Succeeded.</description></item>
+        /// <item><description>Fail: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

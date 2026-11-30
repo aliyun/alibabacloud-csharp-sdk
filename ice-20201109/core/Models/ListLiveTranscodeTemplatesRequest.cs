@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListLiveTranscodeTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The category of the template. Valid values:</para>
+        /// <para>The template category. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>system</para>
-        /// </description></item>
-        /// <item><description><para>customized</para>
-        /// </description></item>
+        /// <item><description>system: System.</description></item>
+        /// <item><description>customized: Custom.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Category { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. You can use the template ID or name as the keyword to search for templates. If you search for templates by name, fuzzy match is supported.</para>
+        /// <para>The search keyword. You can search by template ID or name. Fuzzy match is supported for template names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my_template</para>
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string KeyWord { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return. Default value: 1.</para>
+        /// <para>The page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -56,12 +54,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The sorting order. By default, the query results are sorted by creation time in descending order. Valid values:</para>
+        /// <para>The sort order. The results are sorted by creation time. Default value: desc. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>asc</para>
-        /// </description></item>
-        /// <item><description><para>desc</para>
-        /// </description></item>
+        /// <item><description>asc: Ascending.</description></item>
+        /// <item><description>desc: Descending.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -72,16 +68,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The type of the template. Valid values:</para>
+        /// <para>The template type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>normal</para>
-        /// </description></item>
-        /// <item><description><para>narrow-band</para>
-        /// </description></item>
-        /// <item><description><para>audio-only</para>
-        /// </description></item>
-        /// <item><description><para>origin</para>
-        /// </description></item>
+        /// <item><description>normal: Standard.</description></item>
+        /// <item><description>narrow-band: Narrowband HD.</description></item>
+        /// <item><description>audio-only: Audio-only.</description></item>
+        /// <item><description>origin: Original quality.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -94,10 +86,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The video codec. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>H.264</para>
-        /// </description></item>
-        /// <item><description><para>H.265</para>
-        /// </description></item>
+        /// <item><description>H.264</description></item>
+        /// <item><description>H.265</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

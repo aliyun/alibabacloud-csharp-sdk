@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitMediaProducingJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The producing job ID.</para>
+        /// <para>The ID of the producing job.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>d80e4e4044975745c14b</b></b></para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MediaId { get; set; }
 
         /// <summary>
-        /// <para>The editing project ID.</para>
+        /// <para>The ID of the editing project.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>b4549d46c88681030f6e</b></b></para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>36-3C1E-4417-BDB2-1E034F</b></b></para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The VOD media asset ID. This parameter is returned when the video output location is VOD.</para>
+        /// <para>The ID of the VOD media asset. This parameter is returned if the video output location is VOD.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>d8s4h75ci975745c14b</b></b></para>

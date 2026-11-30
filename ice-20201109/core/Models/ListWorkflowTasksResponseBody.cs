@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListWorkflowTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries returned in this response.</para>
+        /// <para>The maximum number of tasks returned for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token.</para>
+        /// <para>The pagination token for the next page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,14 +41,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The media workflow tasks.</para>
+        /// <para>The list of media workflow tasks.</para>
         /// </summary>
         [NameInMap("TaskList")]
         [Validation(Required=false)]
         public List<ListWorkflowTasksResponseBodyTaskList> TaskList { get; set; }
         public class ListWorkflowTasksResponseBodyTaskList : TeaModel {
             /// <summary>
-            /// <para>The time the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The time when the task was created. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-07-15T09:45:48Z</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time the task was completed. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The time when the task was created. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-07T10:53:45Z</para>
@@ -68,19 +68,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The task state.</para>
-            /// <para><b>Valid values</b>:</para>
+            /// <para>The status of the task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Init: Initializing</para>
-            /// </description></item>
-            /// <item><description><para>Failed</para>
-            /// </description></item>
-            /// <item><description><para>Canceled</para>
-            /// </description></item>
-            /// <item><description><para>Processing</para>
-            /// </description></item>
-            /// <item><description><para>Succeed</para>
-            /// </description></item>
+            /// <item><description>Init: The task is initialized.</description></item>
+            /// <item><description>Failed: The task failed.</description></item>
+            /// <item><description>Canceled: The task is canceled.</description></item>
+            /// <item><description>Processing: The task is being executed.</description></item>
+            /// <item><description>Succeed: The task succeeded.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -101,17 +95,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The input data for the workflow task.</para>
+            /// <para>The input of the workflow task.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;Type\&quot;:\&quot;Media\&quot;,\&quot;Media\&quot;:\&quot;<b><b>8b40884171efb0d9e7f7f458</b></b>\&quot;}</para>
+            /// <para>{&quot;Type&quot;:&quot;Media&quot;,&quot;Media&quot;:&quot;<b><b>8b40884171efb0d9e7f7f458</b></b>&quot;}</para>
             /// </summary>
             [NameInMap("TaskInput")]
             [Validation(Required=false)]
             public string TaskInput { get; set; }
 
             /// <summary>
-            /// <para>The custom data that was passed when the task was submitted.</para>
+            /// <para>The custom fields specified when the workflow task is submitted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a></para>
@@ -128,7 +122,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public ListWorkflowTasksResponseBodyTaskListWorkflow Workflow { get; set; }
             public class ListWorkflowTasksResponseBodyTaskListWorkflow : TeaModel {
                 /// <summary>
-                /// <para>The creation time of the workflow template.</para>
+                /// <para>The time when the workflow template was created. The time is in ISO 8601 format and in UTC (ending with Z).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-03-21T01:48:49Z</para>
@@ -138,12 +132,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The source of the media file. Valid values:</para>
+                /// <para>The media source. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>OSS: an OSS object.</para>
-                /// </description></item>
-                /// <item><description><para>Media: a media asset.</para>
-                /// </description></item>
+                /// <item><description>OSS: OSS file.</description></item>
+                /// <item><description>Media: Media asset.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -154,7 +146,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string MediaType { get; set; }
 
                 /// <summary>
-                /// <para>The last modification time of the workflow template.</para>
+                /// <para>The time when the workflow template was last modified. The time is in YYYY-MM-DD HH:mm:ss Z format and includes the time zone offset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-02-23 10:19:37 +0800</para>
@@ -184,7 +176,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The type of the workflow template.</para>
+                /// <para>The templatetype of the workflow.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Common</para>
@@ -194,7 +186,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The workflow ID.</para>
+                /// <para>The ID of the workflow.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b><b>2491c84dce913da9fe65</b></b></b></para>
@@ -208,7 +200,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The total number of entries returned. By default, this parameter is not returned.</para>
+        /// <para>The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>

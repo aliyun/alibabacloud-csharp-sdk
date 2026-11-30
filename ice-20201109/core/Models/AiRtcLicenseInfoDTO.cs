@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <para>The status of the batch. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>1: Active</description></item>
-        /// <item><description>2\. Expired</description></item>
+        /// <item><description>2. Expired</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

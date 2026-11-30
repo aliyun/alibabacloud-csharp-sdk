@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetHotwordLibraryRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the hotword library.</para>
+        /// <para>The hotword library ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

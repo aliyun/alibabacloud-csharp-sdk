@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetDemonstrationForCustomizedVoiceJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetDemonstrationForCustomizedVoiceJobResponseBodyData Data { get; set; }
         public class GetDemonstrationForCustomizedVoiceJobResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>A list of 20 text entries to be read and the corresponding sample audio.</para>
+            /// <para>The demonstration list, which returns 20 text passages to be read aloud and their corresponding audio samples.</para>
             /// </summary>
             [NameInMap("DemonstrationList")]
             [Validation(Required=false)]
             public List<GetDemonstrationForCustomizedVoiceJobResponseBodyDataDemonstrationList> DemonstrationList { get; set; }
             public class GetDemonstrationForCustomizedVoiceJobResponseBodyDataDemonstrationList : TeaModel {
                 /// <summary>
-                /// <para>The sequence number of the text, which corresponds to the AduioRecordId parameter to be passed during audio check.</para>
+                /// <para>The sequence number of the text, which corresponds to the AudioRecordId field that must be passed during audio detection.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -36,9 +36,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The URL of the sample audio.</para>
                 /// <list type="bullet">
-                /// <item><description><para>The value is an Object Storage Service (OSS) URL.</para>
-                /// <para>\<em>\</em></para>
-                /// <para><b>Note</b>: The URL expires in 12 hours.</para>
+                /// <item><description>OSS URL.<remarks>
+                /// <para>Notice: The audio file expires in 12 hours.</notice></para>
+                /// </remarks>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -50,10 +50,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string DemoAudio { get; set; }
 
                 /// <summary>
-                /// <para>The text content to be read.</para>
+                /// <para>The text content to be read aloud.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>No, he thought for a moment, I cannot say this to the king, that would be lying.</para>
+                /// <para>No, he thought for a moment. I cannot say this to the king. That would be a lie</para>
                 /// </summary>
                 [NameInMap("Text")]
                 [Validation(Required=false)]
@@ -74,12 +74,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the operation is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

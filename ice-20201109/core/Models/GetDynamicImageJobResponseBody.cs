@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetDynamicImageJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the snapshot job.</para>
+        /// <para>The dynamic image task information.</para>
         /// </summary>
         [NameInMap("DynamicImageJob")]
         [Validation(Required=false)]
         public GetDynamicImageJobResponseBodyDynamicImageJob DynamicImageJob { get; set; }
         public class GetDynamicImageJobResponseBodyDynamicImageJob : TeaModel {
             /// <summary>
-            /// <para>Error codes</para>
+            /// <para>The error code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ResourceNotFound</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The creation time. The time is in the ISO 8601 format and UTC, ending with Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:17:54Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was complete.</para>
+            /// <para>The time when the task was completed. The time is in the ISO 8601 format and UTC, ending with Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:30:54Z</para>
@@ -47,21 +47,20 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The input of the job.</para>
+            /// <para>The input of the task.</para>
             /// </summary>
             [NameInMap("Input")]
             [Validation(Required=false)]
             public GetDynamicImageJobResponseBodyDynamicImageJobInput Input { get; set; }
             public class GetDynamicImageJobResponseBodyDynamicImageJobInput : TeaModel {
                 /// <summary>
-                /// <para>The input file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats:</para>
-                /// <ol>
-                /// <item><description><para>OSS://bucket/object</para>
-                /// </description></item>
-                /// <item><description><para>http(s)://bucket.oss-[RegionId].aliyuncs.com/object</para>
-                /// </description></item>
-                /// </ol>
-                /// <para>In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS.</para>
+                /// <para>The input media. If Type is set to OSS, enter the URL of the OSS object. If Type is set to Media, enter the ID of the media asset.
+                /// The URL of the OSS object must be in one of the following formats:</para>
+                /// <list type="bullet">
+                /// <item><description>oss://bucket/object</description></item>
+                /// <item><description>http(s)://bucket.oss-[RegionId].aliyuncs.com/object</description></item>
+                /// </list>
+                /// <para>In the formats, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss://test-bucket/sample-input.mp4</para>
@@ -71,14 +70,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>The three key elements of OSS.</para>
+                /// <para>The OSS triplet.</para>
                 /// </summary>
                 [NameInMap("OssFile")]
                 [Validation(Required=false)]
                 public GetDynamicImageJobResponseBodyDynamicImageJobInputOssFile OssFile { get; set; }
                 public class GetDynamicImageJobResponseBodyDynamicImageJobInputOssFile : TeaModel {
                     /// <summary>
-                    /// <para>The OSS bucket.</para>
+                    /// <para>OSS Bucket</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test-bucket</para>
@@ -88,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Bucket { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS location.</para>
+                    /// <para>OSS Location</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oss-cn-shanghai</para>
@@ -98,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Location { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS object.</para>
+                    /// <para>OSS Object</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>sample-input.mp4</para>
@@ -110,13 +109,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The type of the input file. Valid values:</para>
-                /// <ol>
-                /// <item><description><para>OSS: an Object Storage Service (OSS) object.</para>
-                /// </description></item>
-                /// <item><description><para>Media: a media asset.</para>
-                /// </description></item>
-                /// </ol>
+                /// <para>The input type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>OSS: the URL of an OSS object.</description></item>
+                /// <item><description>Media: the ID of a media asset.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OSS</para>
@@ -128,7 +125,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The job ID.</para>
+            /// <para>The ID of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>d80e4e4044975745c14b</b></b></para>
@@ -138,7 +135,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The error message that is returned.</para>
+            /// <para>The error message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The specified resource for &quot;CustomTemplate&quot; could not be found.</para>
@@ -148,7 +145,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was last modified.</para>
+            /// <para>The last modification time. The time is in the ISO 8601 format and UTC, ending with Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:30:54Z</para>
@@ -158,7 +155,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the job.</para>
+            /// <para>The name of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SampleJob</para>
@@ -168,20 +165,20 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The output of the job.</para>
+            /// <para>The output of the task.</para>
             /// </summary>
             [NameInMap("Output")]
             [Validation(Required=false)]
             public GetDynamicImageJobResponseBodyDynamicImageJobOutput Output { get; set; }
             public class GetDynamicImageJobResponseBodyDynamicImageJobOutput : TeaModel {
                 /// <summary>
-                /// <para>The input file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats:</para>
-                /// <ol>
-                /// <item><description><para>OSS://bucket/object</para>
-                /// </description></item>
-                /// <item><description><para>http(s)://bucket.oss-[RegionId].aliyuncs.com/object In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS.</para>
-                /// </description></item>
-                /// </ol>
+                /// <para>The output media. If Type is set to OSS, enter the URL of the OSS object. If Type is set to Media, enter the ID of the media asset.
+                /// The URL of the OSS object must be in one of the following formats:</para>
+                /// <list type="bullet">
+                /// <item><description>oss://bucket/object</description></item>
+                /// <item><description>http(s)://bucket.oss-[RegionId].aliyuncs.com/object</description></item>
+                /// </list>
+                /// <para>In the formats, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>d80e4e4044975745c14b</b></b></para>
@@ -191,14 +188,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>The three key elements of OSS.</para>
+                /// <para>The OSS triplet.</para>
                 /// </summary>
                 [NameInMap("OssFile")]
                 [Validation(Required=false)]
                 public GetDynamicImageJobResponseBodyDynamicImageJobOutputOssFile OssFile { get; set; }
                 public class GetDynamicImageJobResponseBodyDynamicImageJobOutputOssFile : TeaModel {
                     /// <summary>
-                    /// <para>The OSS bucket.</para>
+                    /// <para>OSS Bucket</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>sample-bucket</para>
@@ -208,7 +205,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Bucket { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS location.</para>
+                    /// <para>OSS Location</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oss-cn-shanghai</para>
@@ -218,7 +215,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Location { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS object.</para>
+                    /// <para>OSS Object</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>path/to/object</para>
@@ -230,7 +227,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The type of the input file. Valid values: OSS: an OSS object. Media: a media asset.</para>
+                /// <para>The output type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>OSS: the URL of an OSS object.</description></item>
+                /// <item><description>Media: the ID of a media asset.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Media</para>
@@ -242,7 +243,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The URL of the output animated image.</para>
+            /// <para>The URL of the output dynamic image.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://test-bucket.oss-cn-shanghai.aliyuncs.com/output.gif">http://test-bucket.oss-cn-shanghai.aliyuncs.com/output.gif</a></para>
@@ -252,7 +253,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string OutputUrl { get; set; }
 
             /// <summary>
-            /// <para>The ID of the MPS queue to which the job was submitted.</para>
+            /// <para>The ID of the pipeline.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>d80e4e4044975745c14b</b></b></para>
@@ -262,16 +263,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The state of the job.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>Init: The job is submitted.</para>
-            /// </description></item>
-            /// <item><description><para>Success: The job is successful.</para>
-            /// </description></item>
-            /// <item><description><para>Fail: The job failed.</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The status of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Success</para>
@@ -281,7 +273,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was submitted.</para>
+            /// <para>The time when the task was submitted. The time is in the ISO 8601 format and UTC, ending with Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:17:54Z</para>
@@ -291,7 +283,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string SubmitTime { get; set; }
 
             /// <summary>
-            /// <para>The animation template configuration.</para>
+            /// <para>The dynamic image template configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;Format&quot;:&quot;gif&quot;,&quot;Fps&quot;:5,&quot;Height&quot;:1080,&quot;Width&quot;:1920}</para>
@@ -301,7 +293,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateConfig { get; set; }
 
             /// <summary>
-            /// <para>The template ID.</para>
+            /// <para>The ID of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>d80e4e4044975745c14b</b></b></para>
@@ -311,16 +303,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The request trigger source.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>Console</para>
-            /// </description></item>
-            /// <item><description><para>Workflow</para>
-            /// </description></item>
-            /// <item><description><para>API</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The trigger source of the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>API</para>
@@ -330,7 +313,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TriggerSource { get; set; }
 
             /// <summary>
-            /// <para>The user-defined data.</para>
+            /// <para>The custom user data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;sampleParam&quot;: &quot;sampleValue&quot;}</para>
@@ -342,7 +325,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>36-3C1E-4417-BDB2-1E034F</b></b></b></para>

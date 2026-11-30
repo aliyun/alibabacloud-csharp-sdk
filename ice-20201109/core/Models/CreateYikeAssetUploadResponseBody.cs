@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateYikeAssetUploadResponseBody : TeaModel {
         /// <summary>
-        /// <para>The OSS URL of the file (without authentication).</para>
+        /// <para>The OSS URL of the file without authentication.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://outin-***.oss-cn-shanghai.aliyuncs.com/stream/48555e8b-181dd5a8c07/48555e8b-181dd5a8c07.mp4">http://outin-***.oss-cn-shanghai.aliyuncs.com/stream/48555e8b-181dd5a8c07/48555e8b-181dd5a8c07.mp4</a></para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The upload address.</para>
+        /// <para>The upload URL.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJTZWN1cml0a2VuIjoiQ0FJU3p3TjF****</para>

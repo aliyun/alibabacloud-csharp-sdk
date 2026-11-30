@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetLiveRecordTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the recording job. You can specify the JobId parameter to retrieve the snapshot of the template used by the job.</para>
+        /// <para>The recording task ID. Specify this parameter to retrieve the template snapshot used by the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ab0e3e76-1e9d-11ed-ba64-0c42a1b73d66</para>

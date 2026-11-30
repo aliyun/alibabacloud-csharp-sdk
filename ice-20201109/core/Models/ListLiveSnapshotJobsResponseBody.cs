@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<ListLiveSnapshotJobsResponseBodyJobList> JobList { get; set; }
         public class ListLiveSnapshotJobsResponseBodyJobList : TeaModel {
             /// <summary>
-            /// <para>The creation time of the job.</para>
+            /// <para>The creation time. The time is displayed in UTC and follows the ISO 8601 standard.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-20T02:48:58Z</para>
@@ -40,21 +40,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The job name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Screenshot task1</para>
+            /// <para>Snapshot job 1</para>
             /// </summary>
             [NameInMap("JobName")]
             [Validation(Required=false)]
             public string JobName { get; set; }
 
             /// <summary>
-            /// <para>Details of the snapshot output.</para>
+            /// <para>The output information.</para>
             /// </summary>
             [NameInMap("SnapshotOutput")]
             [Validation(Required=false)]
             public ListLiveSnapshotJobsResponseBodyJobListSnapshotOutput SnapshotOutput { get; set; }
             public class ListLiveSnapshotJobsResponseBodyJobListSnapshotOutput : TeaModel {
                 /// <summary>
-                /// <para>The name of the OSS Bucket.</para>
+                /// <para>The output bucket. If the storage type is OSS, the OSS bucket name is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>testbucket</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Bucket { get; set; }
 
                 /// <summary>
-                /// <para>The domain name of the OSS endpoint.</para>
+                /// <para>The output endpoint. If the storage type is OSS, the OSS domain name is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss-cn-shanghai.aliyuncs.com</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Endpoint { get; set; }
 
                 /// <summary>
-                /// <para>The storage type. Only Object Storage Service (OSS) is supported.</para>
+                /// <para>The storage type. Only OSS is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateName { get; set; }
 
             /// <summary>
-            /// <para>The interval between snapshots, in seconds.</para>
+            /// <para>The snapshot interval. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of jobs to return per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The sort order for the job list. For example, &quot;desc&quot; indicates descending order.</para>
+        /// <para>The sort order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The total number of jobs found.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

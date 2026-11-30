@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateRecognitionEntityRequest : TeaModel {
         /// <summary>
-        /// <para>The type of recognition algorithm. Valid values:</para>
+        /// <para>The recognition type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>landmark</para>
+        /// <item><description><para>landmark: custom landmark</para>
         /// </description></item>
-        /// <item><description><para>object</para>
+        /// <item><description><para>object: custom object</para>
         /// </description></item>
-        /// <item><description><para>logo</para>
+        /// <item><description><para>logo: custom logo</para>
         /// </description></item>
-        /// <item><description><para>face</para>
+        /// <item><description><para>face: custom face</para>
         /// </description></item>
-        /// <item><description><para>label</para>
+        /// <item><description><para>label: custom label</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -33,28 +33,28 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>The extra information about the custom entity, provided as a JSON string. Max length: 256 bytes.</para>
+        /// <para>The additional information about the custom recognition entity. The value is a JSON string and can be up to 256 bytes in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;description&quot;: &quot;Book classification&quot;}</para>
+        /// <para>{&quot;description&quot;: &quot;book classification&quot;}</para>
         /// </summary>
         [NameInMap("EntityInfo")]
         [Validation(Required=false)]
         public string EntityInfo { get; set; }
 
         /// <summary>
-        /// <para>The name of the custom entity. Max length: 64 bytes.</para>
+        /// <para>The name of the custom recognition entity. The name can be up to 64 bytes in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Custom library entity name</para>
+        /// <para>RecognitionEntity name</para>
         /// </summary>
         [NameInMap("EntityName")]
         [Validation(Required=false)]
         public string EntityName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the recognition library.</para>
+        /// <para>The ID of the recognition library. You can call the <a href="https://help.aliyun.com/document_detail/2926699.html">ListRecognitionLibs</a> operation to obtain the ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

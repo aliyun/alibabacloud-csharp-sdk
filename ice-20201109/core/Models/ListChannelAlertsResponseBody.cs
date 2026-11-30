@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListChannelAlertsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The page number. Default value: 1.</para>
+        /// <para>The current page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The alerts.</para>
+        /// <para>The list of program alerts.</para>
         /// </summary>
         [NameInMap("ProgramAlerts")]
         [Validation(Required=false)]
@@ -47,19 +47,22 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Arn { get; set; }
 
             /// <summary>
-            /// <para>The alert type.</para>
+            /// <para>The category. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>Scheduling Error: An error occurred while building the schedule.</description></item>
+            /// <item><description>PlayBack Warning: An exception occurred when pulling the address while adding a source.</description></item>
+            /// <item><description>info: Information.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>Scheduling Error: An error occurred when building the schedule.
-            /// PlayBack Warning: Address pull exception when adding source.
-            /// info: Information.</para>
+            /// <para>Scheduling Error</para>
             /// </summary>
             [NameInMap("Category")]
             [Validation(Required=false)]
             public string Category { get; set; }
 
             /// <summary>
-            /// <para>The number of alerts.</para>
+            /// <para>The total number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -69,7 +72,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The time when the alert was last modified in UTC.</para>
+            /// <para>The modification time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-07-16T10:03Z</para>
@@ -91,7 +94,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para><b>Request ID</b></para>
+        /// <para><b>The request ID.</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx-xxxx-xxxxx-xxxx</para>
@@ -101,7 +104,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of alerts returned.</para>
+        /// <para>The number of alerts.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>

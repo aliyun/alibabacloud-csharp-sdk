@@ -9,6 +9,9 @@ using Tea;
 namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class AddFavoritePublicMediaResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The list of media asset IDs that were not successfully added to the favorites.</para>
+        /// </summary>
         [NameInMap("IgnoredList")]
         [Validation(Required=false)]
         public List<string> IgnoredList { get; set; }

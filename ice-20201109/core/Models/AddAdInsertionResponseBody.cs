@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public AddAdInsertionResponseBodyConfig Config { get; set; }
         public class AddAdInsertionResponseBodyConfig : TeaModel {
             /// <summary>
-            /// <para>Indicates whether ad marker passthrough is enabled.</para>
+            /// <para>Indicates whether ad markers are passed through.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ON</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AdMarkerPassthrough { get; set; }
 
             /// <summary>
-            /// <para>The request URL of ADS.</para>
+            /// <para>The URL of the ad decision server.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://ads.com/ad1?param1=%5Bpalyer_params.p1%5D">http://ads.com/ad1?param1=[palyer_params.p1]</a></para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AdsUrl { get; set; }
 
             /// <summary>
-            /// <para>The CDN configurations.</para>
+            /// <para>The CDN configuration.</para>
             /// </summary>
             [NameInMap("CdnConfig")]
             [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string AdSegmentUrlPrefix { get; set; }
 
                 /// <summary>
-                /// <para>The CDN prefix for content segments.</para>
+                /// <para>The CDN prefix for video content segments.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://cdn.com/">http://cdn.com/</a></para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The player parameter variables and aliases.</para>
+            /// <para>The dynamic configuration aliases.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{ &quot;player_params.p1&quot;: { &quot;1&quot;: &quot;abc&quot; } }</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ConfigAliases { get; set; }
 
             /// <summary>
-            /// <para>The URL prefix for the source content.</para>
+            /// <para>The prefix of the content URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://source.com/">https://source.com/</a></para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ContentUrlPrefix { get; set; }
 
             /// <summary>
-            /// <para>The time when the configuration was created.</para>
+            /// <para>The time when the configuration was created. The time follows the ISO 8601 standard and is in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-13T08:26:09Z</para>
@@ -106,21 +106,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string LastModified { get; set; }
 
             /// <summary>
-            /// <para>The playback endpoint configuration.</para>
+            /// <para>The manifest endpoint configuration.</para>
             /// </summary>
             [NameInMap("ManifestEndpointConfig")]
             [Validation(Required=false)]
             public AddAdInsertionResponseBodyConfigManifestEndpointConfig ManifestEndpointConfig { get; set; }
             public class AddAdInsertionResponseBodyConfigManifestEndpointConfig : TeaModel {
                 /// <summary>
-                /// <para>DASH manifest playback endpoint prefix</para>
+                /// <para>The DASH manifest endpoint prefix.</para>
                 /// </summary>
                 [NameInMap("DashPrefix")]
                 [Validation(Required=false)]
                 public string DashPrefix { get; set; }
 
                 /// <summary>
-                /// <para>The prefix of the playback endpoint for HLS manifests.</para>
+                /// <para>The HLS manifest endpoint prefix.</para>
                 /// </summary>
                 [NameInMap("HlsPrefix")]
                 [Validation(Required=false)]
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>3B-0E1A-586A-AC29-742247</b></b></b></para>

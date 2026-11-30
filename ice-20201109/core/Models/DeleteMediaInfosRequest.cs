@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DeleteMediaInfosRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to delete the physical file of the media asset.</para>
-        /// <para>If the media asset is stored in your own OSS bucket, you must authorize the service role AliyunICEDefaultRole in advance. For more information&lt;props=&quot;china&quot;&gt;, see <a href="https://help.aliyun.com/zh/ims/user-guide/record?spm=a2c4g.11186623.0.i8#0737d9c437bmn">Authorize IMS to delete recording files in OSS</a>.</para>
+        /// <para>Specifies whether to delete the physical files of the media assets. If the storage address of a media asset is a user-owned OSS bucket, you must authorize the AliyunICEDefaultRole service role in advance&lt;props=&quot;china&quot;&gt;. For more information, see <a href="https://www.alibabacloud.com/help/en/ims/user-guide/record#0737d9c437bmn">Delete recorded files (OSS authorization management)</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -21,28 +20,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public bool? DeletePhysicalFiles { get; set; }
 
         /// <summary>
-        /// <para>The URL of the media asset that you want to delete. The file corresponding to the URL must be registered with IMS. Separate multiple URLs with commas (,). The following two formats are supported:</para>
-        /// <ol>
-        /// <item><description><para>http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4?</para>
-        /// </description></item>
-        /// <item><description><para>OSS://example-bucket/example.mp4?<br>
-        /// In this format, it is considered by default that the region of the OSS bucket in which the media asset resides is the same as the region in which IMS is activated.</para>
-        /// </description></item>
-        /// </ol>
+        /// <para>The URLs of the media assets to be deleted in the corresponding system. The files corresponding to the URLs must be registered in IMS first. Separate multiple URLs with commas (,). Two formats are supported: 1. http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4? 2. OSS://example-bucket/example.mp4? In the second format, the default OSS region is the same as the service registration area.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4? or oss://example-bucket/example.mp4?</para>
+        /// <para>http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4?</para>
         /// </summary>
         [NameInMap("InputURLs")]
         [Validation(Required=false)]
         public string InputURLs { get; set; }
 
         /// <summary>
-        /// <para>The ID of the media asset that you want to delete from Intelligent Media Services (IMS).</para>
-        /// <list type="bullet">
-        /// <item><description>Separate multiple IDs with commas (,).</description></item>
-        /// </list>
-        /// <para>If you leave MediaIds empty, you must specify InputURLs.</para>
+        /// <para>The IMS media asset IDs. Separate multiple IDs with commas (,). If the MediaIds parameter is empty, the InputURLs parameter must not be empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>20b48fb04483915d4f2cd8ac</b></b>,<b><b>15d4a4b0448391508f2cb486</b></b></para>

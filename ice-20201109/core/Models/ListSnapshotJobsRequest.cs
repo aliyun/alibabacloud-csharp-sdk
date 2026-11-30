@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListSnapshotJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range during which the jobs to be queried were created.</para>
+        /// <para>The end time for filtering jobs by creation time. The time is in ISO 8601 format and uses UTC (ending with Z).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-07-14T00:00:00Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results.</para>
+        /// <para>The mark for the next page during continuous paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>20b48fb04483915d4f2cd8ac</b></b></para>
@@ -40,20 +40,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string NextPageToken { get; set; }
 
         /// <summary>
-        /// <para>The order that you use to sort the query results.</para>
+        /// <para>The sort order. Valid values:</para>
         /// <ol>
-        /// <item><description><para>CreateTimeDesc</para>
-        /// </description></item>
-        /// <item><description><para>CreateTimeAsc</para>
-        /// </description></item>
+        /// <item><description>CreateTimeAsc</description></item>
+        /// <item><description>CreateTimeDesc</description></item>
         /// </ol>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>CreateTimeDesc: sorts the jobs by creation time in descending order</para>
-        /// </description></item>
-        /// <item><description><para>CreateTimeAsc: sorts the jobs by creation time in ascending order.</para>
-        /// </description></item>
-        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>CreateTimeDesc</para>
@@ -63,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 20. Maximum value: 100.</para>
+        /// <para>The number of entries to return on each page. Default value: 20. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -73,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range during which the jobs to be queried were created.</para>
+        /// <para>The start time for filtering jobs by creation time. The time is in ISO 8601 format and uses UTC (ending with Z).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-07-12T00:00:00Z</para>
@@ -83,16 +74,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string StartOfCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The state of the job.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>Init: The job is submitted.</para>
-        /// </description></item>
-        /// <item><description><para>Success: The job is successful.</para>
-        /// </description></item>
-        /// <item><description><para>Fail: The job failed.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The job status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>

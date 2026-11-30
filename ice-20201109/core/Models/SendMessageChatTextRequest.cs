@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SendMessageChatTextRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the AI agent.</para>
+        /// <para>The agent ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,11 +21,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AIAgentId { get; set; }
 
         /// <summary>
-        /// <para>The mode of message sending. Valid values:</para>
+        /// <para>The sending mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>online</para>
+        /// <item><description><para>online: online message</para>
         /// </description></item>
-        /// <item><description><para>offline</para>
+        /// <item><description><para>offline: offline message</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: offline.</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to archive chat records. Default value: true.</para>
+        /// <para>Specifies whether to archive the chat history. Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public bool? NeedArchiving { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who receives the message. The ID can be up to 64 bytes in length and can contain letters and digits.</para>
+        /// <para>The ID of the user who receives the message. The ID can contain uppercase and lowercase letters and digits and must not exceed 64 bytes in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ReceiverId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the session.</para>
+        /// <para>The session ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -70,22 +70,22 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SessionId { get; set; }
 
         /// <summary>
-        /// <para>The content of the message.</para>
+        /// <para>The text content to send.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Hello.</para>
+        /// <para>hello</para>
         /// </summary>
         [NameInMap("Text")]
         [Validation(Required=false)]
         public string Text { get; set; }
 
         /// <summary>
-        /// <para>The type of the message. Valid values:</para>
+        /// <para>The type of the message to send. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>announcement: notification.</para>
+        /// <item><description><para>announcement: proactive notification text</para>
         /// </description></item>
-        /// <item><description><para>custom: custom message.</para>
+        /// <item><description><para>custom: custom message</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>

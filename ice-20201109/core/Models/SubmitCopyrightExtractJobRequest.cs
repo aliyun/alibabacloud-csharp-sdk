@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitCopyrightExtractJobRequest : TeaModel {
         /// <summary>
-        /// <para>The video file for watermark extraction.</para>
+        /// <para>The video file from which the watermark is to be extracted.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The region of the Object Storage Service (OSS) file or media asset must match the region of the current Intelligent Media Service (IMS) instance.</description></item>
+        /// <item><description>The region of the OSS file or media asset must be the same as the region of the current IMS instance.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>
@@ -23,11 +23,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitCopyrightExtractJobRequestInput Input { get; set; }
         public class SubmitCopyrightExtractJobRequestInput : TeaModel {
             /// <summary>
-            /// <para>Specifies the URL of an Object Storage Service (OSS) object or the ID of a media asset.
-            /// OSS URLs can be in the following formats:</para>
-            /// <para>1\. oss\://bucket/object</para>
-            /// <para>2\. http(s)://bucket.oss-[regionId].aliyuncs.com/object</para>
-            /// <para>In these formats, <c>bucket</c> is the name of a bucket in the same region as your IMS instance, and <c>object</c> is the file path.</para>
+            /// <para>The information about the input file. Both OSS URLs and media asset IDs are supported.
+            /// The OSS URL must be in one of the following formats:</para>
+            /// <ol>
+            /// <item><description><para>oss://bucket/object</para>
+            /// </description></item>
+            /// <item><description><para>http(s)://bucket.oss-[regionId].aliyuncs.com/object</para>
+            /// </description></item>
+            /// </ol>
+            /// <para>where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -39,12 +43,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
             /// <summary>
             /// <para>The type of the input file. Valid values:</para>
-            /// <ol>
-            /// <item><description><para>OSS: The URL of a file in Object Storage Service (OSS).</para>
-            /// </description></item>
-            /// <item><description><para>Media: The ID of a media asset.</para>
-            /// </description></item>
-            /// </ol>
+            /// <list type="bullet">
+            /// <item><description>OSS: the URL of an OSS file.</description></item>
+            /// <item><description>Media: the ID of a media asset.</description></item>
+            /// </list>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -57,14 +59,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The watermark job parameters, specified as a JSON string.</para>
+        /// <para>The watermark job parameters in JSON string format. The following parameters are supported:</para>
         /// <list type="bullet">
-        /// <item><description><para>algoType: The algorithm type. Default value: v1. The extraction algorithm type must match the algorithm type used for embedding the watermark.</para>
+        /// <item><description><para>algoType: the algorithm type. Default value: v1. The extraction algorithm type must be the same as the algorithm type used for embedding.</para>
         /// <list type="bullet">
-        /// <item><description><para>v1: The copyright extraction algorithm for long-form videos.</para>
-        /// </description></item>
-        /// <item><description><para>v2: The copyright extraction algorithm for short-form videos.</para>
-        /// </description></item>
+        /// <item><description>v1: the copyright extraction API operation for long videos.</description></item>
+        /// <item><description>v2: the copyright extraction API operation for short videos.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Params { get; set; }
 
         /// <summary>
-        /// <para>The user-defined data. The maximum length is 1,024 bytes.</para>
+        /// <para>The custom user data. The maximum length is 1,024 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123</para>

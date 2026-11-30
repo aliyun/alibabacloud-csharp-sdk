@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DeleteMediaInfosResponseBody : TeaModel {
         /// <summary>
-        /// <para>The IDs or URLs of media assets that cannot be deleted. Generally, media assets cannot be deleted if you do not have the required permissions.</para>
+        /// <para>The list of media asset IDs or URLs (exactly as entered) that cannot be deleted. This is generally caused by a lack of permissions.</para>
         /// </summary>
         [NameInMap("ForbiddenList")]
         [Validation(Required=false)]
         public List<string> ForbiddenList { get; set; }
 
         /// <summary>
-        /// <para>The IDs or URLs of ignored media assets. An error occurred while obtaining such media assets.</para>
+        /// <para>The list of IDs or input URLs (exactly as entered) that encountered errors.</para>
         /// </summary>
         [NameInMap("IgnoredList")]
         [Validation(Required=false)]

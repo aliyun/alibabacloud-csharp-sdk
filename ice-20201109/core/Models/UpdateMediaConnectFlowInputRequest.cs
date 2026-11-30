@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Cidrs { get; set; }
 
         /// <summary>
-        /// <para>The flow ID.</para>
+        /// <para>The instance ID of the flow.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FlowId { get; set; }
 
         /// <summary>
-        /// <para>The source URL. You can modify this parameter only when the source type is RTMP-PULL or SRT-Listener.</para>
+        /// <para>The input URL. You can modify this parameter when the input type is RTMP-PULL or SRT-Listener.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rtmp://pull.test.alivecdn.com/live/alitest</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputFromUrl { get; set; }
 
         /// <summary>
-        /// <para>Input name. This parameter is required only when primary/standby input is enabled for the instance.</para>
+        /// <para>The input name. This parameter is required only when primary and secondary inputs are enabled for the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>input1</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputName { get; set; }
 
         /// <summary>
-        /// <para>The maximum bitrate. Unit: bit/s.</para>
+        /// <para>The input bitrate.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2000000</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxBitrate { get; set; }
 
         /// <summary>
-        /// <para>The latency for the SRT stream. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.</para>
+        /// <para>The SRT latency. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? SrtLatency { get; set; }
 
         /// <summary>
-        /// <para>The SRT key. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.</para>
+        /// <para>The SRT encryption passphrase. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FICUBPX4Q77DYHRF</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SrtPassphrase { get; set; }
 
         /// <summary>
-        /// <para>The encryption key length. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.</para>
+        /// <para>The SRT encryption key length. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>32</para>

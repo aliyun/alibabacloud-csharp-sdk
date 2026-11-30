@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitVideoTranslationJobRequest : TeaModel {
         /// <summary>
-        /// <para>A client-generated token that ensures the idempotence of the request.</para>
+        /// <para>Ensures the idempotence of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Test ClientToken</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The job description.</para>
+        /// <para>The task description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test description</para>
+        /// <para>Test Description</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Configuration parameters for the video translation job, specified as a JSON string.</para>
+        /// <para>The configuration parameters for the video translation task. Must be in JSON format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;SourceLanguage&quot;:&quot;zh&quot;,&quot;TargetLanguage&quot;:&quot;en&quot;,&quot;DetextArea&quot;:&quot;Auto&quot;}</para>
@@ -40,12 +40,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EditingConfig { get; set; }
 
         /// <summary>
-        /// <para>The input parameters for the video translation job.</para>
+        /// <para>The input parameters for the video translation task.</para>
         /// <list type="bullet">
-        /// <item><description><para>The input can be a video or a subtitle file.</para>
-        /// </description></item>
-        /// <item><description><para>The value must be a JSON string.</para>
-        /// </description></item>
+        /// <item><description>Supports videos and subtitle files as input.</description></item>
+        /// <item><description>Must be in JSON format.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputConfig { get; set; }
 
         /// <summary>
-        /// <para>Output parameters for the video translation job. The output can be a video or a subtitle file.</para>
+        /// <para>The output parameters for the video translation task. Supports video and subtitle file types as output.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;MediaURL&quot;: &quot;<a href="https://your-bucket.oss-cn-shanghai.aliyuncs.com/your-object.mp4%22%7D">https://your-bucket.oss-cn-shanghai.aliyuncs.com/your-object.mp4&quot;}</a></para>
@@ -70,7 +68,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Signature { get; set; }
 
         /// <summary>
-        /// <para>The system automatically populates this parameter. You do not need to set it.</para>
+        /// <para>Automatically populated. You do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Auto-complete, no need to write</para>
@@ -84,7 +82,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SignatureNonce { get; set; }
 
         /// <summary>
-        /// <para>The system automatically populates this parameter. You do not need to set it.</para>
+        /// <para>Automatically populated. You do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Auto-complete, no need to write</para>
@@ -98,19 +96,19 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SignatureVersion { get; set; }
 
         /// <summary>
-        /// <para>The job title.</para>
+        /// <para>The task title.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test title</para>
+        /// <para>Test Title</para>
         /// </summary>
         [NameInMap("Title")]
         [Validation(Required=false)]
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>User data for the job, provided as a JSON string. The string can be up to 512 bytes long.</para>
+        /// <para>The custom information in JSON format. The maximum length is 512 bytes.</para>
         /// <list type="bullet">
-        /// <item><description>Use this parameter to <a href="https://help.aliyun.com/document_detail/451631.html">configure a custom callback URL</a>.</description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/451631.html">Supports custom callback URL configuration</a></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

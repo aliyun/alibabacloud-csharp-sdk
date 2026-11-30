@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QueryDNAJobListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried media fingerprint analysis jobs.</para>
+        /// <para>The DNA job information.</para>
         /// </summary>
         [NameInMap("JobList")]
         [Validation(Required=false)]
         public List<QueryDNAJobListResponseBodyJobList> JobList { get; set; }
         public class QueryDNAJobListResponseBodyJobList : TeaModel {
             /// <summary>
-            /// <para>The response code.</para>
+            /// <para>The error code returned for the job execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;InvalidParameter.ResourceNotFound&quot;</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The configurations of the media fingerprint analysis job.</para>
+            /// <para>The DNA configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;SaveType&quot;: &quot;save&quot;,&quot;MediaType&quot;&quot;:&quot;video&quot;}</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The time when the job was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-12-28T03:21:37Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the media fingerprint library.</para>
+            /// <para>The ID of the DNA library.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2288c6ca184c0e47098a5b665e2a12****</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string DBId { get; set; }
 
             /// <summary>
-            /// <para>The URL of the media fingerprint analysis result.</para>
+            /// <para>The URL of the DNA result.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://test_bucket.oss-cn-shanghai.aliyuncs.com/fingerprint/video/search_result/5/5.txt">http://test_bucket.oss-cn-shanghai.aliyuncs.com/fingerprint/video/search_result/5/5.txt</a></para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string DNAResult { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was complete.</para>
+            /// <para>The time when the job was completed. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-12-28T03:21:44Z</para>
@@ -87,17 +87,20 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The details of the input file.</para>
+            /// <para>The input file.</para>
             /// </summary>
             [NameInMap("Input")]
             [Validation(Required=false)]
             public QueryDNAJobListResponseBodyJobListInput Input { get; set; }
             public class QueryDNAJobListResponseBodyJobListInput : TeaModel {
                 /// <summary>
-                /// <para>The input file. The file can be an OSS object or a media asset. The path of an OSS object can be in one of the following formats:</para>
-                /// <para>1\. oss\://bucket/object</para>
-                /// <para>2\. http(s)://bucket.oss-[regionId].aliyuncs.com/object</para>
-                /// <para>In the preceding paths, bucket indicates an OSS bucket that resides in the same region as the current project, and object indicates the path of the object in the bucket.</para>
+                /// <para>The information about the input file. Both OSS URLs and media asset IDs are supported.
+                /// An OSS URL must be in one of the following formats:</para>
+                /// <list type="bullet">
+                /// <item><description>oss://bucket/object</description></item>
+                /// <item><description>http(s)://bucket.oss-[regionId].aliyuncs.com/object</description></item>
+                /// </list>
+                /// <para>In the formats, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1b1b9cd148034739af413150fded****</para>
@@ -108,12 +111,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
                 /// <summary>
                 /// <para>The type of the input file. Valid values:</para>
-                /// <ol>
-                /// <item><description><para>OSS: Object Storage Service (OSS) object.</para>
-                /// </description></item>
-                /// <item><description><para>Media: media asset.</para>
-                /// </description></item>
-                /// </ol>
+                /// <list type="bullet">
+                /// <item><description>OSS: the URL of an OSS object.</description></item>
+                /// <item><description>Media: the ID of a media asset.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Media</para>
@@ -125,17 +126,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The returned message.</para>
+            /// <para>The error message returned for the job execution.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>&quot;The resource operated \&quot;a887d0b***d805ef6f7f6786302\&quot; cannot be found&quot;</para>
+            /// <para>&quot;The resource operated &quot;a887d0b***d805ef6f7f6786302&quot; cannot be found&quot;</para>
             /// </summary>
             [NameInMap("Message")]
             [Validation(Required=false)]
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The primary key of the video. You must make sure that each primary key is unique.</para>
+            /// <para>The unique primary key of the video. You must ensure the uniqueness of the primary key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3ca84a39a9024f19853b21be9cf9****</para>
@@ -145,16 +146,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PrimaryKey { get; set; }
 
             /// <summary>
-            /// <para>The job state. Valid values:</para>
+            /// <para>The status of the job. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Queuing</b>: The job is waiting in the queue.</para>
-            /// </description></item>
-            /// <item><description><para><b>Analysing</b>: The job is in progress.</para>
-            /// </description></item>
-            /// <item><description><para><b>Success</b>: The job is successful.</para>
-            /// </description></item>
-            /// <item><description><para><b>Fail</b>: The job failed.</para>
-            /// </description></item>
+            /// <item><description><b>Queuing</b>: The job is queued.</description></item>
+            /// <item><description><b>Analysing</b>: The job is being analyzed.</description></item>
+            /// <item><description><b>Success</b>: The job succeeded.</description></item>
+            /// <item><description><b>Fail</b>: The job failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -165,7 +162,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The user-defined data.</para>
+            /// <para>The custom user data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testdna</para>

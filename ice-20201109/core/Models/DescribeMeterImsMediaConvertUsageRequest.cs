@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DescribeMeterImsMediaConvertUsageRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range to query. The value is a 10-digit timestamp. The maximum query range is 31 days. The duration between StartTs and EndTs cannot exceed 31 days.</para>
+        /// <para>The end timestamp, which is a 10-digit UNIX timestamp. The maximum query interval is 31 days, which means the interval between this parameter and StartTs cannot exceed 31 days.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? EndTs { get; set; }
 
         /// <summary>
-        /// <para>The time granularity of the query. Valid values: 3600 (hour) and 86400 (day).</para>
+        /// <para>The time granularity for the query. Valid values: 3600 (hourly) and 86400 (daily).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? Interval { get; set; }
 
         /// <summary>
-        /// <para>This parameter does not take effect. By default, the usage data of all regions is returned.</para>
+        /// <para>This parameter does not take effect. By default, the usage data for all regions is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. The value is a 10-digit timestamp. You can query data within the last 90 days.</para>
+        /// <para>The start timestamp, which is a 10-digit UNIX timestamp. You can query data from up to 90 days ago.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

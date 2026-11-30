@@ -10,16 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The source from which the template was created.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>AliyunConsole</para>
-        /// </description></item>
-        /// <item><description><para>WebSDK</para>
-        /// </description></item>
-        /// <item><description><para>OpenAPI</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The creation source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OpenAPI</para>
@@ -29,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CreateSource { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. You can use the template ID or title as the keyword to search for templates.</para>
+        /// <para>The search keyword. You can search by template ID and title.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>20b48fb04483915d4f2cd8ac</b></b></para>
@@ -55,14 +46,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The sorting parameter. By default, the query results are sorted by creation time in descending order.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>CreationTime:Asc: sorted by creation time in ascending order.</para>
-        /// </description></item>
-        /// <item><description><para>CreationTime:Desc: sorted by creation time in descending order.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The sort parameter. By default, templates are sorted in descending order of creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CreationTime:Desc</para>
@@ -72,22 +56,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortType { get; set; }
 
         /// <summary>
-        /// <para>The template state.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>UploadFailed: Failed to upload the video.</para>
-        /// </description></item>
-        /// <item><description><para>ProcessFailed: Failed to process the advanced template.</para>
-        /// </description></item>
-        /// <item><description><para>Available: The template is available.</para>
-        /// </description></item>
-        /// <item><description><para>Uploading: The video is being uploaded.</para>
-        /// </description></item>
-        /// <item><description><para>Created: The template is created but not ready for use.</para>
-        /// </description></item>
-        /// <item><description><para>Processing: The advanced template is being processed.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The template status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Available</para>
@@ -97,14 +66,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The template type.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>Timeline</para>
-        /// </description></item>
-        /// <item><description><para>VETemplate</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The templatetype.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Timeline</para>

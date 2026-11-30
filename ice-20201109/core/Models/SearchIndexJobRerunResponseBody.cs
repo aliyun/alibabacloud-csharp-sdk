@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SearchIndexJobRerunResponseBodyData Data { get; set; }
         public class SearchIndexJobRerunResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of media asset IDs that do not exist.</para>
+            /// <para>The list of non-existent media asset IDs.</para>
             /// </summary>
             [NameInMap("MediaIdsNoExist")]
             [Validation(Required=false)]
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Successful.</description></item>
         /// <item><description>false: Failed.</description></item>

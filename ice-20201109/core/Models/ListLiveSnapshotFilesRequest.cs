@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListLiveSnapshotFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The end time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.</para>
         /// <list type="bullet">
-        /// <item><description>The maximum time range that can be specified is one day.</description></item>
+        /// <item><description>The time interval between the end time and the start time cannot exceed one day.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The number of results to return each time. Valid values: 1 to 100. Default value: 10.</para>
+        /// <para>The number of entries to return on each page. Valid values: 1 to 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -45,14 +45,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>The sorting order. Default value: asc.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>asc: sorts the query results by creation time in ascending order.</para>
-        /// </description></item>
-        /// <item><description><para>desc: sorts the query results by creation time in descending order.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The sort order. Default value: asc.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -62,7 +55,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The start time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

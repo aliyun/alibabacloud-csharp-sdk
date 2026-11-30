@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAllPublicMediaTagsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The tags of media assets in the public media library.</para>
+        /// <para>The list of tags in the public material library.</para>
         /// </summary>
         [NameInMap("MediaTagList")]
         [Validation(Required=false)]
@@ -27,34 +27,34 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string MediaTagId { get; set; }
 
             /// <summary>
-            /// <para>The name of the media tag in Chinese.</para>
+            /// <para>The Chinese name of the media tag.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Gif</para>
+            /// <para>动图</para>
             /// </summary>
             [NameInMap("MediaTagNameChinese")]
             [Validation(Required=false)]
             public string MediaTagNameChinese { get; set; }
 
             /// <summary>
-            /// <para>The name of the material tag in English.</para>
+            /// <para>The English name of the media tag.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Animated image</para>
+            /// <para>Gif</para>
             /// </summary>
             [NameInMap("MediaTagNameEnglish")]
             [Validation(Required=false)]
             public string MediaTagNameEnglish { get; set; }
 
             /// <summary>
-            /// <para>The options.</para>
+            /// <para>The list of options.</para>
             /// </summary>
             [NameInMap("Options")]
             [Validation(Required=false)]
             public List<ListAllPublicMediaTagsResponseBodyMediaTagListOptions> Options { get; set; }
             public class ListAllPublicMediaTagsResponseBodyMediaTagListOptions : TeaModel {
                 /// <summary>
-                /// <para>The option name in Chinese.</para>
+                /// <para>The Chinese name of the filter option.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>愤怒</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string OptionChineseName { get; set; }
 
                 /// <summary>
-                /// <para>The option name in English.</para>
+                /// <para>The English name of the filter option.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Angry</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string OptionEnglishName { get; set; }
 
                 /// <summary>
-                /// <para>The option ID.</para>
+                /// <para>The ID of the filter option.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Angry</para>

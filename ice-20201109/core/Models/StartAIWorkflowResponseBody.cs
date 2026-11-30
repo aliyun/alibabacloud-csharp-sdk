@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class StartAIWorkflowResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>11-DB8D-4A9A-875B-275798</b></b></b></para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workflow task.</para>
+        /// <para>The ID of the intelligent workflow task.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b><b>-266c-4bb8-b20c-6faa</b></b></b></b></para>

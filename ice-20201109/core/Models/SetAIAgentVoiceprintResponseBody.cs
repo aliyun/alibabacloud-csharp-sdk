@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the registered voiceprint.</para>
+        /// <para>The voiceprint ID registered by the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vp_1699123456_8527</para>

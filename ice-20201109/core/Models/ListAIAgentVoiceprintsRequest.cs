@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAIAgentVoiceprintsRequest : TeaModel {
         /// <summary>
-        /// <para>The page number to return. Must be 1 or greater.</para>
+        /// <para>The page number. Minimum value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The registration mode for the voiceprint. The default value is <c>Explicit</c>.</para>
+        /// <para>The voiceprint registration mode. Default value: Explicit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Explicit</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RegistrationMode { get; set; }
 
         /// <summary>
-        /// <para>The unique voiceprint ID. If specified, this operation returns the details of a single voiceprint. If omitted, it returns a paginated list of all voiceprints under your account.</para>
+        /// <para>The unique ID for voiceprint recognition. This parameter is optional. If you do not specify this parameter, all voiceprint IDs under the account are listed. If you specify this parameter, only the specified voiceprint ID is displayed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vp_1699123456_8527</para>

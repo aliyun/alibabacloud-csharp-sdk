@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class UpdateRtcRobotInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration for the AI Agent instance.</para>
+        /// <para>The configuration.</para>
         /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]
         public UpdateRtcRobotInstanceRequestConfig Config { get; set; }
         public class UpdateRtcRobotInstanceRequestConfig : TeaModel {
             /// <summary>
-            /// <para>Controls whether voice interrupt is enabled. This change takes effect immediately.</para>
+            /// <para>Specifies whether voice interruption is allowed. This setting takes effect immediately.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -27,17 +27,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EnableVoiceInterrupt { get; set; }
 
             /// <summary>
-            /// <para>The greeting message. The greeting is not updated if it has already been played.</para>
+            /// <para>The greeting. Modifications do not take effect if the greeting has already been played.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Hello</para>
+            /// <para>hello</para>
             /// </summary>
             [NameInMap("Greeting")]
             [Validation(Required=false)]
             public string Greeting { get; set; }
 
             /// <summary>
-            /// <para>The ID of the voice. The new voice takes effect on the AI Agent\&quot;s next utterance.</para>
+            /// <para>The voice ID. The change takes effect for the next sentence spoken by the agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>zhixiaoxia</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The ID of the AI Agent instance to update.</para>
+        /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

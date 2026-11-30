@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitCosyVoiceCustomizedVoiceJobResponseBodyData Data { get; set; }
         public class SubmitCosyVoiceCustomizedVoiceJobResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the voice cloning task.</para>
+            /// <para>The ID of the voice cloning job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bfb786c639894f4d80648792021****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The voice ID.</para>
+            /// <para>The ID of the voice.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Voice-l*****</para>
@@ -49,10 +49,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The request was successful.</description></item>
-        /// <item><description>false: The request failed.</description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

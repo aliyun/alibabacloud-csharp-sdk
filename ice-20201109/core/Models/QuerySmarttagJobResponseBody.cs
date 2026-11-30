@@ -10,15 +10,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QuerySmarttagJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The job status. Valid values:</para>
+        /// <para>The status of the job. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Success</b>: The job was successful.</para>
+        /// <item><description><para><b>Success</b>: The job is processed.</para>
         /// </description></item>
-        /// <item><description><para><b>Fail</b>: The job failed.</para>
+        /// <item><description><para><b>Fail</b>: The job fails to be processed.</para>
         /// </description></item>
-        /// <item><description><para><b>Processing</b>: The job is in progress.</para>
+        /// <item><description><para><b>Processing</b>: The job is being processed.</para>
         /// </description></item>
-        /// <item><description><para><b>Submitted</b>: The job is queued for processing.</para>
+        /// <item><description><para><b>Submitted</b>: The job is submitted and waiting to be processed.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The custom data passed through the MNS callback. For details on the message format, see the callback message format definitions below.</para>
+        /// <para>The information passed through during an MNS callback. For the message format, see the callback message format definition below.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;userId&quot;:&quot;123432412831&quot;}</para>

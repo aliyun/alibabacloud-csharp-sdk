@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitTranscodeJobShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency key that is used to ensure the idempotence of the request.</para>
+        /// <para>The client token that is used to ensure request idempotency.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>12e8864746a0a398</b></b></para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The job input group. A single input creates a transcoding job. Multiple inputs create an audio and video stream merging job.</para>
+        /// <para>The input group of the job. A single input indicates a transcoding job. Multiple inputs indicate an audio and video stream merging job.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ScheduleConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>Custom settings in JSON format. The value can be up to 512 bytes in length. <a href="https://help.aliyun.com/document_detail/451631.html">Custom callback URL configuration</a> is supported.</para>
+        /// <para>The custom settings in JSON format. The maximum length is 512 bytes. <a href="https://help.aliyun.com/document_detail/451631.html">Custom callback URL configuration</a> is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user-data</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of templates per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<ListLiveRecordTemplatesResponseBodyRecordTemplateList> RecordTemplateList { get; set; }
         public class ListLiveRecordTemplatesResponseBodyRecordTemplateList : TeaModel {
             /// <summary>
-            /// <para>The time the template was created.</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time the template was last modified.</para>
+            /// <para>The last modified time.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<ListLiveRecordTemplatesResponseBodyRecordTemplateListRecordFormatList> RecordFormatList { get; set; }
             public class ListLiveRecordTemplatesResponseBodyRecordTemplateListRecordFormatList : TeaModel {
                 /// <summary>
-                /// <para>The duration of the recording cycle, in seconds.</para>
+                /// <para>The cycle recording duration. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>21600</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? CycleDuration { get; set; }
 
                 /// <summary>
-                /// <para>The recording file format.</para>
+                /// <para>The format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>m3u8</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Format { get; set; }
 
                 /// <summary>
-                /// <para>The object prefix for the recording file stored in Object Storage Service (OSS).</para>
+                /// <para>The name of the recording file stored in OSS.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>record/{JobId}/{Sequence}<em>{EscapedStartTime}</em>{EscapedEndTime}</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string OssObjectPrefix { get; set; }
 
                 /// <summary>
-                /// <para>The duration of each slice, in seconds.</para>
+                /// <para>The duration of a single slice. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>30</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? SliceDuration { get; set; }
 
                 /// <summary>
-                /// <para>The object prefix for the Transport Stream (TS) slice.</para>
+                /// <para>The name of the TS slice.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>record/{JobId}/{UnixTimestamp}_{Sequence}</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The template type.</para>
+            /// <para>The templatetype.</para>
             /// 
             /// <b>Example:</b>
             /// <para>custom</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The sort order. By default, templates are sorted by creation time in descending order.</para>
+        /// <para>The sorting parameter. By default, templates are sorted in descending order of creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The total number of templates.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

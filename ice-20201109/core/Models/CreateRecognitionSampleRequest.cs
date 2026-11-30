@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateRecognitionSampleRequest : TeaModel {
         /// <summary>
-        /// <para>The type of recognition this sample is for.</para>
+        /// <para>The recognition type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>landmark</para>
+        /// <item><description><para>landmark: custom landmark</para>
         /// </description></item>
-        /// <item><description><para>object</para>
+        /// <item><description><para>object: custom object</para>
         /// </description></item>
-        /// <item><description><para>logo</para>
+        /// <item><description><para>logo: custom logo</para>
         /// </description></item>
-        /// <item><description><para>face</para>
+        /// <item><description><para>face: custom face</para>
         /// </description></item>
-        /// <item><description><para>label</para>
+        /// <item><description><para>label: custom label</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>The ID of the specific entity within the library.</para>
+        /// <para>The ID of the entity.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,10 +54,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ImageUrl { get; set; }
 
         /// <summary>
-        /// <para>The custom text label.</para>
+        /// <para>The text prompt for the custom label.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Complete front view</para>
+        /// <para>Full front view</para>
         /// </summary>
         [NameInMap("LabelPrompt")]
         [Validation(Required=false)]

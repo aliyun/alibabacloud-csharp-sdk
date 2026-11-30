@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitSegmentationJobRequest : TeaModel {
         /// <summary>
-        /// <para>A client token to ensure request idempotence.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>12e8864746a0a398</b></b></para>
@@ -24,12 +24,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// 
         /// <b>Example:</b>
         /// <para>{
-        /// &quot;Type&quot;: &quot;OSS&quot;,
-        /// &quot;Media&quot;: &quot;<a href="http://test-bucket.oss-cn-shanghai.aliyuncs.com/test.mp4">http://test-bucket.oss-cn-shanghai.aliyuncs.com/test.mp4</a>&quot;
-        /// }
-        /// or {
-        /// &quot;Type&quot;: &quot;Media&quot;,
-        /// &quot;Media&quot;: &quot;ce49a020e****1ef81c1e6f6d5686302&quot;
+        ///     &quot;Type&quot;: &quot;OSS&quot;,
+        ///     &quot;Media&quot;: &quot;<a href="http://test-bucket.oss-cn-shanghai.aliyuncs.com/test.mp4">http://test-bucket.oss-cn-shanghai.aliyuncs.com/test.mp4</a>&quot;
         /// }</para>
         /// </summary>
         [NameInMap("InputConfig")]
@@ -37,7 +33,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputConfig { get; set; }
 
         /// <summary>
-        /// <para>The job parameters. For more information, see <a href="~~2874121#a60357f2d5iix~~">JobParams</a>.</para>
+        /// <para>The task parameters. For more information, see <a href="~~2874121#a60357f2d5iix~~">JobParams</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -73,7 +69,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputConfig { get; set; }
 
         /// <summary>
-        /// <para>Custom user data in JSON format, with a maximum length of 512 bytes.</para>
+        /// <para>The user data. Custom settings in JSON format. The maximum length is 512 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;test&quot;: &quot;22&quot;}</para>

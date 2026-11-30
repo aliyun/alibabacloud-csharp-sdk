@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<ListLiveSnapshotFilesResponseBodyFileList> FileList { get; set; }
         public class ListLiveSnapshotFilesResponseBodyFileList : TeaModel {
             /// <summary>
-            /// <para>The time when the template was created.</para>
+            /// <para>The creation time. The time is in UTC and follows the ISO 8601 standard, ending with Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-02-02T22:22:22Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The creation timestamp that is used as an input parameter for a delete API operation.</para>
+            /// <para>The creation timestamp, which is used as a parameter in the delete operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1619503516000</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? CreateTimestamp { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to overlay snapshots.</para>
+            /// <para>Indicates whether the snapshot is overwritten.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string OssBucket { get; set; }
 
             /// <summary>
-            /// <para>The Object Storage Service (OSS) domain name.</para>
+            /// <para>The OSS endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss-cn-shanghai.aliyuncs.com</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string OssEndpoint { get; set; }
 
             /// <summary>
-            /// <para>The location in which the OSS object is stored.</para>
+            /// <para>The path of the OSS object.</para>
             /// </summary>
             [NameInMap("OssObject")]
             [Validation(Required=false)]
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The start time of the next page. If no value is returned, the pagination ends.</para>
+        /// <para>The start time of the next page. If this parameter is not returned, all pages have been returned. The time is in UTC and follows the ISO 8601 standard, ending with Z.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-02-02T22:22:22Z</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string NextStartTime { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>11-DB8D-4A9A-875B-275798</b></b></b></para>

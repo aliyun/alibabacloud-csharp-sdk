@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListLiveTranscodeJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The search keyword. You can search by task ID or name. Name supports fuzzy match.</para>
+        /// <para>The search keyword. You can search by job ID or name. Fuzzy match is supported for job names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>24ecbb5c-4f98-4194-9400-f17102e27fc5</para>
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Sorts by CreateTime. Default value: desc.</para>
+        /// <para>The sort order based on CreateTime. Default value: desc. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>asc: ascending order</description></item>
-        /// <item><description>desc: descending order</description></item>
+        /// <item><description>asc: Ascending order.</description></item>
+        /// <item><description>desc: Descending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -54,10 +54,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The start mode.</para>
+        /// <para>The start mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: start immediately</description></item>
-        /// <item><description>1: scheduled start</description></item>
+        /// <item><description>0: Starts immediately.</description></item>
+        /// <item><description>1: Starts at a scheduled time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -68,14 +68,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? StartMode { get; set; }
 
         /// <summary>
-        /// <para>The task status.</para>
+        /// <para>The job status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: not started</para>
-        /// </description></item>
-        /// <item><description><para>1: running</para>
-        /// </description></item>
-        /// <item><description><para>2: stopped</para>
-        /// </description></item>
+        /// <item><description>0: Not started.</description></item>
+        /// <item><description>1: Running.</description></item>
+        /// <item><description>2: Stopped.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -86,12 +83,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The template type corresponding to the transcoding task.</para>
+        /// <para>The template type corresponding to the transcoding job. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>normal: standard</description></item>
-        /// <item><description>narrow-band: narrow bandwidth high definition</description></item>
-        /// <item><description>audio-only: audio only</description></item>
-        /// <item><description>origin: original quality</description></item>
+        /// <item><description>normal: Standard template.</description></item>
+        /// <item><description>narrow-band: Narrowband HD template.</description></item>
+        /// <item><description>audio-only: Audio-only template.</description></item>
+        /// <item><description>origin: Original quality template.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

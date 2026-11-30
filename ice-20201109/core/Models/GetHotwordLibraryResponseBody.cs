@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetHotwordLibraryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the hotword library was created.</para>
+        /// <para>The creation time of the hotword library. The time is in ISO 8601 format and uses UTC (ending with Z).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-12-23T13:33:49Z</para>
@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <para>The description of the hotword library.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>热词库描述</para>
+        /// <para>Hotword library description</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the hotword library.</para>
+        /// <para>The hotword library ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>05512043f49f697f7425</b></b></para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string HotwordLibraryId { get; set; }
 
         /// <summary>
-        /// <para>The hotword list.</para>
+        /// <para>The list of hotwords.</para>
         /// </summary>
         [NameInMap("Hotwords")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>12e8864746a0a398</b></b></para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The usage scenario of the hotword library.</para>
+        /// <para>The scenarios of the hotword library.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ASR</para>

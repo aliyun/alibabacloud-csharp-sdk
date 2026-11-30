@@ -38,8 +38,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The location of the input file. This can be an OSS URL or a media asset ID.
             /// The supported OSS URL formats are:</para>
-            /// <para>1\. <c>oss://&lt;bucket&gt;/&lt;object&gt;</c></para>
-            /// <para>2\. <c>http(s)://&lt;bucket&gt;.oss-[regionId].aliyuncs.com/&lt;object&gt;</c></para>
+            /// <para>1. <c>oss://&lt;bucket&gt;/&lt;object&gt;</c></para>
+            /// <para>2. <c>http(s)://&lt;bucket&gt;.oss-[regionId].aliyuncs.com/&lt;object&gt;</c></para>
             /// <para>In these formats, <c>&lt;bucket&gt;</c> is the name of the OSS bucket, which must be in the same region as your project, and <c>&lt;object&gt;</c> is the path to the file.</para>
             /// <para>This parameter is required.</para>
             /// 
@@ -89,8 +89,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public class SubmitTraceAbJobRequestOutput : TeaModel {
             /// <summary>
             /// <para>The output path. Specify an OSS directory URL or a media asset ID. If you specify an OSS URL, use one of the following formats for the output directory:</para>
-            /// <para>1\. <c>oss://&lt;bucket&gt;/&lt;dir&gt;/</c></para>
-            /// <para>2\. <c>http(s)://&lt;bucket&gt;.oss-[regionId].aliyuncs.com/&lt;dir&gt;/</c></para>
+            /// <para>1. <c>oss://&lt;bucket&gt;/&lt;dir&gt;/</c></para>
+            /// <para>2. <c>http(s)://&lt;bucket&gt;.oss-[regionId].aliyuncs.com/&lt;dir&gt;/</c></para>
             /// <para>In these formats, <c>&lt;bucket&gt;</c> is the name of the OSS bucket, which must be in the same region as your project, and <c>&lt;dir&gt;</c> is the output directory path.</para>
             /// <para>This parameter is required.</para>
             /// 

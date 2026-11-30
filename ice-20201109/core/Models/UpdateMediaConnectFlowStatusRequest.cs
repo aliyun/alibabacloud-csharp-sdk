@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class UpdateMediaConnectFlowStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The flow ID.</para>
+        /// <para>The instance ID of the flow.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,12 +21,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FlowId { get; set; }
 
         /// <summary>
-        /// <para>The flow state. Valid values:</para>
+        /// <para>The status of the flow. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>online: starts the flow.</para>
-        /// </description></item>
-        /// <item><description><para>offline: stops the flow.</para>
-        /// </description></item>
+        /// <item><description>online: Starts the flow.</description></item>
+        /// <item><description>offline: Stops the flow.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

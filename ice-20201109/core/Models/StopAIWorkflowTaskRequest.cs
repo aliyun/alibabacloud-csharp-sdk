@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class StopAIWorkflowTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the workflow task.</para>
+        /// <para>The ID of the intelligent workflow task.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b><b>-266c-4bb8-b20c-6faa</b></b></b></b></para>

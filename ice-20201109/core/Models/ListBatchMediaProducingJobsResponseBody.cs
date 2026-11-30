@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListBatchMediaProducingJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried quick video production jobs.</para>
+        /// <para>The list of one-click video production jobs.</para>
         /// </summary>
         [NameInMap("EditingBatchJobList")]
         [Validation(Required=false)]
         public List<ListBatchMediaProducingJobsResponseBodyEditingBatchJobList> EditingBatchJobList { get; set; }
         public class ListBatchMediaProducingJobsResponseBodyEditingBatchJobList : TeaModel {
             /// <summary>
-            /// <para>The time when the job was complete. The time follows the ISO 8601 standard in the <em>yyyy-MM-dd</em>T<em>HH:mm:ss</em>Z format. The time is displayed in UTC.</para>
+            /// <para>The completion time. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-06-09T06:38:09Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CompleteTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The creation time. The time is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-06-09T06:36:48Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The editing configurations. For more information, see <a href="~~2692547#1be9bba03b7qu~~">EditingConfig</a>.</para>
+            /// <para>The editing configurations. For more information about the structure, see <a href="~~2692547#1be9bba03b7qu~~">EditingConfig</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -67,23 +67,23 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Extend { get; set; }
 
             /// <summary>
-            /// <para>The input configurations.</para>
+            /// <para>The input configuration for user synthesis.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
-            ///   &quot;MediaGroupArray&quot;: [{
-            ///       &quot;MediaArray&quot;: [
-            ///         &quot;<b><b>9d46c886b45481030f6e</b></b>&quot;,
-            ///         &quot;<b><b>6c886b4549d481030f6e</b></b>&quot; ]
-            ///     }, {
-            ///       &quot;MediaArray&quot;: [
-            ///         &quot;<b><b>d46c886810b454930f6e</b></b>&quot;,
-            ///         &quot;<b><b>4549d886810b46c30f6e</b></b>&quot; ]
-            ///   }],
-            ///   &quot;TitleArray&quot;: [
-            ///       &quot;Hema Fresh grand opening at Huilongguan&quot;],
-            ///   &quot;SpeechTextArray&quot;: [
-            ///       &quot;A new Hema Fresh store just opened at the nearby mall, today is the first day of business&quot;]
+            ///   &quot;MediaGroupArray&quot;: [{
+            ///       &quot;MediaArray&quot;: [
+            ///         &quot;<b><b>9d46c886b45481030f6e</b></b>&quot;,
+            ///         &quot;<b><b>6c886b4549d481030f6e</b></b>&quot; ]
+            ///     }, {
+            ///       &quot;MediaArray&quot;: [
+            ///         &quot;<b><b>d46c886810b454930f6e</b></b>&quot;,
+            ///         &quot;<b><b>4549d886810b46c30f6e</b></b>&quot; ]
+            ///   }],
+            ///   &quot;TitleArray&quot;: [
+            ///       &quot;Hema Fresh in Huilongguan is now open&quot;],
+            ///   &quot;SpeechTextArray&quot;: [
+            ///       &quot;A new Hema Fresh store has opened in the nearby mall, and today is its first day of business&quot;]
             /// }</para>
             /// </summary>
             [NameInMap("InputConfig")]
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string InputConfig { get; set; }
 
             /// <summary>
-            /// <para>The ID of the quick video production job.</para>
+            /// <para>The ID of the one-click video production job.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b><b>7ecbee4c6d9b8474498e</b></b></b></para>
@@ -102,13 +102,6 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
             /// <summary>
             /// <para>The job type.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>Script: script-based editing job that mixes media assets.</para>
-            /// </description></item>
-            /// <item><description><para>Smart_Mix: intelligent editing job that mixes media assets.</para>
-            /// </description></item>
-            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>Script</para>
@@ -118,7 +111,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobType { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was last modified.</para>
+            /// <para>The last modification time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-06-09T06:37:58Z</para>
@@ -128,7 +121,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The output configurations. For more information, see <a href="~~2692547#447b928fcbuoa~~">OutputConfig</a>.</para>
+            /// <para>The output configurations. For more information about the structure, see <a href="~~2692547#447b928fcbuoa~~">OutputConfig</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -145,18 +138,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string OutputConfig { get; set; }
 
             /// <summary>
-            /// <para>The job state.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>Finished</para>
-            /// </description></item>
-            /// <item><description><para>Init</para>
-            /// </description></item>
-            /// <item><description><para>Failed</para>
-            /// </description></item>
-            /// <item><description><para>Processing</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The job status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Finished</para>
@@ -166,10 +148,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The user-defined data in the JSON format, which can be up to 512 bytes in length. You can specify a custom callback URL. For more information, see <a href="https://help.aliyun.com/document_detail/451631.html">Configure a callback upon editing completion</a>.</para>
+            /// <para>The custom settings in JSON format. The maximum length is 512 bytes. You can configure a <a href="~~451631#section-fbd-xz2-xum~~">custom callback URL</a>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;<a href="https://xx.xx.xxx%22%7D">https://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;ice-callback-demo&quot;}</para>
+            /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a>, {&quot;NotifyAddress&quot;:&quot;<a href="https://xx.xx.xxx%22%7D">https://xx.xx.xxx&quot;}</a>, or {&quot;NotifyAddress&quot;:&quot;ice-callback-demo&quot;}</para>
             /// </summary>
             [NameInMap("UserData")]
             [Validation(Required=false)]
@@ -178,7 +160,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 100.</para>
+        /// <para>The number of entries per page. Maximum value: 100.</para>
         /// <para>Default value: 10.</para>
         /// 
         /// <b>Example:</b>
@@ -189,7 +171,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results.</para>
+        /// <para>The pagination token for the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8EqYpQbZ6Eh7+Zz8DxVYoQ==</para>
@@ -199,7 +181,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>3B-0E1A-586A-AC29-742247</b></b></b></para>

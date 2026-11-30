@@ -1,3 +1,6 @@
+2026-11-30 Version: 6.19.2
+- Generated csharp 2020-11-09 for ICE.
+
 2026-08-10 Version: 6.19.1
 - Generated csharp 2020-11-09 for ICE.
 

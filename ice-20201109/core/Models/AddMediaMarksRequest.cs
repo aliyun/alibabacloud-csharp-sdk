@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class AddMediaMarksRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the media asset.</para>
+        /// <para>The media asset ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MediaId { get; set; }
 
         /// <summary>
-        /// <para>The mark information. The value must be a JSONArray.</para>
+        /// <para>The mark information. The string content must conform to the JSONArray format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Valid values: 1 to 100.</para>
+        /// <para>The number of entries per page. Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,15 +30,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The type of the human voice cloning job. Valid values:</para>
+        /// <para>The type (edition) of the voice cloning task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Basic</para>
-        /// </description></item>
-        /// <item><description><para>Standard</para>
-        /// </description></item>
+        /// <item><description>Basic: Basic Edition.</description></item>
+        /// <item><description>Standard: Standard Edition.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>: If you do not specify this parameter, the default value Basic is used.</para>
+        /// <para>Notice: If you do not specify this parameter, Basic Edition tasks are queried by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

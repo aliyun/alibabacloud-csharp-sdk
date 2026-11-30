@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DeleteMediaConnectFlowInputRequest : TeaModel {
         /// <summary>
-        /// <para>The flow ID.</para>
+        /// <para>The flow instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FlowId { get; set; }
 
         /// <summary>
-        /// <para>Input name. Required when primary/standby input is enabled for the instance.</para>
+        /// <para>The name of the input. This parameter is required when active/standby inputs are enabled for the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>input</para>

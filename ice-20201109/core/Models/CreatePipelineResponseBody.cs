@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public CreatePipelineResponseBodyPipeline Pipeline { get; set; }
         public class CreatePipelineResponseBodyPipeline : TeaModel {
             /// <summary>
-            /// <para>The time when the pipeline was created.</para>
+            /// <para>The time when the pipeline was created. The time is in ISO 8601 format and uses UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:17:54Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the pipeline was last modified.</para>
+            /// <para>The time when the pipeline was last modified. The time is in ISO 8601 format and uses UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:17:54Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The pipeline name.</para>
+            /// <para>The name of the pipeline.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-pipeline</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The pipeline ID.</para>
+            /// <para>The ID of the pipeline.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>20b48fb04483915d4f2cd8ac</b></b></para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The pipeline priority.</para>
+            /// <para>The priority of the pipeline.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Priority { get; set; }
 
             /// <summary>
-            /// <para>The pipeline type.</para>
+            /// <para>The type of the pipeline.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Standard</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Speed { get; set; }
 
             /// <summary>
-            /// <para>The pipeline status.</para>
+            /// <para>The status of the pipeline.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Active</para>

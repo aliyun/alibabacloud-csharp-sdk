@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SearchMediaByAILabelResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned.</para>
+        /// <para>The return code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The media assets that contain the specified content.</para>
+        /// <para>The matched media assets.</para>
         /// </summary>
         [NameInMap("MediaList")]
         [Validation(Required=false)]
         public List<SearchMediaByAILabelResponseBodyMediaList> MediaList { get; set; }
         public class SearchMediaByAILabelResponseBodyMediaList : TeaModel {
             /// <summary>
-            /// <para>The details of the AI job.</para>
+            /// <para>The detailed AI information.</para>
             /// </summary>
             [NameInMap("AiData")]
             [Validation(Required=false)]
             public SearchMediaByAILabelResponseBodyMediaListAiData AiData { get; set; }
             public class SearchMediaByAILabelResponseBodyMediaListAiData : TeaModel {
                 /// <summary>
-                /// <para>The tags of the AI job.</para>
+                /// <para>The list of AI label information.</para>
                 /// </summary>
                 [NameInMap("AiLabelInfo")]
                 [Validation(Required=false)]
@@ -44,14 +44,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     /// <para>The category.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Vehicle</para>
+                    /// <para>Means of transportation</para>
                     /// </summary>
                     [NameInMap("Category")]
                     [Validation(Required=false)]
                     public string Category { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the face.</para>
+                    /// <para>The face ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5FE19530C7A422197535FE74F5DB****</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string FaceId { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the entity.</para>
+                    /// <para>The entity ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>103102503**</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string LabelId { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the entity.</para>
+                    /// <para>The entity name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Car</para>
@@ -81,24 +81,24 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string LabelName { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the tag.</para>
+                    /// <para>The label type.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Object</para>
+                    /// <para>object</para>
                     /// </summary>
                     [NameInMap("LabelType")]
                     [Validation(Required=false)]
                     public string LabelType { get; set; }
 
                     /// <summary>
-                    /// <para>The information about the clips.</para>
+                    /// <para>The clip information.</para>
                     /// </summary>
                     [NameInMap("Occurrences")]
                     [Validation(Required=false)]
                     public List<SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences> Occurrences { get; set; }
                     public class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences : TeaModel {
                         /// <summary>
-                        /// <para>The ID of the clip.</para>
+                        /// <para>The clip ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>158730355E4B82257D8AA1583A58****</para>
@@ -108,10 +108,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string ClipId { get; set; }
 
                         /// <summary>
-                        /// <para>The content of the text.</para>
+                        /// <para>The text content.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>Test content</para>
+                        /// <para>Smart label test</para>
                         /// </summary>
                         [NameInMap("Content")]
                         [Validation(Required=false)]
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public double? From { get; set; }
 
                         /// <summary>
-                        /// <para>The image that contains the most face information.</para>
+                        /// <para>The optimal face image.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para><a href="https://service-****-public.oss-cn-hangzhou.aliyuncs.com/1563457****438522/service-image/f788974f-9595-43b2-a478-7c7a1afb****.jpg">https://service-****-public.oss-cn-hangzhou.aliyuncs.com/1563457****438522/service-image/f788974f-9595-43b2-a478-7c7a1afb****.jpg</a></para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public double? Score { get; set; }
 
                         /// <summary>
-                        /// <para>The sequence ID of the vector table.</para>
+                        /// <para>The vector table sequence ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>85010D1**</para>
@@ -188,14 +188,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public double? To { get; set; }
 
                         /// <summary>
-                        /// <para>The tracks.</para>
+                        /// <para>The track sequence.</para>
                         /// </summary>
                         [NameInMap("Tracks")]
                         [Validation(Required=false)]
                         public List<SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrencesTracks> Tracks { get; set; }
                         public class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrencesTracks : TeaModel {
                             /// <summary>
-                            /// <para>The coordinates of the bounding box.</para>
+                            /// <para>The position coordinates of the bounding box.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>468.0;67.0;615.0;267.0</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                             public string Position { get; set; }
 
                             /// <summary>
-                            /// <para>The size of the bounding box.</para>
+                            /// <para>The area of the face bounding box.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>50</para>
@@ -241,14 +241,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The information about audio files.</para>
+                /// <para>The list of speech information.</para>
                 /// </summary>
                 [NameInMap("AsrInfo")]
                 [Validation(Required=false)]
                 public List<SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo> AsrInfo { get; set; }
                 public class SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the clip.</para>
+                    /// <para>The clip ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5FE19530C7A422197535FE74F5DB****</para>
@@ -258,10 +258,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string ClipId { get; set; }
 
                     /// <summary>
-                    /// <para>The content of the audio.</para>
+                    /// <para>The text content.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>智能标签测试</para>
+                    /// <para>Smart label test</para>
                     /// </summary>
                     [NameInMap("Content")]
                     [Validation(Required=false)]
@@ -300,14 +300,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The information about subtitle files.</para>
+                /// <para>The list of subtitle information.</para>
                 /// </summary>
                 [NameInMap("OcrInfo")]
                 [Validation(Required=false)]
                 public List<SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo> OcrInfo { get; set; }
                 public class SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the clip.</para>
+                    /// <para>The clip ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5FE19530C7A422197535FE74F5DB****</para>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string ClipId { get; set; }
 
                     /// <summary>
-                    /// <para>The content of the text.</para>
+                    /// <para>The text content.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Pipi</para>
@@ -361,7 +361,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The ID of the application. Default value: app-1000000.</para>
+            /// <para>The application ID. Default value: app-1000000.</para>
             /// 
             /// <b>Example:</b>
             /// <para>app-1000000</para>
@@ -371,7 +371,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AppId { get; set; }
 
             /// <summary>
-            /// <para>The URL of the thumbnail.</para>
+            /// <para>The cover URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://example.aliyundoc.com/snapshot/****.jpg?auth_key=1498476426-0-0-f00b9455c49a423ce69cf4e27333">http://example.aliyundoc.com/snapshot/****.jpg?auth_key=1498476426-0-0-f00b9455c49a423ce69cf4e27333</a>****</para>
@@ -381,7 +381,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CoverUrl { get; set; }
 
             /// <summary>
-            /// <para>The time when the media asset was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The creation time. The format is yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-11-14T09:15:50Z</para>
@@ -391,7 +391,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the media asset.</para>
+            /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Alibaba Cloud VOD video description</para>
@@ -411,7 +411,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public float? Duration { get; set; }
 
             /// <summary>
-            /// <para>The ID of the media asset.</para>
+            /// <para>The media asset ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1c6ce34007d571ed94667630a6bc****</para>
@@ -421,7 +421,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string MediaId { get; set; }
 
             /// <summary>
-            /// <para>The time when the media asset was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The modification time. The format is yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-11-14T09:15:50Z</para>
@@ -448,34 +448,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<string> Snapshots { get; set; }
 
             /// <summary>
-            /// <para>The status of the video.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>PrepareFail</para>
-            /// </description></item>
-            /// <item><description><para>UploadFail</para>
-            /// </description></item>
-            /// <item><description><para>Init</para>
-            /// </description></item>
-            /// <item><description><para>UploadSucc</para>
-            /// </description></item>
-            /// <item><description><para>Transcoding</para>
-            /// </description></item>
-            /// <item><description><para>TranscodeFail</para>
-            /// </description></item>
-            /// <item><description><para>Deleted</para>
-            /// </description></item>
-            /// <item><description><para>Normal</para>
-            /// </description></item>
-            /// <item><description><para>Uploading</para>
-            /// </description></item>
-            /// <item><description><para>Preparing</para>
-            /// </description></item>
-            /// <item><description><para>Blocked</para>
-            /// </description></item>
-            /// <item><description><para>Checking</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The video status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Normal</para>
@@ -485,7 +458,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The storage address.</para>
+            /// <para>The storage location.</para>
             /// 
             /// <b>Example:</b>
             /// <para>out-****.oss-cn-shanghai.aliyuncs.com</para>
@@ -495,20 +468,20 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string StorageLocation { get; set; }
 
             /// <summary>
-            /// <para>The tags of the media asset.</para>
+            /// <para>The list of tags.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Tag 1, Tag 2</para>
+            /// <para>Tag1, Tag2</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
             public string Tags { get; set; }
 
             /// <summary>
-            /// <para>The title of the media asset.</para>
+            /// <para>The title.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The best music player ever</para>
+            /// <para>The greatest music player in history.</para>
             /// </summary>
             [NameInMap("Title")]
             [Validation(Required=false)]
@@ -517,7 +490,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>11-DB8D-4A9A-875B-275798</b></b></b></para>
@@ -527,7 +500,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -537,7 +510,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of audio and video files that meet the conditions.</para>
+        /// <para>The total number of matched media assets.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>

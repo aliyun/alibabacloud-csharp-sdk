@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class MediaConvertJobConfig : TeaModel {
         /// <summary>
-        /// <para>Inputs.</para>
+        /// <para>The list of inputs for the transcoding job.</para>
         /// </summary>
         [NameInMap("Inputs")]
         [Validation(Required=false)]
@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public MediaConvertJobConfigInputsInputFile InputFile { get; set; }
             public class MediaConvertJobConfigInputsInputFile : TeaModel {
                 /// <summary>
-                /// <para>The URL or ID of the media file.</para>
+                /// <para>The URL or ID of the media asset file.</para>
                 /// <list type="bullet">
-                /// <item><description>If Type is OSS, this is the file URL (OSS or HTTP). Do not use a signed URL, as it may cause authentication failure.</description></item>
-                /// <item><description>If Type is Media, this is the media asset ID. The source stream is used by default.</description></item>
+                /// <item><description>When Type is set to OSS, the value is a URL that supports the OSS or HTTP protocol. Do not include signature parameters. Otherwise, permission verification may fail. </description></item>
+                /// <item><description>When Type is set to Media, the value is a media asset ID. By default, the source stream is used as the input.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -38,10 +38,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>The type of the media file. Valid values:</para>
+                /// <para>The media file type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>OSS: an OSS object.</description></item>
-                /// <item><description>Media: a media asset.</description></item>
+                /// <item><description>OSS: OSS file.</description></item>
+                /// <item><description>Media: Media asset file.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The name of the input file. InputRef can reference it in the output configuration.</para>
+            /// <para>The name of the input file. This name can be referenced when InputRef is used in Output.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InputVideo</para>
@@ -66,9 +66,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The task name.</para>
+        /// <para>The job name.</para>
         /// <list type="bullet">
-        /// <item><description>Maximum length: 64 bytes.</description></item>
+        /// <item><description>The maximum length is 64 bytes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -79,35 +79,35 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobName { get; set; }
 
         /// <summary>
-        /// <para>An array of output group configurations.</para>
+        /// <para>The list of output group configurations for the transcoding job.</para>
         /// </summary>
         [NameInMap("OutputGroups")]
         [Validation(Required=false)]
         public List<MediaConvertJobConfigOutputGroups> OutputGroups { get; set; }
         public class MediaConvertJobConfigOutputGroups : TeaModel {
             /// <summary>
-            /// <para>The configuration for this output group.</para>
+            /// <para>The group information configuration.</para>
             /// </summary>
             [NameInMap("GroupConfig")]
             [Validation(Required=false)]
             public MediaConvertJobConfigOutputGroupsGroupConfig GroupConfig { get; set; }
             public class MediaConvertJobConfigOutputGroupsGroupConfig : TeaModel {
                 /// <summary>
-                /// <para>Configures an extension to an existing manifest file. This allows you to reference an existing manifest and combine it with the results of the current output group to generate a new manifest.</para>
+                /// <para>The extended configuration of the manifest file. This feature allows you to reference an existing manifest file and generate a new manifest file by combining it with the current output group results.</para>
                 /// </summary>
                 [NameInMap("ManifestExtend")]
                 [Validation(Required=false)]
                 public MediaConvertJobConfigOutputGroupsGroupConfigManifestExtend ManifestExtend { get; set; }
                 public class MediaConvertJobConfigOutputGroupsGroupConfigManifestExtend : TeaModel {
                     /// <summary>
-                    /// <para>Specifies streams to exclude from the referenced manifest. Multiple conditions within a single exclusion object are combined using AND logic. Multiple exclusion objects in the array are combined using OR logic.</para>
+                    /// <para>The conditions used to exclude streams from the referenced manifest file. The AND logic is used within a condition, and the OR logic is used between conditions for filtering.</para>
                     /// </summary>
                     [NameInMap("Excludes")]
                     [Validation(Required=false)]
                     public List<MediaConvertJobConfigOutputGroupsGroupConfigManifestExtendExcludes> Excludes { get; set; }
                     public class MediaConvertJobConfigOutputGroupsGroupConfigManifestExtendExcludes : TeaModel {
                         /// <summary>
-                        /// <para>Excludes streams based on their Language field. It must conform to RFC 5646.</para>
+                        /// <para>Filters items based on the Language field of the stream. This field follows the RFC 5646 standard.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>en</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Language { get; set; }
 
                         /// <summary>
-                        /// <para>Excludes streams based on their Name field.</para>
+                        /// <para>Filters items based on the Name field of the stream.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>audio-1</para>
@@ -127,11 +127,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                         public string Name { get; set; }
 
                         /// <summary>
-                        /// <para>Excludes streams based on their Type field.</para>
-                        /// <para>Valid values:</para>
+                        /// <para>Filters items based on the Type field of the stream. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>Audio</description></item>
-                        /// <item><description>Subtitle</description></item>
+                        /// <item><description>Audio.</description></item>
+                        /// <item><description>Subtitle.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -144,7 +143,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     }
 
                     /// <summary>
-                    /// <para>References the Name of an input that contains the manifest to be extended.</para>
+                    /// <para>The referenced manifest file. The value is the Name of the Input.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Input-Manifest</para>
@@ -156,7 +155,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The name of the manifest file. This parameter is only applicable when Type is set to Hls or Dash.</para>
+                /// <para>The name of the manifest file. When Type is set to Hls or Dash, this parameter specifies the file name of the generated manifest file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>manifest</para>
@@ -166,17 +165,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string ManifestName { get; set; }
 
                 /// <summary>
-                /// <para>The base output directory. All files generated by this OutputGroup are placed in this directory.</para>
+                /// <para>The output directory of the group. All files generated by this OutputGroup are stored in this directory.</para>
                 /// </summary>
                 [NameInMap("OutputFileBase")]
                 [Validation(Required=false)]
                 public MediaConvertJobConfigOutputGroupsGroupConfigOutputFileBase OutputFileBase { get; set; }
                 public class MediaConvertJobConfigOutputGroupsGroupConfigOutputFileBase : TeaModel {
                     /// <summary>
-                    /// <para>The media asset location.</para>
+                    /// <para>The media asset of the file.</para>
                     /// <list type="bullet">
-                    /// <item><description>If Type is OSS, this is the destination URL (OSS or HTTP).</description></item>
-                    /// <item><description>If Type is Media, this is the destination media asset ID.</description></item>
+                    /// <item><description>When Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.</description></item>
+                    /// <item><description>When Type is set to Media, the value is a media asset ID. By default, the source stream is used as the input.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -187,10 +186,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Media { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the output file. Valid values:</para>
+                    /// <para>The media object type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>OSS: an OSS object.</description></item>
-                    /// <item><description>Media: a media asset.</description></item>
+                    /// <item><description>OSS: Alibaba Cloud OSS file.</description></item>
+                    /// <item><description>Media: Media asset.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -203,10 +202,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The type of the output group. Valid values:</para>
+                /// <para>The output group type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>File: An individual file.</description></item>
-                /// <item><description>Hls: HLS files for adaptive bitrate streaming.</description></item>
+                /// <item><description>File: Independent file.</description></item>
+                /// <item><description>Hls: HTTP Live Streaming (HLS) protocol file that generates an adaptive streaming playlist.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -229,14 +228,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>A list of individual output stream configurations. Each object in this array defines a specific rendition.</para>
+            /// <para>The list of single-output transcoding configurations. Each configuration in the array represents an output stream file.</para>
             /// </summary>
             [NameInMap("Outputs")]
             [Validation(Required=false)]
             public List<MediaConvertJobConfigOutputGroupsOutputs> Outputs { get; set; }
             public class MediaConvertJobConfigOutputGroupsOutputs : TeaModel {
                 /// <summary>
-                /// <para>Additional feature parameters. See <a href="https://help.aliyun.com/document_detail/2979993.html">MediaConvertJobFeature</a> for details.</para>
+                /// <para>The feature parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2979993.html">MediaConvertJobFeature</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{}</para>
@@ -246,15 +245,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Features { get; set; }
 
                 /// <summary>
-                /// <para>HLS-specific settings for this stream\&quot;s behavior in the manifest. Effective only when the group Type is Hls.</para>
+                /// <para>The HLS group configuration. This parameter configures the behavior of the current stream in the manifest. This parameter takes effect only when the group type is Hls.</para>
                 /// </summary>
                 [NameInMap("HlsGroupConfig")]
                 [Validation(Required=false)]
                 public MediaConvertJobConfigOutputGroupsOutputsHlsGroupConfig HlsGroupConfig { get; set; }
                 public class MediaConvertJobConfigOutputGroupsOutputsHlsGroupConfig : TeaModel {
                     /// <summary>
-                    /// <para>The audio group this video stream references. Effective when Type is video.</para>
-                    /// <para>Default value: audio.</para>
+                    /// <para>The audio group referenced by this video stream. This parameter takes effect when Type is set to video.
+                    /// Default value: audio.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>audio</para>
@@ -264,7 +263,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string AudioGroup { get; set; }
 
                     /// <summary>
-                    /// <para>Whether this stream should be automatically selected by the player. Effective when Type is audio or subtitle.</para>
+                    /// <para>Specifies whether to automatically select the stream. This parameter takes effect when Type is set to audio or subtitle.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -274,7 +273,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string AutoSelect { get; set; }
 
                     /// <summary>
-                    /// <para>Whether this stream must be played. Effective when Type is audio or subtitle.</para>
+                    /// <para>Specifies whether to force the display of the stream. This parameter takes effect when Type is set to audio or subtitle.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -284,8 +283,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Forced { get; set; }
 
                     /// <summary>
-                    /// <para>The GROUP-ID attribute for this stream in the HLS manifest. Effective when Type is audio or subtitle.</para>
-                    /// <para>Default value: Same as the Type value.</para>
+                    /// <para>The GROUP_ID attribute of this output stream in the HLS manifest. This attribute takes effect when Type is set to audio or subtitle.
+                    /// Default value: the same as the value of Type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>audio</para>
@@ -295,7 +294,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Group { get; set; }
 
                     /// <summary>
-                    /// <para>Whether this is the default stream within its group. Effective when Type is audio or subtitle. Only one stream per group can be the default.</para>
+                    /// <para>Specifies whether to set the stream as the default stream. This parameter takes effect when Type is set to audio or subtitle. Only one default stream is allowed in the same group.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -305,7 +304,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string IsDefault { get; set; }
 
                     /// <summary>
-                    /// <para>The LANGUAGE attribute for this stream in the HLS manifest (must conform to RFC 5646). Effective when Type is audio or subtitle.</para>
+                    /// <para>The LANGUAGE attribute of this output stream in the HLS manifest. This attribute takes effect when Type is set to audio or subtitle and must follow the RFC 5646 standard.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>zh</para>
@@ -315,7 +314,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Language { get; set; }
 
                     /// <summary>
-                    /// <para>The NAME attribute for this stream in the HLS manifest. <b>Required</b> when Type is audio or subtitle.</para>
+                    /// <para>The NAME attribute of this output stream in the HLS manifest. This parameter is <b>required</b> when Type is set to audio or subtitle.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>audio</para>
@@ -325,8 +324,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The subtitle group this video or hybrid stream references. Effective when Type is video or hybrid.</para>
-                    /// <para>Default value: subtitle.</para>
+                    /// <para>The subtitle group referenced by this video stream. This parameter takes effect when Type is set to video or hybrid.
+                    /// Default value: subtitle.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>subtitle</para>
@@ -336,15 +335,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string SubtitleGroup { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies the stream type.</para>
-                    /// <para>Valid values:</para>
+                    /// <para>Specifies the output stream type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>video: Video stream.</description></item>
-                    /// <item><description>audio: Audio stream.</description></item>
-                    /// <item><description>subtitle: Subtitle stream.</description></item>
-                    /// <item><description>hybrid: A stream containing both audio and video.</description></item>
+                    /// <item><description>video: Video stream. Only video-related settings are retained during processing.</description></item>
+                    /// <item><description>audio: Audio stream. Only audio-related settings are retained during processing.</description></item>
+                    /// <item><description>subtitle: Subtitle stream. Only subtitle-related settings are retained during processing.</description></item>
+                    /// <item><description>hybrid: Hybrid stream. Both audio- and video-related settings are retained during processing.
+                    /// Default value: hybrid.</description></item>
                     /// </list>
-                    /// <para>Default value: hybrid.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>hybrid</para>
@@ -356,7 +354,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>A name to label this output. This is for identification purposes only and does not affect the filename.</para>
+                /// <para>The name of the transcoding output. This name is used only to label the output.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>group-output</para>
@@ -366,7 +364,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The filename for this output. It is used in conjunction with OutputFileBase from the GroupConfig.</para>
+                /// <para>The file name of the transcoding output. This parameter is used together with OutputFileBase in GroupConfig.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>720p.mp4</para>
@@ -376,7 +374,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string OutputFileName { get; set; }
 
                 /// <summary>
-                /// <para>A JSON string of parameters to override the settings in the specified template.</para>
+                /// <para>The override parameters in JSON string format. This parameter allows you to override the parameters associated with the transcoding template.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{}</para>
@@ -386,7 +384,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string OverrideParams { get; set; }
 
                 /// <summary>
-                /// <para>The priority of the task, from 1 to 10. A higher value indicates a higher priority. Default: 6.</para>
+                /// <para>The priority. A larger value indicates a higher priority. Valid values: 1 to 10. Default value: 6.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>6</para>

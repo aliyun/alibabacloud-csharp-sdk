@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetAvatarResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetAvatarResponseBodyData Data { get; set; }
         public class GetAvatarResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The information about the digital human.</para>
+            /// <para>The digital human.</para>
             /// </summary>
             [NameInMap("Avatar")]
             [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string AvatarDescription { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the digital human.</para>
+                /// <para>The digital human ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Avatar-XXXX</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string AvatarType { get; set; }
 
                 /// <summary>
-                /// <para>The height of the digital human image in pixels.</para>
+                /// <para>The height of the digital human image, in pixels.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1920</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Thumbnail { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the digital human supports alpha channels.</para>
+                /// <para>Indicates whether the digital human supports the alpha channel.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public bool? Transparent { get; set; }
 
                 /// <summary>
-                /// <para>The width of the digital human image in pixels.</para>
+                /// <para>The width of the digital human image, in pixels.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1080</para>
@@ -128,12 +128,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b></para>
-        /// </description></item>
-        /// <item><description><para><b>false</b></para>
-        /// </description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

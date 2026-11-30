@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetPublicMediaInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>Media asset information</para>
+        /// <para>The media asset information.</para>
         /// </summary>
         [NameInMap("MediaInfo")]
         [Validation(Required=false)]
         public GetPublicMediaInfoResponseBodyMediaInfo MediaInfo { get; set; }
         public class GetPublicMediaInfoResponseBodyMediaInfo : TeaModel {
             /// <summary>
-            /// <para>Public media asset dynamic metadata</para>
+            /// <para>The dynamic metadata of the public media asset.</para>
             /// </summary>
             [NameInMap("DynamicMetaData")]
             [Validation(Required=false)]
             public GetPublicMediaInfoResponseBodyMediaInfoDynamicMetaData DynamicMetaData { get; set; }
             public class GetPublicMediaInfoResponseBodyMediaInfoDynamicMetaData : TeaModel {
                 /// <summary>
-                /// <para>Metadata in JSON format</para>
+                /// <para>The metadata in JSON format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;AuditionUrl&quot;: &quot;<a href="http://example-bucket.cdn.domain.com/example.mp4">http://example-bucket.cdn.domain.com/example.mp4</a>&quot;, &quot;AuditionCount&quot;: 3}</para>
@@ -34,14 +34,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Data { get; set; }
 
                 /// <summary>
-                /// <para>Type. Valid values:</para>
+                /// <para>The type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>&quot;ai&quot;: AI data processed from raw AI results</para>
-                /// </description></item>
-                /// <item><description><para>&quot;user-defined&quot;: User-defined metadata</para>
-                /// </description></item>
-                /// <item><description><para>&quot;system&quot;: System-provided</para>
-                /// </description></item>
+                /// <item><description>&quot;ai&quot;: AI data processed from original AI results</description></item>
+                /// <item><description>&quot;user-defined&quot;: user-defined metadata</description></item>
+                /// <item><description>&quot;system&quot;: system-generated metadata</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -61,14 +58,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<GetPublicMediaInfoResponseBodyMediaInfoFileInfoList> FileInfoList { get; set; }
             public class GetPublicMediaInfoResponseBodyMediaInfoFileInfoList : TeaModel {
                 /// <summary>
-                /// <para>Audio stream information. A media asset may contain multiple audio streams.</para>
+                /// <para>The audio stream information. A media asset may contain multiple audio streams.</para>
                 /// </summary>
                 [NameInMap("AudioStreamInfoList")]
                 [Validation(Required=false)]
                 public List<GetPublicMediaInfoResponseBodyMediaInfoFileInfoListAudioStreamInfoList> AudioStreamInfoList { get; set; }
                 public class GetPublicMediaInfoResponseBodyMediaInfoFileInfoListAudioStreamInfoList : TeaModel {
                     /// <summary>
-                    /// <para>bitrate</para>
+                    /// <para>The bitrate of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>192.0</para>
@@ -78,7 +75,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Bitrate { get; set; }
 
                     /// <summary>
-                    /// <para>Sound channel output layout</para>
+                    /// <para>The channel layout.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>stereo</para>
@@ -88,7 +85,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string ChannelLayout { get; set; }
 
                     /// <summary>
-                    /// <para>the number of sound channels</para>
+                    /// <para>The number of channels.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -98,7 +95,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Channels { get; set; }
 
                     /// <summary>
-                    /// <para>Long name of the encoding format</para>
+                    /// <para>The long name of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AAC (Advanced Audio Coding)</para>
@@ -108,7 +105,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecLongName { get; set; }
 
                     /// <summary>
-                    /// <para>short name of the encoding format</para>
+                    /// <para>The short name of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>aac</para>
@@ -118,7 +115,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecName { get; set; }
 
                     /// <summary>
-                    /// <para>Encoding format tag</para>
+                    /// <para>The codec tag.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0x6134706d</para>
@@ -128,7 +125,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecTag { get; set; }
 
                     /// <summary>
-                    /// <para>Encoding format tag text</para>
+                    /// <para>The codec tag string.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mp4a</para>
@@ -138,7 +135,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecTagString { get; set; }
 
                     /// <summary>
-                    /// <para>Codec time base</para>
+                    /// <para>The time base of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1/44100</para>
@@ -148,7 +145,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecTimeBase { get; set; }
 
                     /// <summary>
-                    /// <para>Duration</para>
+                    /// <para>The duration of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>16.2</para>
@@ -158,7 +155,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Duration { get; set; }
 
                     /// <summary>
-                    /// <para>Audio frame rate</para>
+                    /// <para>The audio frame rate.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -168,7 +165,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Fps { get; set; }
 
                     /// <summary>
-                    /// <para>Audio stream ordinal number</para>
+                    /// <para>The index of the audio stream.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -178,7 +175,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Index { get; set; }
 
                     /// <summary>
-                    /// <para>Language</para>
+                    /// <para>The language.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>und</para>
@@ -188,7 +185,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Lang { get; set; }
 
                     /// <summary>
-                    /// <para>Total number of frames</para>
+                    /// <para>The total number of frames.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>162</para>
@@ -198,7 +195,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string NumFrames { get; set; }
 
                     /// <summary>
-                    /// <para>codec profile</para>
+                    /// <para>The codec profile.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>High</para>
@@ -208,7 +205,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Profile { get; set; }
 
                     /// <summary>
-                    /// <para>Sampling format</para>
+                    /// <para>The sampling format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>fltp</para>
@@ -218,7 +215,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string SampleFmt { get; set; }
 
                     /// <summary>
-                    /// <para>Sample rate</para>
+                    /// <para>The sample rate.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>44100</para>
@@ -228,7 +225,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string SampleRate { get; set; }
 
                     /// <summary>
-                    /// <para>Start time</para>
+                    /// <para>The start time.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.000000</para>
@@ -238,7 +235,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string StartTime { get; set; }
 
                     /// <summary>
-                    /// <para>Timebase</para>
+                    /// <para>The timebase.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1/44100</para>
@@ -250,14 +247,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>Basic file information, including duration and size.</para>
+                /// <para>The basic information about the file, including the duration and size.</para>
                 /// </summary>
                 [NameInMap("FileBasicInfo")]
                 [Validation(Required=false)]
                 public GetPublicMediaInfoResponseBodyMediaInfoFileInfoListFileBasicInfo FileBasicInfo { get; set; }
                 public class GetPublicMediaInfoResponseBodyMediaInfoFileInfoListFileBasicInfo : TeaModel {
                     /// <summary>
-                    /// <para>Bitrate</para>
+                    /// <para>The bitrate of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>192.0</para>
@@ -267,7 +264,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Bitrate { get; set; }
 
                     /// <summary>
-                    /// <para>Duration</para>
+                    /// <para>The duration of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>16.2</para>
@@ -277,7 +274,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Duration { get; set; }
 
                     /// <summary>
-                    /// <para>File name</para>
+                    /// <para>The name of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>example.mp4</para>
@@ -287,7 +284,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string FileName { get; set; }
 
                     /// <summary>
-                    /// <para>File Size (bytes)</para>
+                    /// <para>The size of the file in bytes.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>27007</para>
@@ -297,7 +294,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string FileSize { get; set; }
 
                     /// <summary>
-                    /// <para>File status</para>
+                    /// <para>The status of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Normal</para>
@@ -307,7 +304,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string FileStatus { get; set; }
 
                     /// <summary>
-                    /// <para>File type</para>
+                    /// <para>The type of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>source_file</para>
@@ -317,7 +314,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string FileType { get; set; }
 
                     /// <summary>
-                    /// <para>Preview or sample playback URL for the copyrighted media asset.</para>
+                    /// <para>The preview URL for copyrighted media assets.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="http://example-bucket.cdn.domain.com/example.mp4">http://example-bucket.cdn.domain.com/example.mp4</a></para>
@@ -327,7 +324,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string FileUrl { get; set; }
 
                     /// <summary>
-                    /// <para>Container format</para>
+                    /// <para>The container format of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mp4</para>
@@ -337,7 +334,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string FormatName { get; set; }
 
                     /// <summary>
-                    /// <para>Height</para>
+                    /// <para>The height of the video.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -347,7 +344,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Height { get; set; }
 
                     /// <summary>
-                    /// <para>File storage area</para>
+                    /// <para>The region where the file is stored.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-shanghai</para>
@@ -357,7 +354,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Region { get; set; }
 
                     /// <summary>
-                    /// <para>Width</para>
+                    /// <para>The width of the video.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -369,14 +366,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>Caption stream information. A media asset may have multiple caption streams.</para>
+                /// <para>The subtitle stream information. A media asset may contain multiple subtitle streams.</para>
                 /// </summary>
                 [NameInMap("SubtitleStreamInfoList")]
                 [Validation(Required=false)]
                 public List<GetPublicMediaInfoResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList> SubtitleStreamInfoList { get; set; }
                 public class GetPublicMediaInfoResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList : TeaModel {
                     /// <summary>
-                    /// <para>Long name of encoding format</para>
+                    /// <para>The long name of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>SubRip Text</para>
@@ -386,7 +383,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecLongName { get; set; }
 
                     /// <summary>
-                    /// <para>Brief name of encoding format</para>
+                    /// <para>The short name of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>srt</para>
@@ -396,7 +393,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecName { get; set; }
 
                     /// <summary>
-                    /// <para>Encoding format tag</para>
+                    /// <para>The codec tag.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>unicode</para>
@@ -406,7 +403,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecTag { get; set; }
 
                     /// <summary>
-                    /// <para>Encoding format mark text</para>
+                    /// <para>The codec tag string.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>unicode</para>
@@ -416,7 +413,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecTagString { get; set; }
 
                     /// <summary>
-                    /// <para>Codec time base</para>
+                    /// <para>The time base of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>29.97</para>
@@ -426,7 +423,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecTimeBase { get; set; }
 
                     /// <summary>
-                    /// <para>Duration</para>
+                    /// <para>The duration of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -436,7 +433,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Duration { get; set; }
 
                     /// <summary>
-                    /// <para>Caption stream ordinal number</para>
+                    /// <para>The index of the subtitle stream.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -446,7 +443,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Index { get; set; }
 
                     /// <summary>
-                    /// <para>Language</para>
+                    /// <para>The language.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>und</para>
@@ -456,7 +453,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Lang { get; set; }
 
                     /// <summary>
-                    /// <para>Start time</para>
+                    /// <para>The start time.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -466,7 +463,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string StartTime { get; set; }
 
                     /// <summary>
-                    /// <para>Time base</para>
+                    /// <para>The timebase.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>30</para>
@@ -478,14 +475,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>Video stream information; a media asset may contain multiple video streams.</para>
+                /// <para>The video stream information. A media asset may contain multiple video streams.</para>
                 /// </summary>
                 [NameInMap("VideoStreamInfoList")]
                 [Validation(Required=false)]
                 public List<GetPublicMediaInfoResponseBodyMediaInfoFileInfoListVideoStreamInfoList> VideoStreamInfoList { get; set; }
                 public class GetPublicMediaInfoResponseBodyMediaInfoFileInfoListVideoStreamInfoList : TeaModel {
                     /// <summary>
-                    /// <para>average frame rate</para>
+                    /// <para>The average frame rate.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>24.0</para>
@@ -495,7 +492,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string AvgFPS { get; set; }
 
                     /// <summary>
-                    /// <para>bitrate</para>
+                    /// <para>The bitrate of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1001.594</para>
@@ -505,7 +502,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Bitrate { get; set; }
 
                     /// <summary>
-                    /// <para>Long name of the encoding format</para>
+                    /// <para>The long name of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</para>
@@ -515,7 +512,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecLongName { get; set; }
 
                     /// <summary>
-                    /// <para>Encoding format short name</para>
+                    /// <para>The short name of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>h264</para>
@@ -525,7 +522,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecName { get; set; }
 
                     /// <summary>
-                    /// <para>Encoding format tag</para>
+                    /// <para>The codec tag.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0x0000</para>
@@ -535,7 +532,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecTag { get; set; }
 
                     /// <summary>
-                    /// <para>Encoding format mark text</para>
+                    /// <para>The codec tag string.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>[0][0][0][0]</para>
@@ -545,7 +542,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecTagString { get; set; }
 
                     /// <summary>
-                    /// <para>Codec time base</para>
+                    /// <para>The time base of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1/48</para>
@@ -555,7 +552,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecTimeBase { get; set; }
 
                     /// <summary>
-                    /// <para>Encoded display aspect ratio</para>
+                    /// <para>The display aspect ratio.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0:1</para>
@@ -565,7 +562,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Dar { get; set; }
 
                     /// <summary>
-                    /// <para>Duration</para>
+                    /// <para>The duration of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>216.206706</para>
@@ -575,7 +572,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Duration { get; set; }
 
                     /// <summary>
-                    /// <para>video frame rate</para>
+                    /// <para>The video frame rate.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>24.0</para>
@@ -585,7 +582,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Fps { get; set; }
 
                     /// <summary>
-                    /// <para>Whether B-frames are present</para>
+                    /// <para>Indicates whether the video stream contains B-frames.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -595,7 +592,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string HasBFrames { get; set; }
 
                     /// <summary>
-                    /// <para>Height</para>
+                    /// <para>The height of the video.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>540</para>
@@ -605,7 +602,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Height { get; set; }
 
                     /// <summary>
-                    /// <para>Video stream ordinal number</para>
+                    /// <para>The index of the video stream.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -615,7 +612,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Index { get; set; }
 
                     /// <summary>
-                    /// <para>Language</para>
+                    /// <para>The language.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>und</para>
@@ -625,7 +622,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Lang { get; set; }
 
                     /// <summary>
-                    /// <para>Encoding Level</para>
+                    /// <para>The encoding level.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>30</para>
@@ -635,7 +632,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Level { get; set; }
 
                     /// <summary>
-                    /// <para>total number of frames</para>
+                    /// <para>The total number of frames.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5184</para>
@@ -645,7 +642,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string NbFrames { get; set; }
 
                     /// <summary>
-                    /// <para>Total number of frames</para>
+                    /// <para>The total number of frames.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5184</para>
@@ -655,7 +652,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string NumFrames { get; set; }
 
                     /// <summary>
-                    /// <para>Pixel format</para>
+                    /// <para>The pixel format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>yuv420p</para>
@@ -665,7 +662,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string PixFmt { get; set; }
 
                     /// <summary>
-                    /// <para>codec profile</para>
+                    /// <para>The codec profile.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>High</para>
@@ -675,7 +672,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Profile { get; set; }
 
                     /// <summary>
-                    /// <para>rotate</para>
+                    /// <para>The rotation angle.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -685,7 +682,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Rotate { get; set; }
 
                     /// <summary>
-                    /// <para>Sample Aspect Ratio (SAR)</para>
+                    /// <para>The sample aspect ratio.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0:1</para>
@@ -695,7 +692,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Sar { get; set; }
 
                     /// <summary>
-                    /// <para>start time</para>
+                    /// <para>The start time.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.081706</para>
@@ -705,7 +702,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string StartTime { get; set; }
 
                     /// <summary>
-                    /// <para>time base</para>
+                    /// <para>The timebase.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1/12288</para>
@@ -715,7 +712,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Timebase { get; set; }
 
                     /// <summary>
-                    /// <para>Width</para>
+                    /// <para>The width of the video.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>960</para>
@@ -736,7 +733,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public GetPublicMediaInfoResponseBodyMediaInfoMediaBasicInfo MediaBasicInfo { get; set; }
             public class GetPublicMediaInfoResponseBodyMediaInfoMediaBasicInfo : TeaModel {
                 /// <summary>
-                /// <para>Media asset business type</para>
+                /// <para>The business type of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>general</para>
@@ -746,7 +743,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string BusinessType { get; set; }
 
                 /// <summary>
-                /// <para>categorization</para>
+                /// <para>The category of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>category</para>
@@ -756,7 +753,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Category { get; set; }
 
                 /// <summary>
-                /// <para>thumbnail URL</para>
+                /// <para>The URL of the cover image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=</a><ExpireTime>&amp;OSSAccessKeyId=<OSSAccessKeyId>&amp;Signature=<Signature>&amp;security-token=<SecurityToken></para>
@@ -766,7 +763,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string CoverURL { get; set; }
 
                 /// <summary>
-                /// <para>Media asset creation time</para>
+                /// <para>The time when the media asset was created.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-12-26T04:11:08Z</para>
@@ -776,7 +773,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>Media asset deletion time</para>
+                /// <para>The time when the media asset was deleted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-12-26T04:11:15Z</para>
@@ -786,7 +783,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string DeletedTime { get; set; }
 
                 /// <summary>
-                /// <para>Content description</para>
+                /// <para>The description of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>description</para>
@@ -806,17 +803,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string MediaId { get; set; }
 
                 /// <summary>
-                /// <para>label</para>
+                /// <para>The tags of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>tag1</para>
+                /// <para>tag1,tag2</para>
                 /// </summary>
                 [NameInMap("MediaTags")]
                 [Validation(Required=false)]
                 public string MediaTags { get; set; }
 
                 /// <summary>
-                /// <para>media asset Type</para>
+                /// <para>The media type of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>video</para>
@@ -826,7 +823,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string MediaType { get; set; }
 
                 /// <summary>
-                /// <para>Updated At</para>
+                /// <para>The time when the media asset was modified.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-12-26T04:11:10Z</para>
@@ -836,7 +833,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string ModifiedTime { get; set; }
 
                 /// <summary>
-                /// <para>Source</para>
+                /// <para>The source of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss</para>
@@ -846,7 +843,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>sprite</para>
+                /// <para>The sprite images.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[{&quot;bucket&quot;:&quot;example-bucket&quot;,&quot;count&quot;:&quot;32&quot;,&quot;iceJobId&quot;:&quot;<b><b><b>83ec44d58b2069def2e</b></b></b>&quot;,&quot;location&quot;:&quot;oss-cn-shanghai&quot;,&quot;snapshotRegular&quot;:&quot;example/example-{Count}.jpg&quot;,&quot;spriteRegular&quot;:&quot;example/example-{TileCount}.jpg&quot;,&quot;templateId&quot;:&quot;<b><b><b>e438b14ff39293eaec25</b></b></b>&quot;,&quot;tileCount&quot;:&quot;1&quot;}]</para>
@@ -856,7 +853,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string SpriteImages { get; set; }
 
                 /// <summary>
-                /// <para>Resource status</para>
+                /// <para>The status of the resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Normal</para>
@@ -866,7 +863,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>title</para>
+                /// <para>The title of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>title</para>
@@ -876,7 +873,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Title { get; set; }
 
                 /// <summary>
-                /// <para>User Data</para>
+                /// <para>The user data.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
@@ -888,7 +885,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>Media asset ID</para>
+            /// <para>The ID of the media asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>icepublic-<b><b>14e501538aeef0a3140176f6</b></b></para>

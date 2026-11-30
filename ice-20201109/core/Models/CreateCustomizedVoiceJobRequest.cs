@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The gender. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>female: female.</description></item>
-        /// <item><description>male: male.</description></item>
+        /// <item><description>female: Female.</description></item>
+        /// <item><description>male: Male.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -27,9 +27,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The scenario. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>story: story.</description></item>
-        /// <item><description>interaction: interaction.</description></item>
-        /// <item><description>navigation: navigation.</description></item>
+        /// <item><description>story: Story.</description></item>
+        /// <item><description>interaction: Interaction.</description></item>
+        /// <item><description>navigation: Navigation.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -41,9 +41,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Scenario { get; set; }
 
         /// <summary>
-        /// <para>The voice description.</para>
+        /// <para>The description of the voice.</para>
         /// <list type="bullet">
-        /// <item><description>The description cannot exceed 256 characters.</description></item>
+        /// <item><description>The description cannot exceed 256 characters in length.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -54,11 +54,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string VoiceDesc { get; set; }
 
         /// <summary>
-        /// <para>The custom voice ID (English name or pinyin of the voice).</para>
+        /// <para>The custom voice ID, which can be the English name or Pinyin of the voice.</para>
         /// <list type="bullet">
-        /// <item><description>The ID cannot be the same as any of your other custom voice IDs.</description></item>
-        /// <item><description>The ID cannot exceed 32 characters.</description></item>
-        /// <item><description>Only letters and numbers are supported.</description></item>
+        /// <item><description>The ID cannot be the same as the ID of any other custom voice.</description></item>
+        /// <item><description>The ID cannot exceed 32 characters in length.</description></item>
+        /// <item><description>Only letters and digits are supported.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -70,9 +70,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string VoiceId { get; set; }
 
         /// <summary>
-        /// <para>The voice name (generally a Chinese name).</para>
+        /// <para>The name of the voice, which is typically a Chinese name.</para>
         /// <list type="bullet">
-        /// <item><description>The name cannot exceed 32 characters.</description></item>
+        /// <item><description>The name cannot exceed 32 characters in length.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

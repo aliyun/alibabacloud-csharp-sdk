@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListCustomTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the template.</para>
+        /// <para>The template name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-template</para>
@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The sort order of the results. Valid values:</para>
+        /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>CreationTime:Desc</c>: Sorts the results by Creation Time in descending order.</para>
-        /// </description></item>
-        /// <item><description><para><c>CreationTime:Asc</c>: Sorts the results by Creation Time in ascending order.</para>
-        /// </description></item>
+        /// <item><description>CreateTimeDesc: Sorts by creation time in descending order.</description></item>
+        /// <item><description>CreateTimeAsc: Sorts by creation time in ascending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The page number of the results to return.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -56,48 +54,31 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The subtype of the template. This parameter applies only when <c>Type</c> is set to 1, 2, 7, or 9.</para>
+        /// <para>The template subtype ID. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Transcoding Template subtypes:</para>
-        /// <list type="bullet">
-        /// <item><description><para>1: Normal (<c>Normal</c>)</para>
-        /// </description></item>
-        /// <item><description><para>2: Audio-only (<c>AudioTranscode</c>)</para>
-        /// </description></item>
-        /// <item><description><para>3: Remuxing (<c>Remux</c>)</para>
-        /// </description></item>
-        /// <item><description><para>4: Narrowband HD 1.0 (<c>NarrowBandV1</c>)</para>
-        /// </description></item>
-        /// <item><description><para>5: Narrowband HD 2.0 (<c>NarrowBandV2</c>)</para>
-        /// </description></item>
+        /// <item><description>Subtypes for transcode templates:<list type="bullet">
+        /// <item><description>1: Normal transcode template (Normal).</description></item>
+        /// <item><description>2: Audio transcode template (AudioTranscode).</description></item>
+        /// <item><description>3: Remux (Remux).</description></item>
+        /// <item><description>4: Narrowband HD 1.0 (NarrowBandV1).</description></item>
+        /// <item><description>5: Narrowband HD 2.0 (NarrowBandV2).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>Screenshot Template subtypes:</para>
-        /// <list type="bullet">
-        /// <item><description><para>1: Normal (<c>Normal</c>)</para>
-        /// </description></item>
-        /// <item><description><para>2: Sprite Image (<c>Sprite</c>)</para>
-        /// </description></item>
-        /// <item><description><para>3: WebVTT (<c>WebVtt</c>)</para>
-        /// </description></item>
+        /// <item><description>Subtypes for snapshot templates:<list type="bullet">
+        /// <item><description>1: Normal snapshot or static snapshot (Normal).</description></item>
+        /// <item><description>2: Sprite snapshot (Sprite).</description></item>
+        /// <item><description>3: WebVTT snapshot (WebVtt).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>AI Content Moderation subtypes:</para>
-        /// <list type="bullet">
-        /// <item><description><para>1: Video moderation (<c>Video</c>)</para>
-        /// </description></item>
-        /// <item><description><para>2: Audio moderation (<c>Audio</c>)</para>
-        /// </description></item>
-        /// <item><description><para>3: Image moderation (<c>Image</c>)</para>
-        /// </description></item>
+        /// <item><description>Subtypes for AI content moderation templates:<list type="bullet">
+        /// <item><description>1: Video moderation (Video).</description></item>
+        /// <item><description>2: Audio moderation (Audio).</description></item>
+        /// <item><description>3: Image moderation (Image).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>AI-powered Object Removal subtypes:</para>
-        /// <list type="bullet">
-        /// <item><description><para>1: Logo Removal (<c>VideoDelogo</c>)</para>
-        /// </description></item>
-        /// <item><description><para>2: Text Removal (<c>VideoDetext</c>)</para>
-        /// </description></item>
+        /// <item><description>Subtypes for AI intelligent erasure templates:<list type="bullet">
+        /// <item><description>1: Logo erasure (VideoDelogo).</description></item>
+        /// <item><description>2: Subtitle erasure (VideoDetext).</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -110,7 +91,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Subtype { get; set; }
 
         /// <summary>
-        /// <para>The ID of the template.</para>
+        /// <para>The template ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>96e8864746a0b6f3</b></b></para>
@@ -120,26 +101,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The type of the template. Valid values:</para>
+        /// <para>The templatetype. Separate multiple values with commas. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>1: Transcoding Template</para>
-        /// </description></item>
-        /// <item><description><para>2: Screenshot Template</para>
-        /// </description></item>
-        /// <item><description><para>3: Animated GIF Template</para>
-        /// </description></item>
-        /// <item><description><para>4: Image Watermark Template</para>
-        /// </description></item>
-        /// <item><description><para>5: Text Watermark Template</para>
-        /// </description></item>
-        /// <item><description><para>6: Subtitle Template</para>
-        /// </description></item>
-        /// <item><description><para>7: AI Content Moderation</para>
-        /// </description></item>
-        /// <item><description><para>8: AI-powered Smart Cover</para>
-        /// </description></item>
-        /// <item><description><para>9: AI-powered Object Removal</para>
-        /// </description></item>
+        /// <item><description>1: Transcode template.</description></item>
+        /// <item><description>2: Snapshot template.</description></item>
+        /// <item><description>3: Animated image template.</description></item>
+        /// <item><description>4: Image watermark template.</description></item>
+        /// <item><description>5: Text watermark template.</description></item>
+        /// <item><description>6: Subtitle template.</description></item>
+        /// <item><description>7: AI content moderation.</description></item>
+        /// <item><description>8: AI intelligent cover.</description></item>
+        /// <item><description>9: AI intelligent erasure.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

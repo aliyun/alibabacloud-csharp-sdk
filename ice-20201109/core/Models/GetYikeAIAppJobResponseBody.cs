@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AppId { get; set; }
 
         /// <summary>
-        /// <para>The input parameters for running the AI application. The value is a string obtained after JSON serialize.</para>
+        /// <para>The input parameters for running the AI application, serialized as a JSON string.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;LoadImage.1.TargetImage\&quot;:\&quot;MediaId1\&quot;}</para>
+        /// <para>{&quot;LoadImage.1.TargetImage&quot;:&quot;MediaId1&quot;}</para>
         /// </summary>
         [NameInMap("AppParams")]
         [Validation(Required=false)]
         public string AppParams { get; set; }
 
         /// <summary>
-        /// <para>The time when the task ended. The time is in the yyyy-mm-ddTHH:mm:ssZ format (UTC).</para>
+        /// <para>The end time of the task, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-02-06T18:53:18.809+08:00</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ExecutionFinishTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the task started. The time is in the yyyy-mm-ddTHH:mm:ssZ format (UTC).</para>
+        /// <para>The start time of the task, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-02-06T18:53:34.001+08:00</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FolderId { get; set; }
 
         /// <summary>
-        /// <para>The task ID.</para>
+        /// <para>The job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>cdb3e74639973036bc84</b></b></para>
@@ -188,11 +188,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The task status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Created: The task is created.</description></item>
-        /// <item><description>Queuing: The task is queuing.</description></item>
+        /// <item><description>Created: The task is newly created.</description></item>
+        /// <item><description>Queuing: The task is in the queue.</description></item>
         /// <item><description>Executing: The task is being executed.</description></item>
-        /// <item><description>Finished: The task is completed.</description></item>
-        /// <item><description>Failed: The task failed.</description></item>
+        /// <item><description>Finished: The task execution is complete.</description></item>
+        /// <item><description>Failed: The task execution failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

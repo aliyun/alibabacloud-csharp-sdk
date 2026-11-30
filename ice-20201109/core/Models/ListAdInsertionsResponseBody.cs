@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAdInsertionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>Array</para>
+        /// <para>The list of ad insertion configurations.</para>
         /// </summary>
         [NameInMap("Configs")]
         [Validation(Required=false)]
         public List<ListAdInsertionsResponseBodyConfigs> Configs { get; set; }
         public class ListAdInsertionsResponseBodyConfigs : TeaModel {
             /// <summary>
-            /// <para>Indicates whether ad marker passthrough is enabled.</para>
+            /// <para>The ad marker passthrough settings.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ON</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AdMarkerPassthrough { get; set; }
 
             /// <summary>
-            /// <para>The request URL of the ad decision server (ADS).</para>
+            /// <para>The URL of the ad decision server.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://ads.com/ad1?param1=%5Bpalyer_params.p1%5D">http://ads.com/ad1?param1=[palyer_params.p1]</a></para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AdsUrl { get; set; }
 
             /// <summary>
-            /// <para>The CDN configurations.</para>
+            /// <para>The CDN configuration.</para>
             /// </summary>
             [NameInMap("CdnConfig")]
             [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string AdSegmentUrlPrefix { get; set; }
 
                 /// <summary>
-                /// <para>The CDN prefix for content segments.</para>
+                /// <para>The CDN prefix for video content segments.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://cdn.com/">http://cdn.com/</a></para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The player parameter variables and aliases.</para>
+            /// <para>The aliases of the dynamic configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ConfigAliases { get; set; }
 
             /// <summary>
-            /// <para>The URL prefix for the source content.</para>
+            /// <para>The prefix of the content URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://source.com/">https://source.com/</a></para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ContentUrlPrefix { get; set; }
 
             /// <summary>
-            /// <para>The time when the configuration was created.</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-13T08:26:09Z</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the configuration was last modified.</para>
+            /// <para>The last modified time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-13T08:26:09Z</para>
@@ -110,21 +110,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string LastModified { get; set; }
 
             /// <summary>
-            /// <para>The playback endpoint configuration.</para>
+            /// <para>The manifest endpoint configuration.</para>
             /// </summary>
             [NameInMap("ManifestEndpointConfig")]
             [Validation(Required=false)]
             public ListAdInsertionsResponseBodyConfigsManifestEndpointConfig ManifestEndpointConfig { get; set; }
             public class ListAdInsertionsResponseBodyConfigsManifestEndpointConfig : TeaModel {
                 /// <summary>
-                /// <para>DASH manifest playback endpoint prefix</para>
+                /// <para>The prefix of the DASH manifest endpoint.</para>
                 /// </summary>
                 [NameInMap("DashPrefix")]
                 [Validation(Required=false)]
                 public string DashPrefix { get; set; }
 
                 /// <summary>
-                /// <para>The prefix of the playback endpoint for HLS manifests.</para>
+                /// <para>The prefix of the HLS manifest endpoint.</para>
                 /// </summary>
                 [NameInMap("HlsPrefix")]
                 [Validation(Required=false)]
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The personalization threshold that defines the maximum duration of underfilled time allowed in an ad break.</para>
+            /// <para>The threshold for personalization configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to retrieve in a subsequent request. If this parameter is used, the pagination parameters become invalid.</para>
+        /// <para>The maximum number of entries to return for the next page of results. When this parameter is specified, pagination parameters are ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used in the next request to retrieve a new page of results. If this parameter is used, the pagination parameters become invalid.</para>
+        /// <para>The token used to retrieve the next page of results. When this parameter is specified, pagination parameters are ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>*<em><b><b>8EqYpQbZ6Eh7+Zz8DxVYoQ</b></b></em></para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>11-DB8D-4A9A-875B-275798</b></b></b></para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The sorting order of the configurations by creation time. asc: ascending. desc: descending.</para>
+        /// <para>The sort order. Valid values: asc (ascending order by creation time) and desc (descending order by creation time).</para>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

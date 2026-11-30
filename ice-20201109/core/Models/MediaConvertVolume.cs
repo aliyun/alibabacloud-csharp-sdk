@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class MediaConvertVolume : TeaModel {
         /// <summary>
-        /// <para>The output volume.</para>
+        /// <para>The target volume.</para>
         /// <list type="bullet">
-        /// <item><description>This parameter takes effect only if Method is set to dynamic.</description></item>
+        /// <item><description>This parameter takes effect only when Method is set to dynamic.</description></item>
         /// <item><description>Unit: dB.</description></item>
-        /// <item><description>Valid values: [-70,-5].</description></item>
+        /// <item><description>Value range: -70 to -5.</description></item>
         /// <item><description>Default value: -6.</description></item>
         /// </list>
         /// 
@@ -26,12 +26,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? IntegratedLoudnessTarget { get; set; }
 
         /// <summary>
-        /// <para>The amount of gain to apply, relative to the input audio.</para>
+        /// <para>The volume increase relative to the input audio.</para>
         /// <list type="bullet">
-        /// <item><description>This parameter takes effect only if Method is set to linear.</description></item>
+        /// <item><description>This parameter takes effect only when Method is set to linear.</description></item>
         /// <item><description>Unit: dB.</description></item>
-        /// <item><description>Valid values: less than or equal to 20.</description></item>
-        /// <item><description>Default value: -20.</description></item>
+        /// <item><description>Value range: up to 20 dB.</description></item>
+        /// <item><description>Default value: -20 dB.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,11 +42,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? Level { get; set; }
 
         /// <summary>
-        /// <para>The target loudness range.</para>
+        /// <para>The fluctuation range relative to the target volume.</para>
         /// <list type="bullet">
-        /// <item><description>This parameter takes effect only if Method is set to dynamic.</description></item>
+        /// <item><description>This parameter takes effect only when Method is set to dynamic.</description></item>
         /// <item><description>Unit: dB.</description></item>
-        /// <item><description>Valid values: [1,20].</description></item>
+        /// <item><description>Value range: 1 to 20.</description></item>
         /// <item><description>Default value: 8.</description></item>
         /// </list>
         /// 
@@ -58,35 +58,27 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? LoudnessRangeTarget { get; set; }
 
         /// <summary>
-        /// <para>The volume adjustment method. Valid values:</para>
+        /// <para>The volume adjustment method.</para>
         /// <list type="bullet">
-        /// <item><description>auto</description></item>
-        /// <item><description>dynamic</description></item>
-        /// <item><description>linear</description></item>
+        /// <item><description>auto: Automatic adjustment.</description></item>
+        /// <item><description>dynamic: Dynamic adjustment.</description></item>
+        /// <item><description>linear: Linear adjustment.</description></item>
         /// <item><description>Default value: dynamic.</description></item>
-        /// </list>
-        /// <!---->
-        /// 
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// <item><description></description></item>
-        /// <item><description></description></item>
-        /// <item><description></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>linear</para>
+        /// <para>dynamic</para>
         /// </summary>
         [NameInMap("Method")]
         [Validation(Required=false)]
         public string Method { get; set; }
 
         /// <summary>
-        /// <para>The maximum volume.</para>
+        /// <para>The peak volume.</para>
         /// <list type="bullet">
-        /// <item><description>This parameter takes effect only if Method is set to dynamic.</description></item>
+        /// <item><description>This parameter takes effect only when Method is set to dynamic.</description></item>
         /// <item><description>Unit: dB.</description></item>
-        /// <item><description>Valid values: [-9,0].</description></item>
+        /// <item><description>Value range: -9 to 0.</description></item>
         /// <item><description>Default value: -1.</description></item>
         /// </list>
         /// 

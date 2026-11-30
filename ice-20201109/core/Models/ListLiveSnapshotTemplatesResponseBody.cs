@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of items per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<ListLiveSnapshotTemplatesResponseBodyTemplateList> TemplateList { get; set; }
         public class ListLiveSnapshotTemplatesResponseBodyTemplateList : TeaModel {
             /// <summary>
-            /// <para>The time when the template was created. The time format is UTC.</para>
+            /// <para>The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-20T02:48:58Z</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateName { get; set; }
 
             /// <summary>
-            /// <para>The snapshot interval in seconds.</para>
+            /// <para>The snapshot interval, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? TimeInterval { get; set; }
 
             /// <summary>
-            /// <para>The type of the template.</para>
+            /// <para>The templatetype.</para>
             /// 
             /// <b>Example:</b>
             /// <para>custom</para>

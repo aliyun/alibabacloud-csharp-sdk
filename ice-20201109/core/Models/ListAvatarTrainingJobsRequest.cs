@@ -10,12 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAvatarTrainingJobsRequest : TeaModel {
         /// <summary>
-        /// <list type="bullet">
-        /// <item><description><para>The page number.</para>
-        /// </description></item>
-        /// <item><description><para>Default value: 1.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -25,13 +20,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
+        /// <para>The number of entries per page.</para>
         /// <list type="bullet">
-        /// <item><description><para>The number of entries per page.</para>
-        /// </description></item>
-        /// <item><description><para>Default value: 10.</para>
-        /// </description></item>
-        /// <item><description><para>Valid values: 1 to 100.</para>
-        /// </description></item>
+        /// <item><description>Default value: 10</description></item>
+        /// <item><description>Maximum value: 100</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,10 +34,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The task status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>The job state.</para>
+        /// <item><description><para>Init: initialized or draft</para>
         /// </description></item>
-        /// <item><description><para>Valid values: Init, Queuing, Training, Success, and Fail.</para>
+        /// <item><description><para>Queuing: queuing</para>
+        /// </description></item>
+        /// <item><description><para>Training: training</para>
+        /// </description></item>
+        /// <item><description><para>Success: training succeeded</para>
+        /// </description></item>
+        /// <item><description><para>Fail: training failed</para>
         /// </description></item>
         /// </list>
         /// 

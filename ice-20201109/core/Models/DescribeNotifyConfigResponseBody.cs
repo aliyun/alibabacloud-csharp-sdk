@@ -9,12 +9,18 @@ using Tea;
 namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DescribeNotifyConfigResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The OSS output directory prefix for sentence-level audio recording, in the format of <c>oss://&lt;bucket&gt;/&lt;prefix&gt;/</c>. This field is required when custom OSS recording is enabled. The service automatically generates the recording directory and WAV file names under this prefix. This is not the path to a specific final WAV file, nor is it an HTTPS download URL.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>oss://example-bucket/ai-agent-recordings/</para>
+        /// </summary>
         [NameInMap("AudioOssPath")]
         [Validation(Required=false)]
         public string AudioOssPath { get; set; }
 
         /// <summary>
-        /// <para>The URL where event callbacks are sent.</para>
+        /// <para>The URL used to receive callback notifications.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://customer.com/callback">http://customer.com/callback</a></para>
@@ -23,6 +29,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         [Validation(Required=false)]
         public string CallbackUrl { get; set; }
 
+        /// <summary>
+        /// <para>Indicates whether to enable the user OSS output for sentence-level audio recording. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Enabled.</description></item>
+        /// <item><description>false: Disabled.
+        /// When this feature is enabled, you must also enable notifications, configure a callback URL, specify a valid OSS directory, and subscribe to the corresponding recording events.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
         [NameInMap("EnableAudioRecording")]
         [Validation(Required=false)]
         public bool? EnableAudioRecording { get; set; }
@@ -38,14 +55,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public bool? EnableNotify { get; set; }
 
         /// <summary>
-        /// <para>The event types. If you do not specify this parameter, all event types are selected by default.</para>
+        /// <para>The event types. If not specified, all event types are selected. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>agent_start</c>: The agent is ready.</para>
-        /// </description></item>
-        /// <item><description><para><c>agent_stop</c>: The agent is stopped.</para>
-        /// </description></item>
-        /// <item><description><para><c>error</c>: The task encountered an error.</para>
-        /// </description></item>
+        /// <item><description>agent_start: The agent is ready.</description></item>
+        /// <item><description>agent_stop: The agent is stopped.</description></item>
+        /// <item><description>error: A task error occurred.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,7 +70,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EventTypes { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier for the request.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7B117AF5-2A16-412C-B127-FA6175ED1AD0</para>
@@ -66,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The authentication token used to verify the callback. This token is included in the <c>Authorization</c> field of the request header for each event callback.</para>
+        /// <para>The authentication token for callbacks. This token is included in the Authorization header of the callback request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJhcHBpZCI6ICIxMjM0MTIzNxxxxx</para>

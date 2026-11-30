@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitSceneTimelineOrganizationJobRequest : TeaModel {
         /// <summary>
-        /// <para>The editing configuration. Its structure depends on the value of JobType.</para>
+        /// <para>The editing configuration. This parameter is the same as the EditingConfig parameter for the one-click video generation intelligent graphic matching and high-energy mashup features.</para>
         /// <list type="bullet">
-        /// <item><description><para>When JobType is set to Smart_Mix_Timeline_Organize, see <a href="https://help.aliyun.com/zh/ims/use-cases/intelligent-graphic-matching-into-a-piece/?spm=a2c4g.11186623.help-menu-193643.d_3_2_0_1.7c3d6997qndkZj">Image-text matching</a>.</para>
-        /// </description></item>
-        /// <item><description><para>When JobType is set to Screen_Media_Highlights_Timeline_Organize, see <a href="https://help.aliyun.com/zh/ims/use-cases/create-highlight-videos?spm=a2c4g.11186623.help-menu-193643.d_3_2_0_3.84b5661bIcQULE">Highlight mashup</a>.</para>
-        /// </description></item>
+        /// <item><description>When JobType is set to Smart_Mix_Timeline_Organize, see <a href="https://www.alibabacloud.com/help/en/ims/use-cases/intelligent-graphic-matching-into-a-piece/">Parameter settings for intelligent graphic matching</a>.</description></item>
+        /// <item><description>When JobType is set to Screen_Media_Highlights_Timeline_Organize, see <a href="https://www.alibabacloud.com/help/en/ims/use-cases/create-highlight-videos">Parameter settings for high-energy mashup</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,24 +34,22 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EditingConfig { get; set; }
 
         /// <summary>
-        /// <para>The input configuration. Its structure and required fields depend on the value of JobType.</para>
+        /// <para>The input configuration. This parameter is the same as the InputConfig parameter for the one-click video generation intelligent graphic matching and high-energy mashup features.</para>
         /// <list type="bullet">
-        /// <item><description><para>When JobType is set to Smart_Mix_Timeline_Organize, see <a href="https://help.aliyun.com/zh/ims/use-cases/intelligent-graphic-matching-into-a-piece/?spm=a2c4g.11186623.help-menu-193643.d_3_2_0_1.7c3d6997qndkZj">Image-text matching</a>.</para>
-        /// </description></item>
-        /// <item><description><para>When JobType is set to Screen_Media_Highlights_Timeline_Organize, see <a href="https://help.aliyun.com/zh/ims/use-cases/create-highlight-videos?spm=a2c4g.11186623.help-menu-193643.d_3_2_0_3.84b5661bIcQULE">Highlight mashup</a>.</para>
-        /// </description></item>
+        /// <item><description>When JobType is set to Smart_Mix_Timeline_Organize, see <a href="https://www.alibabacloud.com/help/en/ims/use-cases/intelligent-graphic-matching-into-a-piece/">Parameter settings for intelligent graphic matching</a>.</description></item>
+        /// <item><description>When JobType is set to Screen_Media_Highlights_Timeline_Organize, see <a href="https://www.alibabacloud.com/help/en/ims/use-cases/create-highlight-videos">Parameter settings for high-energy mashup</a>.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
-        /// &quot;BackgroundMusic&quot;: &quot;<b><b>75c3936f3a8743850f2da942</b></b>&quot;,
-        /// &quot;MediaArray&quot;: [
-        /// &quot;<a href="https://test-bucket.oss-cn-shanghai.aliyuncs.com/test.mp4">https://test-bucket.oss-cn-shanghai.aliyuncs.com/test.mp4</a>&quot;
-        /// ],
-        /// &quot;SpeechTextArray&quot;: [
-        /// &quot;A new Freshippo store just opened at the nearby mall., today Yesfirst day of opening&quot;
-        /// ]
+        ///     &quot;BackgroundMusic&quot;: &quot;<b><b>75c3936f3a8743850f2da942</b></b>&quot;,
+        ///     &quot;MediaArray&quot;: [
+        ///         &quot;<a href="https://test-bucket.oss-cn-shanghai.aliyuncs.com/test.mp4">https://test-bucket.oss-cn-shanghai.aliyuncs.com/test.mp4</a>&quot;
+        ///     ],
+        ///     &quot;SpeechTextArray&quot;: [
+        ///         &quot;A new Hema Fresh store just opened at the mall nearby, and today is its grand opening.&quot;
+        ///     ]
         /// }</para>
         /// </summary>
         [NameInMap("InputConfig")]
@@ -61,19 +57,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputConfig { get; set; }
 
         /// <summary>
-        /// <para>The job type. Valid values:</para>
+        /// <para>The task type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Smart_Mix_Timeline_Organize: Image-text matching.</para>
-        /// </description></item>
-        /// <item><description><para>Screen_Media_Highlights_Timeline_Organize: Highlight mashup.</para>
-        /// </description></item>
+        /// <item><description>Smart_Mix_Timeline_Organize: intelligent matching timeline orchestration.</description></item>
+        /// <item><description>Screen_Media_Highlights_Timeline_Organize: high-energy mashup timeline orchestration.</description></item>
         /// </list>
-        /// <para>Differences:</para>
+        /// <para>Differences between the two scenarios:</para>
         /// <list type="bullet">
-        /// <item><description><para>Image-text matching: Arranges a timeline based on the results of matching a voiceover script to media assets. Ideal for bulk marketing videos and general-purpose montages.</para>
-        /// </description></item>
-        /// <item><description><para>Highlight mashup: Arranges a timeline based on the results of highlight clip selection. Ideal for creating action-packed highlight reels from short-form dramas.</para>
-        /// </description></item>
+        /// <item><description>Intelligent matching: automatically organizes one or more timelines for final videos based on the material selection results of the intelligent matching scenario (the matching results of voiceover scripts and materials). This scenario is mostly applicable to batch marketing and general mashup scenarios.</description></item>
+        /// <item><description>High-energy mashup: automatically organizes one or more timelines for final videos based on the material selection results of the high-energy mashup scenario (the selection results of high-energy clips). This scenario is mostly applicable to high-energy mashup scenarios for short dramas.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -85,32 +77,32 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobType { get; set; }
 
         /// <summary>
-        /// <para>The media selection results from a previously run SubmitSceneMediaSelectionJob. You can retrieve this result by calling GetBatchMediaProducingJob.</para>
+        /// <para>The material selection results. You can call SubmitSceneMediaSelectionJob to submit a material selection task and call GetBatchMediaProducingJob to obtain the selection results.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
-        /// &quot;textMatchMediaOutputList&quot;: [{
-        /// &quot;textMatchMediaSentenceOutputList&quot;: [{
-        /// &quot;duration&quot;: 3.366667,
-        /// &quot;matchClipList&quot;: [{
-        /// &quot;endTime&quot;: 11.16,
-        /// &quot;mediaId&quot;: &quot;<b><b>a0900f5071efbf1ce7e6c66a</b></b>&quot;,
-        /// &quot;startTime&quot;: 8.04
-        /// }],
-        /// &quot;text&quot;: &quot;A new Hema Fresh store just opened at the nearby mall&quot;
-        /// },
-        /// {
-        /// &quot;duration&quot;: 1.566667,
-        /// &quot;matchClipList&quot;: [{
-        /// &quot;endTime&quot;: 1.54,
-        /// &quot;mediaId&quot;: &quot;<b><b>a0900f5071efbf1ce7e6c66a</b></b>&quot;,
-        /// &quot;startTime&quot;: 0
-        /// }],
-        /// &quot;text&quot;: &quot;Today is the first day of business&quot;
-        /// }
-        /// ]
-        /// }]
+        ///     &quot;textMatchMediaOutputList&quot;: [{
+        ///         &quot;textMatchMediaSentenceOutputList&quot;: [{
+        ///                 &quot;duration&quot;: 3.366667,
+        ///                 &quot;matchClipList&quot;: [{
+        ///                     &quot;endTime&quot;: 11.16,
+        ///                     &quot;mediaId&quot;: &quot;<b><b>a0900f5071efbf1ce7e6c66a</b></b>&quot;,
+        ///                     &quot;startTime&quot;: 8.04
+        ///                 }],
+        ///                 &quot;text&quot;: &quot;A new Hema Fresh store just opened at the mall nearby&quot;
+        ///             },
+        ///             {
+        ///                 &quot;duration&quot;: 1.566667,
+        ///                 &quot;matchClipList&quot;: [{
+        ///                     &quot;endTime&quot;: 1.54,
+        ///                     &quot;mediaId&quot;: &quot;<b><b>a0900f5071efbf1ce7e6c66a</b></b>&quot;,
+        ///                     &quot;startTime&quot;: 0
+        ///                 }],
+        ///                 &quot;text&quot;: &quot;and today is its grand opening&quot;
+        ///             }
+        ///         ]
+        ///     }]
         /// }</para>
         /// </summary>
         [NameInMap("MediaSelectResult")]
@@ -118,12 +110,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MediaSelectResult { get; set; }
 
         /// <summary>
-        /// <para>The output configuration. Its structure and required fields depend on the value of JobType.</para>
+        /// <para>The output configuration. This parameter is the same as the OutputConfig parameter for the one-click video generation intelligent graphic matching and high-energy mashup features.</para>
         /// <list type="bullet">
-        /// <item><description><para>When JobType is set to Smart_Mix_Timeline_Organize, see <a href="https://help.aliyun.com/zh/ims/use-cases/intelligent-graphic-matching-into-a-piece/?spm=a2c4g.11186623.help-menu-193643.d_3_2_0_1.7c3d6997qndkZj">Image-text matching</a>.</para>
-        /// </description></item>
-        /// <item><description><para>When JobType is set to Screen_Media_Highlights_Timeline_Organize, see <a href="https://help.aliyun.com/zh/ims/use-cases/create-highlight-videos?spm=a2c4g.11186623.help-menu-193643.d_3_2_0_3.84b5661bIcQULE">Highlight mashup</a>.</para>
-        /// </description></item>
+        /// <item><description>When JobType is set to Smart_Mix_Timeline_Organize, see <a href="https://www.alibabacloud.com/help/en/ims/use-cases/intelligent-graphic-matching-into-a-piece/">Parameter settings for intelligent graphic matching</a>.</description></item>
+        /// <item><description>When JobType is set to Screen_Media_Highlights_Timeline_Organize, see <a href="https://www.alibabacloud.com/help/en/ims/use-cases/create-highlight-videos">Parameter settings for high-energy mashup</a>.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -140,7 +130,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputConfig { get; set; }
 
         /// <summary>
-        /// <para>The user-defined data, including the business and callback configurations. For more information, see <a href="~~357745#section-urj-v3f-0s1~~">UserData</a>.</para>
+        /// <para>The user business and callback configurations. For more information about the structure, see <a href="~~357745#section-urj-v3f-0s1~~">UserData configuration instructions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;<a href="https://xx.xx.xxx%22%7D">https://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;ice-callback-demo&quot;}</para>

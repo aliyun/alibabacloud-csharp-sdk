@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetLivePackageChannelResponseBody : TeaModel {
         /// <summary>
-        /// <para>Details of the live package channel.</para>
+        /// <para>The detailed information about the real-time packaging channel.</para>
         /// </summary>
         [NameInMap("LivePackageChannel")]
         [Validation(Required=false)]
         public GetLivePackageChannelResponseBodyLivePackageChannel LivePackageChannel { get; set; }
         public class GetLivePackageChannelResponseBodyLivePackageChannel : TeaModel {
             /// <summary>
-            /// <para>The channel name.</para>
+            /// <para>The name of the channel.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ch4</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ChannelName { get; set; }
 
             /// <summary>
-            /// <para>The time when the channel was created.</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-01T12:00:00Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The channel description.</para>
+            /// <para>The description of the channel.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test channel</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The channel group name.</para>
+            /// <para>The name of the channel group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>channel-group-1</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The ingest endpoints.</para>
+            /// <para>The array of ingest endpoints.</para>
             /// </summary>
             [NameInMap("IngestEndpoints")]
             [Validation(Required=false)]
             public List<GetLivePackageChannelResponseBodyLivePackageChannelIngestEndpoints> IngestEndpoints { get; set; }
             public class GetLivePackageChannelResponseBodyLivePackageChannelIngestEndpoints : TeaModel {
                 /// <summary>
-                /// <para>The ingest endpoint ID.</para>
+                /// <para>The ID of the ingest endpoint.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ingest1</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Password { get; set; }
 
                 /// <summary>
-                /// <para>The ingest endpoint URL.</para>
+                /// <para>The URL of the ingest endpoint.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://xxx-1.packagepush-abcxxx.ap-southeast-1.aliyuncsiceintl.com/v1/group01/1/ch01/manifest">http://xxx-1.packagepush-abcxxx.ap-southeast-1.aliyuncsiceintl.com/v1/group01/1/ch01/manifest</a></para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The time when the endpoint was last modified.</para>
+            /// <para>The last modification time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-01T12:00:00Z</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string LastModified { get; set; }
 
             /// <summary>
-            /// <para>The ingest protocol. Only HLS is supported.</para>
+            /// <para>The ingest protocol. Valid values: HLS, HLS_CMAF, and SRT_RTMP.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HLS</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The number of M3U8 segments.</para>
+            /// <para>The number of m3u8 segments in the ingest stream.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? SegmentCount { get; set; }
 
             /// <summary>
-            /// <para>The segment duration.</para>
+            /// <para>The segment duration of the ingest stream.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RequestId-12345678</para>

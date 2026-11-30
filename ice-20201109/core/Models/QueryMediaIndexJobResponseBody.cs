@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QueryMediaIndexJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The return code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The indexing jobs enabled for the media asset.</para>
+        /// <para>The list of index task information.</para>
         /// </summary>
         [NameInMap("IndexJobInfoList")]
         [Validation(Required=false)]
         public List<QueryMediaIndexJobResponseBodyIndexJobInfoList> IndexJobInfoList { get; set; }
         public class QueryMediaIndexJobResponseBodyIndexJobInfoList : TeaModel {
             /// <summary>
-            /// <para>The end time of the indexing job.</para>
+            /// <para>The completion time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-11-21 11:33:51</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string GmtFinish { get; set; }
 
             /// <summary>
-            /// <para>The time when the index job was submitted.</para>
+            /// <para>The submission time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-11-21 11:33:50</para>
@@ -47,14 +47,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string GmtSubmit { get; set; }
 
             /// <summary>
-            /// <para>The index type. Valid values:</para>
+            /// <para>The index category. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>mm: large visual model.</para>
-            /// </description></item>
-            /// <item><description><para>face: face recognition.</para>
-            /// </description></item>
-            /// <item><description><para>aiLabel: smart tagging.</para>
-            /// </description></item>
+            /// <item><description>mm: Large model.</description></item>
+            /// <item><description>face: Face.</description></item>
+            /// <item><description>aiLabel: Intelligent tag.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -65,14 +62,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string IndexType { get; set; }
 
             /// <summary>
-            /// <para>The job status. Valid values:</para>
+            /// <para>The task status. Valid values: </para>
             /// <list type="bullet">
-            /// <item><description><para>Running</para>
-            /// </description></item>
-            /// <item><description><para>Success</para>
-            /// </description></item>
-            /// <item><description><para>Fail</para>
-            /// </description></item>
+            /// <item><description>Running: Running.</description></item>
+            /// <item><description>Success: Successful.</description></item>
+            /// <item><description>Fail: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -95,12 +89,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

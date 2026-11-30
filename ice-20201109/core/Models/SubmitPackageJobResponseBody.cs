@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitPackageJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The job ID.</para>
+        /// <para>The packaging job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2d705f385b704ee5b*******a36d93e0</para>

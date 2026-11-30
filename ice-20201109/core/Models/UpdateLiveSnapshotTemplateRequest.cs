@@ -10,18 +10,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class UpdateLiveSnapshotTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The naming format of the snapshot captured in overwrite mode.</para>
+        /// <para>The file format for overwrite snapshots.</para>
         /// <list type="bullet">
-        /// <item><description><para>The value cannot start with a forward slash (/). Only the suffix .jpg is supported.</para>
-        /// </description></item>
-        /// <item><description><para>The value cannot exceed 255 characters in length.</para>
-        /// </description></item>
-        /// <item><description><para>The {JobId} placeholder is supported. It specifies the ID of the snapshot job.</para>
-        /// </description></item>
-        /// <item><description><para>Placeholders such as {UnixTimestamp}, {Sequence}, and {Date} are not allowed.</para>
-        /// </description></item>
-        /// <item><description><para>You must specify at least one of the OverwriteFormat and SequenceFormat parameters.</para>
-        /// </description></item>
+        /// <item><description>It cannot start with a forward slash (/) and currently supports only the .jpg extension.</description></item>
+        /// <item><description>The maximum length is 255 characters.</description></item>
+        /// <item><description>Supported placeholder: {JobId}, which indicates the snapshot job ID.</description></item>
+        /// <item><description>Placeholders such as {UnixTimestamp}, {Sequence}, and {Date} are not allowed.</description></item>
+        /// <item><description>You must specify at least one of the file formats for overwrite snapshots and sequence snapshots.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -32,16 +27,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OverwriteFormat { get; set; }
 
         /// <summary>
-        /// <para>The naming format of the snapshot captured in time series mode.</para>
+        /// <para>The file format for sequence snapshots.</para>
         /// <list type="bullet">
-        /// <item><description><para>The value cannot start with a forward slash (/). Only the suffix .jpg is supported.</para>
-        /// </description></item>
-        /// <item><description><para>The value cannot exceed 255 characters in length.</para>
-        /// </description></item>
-        /// <item><description><para>The {JobId}, {Date}, {UnixTimestamp}, and {Sequence} placeholders are supported. {JobId} specifies the ID of the snapshot job. {Date} specifies the date on which the snapshot is captured. {UnixTimestamp} specifies the timestamp of the snapshot. {Sequence} specifies the sequence number of the snapshot. You must specify at least one of the {UnixTimestamp} and {Sequence} placeholders.</para>
-        /// </description></item>
-        /// <item><description><para>You must specify at least one of the OverwriteFormat and SequenceFormat parameters.</para>
-        /// </description></item>
+        /// <item><description>It cannot start with a forward slash (/) and currently supports only the .jpg extension.</description></item>
+        /// <item><description>The maximum length is 255 characters.</description></item>
+        /// <item><description>Supported placeholders: {JobId} (snapshot job ID), {Date} (snapshot date), {UnixTimestamp} (timestamp), and {Sequence} (sequence number). You must specify at least one of {UnixTimestamp} and {Sequence}.</description></item>
+        /// <item><description>You must specify at least one of the file formats for overwrite snapshots and sequence snapshots.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,24 +54,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The name of the template.</para>
-        /// <list type="bullet">
-        /// <item><description>It cannot exceed 128 characters in length.</description></item>
-        /// </list>
+        /// <para>The template name. The maximum length is 128 characters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Template 1</para>
+        /// <para>template1</para>
         /// </summary>
         [NameInMap("TemplateName")]
         [Validation(Required=false)]
         public string TemplateName { get; set; }
 
         /// <summary>
-        /// <para>The interval between two adjacent snapshots. Unit: seconds.</para>
-        /// <list type="bullet">
-        /// <item><description>Valid values: [5,3600].</description></item>
-        /// </list>
+        /// <para>The time interval between snapshots, in seconds. Valid values: 5 to 3600.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

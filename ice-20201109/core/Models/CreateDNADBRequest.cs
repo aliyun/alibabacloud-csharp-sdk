@@ -10,26 +10,22 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateDNADBRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the DNA database.</para>
+        /// <para>The description of the DNA library.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>这是一个视频DNA库。</para>
+        /// <para>This is a video DNA library.</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The DNA database model. Valid values:</para>
+        /// <para>The model of the DNA library. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Video</b>: For video content.</para>
-        /// </description></item>
-        /// <item><description><para><b>Audio</b>: For audio content.</para>
-        /// </description></item>
-        /// <item><description><para><b>Image</b>: For image content. (Deprecated)</para>
-        /// </description></item>
-        /// <item><description><para><b>Text</b>: For text content. Supported only in the China (Shanghai) region. (Deprecated)</para>
-        /// </description></item>
+        /// <item><description><b>Video</b>: Video.</description></item>
+        /// <item><description><b>Audio</b>: Audio.</description></item>
+        /// <item><description><b>Image</b>: <b>[Deprecated]</b> Image.</description></item>
+        /// <item><description><b>Text</b>: <b>[Deprecated]</b> Text. Supported only in the China (Shanghai) region.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -40,7 +36,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The name of the DNA database.</para>
+        /// <para>The name of the DNA library.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

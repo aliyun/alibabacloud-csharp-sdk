@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public GetLiveRecordTemplateResponseBodyRecordTemplate RecordTemplate { get; set; }
         public class GetLiveRecordTemplateResponseBodyRecordTemplate : TeaModel {
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard in UTC and ends with Z.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the template was last modified.</para>
+            /// <para>The last modified time.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<GetLiveRecordTemplateResponseBodyRecordTemplateRecordFormatList> RecordFormatList { get; set; }
             public class GetLiveRecordTemplateResponseBodyRecordTemplateRecordFormatList : TeaModel {
                 /// <summary>
-                /// <para>The duration of the recording cycle. Unit: seconds. If you do not specify this parameter, the default value 6 hours is used.</para>
+                /// <para>The cycle recording duration. Unit: seconds. If this parameter is not specified, the default value is 6 hours.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7200</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? CycleDuration { get; set; }
 
                 /// <summary>
-                /// <para>The output file format.</para>
+                /// <para>The format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>m3u8</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Format { get; set; }
 
                 /// <summary>
-                /// <para>The name of the recording file that is stored in Object Storage Service (OSS).</para>
+                /// <para>The name of the recording file stored in OSS.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>record/{JobId}/{Sequence}{EscapedStartTime}{EscapedEndTime}</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string OssObjectPrefix { get; set; }
 
                 /// <summary>
-                /// <para>The duration of a single segment. Unit: seconds.</para>
+                /// <para>The duration of a single slice. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>30</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? SliceDuration { get; set; }
 
                 /// <summary>
-                /// <para>The name of the TS segment.</para>
+                /// <para>The name of the TS slice.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>record/{JobId}/{UnixTimestamp}_{Sequence}</para>
@@ -118,14 +118,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The type of the template.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>system</para>
-            /// </description></item>
-            /// <item><description><para>custom</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The templatetype.</para>
             /// 
             /// <b>Example:</b>
             /// <para>custom</para>

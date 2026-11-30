@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public CreateEditingProjectResponseBodyProject Project { get; set; }
         public class CreateEditingProjectResponseBodyProject : TeaModel {
             /// <summary>
-            /// <para>The business configuration of the project. This parameter can be ignored for standard editing projects.</para>
+            /// <para>The business configuration of the project. You can ignore this parameter for standard editing projects.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{ &quot;OutputMediaConfig&quot; :    { &quot;StorageLocation&quot;: &quot;test-bucket.oss-cn-shanghai.aliyuncs.com&quot;, &quot;Path&quot;: &quot;test-path&quot;   }, &quot;OutputMediaTarget&quot;: &quot;oss-object&quot;, &quot;ReservationTime&quot;: &quot;2021-06-21T08:05:00Z&quot; }</para>
@@ -27,13 +27,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string BusinessConfig { get; set; }
 
             /// <summary>
-            /// <para>The business status of the project. This parameter can be ignored for standard editing projects.</para>
+            /// <para>The business status of the project. You can ignore this parameter for standard editing projects.</para>
             /// <list type="bullet">
-            /// <item><description>Reserving: The live stream is being reserved.</description></item>
-            /// <item><description>ReservationCanceled: The reservation is canceled. </description></item>
-            /// <item><description>BroadCasting: The live stream is broadcasting.</description></item>
-            /// <item><description>LoadingFailed: Loading failed.</description></item>
-            /// <item><description>LiveFinished: The live stream has ended.</description></item>
+            /// <item><description><para>Reserving</para>
+            /// </description></item>
+            /// <item><description><para>ReservationCanceled </para>
+            /// </description></item>
+            /// <item><description><para>BroadCasting</para>
+            /// </description></item>
+            /// <item><description><para>LoadingFailed</para>
+            /// </description></item>
+            /// <item><description><para>LiveFinished</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -44,17 +49,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string BusinessStatus { get; set; }
 
             /// <summary>
-            /// <para>The template material parameters.</para>
+            /// <para>The material parameters for the template.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>See the template user guide.</para>
+            /// <para>See the template documentation</para>
             /// </summary>
             [NameInMap("ClipsParam")]
             [Validation(Required=false)]
             public string ClipsParam { get; set; }
 
             /// <summary>
-            /// <para>The cover URL of the cloud editing project.</para>
+            /// <para>The cover of the cloud editing project.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=</a><ExpireTime>&amp;OSSAccessKeyId=<OSSAccessKeyId>&amp;Signature=<Signature>&amp;security-token=<SecurityToken></para>
@@ -64,7 +69,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CoverURL { get; set; }
 
             /// <summary>
-            /// <para>The creation source of the cloud editing project.</para>
+            /// <para>The method used to create the cloud editing project.</para>
             /// <list type="bullet">
             /// <item><description><para>OpenAPI</para>
             /// </description></item>
@@ -86,7 +91,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateSource { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the cloud editing project.</para>
+            /// <para>The time when the cloud editing project was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-01-08T16:52:07Z</para>
@@ -116,7 +121,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public float? Duration { get; set; }
 
             /// <summary>
-            /// <para>The modification source of the cloud editing project.</para>
+            /// <para>The method used to modify the cloud editing project.</para>
             /// <list type="bullet">
             /// <item><description>OpenAPI</description></item>
             /// <item><description>AliyunConsole</description></item>
@@ -133,7 +138,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedSource { get; set; }
 
             /// <summary>
-            /// <para>The modification time of the cloud editing project.</para>
+            /// <para>The time when the cloud editing project was modified. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-01-08T16:52:07Z</para>
@@ -157,7 +162,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <list type="bullet">
             /// <item><description><para>EditingProject: standard editing project.</para>
             /// </description></item>
-            /// <item><description><para>LiveEditingProject: live editing project.</para>
+            /// <item><description><para>LiveEditingProject: live streaming editing project.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -170,7 +175,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
             /// <summary>
             /// <para>The status of the cloud editing project.</para>
-            /// <para>Valid values:</para>
+            /// <para>All cloud editing project statuses:</para>
             /// <list type="bullet">
             /// <item><description><para>1: Draft.</para>
             /// </description></item>
@@ -194,7 +199,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? Status { get; set; }
 
             /// <summary>
-            /// <para>The status name of the cloud editing project, corresponding to the status name in the status list.</para>
+            /// <para>The name of the cloud editing status, which corresponds to the status name in the status list.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Editing</para>

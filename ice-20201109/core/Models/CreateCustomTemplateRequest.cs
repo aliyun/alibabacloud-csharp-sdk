@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateCustomTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The template name.</para>
+        /// <para>The name of the template.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,30 +21,30 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The template subtype.</para>
-        /// <para>Transcoding template subtypes:</para>
+        /// <para>The subtype of the template.</para>
+        /// <para>Subtypes of transcoding templates:</para>
         /// <list type="bullet">
         /// <item><description>1: normal transcoding template (Normal)</description></item>
         /// <item><description>2: audio transcoding template (AudioTranscode)</description></item>
-        /// <item><description>3: container format conversion (Remux)</description></item>
-        /// <item><description>4: Narrowband HD 1.0 (NarrowBandV1)</description></item>
-        /// <item><description>5: Narrowband HD 2.0 (NarrowBandV2)</description></item>
+        /// <item><description>3: remuxing (Remux)</description></item>
+        /// <item><description>4: Narrow Band HD 1.0 (NarrowBandV1)</description></item>
+        /// <item><description>5: Narrow Band HD 2.0 (NarrowBandV2)</description></item>
         /// </list>
-        /// <para>Snapshot template subtypes:</para>
+        /// <para>Subtypes of snapshot templates:</para>
         /// <list type="bullet">
-        /// <item><description>1: normal snapshot/static snapshot (Normal)</description></item>
+        /// <item><description>1: normal snapshot or static snapshot (Normal)</description></item>
         /// <item><description>2: sprite snapshot (Sprite)</description></item>
         /// <item><description>3: WebVTT snapshot (WebVtt)</description></item>
         /// </list>
-        /// <para>AI review template subtypes:</para>
+        /// <para>Subtypes of AI-based content moderation templates:</para>
         /// <list type="bullet">
-        /// <item><description>1: video review (Video) </description></item>
-        /// <item><description>2: audio review (Audio)</description></item>
-        /// <item><description>3: image review (Image)</description></item>
+        /// <item><description>1: video moderation (Video) </description></item>
+        /// <item><description>2: audio moderation (Audio)</description></item>
+        /// <item><description>3: image moderation (Image)</description></item>
         /// </list>
-        /// <para>AI intelligent erasure template subtypes:</para>
+        /// <para>Subtypes of AI-based smart erasure templates:</para>
         /// <list type="bullet">
-        /// <item><description>1: logo erasure (VideoDelogo)</description></item>
+        /// <item><description>1: icon erasure (VideoDelogo)</description></item>
         /// <item><description>2: subtitle erasure (VideoDetext)</description></item>
         /// </list>
         /// 
@@ -75,11 +75,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <item><description>4: image watermark template</description></item>
         /// <item><description>5: text watermark template</description></item>
         /// <item><description>6: subtitle template</description></item>
-        /// <item><description>7: AI intelligent review</description></item>
-        /// <item><description>8: AI intelligent cover</description></item>
-        /// <item><description>9: AI intelligent erasure</description></item>
-        /// <item><description>10: AI intelligent DNA template</description></item>
-        /// <item><description>11: AI intelligent label template</description></item>
+        /// <item><description>7: AI-based content moderation</description></item>
+        /// <item><description>8: AI-based smart thumbnail</description></item>
+        /// <item><description>9: AI-based smart erasure</description></item>
+        /// <item><description>10: AI-based DNA template</description></item>
+        /// <item><description>11: AI-based label template</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

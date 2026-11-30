@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The job description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Test description</para>
+            /// <para>测试描述</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The keyword information.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Test keyword</para>
+                /// <para>测试关键词</para>
                 /// </summary>
                 [NameInMap("Keyword")]
                 [Validation(Required=false)]
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The job title.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Test title</para>
+            /// <para>测试标题</para>
             /// </summary>
             [NameInMap("Title")]
             [Validation(Required=false)]

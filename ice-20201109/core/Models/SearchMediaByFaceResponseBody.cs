@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The list of media assets that match the search criteria.</para>
+        /// <para>The collection of media assets that meet the search conditions.</para>
         /// </summary>
         [NameInMap("MediaInfoList")]
         [Validation(Required=false)]
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. Valid values: true: The operation was successful. false: The operation failed.</para>
+        /// <para>Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of media assets that match the search criteria.</para>
+        /// <para>The total number of media assets that meet the search conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>163</para>

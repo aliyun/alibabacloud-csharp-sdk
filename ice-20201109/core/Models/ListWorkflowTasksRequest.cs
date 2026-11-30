@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListWorkflowTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range for filtering tasks by their creation time. Supports querying data from the last 90 days only.</para>
+        /// <para>The end time for the task creation time filter. Only the last 90 days are supported. Specify the time in ISO 8601 format in UTC (ending with Z).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-07-15T00:00:00Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EndOfCreateTime { get; set; }
 
         /// <summary>
-        /// <para>A keyword for fuzzy matching against the TaskInput, such as a file name or Media ID. Max length: 32 characters.</para>
+        /// <para>The file name or media asset ID. This parameter supports fuzzy match for TaskInput and has a maximum length of 32 characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>7aa4cc4459ada8ef35f7</b></b></b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string KeyText { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of media workflow instances to return. Valid values: 1 to 100. Default value: 10.</para>
+        /// <para>The maximum number of media workflow task instances to return. Valid values: 1 to 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request.</para>
+        /// <para>The token for the next page in a continuous paging query. This parameter is not returned for the first page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>****<b><b><b><b><b>VRpbWUQARgBIpcBCgkA1bUtaAAAAAAKiQEDhAAAADFTMzg2NTY2NjU2MzM3NjU2NjYyMzkzMTYyMzI2MjYzNjY2</b></b></b></b></b></para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range for filtering tasks by their creation time. Supports querying data from the last 90 days only.</para>
+        /// <para>The start time for the task creation time filter. Only the last 90 days are supported. Specify the time in ISO 8601 format in UTC (ending with Z).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-07-12T00:00:00Z</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string StartOfCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workflow template.<a href="https://ims.console.aliyun.com/settings/workflow/list"></a></para>
+        /// <para>The ID of the workflow template. You can view the template ID in the <a href="https://ims.console.aliyun.com/settings/workflow/list">Intelligent Media Services console</a> by choosing Configuration Management &gt; Workflow Templates.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>b4fb044839815d4f2cd8</b></b></b></para>

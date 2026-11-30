@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateRecognitionLibRequest : TeaModel {
         /// <summary>
-        /// <para>The type of recognition algorithm. Valid values:</para>
+        /// <para>The recognition type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>landmark</para>
+        /// <item><description><para>landmark: custom landmark</para>
         /// </description></item>
-        /// <item><description><para>object</para>
+        /// <item><description><para>object: custom object</para>
         /// </description></item>
-        /// <item><description><para>logo</para>
+        /// <item><description><para>logo: custom logo</para>
         /// </description></item>
-        /// <item><description><para>face</para>
+        /// <item><description><para>face: custom face</para>
         /// </description></item>
-        /// <item><description><para>label</para>
+        /// <item><description><para>label: custom label</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -33,21 +33,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>The description of the recognition library. Max length: 128 bytes.</para>
+        /// <para>The description of the recognition library. The description can be up to 128 bytes in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>For storing product recognition samples</para>
+        /// <para>Used to store commodity identification samples</para>
         /// </summary>
         [NameInMap("LibDescription")]
         [Validation(Required=false)]
         public string LibDescription { get; set; }
 
         /// <summary>
-        /// <para>The name of the recognition library. Max length: 64 bytes.</para>
+        /// <para>The name of the recognition library. The name can be up to 64 bytes in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Landmark test library</para>
+        /// <para>landmark test suite</para>
         /// </summary>
         [NameInMap("LibName")]
         [Validation(Required=false)]

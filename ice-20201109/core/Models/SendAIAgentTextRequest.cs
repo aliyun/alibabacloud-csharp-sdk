@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SendAIAgentTextRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the AI agent instance.</para>
+        /// <para>The agent instance ID.</para>
         /// <remarks>
-        /// <para>InstanceId is a unique identifier that is returned when the AI agent is started. To start an AI agent, call <a href="https://help.aliyun.com/document_detail/2846201.html">StartAIAgentInstance </a>or <a href="https://help.aliyun.com/document_detail/2846209.html">GenerateAIAgentCall</a>.</para>
+        /// <para>InstanceId is the unique ID returned after the agent instance is started successfully. To start an agent instance, refer to <a href="https://help.aliyun.com/document_detail/2846201.html">StartAIAgentInstance</a> or <a href="https://help.aliyun.com/document_detail/2846209.html">GenerateAIAgentCall</a>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The input to the LLM.</para>
+        /// <para>The text passed to the LLM.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

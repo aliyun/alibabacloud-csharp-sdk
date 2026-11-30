@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateYikeWorkspaceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the project.</para>
+        /// <para>The project ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ProductionId</para>

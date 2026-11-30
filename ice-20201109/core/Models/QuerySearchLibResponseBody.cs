@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QuerySearchLibResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code.</para>
+        /// <para>The return code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,14 +27,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<QuerySearchLibResponseBodyIndexInfo> IndexInfo { get; set; }
         public class QuerySearchLibResponseBodyIndexInfo : TeaModel {
             /// <summary>
-            /// <para>The readiness status of the index. Valid values:</para>
+            /// <para>The index readiness status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Initializing: The index is being initialized.</para>
-            /// </description></item>
-            /// <item><description><para>Normal: The index is ready.</para>
-            /// </description></item>
-            /// <item><description><para>Fail: The index failed to be created.</para>
-            /// </description></item>
+            /// <item><description>Initializing: Initializing.</description></item>
+            /// <item><description>Normal: Normal.</description></item>
+            /// <item><description>Fail: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -45,12 +42,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string IndexReadiness { get; set; }
 
             /// <summary>
-            /// <para>The status of the index. Valid values:</para>
+            /// <para>The index status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Active: The index is active.</para>
-            /// </description></item>
-            /// <item><description><para>Deactive: The index is inactive.</para>
-            /// </description></item>
+            /// <item><description>Active: Active.</description></item>
+            /// <item><description>Deactive: Inactive.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -63,12 +58,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The index type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>mm: Large language model (LLM).</para>
-            /// </description></item>
-            /// <item><description><para>face: Face recognition.</para>
-            /// </description></item>
-            /// <item><description><para>aiLabel: Smart tagging.</para>
-            /// </description></item>
+            /// <item><description>mm: Large model.</description></item>
+            /// <item><description>face: Face.</description></item>
+            /// <item><description>aiLabel: Intelligent tag.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -111,7 +103,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SearchLibName { get; set; }
 
         /// <summary>
-        /// <para>The status of the search library.</para>
+        /// <para>The status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Normal</description></item>
+        /// <item><description>Deleting</description></item>
+        /// <item><description>Deletion failed</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>normal</para>
@@ -121,12 +118,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful.</para>
+        /// <para>Indicates whether the call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The call was successful.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: The call failed.</para>
-        /// </description></item>
+        /// <item><description>true: The call is successful.</description></item>
+        /// <item><description>false: The call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

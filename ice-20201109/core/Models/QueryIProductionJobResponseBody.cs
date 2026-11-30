@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QueryIProductionJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the job was created, in UTC.</para>
+        /// <para>The creation time in GMT.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-07-07T07:16:11Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job was completed, in UTC.</para>
+        /// <para>The completion time in GMT.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-11-26T14:50:25Z</para>
@@ -30,36 +30,22 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FinishTime { get; set; }
 
         /// <summary>
-        /// <para>The name of the algorithm to use. Valid values:</para>
+        /// <para>The name of the algorithm feature to use. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Cover</b>: smart cover</para>
-        /// </description></item>
-        /// <item><description><para><b>VideoClip</b>: video summary</para>
-        /// </description></item>
-        /// <item><description><para><b>VideoDelogo</b>: video logo removal</para>
-        /// </description></item>
-        /// <item><description><para><b>VideoDetext</b>: video text removal</para>
-        /// </description></item>
-        /// <item><description><para><b>CaptionExtraction</b>: caption extraction</para>
-        /// </description></item>
-        /// <item><description><para><b>VideoGreenScreenMatting</b>: green screen matting</para>
-        /// </description></item>
-        /// <item><description><para><b>FaceBeauty</b>: video beautification</para>
-        /// </description></item>
-        /// <item><description><para><b>VideoH2V</b>: horizontal-to-vertical video conversion</para>
-        /// </description></item>
-        /// <item><description><para><b>MusicSegmentDetect</b>: chorus detection</para>
-        /// </description></item>
-        /// <item><description><para><b>AudioBeatDetection</b>: beat detection</para>
-        /// </description></item>
-        /// <item><description><para><b>AudioQualityAssessment</b>: audio quality assessment</para>
-        /// </description></item>
-        /// <item><description><para><b>SpeechDenoise</b>: speech denoising</para>
-        /// </description></item>
-        /// <item><description><para><b>AudioMixing</b>: audio mixing</para>
-        /// </description></item>
-        /// <item><description><para><b>MusicDemix</b>: music source separation</para>
-        /// </description></item>
+        /// <item><description><b>Cover</b>: Intelligent cover</description></item>
+        /// <item><description><b>VideoClip</b>: Video synopsis</description></item>
+        /// <item><description><b>VideoDelogo</b>: Video icon removal</description></item>
+        /// <item><description><b>VideoDetext</b>: Video subtitle removal</description></item>
+        /// <item><description><b>CaptionExtraction</b>: Subtitle fetch</description></item>
+        /// <item><description><b>VideoGreenScreenMatting</b>: Image matting</description></item>
+        /// <item><description><b>FaceBeauty</b>: Video face beautification</description></item>
+        /// <item><description><b>VideoH2V</b>: Video landscape-to-portrait conversion</description></item>
+        /// <item><description><b>MusicSegmentDetect</b>: Chorus detection</description></item>
+        /// <item><description><b>AudioBeatDetection</b>: Beat detection</description></item>
+        /// <item><description><b>AudioQualityAssessment</b>: Audio quality assessment</description></item>
+        /// <item><description><b>SpeechDenoise</b>: Speech noise reduction</description></item>
+        /// <item><description><b>AudioMixing</b>: Audio mixing</description></item>
+        /// <item><description><b>MusicDemix</b>: Vocal and accompaniment separation</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -77,15 +63,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public QueryIProductionJobResponseBodyInput Input { get; set; }
         public class QueryIProductionJobResponseBodyInput : TeaModel {
             /// <summary>
-            /// <para>The source file for the job. Set this to an OSS file URL if <c>Type</c> is <c>OSS</c>, or a media asset ID if <c>Type</c> is <c>Media</c>.
-            /// Valid OSS URL formats:</para>
-            /// <ol>
-            /// <item><description><para>oss\://bucket/object</para>
-            /// </description></item>
-            /// <item><description><para>http(s)://bucket.oss-[RegionId].aliyuncs.com/object
-            /// In these formats, <c>bucket</c> is the name of the OSS bucket in the same region as the current project, and <c>object</c> is the file path.</para>
-            /// </description></item>
-            /// </ol>
+            /// <para>The input media. If Type is set to OSS, enter the OSS URL. If Type is set to Media, enter the media asset ID.
+            /// The OSS URL must be in one of the following formats:</para>
+            /// <list type="bullet">
+            /// <item><description>oss://bucket/object</description></item>
+            /// <item><description>http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+            /// where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>oss://bucket/object</para>
@@ -96,12 +80,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
             /// <summary>
             /// <para>The input type. Valid values:</para>
-            /// <ol>
-            /// <item><description><para>OSS: An OSS file URL.</para>
-            /// </description></item>
-            /// <item><description><para>Media: A media asset ID.</para>
-            /// </description></item>
-            /// </ol>
+            /// <list type="bullet">
+            /// <item><description>OSS: OSS file URL.</description></item>
+            /// <item><description>Media: media asset ID.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>OSS</para>
@@ -123,7 +105,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>A JSON object that contains the parameters for the algorithm job. The specific parameters vary depending on the selected algorithm.</para>
+        /// <para>The algorithm job parameters. This is a JSON object. The parameters vary based on the algorithm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Model&quot;:&quot;gif&quot;}</para>
@@ -150,7 +132,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public QueryIProductionJobResponseBodyOutput Output { get; set; }
         public class QueryIProductionJobResponseBodyOutput : TeaModel {
             /// <summary>
-            /// <para>The service that the media asset belongs to.</para>
+            /// <para>The business to which the media asset belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IMS</para>
@@ -160,15 +142,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Biz { get; set; }
 
             /// <summary>
-            /// <para>The destination for the output. If the output <c>Type</c> is <c>OSS</c>, this parameter returns an OSS file URL. If the output <c>Type</c> is <c>Media</c>, it returns the specified or a newly generated media asset ID.</para>
-            /// <para>Valid OSS URL formats:</para>
-            /// <ol>
-            /// <item><description><para>oss\://bucket/object</para>
-            /// </description></item>
-            /// <item><description><para>http(s)://bucket.oss-[RegionId].aliyuncs.com/object
-            /// In these formats, <c>bucket</c> is the name of the OSS bucket in the same region as the current project, and <c>object</c> is the file path.</para>
-            /// </description></item>
-            /// </ol>
+            /// <para>The output media. If Type is set to OSS, the OSS URL is returned. If Type is set to Media, the specified media asset ID or a newly generated media asset ID is returned.</para>
+            /// <para>The OSS URL must be in one of the following formats:</para>
+            /// <list type="bullet">
+            /// <item><description>oss://bucket/object</description></item>
+            /// <item><description>http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+            /// where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>oss://bucket/object</para>
@@ -178,7 +158,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Media { get; set; }
 
             /// <summary>
-            /// <para>The OSS URL of the output file. This value is returned only when <c>Type</c> is <c>Media</c>.</para>
+            /// <para>The OSS URL of the specified output file when Type is set to Media.</para>
             /// 
             /// <b>Example:</b>
             /// <para>http(s)://bucket.oss-[RegionId].aliyuncs.com/object</para>
@@ -190,10 +170,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The media type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>OSS: An OSS file URL.</para>
-            /// </description></item>
-            /// <item><description><para>Media: A media asset ID.</para>
-            /// </description></item>
+            /// <item><description>OSS: OSS path.</description></item>
+            /// <item><description>Media: media asset ID.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -206,21 +184,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>An array of output file paths.</para>
+        /// <para>The output file array.</para>
         /// </summary>
         [NameInMap("OutputFiles")]
         [Validation(Required=false)]
         public List<string> OutputFiles { get; set; }
 
         /// <summary>
-        /// <para>The output media asset IDs.</para>
+        /// <para>The list of media asset IDs output by the job.</para>
         /// </summary>
         [NameInMap("OutputMediaIds")]
         [Validation(Required=false)]
         public List<string> OutputMediaIds { get; set; }
 
         /// <summary>
-        /// <para>An array of output file URLs.</para>
+        /// <para>The output file URL array.</para>
         /// </summary>
         [NameInMap("OutputUrls")]
         [Validation(Required=false)]
@@ -228,13 +206,16 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
         /// <summary>
         /// <para>The request ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>01A0E5D1-4B3C-599D-8017-2DA186EA1053</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The algorithm output, returned as a JSON string. The structure of the output varies based on the <c>FunctionName</c>. For more information, see the additional notes below.</para>
+        /// <para>The result information output by the algorithm. The output varies based on FunctionName and is in JSON format. For more information, see the following sections.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -244,7 +225,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Result { get; set; }
 
         /// <summary>
-        /// <para>The job configuration.</para>
+        /// <para>The job configuration information.</para>
         /// </summary>
         [NameInMap("ScheduleConfig")]
         [Validation(Required=false)]
@@ -261,11 +242,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The job\&quot;s priority within the pipeline.</para>
+            /// <para>The priority of the job in its corresponding pipeline.</para>
             /// <list type="bullet">
-            /// <item><description><para>A larger value indicates a higher priority. The highest priority is 10.</para>
+            /// <item><description><para>Highest priority: 10.</para>
             /// </description></item>
-            /// <item><description><para>Default: <b>6</b>.</para>
+            /// <item><description><para>Default value: <b>6</b>.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -281,14 +262,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The job status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Queuing: The job is awaiting processing.</para>
-        /// </description></item>
-        /// <item><description><para>Analyzing: The job is being processed.</para>
-        /// </description></item>
-        /// <item><description><para>Fail: The job failed to complete.</para>
-        /// </description></item>
-        /// <item><description><para>Success: The job completed successfully.</para>
-        /// </description></item>
+        /// <item><description>Queuing: The job is queued.</description></item>
+        /// <item><description>Analysing: The job is being analyzed.</description></item>
+        /// <item><description>Fail: The job failed.</description></item>
+        /// <item><description>Success: The job succeeded.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -309,7 +286,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The user data. The system returns this value unchanged.</para>
+        /// <para>The user-defined data. This data is returned as-is when the result is retrieved.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;test&quot;:1}</para>

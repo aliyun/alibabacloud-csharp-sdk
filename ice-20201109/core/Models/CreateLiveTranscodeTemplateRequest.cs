@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The template configuration.</para>
         /// <remarks>
-        /// <para>The pass parameter requirements vary based on the templatetype (Type). When Type is set to normal, at least one of the width and height parameters must be specified, and the frame rate and bitrate parameters are required. For other template types, specify the parameters based on your requirements.</para>
+        /// <para>The parameter requirements vary based on the template type (Type). If the Type parameter is set to normal, you must specify at least one of the width and height parameters, and the frame rate and bitrate parameters are required. For other template types, specify parameters as needed.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("TemplateConfig")]
@@ -50,9 +50,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The number of audio channels. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>1: mono.</para>
+                /// <item><description><para>1: Mono.</para>
                 /// </description></item>
-                /// <item><description><para>2: stereo.</para>
+                /// <item><description><para>2: Stereo.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Channels { get; set; }
 
                 /// <summary>
-                /// <para>The audio encoding format. Valid values:</para>
+                /// <para>The audio codec. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>AAC</description></item>
                 /// <item><description>MP3</description></item>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Codec { get; set; }
 
                 /// <summary>
-                /// <para>The audio encoding preset. When Codec is set to AAC, valid values:</para>
+                /// <para>The audio encoding profile. If the Codec parameter is set to AAC, valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>aac_low</description></item>
                 /// <item><description>aac_he</description></item>
@@ -94,9 +94,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Profile { get; set; }
 
                 /// <summary>
-                /// <para>The audio sample rate. Valid values: 22050 to 96000.</para>
+                /// <para>The audio sampling rate. Valid values: 22050 to 96000.</para>
                 /// <remarks>
-                /// <para>Notice: If AudioProfile is set to aac_ld, the sample rate must not exceed 44100.</para>
+                /// <para>Notice: If the AudioProfile parameter is set to aac_ld, the sampling rate cannot exceed 44100.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Bitrate { get; set; }
 
                 /// <summary>
-                /// <para>The encoding type. Valid values:</para>
+                /// <para>The video codec. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>H.264</description></item>
                 /// <item><description>H.265</description></item>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Fps { get; set; }
 
                 /// <summary>
-                /// <para>The video GOP (Group of Pictures). Unit: frames. Valid values: 1 to 3000.</para>
+                /// <para>The group of pictures (GOP) size of the video. Unit: frames. Valid values: 1 to 3000.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// </description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>Notice: For H.265 narrowband HD templates, the resolution must not exceed 1280 × 720.</para>
+                /// <para>Notice: The resolution of an H.265 Narrowband HD template cannot exceed 1280×720.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -181,13 +181,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Height { get; set; }
 
                 /// <summary>
-                /// <para>The encoding profile. A set of specific encoding features supported by the video. A higher value generally produces better image quality but consumes more encoding and decoding resources. Valid values:</para>
+                /// <para>The encoding profile. A set of specific encoding features supported by the video. Generally, a larger value indicates better video quality but higher resource consumption for encoding and decoding. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>1: baseline (suitable for mobile devices).</para>
+                /// <item><description><para>1: Baseline profile, suitable for mobile devices.</para>
                 /// </description></item>
-                /// <item><description><para>2: main (suitable for standard resolution devices).</para>
+                /// <item><description><para>2: Main profile, suitable for standard-resolution devices.</para>
                 /// </description></item>
-                /// <item><description><para>3: high (suitable for high resolution devices).</para>
+                /// <item><description><para>3: High profile, suitable for high-resolution devices.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// </description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>Notice: For H.265 narrowband HD templates, the resolution must not exceed 1280 × 720.</para>
+                /// <para>Notice: The resolution of an H.265 Narrowband HD template cannot exceed 1280×720.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -226,10 +226,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The template type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>normal: standard.</description></item>
-        /// <item><description>narrow-band: narrowband HD.</description></item>
-        /// <item><description>audio-only: audio only.</description></item>
-        /// <item><description>origin: original quality.</description></item>
+        /// <item><description>normal: Normal template.</description></item>
+        /// <item><description>narrow-band: Narrowband HD template.</description></item>
+        /// <item><description>audio-only: Audio-only template.</description></item>
+        /// <item><description>origin: Original quality template.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

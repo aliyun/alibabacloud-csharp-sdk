@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The input parameters of the workflow task.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;source_language_id\&quot;:\&quot;en\&quot;,\&quot;live_id\&quot;:123,\&quot;live_url\&quot;:{\&quot;url\&quot;:\&quot;rtmp://test.com.cn/video/638d9088fe4f15ce\&quot;}}</para>
+            /// <para>{&quot;source_language_id&quot;:&quot;en&quot;,&quot;live_id&quot;:123,&quot;live_url&quot;:{&quot;url&quot;:&quot;rtmp://test.com.cn/video/638d9088fe4f15ce&quot;}}</para>
             /// </summary>
             [NameInMap("Inputs")]
             [Validation(Required=false)]
             public string Inputs { get; set; }
 
             /// <summary>
-            /// <para>The results of the workflow nodes. The structure of this JSON varies based on the workflow\&quot;s configuration.</para>
+            /// <para>The results of the workflow nodes. The structure of this JSON varies based on the workflow&quot;s configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{...}</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The workflow\&quot;s topological structure.</para>
+                /// <para>The workflow&quot;s topological structure.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{

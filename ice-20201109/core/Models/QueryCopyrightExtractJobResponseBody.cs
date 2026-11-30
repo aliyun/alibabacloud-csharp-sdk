@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QueryCopyrightExtractJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The copyright watermark information.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>版权水印测试</para>
+            /// <para>Copyright extract test</para>
             /// </summary>
             [NameInMap("Message")]
             [Validation(Required=false)]
@@ -29,17 +29,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The message returned.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Copyright watermark test</para>
+        /// <para>ok</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para><em><b><b>ACB-44F2-5F2D-88D7-1283E70</b></b></em></para>

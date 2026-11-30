@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListLiveRecordTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The keyword to search for templates by ID or name. Fuzzy matching is supported for template names.</para>
+        /// <para>The search keyword. You can search by template ID or name. Fuzzy match is supported for names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test template</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Value range: 1–100. Default value: 10.</para>
+        /// <para>The page size. Valid values: 1 to 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The sort order. The default sort is descending by creation time.</para>
+        /// <para>The sorting parameter. By default, templates are sorted in descending order of creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The template IDs to retrieve.</para>
+        /// <para>The list of recording template IDs.</para>
         /// </summary>
         [NameInMap("TemplateIds")]
         [Validation(Required=false)]
         public List<string> TemplateIds { get; set; }
 
         /// <summary>
-        /// <para>The template type.</para>
+        /// <para>The templatetype.</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetLivePackageOriginEndpointRequest : TeaModel {
         /// <summary>
-        /// <para>The channel name.</para>
+        /// <para>The name of the channel.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelName { get; set; }
 
         /// <summary>
-        /// <para>The endpoint name.</para>
+        /// <para>The name of the endpoint.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EndpointName { get; set; }
 
         /// <summary>
-        /// <para>The channel group name.</para>
+        /// <para>The name of the channel group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

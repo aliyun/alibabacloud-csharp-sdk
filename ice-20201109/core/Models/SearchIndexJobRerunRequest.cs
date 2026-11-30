@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SearchIndexJobRerunRequest : TeaModel {
         /// <summary>
-        /// <para>The media asset IDs. Separate multiple IDs with commas (,).</para>
+        /// <para>The media asset IDs. Separate multiple IDs with commas.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,11 +41,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SearchLibName { get; set; }
 
         /// <summary>
-        /// <para>The task type. Separate multiple types with commas (,). Valid values:</para>
+        /// <para>The task types. Separate multiple types with commas. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>aiLabel: intelligent tagging.</description></item>
-        /// <item><description>face: face recognition.</description></item>
-        /// <item><description>mm: foundation model.</description></item>
+        /// <item><description>aiLabel: Intelligent tagging.</description></item>
+        /// <item><description>face: Face.</description></item>
+        /// <item><description>mm: Large model.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

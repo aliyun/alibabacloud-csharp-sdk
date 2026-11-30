@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateLivePackageOriginEndpointShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The authorization code. You must specify at least one of AuthorizationCode and IpWhitelist. Maximum length: 200 characters. Format: [A-Za-z0-9-_.]+</para>
+        /// <para>The authorization code. You must specify at least one of AuthorizationCode and IpWhitelist. The code can be up to 200 characters in length. Format: [A-Za-z0-9-_.]+.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AbcDef123</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelName { get; set; }
 
         /// <summary>
-        /// <para>The idempotency token.</para>
+        /// <para>The idempotency parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>0311a423d11a5f7dee713535</b></b></para>
@@ -44,14 +44,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <para>The description of the endpoint.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>This is an origin endpoint.</para>
+        /// <para>This is an origin endpoint</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The name of the origin endpoint. The name must contain only letters, digits, hyphens (-), and underscores (<em>). The name must be 1 to 200 characters in length. Format: [A-Za-z0-9</em>-]+</para>
+        /// <para>The name of the origin endpoint. The name must be 1 to 200 characters in length and can contain only uppercase and lowercase letters, digits, hyphens (-), and underscores (<em>). Format: [A-Za-z0-9</em>-]+.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The IP blacklist. Subnet masks are supported. The value 0.0.0.0/0 is not allowed. Separate multiple IP addresses with commas (,). Maximum length: 1000 characters.</para>
+        /// <para>The IP blacklist. Subnet masks are supported. You cannot configure 0.0.0.0/0. Separate multiple IP addresses with commas (,). The blacklist can be up to 1,000 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>103.21.222.1/32,192.168.100.0/24</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string IpBlacklist { get; set; }
 
         /// <summary>
-        /// <para>The IP whitelist. Subnet masks are supported. The value 0.0.0.0/0 is not allowed. Separate multiple IP addresses with commas (,). You must specify at least one of IpWhitelist and AuthorizationCode. Maximum length: 1000 characters.</para>
+        /// <para>The IP address whitelist. Subnet masks are supported. You cannot configure 0.0.0.0/0. Separate multiple IP addresses with commas (,). You must specify at least one of IpWhitelist and AuthorizationCode. The whitelist can be up to 1,000 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.1.0/24,10.0.0.1/24</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string LivePackagingConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>The manifest name. Default value: manifest.</para>
+        /// <para>The name of the manifest. Default value: manifest.</para>
         /// 
         /// <b>Example:</b>
         /// <para>manifest</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Protocol { get; set; }
 
         /// <summary>
-        /// <para>The number of days for time-shifting. Maximum value: 30. Default value: 0, which indicates that time-shifting is not supported.</para>
+        /// <para>The time-shift duration in days. Maximum value: 30. Default value: 0, which indicates that time-shift is not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

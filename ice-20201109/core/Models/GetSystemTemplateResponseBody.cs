@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public GetSystemTemplateResponseBodySystemTemplate SystemTemplate { get; set; }
         public class GetSystemTemplateResponseBodySystemTemplate : TeaModel {
             /// <summary>
-            /// <para>The template state.</para>
+            /// <para>The template status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Normal</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The subtype ID of the template.</para>
+            /// <para>The template subtype ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Subtype { get; set; }
 
             /// <summary>
-            /// <para>The subtype name of the template.</para>
+            /// <para>The template subtype name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Normal</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateName { get; set; }
 
             /// <summary>
-            /// <para>The type ID of the template.</para>
+            /// <para>The templatetype ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Type { get; set; }
 
             /// <summary>
-            /// <para>The type name of the template.</para>
+            /// <para>The templatetype name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TranscodeTemplate</para>

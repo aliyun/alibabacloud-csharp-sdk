@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SearchMediaByHybridResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned.</para>
+        /// <para>The return code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The media assets that match the search query.</para>
+        /// <para>The collection of media assets that meet the requirements.</para>
         /// </summary>
         [NameInMap("MediaList")]
         [Validation(Required=false)]
         public List<SearchMediaByHybridResponseBodyMediaList> MediaList { get; set; }
         public class SearchMediaByHybridResponseBodyMediaList : TeaModel {
             /// <summary>
-            /// <para>The information about the relevant clips.</para>
+            /// <para>The clip information.</para>
             /// </summary>
             [NameInMap("ClipInfo")]
             [Validation(Required=false)]
             public List<SearchMediaByHybridResponseBodyMediaListClipInfo> ClipInfo { get; set; }
             public class SearchMediaByHybridResponseBodyMediaListClipInfo : TeaModel {
                 /// <summary>
-                /// <para>The start time of the relevant clip.</para>
+                /// <para>The start time of the clip.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public double? From { get; set; }
 
                 /// <summary>
-                /// <para>The relevance score of the clip for the query.</para>
+                /// <para>The score.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.99</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public double? Score { get; set; }
 
                 /// <summary>
-                /// <para>The end time of the relevant clip.</para>
+                /// <para>The end time of the clip.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The ID of the media asset.</para>
+            /// <para>The media asset ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>a18936e0e28771edb59ae6f6f47a****</para>
@@ -88,7 +88,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values: true and false.</para>
+        /// <para>Indicates whether the operation is successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: The operation is successful.</description></item>
+        /// <item><description>false: The operation fails.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -98,7 +102,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of media assets that match the search criteria.</para>
+        /// <para>The total number of media assets that meet the search conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitHighlightExtractionJobRequest : TeaModel {
         /// <summary>
-        /// <para>A client token provided by the caller to ensure the idempotence of the request.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>12e8864746a0a398</b></b></para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The input configuration. For more information, see <a href="~~2869391#e72301e3a74mk~~">InputConfig Parameter Description</a>.</para>
+        /// <para>The input configuration. For more information, see <a href="~~2869391#e72301e3a74mk~~">InputConfig parameter description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputConfig { get; set; }
 
         /// <summary>
-        /// <para>The output configuration. For more information, see <a href="~~2869391#cd08cbc516voq~~">OutputConfig Parameter Description</a>.</para>
+        /// <para>The output configuration. For more information, see <a href="~~2869391#cd08cbc516voq~~">OutputConfig parameter description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -64,10 +64,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputConfig { get; set; }
 
         /// <summary>
-        /// <para>The user data and callback configuration. For details on the structure, see <a href="~~357745#section-urj-v3f-0s1~~">UserData Configuration</a>.</para>
+        /// <para>The user business configuration and callback configuration. For more information about the structure, see <a href="~~357745#section-urj-v3f-0s1~~">UserData configuration</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;<a href="https://xx.xx.xxx%22%7D">https://xx.xx.xxx&quot;}</a> or {&quot;NotifyAddress&quot;:&quot;ice-callback-demo&quot;}</para>
+        /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a></para>
         /// </summary>
         [NameInMap("UserData")]
         [Validation(Required=false)]

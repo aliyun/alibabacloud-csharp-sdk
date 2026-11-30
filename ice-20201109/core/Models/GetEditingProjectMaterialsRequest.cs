@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetEditingProjectMaterialsRequest : TeaModel {
         /// <summary>
-        /// <para>ID of the online editing project.</para>
+        /// <para>The ID of the cloud editing project.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

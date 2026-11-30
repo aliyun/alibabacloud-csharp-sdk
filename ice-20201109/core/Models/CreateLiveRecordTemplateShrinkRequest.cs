@@ -10,8 +10,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateLiveRecordTemplateShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The template name.</para>
+        /// <para>The name of the template.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>test-record-template</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetLiveSnapshotTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the configuration was modified.</para>
+        /// <para>The modification time. The time is in ISO 8601 format in UTC (ending with Z).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-02-02T22:22:22Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the template was created.</para>
+        /// <para>The creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-02-02T22:22:22Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string LastModified { get; set; }
 
         /// <summary>
-        /// <para>The naming format of the snapshot captured in overwrite mode.</para>
+        /// <para>The snapshot file overwrite format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>snapshot/{JobId}.jpg</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The naming format of the snapshot captured in time series mode.</para>
+        /// <para>The snapshot file sequence format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>snapshot/{JobId}/{UnixTimestamp}.jpg</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string TemplateName { get; set; }
 
         /// <summary>
-        /// <para>The interval between two adjacent snapshots.</para>
+        /// <para>The snapshot time interval, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -90,14 +90,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? TimeInterval { get; set; }
 
         /// <summary>
-        /// <para>The type of the template.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>system</para>
-        /// </description></item>
-        /// <item><description><para>custom</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The templatetype.</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom</para>

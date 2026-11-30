@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AudioSettingsShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the channel.</para>
+        /// <para>The channel ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelId { get; set; }
 
         /// <summary>
-        /// <para>The inputs associated with the channel.</para>
+        /// <para>The input attachment settings.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("InputAttachments")]
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string InputAttachmentsShrink { get; set; }
 
         /// <summary>
-        /// <para>The name of the channel. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.</para>
+        /// <para>The channel name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The output groups.</para>
+        /// <para>The output group configuration.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("OutputGroups")]

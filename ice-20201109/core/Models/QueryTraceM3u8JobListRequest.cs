@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QueryTraceM3u8JobListRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the creation time range for the query, in UNIX timestamp format.</para>
+        /// <para>The end time for creation, in UNIX timestamp format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1627357325</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? CreateTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The start of the creation time range for the query, in UNIX timestamp format.</para>
+        /// <para>The start time for creation, in UNIX timestamp format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1627357322</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? CreateTimeStart { get; set; }
 
         /// <summary>
-        /// <para>The job ID. You can obtain the value of this parameter from the response of the SubmitTraceM3u8Job operation.</para>
+        /// <para>The job ID. You can obtain it from the response parameters returned when you submit a video tracing watermark m3u8 job.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>20b48fb04483915d4f2cd8ac</b></b></para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

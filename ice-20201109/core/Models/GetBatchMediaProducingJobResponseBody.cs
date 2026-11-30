@@ -10,15 +10,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetBatchMediaProducingJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the quick video production job.</para>
+        /// <para>The batch intelligent one-click video production task information.</para>
         /// </summary>
         [NameInMap("EditingBatchJob")]
         [Validation(Required=false)]
         public GetBatchMediaProducingJobResponseBodyEditingBatchJob EditingBatchJob { get; set; }
         public class GetBatchMediaProducingJobResponseBodyEditingBatchJob : TeaModel {
             /// <summary>
-            /// <para>The time when the job was complete.</para>
-            /// <para>The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The time when the task was completed. The time is displayed in UTC.</para>
+            /// <para>Format: &quot;YYYY-MM-DD&quot;T&quot;hh:mm:ss&quot;Z&quot;&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-13T08:57:07Z</para>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CompleteTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The time when the task was created. The time is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-13T08:47:07Z</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The editing configurations. For more information, see <a href="~~2692547#1be9bba03b7qu~~">EditingConfig</a>.</para>
+            /// <para>The editing-related configuration. For more information about the structure, see <a href="~~2692547#1be9bba03b7qu~~">EditingConfig</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -58,14 +58,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string EditingConfig { get; set; }
 
             /// <summary>
-            /// <para>The extended information. This parameter contains the following fields:</para>
-            /// <para>ErrorCode: the error code of the main job.</para>
-            /// <para>ErrorMessage: the error message of the main job.</para>
+            /// <para>The extended information. Field details:</para>
+            /// <list type="bullet">
+            /// <item><description><para>ErrorCode: the error code of the main task</para>
+            /// </description></item>
+            /// <item><description><para>ErrorMessage: the error message of the main task</para>
+            /// </description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>{
             ///     &quot;ErrorCode&quot;: &quot;InvalidMaterial.NotFound&quot;,
-            ///     &quot;ErrorMessage&quot;: &quot;The specified clips id not found:[\&quot;<b><b>30d0b5e871eebb2ff7f6c75a</b></b>\&quot;]&quot;
+            ///     &quot;ErrorMessage&quot;: &quot;The specified clips id not found:[&quot;<b><b>30d0b5e871eebb2ff7f6c75a</b></b>&quot;]&quot;
             /// }</para>
             /// </summary>
             [NameInMap("Extend")]
@@ -73,12 +77,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Extend { get; set; }
 
             /// <summary>
-            /// <para>Additional input.</para>
+            /// <para>The additional input.</para>
             /// <list type="bullet">
-            /// <item><description><para>When JobType is Smart_Mix_Timeline_Organize or Screen_Media_Highlights_Timeline_Organize, the additional input is the material selection result.</para>
-            /// </description></item>
-            /// <item><description><para>When JobType is Scene_Batch_Editing, the additional input is a list of video editing project IDs.</para>
-            /// </description></item>
+            /// <item><description>If JobType is set to Smart_Mix_Timeline_Organize or Screen_Media_Highlights_Timeline_Organize, the additional input is the media selection result.</description></item>
+            /// <item><description>If JobType is set to Scene_Batch_Editing, the additional input is the list of editing project IDs.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -89,40 +91,40 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ExtendInput { get; set; }
 
             /// <summary>
-            /// <para>Additional outputs.</para>
+            /// <para>The additional output.</para>
             /// <list type="bullet">
-            /// <item><description>When JobType is Smart_Mix_Media_Select or Screen_Media_Highlights_Media_Select, material selection results are additionally returned.</description></item>
+            /// <item><description>If JobType is set to Smart_Mix_Media_Select or Screen_Media_Highlights_Media_Select, the media selection result is additionally returned.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>{
-            /// &quot;textMatchMediaOutputList&quot;: [{
-            /// &quot;textMatchMediaSentenceOutputList&quot;: [{
-            /// &quot;duration&quot;: 3.366667,
-            /// &quot;matchClipList&quot;: [{
-            /// &quot;clipId&quot;: &quot;null-2&quot;,
-            /// &quot;endTime&quot;: 11.16,
-            /// &quot;mediaId&quot;: &quot;<b><b>a0900f5071efbf1ce7e6c66a</b></b>&quot;,
-            /// &quot;score&quot;: -0.253,
-            /// &quot;startTime&quot;: 8.04
-            /// }],
-            /// &quot;text&quot;: &quot;A new Freshippo store just opened at the nearby mall.&quot;,
-            /// &quot;textId&quot;: &quot;0&quot;
-            /// },
-            /// {
-            /// &quot;duration&quot;: 1.566667,
-            /// &quot;matchClipList&quot;: [{
-            /// &quot;clipId&quot;: &quot;null-1&quot;,
-            /// &quot;endTime&quot;: 1.54,
-            /// &quot;mediaId&quot;: &quot;<b><b>a0900f5071efbf1ce7e6c66a</b></b>&quot;,
-            /// &quot;score&quot;: -0.2326,
-            /// &quot;startTime&quot;: 0
-            /// }],
-            /// &quot;text&quot;: &quot;today Yesfirst day of opening&quot;,
-            /// &quot;textId&quot;: &quot;0&quot;
-            /// }
-            /// ]
-            /// }]
+            ///     &quot;textMatchMediaOutputList&quot;: [{
+            ///         &quot;textMatchMediaSentenceOutputList&quot;: [{
+            ///                 &quot;duration&quot;: 3.366667,
+            ///                 &quot;matchClipList&quot;: [{
+            ///                     &quot;clipId&quot;: &quot;null-2&quot;,
+            ///                     &quot;endTime&quot;: 11.16,
+            ///                     &quot;mediaId&quot;: &quot;<b><b>a0900f5071efbf1ce7e6c66a</b></b>&quot;,
+            ///                     &quot;score&quot;: -0.253,
+            ///                     &quot;startTime&quot;: 8.04
+            ///                 }],
+            ///                 &quot;text&quot;: &quot;A new box of fresh horses has been opened in the nearby shopping mall.&quot;,
+            ///                 &quot;textId&quot;: &quot;0&quot;
+            ///             },
+            ///             {
+            ///                 &quot;duration&quot;: 1.566667,
+            ///                 &quot;matchClipList&quot;: [{
+            ///                     &quot;clipId&quot;: &quot;null-1&quot;,
+            ///                     &quot;endTime&quot;: 1.54,
+            ///                     &quot;mediaId&quot;: &quot;<b><b>a0900f5071efbf1ce7e6c66a</b></b>&quot;,
+            ///                     &quot;score&quot;: -0.2326,
+            ///                     &quot;startTime&quot;: 0
+            ///                 }],
+            ///                 &quot;text&quot;: &quot;Today is the first day of opening&quot;,
+            ///                 &quot;textId&quot;: &quot;0&quot;
+            ///             }
+            ///         ]
+            ///     }]
             /// }</para>
             /// </summary>
             [NameInMap("ExtendOutput")]
@@ -130,7 +132,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ExtendOutput { get; set; }
 
             /// <summary>
-            /// <para>The input configurations. For more information, see <a href="~~2692547#2faed1559549n~~">InputConfig</a>.</para>
+            /// <para>The user synthesis output configuration. For more information about the structure, see <a href="~~2692547#2faed1559549n~~">InputConfig</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -146,11 +148,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             ///         &quot;<b><b>4549d886810b46c30f6e</b></b>&quot; ]
             ///   }],
             ///   &quot;TitleArray&quot;: [
-            ///       &quot;回龙观盒马鲜生开业啦&quot;,
-            ///       &quot;盒马鲜生开业啦&quot; ],
+            ///       &quot;Huilongguan Box Ma Xiansheng Opened&quot;,
+            ///       &quot;Box of Ma Xiansheng has opened&quot; ],
             ///   &quot;SpeechTextArray&quot;: [
-            ///       &quot;附近的商场新开了一家盒马鲜生，今天是第一天开业&quot;
-            ///       &quot;商场里的人不少，零食、酒水都比较便宜大家也快来看看呀&quot; ]
+            ///       &quot;A new box of fresh horses has been opened in a nearby shopping mall. Today is the first day of opening.&quot;
+            ///       &quot;There are a lot of people in the shopping mall. Snacks and drinks are relatively cheap. Come and have a look.&quot; ]
             /// }</para>
             /// </summary>
             [NameInMap("InputConfig")]
@@ -158,7 +160,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string InputConfig { get; set; }
 
             /// <summary>
-            /// <para>The job ID.</para>
+            /// <para>The task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>b6b2750d4308892ac3330238</b></b></para>
@@ -168,26 +170,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>Task Type:</para>
+            /// <para>The task type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Script (Script-based automated video editing)</para>
-            /// </description></item>
-            /// <item><description><para>Smart_Mix (Intelligent text-to-media matching for video editing)</para>
-            /// </description></item>
-            /// <item><description><para>Sports_Highlights (Sporting event highlights compilation)</para>
-            /// </description></item>
-            /// <item><description><para>Screen_Media_Highlights (High-energy multi-media mashup editing)</para>
-            /// </description></item>
-            /// <item><description><para>Smart_Mix_Media_Select (Intelligent matching – Material selection)</para>
-            /// </description></item>
-            /// <item><description><para>Smart_Mix_Timeline_Organize (Intelligent matching – Timeline orchestration)</para>
-            /// </description></item>
-            /// <item><description><para>Screen_Media_Highlights_Media_Select (High-energy mashup – Material selection)</para>
-            /// </description></item>
-            /// <item><description><para>Screen_Media_Highlights_Timeline_Organize (High-energy mashup – Timeline orchestration)</para>
-            /// </description></item>
-            /// <item><description><para>Scene_Batch_Editing (Batch synthesis across multiple timelines)</para>
-            /// </description></item>
+            /// <item><description>Script: scripted automatic video production</description></item>
+            /// <item><description>Smart_Mix: intelligent image and text matching video production</description></item>
+            /// <item><description>Sports_Highlights: sports event highlights video production</description></item>
+            /// <item><description>Screen_Media_Highlights: high-energy mashup video production</description></item>
+            /// <item><description>Smart_Mix_Media_Select: intelligent matching - media selection</description></item>
+            /// <item><description>Smart_Mix_Timeline_Organize: intelligent matching - timeline arrangement</description></item>
+            /// <item><description>Screen_Media_Highlights_Media_Select: high-energy mashup - media selection</description></item>
+            /// <item><description>Screen_Media_Highlights_Timeline_Organize: high-energy mashup - timeline arrangement</description></item>
+            /// <item><description>Scene_Batch_Editing: multi-timeline batch synthesis</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -198,8 +191,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobType { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was last modified.</para>
-            /// <para>The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The time when the task was modified. The time is displayed in UTC.</para>
+            /// <para>Format: &quot;YYYY-MM-DD&quot;T&quot;hh:mm:ss&quot;Z&quot;&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-13T08:57:07Z</para>
@@ -209,7 +202,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The output configurations. For more information, see <a href="~~2692547#447b928fcbuoa~~">OutputConfig</a>.</para>
+            /// <para>The output configuration. For more information about the structure, see <a href="~~2692547#447b928fcbuoa~~">OutputConfig</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -226,10 +219,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string OutputConfig { get; set; }
 
             /// <summary>
-            /// <para>The job state. Valid values:</para>
-            /// <para>Init: The job is initialized.</para>
-            /// <para>Processing: The job is in progress.</para>
-            /// <para>Finished: The job is complete.</para>
+            /// <para>The task status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><para>Init: initialized</para>
+            /// </description></item>
+            /// <item><description><para>Processing: processing</para>
+            /// </description></item>
+            /// <item><description><para>Finished: finished</para>
+            /// </description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>Finished</para>
@@ -239,14 +237,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The quick video production subjobs.</para>
+            /// <para>The list of one-click video production subtasks.</para>
             /// </summary>
             [NameInMap("SubJobList")]
             [Validation(Required=false)]
             public List<GetBatchMediaProducingJobResponseBodyEditingBatchJobSubJobList> SubJobList { get; set; }
             public class GetBatchMediaProducingJobResponseBodyEditingBatchJobSubJobList : TeaModel {
                 /// <summary>
-                /// <para>The duration of the output video, in seconds (s).</para>
+                /// <para>The duration of the produced video. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>24.5</para>
@@ -256,7 +254,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public float? Duration { get; set; }
 
                 /// <summary>
-                /// <para>The error code that is returned if the subjob failed. This parameter is not returned if the subjob is successful.</para>
+                /// <para>The error code returned when the subtask fails. This parameter is not returned if the subtask is successful.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>InvalidMaterial.NotFound</para>
@@ -266,7 +264,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message that is returned if the subjob failed. This parameter is not returned if the subjob is successful.</para>
+                /// <para>The error message returned when the subtask fails. This parameter is not returned if the subtask is successful.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>The specified clips id not found:[&quot;<b><b>30d0b5e871eebb2ff7f6c75a</b></b>&quot;]</para>
@@ -276,7 +274,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The subjob ID.</para>
+                /// <para>The subtask ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>8e81933d44e3ae69e2f81485</b></b></para>
@@ -286,7 +284,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string JobId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the output media asset.</para>
+                /// <para>The ID of the produced media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>1470b11171ee9d19e7e6c66a</b></b></para>
@@ -296,7 +294,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string MediaId { get; set; }
 
                 /// <summary>
-                /// <para>The URL of the output file.</para>
+                /// <para>The URL of the output video file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>http:/xxx.oss-cn-shanghai.aliyuncs.com/xxx_0.mp4</para>
@@ -306,7 +304,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string MediaURL { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the online editing project.</para>
+                /// <para>The ID of the cloud editing project.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>7cc47fe04eaa81bd853acb6a</b></b></para>
@@ -316,11 +314,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string ProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The subjob state. Valid values:</para>
-                /// <para>Init: The subjob is initialized.</para>
-                /// <para>Processing: The subjob is in progress.</para>
-                /// <para>Success: The subjob is successful.</para>
-                /// <para>Failed: The subjob failed.</para>
+                /// <para>The subtask status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><para>Init: initialized</para>
+                /// </description></item>
+                /// <item><description><para>Processing: processing</para>
+                /// </description></item>
+                /// <item><description><para>Success: successful</para>
+                /// </description></item>
+                /// <item><description><para>Failed: failed</para>
+                /// </description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Success</para>
@@ -332,7 +336,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The user-defined data, including the business and callback configurations. For more information, see <a href="https://help.aliyun.com/document_detail/357745.html">UserData</a>.</para>
+            /// <para>The user business and callback configurations. For more information about the structure, see <a href="~~357745#section-urj-v3f-0s1~~">UserData</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;NotifyAddress&quot;:&quot;<a href="http://xx.xx.xxx%22%7D">http://xx.xx.xxx&quot;}</a></para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetAdInsertionRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the ad insertion configuration that you want to query.</para>
+        /// <para>The name of the configuration for exact match.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

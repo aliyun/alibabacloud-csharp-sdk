@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetMediaConnectFlowAllOutputNameResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response body, as an array of strings.</para>
+        /// <para>The response body, which is an array of strings.</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]
         public List<string> Content { get; set; }
 
         /// <summary>
-        /// <para>The call description.</para>
+        /// <para>The description of the API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned error code. A value of 0 indicates the call is successful.</para>
+        /// <para>The returned error code. A value of 0 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

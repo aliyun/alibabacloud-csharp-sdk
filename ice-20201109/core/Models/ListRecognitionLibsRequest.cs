@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListRecognitionLibsRequest : TeaModel {
         /// <summary>
-        /// <para>The type of recognition algorithm. Valid values:</para>
+        /// <para>The recognition type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>landmark</para>
+        /// <item><description><para>landmark: custom landmark</para>
         /// </description></item>
-        /// <item><description><para>object</para>
+        /// <item><description><para>object: custom object</para>
         /// </description></item>
-        /// <item><description><para>logo</para>
+        /// <item><description><para>logo: custom logo</para>
         /// </description></item>
-        /// <item><description><para>face</para>
+        /// <item><description><para>face: custom face</para>
         /// </description></item>
-        /// <item><description><para>label</para>
+        /// <item><description><para>label: custom label</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>Library ID. If provided, the query returns only this specific library. A list of IDs separated by commas (&quot;,&quot;) is also supported.</para>
+        /// <para>The ID of the library. If you specify this parameter, the system queries the specified library. You can specify multiple IDs separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>lib1,lib2,lib3</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 50.</para>
+        /// <para>The number of entries per page. The maximum number of entries per page is 50.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

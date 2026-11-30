@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListLivePackageOriginEndpointsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The origin endpoints returned.</para>
+        /// <para>The live packaging origin endpoints.</para>
         /// </summary>
         [NameInMap("LivePackageOriginEndpoints")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AuthorizationCode { get; set; }
 
             /// <summary>
-            /// <para>The channel name.</para>
+            /// <para>The name of the channel.</para>
             /// 
             /// <b>Example:</b>
             /// <para>channel-1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ChannelName { get; set; }
 
             /// <summary>
-            /// <para>The time when the endpoint was created.</para>
+            /// <para>The creation time. The time is displayed in the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-01T12:00:00Z</para>
@@ -47,17 +47,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The endpoint description.</para>
+            /// <para>The description of the endpoint.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>This is an origin endpoint.</para>
+            /// <para>This is an origin endpoint</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The endpoint name.</para>
+            /// <para>The name of the endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>endpoint-1</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string EndpointName { get; set; }
 
             /// <summary>
-            /// <para>The endpoint URL.</para>
+            /// <para>The URL of the endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://xxx.packagepull-abcxxx.ap-southeast-1.aliyuncsiceintl.com/v1/group01/1/ch01/manifest.m3u8">https://xxx.packagepull-abcxxx.ap-southeast-1.aliyuncsiceintl.com/v1/group01/1/ch01/manifest.m3u8</a></para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string EndpointUrl { get; set; }
 
             /// <summary>
-            /// <para>The channel group name.</para>
+            /// <para>The name of the channel group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>channel-group-1</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The IP address blacklist.</para>
+            /// <para>The IP blacklist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10.21.222.1/32,192.168.100.0/24</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string IpBlacklist { get; set; }
 
             /// <summary>
-            /// <para>The IP address whitelist.</para>
+            /// <para>The IP whitelist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.1.0/24,10.0.0.1/24</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string LastModified { get; set; }
 
             /// <summary>
-            /// <para>The playlist name.</para>
+            /// <para>The name of the manifest.</para>
             /// 
             /// <b>Example:</b>
             /// <para>manifest</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The number of days that time-shifted content is available.</para>
+            /// <para>The time-shift duration in days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b9f90a7ac8904db28dc18e0c2a72c75d</para>
@@ -179,7 +179,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values: <c>asc</c> and <c>desc</c> (default).</para>
+        /// <para>The sorting order. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><c>asc</c>: Ascending order.</description></item>
+        /// <item><description><c>desc</c>: Descending order.
+        /// Default value: <c>desc</c>.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -189,7 +194,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateMediaConnectFlowRequest : TeaModel {
         /// <summary>
-        /// <para>The flow name.</para>
+        /// <para>The name of the flow instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FlowName { get; set; }
 
         /// <summary>
-        /// <para>The region in which the flow resides.</para>
+        /// <para>The region where the flow instance resides.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

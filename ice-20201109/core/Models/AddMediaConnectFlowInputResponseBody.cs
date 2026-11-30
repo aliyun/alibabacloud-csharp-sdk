@@ -10,18 +10,24 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class AddMediaConnectFlowInputResponseBody : TeaModel {
         /// <summary>
-        /// <para>Response body</para>
+        /// <para>The response body.</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]
         public AddMediaConnectFlowInputResponseBodyContent Content { get; set; }
         public class AddMediaConnectFlowInputResponseBodyContent : TeaModel {
+            /// <summary>
+            /// <para>The internal network push IP address. This parameter is valid only when cloud access is established through an Express Connect circuit.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>&quot;&quot;</para>
+            /// </summary>
             [NameInMap("InnerInputUrl")]
             [Validation(Required=false)]
             public string InnerInputUrl { get; set; }
 
             /// <summary>
-            /// <para>Input URL</para>
+            /// <para>The input URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rtmp://1.2.3.4:1935/live/AliTestInput_8666ec062190f00e263012666319a5be</para>
@@ -33,7 +39,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>API call description</para>
+        /// <para>The API call description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -43,7 +49,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Request ID</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11357BE8-4C54-58EA-890A-5AB646EDE4B2</para>
@@ -53,7 +59,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Error code. A value of 0 indicates success.</para>
+        /// <para>The returned error code. A value of 0 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

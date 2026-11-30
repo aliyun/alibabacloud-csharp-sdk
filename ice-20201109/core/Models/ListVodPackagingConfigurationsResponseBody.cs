@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListVodPackagingConfigurationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The packaging configurations.</para>
+        /// <para>The list of packaging configurations.</para>
         /// </summary>
         [NameInMap("PackagingConfigurations")]
         [Validation(Required=false)]
         public List<VodPackagingConfiguration> PackagingConfigurations { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: 1.</para>
+        /// <para>The page number for paging. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10.</para>
+        /// <para>The number of entries to return on each page for paging. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>11-DB8D-4A9A-875B-275798</b></b></b></para>
@@ -47,12 +47,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The sorting order of the packaging configurations based on the time when they were created. Valid values:</para>
+        /// <para>The sort order. Default value: desc. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>desc: descending order.</para>
-        /// </description></item>
-        /// <item><description><para>asc: ascending order.</para>
-        /// </description></item>
+        /// <item><description>desc: Sorts the list in descending order of creation time.</description></item>
+        /// <item><description>asc: Sorts the list in ascending order of creation time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,7 +61,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

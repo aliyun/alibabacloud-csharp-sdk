@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The scan mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If you leave this parameter empty, the output follows the source\&quot;s original scan mode.</description></item>
+        /// <item><description>If you leave this parameter empty, the output follows the source&quot;s original scan mode.</description></item>
         /// <item><description>auto: automatic deinterlacing</description></item>
         /// <item><description>progressive</description></item>
         /// <item><description>interlaced</description></item>

@@ -10,15 +10,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetDemonstrationForCustomizedVoiceJobRequest : TeaModel {
         /// <summary>
-        /// <para>The demonstration scenario.</para>
-        /// <para>Valid values:</para>
+        /// <para>The demonstration scenario. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>story</b></para>
-        /// </description></item>
-        /// <item><description><para><b>interaction</b></para>
-        /// </description></item>
-        /// <item><description><para><b>navigation</b></para>
-        /// </description></item>
+        /// <item><description><b>story</b>: Story.</description></item>
+        /// <item><description><b>interaction</b>: Interaction.</description></item>
+        /// <item><description><b>navigation</b>: Navigation.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

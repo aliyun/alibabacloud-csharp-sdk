@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitPackageJobRequest : TeaModel {
         /// <summary>
-        /// <para>The input of the job.</para>
+        /// <para>The inputs for the job.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Inputs")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<SubmitPackageJobRequestInputs> Inputs { get; set; }
         public class SubmitPackageJobRequestInputs : TeaModel {
             /// <summary>
-            /// <para>The information about the input stream file.</para>
+            /// <para>The packaging playback stream file information.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("Input")]
@@ -26,11 +26,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public SubmitPackageJobRequestInputsInput Input { get; set; }
             public class SubmitPackageJobRequestInputsInput : TeaModel {
                 /// <summary>
-                /// <para>The media object.</para>
+                /// <para>The media value:</para>
                 /// <list type="bullet">
-                /// <item><description><para>If Type is set to OSS, set this parameter to the URL of an OSS object. Both the OSS and HTTP protocols are supported.</para>
+                /// <item><description><para>If the type is OSS, the input source is a URL that supports the OSS and HTTP protocols.</para>
                 /// </description></item>
-                /// <item><description><para>If Type is set to Media, set this parameter to the ID of a media asset.</para>
+                /// <item><description><para>If the type is Media, the input source is a media asset ID.</para>
                 /// </description></item>
                 /// </list>
                 /// <para>This parameter is required.</para>
@@ -43,12 +43,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>The type of the media object. Valid values:</para>
+                /// <para>The media object type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>OSS: an Object Storage Service (OSS) object.</para>
-                /// </description></item>
-                /// <item><description><para>Media: a media asset.</para>
-                /// </description></item>
+                /// <item><description>OSS: OSS file.</description></item>
+                /// <item><description>Media: media asset ID.</description></item>
                 /// </list>
                 /// <para>This parameter is required.</para>
                 /// 
@@ -82,7 +80,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public SubmitPackageJobRequestOutput Output { get; set; }
         public class SubmitPackageJobRequestOutput : TeaModel {
             /// <summary>
-            /// <para>The media object. If Type is set to OSS, set this parameter to the URL of an OSS object. Both the OSS and HTTP protocols are supported. If Type is set to Media, set this parameter to the ID of a media asset.</para>
+            /// <para>The media value:</para>
+            /// <list type="bullet">
+            /// <item><description><para>If the type is OSS, the media is a URL that supports the OSS and HTTP protocols.</para>
+            /// </description></item>
+            /// <item><description><para>If the type is Media, the media is a media asset ID.</para>
+            /// </description></item>
+            /// </list>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -93,12 +97,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Media { get; set; }
 
             /// <summary>
-            /// <para>The type of the media object. Valid values:</para>
+            /// <para>The media object type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>OSS: an OSS object.</para>
-            /// </description></item>
-            /// <item><description><para>Media: a media asset.</para>
-            /// </description></item>
+            /// <item><description>OSS: OSS file.</description></item>
+            /// <item><description>Media: media asset ID.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -112,14 +114,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The scheduling settings.</para>
+        /// <para>The scheduling configuration.</para>
         /// </summary>
         [NameInMap("ScheduleConfig")]
         [Validation(Required=false)]
         public SubmitPackageJobRequestScheduleConfig ScheduleConfig { get; set; }
         public class SubmitPackageJobRequestScheduleConfig : TeaModel {
             /// <summary>
-            /// <para>The ID of the MPS queue to which the job was submitted.</para>
+            /// <para>The pipeline ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>e37ebee5d98b4781897f6086e89f9c56</para>
@@ -129,7 +131,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The priority of the job. Valid values: 1 to 10. The greater the value, the higher the priority.</para>
+            /// <para>The job priority. A larger value indicates a higher priority. Valid values: 1 to 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -141,7 +143,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The user-defined data.</para>
+        /// <para>The custom user data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;param&quot;: &quot;value&quot;}</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CreateLivePackageOriginEndpointResponseBody : TeaModel {
         /// <summary>
-        /// <para>The LivePackageOriginEndpoint object.</para>
+        /// <para>The LivePackageOriginEndpoint type.</para>
         /// </summary>
         [NameInMap("LivePackageOriginEndpoint")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ChannelName { get; set; }
 
             /// <summary>
-            /// <para>The time when the endpoint was created.</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-01T12:00:00Z</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The description of the endpoint.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>This is an origin endpoint.</para>
+            /// <para>This is an origin endpoint</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string IpBlacklist { get; set; }
 
             /// <summary>
-            /// <para>The IP whitelist.</para>
+            /// <para>The IP address whitelist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.1.0/24,10.0.0.1/24</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string IpWhitelist { get; set; }
 
             /// <summary>
-            /// <para>The time when the endpoint was last modified.</para>
+            /// <para>The last modified time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-01T12:00:00Z</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public LivePackagingConfig LivePackagingConfig { get; set; }
 
             /// <summary>
-            /// <para>The manifest name.</para>
+            /// <para>The name of the manifest.</para>
             /// 
             /// <b>Example:</b>
             /// <para>manifest</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The number of days for time-shifting. Maximum value: 30.</para>
+            /// <para>The time-shift duration in days. Maximum value: 30.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetLiveTranscodeJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the transcoding job.</para>
+        /// <para>The transcoding job information.</para>
         /// </summary>
         [NameInMap("Job")]
         [Validation(Required=false)]
         public GetLiveTranscodeJobResponseBodyJob Job { get; set; }
         public class GetLiveTranscodeJobResponseBodyJob : TeaModel {
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The creation time. The time is in ISO 8601 format and uses UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-20T02:48:58Z</para>
@@ -47,21 +47,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The information about the output stream.</para>
+            /// <para>The output stream information.</para>
             /// </summary>
             [NameInMap("OutputStream")]
             [Validation(Required=false)]
             public GetLiveTranscodeJobResponseBodyJobOutputStream OutputStream { get; set; }
             public class GetLiveTranscodeJobResponseBodyJobOutputStream : TeaModel {
                 /// <summary>
-                /// <para>The information about the output stream.</para>
+                /// <para>The output stream information.</para>
                 /// </summary>
                 [NameInMap("StreamInfos")]
                 [Validation(Required=false)]
                 public List<GetLiveTranscodeJobResponseBodyJobOutputStreamStreamInfos> StreamInfos { get; set; }
                 public class GetLiveTranscodeJobResponseBodyJobOutputStreamStreamInfos : TeaModel {
                     /// <summary>
-                    /// <para>The URL of the output stream.</para>
+                    /// <para>The output stream URL.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rtmp://mydomain/app/mytranscode1</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string OutputUrl { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the output stream protocol. Only the RTMP protocol is supported.</para>
+                    /// <para>The output stream protocol type. Currently, only the RTMP protocol is supported.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rtmp</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The start mode of the job.</para>
+            /// <para>The start mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -95,14 +95,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? StartMode { get; set; }
 
             /// <summary>
-            /// <para>The state of the job.</para>
+            /// <para>The job status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>0: The job is not started.</para>
-            /// </description></item>
-            /// <item><description><para>1: The job is in progress.</para>
-            /// </description></item>
-            /// <item><description><para>2: The job is stopped.</para>
-            /// </description></item>
+            /// <item><description>0: Not started.</description></item>
+            /// <item><description>1: Running.</description></item>
+            /// <item><description>2: Stopped.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -113,14 +110,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The information about the input stream.</para>
+            /// <para>The input stream information.</para>
             /// </summary>
             [NameInMap("StreamInput")]
             [Validation(Required=false)]
             public GetLiveTranscodeJobResponseBodyJobStreamInput StreamInput { get; set; }
             public class GetLiveTranscodeJobResponseBodyJobStreamInput : TeaModel {
                 /// <summary>
-                /// <para>The URL of the input stream.</para>
+                /// <para>The input stream URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rtmp://mydomain/app/stream1</para>
@@ -130,7 +127,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string InputUrl { get; set; }
 
                 /// <summary>
-                /// <para>The type of the input stream.</para>
+                /// <para>The input stream type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rtmp</para>
@@ -152,7 +149,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The template name.</para>
+            /// <para>The name of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>basic</para>
@@ -162,7 +159,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateName { get; set; }
 
             /// <summary>
-            /// <para>The type of the template.</para>
+            /// <para>The templatetype.</para>
             /// 
             /// <b>Example:</b>
             /// <para>normal</para>

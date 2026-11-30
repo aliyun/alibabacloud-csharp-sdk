@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class AddYikeUserCreditResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned if the operation fails. The following value is supported:</para>
+        /// <para>The error code. This parameter is returned when the increase fails. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>NOT_ENOUGH_ALLOCATE_CREDIT_QUOTA: The credit balance of the main account is insufficient.</description></item>
+        /// <item><description>NOT_ENOUGH_ALLOCATE_CREDIT_QUOTA: The credit balance of the Alibaba Cloud account is insufficient.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -33,12 +33,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful.</para>
+        /// <para>Indicates whether the credits are increased successfully. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The operation was successful.</para>
-        /// </description></item>
-        /// <item><description><para>false: The operation failed.</para>
-        /// </description></item>
+        /// <item><description>true: Succeeded.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

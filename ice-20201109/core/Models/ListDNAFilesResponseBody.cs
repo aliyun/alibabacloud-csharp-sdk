@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListDNAFilesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried files.</para>
+        /// <para>The file list.</para>
         /// </summary>
         [NameInMap("FileList")]
         [Validation(Required=false)]
         public List<ListDNAFilesResponseBodyFileList> FileList { get; set; }
         public class ListDNAFilesResponseBodyFileList : TeaModel {
             /// <summary>
-            /// <para>The Object Storage Service (OSS) information about the input file.</para>
+            /// <para>The OSS information of the input file.</para>
             /// </summary>
             [NameInMap("InputFile")]
             [Validation(Required=false)]
             public ListDNAFilesResponseBodyFileListInputFile InputFile { get; set; }
             public class ListDNAFilesResponseBodyFileListInputFile : TeaModel {
                 /// <summary>
-                /// <para>The name of the OSS bucket in which the input file is stored.</para>
+                /// <para>The OSS bucket of the input file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example-bucket</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Bucket { get; set; }
 
                 /// <summary>
-                /// <para>The OSS region in which the input file resides.</para>
+                /// <para>The OSS location of the input file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss-cn-beijing</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Location { get; set; }
 
                 /// <summary>
-                /// <para>The name of the OSS object that is used as the input file.</para>
+                /// <para>The OSS object of the input file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example-****.mp4</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The primary key of the file.</para>
+            /// <para>The user primary key of the DNA file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ae0fd49c0840e14daf0d66a75b83****</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results.</para>
+        /// <para>The token for the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ae0fd49c0840e14daf0d66a75b83****</para>

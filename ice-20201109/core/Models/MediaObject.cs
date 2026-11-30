@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class MediaObject : TeaModel {
         /// <summary>
-        /// <para>The identifier for the media file.</para>
+        /// <para>The file media asset.</para>
         /// <list type="bullet">
-        /// <item><description>If Type is set to OSS, the value is the URL of the media file. The following formats are supported: oss://... and https://...</description></item>
-        /// <item><description>If Type is set to Media, the value is the ID of the media asset.</description></item>
+        /// <item><description>If Type is OSS, Media is a URL and supports the OSS and HTTP protocols.     </description></item>
+        /// <item><description>If Type is Media, Media is a media asset ID.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,11 +24,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Media { get; set; }
 
         /// <summary>
-        /// <para>The type of media source. Valid values:</para>
+        /// <para>The input type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>OSS: an OSS object.</description></item>
-        /// <item><description>Media: a media asset.</description></item>
-        /// <item><description>ExternalURL: a publicly accessible external URL. This is not available for public use.</description></item>
+        /// <item><description>OSS: Alibaba Cloud OSS file </description></item>
+        /// <item><description>Media: Media asset</description></item>
+        /// <item><description>ExternalURL: External URL, not currently publicly supported</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

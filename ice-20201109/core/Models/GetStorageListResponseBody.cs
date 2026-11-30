@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetStorageListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>73-8B78-5D86-A50C-49B96C</b></b></b></para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The storage configurations.</para>
+        /// <para>The list of storage configurations.</para>
         /// </summary>
         [NameInMap("StorageInfoList")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AppId { get; set; }
 
             /// <summary>
-            /// <para>The time when the configuration was created.</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard and is in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-06T01:55:07Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether it is the default storage location.</para>
+            /// <para>Indicates whether the storage is the default storage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? DefaultStorage { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether temporary files created during editing processes are stored in this location.</para>
+            /// <para>Indicates whether the storage is the default storage for editing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EditingTempFileStorage { get; set; }
 
             /// <summary>
-            /// <para>The time when the configuration was last modified.</para>
+            /// <para>The last modification time. The time follows the ISO 8601 standard and is in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-06T03:07:07Z</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The file path.</para>
+            /// <para>The OSS path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>your-path/</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The bucket.</para>
+            /// <para>The OSS storage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>your-bucket</para>

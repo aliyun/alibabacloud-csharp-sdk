@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public CreateCustomizedVoiceJobResponseBodyData Data { get; set; }
         public class CreateCustomizedVoiceJobResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The voice cloning task ID.</para>
+            /// <para>The ID of the voice cloning task.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>29faef8144638ba42eb8e037</b></b></para>
@@ -49,10 +49,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful.</para>
+        /// <para>Indicates whether the call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The call was successful.</description></item>
-        /// <item><description>false: The call failed.</description></item>
+        /// <item><description>true: The call is successful.</description></item>
+        /// <item><description>false: The call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

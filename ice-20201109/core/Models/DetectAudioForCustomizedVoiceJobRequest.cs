@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DetectAudioForCustomizedVoiceJobRequest : TeaModel {
         /// <summary>
-        /// <para>The sequence number of the recording file.</para>
+        /// <para>The audio sequence number corresponding to the RecordUrl parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -23,10 +23,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The URL of the recording file.</para>
         /// <remarks>
-        /// <para>: The URL must be an Object Storage Service (OSS) URL within your Alibaba Cloud account. The OSS bucket must be in the same region in which IMS is activated.</para>
-        /// </remarks>
-        /// <remarks>
-        /// <para>: The audio file must be in the WAV or PCM format and must be a 16-bit mono audio file at 48000 Hz.</para>
+        /// <para>Notice: The URL must point to an Object Storage Service (OSS) object in your account, and the region of the OSS bucket must be the same as the region where the service is deployed when you call this operation.</notice>
+        /// Notice: Audio format requirements: The audio file must be in WAV or PCM format, and must be a mono audio file with a 16-bit sample depth and a sample rate of 48,000 Hz.</notice></para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

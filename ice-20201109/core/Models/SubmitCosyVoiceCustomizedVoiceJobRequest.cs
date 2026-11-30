@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitCosyVoiceCustomizedVoiceJobRequest : TeaModel {
         /// <summary>
-        /// <para>The media asset ID of the training audio material. Currently, only one audio material can be used for training.</para>
+        /// <para>The media asset ID of the audio material for training. Currently, only one audio material is supported for training.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>571c704445f9a0ee011406c2</b></b></para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Audios { get; set; }
 
         /// <summary>
-        /// <para>The sample audio output address.  </para>
+        /// <para>The sample audio output URL.  </para>
         /// <list type="bullet">
-        /// <item><description>If you specify this parameter, a sample audio file is generated at the specified OSS address after training succeeds.  <remarks>
-        /// <para>Notice: The address must be a valid public OSS address under your account.</para>
+        /// <item><description>If you specify this parameter, a sample audio file is generated at the specified OSS URL after the training job succeeds.  <remarks>
+        /// <para>Notice: The URL must be a valid public OSS URL under your account.</notice></para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -38,8 +38,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The gender. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>female</description></item>
-        /// <item><description>male</description></item>
+        /// <item><description>female: Female.</description></item>
+        /// <item><description>male: Male.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,10 +66,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The voice name. The name can be up to 32 characters in length.</para>
+        /// <para>The name of the voice. The name cannot exceed 32 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>小专</para>
+        /// <para>voice name</para>
         /// </summary>
         [NameInMap("VoiceName")]
         [Validation(Required=false)]

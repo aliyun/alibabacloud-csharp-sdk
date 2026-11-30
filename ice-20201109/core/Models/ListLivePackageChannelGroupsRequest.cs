@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListLivePackageChannelGroupsRequest : TeaModel {
         /// <summary>
-        /// <para>The channel group name or description. Fuzzy match is supported.</para>
+        /// <para>The name or description of the channel group. Fuzzy matching is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>channel-group</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. Default value: 1.</para>
+        /// <para>The page number. Valid values: integers greater than or equal to 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The sort order by creation time. Default value: desc.</para>
+        /// <para>The sort order by creation time. Default value: desc, which indicates descending order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>

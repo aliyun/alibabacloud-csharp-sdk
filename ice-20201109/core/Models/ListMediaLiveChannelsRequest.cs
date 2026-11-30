@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListMediaLiveChannelsRequest : TeaModel {
         /// <summary>
-        /// <para>The keyword of the query. You can perform a fuzzy search on channel ID or name.</para>
+        /// <para>The keyword for the query. Fuzzy match is supported for channel IDs and names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123</para>
@@ -20,12 +20,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 100. Default value:</para>
+        /// <para>The number of rows per page for paging in a paged query. Maximum value: 100.
+        /// Default value:</para>
         /// <list type="bullet">
-        /// <item><description><para>If you do not specify this parameter or if you set a value smaller than 10, the default value is 10.</para>
-        /// </description></item>
-        /// <item><description><para>If you set a value greater than 100, the default value is 100.</para>
-        /// </description></item>
+        /// <item><description>If the Settings are not specified or the specified value is less than 10, the default value is 10.</description></item>
+        /// <item><description>If the specified value in the Settings is greater than 100, the default value is 100.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,7 +35,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextToken.</para>
+        /// <para>The query token. Set the value to the NextToken value returned by the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a4883</para>
@@ -46,7 +45,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to be skipped in the query. If the number of entries you attempt to skip exceeds the number of entries that meet the condition, an empty list is returned.</para>
+        /// <para>The number of entries to skip for a paged query.
+        /// If the number of skipped entries exceeds the total number of matched entries, an empty list is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -56,7 +56,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? Skip { get; set; }
 
         /// <summary>
-        /// <para>The sorting order of the channels by creation time. Default value: asc. Valid values: desc and asc. asc indicates the ascending order, and desc indicates the descending order.</para>
+        /// <para>Specifies the collation for sorting channels by creation time. Default value: asc. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>desc: Descending order.</description></item>
+        /// <item><description>asc: Ascending order.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -66,7 +70,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortOrder { get; set; }
 
         /// <summary>
-        /// <para>The state of channels you want to query. You can separate multiple states with commas (,) in a JSON array.</para>
+        /// <para>The channel states to query. You can specify multiple states in a JSON array, separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;IDLE&quot;,&quot;RUNNING&quot;]</para>

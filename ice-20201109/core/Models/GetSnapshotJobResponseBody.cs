@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The information about the snapshot job.</para>
+        /// <para>The snapshot job information.</para>
         /// </summary>
         [NameInMap("SnapshotJob")]
         [Validation(Required=false)]
         public GetSnapshotJobResponseBodySnapshotJob SnapshotJob { get; set; }
         public class GetSnapshotJobResponseBodySnapshotJob : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the snapshots were captured in asynchronous mode. Default value: true.</para>
+            /// <para>Specifies whether to capture snapshots asynchronously. Default value: true.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? Async { get; set; }
 
             /// <summary>
-            /// <para>Error codes</para>
+            /// <para>The error code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ResourceNotFound</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:17:54Z</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was complete.</para>
+            /// <para>The time when the job was completed. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:30:54Z</para>
@@ -77,20 +77,20 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The input of the job.</para>
+            /// <para>The job input.</para>
             /// </summary>
             [NameInMap("Input")]
             [Validation(Required=false)]
             public GetSnapshotJobResponseBodySnapshotJobInput Input { get; set; }
             public class GetSnapshotJobResponseBodySnapshotJobInput : TeaModel {
                 /// <summary>
-                /// <para>The input file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats:</para>
-                /// <ol>
-                /// <item><description><para>oss\://bucket/object</para>
-                /// </description></item>
-                /// <item><description><para>http(s)://bucket.oss-[RegionId].aliyuncs.com/object In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS.</para>
-                /// </description></item>
-                /// </ol>
+                /// <para>The input media. If Type is set to OSS, enter the OSS object URL. If Type is set to Media, enter the media asset ID.
+                /// The OSS object URL must be in one of the following formats:</para>
+                /// <list type="bullet">
+                /// <item><description>oss://bucket/object</description></item>
+                /// <item><description>http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+                /// In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss://test-bucket/object.mp4</para>
@@ -100,14 +100,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>The three key elements of OSS.</para>
+                /// <para>The OSS triplet.</para>
                 /// </summary>
                 [NameInMap("OssFile")]
                 [Validation(Required=false)]
                 public GetSnapshotJobResponseBodySnapshotJobInputOssFile OssFile { get; set; }
                 public class GetSnapshotJobResponseBodySnapshotJobInputOssFile : TeaModel {
                     /// <summary>
-                    /// <para>The OSS bucket.</para>
+                    /// <para>OSS Bucket</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test-bucket</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Bucket { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS location.</para>
+                    /// <para>OSS Location</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oss-cn-shanghai</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Location { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS object.</para>
+                    /// <para>OSS Object</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>object.mp4</para>
@@ -139,13 +139,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The type of the input file. Valid values:</para>
-                /// <ol>
-                /// <item><description><para>OSS: an Object Storage Service (OSS) object.</para>
-                /// </description></item>
-                /// <item><description><para>Media: a media asset.</para>
-                /// </description></item>
-                /// </ol>
+                /// <para>The input type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>OSS: the URL of an OSS object.</description></item>
+                /// <item><description>Media: the media asset ID.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OSS</para>
@@ -167,7 +165,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The error message that is returned.</para>
+            /// <para>The error message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The specified resource for &quot;Pipeline&quot; could not be found.</para>
@@ -177,7 +175,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was last modified.</para>
+            /// <para>The last modification time. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:30:54Z</para>
@@ -187,31 +185,38 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the job.</para>
+            /// <para>The job name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Test task</para>
+            /// <para>Test job</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The output of the job.</para>
+            /// <para>The job output.</para>
             /// </summary>
             [NameInMap("Output")]
             [Validation(Required=false)]
             public GetSnapshotJobResponseBodySnapshotJobOutput Output { get; set; }
             public class GetSnapshotJobResponseBodySnapshotJobOutput : TeaModel {
                 /// <summary>
-                /// <para>The output file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats:</para>
-                /// <ol>
-                /// <item><description><para>oss\://bucket/object</para>
+                /// <para>The output media. If Type is set to OSS, enter the OSS object URL. If Type is set to Media, enter the media asset ID.
+                /// The OSS object URL must be in one of the following formats:</para>
+                /// <list type="bullet">
+                /// <item><description>oss://bucket/object</description></item>
+                /// <item><description>http(s)://bucket.oss-[RegionId].aliyuncs.com/object</description></item>
+                /// </list>
+                /// <para>In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.</para>
+                /// <list type="bullet">
+                /// <item><description><para>When capturing multiple static snapshots, the object must contain the &quot;{Count}&quot; placeholder.</para>
                 /// </description></item>
-                /// <item><description><para>http(s)://bucket.oss-[RegionId].aliyuncs.com/object</para>
+                /// <item><description><para>When capturing sprite snapshots, the object must contain the &quot;{TileCount}&quot; placeholder.</para>
                 /// </description></item>
-                /// </ol>
-                /// <para>In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS. If multiple static snapshots were captured, the object must contain the &quot;{Count}&quot; placeholder. In the case of a sprite, the object must contain the &quot;{TileCount}&quot; placeholder. The suffix of the WebVTT snapshot objects must be &quot;.vtt&quot;.</para>
+                /// <item><description><para>For WebVTT snapshots, the object extension must be &quot;.vtt&quot;.</para>
+                /// </description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://test-bucket.oss-cn-shanghai.aliyuncs.com/output-%7BCount%7D.jpg">http://test-bucket.oss-cn-shanghai.aliyuncs.com/output-{Count}.jpg</a></para>
@@ -221,14 +226,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Media { get; set; }
 
                 /// <summary>
-                /// <para>The three key elements of OSS.</para>
+                /// <para>The OSS triplet.</para>
                 /// </summary>
                 [NameInMap("OssFile")]
                 [Validation(Required=false)]
                 public GetSnapshotJobResponseBodySnapshotJobOutputOssFile OssFile { get; set; }
                 public class GetSnapshotJobResponseBodySnapshotJobOutputOssFile : TeaModel {
                     /// <summary>
-                    /// <para>The OSS bucket.</para>
+                    /// <para>OSS Bucket</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test-bucket</para>
@@ -238,7 +243,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Bucket { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS location.</para>
+                    /// <para>OSS Location</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oss-cn-shanghai</para>
@@ -248,7 +253,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Location { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS object.</para>
+                    /// <para>OSS Object</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>output-{Count}.jpg</para>
@@ -260,13 +265,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The type of the output file. Valid values:</para>
-                /// <ol>
-                /// <item><description><para>OSS: an OSS object.</para>
-                /// </description></item>
-                /// <item><description><para>Media: a media asset.</para>
-                /// </description></item>
-                /// </ol>
+                /// <para>The output type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>OSS: the URL of an OSS object.</description></item>
+                /// <item><description>Media: the media asset ID.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OSS</para>
@@ -278,7 +281,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The ID of the MPS queue to which the job was submitted.</para>
+            /// <para>The pipeline ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>d80e4e4044975745c14b</b></b></para>
@@ -288,16 +291,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The state of the job.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>Init: The job is submitted.</para>
-            /// </description></item>
-            /// <item><description><para>Success: The job is successful.</para>
-            /// </description></item>
-            /// <item><description><para>Fail: The job failed.</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The job status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Success</para>
@@ -307,7 +301,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was submitted.</para>
+            /// <para>The time when the job was submitted. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:17:54Z</para>
@@ -337,16 +331,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The request trigger source.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>Console</para>
-            /// </description></item>
-            /// <item><description><para>Workflow</para>
-            /// </description></item>
-            /// <item><description><para>API</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The trigger source of the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>API</para>
@@ -356,16 +341,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TriggerSource { get; set; }
 
             /// <summary>
-            /// <para>Snapshot types</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>WebVtt</para>
-            /// </description></item>
-            /// <item><description><para>Sprite</para>
-            /// </description></item>
-            /// <item><description><para>Normal</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The snapshot type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sprite</para>
@@ -375,7 +351,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The user-defined parameters.</para>
+            /// <para>The custom user data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;test parameter&quot;: &quot;test value&quot;}</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAIAgentPhoneNumberResponseBody : TeaModel {
         /// <summary>
-        /// <para>Array of returned Data.</para>
+        /// <para>The returned data array.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListAIAgentPhoneNumberResponseBodyData> Data { get; set; }
         public class ListAIAgentPhoneNumberResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Phone number.</para>
+            /// <para>The phone number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>132*****683</para>
@@ -27,15 +27,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PhoneNumber { get; set; }
 
             /// <summary>
-            /// <para>Phone number status.</para>
+            /// <para>The phone number status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>1: &quot;Activation in progress&quot;.</para>
+            /// <item><description><para>1: Activation in progress.</para>
             /// </description></item>
-            /// <item><description><para>2: &quot;Normal&quot;.</para>
+            /// <item><description><para>2: Normal.</para>
             /// </description></item>
-            /// <item><description><para>3: &quot;Deactivation in progress&quot;.</para>
+            /// <item><description><para>3: Unregistering.</para>
             /// </description></item>
-            /// <item><description><para>4: &quot;Deactivated&quot;.</para>
+            /// <item><description><para>4: Unregistered.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>Page number.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>Number of records returned per page.</para>
+        /// <para>The number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>******<b><b><b>16-412C-B127-</b></b></b></para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Total number of phone numbers found in the query.</para>
+        /// <para>The total number of phone numbers returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>186</para>

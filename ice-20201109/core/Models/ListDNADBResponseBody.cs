@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListDNADBResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried media fingerprint libraries.</para>
+        /// <para>The list of media fingerprint libraries.</para>
         /// </summary>
         [NameInMap("DBList")]
         [Validation(Required=false)]
@@ -39,14 +39,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The model of the media fingerprint library. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Video</b></para>
-            /// </description></item>
-            /// <item><description><para><b>Audio</b></para>
-            /// </description></item>
-            /// <item><description><para><b>Image</b></para>
-            /// </description></item>
-            /// <item><description><para><b>Text</b> (supported only in the China (Shanghai) region)</para>
-            /// </description></item>
+            /// <item><description><b>Video</b>: Video.</description></item>
+            /// <item><description><b>Audio</b>: Audio.</description></item>
+            /// <item><description><b>Image</b>: Image.</description></item>
+            /// <item><description><b>Text</b>: Text. Only supported in the China (Shanghai) region.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -67,14 +63,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The state of the media fingerprint library. Default value: <b>offline</b>. \<em>\</em>\*\*Valid values:</para>
+            /// <para>The status of the media fingerprint library. Default value: <b>offline</b>. <b>active</b> indicates that the library is available. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>offline</b>: The media fingerprint library is offline.</para>
-            /// </description></item>
-            /// <item><description><para><b>active</b>: The media fingerprint library is online.</para>
-            /// </description></item>
-            /// <item><description><para><b>deleted</b>: The media fingerprint library is deleted.</para>
-            /// </description></item>
+            /// <item><description><b>offline</b>: Offline.</description></item>
+            /// <item><description><b>active</b>: Online.</description></item>
+            /// <item><description><b>deleted</b>: Deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

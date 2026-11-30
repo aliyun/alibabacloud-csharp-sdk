@@ -10,10 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class CancelFavoritePublicMediaRequest : TeaModel {
         /// <summary>
-        /// <para>The IMS media asset IDs.</para>
-        /// <list type="bullet">
-        /// <item><description>Separate multiple IDs with commas (,).</description></item>
-        /// </list>
+        /// <para>The IDs of the IMS media assets. Separate multiple IDs with commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>icepublic-<b><b>7213c6050cbc66750b469701</b></b>,icepublic-<b><b>0b4697017213c6050cbc6675</b></b></para>

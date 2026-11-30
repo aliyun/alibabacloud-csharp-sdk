@@ -10,19 +10,22 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAlertsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The alerts.</para>
+        /// <para>The alert list.</para>
         /// </summary>
         [NameInMap("Alerts")]
         [Validation(Required=false)]
         public List<ListAlertsResponseBodyAlerts> Alerts { get; set; }
         public class ListAlertsResponseBodyAlerts : TeaModel {
             /// <summary>
-            /// <para>The alert type.</para>
+            /// <para>The category. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>Scheduling Error: An error occurred while building the schedule.</description></item>
+            /// <item><description>PlayBack Warning: An exception occurred while pulling the address when adding a source.</description></item>
+            /// <item><description>info: Information.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>Scheduling Error: An error occurred when building the schedule.
-            /// PlayBack Warning: Address pull exception when adding source.
-            /// info: Information.</para>
+            /// <para>Scheduling Error</para>
             /// </summary>
             [NameInMap("Category")]
             [Validation(Required=false)]
@@ -39,7 +42,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The time when the alert was received in UTC.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-07-16T10:03Z</para>
@@ -49,7 +52,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The time when the alert was modified in UTC.</para>
+            /// <para>The modification time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-07-16T10:03Z</para>
@@ -69,7 +72,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The ARN of the related resource.</para>
+            /// <para>The ARNs of related resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource</para>
@@ -79,7 +82,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string RelatedResourceArns { get; set; }
 
             /// <summary>
-            /// <para>The ARN of the resource.</para>
+            /// <para>The resource ARN.</para>
             /// 
             /// <b>Example:</b>
             /// <para>acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource</para>
@@ -91,7 +94,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The page number. Default value: 1.</para>
+        /// <para>The current page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -101,7 +104,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Valid values: 1 to 100.</para>
+        /// <para>The number of entries per page. Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -111,7 +114,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para><b>Request ID</b></para>
+        /// <para><b>The request ID.</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx-xxxx-xxxxx-xxxx</para>
@@ -121,7 +124,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries that meet the conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class QuerySearchIndexResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned.</para>
+        /// <para>The return code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The state of the index. Valid values:</para>
+        /// <para>The index status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>active: the index is enabled.</para>
-        /// </description></item>
-        /// <item><description><para>Deactive: the index is not enabled.</para>
-        /// </description></item>
+        /// <item><description>Active: Active.</description></item>
+        /// <item><description>Deactive: Inactive.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,14 +34,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string IndexStatus { get; set; }
 
         /// <summary>
-        /// <para>The category of the index. Valid values:</para>
+        /// <para>The index type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>mm: large visual model.</para>
-        /// </description></item>
-        /// <item><description><para>face: face recognition.</para>
-        /// </description></item>
-        /// <item><description><para>aiLabel: smart tagging.</para>
-        /// </description></item>
+        /// <item><description>mm: Large model.</description></item>
+        /// <item><description>face: Face.</description></item>
+        /// <item><description>aiLabel: Smart tag.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,7 +59,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string MediaTotal { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4E84BE44-58A7-<b><b>-</b></b>-FBEBEA16EF94</para>
@@ -84,12 +79,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SearchLibName { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

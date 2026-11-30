@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The input source. Specify an OSS object URL or a media asset ID.</para>
             /// <para>An OSS object URL can be in one of the following formats:</para>
-            /// <para>1\. oss\://bucket/object</para>
+            /// <para>1. oss://bucket/object</para>
             /// <para>In these formats, <c>bucket</c> is the name of an OSS bucket in the same region as your IMS service, and <c>object</c> is the path of the OSS object.</para>
             /// <para>This parameter is required.</para>
             /// 

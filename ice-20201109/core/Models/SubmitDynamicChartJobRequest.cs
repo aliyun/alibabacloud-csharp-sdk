@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitDynamicChartJobRequest : TeaModel {
         /// <summary>
-        /// <para>The axis style settings. If <c>XAxisFontInterval</c> is not specified or is set to 0, the system automatically calculates the interval.</para>
+        /// <para>The axis style. If XAxisFontInterval is not specified or is set to 0, the algorithm automatically calculates the interval.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;FontFile&quot;:&quot;Microsoft YaHei&quot;,&quot;XAxisFontSize&quot;:&quot;30&quot;,&quot;YAxisFontSize&quot;:&quot;30&quot;,&quot;XAxisFontInterval&quot;:&quot;30&quot;,&quot;AxisColor&quot;:&quot;30&quot;}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AxisParams { get; set; }
 
         /// <summary>
-        /// <para>The settings for the chart background. You can specify a Background Color or a Background Image.</para>
+        /// <para>The chart background.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Color&quot;:&quot;#000000&quot;,&quot;ImageUrl&quot;:&quot;<a href="http://your-bucket.oss-cn-shanghai.aliyuncs.com/obj.jpg%22%7D">http://your-bucket.oss-cn-shanghai.aliyuncs.com/obj.jpg&quot;}</a></para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Background { get; set; }
 
         /// <summary>
-        /// <para>The overall configuration for the chart\&quot;s appearance and timing.</para>
+        /// <para>The chart configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Style&quot;:&quot;Normal&quot;,&quot;TitleStartTime&quot;:&quot;3000&quot;,&quot;ChartStartTime&quot;:&quot;3000&quot;,&quot;VideoDuration&quot;:&quot;15000&quot;}</para>
@@ -40,17 +40,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChartConfig { get; set; }
 
         /// <summary>
-        /// <para>The chart title settings.</para>
+        /// <para>The main title.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;Text&quot;:&quot; primary title&quot;,&quot;FontSize&quot;:&quot;30&quot;,&quot;FontColor&quot;:&quot;#000000&quot;,&quot;FontFile&quot;:&quot;Microsoft YaHei&quot;}</para>
+        /// <para>{&quot;Text&quot;:&quot;ChartTitle&quot;,&quot;FontSize&quot;:&quot;30&quot;,&quot;FontColor&quot;:&quot;#000000&quot;,&quot;FontFile&quot;:&quot;Microsoft YaHei&quot;}</para>
         /// </summary>
         [NameInMap("ChartTitle")]
         [Validation(Required=false)]
         public string ChartTitle { get; set; }
 
         /// <summary>
-        /// <para>The chart type to generate.</para>
+        /// <para>The chart type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,27 +61,27 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChartType { get; set; }
 
         /// <summary>
-        /// <para>The data source label settings.</para>
+        /// <para>The data source.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;Text&quot;:&quot;Data source&quot;,&quot;FontSize&quot;:&quot;30&quot;,&quot;FontColor&quot;:&quot;#000000&quot;,&quot;FontFile&quot;:&quot;Microsoft YaHei&quot;}</para>
+        /// <para>{&quot;Text&quot;:&quot;DataSource&quot;,&quot;FontSize&quot;:&quot;30&quot;,&quot;FontColor&quot;:&quot;#000000&quot;,&quot;FontFile&quot;:&quot;Microsoft YaHei&quot;}</para>
         /// </summary>
         [NameInMap("DataSource")]
         [Validation(Required=false)]
         public string DataSource { get; set; }
 
         /// <summary>
-        /// <para>The job description.</para>
+        /// <para>The task description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Task description</para>
+        /// <para>Job Description</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The input data configuration, which specifies the Excel file location.</para>
+        /// <para>The input data for the chart.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Input { get; set; }
 
         /// <summary>
-        /// <para>The output video configuration.</para>
+        /// <para>The output settings.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutputConfig { get; set; }
 
         /// <summary>
-        /// <para>The subtitle settings.</para>
+        /// <para>The subtitle.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Text&quot;:&quot;Subtitle&quot;,&quot;FontSize&quot;:&quot;30&quot;,&quot;FontColor&quot;:&quot;#000000&quot;,&quot;FontFile&quot;:&quot;Microsoft YaHei&quot;}</para>
@@ -113,17 +113,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Subtitle { get; set; }
 
         /// <summary>
-        /// <para>The job title.</para>
+        /// <para>The task title.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Task title</para>
+        /// <para>Job Title</para>
         /// </summary>
         [NameInMap("Title")]
         [Validation(Required=false)]
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>The data unit label settings.</para>
+        /// <para>The unit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Text&quot;:&quot;Unit&quot;,&quot;FontSize&quot;:&quot;30&quot;,&quot;FontColor&quot;:&quot;#000000&quot;,&quot;FontFile&quot;:&quot;Microsoft YaHei&quot;}</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Unit { get; set; }
 
         /// <summary>
-        /// <para>The custom user data in JSON format.</para>
+        /// <para>The custom data in JSON format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;user&quot;:&quot;data&quot;}</para>

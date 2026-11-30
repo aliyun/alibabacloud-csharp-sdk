@@ -10,14 +10,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetIpcDeviceInfoRequest : TeaModel {
         /// <summary>
-        /// <para>Capability. Default value is understand. Valid values:</para>
+        /// <para>The capability. Default value: understand. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>understand: understanding</para>
-        /// </description></item>
-        /// <item><description><para>understand-reid: understanding with reid</para>
-        /// </description></item>
-        /// <item><description><para>search: search</para>
-        /// </description></item>
+        /// <item><description>understand: Understanding.</description></item>
+        /// <item><description>understand-reid: Understanding with ReID.</description></item>
+        /// <item><description>search: Search.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,7 +25,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Capability { get; set; }
 
         /// <summary>
-        /// <para>Device ID.</para>
+        /// <para>The device ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d123</para>
@@ -38,7 +35,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string DeviceId { get; set; }
 
         /// <summary>
-        /// <para>End Time. UTC time in the format yyyy-MM-ddTHH:mm:ssZ. The difference between EndTime and StartTime must not exceed 180 days.</para>
+        /// <para>The end time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ. The difference between the end time and the start time cannot exceed 180 days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-02-11T12:00:00Z</para>
@@ -48,7 +45,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>Page number for paging. Default value: 1.</para>
+        /// <para>The page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -58,7 +55,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>Page size, which specifies the number of entries displayed per page. Default value is 10. Maximum value is 50.</para>
+        /// <para>The number of entries per page. Default value: 10. Maximum value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -68,7 +65,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Start Time. UTC time in the format yyyy-MM-ddTHH:mm:ssZ.</para>
+        /// <para>The start time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-01-11T12:00:00Z</para>

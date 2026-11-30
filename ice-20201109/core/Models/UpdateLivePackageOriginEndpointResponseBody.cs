@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class UpdateLivePackageOriginEndpointResponseBody : TeaModel {
         /// <summary>
-        /// <para>The origin endpoint information.</para>
+        /// <para>The origin endpoint type.</para>
         /// </summary>
         [NameInMap("LivePackageOriginEndpoint")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ChannelName { get; set; }
 
             /// <summary>
-            /// <para>The time when the endpoint was created.</para>
+            /// <para>The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-01T12:00:00Z</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The description of the endpoint.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>This is an origin endpoint.</para>
+            /// <para>This is an origin endpoint</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The IP blacklist. Subnet masks are supported. Separate multiple IP addresses with commas (,).</para>
+            /// <para>The IP blacklist. CIDR blocks are supported. Separate multiple IP addresses or CIDR blocks with commas (,).</para>
             /// 
             /// <b>Example:</b>
             /// <para>10.21.222.1/32,192.168.100.0/24</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string IpBlacklist { get; set; }
 
             /// <summary>
-            /// <para>The IP whitelist. Subnet masks are supported. Multiple IP addresses are separated with commas (,).</para>
+            /// <para>The IP whitelist. CIDR blocks are supported. Separate multiple IP addresses or CIDR blocks with commas (,).</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.1.0/24,10.0.0.1/24</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string IpWhitelist { get; set; }
 
             /// <summary>
-            /// <para>The time when the endpoint was last modified.</para>
+            /// <para>The last modified time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-01T12:00:00Z</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public LivePackagingConfig LivePackagingConfig { get; set; }
 
             /// <summary>
-            /// <para>The playlist name. Default value: manifest.</para>
+            /// <para>The name of the playlist. Default value: manifest.</para>
             /// 
             /// <b>Example:</b>
             /// <para>manifest</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ManifestName { get; set; }
 
             /// <summary>
-            /// <para>The protocol. Currently, only HLS is supported.</para>
+            /// <para>The protocol. Only HTTP Live Streaming (HLS) is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HLS</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The number of time-shifting days. Maximum value: 30.</para>
+            /// <para>The number of time-shift days. Maximum value: 30.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>

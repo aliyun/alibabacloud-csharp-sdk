@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DescribeRtcRobotInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The authentication token for the RTC Channel.</para>
+        /// <para>The authentication token for joining the RTC channel.</para>
         /// 
         /// <b>Example:</b>
         /// <hr>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelId { get; set; }
 
         /// <summary>
-        /// <para>The advanced configurations of the AI agent.</para>
+        /// <para>The advanced configuration of the AI agent.</para>
         /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]
         public DescribeRtcRobotInstanceResponseBodyConfig Config { get; set; }
         public class DescribeRtcRobotInstanceResponseBodyConfig : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to allow voice interruption.</para>
+            /// <para>Specifies whether voice interruption is allowed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? EnableVoiceInterrupt { get; set; }
 
             /// <summary>
-            /// <para>The welcome message.</para>
+            /// <para>The greeting message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Hello</para>
@@ -79,11 +79,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status of the instance. Valid values:</para>
+        /// <para>The instance status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>Executing</c>: The instance is running.</para>
+        /// <item><description><para>Executing: Running.</para>
         /// </description></item>
-        /// <item><description><para><c>Finished</c>: The instance has stopped.</para>
+        /// <item><description><para>Finished: Finished.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The custom user data.</para>
+        /// <para>The custom user information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>

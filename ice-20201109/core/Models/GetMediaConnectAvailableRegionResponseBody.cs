@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetMediaConnectAvailableRegionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The rsponse body.</para>
+        /// <para>The response body.</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]
         public GetMediaConnectAvailableRegionResponseBodyContent Content { get; set; }
         public class GetMediaConnectAvailableRegionResponseBodyContent : TeaModel {
             /// <summary>
-            /// <para>The default region. You can ignore the parameter.</para>
+            /// <para>The default region information, which can be ignored.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string DefaultRegion { get; set; }
 
             /// <summary>
-            /// <para>The supported regions.</para>
+            /// <para>The region list information.</para>
             /// </summary>
             [NameInMap("RegionList")]
             [Validation(Required=false)]
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The call description.</para>
+        /// <para>The description of the API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>41CB9D4C-4650-5723-BA89-D6824F706ACB</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned error code. A value of 0 indicates the call is successful.</para>
+        /// <para>The returned error code. A value of 0 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

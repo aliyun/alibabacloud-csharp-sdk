@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListCustomTemplatesResponseBody : TeaModel {
         /// <summary>
-        /// <para>An array of custom template objects.</para>
+        /// <para>The list of templates.</para>
         /// </summary>
         [NameInMap("CustomTemplateList")]
         [Validation(Required=false)]
         public List<ListCustomTemplatesResponseBodyCustomTemplateList> CustomTemplateList { get; set; }
         public class ListCustomTemplatesResponseBodyCustomTemplateList : TeaModel {
             /// <summary>
-            /// <para>The time when the template was created, in UTC and formatted as YYYY-MM-DDTHH:mm:ssZ.</para>
+            /// <para>The time when the template was created. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:17:54Z</para>
@@ -26,14 +26,26 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             [Validation(Required=false)]
             public string CreateTime { get; set; }
 
+            /// <summary>
+            /// <para>The reserved information for frontend display.</para>
+            /// </summary>
             [NameInMap("FrontendHint")]
             [Validation(Required=false)]
             public ListCustomTemplatesResponseBodyCustomTemplateListFrontendHint FrontendHint { get; set; }
             public class ListCustomTemplatesResponseBodyCustomTemplateListFrontendHint : TeaModel {
+                /// <summary>
+                /// <para>The hint information for the transcode template.</para>
+                /// </summary>
                 [NameInMap("TranscodeTemplateHint")]
                 [Validation(Required=false)]
                 public ListCustomTemplatesResponseBodyCustomTemplateListFrontendHintTranscodeTemplateHint TranscodeTemplateHint { get; set; }
                 public class ListCustomTemplatesResponseBodyCustomTemplateListFrontendHintTranscodeTemplateHint : TeaModel {
+                    /// <summary>
+                    /// <para>The bitrate control type.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>CRF</para>
+                    /// </summary>
                     [NameInMap("BitrateControlType")]
                     [Validation(Required=false)]
                     public string BitrateControlType { get; set; }
@@ -43,7 +55,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>Whether the template is a default template.</para>
+            /// <para>Indicates whether the template is the default template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -53,7 +65,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? IsDefault { get; set; }
 
             /// <summary>
-            /// <para>The time when the template was last modified, in UTC and formatted as YYYY-MM-DDTHH:mm:ssZ.</para>
+            /// <para>The time when the template was modified. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T16:17:54Z</para>
@@ -93,7 +105,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string SubtypeName { get; set; }
 
             /// <summary>
-            /// <para>The template configuration, as a JSON string.</para>
+            /// <para>The template parameters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;Container&quot;:{&quot;Format&quot;:&quot;mp3&quot;},&quot;Audio&quot;:{&quot;Codec&quot;:&quot;mp3&quot;,&quot;Bitrate&quot;:&quot;64&quot;,&quot;Samplerate&quot;:&quot;22050&quot;,&quot;Channels&quot;:&quot;2&quot;}}</para>
@@ -123,7 +135,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TemplateName { get; set; }
 
             /// <summary>
-            /// <para>The template type ID.</para>
+            /// <para>The templatetype ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -133,7 +145,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? Type { get; set; }
 
             /// <summary>
-            /// <para>The template type name.</para>
+            /// <para>The templatetype name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TranscodeTemplate</para>
@@ -145,7 +157,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The unique identifier for the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b><b>11-DB8D-4A9A-875B-275798</b></b></b></para>

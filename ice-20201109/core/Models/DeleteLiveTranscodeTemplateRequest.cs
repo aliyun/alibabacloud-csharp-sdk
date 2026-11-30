@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DeleteLiveTranscodeTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The template ID. You can obtain the ID from the <a href="https://ice.console.aliyun.com/summary">Intelligent Media Services console</a> &gt; Template Management &gt; Real-time Transcoding Template, or from the response parameters of <a href="https://help.aliyun.com/document_detail/449217.html">CreateLiveTranscodeTemplate</a>.</para>
+        /// <para>The template ID. You can obtain the template ID from the <a href="https://ice.console.aliyun.com/summary">Intelligent Media Services console</a> by choosing Templates &gt; Real-time Transcoding Templates, or from the response parameters of <a href="https://help.aliyun.com/document_detail/449217.html">Create a real-time transcoding template</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
