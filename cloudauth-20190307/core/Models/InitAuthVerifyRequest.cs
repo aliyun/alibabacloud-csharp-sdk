@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class InitAuthVerifyRequest : TeaModel {
         /// <summary>
-        /// <para>A security token that you generate to prevent replay attacks and data tampering.
-        /// If this value is set, the CallbackToken field is included in the callback to CallbackUrl.</para>
+        /// <para>The security token that you generate for anti-replay and anti-tampering verification.
+        /// If this parameter is specified, the CallbackToken field is included in the callback request sent to CallbackUrl.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NMjvQanQgplBSaEI0sL86WnQplB</para>
@@ -21,13 +21,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CallbackToken { get; set; }
 
         /// <summary>
-        /// <para>The callback URL for OCR results. The callback request method is GET by default. The callback URL must start with https. After OCR is completed, a callback is sent to this URL with the certifyId and subcode fields automatically appended.</para>
-        /// <remarks>
-        /// <para>Warning</para>
-        /// </remarks>
+        /// <para>The callback URL for OCR results. The default callback request method is GET. The callback URL must start with https. After OCR recognition is completed, a callback request is sent to this URL, and the certifyId and subcode fields are automatically appended.
+        /// Warning</para>
         /// <list type="bullet">
-        /// <item><description>The URL is validated for public network access before the API is invoked. If the URL is not publicly accessible, a 400 error is returned.</description></item>
-        /// <item><description>The callback is executed immediately after the OCR invocation is completed, but may be delayed due to network issues. Accept the request completion notification from the client side first, and then invoke the query API to obtain the result details.</description></item>
+        /// <item><description>The accessibility of this URL is verified before the API is invoked. If the specified URL does not support public network access, a 400 error is returned.</description></item>
+        /// <item><description>The callback is executed immediately after the OCR recognition is invoked, but may be delayed due to network or other issues. Accept the request completion notification on the client side first, and then invoke the query API to obtain the result details.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,10 +36,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CallbackUrl { get; set; }
 
         /// <summary>
-        /// <para>The number of card pages collected by the SDK. Valid values:</para>
+        /// <para>The number of pages of the identity document to be collected by the SDK. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>&quot;1&quot;: front side only</description></item>
-        /// <item><description>&quot;2&quot;: both front and back sides.</description></item>
+        /// <item><description>1: the front side.</description></item>
+        /// <item><description>2: both the front and back sides.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -53,7 +51,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CardPageNumber { get; set; }
 
         /// <summary>
-        /// <para>The document type. Set the value to IDENTITY_CARD.</para>
+        /// <para>The type of the identity document. Valid values: IDENTITY_CARD.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -64,11 +62,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CardType { get; set; }
 
         /// <summary>
-        /// <para>The OCR document scan pattern. Valid values:</para>
+        /// <para>The OCR identity document scanning pattern. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>shoot (default): photo capture</description></item>
-        /// <item><description>scan: scan</description></item>
-        /// <item><description>auto: automatic switchover between photo capture and scan.</description></item>
+        /// <item><description>shoot: takes a photo. This is the default value.</description></item>
+        /// <item><description>scan: scans the document.</description></item>
+        /// <item><description>auto: automatic switchover between photo and scan patterns.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -79,7 +77,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string DocScanMode { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the document anti-forgery detection feature. Valid values:</para>
+        /// <para>Specifies whether to enable the anti-counterfeiting detection feature for the identity document. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Y: Enabled.</description></item>
         /// <item><description>N: Disabled. This is the default value.</description></item>
@@ -93,7 +91,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string IdSpoof { get; set; }
 
         /// <summary>
-        /// <para>The MetaInfo environment parameter, which must be obtained from the client SDK.</para>
+        /// <para>The MetaInfo environment parameter, which must be obtained through the client SDK.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -113,8 +111,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string MetaInfo { get; set; }
 
         /// <summary>
-        /// <para>A custom business unique identifier that you specify for subsequent troubleshooting.</para>
-        /// <para>The value can contain letters (both uppercase and lowercase) and digits, with a maximum length of 32 characters.</para>
+        /// <para>The custom unique business identifier used for subsequent troubleshooting.</para>
+        /// <para>The value can contain uppercase and lowercase letters and digits, and can be up to 32 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -125,7 +123,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string OuterOrderNo { get; set; }
 
         /// <summary>
-        /// <para>The product solution to use. Set the value to ID_OCR.</para>
+        /// <para>The product solution to be integrated. Valid values: ID_OCR.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -136,7 +134,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>The China Chinese authentication scenario ID.</para>
+        /// <para>The ID of the authentication scene.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

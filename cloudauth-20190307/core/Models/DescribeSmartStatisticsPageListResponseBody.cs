@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The scene name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>****实名认证</para>
+            /// <para>****Real-name verification</para>
             /// </summary>
             [NameInMap("SceneName")]
             [Validation(Required=false)]

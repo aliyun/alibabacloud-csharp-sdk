@@ -25,14 +25,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>测试场景</para>
+        /// <para>Test scene</para>
         /// </summary>
         [NameInMap("SceneName")]
         [Validation(Required=false)]
         public string SceneName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to deliver files generated during authentication to the customer\&quot;s OSS. Valid values:</para>
+        /// <para>Specifies whether to deliver files generated during authentication to the customer&quot;s OSS. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Y</b>: Enabled.</description></item>
         /// <item><description><b>N</b>: Disabled.</description></item>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class CompareFaceVerifyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string CertifyId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the verification passed. A value of T indicates passed. A value of F indicates not passed.</para>
+            /// <para>Indicates whether the verification is passed. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>T: Passed.</description></item>
+            /// <item><description>F: Failed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>T</para>

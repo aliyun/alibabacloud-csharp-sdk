@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The name of the verification scenario.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>用户注册</para>
+        /// <para>User registration</para>
         /// </summary>
         [NameInMap("BizName")]
         [Validation(Required=false)]

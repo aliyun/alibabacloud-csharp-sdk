@@ -10,12 +10,12 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class Id3MetaVerifyPRORequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to allow cropping of the facial photo. By default, cropping is not allowed. Valid values:</para>
+        /// <para>Specifies whether to allow cropping the face image. By default, cropping is not allowed.</para>
         /// <list type="bullet">
         /// <item><description><b>T</b>: Cropping is allowed.</description></item>
         /// <item><description><b>F</b>: Cropping is not allowed.<remarks>
-        /// <para>If the requested image is not captured by a standard liveness detection SDK, allow cropping of the facial photo.
-        /// After this feature is enabled, the requested image is first cropped and corrected for the face, and then the request is sent to the service.</para>
+        /// <para>If the requested image is not collected by the standard liveness detection SDK, we recommend that you allow face image cropping.
+        /// After this feature is enabled, the requested image is cropped and corrected before the request is processed.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Crop { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to allow fallback to a non-public security source. Valid values:</para>
+        /// <para>Specifies whether to allow fallback to non-public security sources. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>N</b> (default): Disabled.</description></item>
         /// <item><description><b>Y</b>: Enabled.</description></item>
@@ -42,17 +42,17 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string EnableFallback { get; set; }
 
         /// <summary>
-        /// <para>The input stream of the facial photo.</para>
+        /// <para>The input stream of the face photo.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>For the specific integration method, refer to the file upload Advance API configuration</para>
+        /// <para>For integration details, refer to the configuration of the Advance file upload API</para>
         /// </summary>
         [NameInMap("FaceFile")]
         [Validation(Required=false)]
         public string FaceFile { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded photo. If you use this method to submit the facial photo, check the photo size and do not submit an excessively large photo.</para>
+        /// <para>The Base64-encoded string of the photo. If you use this method to pass the face photo, check the photo size and do not pass an excessively large photo.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/9j/4AAQSkZJRgABAQAASxxxxxxx</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string FacePicture { get; set; }
 
         /// <summary>
-        /// <para>The URL of the facial photo. The URL must be a publicly accessible HTTP or HTTPS link.</para>
+        /// <para>The URL of the face photo. The URL must be a publicly accessible HTTP or HTTPS link.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://cn-shanghai-aliyun-cloudauth-xxxxxx.oss-cn-shanghai.aliyuncs.com/verify/xxxxx/xxxxx.jpeg">https://cn-shanghai-aliyun-cloudauth-xxxxxx.oss-cn-shanghai.aliyuncs.com/verify/xxxxx/xxxxx.jpeg</a></para>
@@ -74,13 +74,13 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The ID card number.</para>
         /// <list type="bullet">
-        /// <item><description><para>If <b>paramType</b> is set to normal: Enter the ID card number in plaintext.</para>
+        /// <item><description><para>If <b>paramType</b> is set to normal, enter the plaintext ID card number.</para>
         /// </description></item>
-        /// <item><description><para>If <b>paramType</b> is set to sm2: Enter the encrypted ID card number.</para>
+        /// <item><description><para>If <b>paramType</b> is set to sm2, enter the ciphertext ID card number.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>Due to authoritative source limitations, only second-generation resident ID card numbers are supported.</para>
+        /// <para>Due to authoritative source limitations, only the ID card numbers of the second-generation resident identity cards are supported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -124,9 +124,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The name.</para>
         /// <list type="bullet">
-        /// <item><description><para>If <b>paramType</b> is set to normal: Enter the name in plaintext.</para>
+        /// <item><description><para>If <b>paramType</b> is set to normal, enter the plaintext name.</para>
         /// </description></item>
-        /// <item><description><para>If <b>paramType</b> is set to sm2: Enter the encrypted name.</para>
+        /// <item><description><para>If <b>paramType</b> is set to sm2, enter the ciphertext name.</para>
         /// </description></item>
         /// </list>
         /// 

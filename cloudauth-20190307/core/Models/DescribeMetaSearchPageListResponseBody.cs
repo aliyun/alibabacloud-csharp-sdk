@@ -31,18 +31,18 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <list type="bullet">
             /// <item><description><b>ID_CARD_2_META</b>: ID card two-element verification.</description></item>
             /// <item><description><b>ID_PERIOD</b>: ID card validity period verification.</description></item>
-            /// <item><description><b>MOBILE_ONLINE_LENGTH</b>: mobile number online duration.</description></item>
-            /// <item><description><b>MOBILE_ONLINE_STATUS</b>: mobile number online status.</description></item>
-            /// <item><description><b>MOBILE_3_META_SIMPLE</b>: mobile number three-element verification (simple edition).</description></item>
-            /// <item><description><b>MOBILE_3_META</b>: mobile number three-element verification (detailed edition).</description></item>
-            /// <item><description><b>MOBILE_2_META</b>: mobile number two-element verification.</description></item>
-            /// <item><description><b>BANK_CARD_N_META</b>: bank card verification (detailed edition).</description></item>
-            /// <item><description><b>MOBILE_DETECT</b>: phone number detection. </description></item>
-            /// <item><description><b>VEHICLE_N_META</b>: vehicle element verification (enhanced edition).</description></item>
-            /// <item><description><b>VEHICLE_PENTA_INFO</b>: vehicle five-element information recognition.</description></item>
-            /// <item><description><b>VEHICLE_LICENSE_INFO</b>: vehicle information recognition.</description></item>
-            /// <item><description><b>VEHICLE_INSURE_DATE</b>: vehicle insurance date query.</description></item>
-            /// <item><description><b>VEHICLE_CHECK</b>: vehicle element verification.</description></item>
+            /// <item><description><b>MOBILE_ONLINE_LENGTH</b>: Mobile number in-network duration.</description></item>
+            /// <item><description><b>MOBILE_ONLINE_STATUS</b>: Mobile number in-network status.</description></item>
+            /// <item><description><b>MOBILE_3_META_SIMPLE</b>: Mobile number three-element verification (simple version).</description></item>
+            /// <item><description><b>MOBILE_3_META</b>: Mobile number three-element verification (detailed version).</description></item>
+            /// <item><description><b>MOBILE_2_META</b>: Mobile number two-element verification.</description></item>
+            /// <item><description><b>BANK_CARD_N_META</b>: Bank card verification (detailed version).</description></item>
+            /// <item><description><b>MOBILE_DETECT</b>: Mobile number detection. </description></item>
+            /// <item><description><b>VEHICLE_N_META</b>: Vehicle element verification (enhanced version).</description></item>
+            /// <item><description><b>VEHICLE_PENTA_INFO</b>: Vehicle five-element information recognition.</description></item>
+            /// <item><description><b>VEHICLE_LICENSE_INFO</b>: Vehicle information recognition.</description></item>
+            /// <item><description><b>VEHICLE_INSURE_DATE</b>: Vehicle insurance date query.</description></item>
+            /// <item><description><b>VEHICLE_CHECK</b>: Vehicle element verification.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -53,22 +53,22 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Api { get; set; }
 
             /// <summary>
-            /// <para>The name corresponding to the API. Valid values:</para>
+            /// <para>The name of the API. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ID_CARD_2_META</b>: ID card two-element verification.</description></item>
-            /// <item><description><b>ID_PERIOD</b>: ID card validity period verification.</description></item>
-            /// <item><description><b>MOBILE_ONLINE_LENGTH</b>: Mobile number online duration.</description></item>
-            /// <item><description><b>MOBILE_ONLINE_STATUS</b>: Mobile number online status.</description></item>
-            /// <item><description><b>MOBILE_3_META_SIMPLE</b>: Mobile number three-element verification (simple edition).</description></item>
-            /// <item><description><b>MOBILE_3_META</b>: Mobile number three-element verification (detailed edition).</description></item>
-            /// <item><description><b>MOBILE_2_META</b>: Mobile number two-element verification.</description></item>
-            /// <item><description><b>BANK_CARD_N_META</b>: Bank card verification (detailed edition).</description></item>
-            /// <item><description><b>MOBILE_DETECT</b>: Number detection. </description></item>
-            /// <item><description><b>VEHICLE_N_META</b>: Vehicle element verification (enhanced edition).</description></item>
-            /// <item><description><b>VEHICLE_PENTA_INFO</b>: Vehicle five-element information recognition.</description></item>
-            /// <item><description><b>VEHICLE_LICENSE_INFO</b>: Vehicle information recognition.</description></item>
-            /// <item><description><b>VEHICLE_INSURE_DATE</b>: Vehicle insurance date query.</description></item>
-            /// <item><description><b>VEHICLE_CHECK</b>: Vehicle element verification.</description></item>
+            /// <item><description><b>ID_CARD_2_META</b>: ID card two-element verification</description></item>
+            /// <item><description><b>ID_PERIOD</b>: ID card validity period verification</description></item>
+            /// <item><description><b>MOBILE_ONLINE_LENGTH</b>: mobile phone online duration</description></item>
+            /// <item><description><b>MOBILE_ONLINE_STATUS</b>: mobile phone online status</description></item>
+            /// <item><description><b>MOBILE_3_META_SIMPLE</b>: mobile phone three-element verification (simple version)</description></item>
+            /// <item><description><b>MOBILE_3_META</b>: mobile phone three-element verification (detailed version)</description></item>
+            /// <item><description><b>MOBILE_2_META</b>: mobile phone two-element verification</description></item>
+            /// <item><description><b>BANK_CARD_N_META</b>: bank card verification (detailed version)</description></item>
+            /// <item><description><b>MOBILE_DETECT</b>: phone number detection </description></item>
+            /// <item><description><b>VEHICLE_N_META</b>: vehicle element verification (enhanced version)</description></item>
+            /// <item><description><b>VEHICLE_PENTA_INFO</b>: vehicle five-item information recognition</description></item>
+            /// <item><description><b>VEHICLE_LICENSE_INFO</b>: vehicle information recognition</description></item>
+            /// <item><description><b>VEHICLE_INSURE_DATE</b>: vehicle insurance date query</description></item>
+            /// <item><description><b>VEHICLE_CHECK</b>: vehicle element verification</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -89,10 +89,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BankCard { get; set; }
 
             /// <summary>
-            /// <para>The authentication status. Valid values:</para>
+            /// <para>The verification status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Authentication passed.</description></item>
-            /// <item><description><b>2</b>: Authentication failed.</description></item>
+            /// <item><description><b>1</b>: Verification passed.</description></item>
+            /// <item><description><b>2</b>: Verification failed.</description></item>
             /// <item><description><b>3</b>: No record found.</description></item>
             /// </list>
             /// 
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizCode { get; set; }
 
             /// <summary>
-            /// <para>The authentication date. Format: YYYY-MM-DD HH:mm:ss, for example, 2025-10-17 10:00:11.</para>
+            /// <para>The authentication date. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-17 10:00:11.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-10-17 10:00:11</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string IdentifyNum { get; set; }
 
             /// <summary>
-            /// <para>The telecommunications service provider name. Valid values:</para>
+            /// <para>The name of the Internet service provider (ISP). Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>CMCC</b>: China Mobile.</description></item>
             /// <item><description><b>CUCC</b>: China Unicom.</description></item>
@@ -168,30 +168,30 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 /// <summary>
                 /// <para>The vehicle type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>01</b>: large vehicle.  </description></item>
-                /// <item><description><b>02</b>: small vehicle.  </description></item>
-                /// <item><description><b>03</b>: embassy vehicle.  </description></item>
-                /// <item><description><b>04</b>: consulate vehicle.  </description></item>
-                /// <item><description><b>05</b>: overseas vehicle.  </description></item>
-                /// <item><description><b>06</b>: foreign vehicle.  </description></item>
-                /// <item><description><b>07</b>: standard motorcycle.  </description></item>
-                /// <item><description><b>08</b>: light motorcycle.  </description></item>
-                /// <item><description><b>09</b>: embassy motorcycle.  </description></item>
-                /// <item><description><b>10</b>: consulate motorcycle.  </description></item>
-                /// <item><description><b>11</b>: overseas motorcycle.  </description></item>
-                /// <item><description><b>12</b>: foreign motorcycle.  </description></item>
-                /// <item><description><b>13</b>: low-speed vehicle.  </description></item>
-                /// <item><description><b>14</b>: tractor.  </description></item>
-                /// <item><description><b>15</b>: trailer.  </description></item>
-                /// <item><description><b>16</b>: training vehicle.  </description></item>
-                /// <item><description><b>17</b>: training motorcycle.  </description></item>
-                /// <item><description><b>20</b>: temporary entry vehicle.  </description></item>
-                /// <item><description><b>21</b>: temporary entry motorcycle.  </description></item>
-                /// <item><description><b>22</b>: temporary driving vehicle.  </description></item>
-                /// <item><description><b>23</b>: police vehicle.  </description></item>
-                /// <item><description><b>24</b>: police motorcycle.  </description></item>
-                /// <item><description><b>51</b>: new energy large vehicle.  </description></item>
-                /// <item><description><b>52</b>: new energy small vehicle.</description></item>
+                /// <item><description><b>01</b>: large vehicle  </description></item>
+                /// <item><description><b>02</b>: small vehicle  </description></item>
+                /// <item><description><b>03</b>: embassy vehicle  </description></item>
+                /// <item><description><b>04</b>: consulate vehicle  </description></item>
+                /// <item><description><b>05</b>: overseas vehicle  </description></item>
+                /// <item><description><b>06</b>: foreign vehicle  </description></item>
+                /// <item><description><b>07</b>: standard motorcycle  </description></item>
+                /// <item><description><b>08</b>: light motorcycle  </description></item>
+                /// <item><description><b>09</b>: embassy motorcycle  </description></item>
+                /// <item><description><b>10</b>: consulate motorcycle  </description></item>
+                /// <item><description><b>11</b>: overseas motorcycle  </description></item>
+                /// <item><description><b>12</b>: foreign motorcycle  </description></item>
+                /// <item><description><b>13</b>: low-speed vehicle  </description></item>
+                /// <item><description><b>14</b>: tractor  </description></item>
+                /// <item><description><b>15</b>: trailer  </description></item>
+                /// <item><description><b>16</b>: training vehicle  </description></item>
+                /// <item><description><b>17</b>: training motorcycle  </description></item>
+                /// <item><description><b>20</b>: temporary entry vehicle  </description></item>
+                /// <item><description><b>21</b>: temporary entry motorcycle  </description></item>
+                /// <item><description><b>22</b>: temporary driving vehicle  </description></item>
+                /// <item><description><b>23</b>: police vehicle  </description></item>
+                /// <item><description><b>24</b>: police motorcycle  </description></item>
+                /// <item><description><b>51</b>: new energy large vehicle  </description></item>
+                /// <item><description><b>52</b>: new energy small vehicle</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The HTTP request parameters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;productCode\&quot;:\&quot;cloudauth_infoverify_public_cn\&quot;,\&quot;identifyNum\&quot;:\&quot;4****************X\&quot;,\&quot;userName\&quot;:\&quot;**豪\&quot;,\&quot;userId\&quot;:\&quot;12600512516xxxxx\&quot;}</para>
+            /// <para>{&quot;productCode&quot;:&quot;cloudauth_infoverify_public_cn&quot;,&quot;identifyNum&quot;:&quot;4****************X&quot;,&quot;userName&quot;:&quot;**Hao&quot;,&quot;userId&quot;:&quot;12600512516xxxxx&quot;}</para>
             /// </summary>
             [NameInMap("RequestJson")]
             [Validation(Required=false)]
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public DescribeMetaSearchPageListResponseBodyItemsResponse Response { get; set; }
             public class DescribeMetaSearchPageListResponseBodyItemsResponse : TeaModel {
                 /// <summary>
-                /// <para>The HTTP return code.</para>
+                /// <para>The HTTP status code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>200</para>
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                     public string AxleCount { get; set; }
 
                     /// <summary>
-                    /// <para>The rear wheel track.</para>
+                    /// <para>The rear track.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1630</para>
@@ -308,10 +308,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                     public string BankCard { get; set; }
 
                     /// <summary>
-                    /// <para>The authentication status. Valid values:</para>
+                    /// <para>The verification status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>1</b>: Authentication passed.</description></item>
-                    /// <item><description><b>2</b>: Authentication failed.</description></item>
+                    /// <item><description><b>1</b>: Verification passed.</description></item>
+                    /// <item><description><b>2</b>: Verification failed.</description></item>
                     /// <item><description><b>3</b>: No record found.</description></item>
                     /// </list>
                     /// 
@@ -333,7 +333,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                     public string Brand { get; set; }
 
                     /// <summary>
-                    /// <para>The vehicle body color.</para>
+                    /// <para>The body color.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>White</para>
@@ -373,7 +373,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                     public string EngineType { get; set; }
 
                     /// <summary>
-                    /// <para>The front wheel track.</para>
+                    /// <para>The front track.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1630</para>
@@ -386,14 +386,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                     /// <para>The fuel type.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Electric</para>
+                    /// <para>Electricity</para>
                     /// </summary>
                     [NameInMap("FuelType")]
                     [Validation(Required=false)]
                     public string FuelType { get; set; }
 
                     /// <summary>
-                    /// <para>The inspection validity expiration date. Format: YYYY-MM-DD HH:mm:ss, for example, 2026-07-31 00:00:00.</para>
+                    /// <para>The inspection expiration date. Format: YYYY-MM-DD HH:mm:ss, such as 2026-07-31 00:00:00.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-07-31 00:00:00</para>
@@ -403,7 +403,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                     public string InspectionDate { get; set; }
 
                     /// <summary>
-                    /// <para>The vehicle model number.</para>
+                    /// <para>The vehicle model.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>HQ7002BEV67</para>
@@ -423,7 +423,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                     public string Power { get; set; }
 
                     /// <summary>
-                    /// <para>The initial registration date. Format: YYYY-MM-DD HH:mm:ss, for example, 2015-08-24 00:00:00.</para>
+                    /// <para>The initial registration date. Format: YYYY-MM-DD HH:mm:ss, such as 2015-08-24 00:00:00.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2015-08-24 00:00:00</para>
@@ -433,7 +433,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                     public string RegistrationDate { get; set; }
 
                     /// <summary>
-                    /// <para>The manufacturing date. Format: YYYY-MM-DD HH:mm:ss, for example, 2022-08-13 00:00:00.</para>
+                    /// <para>The manufacturing date. Format: YYYY-MM-DD HH:mm:ss, such as 2022-08-13 00:00:00.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2022-08-13 00:00:00</para>
@@ -443,7 +443,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                     public string ReleaseDate { get; set; }
 
                     /// <summary>
-                    /// <para>The mandatory retirement date. Format: YYYY-MM-DD HH:mm:ss, for example, 2099-12-31 00:00:00.</para>
+                    /// <para>The mandatory scrapping date. Format: YYYY-MM-DD HH:mm:ss, such as 2099-12-31 00:00:00.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2099-12-31 00:00:00</para>
@@ -473,7 +473,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>The curb weight.</para>
+                    /// <para>The unladen mass.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1900</para>
@@ -503,7 +503,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                     public string VehicleState { get; set; }
 
                     /// <summary>
-                    /// <para>The vehicle identification number (VIN).</para>
+                    /// <para>The vehicle identification number.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>LDC643T44G3667219</para>
@@ -540,14 +540,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The response content.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;code\&quot;:\&quot;200\&quot;,\&quot;data\&quot;:{\&quot;bizCode\&quot;:\&quot;1\&quot;,\&quot;ispName\&quot;:\&quot;CMCC\&quot;,\&quot;subCode\&quot;:\&quot;101\&quot;},\&quot;message\&quot;:\&quot;Call successful\&quot;}</para>
+            /// <para>{&quot;code&quot;:&quot;200&quot;,&quot;data&quot;:{&quot;bizCode&quot;:&quot;1&quot;,&quot;ispName&quot;:&quot;CMCC&quot;,&quot;subCode&quot;:&quot;101&quot;},&quot;message&quot;:&quot;Call successful&quot;}</para>
             /// </summary>
             [NameInMap("ResponseJson")]
             [Validation(Required=false)]
             public string ResponseJson { get; set; }
 
             /// <summary>
-            /// <para>The result code. For more information, refer to the <a href="https://www.alibabacloud.com/help/en/id-verification/information-verification/">official documentation</a>.</para>
+            /// <para>The result code. For more information, see <a href="https://www.alibabacloud.com/help/en/id-verification/information-verification/">official documentation</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>207</para>
@@ -560,7 +560,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>**豪</para>
+            /// <para>**Hao</para>
             /// </summary>
             [NameInMap("UserName")]
             [Validation(Required=false)]
@@ -579,7 +579,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries to return on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -589,7 +589,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of this request.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5176EB42-6EE7-510B-9388-35018DF3175B</para>

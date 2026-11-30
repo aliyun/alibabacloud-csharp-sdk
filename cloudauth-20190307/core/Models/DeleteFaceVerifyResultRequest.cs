@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DeleteFaceVerifyResultRequest : TeaModel {
         /// <summary>
-        /// <para>The unique identifier for real-person authentication.</para>
+        /// <para>The unique identifier for ID Verification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>shae18209d29ce4e8ba252caae98ab15</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CertifyId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether deletion depends on having retrieved the relevant data from the corresponding authentication process.</para>
+        /// <para>Specifies whether the deletion relies on the data retrieved from the corresponding verification process. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Y: Required. To successfully delete the relevant data, you must have already obtained the processing result through the DescribeFaceVerify API.</description></item>
-        /// <item><description>N: Not required (default). You can directly pass N when integrating through the pure server-side API mode.</description></item>
+        /// <item><description>Y: Yes. To successfully delete the related data, you must have obtained the processing result by calling the DescribeFaceVerify operation.</description></item>
+        /// <item><description>N: No. This is the default value. You can directly set this parameter to N when you use the server-only API integration mode.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

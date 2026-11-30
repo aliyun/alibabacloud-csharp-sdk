@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DeleteCustomizeFlowStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The API name, same as <b>ProductCode</b>.</para>
+        /// <para>The API name, which is the same as <b>ProductCode</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ID_PRO</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The product type. Currently, only <b>ANT_CLOUD_AUTH</b> (financial-grade ID Verification) is supported. All other types have been discontinued.</para>
+        /// <para>The product type. Currently, only <b>ANT_CLOUD_AUTH</b> (financial-grade ID Verification) is supported. All other types are retired.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ANT_CLOUD_AUTH</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ProductType { get; set; }
 
         /// <summary>
-        /// <para>The region ID.</para>
+        /// <para>regionId</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>

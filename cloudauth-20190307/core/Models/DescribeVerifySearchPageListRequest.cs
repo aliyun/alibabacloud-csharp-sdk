@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-16 23:59:59.</para>
+        /// <para>The end time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-16 23:59:59.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-10-16 23:59:59</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether device risk exists. Set this parameter to true to indicate root = 1, simulator = 1, or virtual_video = 1.</para>
+        /// <para>Specifies whether the device has risks. If you set this parameter to true, it indicates that root = 1, simulator = 1, or virtual_video = 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -92,10 +92,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the authentication is passed. Valid values:</para>
+        /// <para>Specifies whether the authentication is passed. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>T</b>: Passed.</description></item>
-        /// <item><description><b>F</b>: Not passed.</description></item>
+        /// <item><description><b>F</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The business scenario risk. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: No risk.</description></item>
-        /// <item><description><b>1</b>: Risk exists.</description></item>
+        /// <item><description><b>1</b>: Risk detected.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The device risk. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: No risk.</description></item>
-        /// <item><description><b>1</b>: Risk exists.</description></item>
+        /// <item><description><b>1</b>: Risk detected.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The DeviceToken risk. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: No risk.</description></item>
-        /// <item><description><b>1</b>: Risk exists.</description></item>
+        /// <item><description><b>1</b>: Risk detected.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -158,10 +158,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public int? RiskDeviceToken { get; set; }
 
         /// <summary>
-        /// <para>The generic risk. Valid values:</para>
+        /// <para>The general risk. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: No risk.</description></item>
-        /// <item><description><b>1</b>: Risk exists.</description></item>
+        /// <item><description><b>1</b>: Risk detected.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -172,10 +172,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public int? RiskGeneric { get; set; }
 
         /// <summary>
-        /// <para>The large model mining risk. Valid values:</para>
+        /// <para>The risk mined by large models. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: No risk.</description></item>
-        /// <item><description><b>1</b>: Risk exists.</description></item>
+        /// <item><description><b>1</b>: Risk detected.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public int? RiskModelMining { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the device is rooted. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the identity tag risk type.</para>
+        /// <para>Specifies whether the device is rooted. Set this parameter to 1 if the device is rooted. Otherwise, do not specify this parameter. This parameter corresponds to the identity tag risk type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string SceneId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the device is a simulator. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the device tag risk type.</para>
+        /// <para>Specifies whether the device is a simulator. Set this parameter to 1 if the device is a simulator. Otherwise, do not specify this parameter. This parameter corresponds to the device tag risk type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public int? Simulator { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-10 00:00:00.</para>
+        /// <para>The start time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-10 00:00:00.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-10-10 00:00:00</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string StartDate { get; set; }
 
         /// <summary>
-        /// <para>The result code. For more information about valid values, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg">SubCode description</a>.</para>
+        /// <para>The result code. For details, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg">SubCode description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>201</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string SubCode { get; set; }
 
         /// <summary>
-        /// <para>Comma-separated result codes. For more information about valid values, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg">SubCode description</a>.</para>
+        /// <para>The comma-separated result codes. For details, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg">SubCode description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>201,202</para>
@@ -246,7 +246,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string SubCodes { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether virtual video adaptation is used. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the behavior tag risk type.</para>
+        /// <para>Specifies whether virtual video is used. Set this parameter to 1 if virtual video is used. Otherwise, do not specify this parameter. This parameter corresponds to the behavior tag risk type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

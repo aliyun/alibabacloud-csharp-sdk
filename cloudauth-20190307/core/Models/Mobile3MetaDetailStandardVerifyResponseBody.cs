@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class Mobile3MetaDetailStandardVerifyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. <b>200</b> indicates a successful response.</para>
+        /// <para>The response code. <b>200</b> indicates that the API operation is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The verification result code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Verification is consistent.</description></item>
-            /// <item><description><b>2</b>: Verification is inconsistent.</description></item>
-            /// <item><description><b>3</b>: No record found.</description></item>
+            /// <item><description><b>1</b>: The verification is consistent.</description></item>
+            /// <item><description><b>2</b>: The verification is inconsistent.</description></item>
+            /// <item><description><b>3</b>: No record is found.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizCode { get; set; }
 
             /// <summary>
-            /// <para>The carrier name. Valid values:</para>
+            /// <para>The name of the Internet service provider (ISP). Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>CMCC</b>: China Mobile.</description></item>
             /// <item><description><b>CUCC</b>: China Unicom.</description></item>
@@ -80,12 +80,12 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The detailed verification result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>101: Verification passed. All three elements are consistent.</description></item>
-            /// <item><description>201: The phone number is inconsistent with both the name and the ID card number.</description></item>
-            /// <item><description>202: The phone number is consistent with the name but inconsistent with the ID card number.</description></item>
-            /// <item><description>203: The phone number is inconsistent with the name but consistent with the ID card number.</description></item>
-            /// <item><description>204: Other inconsistency.</description></item>
-            /// <item><description>301: No record found.</description></item>
+            /// <item><description>101: The verification is passed and the three elements are consistent.</description></item>
+            /// <item><description>201: The mobile phone number is inconsistent with both the name and the ID card number.</description></item>
+            /// <item><description>202: The mobile phone number is consistent with the name but inconsistent with the ID card number.</description></item>
+            /// <item><description>203: The mobile phone number is inconsistent with the name but consistent with the ID card number.</description></item>
+            /// <item><description>204: Other inconsistencies exist.</description></item>
+            /// <item><description>301: No record is found.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

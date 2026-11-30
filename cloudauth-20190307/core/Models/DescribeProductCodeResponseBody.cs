@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The name corresponding to the product code.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>APP认证</para>
+            /// <para>APP authentication</para>
             /// </summary>
             [NameInMap("ProductName")]
             [Validation(Required=false)]

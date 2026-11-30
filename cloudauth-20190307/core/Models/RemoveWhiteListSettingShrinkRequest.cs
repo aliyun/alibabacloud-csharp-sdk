@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class RemoveWhiteListSettingShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the whitelists to delete in batch.</para>
+        /// <para>The IDs of the whitelists to delete in batches.</para>
         /// </summary>
         [NameInMap("Ids")]
         [Validation(Required=false)]
         public string IdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The ServiceCode of the ID Verification service. Set this parameter to <b>antcloudauth</b>.</para>
+        /// <para>The service code of the ID Verification service. Valid values: <b>antcloudauth</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>antcloudauth</para>

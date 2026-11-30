@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeVerifyResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The comparison score between the face photo submitted during verification and the authoritative data. Value range: <b>0</b> to <b>100</b>.</para>
+        /// <para>The comparison score between the face photo submitted during the verification process and the authoritative data. Valid values: <b>0</b> to <b>100</b>.</para>
         /// <para>Confidence threshold reference:</para>
         /// <list type="bullet">
         /// <item><description>When the false acceptance rate is 0.001%, the corresponding threshold is 95.</description></item>
@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <item><description>When the false acceptance rate is 1%, the corresponding threshold is 60.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This field only indicates the comparison result between the face and the authoritative data and is for reference only. Do not use this value alone as the criterion for determining whether the verification is passed. For the comprehensive verification result, refer to the <b>VerifyStatus</b> field. The <b>VerifyStatus</b> result combines the face-to-authoritative-data comparison with multiple other strategies to improve security.</para>
+        /// <para>This field only indicates the comparison result between the face and the authoritative data and is for your reference only. Do not use this value as the sole criterion for determining whether the verification is passed. For the comprehensive verification result, refer to the <b>VerifyStatus</b> field. The <b>VerifyStatus</b> result combines the face-to-authoritative-data comparison with various other strategies to improve the security level.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public float? AuthorityComparisionScore { get; set; }
 
         /// <summary>
-        /// <para>The comparison score between the face photo submitted during verification and the face in the retained face image. Value range: <b>0</b> to <b>100</b>.</para>
+        /// <para>The comparison score between the face photo submitted during the verification process and the face in the retained face photo. Valid values: <b>0</b> to <b>100</b>.</para>
         /// <para>Confidence threshold reference:</para>
         /// <list type="bullet">
         /// <item><description>When the false acceptance rate is 0.001%, the corresponding threshold is 95.</description></item>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public float? FaceComparisonScore { get; set; }
 
         /// <summary>
-        /// <para>The comparison score between the face photo submitted during verification and the face on the ID card photo. Value range: <b>0</b> to <b>100</b>.</para>
+        /// <para>The comparison score between the face photo submitted during the verification process and the face in the ID card portrait photo. Valid values: <b>0</b> to <b>100</b>.</para>
         /// <para>Confidence threshold reference:</para>
         /// <list type="bullet">
         /// <item><description>When the false acceptance rate is 0.001%, the corresponding threshold is 95.</description></item>
@@ -71,9 +71,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public DescribeVerifyResultResponseBodyMaterial Material { get; set; }
         public class DescribeVerifyResultResponseBodyMaterial : TeaModel {
             /// <summary>
-            /// <para>The global camera image captured by the ID Verification SDK.</para>
+            /// <para>The global image captured by the camera and collected by the ID Verification SDK.</para>
             /// <remarks>
-            /// <para>This parameter takes effect only after configuration. If you need to use this parameter, <a href="https://selfservice.console.aliyun.com/ticket/category/cloudauth/today">submit a ticket</a> to contact us.</para>
+            /// <para>This parameter takes effect only after it is configured. If you need to use this parameter, submit a <a href="https://selfservice.console.aliyun.com/ticket/category/cloudauth/today">ticket</a> to contact us.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -84,9 +84,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string FaceGlobalUrl { get; set; }
 
             /// <summary>
-            /// <para>The HTTP or HTTPS URL of the face photo. The URL is valid for 5 minutes. Save the image to avoid access issues.</para>
+            /// <para>The HTTP or HTTPS URL of the front-facing face photo. The URL is valid for 5 minutes. Store the image to prevent service interruptions.</para>
             /// <remarks>
-            /// <para>If the HTTP or HTTPS URL of the face photo has expired, call <a href="https://help.aliyun.com/document_detail/154606.html">DescribeVerifyResult</a> again to obtain a new URL.</para>
+            /// <para>If the HTTP or HTTPS URL of the front-facing face photo expires, you can call <a href="https://help.aliyun.com/document_detail/154606.html">DescribeVerifyResult</a> again to obtain the URL.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -99,8 +99,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>Indicates whether the face is wearing a mask. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: A mask is detected.</description></item>
-            /// <item><description><b>false</b>: No mask is detected.</description></item>
+            /// <item><description><b>true</b>: A mask is worn.</description></item>
+            /// <item><description><b>false</b>: No mask is worn.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -111,12 +111,12 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public bool? FaceMask { get; set; }
 
             /// <summary>
-            /// <para>The quality of the face photo. Valid values:</para>
+            /// <para>The quality of the front-facing face photo. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>UNQUALIFIED</b>: poor quality.</description></item>
-            /// <item><description><b>LOW</b>: low quality.</description></item>
-            /// <item><description><b>NORMAL</b>: moderate quality.</description></item>
-            /// <item><description><b>HIGH</b>: high quality.</description></item>
+            /// <item><description><b>UNQUALIFIED</b>: Poor photo quality.</description></item>
+            /// <item><description><b>LOW</b>: Low.</description></item>
+            /// <item><description><b>NORMAL</b>: Normal.</description></item>
+            /// <item><description><b>HIGH</b>: High.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -127,9 +127,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string FaceQuality { get; set; }
 
             /// <summary>
-            /// <para>The OCR result of the ID card information.</para>
+            /// <para>The optical character recognition (OCR) result of the ID card information.</para>
             /// <remarks>
-            /// <para>If no front or back image of the ID card is provided during verification, the ID Verification service does not return the OCR result. Even if front and back images are provided, the service does not guarantee that all information on the ID card will be returned. OCR information may be incomplete when the ID card photo is blurry or has lighting issues that prevent character recognition. Do not create a strong dependency on the ID card OCR information in your business logic.</para>
+            /// <para>If the front and back images of the ID card are not provided during the verification process, the ID Verification service does not return the OCR result of the ID card. Even if the front and back images are provided, the service does not guarantee that all information on the ID card is returned. If the OCR fails to recognize certain information due to photo quality issues, the OCR information will be incomplete. Do not strongly rely on the ID card OCR information in your business.</para>
             /// </remarks>
             /// </summary>
             [NameInMap("IdCardInfo")]
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 /// <para>The address.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>浙江省杭州市余杭区文一西路969号</para>
+                /// <para>No. 969 Wenyi West Road, Yuhang District, Hangzhou City, Zhejiang Province</para>
                 /// </summary>
                 [NameInMap("Address")]
                 [Validation(Required=false)]
@@ -150,16 +150,16 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 /// <para>The issuing authority.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>杭州市公安局</para>
+                /// <para>Hangzhou Municipal Public Security Bureau</para>
                 /// </summary>
                 [NameInMap("Authority")]
                 [Validation(Required=false)]
                 public string Authority { get; set; }
 
                 /// <summary>
-                /// <para>The HTTP or HTTPS URL of the national emblem side of the ID card. The URL is valid for 5 minutes. Save the image to avoid access issues.</para>
+                /// <para>The HTTP or HTTPS URL of the ID card back image with the national emblem. The URL is valid for 5 minutes. Store the image to prevent service interruptions.</para>
                 /// <remarks>
-                /// <para>If the HTTP or HTTPS URL has expired, call DescribeVerifyResult again to obtain a new URL.</para>
+                /// <para>If the HTTP or HTTPS URL of the image expires, you can call DescribeVerifyResult again to obtain the URL.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string Birth { get; set; }
 
                 /// <summary>
-                /// <para>The expiration date of the ID card. Format: yyyymmdd.</para>
+                /// <para>The end date of the validity period of the ID card. Format: yyyymmdd.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20201101</para>
@@ -190,9 +190,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string EndDate { get; set; }
 
                 /// <summary>
-                /// <para>The HTTP or HTTPS URL of the portrait side of the ID card. The URL is valid for 5 minutes. Save the image to avoid access issues.</para>
+                /// <para>The HTTP or HTTPS URL of the ID card portrait image. The URL is valid for 5 minutes. Store the image to prevent service interruptions.</para>
                 /// <remarks>
-                /// <para>If the HTTP or HTTPS URL has expired, call DescribeVerifyResult again to obtain a new URL.</para>
+                /// <para>If the HTTP or HTTPS URL of the image expires, you can call DescribeVerifyResult again to obtain the URL.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -203,10 +203,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string FrontImageUrl { get; set; }
 
                 /// <summary>
-                /// <para>The name on the ID card.</para>
+                /// <para>The name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>张三</para>
+                /// <para>Zhang San</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 /// <para>The ethnicity.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>汉</para>
+                /// <para>Han</para>
                 /// </summary>
                 [NameInMap("Nationality")]
                 [Validation(Required=false)]
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string Number { get; set; }
 
                 /// <summary>
-                /// <para>The start date of the ID card validity period. Format: yyyymmdd.</para>
+                /// <para>The start date of the validity period of the ID card. Format: yyyymmdd.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20201101</para>
@@ -245,10 +245,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             }
 
             /// <summary>
-            /// <para>The name on the ID card.</para>
+            /// <para>The name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>张三</para>
+            /// <para>Zhang San</para>
             /// </summary>
             [NameInMap("IdCardName")]
             [Validation(Required=false)]
@@ -286,9 +286,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The verification status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>-1</b>: not verified.</description></item>
-        /// <item><description><b>1</b>: verification passed.</description></item>
-        /// <item><description><b>2</b> to <b>n</b>: verification failed due to various reasons. For more information, see the verification status description.</description></item>
+        /// <item><description><b>-1</b>: Not verified.</description></item>
+        /// <item><description><b>1</b>: Verification passed.</description></item>
+        /// <item><description><b>2</b> to <b>n</b>: Verification failed due to various reasons. For detailed descriptions, see the verification status description.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,9 +10,19 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DeepfakeDetectRequest : TeaModel {
         /// <summary>
-        /// <para>The Base64-encoded face image.</para>
+        /// <para>Specifies whether to enable facial attribute detection.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Y</para>
+        /// </summary>
+        [NameInMap("FaceAttributeCheck")]
+        [Validation(Required=false)]
+        public string FaceAttributeCheck { get; set; }
+
+        /// <summary>
+        /// <para>The Base64-encoded string of the facial image.</para>
         /// <remarks>
-        /// <para>Specify either FaceUrl or FaceBase64.</para>
+        /// <para>You must specify either FaceUrl or FaceBase64.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,13 +33,13 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string FaceBase64 { get; set; }
 
         /// <summary>
-        /// <para>The input type of the face material. Valid values:</para>
+        /// <para>The input type of the facial material. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>IMAGE (default): face image</description></item>
-        /// <item><description>VIDEO: face video</description></item>
+        /// <item><description>IMAGE (default): facial image.</description></item>
+        /// <item><description>VIDEO: facial video.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Video processing takes longer. Set the timeout to more than 3 seconds.</para>
+        /// <para>Video processing takes a long time. Set the timeout period to greater than 3 seconds.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -40,9 +50,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string FaceInputType { get; set; }
 
         /// <summary>
-        /// <para>The URL of the face image.</para>
+        /// <para>The URL of the facial image.</para>
         /// <remarks>
-        /// <para>Specify either FaceUrl or FaceBase64.</para>
+        /// <para>You must specify either FaceUrl or FaceBase64.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -53,7 +63,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string FaceUrl { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the merchant request. The value is a 32-character alphanumeric string. The first few characters consist of a custom merchant abbreviation, the middle part can contain a time segment, and the last part can use a random or incremental sequence.</para>
+        /// <para>The unique identifier of the merchant request. The value is a 32-character alphanumeric string. The first few characters consist of a custom abbreviation defined by the merchant, the middle part can contain a time period, and the latter part can be a random or incremental sequence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e0c34a77f5ac40a5aa5e6ed20c******</para>

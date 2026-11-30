@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 /// <para>The masked name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>何*</para>
+                /// <para>He*</para>
                 /// </summary>
                 [NameInMap("CertName")]
                 [Validation(Required=false)]
                 public string CertName { get; set; }
 
                 /// <summary>
-                /// <para>The face guard label.</para>
+                /// <para>The FaceGuard tag.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HOOK,ROOT</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string DeviceRisk { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether a face attack is detected. Valid values:</para>
+                /// <para>Specifies whether a face attack is detected. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>T</b>: Yes.</description></item>
                 /// <item><description><b>F</b>: No.</description></item>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string FaceAttack { get; set; }
 
                 /// <summary>
-                /// <para>The face attack score. Valid values: 0 to 1. A value closer to 1 indicates a higher likelihood of an attack.</para>
+                /// <para>The face attack score. Valid values: 0 to 1. A value closer to 1 indicates a higher probability of a face attack.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.0000445161</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public float? FaceAttackScore { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the face is occluded. T indicates occluded. F indicates not occluded.</para>
+                /// <para>Specifies whether the face is occluded. A value of T indicates yes, and a value of F indicates no.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>T</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string FaceOcclusion { get; set; }
 
                 /// <summary>
-                /// <para>The face-to-ID-card comparison score.</para>
+                /// <para>The face-to-ID card comparison score.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.9</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public float? IdCardVerifyScore { get; set; }
 
                 /// <summary>
-                /// <para>The OSS bucket for photos.</para>
+                /// <para>The OSS bucket name for the photo.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shanghai-aliyun-cloudauth-XXX</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string OssBucketName { get; set; }
 
                 /// <summary>
-                /// <para>The OSS file name of the OCR ID card face image.</para>
+                /// <para>The OSS file name for the face side of the ID card.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string OssIdFaceObjectName { get; set; }
 
                 /// <summary>
-                /// <para>The OSS file name of the OCR ID card national emblem image.</para>
+                /// <para>The OSS file name for the national emblem side of the ID card.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string OssIdNationalEmblemObjectName { get; set; }
 
                 /// <summary>
-                /// <para>The storage object name.</para>
+                /// <para>The name of the storage object.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>verify/XXXXX1251634779/sha6a0a0cab01288c7aa8ac3f45220eb_0_normal.jpeg</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string OssObjectName { get; set; }
 
                 /// <summary>
-                /// <para>The face quality score from liveness detection.</para>
+                /// <para>The face quality score for liveness detection.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.0</para>
@@ -182,14 +182,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public float? VerifyScore { get; set; }
 
                 /// <summary>
-                /// <para>The list of ASR texts.</para>
+                /// <para>The list of automatic speech recognition (ASR) texts.</para>
                 /// </summary>
                 [NameInMap("asrTexts")]
                 [Validation(Required=false)]
                 public List<string> AsrTexts { get; set; }
 
                 /// <summary>
-                /// <para>The list of screen recording file OSS object names.</para>
+                /// <para>The list of OSS file names for screen recording files.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public List<string> ScreenVideoObjectNames { get; set; }
 
                 /// <summary>
-                /// <para>The list of audio file OSS object names.</para>
+                /// <para>The list of OSS file names for audio files.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             }
 
             /// <summary>
-            /// <para>The verification time of the authentication record.</para>
+            /// <para>The verification time of the authentication.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-10-14 15:40:13</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string GmtVerify { get; set; }
 
             /// <summary>
-            /// <para>The liveness detection scheme.</para>
+            /// <para>The liveness detection model.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MULTI_ACTION</para>
@@ -245,10 +245,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string OuterOrderNo { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the authentication is passed. Valid values:</para>
+            /// <para>Specifies whether the authentication is passed. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>T</b>: Passed.</description></item>
-            /// <item><description><b>F</b>: Not passed.</description></item>
+            /// <item><description><b>F</b>: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The business scenario risk. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: No risk.</description></item>
-            /// <item><description><b>1</b>: Risk exists.</description></item>
+            /// <item><description><b>1</b>: Risk detected.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The device risk. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: No risk.</description></item>
-            /// <item><description><b>1</b>: Risk exists.</description></item>
+            /// <item><description><b>1</b>: Risk detected.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -300,7 +300,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The DeviceToken risk. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: No risk.</description></item>
-            /// <item><description><b>1</b>: Risk exists.</description></item>
+            /// <item><description><b>1</b>: Risk detected.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -311,10 +311,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public int? RiskDeviceToken { get; set; }
 
             /// <summary>
-            /// <para>The generic risk. Valid values:</para>
+            /// <para>The general risk. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: No risk.</description></item>
-            /// <item><description><b>1</b>: Risk exists.</description></item>
+            /// <item><description><b>1</b>: Risk detected.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -325,10 +325,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public int? RiskGeneric { get; set; }
 
             /// <summary>
-            /// <para>The large model mining risk. Valid values:</para>
+            /// <para>The risk mined by large models. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: No risk.</description></item>
-            /// <item><description><b>1</b>: Risk exists.</description></item>
+            /// <item><description><b>1</b>: Risk detected.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public int? RiskModelMining { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the device is rooted. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the identity tag risk type.</para>
+            /// <para>Specifies whether the device is rooted. Set this parameter to 1 if the device is rooted. Otherwise, do not specify this parameter. This parameter corresponds to the identity tag risk type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -359,7 +359,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public long? SceneId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the device is a simulator. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the device tag risk type.</para>
+            /// <para>Specifies whether the device is a simulator. Set this parameter to 1 if the device is a simulator. Otherwise, do not specify this parameter. This parameter corresponds to the device tag risk type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -389,7 +389,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string UserId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether virtual video adaptation is used. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the behavior tag risk type.</para>
+            /// <para>Specifies whether virtual video is used. Set this parameter to 1 if virtual video is used. Otherwise, do not specify this parameter. This parameter corresponds to the behavior tag risk type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -411,7 +411,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>47D87BC1-D956-573A-8A15-A9007A76F56C</para>

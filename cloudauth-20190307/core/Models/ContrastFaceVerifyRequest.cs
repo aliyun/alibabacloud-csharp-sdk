@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The real name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>张三</para>
+        /// <para>Zhang San</para>
         /// </summary>
         [NameInMap("CertName")]
         [Validation(Required=false)]
         public string CertName { get; set; }
 
         /// <summary>
-        /// <para>The certificate number.</para>
+        /// <para>The ID document number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>330103xxxxxxxxxxxx</para>
@@ -30,8 +30,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CertNo { get; set; }
 
         /// <summary>
-        /// <para>The certificate type.
-        /// Currently only ID cards are supported. You must set this parameter to IDENTITY_CARD.</para>
+        /// <para>The type of the ID document. Only ID cards are supported. Set the value to IDENTITY_CARD.</para>
         /// 
         /// <b>Example:</b>
         /// <para>IDENTITY_CARD</para>
@@ -41,9 +40,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CertType { get; set; }
 
         /// <summary>
-        /// <para>The CertifyId from a previous successful ID Verification. The photo from that verification is used as the comparison photo.</para>
+        /// <para>The CertifyId of a previous successful ID Verification. The photo used in the previous verification is used as the comparison photo.</para>
         /// <remarks>
-        /// <para>Among the four methods of passing in images (FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS), select only one.</para>
+        /// <para>You can use only one of the following methods to upload the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -56,10 +55,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>Specifies whether to allow cropping of the face image. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>T: Allowed.</para>
-        /// </description></item>
-        /// <item><description><para>F (default): Not allowed.</para>
-        /// </description></item>
+        /// <item><description>T: Cropping is allowed.</description></item>
+        /// <item><description>F: Cropping is not allowed. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -80,7 +77,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string DeviceToken { get; set; }
 
         /// <summary>
-        /// <para>The encryption type. An empty value indicates no encryption.</para>
+        /// <para>The encryption type. An empty value indicates that encryption is not used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SM2</para>
@@ -93,7 +90,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The local video file.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("FaceContrastFile")]
         [Validation(Required=false)]
@@ -110,9 +107,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string FaceContrastPicture { get; set; }
 
         /// <summary>
-        /// <para>The OSS photo URL. Currently only authorized OSS photo URLs are supported.</para>
+        /// <para>The URL of the photo in OSS. Only authorized OSS photo URLs are supported.</para>
         /// <remarks>
-        /// <para>Among the four methods of passing in images (FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS), select only one.</para>
+        /// <para>You can use only one of the following methods to upload the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -143,7 +140,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Mobile { get; set; }
 
         /// <summary>
-        /// <para>The liveness detection type.</para>
+        /// <para>The type of liveness detection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FRONT_CAMERA_LIVENESS</para>
@@ -153,9 +150,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The bucket name of the authorized OSS space.</para>
+        /// <para>The name of the authorized OSS bucket.</para>
         /// <remarks>
-        /// <para>Among the four methods of passing in images (FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS), select only one.</para>
+        /// <para>You can use only one of the following methods to upload the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -166,9 +163,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string OssBucketName { get; set; }
 
         /// <summary>
-        /// <para>The file name in the authorized OSS space.</para>
+        /// <para>The name of the object in the authorized OSS bucket.</para>
         /// <remarks>
-        /// <para>Among the four methods of passing in images (FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS), select only one.</para>
+        /// <para>You can use only one of the following methods to upload the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -179,8 +176,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string OssObjectName { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the merchant request.
-        /// The value is a 32-character alphanumeric string. The first few characters are a custom abbreviation defined by the merchant, the middle part can be a time segment, and the last part can be a random or incremental sequence.</para>
+        /// <para>The unique identifier of the merchant request. The value is a 32-character alphanumeric string. The first few characters are a custom abbreviation of the merchant, the middle part can be a period of time, and the last part can be a random or incremental sequence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e0c34a77f5ac40a5aa5e6ed20c353888</para>
@@ -190,7 +186,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string OuterOrderNo { get; set; }
 
         /// <summary>
-        /// <para>Fixed value: ID_MIN.</para>
+        /// <para>The product code. Set the value to ID_MIN.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ID_MIN</para>
@@ -200,7 +196,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>The verification scenario ID.</para>
+        /// <para>The ID of the authentication scenario.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000000006</para>
@@ -210,7 +206,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public long? SceneId { get; set; }
 
         /// <summary>
-        /// <para>The custom user ID defined by the business.</para>
+        /// <para>The custom user ID in the customer&quot;s business system.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456789</para>

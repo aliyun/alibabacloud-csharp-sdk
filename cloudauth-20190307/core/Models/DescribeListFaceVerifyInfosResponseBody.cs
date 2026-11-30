@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeListFaceVerifyInfosResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of facial recognition authentication records.</para>
+        /// <para>The list of face verification records.</para>
         /// </summary>
         [NameInMap("FaceVerifyInfos")]
         [Validation(Required=false)]
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>赵四</para>
+            /// <para>Zhao Si</para>
             /// </summary>
             [NameInMap("CertName")]
             [Validation(Required=false)]
             public string CertName { get; set; }
 
             /// <summary>
-            /// <para>The certificate number.</para>
+            /// <para>The ID number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>500382199805086199</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string CertNo { get; set; }
 
             /// <summary>
-            /// <para>The certificate ID.</para>
+            /// <para>The verification ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sha8ff58e964152c4c4d21005fb98ecb</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string CertifyId { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the facial recognition record. The value is a UNIX timestamp in milliseconds (ms), such as 1740389697000.</para>
+            /// <para>The time when the facial recognition record was created. The time is in the UNIX timestamp format. Unit: milliseconds. Example: 1740389697000.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1740389697000</para>
@@ -77,10 +77,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public long? SceneId { get; set; }
 
             /// <summary>
-            /// <para>The authentication status. Valid values:</para>
+            /// <para>The verification status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Authentication passed.</description></item>
-            /// <item><description><b>2</b>: Authentication failed.</description></item>
+            /// <item><description><b>1</b>: Passed.</description></item>
+            /// <item><description><b>2</b>: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         }
 
         /// <summary>
-        /// <para>The specified page number returned.</para>
+        /// <para>The number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public int? ItemsPerPage { get; set; }
 
         /// <summary>
-        /// <para>The current page number for pagination.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1CC27D8E-24BF-5056-B14E-9F26719C9A8D</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of authentication records.</para>
+        /// <para>The total number of verification records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

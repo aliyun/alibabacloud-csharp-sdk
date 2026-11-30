@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The ID card number.</para>
         /// <list type="bullet">
-        /// <item><description>If ParamType is set to normal, pass in the ID card number in plaintext.</description></item>
-        /// <item><description>If ParamType is set to md5, pass in the MD5-encrypted ID card number.</description></item>
+        /// <item><description>If paramType is set to normal, specify the plaintext ID card number.</description></item>
+        /// <item><description>If paramType is set to md5, specify the ciphertext ID card number.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string IdentifyNum { get; set; }
 
         /// <summary>
-        /// <para>The phone number.</para>
+        /// <para>The mobile phone number.</para>
         /// <list type="bullet">
-        /// <item><description>If ParamType is set to normal, pass in the phone number in plaintext.</description></item>
-        /// <item><description>If ParamType is set to md5, pass in the MD5-encrypted phone number.</description></item>
+        /// <item><description>If paramType is set to normal, specify the plaintext mobile phone number.</description></item>
+        /// <item><description>If paramType is set to md5, specify the ciphertext mobile phone number.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -40,8 +40,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The parameter type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>normal: not encrypted.</description></item>
-        /// <item><description>md5: MD5-encrypted.</description></item>
+        /// <item><description>normal: The value is not encrypted.</description></item>
+        /// <item><description>md5: The value is encrypted by using MD5.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -54,12 +54,12 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The name.</para>
         /// <list type="bullet">
-        /// <item><description>If ParamType is set to normal, pass in the name in plaintext.</description></item>
-        /// <item><description>If ParamType is set to md5, pass in the MD5-encrypted name.</description></item>
+        /// <item><description>If paramType is set to normal, specify the plaintext name.</description></item>
+        /// <item><description>If paramType is set to md5, specify the ciphertext name.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>张*</para>
+        /// <para>Zhang*</para>
         /// </summary>
         [NameInMap("UserName")]
         [Validation(Required=false)]

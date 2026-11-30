@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 
         /// <summary>
         /// <para>The identifier used for subsequent troubleshooting. Ensure that this value is unique within your business.</para>
-        /// <para>The value can contain letters (both uppercase and lowercase) and digits, with a maximum length of 32 characters.</para>
+        /// <para>The value can contain uppercase and lowercase letters and digits, and can be up to 32 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e0c34a77f5ac40a5aa5e6ed20c35xxxx</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string OuterOrderNo { get; set; }
 
         /// <summary>
-        /// <para>The product code. Set this to FACE_GUARD.</para>
+        /// <para>The product code. Set the value to FACE_GUARD.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FACE_GUARD</para>

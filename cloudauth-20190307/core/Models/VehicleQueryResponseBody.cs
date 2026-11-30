@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class VehicleQueryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -50,8 +50,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The verification result code. Valid values:</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>1: match found (billable).</description></item>
-            /// <item><description>3: no record found (not billable).</description></item>
+            /// <item><description>1: Found (billable).</description></item>
+            /// <item><description>3: No record found (non-billable).</description></item>
             /// </list>
             /// </remarks>
             /// 
@@ -71,13 +71,13 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             ///     &quot;approvedLoad&quot;: 0,
             ///     &quot;axleCount&quot;: 2,
             ///     &quot;backWheelDistance&quot;: 1585,
-            ///     &quot;brand&quot;: &quot;雷克萨斯&quot;,
+            ///     &quot;brand&quot;: &quot;Lexus&quot;,
             ///     &quot;compulsoryScrapTo&quot;: &quot;<b><b>-</b>-** <b>:</b>:<b>&quot;,
             ///     &quot;displacement&quot;: 4608,
             ///     &quot;engineNo&quot;: &quot;1UR0</b>**</b>&quot;,
             ///     &quot;engineType&quot;: &quot;1**&quot;,
             ///     &quot;frontWheelDistance&quot;: 1585,
-            ///     &quot;fuelType&quot;: &quot;汽油&quot;,
+            ///     &quot;fuelType&quot;: &quot;Gasoline&quot;,
             ///     &quot;high&quot;: 1860,
             ///     &quot;inspectionResultEffectiveTo&quot;: &quot;<b><b>-</b>-** <b>:</b>:<b>&quot;,
             ///     &quot;modelNo&quot;: &quot;UR</b>*</b>-<b><b><b>&quot;,
@@ -85,11 +85,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             ///     &quot;registrationDate&quot;: &quot;</b></b>-</b>-** <b>:</b>:<b>&quot;,
             ///     &quot;releaseDate&quot;: &quot;&quot;,
             ///     &quot;state&quot;: &quot;0&quot;,
-            ///     &quot;stateDesc&quot;: &quot;正常&quot;,
+            ///     &quot;stateDesc&quot;: &quot;Normal&quot;,
             ///     &quot;totalMass&quot;: 2940,
             ///     &quot;unladenMass&quot;: 2350,
             ///     &quot;useProperty&quot;: 0,
-            ///     &quot;usePropertyDesc&quot;: &quot;非营运&quot;,
+            ///     &quot;usePropertyDesc&quot;: &quot;Non-commercial&quot;,
             ///     &quot;long&quot;: 4890,
             ///     &quot;vin&quot;: &quot;A</b>*********&quot;,
             ///     &quot;wheelBase&quot;: 2790,

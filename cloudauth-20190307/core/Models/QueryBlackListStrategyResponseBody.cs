@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class QueryBlackListStrategyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. <b>200</b> indicates that the request was successful.</para>
+        /// <para>The return code. <b>200</b> indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public List<QueryBlackListStrategyResponseBodyResultObject> ResultObject { get; set; }
         public class QueryBlackListStrategyResponseBodyResultObject : TeaModel {
             /// <summary>
-            /// <para>The blacklist string. Multiple blacklist entries are separated by <b>commas</b>.</para>
+            /// <para>The blacklist string. Items in the blacklist are separated by <b>commas</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>127.0.0.1,127.0.0.2</para>
@@ -57,12 +57,12 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizContent { get; set; }
 
             /// <summary>
-            /// <para>The blacklist type. Valid values:</para>
+            /// <para>The list type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>mobile: phone number blacklist</description></item>
-            /// <item><description>ip: IP blacklist</description></item>
-            /// <item><description>identifyNum: ID card blacklist</description></item>
-            /// <item><description>bankCard: bank card blacklist.</description></item>
+            /// <item><description>mobile: The mobile phone number blocklist.</description></item>
+            /// <item><description>ip: The IP address blocklist.</description></item>
+            /// <item><description>identifyNum: The ID card blocklist.</description></item>
+            /// <item><description>bankCard: The bank card blocklist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -95,9 +95,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The product name. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>id2meta: ID card two-factor verification.</description></item>
-            /// <item><description>mobile3Meta: Phone number factor verification.</description></item>
-            /// <item><description>bankcardMeta: Bank card factor verification.</description></item>
+            /// <item><description>id2meta: ID card two-element verification</description></item>
+            /// <item><description>mobile3Meta: mobile phone number element verification</description></item>
+            /// <item><description>bankcardMeta: bank card element verification</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -110,8 +110,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>disabled</b>: Disabled.</description></item>
-            /// <item><description><b>normal</b>: Enabled.</description></item>
+            /// <item><description><b>disabled</b>: disabled</description></item>
+            /// <item><description><b>normal</b>: enabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

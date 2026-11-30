@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class CreateSceneConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The willingness authentication configuration, in JSON string format.</para>
+        /// <para>The intent authentication configuration, which is a JSON string.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;faceCompareMode\&quot;:\&quot;AUTHORITY\&quot;,\&quot;certConfigs\&quot;:[{\&quot;index\&quot;:0,\&quot;openVoiceCompare\&quot;:true,\&quot;openCustomizedContent\&quot;:true,\&quot;model\&quot;:\&quot;FOLLOW\&quot;}],\&quot;screenEvidence\&quot;:false}</para>
+        /// <para>{&quot;faceCompareMode&quot;:&quot;AUTHORITY&quot;,&quot;certConfigs&quot;:[{&quot;index&quot;:0,&quot;openVoiceCompare&quot;:true,&quot;openCustomizedContent&quot;:true,&quot;model&quot;:&quot;FOLLOW&quot;}],&quot;screenEvidence&quot;:false}</para>
         /// </summary>
         [NameInMap("config")]
         [Validation(Required=false)]

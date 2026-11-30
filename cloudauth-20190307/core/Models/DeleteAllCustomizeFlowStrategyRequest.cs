@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DeleteAllCustomizeFlowStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The region ID.</para>
+        /// <para>regionId</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>

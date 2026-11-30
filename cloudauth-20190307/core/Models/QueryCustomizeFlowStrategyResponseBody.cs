@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class QueryCustomizeFlowStrategyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>04F0F334-1335-436C-A1D7-6C044FE73368</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string AccumulateKey { get; set; }
 
             /// <summary>
-            /// <para>The rate limiting statistical window. Unit: <b>minutes</b>.</para>
+            /// <para>The throttling statistics window, in <b>minutes</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -91,10 +91,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The flow type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ACCUMULATE</b>: repeated occurrence of an ID card number.</description></item>
-            /// <item><description><b>PASSED_RATE</b>: pass rate less than the threshold.</description></item>
-            /// <item><description><b>SUB_CODE_205</b>: authentication failed and the proportion of liveness attack 205 is greater than the threshold.</description></item>
-            /// <item><description><b>SUB_CODE_206</b>: authentication failed and the proportion of liveness attack 206 is greater than the threshold.</description></item>
+            /// <item><description><b>ACCUMULATE</b>: Repeated occurrence of ID cards.</description></item>
+            /// <item><description><b>PASSED_RATE</b>: Pass rate is less than.</description></item>
+            /// <item><description><b>SUB_CODE_205</b>: Authentication fails and the proportion of liveness attack 205 is greater than.</description></item>
+            /// <item><description><b>SUB_CODE_206</b>: Authentication fails and the proportion of liveness attack 206 is greater than.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the response is successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

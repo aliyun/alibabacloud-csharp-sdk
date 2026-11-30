@@ -10,14 +10,12 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeCardVerifyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. 200 indicates success. Other values indicate failure.</para>
-        /// <remarks>
-        /// <para><b>Important</b></para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.
+        /// Important</para>
         /// <list type="bullet">
-        /// <item><description>This parameter indicates whether the operation is called correctly. For more information about return codes, refer to error codes.</description></item>
-        /// <item><description>Check the business verification result by viewing the fields in ResultObject.</description></item>
+        /// <item><description>This parameter indicates whether the operation is called correctly. For more information about return codes, see Error codes.</description></item>
+        /// <item><description>To view the business verification result, check the fields in ResultObject.</description></item>
         /// </list>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,13 +25,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message of the operation.</para>
-        /// <remarks>
-        /// <para><b>Important</b></para>
+        /// <para>The message returned for the operation call.
+        /// Important</para>
         /// <list type="bullet">
-        /// <item><description>This parameter only indicates whether the operation is abnormal.</description></item>
+        /// <item><description>This parameter only indicates whether an exception occurs during the operation call.</description></item>
         /// </list>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -62,9 +58,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The identity verification result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: consistent</description></item>
-            /// <item><description>2: inconsistent</description></item>
-            /// <item><description>3: no record found.</description></item>
+            /// <item><description>1: Consistent.</description></item>
+            /// <item><description>2: Inconsistent.</description></item>
+            /// <item><description>3: No record found.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -78,7 +74,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The ID card information submitted for verification.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;address&quot;:&quot;浙江省杭州市余杭区文一西路969号&quot;,&quot;birthDate&quot;:&quot;19901226&quot;,&quot;certName&quot;:&quot;张三&quot;,&quot;certNo&quot;:&quot;1234561990122*****&quot;,&quot;nationality&quot;:&quot;汉&quot;,&quot;authority&quot;:&quot;xxx公安局&quot;,&quot;startDate&quot;:&quot;20201130&quot;,&quot;endDate&quot;:&quot;20301130&quot;}</para>
+            /// <para>{&quot;address&quot;:&quot;No. 969 West Wenyi Road, Yuhang District, Hangzhou City, Zhejiang Province&quot;,&quot;birthDate&quot;:&quot;19901226&quot;,&quot;certName&quot;:&quot;Zhang San&quot;,&quot;certNo&quot;:&quot;1234561990122*****&quot;,&quot;nationality&quot;:&quot;Han&quot;,&quot;authority&quot;:&quot;xxx Public Security Bureau&quot;,&quot;startDate&quot;:&quot;20201130&quot;,&quot;endDate&quot;:&quot;20301130&quot;}</para>
             /// </summary>
             [NameInMap("CardInfo")]
             [Validation(Required=false)]
@@ -100,17 +96,17 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The ID card information read by OCR.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;address&quot;:&quot;浙江省杭州市余杭区文一西路969号&quot;,&quot;birthDate&quot;:&quot;19901226&quot;,&quot;certName&quot;:&quot;张三&quot;,&quot;certNo&quot;:&quot;1234561990122*****&quot;,&quot;nationality&quot;:&quot;汉&quot;,&quot;authority&quot;:&quot;xxx公安局&quot;,&quot;startDate&quot;:&quot;20201130&quot;,&quot;endDate&quot;:&quot;20301130&quot;}</para>
+            /// <para>{&quot;address&quot;:&quot;No. 969 West Wenyi Road, Yuhang District, Hangzhou City, Zhejiang Province&quot;,&quot;birthDate&quot;:&quot;19901226&quot;,&quot;certName&quot;:&quot;Zhang San&quot;,&quot;certNo&quot;:&quot;1234561990122*****&quot;,&quot;nationality&quot;:&quot;Han&quot;,&quot;authority&quot;:&quot;xxx Public Security Bureau&quot;,&quot;startDate&quot;:&quot;20201130&quot;,&quot;endDate&quot;:&quot;20301130&quot;}</para>
             /// </summary>
             [NameInMap("OcrCardInfo")]
             [Validation(Required=false)]
             public string OcrCardInfo { get; set; }
 
             /// <summary>
-            /// <para>The returned photo URLs.</para>
+            /// <para>The URLs of the returned photos.</para>
             /// <list type="bullet">
-            /// <item><description>certUrl: front side</description></item>
-            /// <item><description>certNationalUrl: national emblem side.</description></item>
+            /// <item><description>certUrl: Front side.</description></item>
+            /// <item><description>certNationalUrl: National emblem side.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

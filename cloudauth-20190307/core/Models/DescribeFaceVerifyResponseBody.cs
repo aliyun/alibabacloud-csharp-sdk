@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeFaceVerifyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -40,24 +40,24 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information.</para>
+        /// <para>The returned result information.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
         public DescribeFaceVerifyResponseBodyResultObject ResultObject { get; set; }
         public class DescribeFaceVerifyResponseBodyResultObject : TeaModel {
             /// <summary>
-            /// <para>The result of degraded verification.</para>
+            /// <para>The result of degraded authentication.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;certifyId\&quot;:\&quot;ab110b7bbfea6631b37bc472797ac923\&quot;,\&quot;degradeType\&quot;:\&quot;ALIPAY\&quot;,\&quot;passed\&quot;:\&quot;T\&quot;}</para>
+            /// <para>{&quot;certifyId&quot;:&quot;ab110b7bbfea6631b37bc472797ac923&quot;,&quot;degradeType&quot;:&quot;ALIPAY&quot;,&quot;passed&quot;:&quot;T&quot;}</para>
             /// </summary>
             [NameInMap("DegradeInfo")]
             [Validation(Required=false)]
             public string DegradeInfo { get; set; }
 
             /// <summary>
-            /// <para>The device risk label.</para>
+            /// <para>The device risk tag.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ROOT,VPN,HOOK</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string DeviceToken { get; set; }
 
             /// <summary>
-            /// <para>The identity information of the verification subject. This field is empty for common verification scenarios.</para>
+            /// <para>The subject information of the authentication. This parameter is empty in common authentication scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>null</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string IdentityInfo { get; set; }
 
             /// <summary>
-            /// <para>The supplementary material information of the verification subject, primarily image-based materials. The value is in JSON format. See the example below.</para>
+            /// <para>The attachment information of the authenticated subject, which mainly includes image materials. The value is in JSON format. For more information, see the following example.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;faceAttack&quot;: &quot;F&quot;,&quot;facialPictureFront&quot;: {&quot;qualityScore&quot;: 88.3615493774414,&quot;pictureUrl&quot;: &quot;<a href="https://cn-shanghai-aliyun-cloudauth-xxxxxx.oss-cn-shanghai.aliyuncs.com/verify/xxxxx/xxxxx.jpeg%22,%22ossBucketName">https://cn-shanghai-aliyun-cloudauth-xxxxxx.oss-cn-shanghai.aliyuncs.com/verify/xxxxx/xxxxx.jpeg&quot;,&quot;ossBucketName</a>&quot;: &quot;cn-shanghai-aliyun-cloudauth-1260051251634779&quot;,&quot;ossObjectName&quot;: &quot;verify/1260051251634779/6ba7bcfccf33f56cdb44ed086f36ce3e0.jpeg&quot;}}</para>
@@ -97,7 +97,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string MaterialInfo { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the verification is passed. A value of T indicates passed. A value of F indicates not passed.</para>
+            /// <para>Specifies whether the authentication is passed. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>T: Passed.</description></item>
+            /// <item><description>F: Not passed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>T</para>
@@ -107,7 +111,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Passed { get; set; }
 
             /// <summary>
-            /// <para>The verification result description. For more information, see the SubCode description below.</para>
+            /// <para>The description of the authentication result. For more information, see the SubCode description below.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -127,21 +131,21 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Success { get; set; }
 
             /// <summary>
-            /// <para>Records the identity information and corresponding encoding entered by the user in rare character mode. The return data is a JSON-formatted string. An empty string is returned if the name does not contain rare characters.</para>
+            /// <para>The identity information entered by the user and the corresponding encoding recorded in the rare character mode. The returned data is a JSON-formatted string. If the name does not contain rare characters, an empty string is returned.</para>
             /// <list type="bullet">
-            /// <item><description><para>name: the name entered by the user.</para>
+            /// <item><description><para>name: The name entered by the user.</para>
             /// </description></item>
-            /// <item><description><para>verifyName: the final name encoding that passed verification. For example, if a rare character is verified through transcoding: &quot;Wang Xiansheng&quot;, the actual verified name is &quot;Wang Xiansheng&quot; (with a different character).</para>
+            /// <item><description><para>verifyName: The final name encoding that passes the verification. For example, if a rare character is verified through transcoding, the user enters &quot;Wang Xiansheng&quot; but the actual verified name is &quot;Wang Xiansheng&quot;.</para>
             /// </description></item>
-            /// <item><description><para>number: the ID card number entered by the user.</para>
+            /// <item><description><para>number: The ID card number entered by the user.</para>
             /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>{
             ///   &quot;number&quot;: &quot;610***********1110&quot;,
-            ///   &quot;name&quot;: &quot;王先生&quot;,
-            ///   &quot;verifyName&quot;: &quot;王先&quot;
+            ///   &quot;name&quot;: &quot;Mr. Wang&quot;,
+            ///   &quot;verifyName&quot;: &quot;Mr. W&quot;
             /// }</para>
             /// </summary>
             [NameInMap("UserInfo")]

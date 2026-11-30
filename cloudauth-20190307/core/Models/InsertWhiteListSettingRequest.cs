@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class InsertWhiteListSettingRequest : TeaModel {
         /// <summary>
-        /// <para>The certificate number.</para>
+        /// <para>The ID number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>330103xxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CertNo { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the ID Verification request.</para>
+        /// <para>The unique identifier for ID Verification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>shsf57a4e0d9981c3bd66dc754f3d3cd</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CertifyId { get; set; }
 
         /// <summary>
-        /// <para>The remarks. The maximum length is 32 characters.</para>
+        /// <para>The remark. The value must be less than 32 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxxxxx</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The verification scenario ID. This ID is automatically generated after you create a verification scenario in the console. For information about how to create a verification scenario, see Add a verification scenario.</para>
+        /// <para>The ID of the verification scenario. This ID is automatically generated after you create a verification scenario in the console. For more information about how to create a verification scenario, see Add a verification scenario.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100000xxxx</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public long? SceneId { get; set; }
 
         /// <summary>
-        /// <para>The ServiceCode of the ID Verification cloud service. Set this parameter to <b>antcloudauth</b>.</para>
+        /// <para>The service code of the ID Verification cloud service. Valid values: <b>antcloudauth</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>antcloudauth</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ServiceCode { get; set; }
 
         /// <summary>
-        /// <para>The number of days the whitelist entry is valid. Valid values: 3, 7, and 30.</para>
+        /// <para>The number of days that the whitelist remains valid. Valid values: 3, 7, and 30.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>

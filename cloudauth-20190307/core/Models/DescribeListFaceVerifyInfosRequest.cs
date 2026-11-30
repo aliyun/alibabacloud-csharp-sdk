@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeListFaceVerifyInfosRequest : TeaModel {
         /// <summary>
-        /// <para>The authentication ID.</para>
+        /// <para>The verification ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>shs414a8b392a3a338abe0504c75c056</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CertifyId { get; set; }
 
         /// <summary>
-        /// <para>The end time of the authentication query.</para>
+        /// <para>The end time for the verification query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1760716800000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public long? GmtEnd { get; set; }
 
         /// <summary>
-        /// <para>The start time of the authentication query.</para>
+        /// <para>The start time for the verification query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1760112000000</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public long? GmtStart { get; set; }
 
         /// <summary>
-        /// <para>The current page number for pagination.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query. Maximum value: 100. Default value: 10.</para>
+        /// <para>The paging settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -70,10 +70,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public long? SceneId { get; set; }
 
         /// <summary>
-        /// <para>The authentication status. Valid values:</para>
+        /// <para>The verification status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Authentication passed.</description></item>
-        /// <item><description><b>2</b>: Authentication failed.</description></item>
+        /// <item><description><b>1</b>: Passed.</description></item>
+        /// <item><description><b>2</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

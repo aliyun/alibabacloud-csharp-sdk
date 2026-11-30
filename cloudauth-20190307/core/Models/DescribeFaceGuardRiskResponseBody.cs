@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeFaceGuardRiskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. <b>200</b> indicates that the request was successful.</para>
+        /// <para>The return code. A value of <b>200</b> indicates that the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
@@ -57,8 +57,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string CertifyId { get; set; }
 
             /// <summary>
-            /// <para>The device risk probability predicted by the device assistant algorithm. A higher score indicates a higher device risk.</para>
-            /// <para>Value range: 0 to 100.</para>
+            /// <para>The device risk probability predicted by the Device Assistant algorithm. A higher score indicates a higher device risk.</para>
+            /// <para>Valid values: 0 to 100.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public double? GuardRiskScore { get; set; }
 
             /// <summary>
-            /// <para>The extended information in JSON format. The returned content is customized based on tenant requirements.</para>
+            /// <para>The extended information in JSON format. This information is customized and returned based on tenant requirements.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -87,11 +87,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string RiskExtends { get; set; }
 
             /// <summary>
-            /// <para>The device risk labels.</para>
+            /// <para>The device risk tags.</para>
             /// <list type="bullet">
-            /// <item><description><para>Multiple device risk labels are separated by commas (,), such as &quot;ROOT,VPN,HOOK&quot;.</para>
+            /// <item><description><para>Multiple device risk tags are separated by commas (,), such as ROOT,VPN,HOOK.</para>
             /// </description></item>
-            /// <item><description><para>For more information about device risk labels and their descriptions, see the Face Guard label description in the official documentation.</para>
+            /// <item><description><para>For more information about device risk tags and their meanings, refer to the Face Guard tag description in the official documentation.</para>
             /// </description></item>
             /// </list>
             /// 

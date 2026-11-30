@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class ContrastFaceVerifyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string CertifyId { get; set; }
 
             /// <summary>
-            /// <para>The subject information of the verification. This is returned as empty in common verification scenarios.</para>
+            /// <para>The information of the authenticated subject. This parameter is empty in common authentication scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>null</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string IdentityInfo { get; set; }
 
             /// <summary>
-            /// <para>The supplementary material information of the verification subject, primarily image-based materials, in JSON format as follows.</para>
+            /// <para>The attachment information of the authenticated subject, which mainly includes image materials. The value is in JSON format as follows.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;faceAttack&quot;: &quot;F&quot;,&quot;facialPictureFront&quot;: {&quot;qualityScore&quot;: 88.3615493774414,&quot;verifyScore&quot;: 50.28594166529785}}</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string MaterialInfo { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the verification is passed. A value of T indicates passed. A value of F indicates not passed.</para>
+            /// <para>Indicates whether the verification is passed. A value of T indicates that the verification is passed, and a value of F indicates that the verification fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>T</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Passed { get; set; }
 
             /// <summary>
-            /// <para>The verification result description. For more information, see the SubCode description below.</para>
+            /// <para>The description of the authentication result. For more information, see the SubCode description below.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>

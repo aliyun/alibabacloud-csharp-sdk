@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public DescribeOssUploadTokenResponseBodyOssUploadToken OssUploadToken { get; set; }
         public class DescribeOssUploadTokenResponseBodyOssUploadToken : TeaModel {
             /// <summary>
-            /// <para>The OSS bucket for file storage.</para>
+            /// <para>The OSS bucket.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloudauth-zhangjiakou-external</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public long? Expired { get; set; }
 
             /// <summary>
-            /// <para>The key required for file upload.</para>
+            /// <para>The key required to upload files.</para>
             /// 
             /// <b>Example:</b>
             /// <para>STS.NU8rUBj****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Path { get; set; }
 
             /// <summary>
-            /// <para>The secret required for file upload.</para>
+            /// <para>The secret required to upload files.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FwmnyoqT8dHj7nJLuM67T****</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Secret { get; set; }
 
             /// <summary>
-            /// <para>The token required for file upload.</para>
+            /// <para>The token required to upload files.</para>
             /// 
             /// <b>Example:</b>
             /// <para>uWia500nTS5knZaDzq4/KqpvhcLnO****</para>

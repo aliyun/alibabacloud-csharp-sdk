@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class InitCardVerifyRequest : TeaModel {
         /// <summary>
-        /// <para>The security token used for anti-replay and anti-tampering verification. If you specify this parameter, the CallbackToken field is included in the callback URL.</para>
+        /// <para>The security token used for anti-replay and anti-tampering verification. If you specify this parameter, the CallbackToken field is displayed in the callback URL.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NMjvQanQgplBSaEI0sL86WnQplB</para>
@@ -20,10 +20,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CallbackToken { get; set; }
 
         /// <summary>
-        /// <para>The callback URL for authentication results. The URL must start with https. After the authentication is complete, the system sends a callback to this URL with the certifyId and passed fields automatically appended. Example: <a href="https://www.aliyun.com?certifyId=xxxx&passed=T">https://www.aliyun.com?certifyId=xxxx&amp;passed=T</a></para>
-        /// <remarks>
-        /// <para><b>Warning</b> The callback is triggered only when the authentication is complete. No notification is sent if the authentication is abandoned, interrupted, or not performed. After you receive the callback notification, call the query operation to obtain the authentication details if needed.</para>
-        /// </remarks>
+        /// <para>The callback URL for authentication results. The URL must start with https. After the authentication is completed, the platform calls back this URL and automatically adds the certifyId and passed fields. Example: <a href="https://www.aliyun.com?certifyId=xxxx&passed=T">https://www.aliyun.com?certifyId=xxxx&amp;passed=T</a>.
+        /// Warning: The callback is triggered only when the authentication is completed. If the authentication is abandoned, abnormally interrupted, or not performed, no notification is sent. When you receive the callback notification, call the query API to obtain the authentication details if needed.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://www.aliyun.com">https://www.aliyun.com</a></para>
@@ -33,14 +31,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CallbackUrl { get; set; }
 
         /// <summary>
-        /// <para>The number of card pages to be collected by the SDK. Valid values:</para>
+        /// <para>The number of pages of the ID document collected by the SDK. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>1: collects the front side only.</para>
-        /// </description></item>
-        /// <item><description><para>2: collects both the front and back sides.</para>
-        /// </description></item>
-        /// <item><description><para>If the verification type is ID card validity period (VerifyMeta is set to ID_PERIOD), set this parameter to 2.</para>
-        /// </description></item>
+        /// <item><description>1: collects the front side.</description></item>
+        /// <item><description>2: collects the front and back sides.
+        /// If the verification type is the validity period of the ID document (VerifyMeta is set to ID_PERIOD), you must set this parameter to 2.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -52,9 +47,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CardPageNumber { get; set; }
 
         /// <summary>
-        /// <para>The document type. Valid values:</para>
+        /// <para>The type of the ID document. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>IDENTITY_CARD: resident identity card.</description></item>
+        /// <item><description>IDENTITY_CARD: second-generation resident ID card.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -66,10 +61,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CardType { get; set; }
 
         /// <summary>
-        /// <para>The photo capture mode (manual or automatic). Valid values:</para>
+        /// <para>The photo capture mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>shoot: manual capture</description></item>
-        /// <item><description>scan: scan mode </description></item>
+        /// <item><description>shoot: photo capture.</description></item>
+        /// <item><description>scan: scanning.</description></item>
         /// <item><description>auto: automatic switchover.</description></item>
         /// </list>
         /// 
@@ -81,7 +76,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string DocScanMode { get; set; }
 
         /// <summary>
-        /// <para>A custom business unique identifier that you define for subsequent troubleshooting. The value is a combination of letters and digits up to 32 characters in length. Make sure the value is unique.</para>
+        /// <para>The custom unique business identifier used for subsequent troubleshooting. The value must be a unique combination of up to 32 letters and digits.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -92,7 +87,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string MerchantBizId { get; set; }
 
         /// <summary>
-        /// <para>The MetaInfo environment parameter. Obtain this value by using the client SDK.</para>
+        /// <para>The MetaInfo environment parameter, which must be obtained by using the client SDK.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -103,7 +98,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string MetaInfo { get; set; }
 
         /// <summary>
-        /// <para>The verification mode. Valid values:</para>
+        /// <para>The verification method. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>OCR_VERIFY: OCR recognition and authentication mode.</description></item>
         /// </list>
@@ -117,11 +112,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to temporarily store images collected by the app. Valid values:</para>
+        /// <para>Specifies whether to temporarily store the image information collected by the app. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Y: Yes.</description></item>
-        /// <item><description>N: No.</description></item>
-        /// <item><description>If you set this parameter to Y, the query operation returns card image information.</description></item>
+        /// <item><description>Y: yes. If you select this value, the query API can return the image information of the ID document.</description></item>
+        /// <item><description>N: no.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -135,7 +129,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The verification type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ID_2_META: two-factor identity verification (name + ID card number).</description></item>
+        /// <item><description>ID_2_META: two identity elements (name and ID number).</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeVerifyResultRequest : TeaModel {
         /// <summary>
-        /// <para>The verification ID. A unique ID that identifies a verification task. The value can be up to 64 characters in length. For a single verification task, the system supports unlimited submissions until the verification is passed and the task is completed.</para>
+        /// <para>The verification ID. The unique ID that identifies a verification task. The ID can be up to 64 characters in length. For a single verification task, the system supports unlimited submissions until the verification is passed and the task is completed.</para>
         /// <remarks>
-        /// <para>Use a different BizId for each verification task.</para>
+        /// <para>You must use a different BizId when you initiate different verification tasks.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

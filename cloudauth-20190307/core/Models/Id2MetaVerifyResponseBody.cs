@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class Id2MetaVerifyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. <b>200</b> indicates that the request was successful.</para>
+        /// <para>The return code. <b>200</b> indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information.</para>
+        /// <para>The response result.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The verification result code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Consistent.</description></item>
-            /// <item><description><b>2</b>: Inconsistent.</description></item>
-            /// <item><description><b>3</b>: No record found.</description></item>
+            /// <item><description><b>1</b>: consistent</description></item>
+            /// <item><description><b>2</b>: inconsistent</description></item>
+            /// <item><description><b>3</b>: no record found</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -10,16 +10,16 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class MobileRecycledMetaVerifyRequest : TeaModel {
         /// <summary>
-        /// <para>The phone number. Valid values:</para>
+        /// <para>The mobile phone number.</para>
         /// <list type="bullet">
-        /// <item><description>If ParamType is set to normal, pass in the phone number in plaintext.</description></item>
-        /// <item><description>If ParamType is set to md5, pass in the MD5-encrypted phone number.</description></item>
+        /// <item><description>If paramType is set to normal, specify the mobile phone number in plaintext.</description></item>
+        /// <item><description>If paramType is set to md5, specify the mobile phone number in ciphertext.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>明文：186****2055</para>
-        /// <para>密文：</para>
+        /// <para>Plaintext: 186****2055</para>
+        /// <para>Ciphertext:</para>
         /// <para>849169cd3b20621c1c78bd61a11a4fc2</para>
         /// </summary>
         [NameInMap("Mobile")]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The encryption method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>normal: plaintext without encryption</description></item>
+        /// <item><description>normal: Plaintext without encryption.</description></item>
         /// <item><description>md5: MD5 encryption.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ParamType { get; set; }
 
         /// <summary>
-        /// <para>The registration date in the format YYYYMMDD. For example, 19800101 indicates January 1, 1980.</para>
+        /// <para>The registration date. Format: YYYYMMDD. Example: 19800101, which indicates January 1, 1980.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

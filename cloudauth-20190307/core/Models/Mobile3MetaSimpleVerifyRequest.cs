@@ -10,19 +10,18 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class Mobile3MetaSimpleVerifyRequest : TeaModel {
         /// <summary>
-        /// <para>ID card number:</para>
-        /// <para>Note
-        /// Only the ID numbers of the second-generation resident ID card and Hong Kong, Macao, and Taiwan residence permits are supported.</para>
+        /// <para>The ID card number.</para>
+        /// <para>Note: Only the numbers of second-generation resident identity cards and residence permits for Hong Kong, Macao, and Taiwan residents are supported.</para>
         /// <list type="bullet">
-        /// <item><description><para>When paramType is set to normal: pass in the ID card number in plaintext.</para>
+        /// <item><description><para>If you set paramType to normal, enter the ID card number in plaintext.</para>
         /// </description></item>
-        /// <item><description><para>When paramType is set to md5: pass in the encrypted ID card number.</para>
+        /// <item><description><para>If you set paramType to md5, enter the ID card number in ciphertext.</para>
         /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>明文：429001********8211</para>
-        /// <para>密文：</para>
+        /// <para>Plaintext: 429001********8211</para>
+        /// <para>Ciphertext:</para>
         /// <para>32fa7bcd874161bea8ec8fd98f390ec9</para>
         /// </summary>
         [NameInMap("IdentifyNum")]
@@ -30,17 +29,17 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string IdentifyNum { get; set; }
 
         /// <summary>
-        /// <para>Mobile number:</para>
+        /// <para>The mobile phone number.</para>
         /// <list type="bullet">
-        /// <item><description><para>When paramType is set to normal: pass in the mobile number in plaintext.</para>
+        /// <item><description><para>If you set paramType to normal, enter the mobile phone number in plaintext.</para>
         /// </description></item>
-        /// <item><description><para>When paramType is set to md5: pass in the encrypted mobile number.</para>
+        /// <item><description><para>If you set paramType to md5, enter the mobile phone number in ciphertext.</para>
         /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>明文：186****2055</para>
-        /// <para>密文：</para>
+        /// <para>Plaintext: 186****2055</para>
+        /// <para>Ciphertext:</para>
         /// <para>849169cd3b20621c1c78bd61a11a4fc2</para>
         /// </summary>
         [NameInMap("Mobile")]
@@ -48,11 +47,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Mobile { get; set; }
 
         /// <summary>
-        /// <para>Encryption method:</para>
+        /// <para>The encryption method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>normal: plaintext, no encryption</para>
+        /// <item><description><para>normal: plaintext without encryption.</para>
         /// </description></item>
-        /// <item><description><para>md5: MD5 encryption</para>
+        /// <item><description><para>md5: MD5 encryption.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -64,17 +63,17 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ParamType { get; set; }
 
         /// <summary>
-        /// <para>Name:</para>
+        /// <para>The name.</para>
         /// <list type="bullet">
-        /// <item><description><para>When paramType is set to normal: pass in the name in plaintext.</para>
+        /// <item><description><para>If you set paramType to normal, enter the name in plaintext.</para>
         /// </description></item>
-        /// <item><description><para>When paramType is set to md5: pass in the encrypted name.</para>
+        /// <item><description><para>If you set paramType to md5, enter the name in ciphertext.</para>
         /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>明文：张三</para>
-        /// <para>密文：</para>
+        /// <para>Plaintext: Zhang San</para>
+        /// <para>Ciphertext:</para>
         /// <para>32fa7bcd874161bea8ec8fd98f390ec9</para>
         /// </summary>
         [NameInMap("UserName")]

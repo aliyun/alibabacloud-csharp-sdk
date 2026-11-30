@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information.</para>
+        /// <para>The returned result information.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The verification result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: Consistent (billable).</description></item>
-            /// <item><description>2: Inconsistent (billable).</description></item>
-            /// <item><description>3: No record found (not billable).</description></item>
+            /// <item><description>1: Consistent (billed).</description></item>
+            /// <item><description>2: Inconsistent (billed).</description></item>
+            /// <item><description>3: No record found (not billed).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizCode { get; set; }
 
             /// <summary>
-            /// <para>The carrier name. Valid values:</para>
+            /// <para>The name of the Internet service provider (ISP). Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>CMCC</b>: China Mobile.</description></item>
             /// <item><description><b>CUCC</b>: China Unicom.</description></item>

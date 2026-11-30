@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class Vehicle5ItemQueryRequest : TeaModel {
         /// <summary>
-        /// <para>The parameter type. Valid values:</para>
+        /// <para>The parameter type.</para>
         /// <list type="bullet">
-        /// <item><description><b>normal</b>: Not encrypted.</description></item>
+        /// <item><description><b>normal</b>: Unencrypted.</description></item>
         /// <item><description><b>md5</b>: MD5-encrypted.</description></item>
         /// </list>
         /// 
@@ -27,8 +27,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The license plate number.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If ParamType is set to normal, enter the plaintext value.</description></item>
-        /// <item><description>If ParamType is set to md5, enter the plaintext of the license plate number excluding the last two characters, concatenated with the MD5-encrypted last two characters (32-bit lowercase MD5).</description></item>
+        /// <item><description>If ParamType is set to normal, enter the plaintext.</description></item>
+        /// <item><description>If ParamType is set to md5, enter the plaintext of the license plate number excluding the last two characters, followed by the 32-bit lowercase MD5 hash of the last two characters.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The vehicle type.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>02: standard passenger car</description></item>
-        /// <item><description>52: new energy passenger car.</description></item>
+        /// <item><description>02: Regular small passenger vehicle</description></item>
+        /// <item><description>52: New energy small passenger vehicle</description></item>
         /// </list>
         /// </remarks>
         /// 

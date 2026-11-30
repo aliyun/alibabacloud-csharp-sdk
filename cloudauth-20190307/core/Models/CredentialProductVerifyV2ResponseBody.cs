@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -52,9 +52,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <b>Example:</b>
             /// <para>{
             ///  &quot;sameBackgroundDetail&quot;: {
-            ///  // 相似背景对于的原始图请求RequestId
-            ///  &quot;originalRequestId&quot;: &quot;130A2C10-B9EE-4D84-88E3-5384FF03****&quot;;
-            ///  // 相似背景对于的原始图请求商户ID 
+            ///  // The request ID of the original image request for the similar background
+            ///  &quot;originalRequestId&quot;: &quot;130A2C10-B9EE-4D84-88E3-5384FF03****&quot;,
+            ///  // The merchant ID of the original image request for the similar background 
             ///  &quot;originalMerchantId&quot;: &quot;xxxxxxxx&quot; 
             ///  }
             /// }</para>
@@ -64,11 +64,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string MaterialInfo { get; set; }
 
             /// <summary>
-            /// <para>Valid values:</para>
+            /// <para>The risk level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: low risk</description></item>
-            /// <item><description>1: high risk</description></item>
-            /// <item><description>2: suspicious.</description></item>
+            /// <item><description>0: Low risk.</description></item>
+            /// <item><description>1: High risk.</description></item>
+            /// <item><description>2: Suspicious.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -86,11 +86,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public Dictionary<string, string> RiskScore { get; set; }
 
             /// <summary>
-            /// <para>The risk labels. Multiple labels are separated by commas. Valid values:</para>
+            /// <para>The risk tags. Multiple tags are separated by commas. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>PS: image manipulation</description></item>
-            /// <item><description>LOW_QUALITY_PRODUCT: low quality (low clarity)</description></item>
-            /// <item><description>SAME_BACKGROUND: similar image.</description></item>
+            /// <item><description>PS: Image manipulation.</description></item>
+            /// <item><description>LOW_QUALITY_PRODUCT: Low quality (low clarity).</description></item>
+            /// <item><description>SAME_BACKGROUND: Similar image.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

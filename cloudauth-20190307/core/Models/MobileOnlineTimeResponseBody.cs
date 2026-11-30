@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class MobileOnlineTimeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
@@ -62,10 +62,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizCode { get; set; }
 
             /// <summary>
-            /// <para>The name of the telecommunications service provider. Valid values:</para>
+            /// <para>The name of the Internet service provider (ISP). Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CMCC: China Mobile. </description></item>
-            /// <item><description>CUCC: China Unicom. </description></item>
+            /// <item><description>CMCC: China Mobile.</description></item>
+            /// <item><description>CUCC: China Unicom.</description></item>
             /// <item><description>CTCC: China Telecom.</description></item>
             /// </list>
             /// 
@@ -77,13 +77,13 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string IspName { get; set; }
 
             /// <summary>
-            /// <para>The network duration code. Valid values:</para>
+            /// <para>The time code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: [0,3) indicates a network duration of 0 to 3 months.</description></item>
-            /// <item><description>2: [3,6) indicates a network duration of 3 to 6 months.</description></item>
-            /// <item><description>3: [6,12) indicates a network duration of 6 to 12 months.</description></item>
-            /// <item><description>4: [12,24) indicates a network duration of 12 to 24 months.</description></item>
-            /// <item><description>5: [24,+) indicates a network duration of more than 24 months.</description></item>
+            /// <item><description>1: [0,3), indicating a network tenure of 0 to 3 months.</description></item>
+            /// <item><description>2: [3,6), indicating a network tenure of 3 to 6 months.</description></item>
+            /// <item><description>3: [6,12), indicating a network tenure of 6 to 12 months.</description></item>
+            /// <item><description>4: [12,24), indicating a network tenure of 12 to 24 months.</description></item>
+            /// <item><description>5: [24,+), indicating a network tenure of more than 24 months.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -48,31 +48,31 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public class DescribeAuthVerifyResponseBodyResult : TeaModel {
             /// <summary>
             /// <list type="bullet">
-            /// <item><description>Card information read by OCR (ocrIdCardInfo)</description></item>
-            /// <item><description>Card information photo edited by the client (ocrIdEditInfo)</description></item>
-            /// <item><description>OSS storage location and link of the OCR photo (ocrPictureFront).</description></item>
+            /// <item><description>The card and certificate information read by OCR (ocrIdCardInfo)</description></item>
+            /// <item><description>The photo of the card and certificate information edited on the client (ocrIdEditInfo)</description></item>
+            /// <item><description>The OSS storage location and URL of the OCR photo (ocrPictureFront)</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;ocrIdCardInfo&quot;: {
-            ///     &quot;certName&quot;: &quot;张先生&quot;,
-            ///     &quot;sex&quot;: &quot;男&quot;,
-            ///     &quot;nationality&quot;: &quot;汉&quot;,
+            ///     &quot;certName&quot;: &quot;Mr. Zhang&quot;,
+            ///     &quot;sex&quot;: &quot;Male&quot;,
+            ///     &quot;nationality&quot;: &quot;Han&quot;,
             ///     &quot;birth&quot;: &quot;20010213&quot;,
-            ///     &quot;address&quot;: &quot;XXX省XX市XXX区XX街道X号&quot;,
+            ///     &quot;address&quot;: &quot;No. X, XX Street, XXX District, XX City, XXX Province&quot;,
             ///     &quot;certNo&quot;: &quot;4<b><b><b><b><b><b><b><b>X&quot;,
-            ///     &quot;authority&quot;: &quot;XXX公安局XXX分局&quot;,
+            ///     &quot;authority&quot;: &quot;XXX Branch of XXX Public Security Bureau&quot;,
             ///     &quot;startDate&quot;: &quot;20250523&quot;,
             ///     &quot;endDate&quot;: &quot;20450523&quot;
             ///   },
             /// &quot;ocrIdEditInfo&quot;: {
-            ///     &quot;certName&quot;: &quot;张先生&quot;,
-            ///     &quot;sex&quot;: &quot;男&quot;,
-            ///     &quot;nationality&quot;: &quot;汉&quot;,
+            ///     &quot;certName&quot;: &quot;Mr. Zhang&quot;,
+            ///     &quot;sex&quot;: &quot;Male&quot;,
+            ///     &quot;nationality&quot;: &quot;Han&quot;,
             ///     &quot;birth&quot;: &quot;20010213&quot;,
-            ///     &quot;address&quot;: &quot;XXX省XX市XXX区XX街道X号&quot;,
+            ///     &quot;address&quot;: &quot;No. X, XX Street, XXX District, XX City, XXX Province&quot;,
             ///     &quot;certNo&quot;: &quot;4</b></b></b></b></b></b></b></b>X&quot;,
-            ///     &quot;authority&quot;: &quot;XXX公安局XXX分局&quot;,
+            ///     &quot;authority&quot;: &quot;XXX Branch of XXX Public Security Bureau&quot;,
             ///     &quot;startDate&quot;: &quot;20250523&quot;,
             ///     &quot;endDate&quot;: &quot;20450523&quot;
             ///   },
@@ -89,25 +89,25 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string MaterialInfo { get; set; }
 
             /// <summary>
-            /// <para>The anti-spoofing detection result for the back side of the document, including the risk determination result and risk type:</para>
+            /// <para>The anti-spoofing detection result for the back side of the ID card, including the risk determination result and risk type:</para>
             /// <remarks>
             /// <para>- 
-            /// Card front anti-spoofing detection is enabled only when IdSpoof = Y is set in the Initialize operation. Otherwise, spoofRiskResult returns N by default, and spoofType is empty.</para>
+            /// Anti-spoofing detection for the back side of the card is enabled only when IdSpoof is set to Y in the Initialize operation. Otherwise, spoofRiskResult defaults to N, and spoofType is empty.</para>
             /// </remarks>
             /// <para>spoofRiskResult:</para>
             /// <list type="bullet">
-            /// <item><description>Y: Risk detected.</description></item>
-            /// <item><description>N: No risk detected.</description></item>
+            /// <item><description>Y: Risk detected</description></item>
+            /// <item><description>N: No risk detected</description></item>
             /// </list>
             /// <para>spoofType:</para>
             /// <list type="bullet">
-            /// <item><description>SCREEN_REMARK: Recaptured photo.</description></item>
-            /// <item><description>PHOTO_COPY: Photocopy.</description></item>
-            /// <item><description>TAMPER: Digitally tampered.</description></item>
+            /// <item><description>SCREEN_REMARK: Screen recapture</description></item>
+            /// <item><description>PHOTO_COPY: Photocopy</description></item>
+            /// <item><description>TAMPER: Image tampering</description></item>
             /// </list>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>This is an algorithm prediction result. This field may not be returned. Avoid setting a mandatory dependency on this field in your business logic.</description></item>
+            /// <item><description>This field contains algorithm prediction results and may not be returned. Avoid building critical business dependencies on this field.</description></item>
             /// </list>
             /// </remarks>
             /// 
@@ -120,25 +120,25 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string SpoofBackInfo { get; set; }
 
             /// <summary>
-            /// <para>The anti-spoofing detection result for the front side of the document, including the risk determination result and risk type:</para>
+            /// <para>The anti-spoofing detection result for the front side of the ID card, including the risk determination result and risk type:</para>
             /// <remarks>
             /// <para>- 
-            /// Card front anti-spoofing detection is enabled only when IdSpoof = Y is set in the Initialize operation. Otherwise, spoofRiskResult returns N by default, and spoofType is empty.</para>
+            /// Anti-spoofing detection for the front side of the card is enabled only when IdSpoof is set to Y in the Initialize operation. Otherwise, spoofRiskResult defaults to N, and spoofType is empty.</para>
             /// </remarks>
             /// <para>spoofRiskResult:</para>
             /// <list type="bullet">
-            /// <item><description>Y: Risk detected.</description></item>
-            /// <item><description>N: No risk detected.</description></item>
+            /// <item><description>Y: Risk detected</description></item>
+            /// <item><description>N: No risk detected</description></item>
             /// </list>
             /// <para>spoofType:</para>
             /// <list type="bullet">
-            /// <item><description>SCREEN_REMARK: Recaptured photo.</description></item>
-            /// <item><description>PHOTO_COPY: Photocopy.</description></item>
-            /// <item><description>TAMPER: Digitally tampered.</description></item>
+            /// <item><description>SCREEN_REMARK: Screen recapture</description></item>
+            /// <item><description>PHOTO_COPY: Photocopy</description></item>
+            /// <item><description>TAMPER: Image tampering</description></item>
             /// </list>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>This is an algorithm prediction result. This field may not be returned. Avoid setting a mandatory dependency on this field in your business logic.</description></item>
+            /// <item><description>This field contains algorithm prediction results and may not be returned. Avoid building critical business dependencies on this field.</description></item>
             /// </list>
             /// </remarks>
             /// 

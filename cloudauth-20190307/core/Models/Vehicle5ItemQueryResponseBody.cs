@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information.</para>
+        /// <para>The returned result information.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The verification result code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Match found (billable).</description></item>
+            /// <item><description><b>1</b>: Found (billable).</description></item>
             /// <item><description><b>3</b>: No record found (not billable).</description></item>
             /// </list>
             /// 
@@ -72,10 +72,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             ///         &quot;vin&quot;: &quot;A********&quot;,
             ///         &quot;state&quot;: &quot;0&quot;,
             ///         &quot;modelNo&quot;: &quot;B********&quot;,
-            ///         &quot;type&quot;: &quot;小型轿车&quot;,
-            ///         &quot;brand&quot;: &quot;宝马&quot;,
-            ///         &quot;usePropertyDesc&quot;: &quot;非营运&quot;,
-            ///         &quot;stateDesc&quot;: &quot;正常&quot;
+            ///         &quot;type&quot;: &quot;Small sedan&quot;,
+            ///         &quot;brand&quot;: &quot;BMW&quot;,
+            ///         &quot;usePropertyDesc&quot;: &quot;Non-commercial&quot;,
+            ///         &quot;stateDesc&quot;: &quot;Normal&quot;
             ///     }</para>
             /// </summary>
             [NameInMap("VehicleInfo")]

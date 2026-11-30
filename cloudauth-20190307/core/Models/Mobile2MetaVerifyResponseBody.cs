@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class Mobile2MetaVerifyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The verification result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: Consistent.</description></item>
-            /// <item><description>2: Inconsistent.</description></item>
-            /// <item><description>3: No record found.</description></item>
+            /// <item><description>1: consistent</description></item>
+            /// <item><description>2: inconsistent</description></item>
+            /// <item><description>3: no record found</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -62,11 +62,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizCode { get; set; }
 
             /// <summary>
-            /// <para>The carrier name. Valid values:</para>
+            /// <para>The ISP name. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>CMCC: China Mobile</description></item>
             /// <item><description>CUCC: China Unicom</description></item>
-            /// <item><description>CTCC: China Telecom.</description></item>
+            /// <item><description>CTCC: China Telecom</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

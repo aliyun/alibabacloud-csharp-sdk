@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeVerifyTokenRequest : TeaModel {
         /// <summary>
-        /// <para>The authentication ID. A unique ID that identifies an authentication task. The value can be up to 64 characters in length. For a single authentication task, the system supports unlimited submissions until the authentication is passed and the task is completed.</para>
+        /// <para>The authentication ID. The unique ID that identifies an authentication task. The ID cannot exceed 64 characters in length. For a single authentication task, the system supports unlimited submissions until the authentication is passed and the task is completed.</para>
         /// <remarks>
-        /// <para>Use a different BizId for each different authentication task.</para>
+        /// <para>You must use a different BizId when initiating different authentication tasks.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string BizId { get; set; }
 
         /// <summary>
-        /// <para>The business scenario identifier for using the ID Verification service. Create one in the console first. For more information, see <a href="https://help.aliyun.com/document_detail/127885.html">Business settings</a>.</para>
+        /// <para>The business scenario identifier for using the ID Verification service. Create the identifier in the console first. For more information, see <a href="https://help.aliyun.com/document_detail/127885.html">Business settings</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string FaceRetainedImageUrl { get; set; }
 
         /// <summary>
-        /// <para>The redirect URL upon verification failure.</para>
+        /// <para>The redirect URL for verification failure.</para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string FailedRedirectUrl { get; set; }
 
         /// <summary>
-        /// <para>The HTTP or HTTPS URL of the national emblem side of the ID card image.</para>
+        /// <para>The HTTP or HTTPS URL of the image for the back side of the ID card.</para>
         /// 
         /// <b>Example:</b>
         /// <para>http%3A%2F%2Fjiangsu.china.com.cn%2Fuploadfile%2F2015%2F0114%2F1421221304095989.jpg</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string IdCardBackImageUrl { get; set; }
 
         /// <summary>
-        /// <para>The HTTP or HTTPS URL of the portrait side of the ID card image.</para>
+        /// <para>The HTTP or HTTPS URL of the image for the front side of the ID card.</para>
         /// 
         /// <b>Example:</b>
         /// <para>http%3A%2F%2Fjiangsu.china.com.cn%2Fuploadfile%2F2015%2F0114%2F1421221304095989.jpg</para>
@@ -114,14 +114,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>张三</para>
+        /// <para>John Doe</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The redirect URL upon successful verification.</para>
+        /// <para>The redirect URL for verification success.</para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string UserPhoneNumber { get; set; }
 
         /// <summary>
-        /// <para>The registration time of the user. Specify the value in UNIX timestamp format. Unit: milliseconds.</para>
+        /// <para>The registration time of the user. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1577808000000</para>

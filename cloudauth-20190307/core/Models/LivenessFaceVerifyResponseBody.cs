@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class LivenessFaceVerifyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. <b>200</b> indicates that the API operation is successful.</para>
+        /// <para>The response code. <b>200</b> indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of this request.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The response result.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
         public LivenessFaceVerifyResponseBodyResultObject ResultObject { get; set; }
         public class LivenessFaceVerifyResponseBodyResultObject : TeaModel {
             /// <summary>
-            /// <para>The unique identity of the ID Verification request.</para>
+            /// <para>The unique identifier of the ID Verification request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>91707dc296d469ad38e4c5efa6a0f24b</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string CertifyId { get; set; }
 
             /// <summary>
-            /// <para>The attachment information of the facial verification subject, including face quality, face attack detection, face or OCR images, and intent verification data.</para>
+            /// <para>The supplementary information about the face verification subject, including face quality, face attack data, face or OCR images, and willingness verification data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;faceAttack&quot;: &quot;F&quot;,&quot;facialPictureFront&quot;: {&quot;qualityScore&quot;: 88.3615493774414,&quot;verifyScore&quot;: 50.28594166529785}}</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Passed { get; set; }
 
             /// <summary>
-            /// <para>The verification result code.</para>
+            /// <para>The authentication result code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>

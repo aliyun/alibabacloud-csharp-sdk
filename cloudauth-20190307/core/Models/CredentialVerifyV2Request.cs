@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class CredentialVerifyV2Request : TeaModel {
         /// <summary>
-        /// <para>The certificate number.</para>
+        /// <para>The relevant certificate number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4601*****</para>
@@ -22,21 +22,21 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The credential name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>01: personal card or certificate<list type="bullet">
+        /// <item><description>01: personal cards and certificates<list type="bullet">
         /// <item><description>0101: ID card</description></item>
         /// <item><description>0102: bank card</description></item>
         /// <item><description>0104: teacher qualification certificate</description></item>
         /// <item><description>0107: student ID card</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>02: business scenario<list type="bullet">
+        /// <item><description>02: business scenarios<list type="bullet">
         /// <item><description>0201: storefront photo</description></item>
         /// <item><description>0202: counter photo</description></item>
-        /// <item><description>0203: scene photo</description></item>
+        /// <item><description>0203: scenario photo</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>03: enterprise qualification<list type="bullet">
-        /// <item><description>0301: business license.</description></item>
+        /// <item><description>03: enterprise qualifications<list type="bullet">
+        /// <item><description>0301: business license</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -51,9 +51,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The credential type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>01: personal card or certificate</description></item>
-        /// <item><description>02: business scenario</description></item>
-        /// <item><description>03: enterprise qualification.</description></item>
+        /// <item><description>01: personal cards and certificates</description></item>
+        /// <item><description>02: business scenarios</description></item>
+        /// <item><description>03: enterprise qualifications</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -74,27 +74,27 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string IdentifyNum { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded image. Specify one of imageUrl, imageFile, or imageContext.</para>
+        /// <para>The Base64-encoded image. Specify one of imageUrl, imageFile, and imageContext.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("ImageContext")]
         [Validation(Required=false)]
         public string ImageContext { get; set; }
 
         /// <summary>
-        /// <para>The input stream of the image. Specify one of imageUrl, imageFile, or imageContext.</para>
+        /// <para>The image input stream. Specify one of imageUrl, imageFile, and imageContext.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("ImageFile")]
         [Validation(Required=false)]
         public string ImageFile { get; set; }
 
         /// <summary>
-        /// <para>The URL of the image. Specify one of imageUrl, imageFile, or imageContext.</para>
+        /// <para>The image URL. Specify one of imageUrl, imageFile, and imageContext.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://marry.momocdn.com/avatar/3B/B6/3BB6527E-7467-926E-1048-B43614F20CC420230803_L.jpg">http://marry.momocdn.com/avatar/3B/B6/3BB6527E-7467-926E-1048-B43614F20CC420230803_L.jpg</a></para>
@@ -106,9 +106,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>Specifies whether to enable authoritative verification. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Disabled.</description></item>
-        /// <item><description><b>1</b>: Enabled.<remarks>
-        /// <para>Danger: Deprecated.</para>
+        /// <item><description><b><b>0</b></b>: no</description></item>
+        /// <item><description><b>1</b>: yes<remarks>
+        /// <para>Danger: <b>[Deprecated]</b></danger></para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -121,9 +121,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string IsCheck { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable OCR.</para>
+        /// <para>Specifies whether to perform OCR.</para>
         /// <remarks>
-        /// <para>Danger: Deprecated.</para>
+        /// <para>Danger: <b>[Deprecated]</b></danger></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -134,14 +134,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string IsOcr { get; set; }
 
         /// <summary>
-        /// <para>This feature is offline. This parameter no longer takes effect.</para>
+        /// <para>This feature has been retired and the parameter no longer takes effect.</para>
         /// </summary>
         [NameInMap("MerchantDetail")]
         [Validation(Required=false)]
         public List<CredentialVerifyV2RequestMerchantDetail> MerchantDetail { get; set; }
         public class CredentialVerifyV2RequestMerchantDetail : TeaModel {
             /// <summary>
-            /// <para>This feature is offline. This parameter no longer takes effect.</para>
+            /// <para>This feature has been retired and the parameter no longer takes effect.</para>
             /// 
             /// <b>Example:</b>
             /// <list type="bullet">
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>This feature is offline. This parameter no longer takes effect.</para>
+            /// <para>This feature has been retired and the parameter no longer takes effect.</para>
             /// 
             /// <b>Example:</b>
             /// <list type="bullet">
@@ -167,10 +167,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         }
 
         /// <summary>
-        /// <para>The merchant ID. This parameter is required when CredName is set to 02.</para>
+        /// <para>The merchant ID. This field is required when <b><b>CredName</b></b> is set to <b>02</b>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无。</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("MerchantId")]
         [Validation(Required=false)]
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The call mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ANTI_FAKE_CHECK (default): image anti-forgery detection.</description></item>
+        /// <item><description>ANTI_FAKE_CHECK (default): image anti-counterfeiting detection</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>This feature is offline. This parameter no longer takes effect.</para>
+        /// <para>This feature has been retired and the parameter no longer takes effect.</para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Prompt { get; set; }
 
         /// <summary>
-        /// <para>This feature is offline. This parameter no longer takes effect.</para>
+        /// <para>This feature has been retired and the parameter no longer takes effect.</para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>张三</para>
+        /// <para>Zhang San</para>
         /// </summary>
         [NameInMap("UserName")]
         [Validation(Required=false)]

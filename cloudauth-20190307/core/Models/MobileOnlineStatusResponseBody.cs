@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class MobileOnlineStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information.</para>
+        /// <para>The returned result information.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The verification result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: active and available. </description></item>
-            /// <item><description>2: not in an active and available state. For more information, see subCode.</description></item>
-            /// <item><description>3: no query result.</description></item>
+            /// <item><description>1: Available on the network. </description></item>
+            /// <item><description>2: Unavailable on the network. For more information, see subCode.</description></item>
+            /// <item><description>3: No query result.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizCode { get; set; }
 
             /// <summary>
-            /// <para>The name of the telecommunications service provider. Valid values:</para>
+            /// <para>The name of the Internet service provider (ISP). Valid values:</para>
             /// <list type="bullet">
             /// <item><description>CMCC: China Mobile. </description></item>
             /// <item><description>CUCC: China Unicom. </description></item>
@@ -79,12 +79,12 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The verification details. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>101: active and available. </description></item>
-            /// <item><description>201: suspended. </description></item>
-            /// <item><description>202: canceled. </description></item>
-            /// <item><description>203: active but unavailable. </description></item>
-            /// <item><description>204: not active. </description></item>
-            /// <item><description>301: no record found.</description></item>
+            /// <item><description>101: Available on the network. </description></item>
+            /// <item><description>201: Suspended. </description></item>
+            /// <item><description>202: Canceled. </description></item>
+            /// <item><description>203: On the network but unavailable. </description></item>
+            /// <item><description>204: Not on the network. </description></item>
+            /// <item><description>301: No record found.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

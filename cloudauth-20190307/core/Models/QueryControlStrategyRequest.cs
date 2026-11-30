@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class QueryControlStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The product type. Currently, only ANT_CLOUD_AUTH (financial-grade ID Verification) is supported. All other product types have been discontinued.</para>
+        /// <para>The product type. Only ANT_CLOUD_AUTH (Financial-grade ID Verification) is supported. All other product types are retired.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ANT_CLOUD_AUTH</para>

@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string EndPoint { get; set; }
 
             /// <summary>
-            /// <para>The expiration time. The value is in UNIX timestamp format. Unit: milliseconds.</para>
+            /// <para>The expiration time. The value is a timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1582636610000</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The file storage path.</para>
+            /// <para>The storage path of the file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>prod/RdNLC@Ox2n-1s7NMt</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         }
 
         /// <summary>
-        /// <para>The ID of this request.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>04F0F334-1335-436C-A1D7-6C044FE73368</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The entry URL for the legacy H5 authentication scheme. This scheme has been discontinued and no longer accepts new integrations. If you need H5 authentication, use the <a href="https://help.aliyun.com/document_detail/173779.html">PC or mobile H5 web integration scheme</a> of financial-grade ID Verification.</para>
+        /// <para>The entry URL of the legacy H5 authentication solution. This solution has been retired and no longer supports new integrations. If you need to integrate an H5 authentication solution, we recommend that you use the <a href="https://help.aliyun.com/document_detail/173779.html">PC or mobile H5 web integration solution</a> of Financial-grade ID Verification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>http%3A%2F%2Fjiangsu.china.com.cn%2Fuploadfile%2F2015%2F0114%2F1421221304095989.jpg</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string VerifyPageUrl { get; set; }
 
         /// <summary>
-        /// <para>The token for this authentication, which is used to connect the various operations in the authentication request. The token is valid for 30 minutes.</para>
+        /// <para>The token for the authentication. The token is used to link all operations in the authentication request and is valid for 30 minutes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c302c0797679457685410ee51a5ba375</para>

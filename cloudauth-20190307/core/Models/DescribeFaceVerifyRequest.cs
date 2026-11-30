@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeFaceVerifyRequest : TeaModel {
         /// <summary>
-        /// <para>The unique identifier of the ID Verification request.</para>
+        /// <para>The unique identifier for ID Verification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>91707dc296d469ad38e4c5efa6a0f24b</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string PictureReturnType { get; set; }
 
         /// <summary>
-        /// <para>The verification scenario ID.</para>
+        /// <para>The ID of the authentication scenario.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000000006</para>

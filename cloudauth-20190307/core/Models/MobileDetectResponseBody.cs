@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class MobileDetectResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public MobileDetectResponseBodyResultObject ResultObject { get; set; }
         public class MobileDetectResponseBodyResultObject : TeaModel {
             /// <summary>
-            /// <para>The total number of billing counts in a single request.</para>
+            /// <para>The total number of billable calls in a single request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -64,10 +64,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public List<MobileDetectResponseBodyResultObjectItems> Items { get; set; }
             public class MobileDetectResponseBodyResultObjectItems : TeaModel {
                 /// <summary>
-                /// <para>The location to which the phone number belongs. This field is available only for plaintext phone numbers.</para>
+                /// <para>The phone number location. This field is available only for plaintext phone numbers.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>安徽-马**</para>
+                /// <para>Anhui-Ma**</para>
                 /// </summary>
                 [NameInMap("Area")]
                 [Validation(Required=false)]
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 /// <para>The verification result. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>1: Active and available. </description></item>
-                /// <item><description>2: Not in active and available status.</description></item>
+                /// <item><description>2: Inactive or unavailable.</description></item>
                 /// <item><description>3: No query results.</description></item>
                 /// </list>
                 /// 
@@ -89,10 +89,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public string BizCode { get; set; }
 
                 /// <summary>
-                /// <para>The carrier name. Valid values:</para>
+                /// <para>The name of the carrier. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>CMCC: China Mobile </description></item>
-                /// <item><description>CUCC: China Unicom </description></item>
+                /// <item><description>CMCC: China Mobile. </description></item>
+                /// <item><description>CUCC: China Unicom. </description></item>
                 /// <item><description>CTCC: China Telecom.</description></item>
                 /// </list>
                 /// 
@@ -117,10 +117,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 /// <para>The verification details. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>101: Available number.</description></item>
-                /// <item><description>102: Empty number.</description></item>
-                /// <item><description>103: Suspended. </description></item>
-                /// <item><description>104: Silent number (inactive secondary number in the past six months, new number, or non-smartphone user). </description></item>
-                /// <item><description>105: Risky number (user with prolonged shutdown, voice service not activated, or prone to complaints).</description></item>
+                /// <item><description>102: Non-existent number.</description></item>
+                /// <item><description>103: Service suspended. </description></item>
+                /// <item><description>104: Silent number (inactive secondary numbers, new numbers, or non-smartphone users within the last six months). </description></item>
+                /// <item><description>105: Risky number (powered off for a long time, voice service not activated, or users prone to complaints).</description></item>
                 /// <item><description>301: No record found.</description></item>
                 /// </list>
                 /// 

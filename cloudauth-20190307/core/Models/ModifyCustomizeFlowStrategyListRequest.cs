@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class ModifyCustomizeFlowStrategyListRequest : TeaModel {
         /// <summary>
-        /// <para>The product type. Currently, only <b>ANT_CLOUD_AUTH</b> (financial-grade ID Verification) is supported. All other types have been discontinued.</para>
+        /// <para>The product type. Currently, only <b>ANT_CLOUD_AUTH</b> (Financial-grade ID Verification) is supported. All other product types are retired.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ANT_CLOUD_AUTH</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ProductType { get; set; }
 
         /// <summary>
-        /// <para>The policy list.</para>
+        /// <para>The list of policies.</para>
         /// </summary>
         [NameInMap("StrategyObject")]
         [Validation(Required=false)]
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public long? AccumulateWindow { get; set; }
 
             /// <summary>
-            /// <para>The API name, which is the same as <b>ProductCode</b>.</para>
+            /// <para>The API name. This parameter is the same as <b>ProductCode</b>.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -62,10 +62,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The flow type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ACCUMULATE</b>: repeated occurrence of an ID card.</description></item>
-            /// <item><description><b>PASSED_RATE</b>: pass rate is less than.</description></item>
-            /// <item><description><b>SUB_CODE_205</b>: authentication failed and the proportion of liveness attack 205 is greater than.</description></item>
-            /// <item><description><b>SUB_CODE_206</b>: authentication failed and the proportion of liveness attack 206 is greater than.</description></item>
+            /// <item><description><b>ACCUMULATE</b>: Duplicate ID cards.</description></item>
+            /// <item><description><b>PASSED_RATE</b>: The pass rate is less than the specified value.</description></item>
+            /// <item><description><b>SUB_CODE_205</b>: Authentication fails and the proportion of liveness attack 205 is greater than the specified value.</description></item>
+            /// <item><description><b>SUB_CODE_206</b>: Authentication fails and the proportion of liveness attack 206 is greater than the specified value.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string FlowType { get; set; }
 
             /// <summary>
-            /// <para>The rule ID.</para>
+            /// <para>The ID of the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>38</para>
@@ -100,8 +100,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>disabled</b>: disabled.</description></item>
-            /// <item><description><b>normal</b>: enabled.</description></item>
+            /// <item><description><b>disabled</b>: Disabled.</description></item>
+            /// <item><description><b>normal</b>: Enabled.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public int? Threshold { get; set; }
 
             /// <summary>
-            /// <para>The user ID.</para>
+            /// <para>The ID of the user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>126005125163xxxx</para>

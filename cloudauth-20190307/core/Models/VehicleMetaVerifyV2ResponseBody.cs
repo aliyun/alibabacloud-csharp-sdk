@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class VehicleMetaVerifyV2ResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. <b>200</b> indicates that the request was successful.</para>
+        /// <para>The return code. <b>200</b> indicates that the API operation is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The verification result code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Consistent.</description></item>
-            /// <item><description><b>2</b>: Inconsistent.</description></item>
-            /// <item><description><b>3</b>: No record found.</description></item>
+            /// <item><description><b>1</b>: The verification is consistent.</description></item>
+            /// <item><description><b>2</b>: The verification is inconsistent.</description></item>
+            /// <item><description><b>3</b>: No record is found.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizCode { get; set; }
 
             /// <summary>
-            /// <para>The vehicle details.</para>
+            /// <para>The detailed vehicle information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -70,12 +70,12 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             ///     &quot;approvedLoad&quot;: &quot;0&quot;,
             ///     &quot;axleCount&quot;: &quot;2&quot;,
             ///     &quot;backWheelDistance&quot;: &quot;1585&quot;,
-            ///     &quot;brand&quot;: &quot;雷克萨斯&quot;,
+            ///     &quot;brand&quot;: &quot;Lexus&quot;,
             ///     &quot;displacement&quot;: &quot;4608&quot;,
             ///     &quot;engineNum&quot;: &quot;1*********&quot;,
             ///     &quot;engineType&quot;: &quot;1**&quot;,
             ///     &quot;frontWheelDistance&quot;: &quot;1585&quot;,
-            ///     &quot;fuelType&quot;: &quot;汽油&quot;,
+            ///     &quot;fuelType&quot;: &quot;Gasoline&quot;,
             ///     &quot;inspectionDate&quot;: &quot;<b><b>-</b>-** <b>:</b>:<b>&quot;,
             ///     &quot;modelNum&quot;: &quot;UR</b>*</b>-<b><b><b>&quot;,
             ///     &quot;power&quot;: &quot;228&quot;,
@@ -83,8 +83,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             ///     &quot;retirementDate&quot;: &quot;****-</b>-** <b>:</b>:<b>&quot;,
             ///     &quot;totalMass&quot;: &quot;2940&quot;,
             ///     &quot;unladenMass&quot;: &quot;2350&quot;,
-            ///     &quot;useProperty&quot;: &quot;非营运&quot;,
-            ///     &quot;vehicleState&quot;: &quot;正常&quot;,
+            ///     &quot;useProperty&quot;: &quot;Non-commercial&quot;,
+            ///     &quot;vehicleState&quot;: &quot;Normal&quot;,
             ///     &quot;vin&quot;: &quot;JT</b>*************&quot;,
             ///     &quot;wheelBase&quot;: &quot;2790&quot;
             /// }</para>

@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The bank card number.</para>
         /// <list type="bullet">
         /// <item><description>If paramType is set to normal, enter the bank card number in plaintext.</description></item>
-        /// <item><description>If paramType is set to md5, enter the card number excluding the last 6 digits in plaintext + the MD5 hash (32-bit lowercase) of the last 6 digits.</description></item>
+        /// <item><description>If paramType is set to md5, enter all digits of the card number except the last 6 digits in plaintext, followed by the MD5 hash (32-bit lowercase) of the last 6 digits.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <list type="bullet">
         /// <item><description>This parameter is required if ProductType is set to BANK_CARD_3_META.</description></item>
         /// <item><description>If paramType is set to normal, enter the ID card number in plaintext.</description></item>
-        /// <item><description>If paramType is set to md5, enter the first 6 digits of the ID card number in plaintext + the MD5 hash (32-bit lowercase) of the date of birth + the last 4 digits of the ID card number.</description></item>
+        /// <item><description>If paramType is set to md5, enter the first 6 digits of the ID card number in plaintext, followed by the MD5 hash (32-bit lowercase) of the birth date, and then the last 4 digits of the ID card number in plaintext.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string IdentifyNum { get; set; }
 
         /// <summary>
-        /// <para>The identity document type.</para>
+        /// <para>The ID document type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01</para>
@@ -49,11 +49,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string IdentityType { get; set; }
 
         /// <summary>
-        /// <para>The phone number.</para>
+        /// <para>The mobile phone number.</para>
         /// <list type="bullet">
         /// <item><description>This parameter is required if ProductType is set to BANK_CARD_4_META.</description></item>
-        /// <item><description>If paramType is set to normal, enter the phone number in plaintext.</description></item>
-        /// <item><description>If paramType is set to md5, enter the MD5 hash (32-bit lowercase) of the phone number.</description></item>
+        /// <item><description>If paramType is set to normal, enter the mobile phone number in plaintext.</description></item>
+        /// <item><description>If paramType is set to md5, enter the MD5 hash (32-bit lowercase) of the mobile phone number.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,8 +66,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The parameter type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>normal: not encrypted.</description></item>
-        /// <item><description>md5: MD5-encrypted.</description></item>
+        /// <item><description>normal: No encryption.</description></item>
+        /// <item><description>md5: MD5 encryption.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -80,9 +80,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The product type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>BANK_CARD_2_META: bank card number + name verification.</description></item>
-        /// <item><description>BANK_CARD_3_META: bank card number + name + ID card number verification.</description></item>
-        /// <item><description>BANK_CARD_4_META: bank card number + name + ID card number + phone number verification.</description></item>
+        /// <item><description>BANK_CARD_2_META: Verifies the bank card number and name.</description></item>
+        /// <item><description>BANK_CARD_3_META: Verifies the bank card number, name, and ID card number.</description></item>
+        /// <item><description>BANK_CARD_4_META: Verifies the bank card number, name, ID card number, and mobile phone number.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -96,18 +96,18 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The name.</para>
         /// <list type="bullet">
         /// <item><description>If paramType is set to normal, enter the name in plaintext.</description></item>
-        /// <item><description>If paramType is set to md5, enter the MD5 hash (32-bit lowercase) of the first character of the name + the remaining characters of the name in plaintext.</description></item>
+        /// <item><description>If paramType is set to md5, enter the MD5 hash (32-bit lowercase) of the first character of the name followed by the rest of the name in plaintext.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>张*</para>
+        /// <para>Zhang*</para>
         /// </summary>
         [NameInMap("UserName")]
         [Validation(Required=false)]
         public string UserName { get; set; }
 
         /// <summary>
-        /// <para>VERIFY_BANK_CARD: bank card verification mode. Specifies whether the provided bank card number matches the real name, ID card number, and phone number of the user.</para>
+        /// <para>The verification mode. Set the value to VERIFY_BANK_CARD, which indicates the bank card authentication mode. This mode checks whether the provided bank card number matches the real name, ID card number, and mobile phone number of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>VERIFY_BANK_CARD</para>

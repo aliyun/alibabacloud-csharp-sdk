@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to deliver files generated during authentication to the customer\&quot;s OSS. Valid values:</para>
+            /// <para>Specifies whether to deliver files generated during authentication to the customer&quot;s OSS. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Y</b>: Enabled.</description></item>
             /// <item><description><b>N</b>: Disabled.</description></item>

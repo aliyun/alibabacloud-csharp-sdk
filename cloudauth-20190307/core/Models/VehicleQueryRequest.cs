@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The parameter type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>normal</b>: not encrypted.</description></item>
-        /// <item><description><b>md5</b>: MD5-encrypted.</description></item>
+        /// <item><description><b>normal</b>: Unencrypted.</description></item>
+        /// <item><description><b>md5</b>: MD5 encrypted.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -27,8 +27,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The license plate number.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If ParamType is set to normal, enter the plaintext license plate number.</description></item>
-        /// <item><description>If ParamType is set to md5, enter the plaintext of the license plate number excluding the last two characters, concatenated with the MD5-encrypted value of the last two characters (32-bit lowercase MD5).</description></item>
+        /// <item><description>If ParamType is set to normal, enter the plaintext.</description></item>
+        /// <item><description>If ParamType is set to md5, enter the plaintext of the license plate number excluding the last two characters, followed by the MD5 hash (32-bit lowercase MD5) of the last two characters.</description></item>
         /// </list>
         /// </remarks>
         /// 

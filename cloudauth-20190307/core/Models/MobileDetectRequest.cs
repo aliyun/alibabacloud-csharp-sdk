@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The encryption method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>normal: plaintext without encryption</description></item>
+        /// <item><description>normal: Plaintext without encryption.</description></item>
         /// <item><description>md5: MD5 encryption.</description></item>
         /// </list>
         /// 

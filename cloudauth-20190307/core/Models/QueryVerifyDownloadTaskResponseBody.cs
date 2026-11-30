@@ -22,10 +22,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the download task is complete. Valid values:</para>
+        /// <para>Indicates whether the download task is completed. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Complete.</description></item>
-        /// <item><description><b>false</b>: Not complete.</description></item>
+        /// <item><description><b>true</b>: Completed.</description></item>
+        /// <item><description><b>false</b>: Not completed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,11 +46,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The task status. Valid values:</para>
+        /// <para>The status of the task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: The file is being generated.</description></item>
-        /// <item><description><b>2</b>: The file is generated.</description></item>
-        /// <item><description><b>3</b>: The file failed to be generated.</description></item>
+        /// <item><description><b>1</b>: File generation is in progress.</description></item>
+        /// <item><description><b>2</b>: File generation is complete.</description></item>
+        /// <item><description><b>3</b>: File generation failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class LivenessFaceVerifyRequest : TeaModel {
         /// <summary>
-        /// <para>The unique identity of the ID Verification request.</para>
+        /// <para>The unique identifier for ID Verification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>91707dc296d469ad38e4c5efa6a0f24b</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CertifyId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to allow trim of the face image. Valid values:</para>
+        /// <para>Specifies whether to allow cropping of face images. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>T: Trim is allowed.</para>
+        /// <item><description><para>T: Cropping is allowed.</para>
         /// </description></item>
-        /// <item><description><para>F (default): Trim is not allowed.</para>
+        /// <item><description><para>F: Cropping is not allowed. This is the default value.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string DeviceToken { get; set; }
 
         /// <summary>
-        /// <para>The Base64 encoding of the photo.</para>
+        /// <para>The Base64-encoded photo.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/9j/4AAQSkZJRgABAQAASxxxxxxx</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string FaceContrastPictureUrl { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the user network.</para>
+        /// <para>The IP address of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>114.xxx.xxx.xxx</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Mobile { get; set; }
 
         /// <summary>
-        /// <para>The liveness detection parameter.</para>
+        /// <para>The liveness detection parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FRONT_CAMERA_LIVENESS</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The bucket name of the authorization-granted OSS bucket.</para>
+        /// <para>The name of the authorized OSS bucket.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai-aliyun-cloudauth-1494517779820665</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string OssBucketName { get; set; }
 
         /// <summary>
-        /// <para>The file name in the authorization-granted OSS bucket.</para>
+        /// <para>The name of the object in the authorized OSS bucket.</para>
         /// 
         /// <b>Example:</b>
         /// <para>facedetect/17483113370916034.jpg</para>
@@ -116,7 +116,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string OssObjectName { get; set; }
 
         /// <summary>
-        /// <para>The custom business unique identity on the client side, which is used for subsequent troubleshooting. The value can contain up to 32 alphanumeric characters. Make sure the value is unique.</para>
+        /// <para>The custom unique business identifier on the customer&quot;s server, which is used for subsequent troubleshooting.
+        /// The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e0c34a77f5ac40a5aa5e6ed20c353888</para>
@@ -126,7 +127,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string OuterOrderNo { get; set; }
 
         /// <summary>
-        /// <para>Fixed value: LR_FR_MIN.</para>
+        /// <para>The fixed value: LR_FR_MIN.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LR_FR_MIN</para>
@@ -146,7 +147,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public long? SceneId { get; set; }
 
         /// <summary>
-        /// <para>The custom user ID (up to 100 characters). Make sure the value is unique.</para>
+        /// <para>The custom user ID. The value can be up to 100 characters in length. Make sure that the value is unique.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456789</para>

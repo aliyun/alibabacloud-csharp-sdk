@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class Mobile3MetaDetailVerifyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. <b>200</b> indicates that the request was successful.</para>
+        /// <para>The return code. <b>200</b> indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information.</para>
+        /// <para>The returned result information.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The verification result code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Consistent.</description></item>
-            /// <item><description><b>2</b>: Inconsistent.</description></item>
-            /// <item><description><b>3</b>: No record found.</description></item>
+            /// <item><description><b>1</b>: consistent</description></item>
+            /// <item><description><b>2</b>: inconsistent</description></item>
+            /// <item><description><b>3</b>: no record found</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizCode { get; set; }
 
             /// <summary>
-            /// <para>The carrier name. Valid values:</para>
+            /// <para>The name of the Internet service provider (ISP). Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>CMCC</b>: China Mobile.</description></item>
             /// <item><description><b>CUCC</b>: China Unicom.</description></item>
@@ -80,10 +80,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The detailed verification result. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>101</b>: Verification passed.</description></item>
-            /// <item><description><b>201</b>: The phone number is inconsistent with the name, and the phone number is inconsistent with the ID card number.</description></item>
-            /// <item><description><b>202</b>: The phone number is consistent with the name, but the phone number is inconsistent with the ID card number.</description></item>
-            /// <item><description><b>203</b>: The phone number is consistent with the ID card number, but the phone number is inconsistent with the name.</description></item>
-            /// <item><description><b>204</b>: Other inconsistency.</description></item>
+            /// <item><description><b>201</b>: The mobile phone number and name are inconsistent, and the mobile phone number and ID card number are inconsistent.</description></item>
+            /// <item><description><b>202</b>: The mobile phone number and name are consistent, but the mobile phone number and ID card number are inconsistent.</description></item>
+            /// <item><description><b>203</b>: The mobile phone number and ID card number are consistent, but the mobile phone number and name are inconsistent.</description></item>
+            /// <item><description><b>204</b>: Other inconsistencies.</description></item>
             /// <item><description><b>301</b>: No record found.</description></item>
             /// </list>
             /// 

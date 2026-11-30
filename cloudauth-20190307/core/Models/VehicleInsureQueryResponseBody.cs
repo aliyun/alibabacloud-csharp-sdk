@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class VehicleInsureQueryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message of the request.</para>
+        /// <para>The response message for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
@@ -50,8 +50,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The verification result code. Valid values:</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>1: record found (billable).</description></item>
-            /// <item><description>3: no record found (not billable).</description></item>
+            /// <item><description>1: Record found (billable).</description></item>
+            /// <item><description>3: No record found (not billable).</description></item>
             /// </list>
             /// </remarks>
             /// 

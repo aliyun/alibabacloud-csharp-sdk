@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeCardVerifyRequest : TeaModel {
         /// <summary>
-        /// <para>The verification request ID.
-        /// You must first call the InitCardVerify operation to submit a verification request before you can obtain the verification request ID.</para>
+        /// <para>The authentication request ID. You must call the InitCardVerify operation to submit an authentication request before you can obtain the authentication request ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

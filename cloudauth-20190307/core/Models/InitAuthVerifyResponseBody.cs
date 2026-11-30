@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class InitAuthVerifyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The return code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -47,8 +47,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public InitAuthVerifyResponseBodyResult Result { get; set; }
         public class InitAuthVerifyResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The verification request ID, which is the unique identifier of the verification service authentication request.
-            /// You must pass in the verification request ID when querying the authentication result.</para>
+            /// <para>The verification request ID, which is the unique identifier of the authentication request for the verification service.
+            /// This ID is required when you query the authentication result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>shif9d1a185b8dde7cd07bf0943a448b</para>

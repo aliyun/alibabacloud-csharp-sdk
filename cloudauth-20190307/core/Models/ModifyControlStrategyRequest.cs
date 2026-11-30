@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public List<ModifyControlStrategyRequestControlStrategyList> ControlStrategyList { get; set; }
         public class ModifyControlStrategyRequestControlStrategyList : TeaModel {
             /// <summary>
-            /// <para>The API name, which is the same as <b>ProductCode</b>.</para>
+            /// <para>The name of the API operation, which is the same as <b>ProductCode</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ID_PRO</para>
@@ -29,13 +29,13 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The rule configuration type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>QPS</b>: QPS greater than</description></item>
-            /// <item><description><b>SUCCESS_RATE_5_MIN</b>: success rate in the last 5 minutes less than</description></item>
-            /// <item><description><b>RESP_TIME_5_MIN</b>: average response time in the last 5 minutes greater than</description></item>
-            /// <item><description><b>AMOUNT_RISE</b>: call volume increase compared to the previous period greater than</description></item>
-            /// <item><description><b>AMOUNT_FALL</b>: call volume decrease compared to the previous period less than</description></item>
-            /// <item><description><b>PASSED_RATE_1_HOUR</b>: verification consistency rate in the last hour less than</description></item>
-            /// <item><description><b>PARAM_ERROR_RATE_1_HOUR</b>: parameter error rate in the last hour greater than.</description></item>
+            /// <item><description><b>QPS</b>: The QPS is greater than the threshold.</description></item>
+            /// <item><description><b>SUCCESS_RATE_5_MIN</b>: The success rate in the last 5 minutes is less than the threshold.</description></item>
+            /// <item><description><b>RESP_TIME_5_MIN</b>: The average response time in the last 5 minutes is greater than the threshold.</description></item>
+            /// <item><description><b>AMOUNT_RISE</b>: The period-over-period increase in call volume is greater than the threshold.</description></item>
+            /// <item><description><b>AMOUNT_FALL</b>: The period-over-period decrease in call volume is less than the threshold.</description></item>
+            /// <item><description><b>PASSED_RATE_1_HOUR</b>: The verification consistency rate in the last hour is less than the threshold.</description></item>
+            /// <item><description><b>PARAM_ERROR_RATE_1_HOUR</b>: The parameter error rate in the last hour is greater than the threshold.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizType { get; set; }
 
             /// <summary>
-            /// <para>The rule ID.</para>
+            /// <para>The ID of the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>38</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         }
 
         /// <summary>
-        /// <para>The product type. Currently, only <b>ANT_CLOUD_AUTH</b> (financial-grade ID Verification) is supported. All other types have been discontinued.</para>
+        /// <para>The product type. Currently, only <b>ANT_CLOUD_AUTH</b> (Financial-grade ID Verification) is supported. All other types are retired.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ANT_CLOUD_AUTH</para>

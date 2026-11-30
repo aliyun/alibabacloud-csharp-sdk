@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class Id2MetaVerifyWithOCRResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. A value of 200 indicates success. Any other value indicates failure.
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.
         /// <b>Important</b></para>
         /// <list type="bullet">
-        /// <item><description>This parameter indicates only whether the API call was made correctly. For detailed response codes, see error codes.</description></item>
-        /// <item><description>Check the fields in ResultObject for the business verification result.</description></item>
+        /// <item><description>This parameter indicates whether the API operation is called successfully. For detailed return code descriptions, see Error codes.</description></item>
+        /// <item><description>To view the business verification results, check the fields in ResultObject.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,9 +25,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message of the API call.
+        /// <para>The message returned for the API call.
         /// <b>Important</b>
-        /// This parameter indicates only whether the API call is abnormal.</para>
+        /// This parameter only indicates whether an exception occurs during the API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -56,9 +56,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The identity verification result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: consistent.</description></item>
-            /// <item><description>2: inconsistent.</description></item>
-            /// <item><description>3: no record found.</description></item>
+            /// <item><description>1: Consistent.</description></item>
+            /// <item><description>2: Inconsistent.</description></item>
+            /// <item><description>3: No record found.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -69,10 +69,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizCode { get; set; }
 
             /// <summary>
-            /// <para>{&quot;address&quot;:&quot;浙江省杭州市余*****&quot;,&quot;birthDate&quot;:&quot;19901226&quot;,&quot;certName&quot;:&quot;张三&quot;,&quot;certNo&quot;:&quot;1234561990122*****&quot;,&quot;nationality&quot;:&quot;汉&quot;,&quot;authority&quot;:&quot;xxx公安局&quot;,&quot;startDate&quot;:&quot;20201130&quot;,&quot;endDate&quot;:&quot;20301130&quot;}.</para>
+            /// <para>{&quot;address&quot;:&quot;Yu*****, Hangzhou, Zhejiang&quot;,&quot;birthDate&quot;:&quot;19901226&quot;,&quot;certName&quot;:&quot;Zhang San&quot;,&quot;certNo&quot;:&quot;1234561990122*****&quot;,&quot;nationality&quot;:&quot;Han&quot;,&quot;authority&quot;:&quot;xxx Public Security Bureau&quot;,&quot;startDate&quot;:&quot;20201130&quot;,&quot;endDate&quot;:&quot;20301130&quot;}</para>
             /// 
             /// <b>Example:</b>
-            /// <para>OCR读取的身份证信息。</para>
+            /// <para>The ID card information read by OCR</para>
             /// </summary>
             [NameInMap("CardInfo")]
             [Validation(Required=false)]

@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The Base64-encoded photo.</para>
         /// <remarks>
-        /// <para>You can use one of the following methods to pass in the image: FaceContrastPicture, FaceContrastPictureUrl, or OSS.</para>
+        /// <para>You can pass the image by using one of the following methods: FaceContrastPicture, FaceContrastPictureUrl, or OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,9 +23,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string FaceContrastPicture { get; set; }
 
         /// <summary>
-        /// <para>The URL of the face image. The URL must be a publicly accessible HTTP or HTTPS link.</para>
+        /// <para>The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.</para>
         /// <remarks>
-        /// <para>You can use one of the following methods to pass in the image: FaceContrastPicture, FaceContrastPictureUrl, or OSS.</para>
+        /// <para>You can pass the image by using one of the following methods: FaceContrastPicture, FaceContrastPictureUrl, or OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -36,9 +36,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string FaceContrastPictureUrl { get; set; }
 
         /// <summary>
-        /// <para>The name of the authorized OSS bucket.</para>
+        /// <para>The name of the authorized Object Storage Service (OSS) bucket.</para>
         /// <remarks>
-        /// <para>You can use one of the following methods to pass in the image: FaceContrastPicture, FaceContrastPictureUrl, or OSS.</para>
+        /// <para>You can pass the image by using one of the following methods: FaceContrastPicture, FaceContrastPictureUrl, or OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string OssBucketName { get; set; }
 
         /// <summary>
-        /// <para>The file name in the authorized OSS bucket.</para>
+        /// <para>The name of the object in the authorized OSS bucket.</para>
         /// <remarks>
-        /// <para>You can use one of the following methods to pass in the image: FaceContrastPicture, FaceContrastPictureUrl, or OSS.</para>
+        /// <para>You can pass the image by using one of the following methods: FaceContrastPicture, FaceContrastPictureUrl, or OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string OssObjectName { get; set; }
 
         /// <summary>
-        /// <para>The custom business unique identifier on the client side, which is used for subsequent troubleshooting. The value can contain up to 32 characters, including letters and digits. Make sure the value is unique.</para>
+        /// <para>The custom unique business identifier on the customer&quot;s server, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e0c34a77f5ac40a5aa5e6ed20c353888</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the verification scenario. This ID is automatically generated after you create a verification scenario in the console. For more information about how to create a verification scenario, refer to Add a verification scenario.</para>
+        /// <para>The ID of the authentication scenario. This ID is automatically generated after you create an authentication scenario in the console. For more information about how to create an authentication scenario, see Add an authentication scenario.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100000xxxx</para>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class CompareFaceVerifyRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether cropping is allowed. Default value: F.</para>
+        /// <para>Specifies whether to allow cropping. Default value: F. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>T: detection is required.</description></item>
-        /// <item><description>F: detection is required. (Default: F).</description></item>
+        /// <item><description>T: Allowed.</description></item>
+        /// <item><description>F: Not allowed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 
         /// <summary>
         /// <para>The unique identifier of the merchant request.</para>
-        /// <para>The value is a 32-character alphanumeric string. The first few characters are a custom abbreviation defined by the merchant, the middle part can be a time segment, and the last part can be a random or incremental sequence.</para>
+        /// <para>The value is a 32-character alphanumeric string. The first few characters are a custom abbreviation of the merchant, the middle part can be a period of time, and the last part can be a random or incremental sequence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e0c34a77f5ac40a5aa5e6ed20c353888</para>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string OuterOrderNo { get; set; }
 
         /// <summary>
-        /// <para>Fixed value: PV_FC.</para>
+        /// <para>The product code. Fixed value: PV_FC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PV_FC</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>The verification scenario ID.</para>
+        /// <para>The ID of the verification scenario.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000000006</para>
@@ -55,9 +55,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public long? SceneId { get; set; }
 
         /// <summary>
-        /// <para>The CertifyId from a previous successful ID Verification. The photo captured during that verification is used as the face comparison photo.</para>
+        /// <para>The CertifyId of a previous successful ID Verification. The photo used during the verification is used as the face comparison photo.</para>
         /// <remarks>
-        /// <para>You can use one of the following four methods to submit a face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, or OSS. Select one method.</para>
+        /// <para>You can use one of the following four methods to upload the face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -68,9 +68,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string SourceCertifyId { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded photo.</para>
+        /// <para>The Base64-encoded string of the photo.</para>
         /// <remarks>
-        /// <para>You can use one of the following four methods to submit a face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, or OSS. Select one method.</para>
+        /// <para>You can use one of the following four methods to upload the face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -81,9 +81,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string SourceFaceContrastPicture { get; set; }
 
         /// <summary>
-        /// <para>The OSS photo URL. Only authorized OSS photo URLs are supported.</para>
+        /// <para>The URL of the photo in OSS. Only authorized OSS photo URLs are supported.</para>
         /// <remarks>
-        /// <para>You can use one of the following four methods to submit a face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, or OSS. Select one method.</para>
+        /// <para>You can use one of the following four methods to upload the face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -94,9 +94,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string SourceFaceContrastPictureUrl { get; set; }
 
         /// <summary>
-        /// <para>The bucket name of the authorized OSS space.</para>
+        /// <para>The name of the authorized OSS bucket.</para>
         /// <remarks>
-        /// <para>You can use one of the following four methods to submit a face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, or OSS. Select one method.</para>
+        /// <para>You can use one of the following four methods to upload the face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -107,9 +107,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string SourceOssBucketName { get; set; }
 
         /// <summary>
-        /// <para>The file name in the authorized OSS space.</para>
+        /// <para>The name of the object in the authorized OSS bucket.</para>
         /// <remarks>
-        /// <para>You can use one of the following four methods to submit a face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, or OSS. Select one method.</para>
+        /// <para>You can use one of the following four methods to upload the face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -120,9 +120,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string SourceOssObjectName { get; set; }
 
         /// <summary>
-        /// <para>The CertifyId from a previous successful ID Verification. The photo captured during that verification is used as the face comparison photo.</para>
+        /// <para>The CertifyId of a previous successful ID Verification. The photo used during the verification is used as the base library face comparison photo.</para>
         /// <remarks>
-        /// <para>You can use one of the following four methods to submit a reference face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, or OSS. Select one method.</para>
+        /// <para>You can use one of the following four methods to upload the base library face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -133,9 +133,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string TargetCertifyId { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded reference photo.</para>
+        /// <para>The Base64-encoded string of the base library photo.</para>
         /// <remarks>
-        /// <para>You can use one of the following four methods to submit a reference face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, or OSS. Select one method.</para>
+        /// <para>You can use one of the following four methods to upload the base library face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -146,9 +146,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string TargetFaceContrastPicture { get; set; }
 
         /// <summary>
-        /// <para>The OSS URL of the reference photo. Only authorized OSS photo URLs are supported.</para>
+        /// <para>The URL of the base library photo in OSS. Only authorized OSS photo URLs are supported.</para>
         /// <remarks>
-        /// <para>You can use one of the following four methods to submit a reference face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, or OSS. Select one method.</para>
+        /// <para>You can use one of the following four methods to upload the base library face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -159,9 +159,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string TargetFaceContrastPictureUrl { get; set; }
 
         /// <summary>
-        /// <para>The bucket name of the authorized OSS space.</para>
+        /// <para>The name of the authorized OSS bucket.</para>
         /// <remarks>
-        /// <para>You can use one of the following four methods to submit a reference face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, or OSS. Select one method.</para>
+        /// <para>You can use one of the following four methods to upload the base library face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -172,9 +172,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string TargetOssBucketName { get; set; }
 
         /// <summary>
-        /// <para>The file name in the authorized OSS space.</para>
+        /// <para>The name of the object in the authorized OSS bucket.</para>
         /// <remarks>
-        /// <para>You can use one of the following four methods to submit a reference face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, or OSS. Select one method.</para>
+        /// <para>You can use one of the following four methods to upload the base library face photo: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public ModifyBlackListStrategyRequestBlackListStrategy BlackListStrategy { get; set; }
         public class ModifyBlackListStrategyRequestBlackListStrategy : TeaModel {
             /// <summary>
-            /// <para>The blacklist string. Separate multiple entries with commas (,).</para>
+            /// <para>The blacklist string. Multiple entries are separated by commas.</para>
             /// 
             /// <b>Example:</b>
             /// <para>127.0.0.1,127.0.0.2</para>
@@ -29,10 +29,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The blacklist type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>mobile</b>: mobile number blacklist.</description></item>
-            /// <item><description><b>ip</b>: IP blacklist.</description></item>
-            /// <item><description><b>identifyNum</b>: ID card blacklist.</description></item>
-            /// <item><description><b>bankCard</b>: bank card blacklist.</description></item>
+            /// <item><description><b>mobile</b>: Mobile phone number blacklist.</description></item>
+            /// <item><description><b>ip</b>: IP address blacklist.</description></item>
+            /// <item><description><b>identifyNum</b>: ID IP blacklist.</description></item>
+            /// <item><description><b>bankCard</b>: Bank IP blacklist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -43,10 +43,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BizKey { get; set; }
 
             /// <summary>
-            /// <para>The rule ID. Valid values:</para>
+            /// <para>The rule ID:</para>
             /// <list type="bullet">
-            /// <item><description><b>Empty</b>: creates a rule.</description></item>
-            /// <item><description><b>Not empty</b>: modifies a rule.</description></item>
+            /// <item><description><b>Empty</b>: Creates a rule.</description></item>
+            /// <item><description><b>Not empty</b>: Modifies a rule.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -60,8 +60,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <para>The product name. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>id2meta</b>: ID card two-element verification.</description></item>
-            /// <item><description><b>mobile3Meta</b>: mobile number element verification.</description></item>
-            /// <item><description><b>bankcardMeta</b>: bank card element verification.</description></item>
+            /// <item><description><b>mobile3Meta</b>: Mobile phone number element verification.</description></item>
+            /// <item><description><b>bankcardMeta</b>: Bank card element verification.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

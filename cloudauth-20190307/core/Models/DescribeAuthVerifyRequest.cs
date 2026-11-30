@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeAuthVerifyRequest : TeaModel {
         /// <summary>
-        /// <para>The unique identifier for ID Verification.
-        /// Obtain this value by calling InitAuthVerify to initiate an OCR request.</para>
+        /// <para>The unique identifier for ID Verification. To obtain this value, call the InitAuthVerify operation to initiate an OCR request.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -22,7 +21,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string CertifyId { get; set; }
 
         /// <summary>
-        /// <para>The authentication scenario ID.</para>
+        /// <para>The authentication scene ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

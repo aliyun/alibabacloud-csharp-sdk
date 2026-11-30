@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class InitFaceVerifyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public InitFaceVerifyResponseBodyResultObject ResultObject { get; set; }
         public class InitFaceVerifyResponseBodyResultObject : TeaModel {
             /// <summary>
-            /// <para>The unique identifier of the ID Verification session.</para>
+            /// <para>The unique identifier for ID Verification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>91707dc296d469ad38e4c5efa6a0f24b</para>
@@ -57,18 +57,18 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string CertifyId { get; set; }
 
             /// <summary>
-            /// <para>The URL for performing ID Verification in a web browser. After authentication ends, the page redirects based on the ReturnUrl input parameter.</para>
+            /// <para>The URL for ID Verification in a web browser. After the authentication is completed, the user is redirected based on the ReturnUrl parameter.</para>
             /// <remarks>
             /// <para>Notice: </para>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description><para>The CertifyUrl returned by the initialization operation is <b>valid for 30 minutes and can only be submitted once for authentication</b>. Use it within the validity period and avoid reuse.</para>
+            /// <item><description><para>The CertifyUrl returned by the initialization API operation is <b>valid for 30 minutes and can be used to submit authentication only once</b>. Use it within the validity period to avoid repeated use.</para>
             /// </description></item>
-            /// <item><description><para>This parameter requires the correct <b>MetaInfo</b> input to return a CertifyUrl that matches the client. If it cannot be obtained, check whether <b>MetaInfo</b> and other input parameters are correct.</para>
+            /// <item><description><para>This parameter requires the <b>MetaInfo</b> parameter to be correctly passed in the request to return a CertifyUrl that matches the client. If it cannot be obtained, check whether <b>MetaInfo</b> and other parameters are correct.</para>
             /// </description></item>
-            /// <item><description><para>The domain name of this URL may change with service updates. To ensure normal service availability, do not apply access control to this domain name.</para>
+            /// <item><description><para>The domain name of this URL may change with service updates. To ensure service availability, we recommend that you do not configure access control for this domain name.</para>
             /// </description></item>
-            /// <item><description><para>When redirecting in a browser, do not use incognito mode or modify the URL. Otherwise, a <b>signature exception</b> error may occur.</para>
+            /// <item><description><para>When the browser redirects, try not to use incognito mode or change the URL. Otherwise, a <b>signature exception</b> error may occur.</para>
             /// </description></item>
             /// </list>
             /// 

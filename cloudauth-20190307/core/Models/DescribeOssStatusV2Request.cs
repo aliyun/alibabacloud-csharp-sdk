@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeOssStatusV2Request : TeaModel {
         /// <summary>
-        /// <para>The ServiceCode of the ID Verification product. Valid values:</para>
+        /// <para>The ServiceCode of the ID Verification cloud service. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>antcloudauth</b>: financial-grade ID Verification.</description></item>
-        /// <item><description><b>cloudauthst (discontinued)</b>: enhanced ID Verification.</description></item>
+        /// <item><description><b>antcloudauth</b>: Financial-grade ID Verification.</description></item>
+        /// <item><description><b>cloudauthst</b> (retired): ID Verification Enhanced Edition.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ServiceCode { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the visitor.</para>
+        /// <para>The source IP address of the requester.</para>
         /// 
         /// <b>Example:</b>
         /// <para>120.25.41.25</para>

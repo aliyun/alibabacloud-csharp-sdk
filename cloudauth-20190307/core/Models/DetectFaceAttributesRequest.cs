@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DetectFaceAttributesRequest : TeaModel {
         /// <summary>
-        /// <para>The business scenario identifier for the ID Verification service.</para>
+        /// <para>The business scenario identifier for ID Verification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RPBasicTest</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string BizType { get; set; }
 
         /// <summary>
-        /// <para>The photo to be detected. For format details, see the notes on uploading image addresses. A maximum of 5 faces can be detected in a single image.</para>
+        /// <para>The photo to be detected. For the format description, see the image URL description. A maximum of five faces in the same image can be detected.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

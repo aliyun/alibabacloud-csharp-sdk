@@ -12,20 +12,20 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The product API. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ID_CARD_2_META</b>: ID card two-element verification</description></item>
-        /// <item><description><b>ID_PERIOD</b>: ID card validity period verification</description></item>
-        /// <item><description><b>MOBILE_ONLINE_LENGTH</b>: mobile number online duration</description></item>
-        /// <item><description><b>MOBILE_ONLINE_STATUS</b>: mobile number online status</description></item>
-        /// <item><description><b>MOBILE_3_META_SIMPLE</b>: mobile number three-element verification (simple edition)</description></item>
-        /// <item><description><b>MOBILE_3_META</b>: mobile number three-element verification (detailed edition)</description></item>
-        /// <item><description><b>MOBILE_2_META</b>: mobile number two-element verification</description></item>
-        /// <item><description><b>BANK_CARD_N_META</b>: bank card verification (detailed edition)</description></item>
-        /// <item><description><b>MOBILE_DETECT</b>: phone number detection </description></item>
-        /// <item><description><b>VEHICLE_N_META</b>: vehicle element verification (enhanced edition)</description></item>
-        /// <item><description><b>VEHICLE_PENTA_INFO</b>: vehicle five-element information recognition</description></item>
-        /// <item><description><b>VEHICLE_LICENSE_INFO</b>: vehicle information recognition</description></item>
-        /// <item><description><b>VEHICLE_INSURE_DATE</b>: vehicle insurance date query</description></item>
-        /// <item><description><b>VEHICLE_CHECK</b>: vehicle element verification</description></item>
+        /// <item><description><b>ID_CARD_2_META</b>: Two-element verification for ID cards.</description></item>
+        /// <item><description><b>ID_PERIOD</b>: Validity period verification for ID cards.</description></item>
+        /// <item><description><b>MOBILE_ONLINE_LENGTH</b>: Mobile number in-network duration.</description></item>
+        /// <item><description><b>MOBILE_ONLINE_STATUS</b>: Mobile number in-network status.</description></item>
+        /// <item><description><b>MOBILE_3_META_SIMPLE</b>: Simplified three-element verification for mobile numbers.</description></item>
+        /// <item><description><b>MOBILE_3_META</b>: Detailed three-element verification for mobile numbers.</description></item>
+        /// <item><description><b>MOBILE_2_META</b>: Two-element verification for mobile numbers.</description></item>
+        /// <item><description><b>BANK_CARD_N_META</b>: Detailed verification for bank cards.</description></item>
+        /// <item><description><b>MOBILE_DETECT</b>: Mobile number detection. </description></item>
+        /// <item><description><b>VEHICLE_N_META</b>: Enhanced element verification for vehicles.</description></item>
+        /// <item><description><b>VEHICLE_PENTA_INFO</b>: Five-element information recognition for vehicles.</description></item>
+        /// <item><description><b>VEHICLE_LICENSE_INFO</b>: Vehicle information recognition.</description></item>
+        /// <item><description><b>VEHICLE_INSURE_DATE</b>: Vehicle insurance date query.</description></item>
+        /// <item><description><b>VEHICLE_CHECK</b>: Element verification for vehicles.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

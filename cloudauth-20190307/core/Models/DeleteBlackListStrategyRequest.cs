@@ -22,9 +22,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The product name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>id2meta</b>: ID card two-element verification.</description></item>
-        /// <item><description><b>mobile3Meta</b>: Mobile number element verification.</description></item>
-        /// <item><description><b>bankcardMeta</b>: Bank card element verification.</description></item>
+        /// <item><description><b>id2meta</b>: Two-element verification for ID cards.</description></item>
+        /// <item><description><b>mobile3Meta</b>: Element verification for mobile phone numbers.</description></item>
+        /// <item><description><b>bankcardMeta</b>: Element verification for bank cards.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

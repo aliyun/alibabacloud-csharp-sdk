@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class QueryVerifyDownloadTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The download task ID.</para>
+        /// <para>The ID of the download task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>202411194002618</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class QueryControlStrategyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public List<QueryControlStrategyResponseBodyResultObject> ResultObject { get; set; }
         public class QueryControlStrategyResponseBodyResultObject : TeaModel {
             /// <summary>
-            /// <para>The API name, which is the same as the ProductCode of the verification operation.</para>
+            /// <para>The API name, which is the same as the <b>ProductCode</b> of the authentication operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ID_PRO</para>
@@ -59,13 +59,13 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The rule configuration type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>QPS</b>: QPS greater than</description></item>
-            /// <item><description><b>SUCCESS_RATE_5_MIN</b>: success rate in the last 5 minutes less than</description></item>
-            /// <item><description><b>RESP_TIME_5_MIN</b>: average response time in the last 5 minutes greater than</description></item>
-            /// <item><description><b>AMOUNT_RISE</b>: call volume increase compared to the previous period greater than</description></item>
-            /// <item><description><b>AMOUNT_FALL</b>: call volume decrease compared to the previous period less than</description></item>
-            /// <item><description><b>PASSED_RATE_1_HOUR</b>: verification consistency rate in the last hour less than</description></item>
-            /// <item><description><b>PARAM_ERROR_RATE_1_HOUR</b>: parameter error rate in the last hour greater than.</description></item>
+            /// <item><description><b>QPS</b>: The QPS is greater than the threshold.</description></item>
+            /// <item><description><b>SUCCESS_RATE_5_MIN</b>: The success rate in the last 5 minutes is less than the threshold.</description></item>
+            /// <item><description><b>RESP_TIME_5_MIN</b>: The average response time in the last 5 minutes is greater than the threshold.</description></item>
+            /// <item><description><b>AMOUNT_RISE</b>: The period-over-period growth in call volume is greater than the threshold.</description></item>
+            /// <item><description><b>AMOUNT_FALL</b>: The period-over-period decline in call volume is less than the threshold.</description></item>
+            /// <item><description><b>PASSED_RATE_1_HOUR</b>: The verification consistency rate in the last 1 hour is less than the threshold.</description></item>
+            /// <item><description><b>PARAM_ERROR_RATE_1_HOUR</b>: The parameter error rate in the last 1 hour is greater than the threshold.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The alert threshold for configure alerting of the rule.</para>
+            /// <para>The alert threshold configured for the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.9</para>

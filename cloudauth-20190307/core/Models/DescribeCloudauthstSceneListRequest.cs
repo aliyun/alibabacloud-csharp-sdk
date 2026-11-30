@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class DescribeCloudauthstSceneListRequest : TeaModel {
         /// <summary>
-        /// <para>The commodity code.</para>
+        /// <para>The product code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SMART_CARD</para>

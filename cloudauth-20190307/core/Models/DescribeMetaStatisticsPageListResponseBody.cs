@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public List<DescribeMetaStatisticsPageListResponseBodyItems> Items { get; set; }
         public class DescribeMetaStatisticsPageListResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>Api。</para>
+            /// <para>The API.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ID_PERIOD</para>
@@ -37,33 +37,33 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Api { get; set; }
 
             /// <summary>
-            /// <para>The name corresponding to the API. Valid values:</para>
+            /// <para>The name of the API. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ID_CARD_2_META</b>: ID card two-element verification</description></item>
-            /// <item><description><b>ID_PERIOD</b>: ID card validity period verification</description></item>
-            /// <item><description><b>MOBILE_ONLINE_LENGTH</b>: mobile number online duration</description></item>
-            /// <item><description><b>MOBILE_ONLINE_STATUS</b>: mobile number online status</description></item>
-            /// <item><description><b>MOBILE_3_META_SIMPLE</b>: mobile number three-element verification (simple edition)</description></item>
-            /// <item><description><b>MOBILE_3_META</b>: mobile number three-element verification (detailed edition)</description></item>
-            /// <item><description><b>MOBILE_2_META</b>: mobile number two-element verification</description></item>
-            /// <item><description><b>BANK_CARD_N_META</b>: bank card verification (detailed edition)</description></item>
-            /// <item><description><b>MOBILE_DETECT</b>: phone number detection</description></item>
-            /// <item><description><b>VEHICLE_N_META</b>: vehicle element verification (enhanced edition)</description></item>
-            /// <item><description><b>VEHICLE_PENTA_INFO</b>: vehicle five-element information recognition</description></item>
-            /// <item><description><b>VEHICLE_LICENSE_INFO</b>: vehicle information recognition</description></item>
-            /// <item><description><b>VEHICLE_INSURE_DATE</b>: vehicle insurance date query</description></item>
-            /// <item><description><b>VEHICLE_CHECK</b>: vehicle element verification</description></item>
+            /// <item><description><b>ID_CARD_2_META</b>: Two-element verification for ID cards.</description></item>
+            /// <item><description><b>ID_PERIOD</b>: Validity period verification for ID cards.</description></item>
+            /// <item><description><b>MOBILE_ONLINE_LENGTH</b>: Mobile number in-network duration.</description></item>
+            /// <item><description><b>MOBILE_ONLINE_STATUS</b>: Mobile number in-network status.</description></item>
+            /// <item><description><b>MOBILE_3_META_SIMPLE</b>: Simplified three-element verification for mobile numbers.</description></item>
+            /// <item><description><b>MOBILE_3_META</b>: Detailed three-element verification for mobile numbers.</description></item>
+            /// <item><description><b>MOBILE_2_META</b>: Two-element verification for mobile numbers.</description></item>
+            /// <item><description><b>BANK_CARD_N_META</b>: Detailed verification for bank cards.</description></item>
+            /// <item><description><b>MOBILE_DETECT</b>: Mobile number detection.</description></item>
+            /// <item><description><b>VEHICLE_N_META</b>: Enhanced element verification for vehicles.</description></item>
+            /// <item><description><b>VEHICLE_PENTA_INFO</b>: Five-element information recognition for vehicles.</description></item>
+            /// <item><description><b>VEHICLE_LICENSE_INFO</b>: Vehicle information recognition.</description></item>
+            /// <item><description><b>VEHICLE_INSURE_DATE</b>: Vehicle insurance date query.</description></item>
+            /// <item><description><b>VEHICLE_CHECK</b>: Element verification for vehicles.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>车辆要素核验增强版</para>
+            /// <para>Enhanced element verification for vehicles</para>
             /// </summary>
             [NameInMap("ApiName")]
             [Validation(Required=false)]
             public string ApiName { get; set; }
 
             /// <summary>
-            /// <para>The number of successful queries (billable).</para>
+            /// <para>The number of hits (billable).</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public long? BillCount { get; set; }
 
             /// <summary>
-            /// <para>The query hit rate (%).</para>
+            /// <para>The hit rate (%).</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string BillRate { get; set; }
 
             /// <summary>
-            /// <para>The number of successful phone number queries (exclusive to phone number detection).</para>
+            /// <para>The number of successful mobile number queries (specific to mobile number detection).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -103,11 +103,11 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Date { get; set; }
 
             /// <summary>
-            /// <para>The carrier name. Valid values:</para>
+            /// <para>The name of the Internet service provider (ISP). Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>CMCC</b>: China Mobile</description></item>
-            /// <item><description><b>CUCC</b>: China Unicom</description></item>
-            /// <item><description><b>CTCC</b>: China Telecom</description></item>
+            /// <item><description><b>CMCC</b>: China Mobile.</description></item>
+            /// <item><description><b>CUCC</b>: China Unicom.</description></item>
+            /// <item><description><b>CTCC</b>: China Telecom.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string IspName { get; set; }
 
             /// <summary>
-            /// <para>The number of calls with no education information found.</para>
+            /// <para>The number of calls that return no educational background information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public long? NoRecordCount { get; set; }
 
             /// <summary>
-            /// <para>The number of authentication-passed transactions.</para>
+            /// <para>The number of successful authentications.</para>
             /// 
             /// <b>Example:</b>
             /// <para>21</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public long? TotalCount { get; set; }
 
             /// <summary>
-            /// <para>The number of authentication-failed calls.</para>
+            /// <para>The number of failed calls.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>

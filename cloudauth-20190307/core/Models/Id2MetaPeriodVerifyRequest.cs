@@ -12,8 +12,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The ID card number.</para>
         /// <list type="bullet">
-        /// <item><description>If paramType is set to normal, enter the ID card number in plaintext.</description></item>
-        /// <item><description>If paramType is set to md5, the value is in the following format: first 6 digits of the ID card number (plaintext) + date of birth (ciphertext) + last 4 digits of the ID card number (plaintext).</description></item>
+        /// <item><description>If paramType is set to normal: Enter the plaintext ID card number.</description></item>
+        /// <item><description>If paramType is set to md5:
+        /// Enter the first 6 digits of the ID card number (plaintext) + the date of birth (ciphertext) + the last 4 digits of the ID card number (plaintext).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,8 +27,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The parameter type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>normal: not encrypted.</description></item>
-        /// <item><description>md5: MD5-encrypted.</description></item>
+        /// <item><description>normal: Not encrypted.</description></item>
+        /// <item><description>md5: MD5 encryption.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -40,12 +41,12 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The name.</para>
         /// <list type="bullet">
-        /// <item><description>paramType = normal: enter the name in plaintext.</description></item>
-        /// <item><description>paramType = md5: the first character of the name is MD5-encrypted (32-bit lowercase MD5) + the remaining characters of the name in plaintext.</description></item>
+        /// <item><description>If paramType is set to normal: Enter the plaintext name.</description></item>
+        /// <item><description>If paramType is set to md5: Enter the MD5 hash (32-character lowercase) of the first character of the name + the rest of the name in plaintext.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>张*</para>
+        /// <para>Zhang*</para>
         /// </summary>
         [NameInMap("UserName")]
         [Validation(Required=false)]

@@ -1,3 +1,14 @@
+2026-11-30 Version: 3.14.1
+- Update API DeepfakeDetect: add request parameters FaceAttributeCheck.
+- Update API DeepfakeDetect: add response parameters Body.ResultObject.FaceAttributeInfo.
+- Update API InitFaceVerify: add request parameters EnableAlbumUpload.
+- Update API InitFaceVerify: add request parameters EnableTts.
+- Update API InitFaceVerify: add request parameters RetryCount.
+- Update API InitFaceVerify: add request parameters RetryMode.
+- Update API InitFaceVerify: add request parameters StrictAnswerMatch.
+- Update API InitFaceVerify: add request parameters VoluntaryCustomizedAnswers.
+
+
 2026-09-16 Version: 3.14.0
 - Support API Id3MetaVerifyPRO.
 - Update API CreateAntCloudAuthScene: add request parameters DegradeAppScheme.

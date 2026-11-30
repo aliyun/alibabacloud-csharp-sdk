@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
 {
     public class CredentialVerifyV2ResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate failure.</para>
+        /// <para>The return code. A value of 200 indicates success, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,21 +40,21 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information.</para>
+        /// <para>The returned result information.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
         public CredentialVerifyV2ResponseBodyResultObject ResultObject { get; set; }
         public class CredentialVerifyV2ResponseBodyResultObject : TeaModel {
             /// <summary>
-            /// <para>The additional information in JSON format.</para>
+            /// <para>The other information in JSON format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{</para>
             /// <para>&quot;sameBackgroundDetail&quot;: {</para>
-            /// <para>// 相似背景对于的原始图请求RequestId</para>
+            /// <para>// The request ID of the original image request for the similar background</para>
             /// <para>&quot;originalRequestId&quot;: &quot;130A2C10-B9EE-4D84-88E3-5384FF03****&quot;;</para>
-            /// <para>// 相似背景对于的原始图请求商户ID</para>
+            /// <para>// The merchant ID of the original image request for the similar background</para>
             /// <para>&quot;originalMerchantId&quot;: &quot;xxxxxxxx&quot;</para>
             /// <para>}</para>
             /// <para>}</para>
@@ -66,16 +66,16 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The OCR recognition result.</para>
             /// <remarks>
-            /// <para>Danger: Deprecated.</para>
+            /// <para>Danger: <b>[Deprecated]</b></danger></para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>{
             ///    &quot;certNo&quot;:&quot;20216*********&quot;,
-            ///   &quot;certType&quot;:&quot;小学教师资格&quot;,
-            ///    &quot;gender&quot;:&quot;男&quot;,
-            ///    &quot;subject&quot;:&quot;美术&quot;,
-            ///     &quot;name&quot;:&quot;李**&quot;,
+            ///   &quot;certType&quot;:&quot;Primary school teacher qualification&quot;,
+            ///    &quot;gender&quot;:&quot;Male&quot;,
+            ///    &quot;subject&quot;:&quot;Art&quot;,
+            ///     &quot;name&quot;:&quot;Li**&quot;,
             ///     &quot;ext_info&quot;:&quot;{}&quot;,
             ///     &quot;birthDate&quot;:&quot;1998-07-28&quot;,
             ///     &quot;idNo&quot;:&quot;620************&quot;,
@@ -89,9 +89,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The risk result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: Low risk.</description></item>
-            /// <item><description>1: High risk.</description></item>
-            /// <item><description>2: Suspicious.</description></item>
+            /// <item><description>0: low risk</description></item>
+            /// <item><description>1: high risk</description></item>
+            /// <item><description>2: suspicious</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -109,14 +109,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public Dictionary<string, string> RiskScore { get; set; }
 
             /// <summary>
-            /// <para>The risk tags, separated by commas (,). Valid values:</para>
+            /// <para>The risk tags. Multiple tags are separated by commas (,). Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>PS: image manipulation.</description></item>
-            /// <item><description>SCREEN_PHOTO: screen recapture.</description></item>
-            /// <item><description>SCREENSHOT: screenshot.</description></item>
-            /// <item><description>WATERMARK: watermark.</description></item>
-            /// <item><description>SAME_BACKGROUND: similar background.</description></item>
-            /// <item><description>ORIGINAL_PHOTO: non-original image.</description></item>
+            /// <item><description>PS: The image is edited by using Photoshop.</description></item>
+            /// <item><description>SCREEN_PHOTO: The image is a photo of a screen.</description></item>
+            /// <item><description>SCREENSHOT: The image is a screenshot.</description></item>
+            /// <item><description>WATERMARK: The image contains a watermark.</description></item>
+            /// <item><description>SAME_BACKGROUND: The image has a similar background.</description></item>
+            /// <item><description>ORIGINAL_PHOTO: The image is not an original photo.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The authoritative verification details.</para>
             /// <remarks>
-            /// <para>Danger: Deprecated.</para>
+            /// <para>Danger: <b>[Deprecated]</b></danger></para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             /// <summary>
             /// <para>The authoritative verification result.</para>
             /// <remarks>
-            /// <para>Danger: Deprecated.</para>
+            /// <para>Danger: <b>[Deprecated]</b></danger></para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -155,14 +155,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string VerifyResult { get; set; }
 
             /// <summary>
-            /// <para>This feature is offline. This parameter no longer takes effect.</para>
+            /// <para>This feature has been retired and the parameter no longer takes effect.</para>
             /// </summary>
             [NameInMap("VlResult")]
             [Validation(Required=false)]
             public CredentialVerifyV2ResponseBodyResultObjectVlResult VlResult { get; set; }
             public class CredentialVerifyV2ResponseBodyResultObjectVlResult : TeaModel {
                 /// <summary>
-                /// <para>This feature is offline. This parameter no longer takes effect.</para>
+                /// <para>This feature has been retired and the parameter no longer takes effect.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
                 public bool? Success { get; set; }
 
                 /// <summary>
-                /// <para>This feature is offline. This parameter no longer takes effect.</para>
+                /// <para>This feature has been retired and the parameter no longer takes effect.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">

@@ -22,21 +22,21 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The credential name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>01: personal card and certificate<list type="bullet">
+        /// <item><description>01: Personal cards and certificates<list type="bullet">
         /// <item><description>0101: ID card</description></item>
-        /// <item><description>0102: bank card</description></item>
-        /// <item><description>0104: teacher qualification certificate</description></item>
-        /// <item><description>0107: student ID card</description></item>
+        /// <item><description>0102: Bank card</description></item>
+        /// <item><description>0104: Teacher qualification certificate</description></item>
+        /// <item><description>0107: Student ID card</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>02: business scenario<list type="bullet">
-        /// <item><description>0201: storefront photo</description></item>
-        /// <item><description>0202: counter photo</description></item>
-        /// <item><description>0203: scene photo</description></item>
+        /// <item><description>02: Business scenarios<list type="bullet">
+        /// <item><description>0201: Storefront photo</description></item>
+        /// <item><description>0202: Counter photo</description></item>
+        /// <item><description>0203: Scene photo</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>03: enterprise qualification<list type="bullet">
-        /// <item><description>0301: business license.</description></item>
+        /// <item><description>03: Enterprise qualifications<list type="bullet">
+        /// <item><description>0301: Business license</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -51,9 +51,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The credential type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>01: personal card and certificate</description></item>
-        /// <item><description>02: business scenario</description></item>
-        /// <item><description>03: enterprise qualification.</description></item>
+        /// <item><description>01: Personal cards and certificates.</description></item>
+        /// <item><description>02: Business scenarios.</description></item>
+        /// <item><description>03: Enterprise qualifications.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string IdentifyNum { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded image. Specify either imageUrl or imageContext.</para>
+        /// <para>The Base64-encoded image content. You must specify either imageUrl or imageContext.</para>
         /// 
         /// <b>Example:</b>
         /// <para>base64</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string ImageContext { get; set; }
 
         /// <summary>
-        /// <para>The image URL. Specify either imageUrl or imageContext.</para>
+        /// <para>The image URL. You must specify either imageUrl or imageContext.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://marry.momocdn.com/avatar/3B/B6/3BB6527E-7467-926E-1048-B43614F20CC420230803_L.jpg">http://marry.momocdn.com/avatar/3B/B6/3BB6527E-7467-926E-1048-B43614F20CC420230803_L.jpg</a></para>
@@ -96,8 +96,8 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>Specifies whether to enable authoritative verification. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Disabled.</description></item>
-        /// <item><description><b>1</b>: Enabled.</description></item>
+        /// <item><description><b><b>0</b></b>: No.</description></item>
+        /// <item><description><b>1</b>: Yes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -110,10 +110,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>Specifies whether to enable optical character recognition (OCR). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Disabled.</description></item>
-        /// <item><description><b>1</b>: Enabled.</description></item>
+        /// <item><description><b>0</b>: No.</description></item>
+        /// <item><description><b>1</b>: Yes.</description></item>
         /// </list>
-        /// <para>You can set <b>isOCR</b> to <b>1</b> only when <b>CredType</b> is set to <b>01</b>.</para>
+        /// <para>You can set this parameter to <b>1</b> only when <b>CredType</b> is set to <b>01</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -123,14 +123,14 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         public string IsOCR { get; set; }
 
         /// <summary>
-        /// <para>This parameter is required when PromptModel is set to DEFAULT.</para>
+        /// <para>The merchant details. This parameter is required when PromptModel is set to DEFAULT.</para>
         /// </summary>
         [NameInMap("MerchantDetail")]
         [Validation(Required=false)]
         public List<CredentialVerifyRequestMerchantDetail> MerchantDetail { get; set; }
         public class CredentialVerifyRequestMerchantDetail : TeaModel {
             /// <summary>
-            /// <para>The replacement keyword key.</para>
+            /// <para>The key of the replacement keyword.</para>
             /// 
             /// <b>Example:</b>
             /// <para>keyword</para>
@@ -140,10 +140,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The replacement keyword value.</para>
+            /// <para>The value of the replacement keyword.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>关键字</para>
+            /// <para>Keyword</para>
             /// </summary>
             [NameInMap("Value")]
             [Validation(Required=false)]
@@ -152,10 +152,10 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         }
 
         /// <summary>
-        /// <para>The merchant ID. This parameter is required when <b>CredName</b> is set to <b>02</b>.</para>
+        /// <para>The merchant ID. This parameter is required when <b><b>CredName</b></b> is set to <b>02</b>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无。</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("MerchantId")]
         [Validation(Required=false)]
@@ -164,15 +164,15 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The call mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ANTI_FAKE_CHECK: image anti-forgery detection.</para>
+        /// <item><description><para>ANTI_FAKE_CHECK: Image anti-counterfeiting detection.</para>
         /// </description></item>
-        /// <item><description><para>ANTI_FAKE_VL: image anti-forgery detection and semantic understanding.</para>
+        /// <item><description><para>ANTI_FAKE_VL: Image anti-counterfeiting detection and semantic understanding.</para>
         /// </description></item>
-        /// <item><description><para>IMAGE_VL_COG: image semantic understanding.</para>
+        /// <item><description><para>IMAGE_VL_COG: Image semantic understanding.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: ANTI_FAKE_CHECK.</para>
-        /// <para>ProductCode can be set to ANTI_FAKE_VL or IMAGE_VL_COG only when CredType is set to 02.</para>
+        /// <para>You can set this parameter to ANTI_FAKE_VL or IMAGE_VL_COG only when CredType is set to 02.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ANTI_FAKE_CHECK</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>This parameter is required when PromptModel is set to CUSTOM.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("Prompt")]
         [Validation(Required=false)]
@@ -195,9 +195,9 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <summary>
         /// <para>The method to obtain the prompt for image semantic understanding. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>DEFAULT: system default.</para>
+        /// <item><description><para>DEFAULT: System default.</para>
         /// </description></item>
-        /// <item><description><para>CUSTOM: custom.</para>
+        /// <item><description><para>CUSTOM: Custom.</para>
         /// </description></item>
         /// </list>
         /// <para>Note: This parameter is required when ProductCode is set to ANTI_FAKE_VL or IMAGE_VL_COG.</para>
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.Cloudauth20190307.Models
         /// <para>The name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>张*</para>
+        /// <para>Zhang*</para>
         /// </summary>
         [NameInMap("UserName")]
         [Validation(Required=false)]
