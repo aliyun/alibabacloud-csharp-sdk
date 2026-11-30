@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
 {
     public class CreateEduHomeworkCorrectSubmitRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to correct the image distortion.</para>
+        /// <para>Specifies whether to correct the image distortion. Default value: true. If you set this parameter to false, the image is not corrected, and the result coordinates are still based on dewarpUrl.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         public bool? Dewarp { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded image.</para>
+        /// <para>The Base64-encoded image data, without the data: prefix and MIME declaration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/9j/4AAQSkZJRgABAQAASABIAAD/4QCMRXhpZgAATU0AK...</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         public string ImageBase64 { get; set; }
 
         /// <summary>
-        /// <para>The URL of the image.</para>
+        /// <para>The image URL.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://xxx/xxx.jpg">https://xxx/xxx.jpg</a></para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         public string ImageUrl { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID provided by the caller. A UUID is recommended.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019F593F-D6EE-5F44-819A-6CDA127D1637</para>

@@ -10,41 +10,41 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
 {
     public class CreateEduProblemSolveResponseBody : TeaModel {
         /// <summary>
-        /// <para>The API data identifier.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>change_batch</para>
+        /// <para>QUESTION_UNAVAILABLE</para>
         /// </summary>
         [NameInMap("code")]
         [Validation(Required=false)]
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the response is the final full snapshot. This value is fixed to true in the complete event.</para>
+        /// <para>Specifies whether the response is the final full snapshot. This value is always true in the complete event.</para>
         /// </summary>
         [NameInMap("finished")]
         [Validation(Required=false)]
         public bool? Finished { get; set; }
 
         /// <summary>
-        /// <para>The current list of complete question results.</para>
+        /// <para>The current list of complete problem results.</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
         public List<CreateEduProblemSolveResponseBodyItems> Items { get; set; }
         public class CreateEduProblemSolveResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The complete question resolution content in Markdown format, including the deduction process and the final result.</para>
+            /// <para>The complete problem-solving content in Markdown format, including the deduction process and the final result.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{}</para>
+            /// <para>Complete problem-solving process in Markdown format, including deduction steps and the final result</para>
             /// </summary>
             [NameInMap("content")]
             [Validation(Required=false)]
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The URL of the unique image for the current question. The URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, an empty string is returned.</para>
+            /// <para>The URL of the unique image for the current question. This URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, this value is an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://xxx.jpg">https://xxx.jpg</a></para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
             public string ImageUrl { get; set; }
 
             /// <summary>
-            /// <para>The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case in single-question scenarios, titles such as Question 1 and Question 2 are generated in the order of the questions.</para>
+            /// <para>The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case for single-question scenarios, titles such as Question 1 and Question 2 are generated in sequence.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50a10e43a33e36179e355556d319ebd5</para>
@@ -66,12 +66,12 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
             /// <summary>
             /// <para>The current question status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>processing: The question is being processed.</description></item>
-            /// <item><description>complete: The question processing is complete.</description></item>
+            /// <item><description>processing: Processing.</description></item>
+            /// <item><description>complete: Complete.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>200</para>
+            /// <para>complete</para>
             /// </summary>
             [NameInMap("status")]
             [Validation(Required=false)]
@@ -97,12 +97,12 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
                 /// <summary>
                 /// <para>The thinking status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>processing: The thinking process is in progress.</description></item>
-                /// <item><description>complete: The thinking process is complete.</description></item>
+                /// <item><description>processing: Processing.</description></item>
+                /// <item><description>complete: Complete.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>200</para>
+                /// <para>processing</para>
                 /// </summary>
                 [NameInMap("status")]
                 [Validation(Required=false)]
@@ -113,10 +113,10 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         }
 
         /// <summary>
-        /// <para>The actual message returned by the request.</para>
+        /// <para>The error description. This field is used only for display and troubleshooting purposes.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ok</para>
+        /// <para>The image content is not a question or cannot be recognized</para>
         /// </summary>
         [NameInMap("message")]
         [Validation(Required=false)]
@@ -133,10 +133,10 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The type of the question resolution result. Valid values:</para>
+        /// <para>The type of the problem-solving result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>single: A single question.</description></item>
-        /// <item><description>multiple: Multiple questions.</description></item>
+        /// <item><description>single: Single problem.</description></item>
+        /// <item><description>multiple: Multiple problems.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

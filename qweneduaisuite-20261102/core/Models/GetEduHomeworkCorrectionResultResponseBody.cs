@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
 {
     public class GetEduHomeworkCorrectionResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The API status.</para>
+        /// <para>The result code. A value of SUCCESS indicates normal processing. A specific error code indicates a failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -20,56 +20,73 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business data. This field is usually empty when the task fails.</para>
+        /// <para>The business data. This field is usually empty when the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
-        ///   &quot;request_id&quot;: &quot;req-20261116-0001&quot;,
+        ///   &quot;requestId&quot;: &quot;3f1c9a52-1e2b-4c77-9a30-8f2e1d4b0a11&quot;,
         ///   &quot;code&quot;: &quot;SUCCESS&quot;,
         ///   &quot;message&quot;: &quot;success&quot;,
         ///   &quot;data&quot;: {
-        ///     &quot;task_id&quot;: &quot;task-20261116-abc123&quot;,
-        ///     &quot;status&quot;: &quot;finished&quot;,
-        ///     &quot;course&quot;: &quot;math&quot;,
-        ///     &quot;dewarp_url&quot;: &quot;<a href="https://example.com/dewarp.jpg">https://example.com/dewarp.jpg</a>&quot;,
+        ///     &quot;taskId&quot;: &quot;5a77ddee890c4f3abfe95319628d45f6&quot;,
+        ///     &quot;status&quot;: &quot;running&quot;,
+        ///     &quot;dewarpUrl&quot;: &quot;<a href="https://cdn.example.com/dewarp/0aa71449.jpg?Expires=1789999999&Signature=">https://cdn.example.com/dewarp/0aa71449.jpg?Expires=1789999999&amp;Signature=</a>...&quot;,
         ///     &quot;angle&quot;: 0,
-        ///     &quot;render_url&quot;: &quot;<a href="https://example.com/render.jpg">https://example.com/render.jpg</a>&quot;,
-        ///     &quot;question_results&quot;: [
+        ///     &quot;questionResults&quot;: [
         ///       {
-        ///         &quot;question_id&quot;: &quot;q-001&quot;,
-        ///         &quot;question_type&quot;: &quot;choice&quot;,
-        ///         &quot;question_content&quot;: &quot;1 + 1 = ?&quot;,
-        ///         &quot;question_points&quot;: [
+        ///         &quot;questionId&quot;: &quot;bf880a1500573dc39d7ad16900e6008b&quot;,
+        ///         &quot;questionType&quot;: &quot;Fill-in-the-blank question&quot;,
+        ///         &quot;questionContent&quot;: &quot;Calculate and fill in the blanks: 350+1=( ), 2800+30=( ).&quot;,
+        ///         &quot;finish&quot;: true,
+        ///         &quot;questionPoints&quot;: [
         ///           [
-        ///             {&quot;x&quot;: 100, &quot;y&quot;: 100},
-        ///             {&quot;x&quot;: 200, &quot;y&quot;: 100},
-        ///             {&quot;x&quot;: 200, &quot;y&quot;: 150},
-        ///             {&quot;x&quot;: 100, &quot;y&quot;: 150}
+        ///             { &quot;x&quot;: 65, &quot;y&quot;: 303 },
+        ///             { &quot;x&quot;: 464, &quot;y&quot;: 304 },
+        ///             { &quot;x&quot;: 464, &quot;y&quot;: 440 },
+        ///             { &quot;x&quot;: 64, &quot;y&quot;: 440 }
         ///           ]
         ///         ],
-        ///         &quot;finish&quot;: true,
-        ///         &quot;answer_results&quot;: [
+        ///         &quot;answerResults&quot;: [
         ///           {
-        ///             &quot;check_result&quot;: &quot;correct&quot;,
-        ///             &quot;check_point&quot;: {&quot;x&quot;: 150, &quot;y&quot;: 125},
-        ///             &quot;answer_points&quot;: [
-        ///               {&quot;x&quot;: 120, &quot;y&quot;: 120},
-        ///               {&quot;x&quot;: 180, &quot;y&quot;: 120},
-        ///               {&quot;x&quot;: 180, &quot;y&quot;: 130},
-        ///               {&quot;x&quot;: 120, &quot;y&quot;: 130}
+        ///             &quot;answerPoints&quot;: [
+        ///               { &quot;x&quot;: 300, &quot;y&quot;: 330 },
+        ///               { &quot;x&quot;: 450, &quot;y&quot;: 330 },
+        ///               { &quot;x&quot;: 450, &quot;y&quot;: 400 },
+        ///               { &quot;x&quot;: 300, &quot;y&quot;: 400 }
         ///             ],
-        ///             &quot;user_answer&quot;: &quot;2&quot;,
-        ///             &quot;standard_answer&quot;: &quot;2&quot;
+        ///             &quot;userAnswer&quot;: &quot;351&quot;,
+        ///             &quot;standardAnswer&quot;: &quot;351&quot;,
+        ///             &quot;checkResult&quot;: &quot;true&quot;,
+        ///             &quot;checkPoint&quot;: { &quot;x&quot;: 425, &quot;y&quot;: 350 }
+        ///           },
+        ///           {
+        ///             &quot;answerPoints&quot;: [
+        ///               { &quot;x&quot;: 300, &quot;y&quot;: 330 },
+        ///               { &quot;x&quot;: 450, &quot;y&quot;: 330 },
+        ///               { &quot;x&quot;: 450, &quot;y&quot;: 400 },
+        ///               { &quot;x&quot;: 300, &quot;y&quot;: 400 }
+        ///             ],
+        ///             &quot;userAnswer&quot;: &quot;283&quot;,
+        ///             &quot;standardAnswer&quot;: &quot;2830&quot;,
+        ///             &quot;checkResult&quot;: &quot;false&quot;,
+        ///             &quot;checkPoint&quot;: { &quot;x&quot;: 425, &quot;y&quot;: 390 }
         ///           }
         ///         ],
-        ///         &quot;solution&quot;: &quot;1 + 1 = 2&quot;
+        ///         &quot;solution&quot;: &quot;350+1=351; 2800+30=2830.&quot;
+        ///       },
+        ///       {
+        ///         &quot;questionId&quot;: &quot;9f1cad5bc12b34a69eec437060235b35&quot;,
+        ///         &quot;finish&quot;: false,
+        ///         &quot;questionPoints&quot;: [
+        ///           [
+        ///             { &quot;x&quot;: 66, &quot;y&quot;: 740 },
+        ///             { &quot;x&quot;: 465, &quot;y&quot;: 741 },
+        ///             { &quot;x&quot;: 465, &quot;y&quot;: 870 },
+        ///             { &quot;x&quot;: 65, &quot;y&quot;: 870 }
+        ///           ]
+        ///         ]
         ///       }
-        ///     ],
-        ///     &quot;usage&quot;: {
-        ///       &quot;prompt_tokens&quot;: 1000,
-        ///       &quot;completion_tokens&quot;: 200,
-        ///       &quot;total_tokens&quot;: 1200
-        ///     }
+        ///     ]
         ///   }
         /// }</para>
         /// </summary>
@@ -78,7 +95,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         public GetEduHomeworkCorrectionResultResponseBodyData Data { get; set; }
         public class GetEduHomeworkCorrectionResultResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The rotation angle of the image in the clockwise direction, in degrees.</para>
+            /// <para>The image rotation angle in the clockwise direction, in degrees.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -88,7 +105,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
             public long? Angle { get; set; }
 
             /// <summary>
-            /// <para>The URL of the dewarped image. If dewarp is set to false, the URL of the original image is returned.</para>
+            /// <para>The URL of the corrected image, which serves as the baseline for all result coordinates. If dewarp is set to false, this may be the rotated original image.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://example.com/dewarp.jpg">https://example.com/dewarp.jpg</a></para>
@@ -98,21 +115,24 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
             public string DewarpUrl { get; set; }
 
             /// <summary>
-            /// <para>The array of question recognition and grading results. For more information, see the following table.</para>
+            /// <para>The question recognition and grading results.</para>
             /// </summary>
             [NameInMap("questionResults")]
             [Validation(Required=false)]
             public List<GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults> QuestionResults { get; set; }
             public class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults : TeaModel {
                 /// <summary>
-                /// <para>The array of answering and grading results for the question. For more information, see the following table.</para>
+                /// <para>The answer points and grading results.</para>
                 /// </summary>
                 [NameInMap("answerResults")]
                 [Validation(Required=false)]
                 public List<GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResults> AnswerResults { get; set; }
                 public class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResults : TeaModel {
                     /// <summary>
-                    /// <para>The coordinate group of the user\&quot;s answering area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left, such as <c>[{&quot;x&quot;: ..., &quot;y&quot;: ...}, ...]</c>.</para>
+                    /// <para>The coordinate group of the user answer area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>[{&quot;x&quot;:411,&quot;y&quot;:257},{&quot;x&quot;:572,&quot;y&quot;:257},{&quot;x&quot;:572,&quot;y&quot;:293},{&quot;x&quot;:411,&quot;y&quot;:293}]</para>
                     /// </summary>
                     [NameInMap("answerPoints")]
                     [Validation(Required=false)]
@@ -141,7 +161,10 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
                     }
 
                     /// <summary>
-                    /// <para>The coordinates of the grading mark point, such as <c>{ &quot;x&quot;: ..., &quot;y&quot;: ... }</c>.</para>
+                    /// <para>The coordinates of the grading mark point.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{ &quot;x&quot;: 316, &quot;y&quot;: 267 }</para>
                     /// </summary>
                     [NameInMap("checkPoint")]
                     [Validation(Required=false)]
@@ -170,10 +193,15 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
                     }
 
                     /// <summary>
-                    /// <para>The grading conclusion, such as <c>correct</c>, <c>wrong</c>, or <c>partial</c>.</para>
+                    /// <para>The grading result. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Correct.</description></item>
+                    /// <item><description><b>false</b>: Incorrect.</description></item>
+                    /// <item><description><b>unknown</b>: Unable to determine.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>correct</para>
+                    /// <para>true</para>
                     /// </summary>
                     [NameInMap("checkResult")]
                     [Validation(Required=false)]
@@ -190,7 +218,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
                     public string StandardAnswer { get; set; }
 
                     /// <summary>
-                    /// <para>The student\&quot;s answer.</para>
+                    /// <para>The student answer.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>980</para>
@@ -202,10 +230,10 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
                 }
 
                 /// <summary>
-                /// <para>Indicates whether the task is finished:</para>
+                /// <para>Specifies whether the task is completed. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: The task is finished.</description></item>
-                /// <item><description><b>false</b>: The task is not finished.</description></item>
+                /// <item><description><b>true</b>: The task is completed.</description></item>
+                /// <item><description><b>false</b>: The task is not completed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -216,10 +244,10 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
                 public bool? Finish { get; set; }
 
                 /// <summary>
-                /// <para>The text content of the question.</para>
+                /// <para>The question content text, which can include LaTeX, line breaks, and whitespace.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1 + 1 = ?</para>
+                /// <para>Calculate and fill in the blanks: 350+1=( ), 2800+30=( )</para>
                 /// </summary>
                 [NameInMap("questionContent")]
                 [Validation(Required=false)]
@@ -229,17 +257,17 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
                 /// <para>The question ID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>q-001</para>
+                /// <para>9f1cad5bc12b34a69eec437060235b35</para>
                 /// </summary>
                 [NameInMap("questionId")]
                 [Validation(Required=false)]
                 public string QuestionId { get; set; }
 
                 /// <summary>
-                /// <para>The coordinate group of the question area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left.</para>
+                /// <para>The coordinate group of the question area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para><c>[[{&quot;x&quot;: 120, &quot;y&quot;: 980}, ...]]</c></para>
+                /// <para>[[{&quot;x&quot;:65,&quot;y&quot;:303},{&quot;x&quot;:464,&quot;y&quot;:304},{&quot;x&quot;:464,&quot;y&quot;:440},{&quot;x&quot;:64,&quot;y&quot;:440}]]</para>
                 /// </summary>
                 [NameInMap("questionPoints")]
                 [Validation(Required=false)]
@@ -271,17 +299,17 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
                 /// <para>The question type.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Multiple-choice question, applied subjective question, problem-solving question, calculation question, etc</para>
+                /// <para>Multiple-choice question</para>
                 /// </summary>
                 [NameInMap("questionType")]
                 [Validation(Required=false)]
                 public string QuestionType { get; set; }
 
                 /// <summary>
-                /// <para>The question analysis or solution.</para>
+                /// <para>The question analysis and solution.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Question analysis or solution</para>
+                /// <para>Question analysis and solution</para>
                 /// </summary>
                 [NameInMap("solution")]
                 [Validation(Required=false)]
@@ -290,10 +318,15 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
             }
 
             /// <summary>
-            /// <para>The task status.</para>
+            /// <para>The task status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>running</b>: The task is running.</description></item>
+            /// <item><description><b>success</b>: The task is successful.</description></item>
+            /// <item><description><b>failed</b>: The task failed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>submitted, processing, finished, or failed</para>
+            /// <para>running / success / failed</para>
             /// </summary>
             [NameInMap("status")]
             [Validation(Required=false)]
@@ -309,10 +342,39 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
             [Validation(Required=false)]
             public string TaskId { get; set; }
 
+            /// <summary>
+            /// <para>The token usage, returned after the task is completed.</para>
+            /// </summary>
+            [NameInMap("usage")]
+            [Validation(Required=false)]
+            public GetEduHomeworkCorrectionResultResponseBodyDataUsage Usage { get; set; }
+            public class GetEduHomeworkCorrectionResultResponseBodyDataUsage : TeaModel {
+                /// <summary>
+                /// <para>The number of output tokens.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1024</para>
+                /// </summary>
+                [NameInMap("completionTokens")]
+                [Validation(Required=false)]
+                public int? CompletionTokens { get; set; }
+
+                /// <summary>
+                /// <para>The number of input tokens.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1024</para>
+                /// </summary>
+                [NameInMap("promptTokens")]
+                [Validation(Required=false)]
+                public int? PromptTokens { get; set; }
+
+            }
+
         }
 
         /// <summary>
-        /// <para>The request error message.</para>
+        /// <para>The error message. A value of success indicates a successful request. An error description indicates a failed request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -325,7 +387,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         /// <para>The request ID, which can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>req-20261116-0001</para>
+        /// <para>3f1c9a52-1e2b-4c77-9a30-8f2e1d4b0a11</para>
         /// </summary>
         [NameInMap("requestId")]
         [Validation(Required=false)]

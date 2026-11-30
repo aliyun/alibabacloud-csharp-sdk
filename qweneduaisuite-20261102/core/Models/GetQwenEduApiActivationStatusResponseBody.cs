@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         public GetQwenEduApiActivationStatusResponseBodyData Data { get; set; }
         public class GetQwenEduApiActivationStatusResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The <b>failure code</b>. For more information, see 3.4.</para>
+            /// <para><b>Failure code</b>. See 3.4.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVATION_FAILED</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
             public string FailCode { get; set; }
 
             /// <summary>
-            /// <para>The <b>failure description</b>.</para>
+            /// <para><b>Failure description</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Service activation failed. Try again later</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         }
 
         /// <summary>
-        /// <para>The request error message.</para>
+        /// <para>The error message of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The <b>POP request ID</b>. This field is not returned if signature verification or identity authentication fails.</para>
+        /// <para><b>POP request ID</b>. This parameter is not returned if signature verification or identity authentication fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5C5E3F0A-2B0E-4F7B-9C55-0E1A6A0E2F11</para>

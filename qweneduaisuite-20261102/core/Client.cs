@@ -42,20 +42,20 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates the learning capability for the current Alibaba Cloud account and supports querying the activation status.</para>
+        /// <para>Activates the Qwen Learning AI Suite capability for the current Alibaba Cloud account and supports querying the activation status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation activates the Qwen learning AI suite capability for the current Alibaba Cloud account.</description></item>
-        /// <item><description>You must call this operation first. You can call business API operations such as problem solving and grading only after <c>ACTIVE</c> is returned.</description></item>
+        /// <item><description>This operation activates the Qwen Learning AI Suite capability for the current Alibaba Cloud account.</description></item>
+        /// <item><description>You must call this operation first and wait until <c>ACTIVE</c> is returned before you can call business API operations such as problem solving and grading.</description></item>
         /// </list>
-        /// <h3>Precautions</h3>
+        /// <h3>Important notes</h3>
         /// <list type="bullet">
-        /// <item><description>Both Alibaba Cloud accounts and RAM users can call this operation.</description></item>
-        /// <item><description>When a RAM user calls this operation, ensure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
+        /// <item><description>This operation can be called by Alibaba Cloud accounts and RAM users.</description></item>
+        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
         /// <item><description>This operation is idempotent based on the Alibaba Cloud account ID. Repeated calls do not result in multiple activations.</description></item>
         /// </list>
         /// </description>
@@ -97,20 +97,20 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates the learning capability for the current Alibaba Cloud account and supports querying the activation status.</para>
+        /// <para>Activates the Qwen Learning AI Suite capability for the current Alibaba Cloud account and supports querying the activation status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation activates the Qwen learning AI suite capability for the current Alibaba Cloud account.</description></item>
-        /// <item><description>You must call this operation first. You can call business API operations such as problem solving and grading only after <c>ACTIVE</c> is returned.</description></item>
+        /// <item><description>This operation activates the Qwen Learning AI Suite capability for the current Alibaba Cloud account.</description></item>
+        /// <item><description>You must call this operation first and wait until <c>ACTIVE</c> is returned before you can call business API operations such as problem solving and grading.</description></item>
         /// </list>
-        /// <h3>Precautions</h3>
+        /// <h3>Important notes</h3>
         /// <list type="bullet">
-        /// <item><description>Both Alibaba Cloud accounts and RAM users can call this operation.</description></item>
-        /// <item><description>When a RAM user calls this operation, ensure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
+        /// <item><description>This operation can be called by Alibaba Cloud accounts and RAM users.</description></item>
+        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
         /// <item><description>This operation is idempotent based on the Alibaba Cloud account ID. Repeated calls do not result in multiple activations.</description></item>
         /// </list>
         /// </description>
@@ -152,20 +152,20 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates the learning capability for the current Alibaba Cloud account and supports querying the activation status.</para>
+        /// <para>Activates the Qwen Learning AI Suite capability for the current Alibaba Cloud account and supports querying the activation status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation activates the Qwen learning AI suite capability for the current Alibaba Cloud account.</description></item>
-        /// <item><description>You must call this operation first. You can call business API operations such as problem solving and grading only after <c>ACTIVE</c> is returned.</description></item>
+        /// <item><description>This operation activates the Qwen Learning AI Suite capability for the current Alibaba Cloud account.</description></item>
+        /// <item><description>You must call this operation first and wait until <c>ACTIVE</c> is returned before you can call business API operations such as problem solving and grading.</description></item>
         /// </list>
-        /// <h3>Precautions</h3>
+        /// <h3>Important notes</h3>
         /// <list type="bullet">
-        /// <item><description>Both Alibaba Cloud accounts and RAM users can call this operation.</description></item>
-        /// <item><description>When a RAM user calls this operation, ensure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
+        /// <item><description>This operation can be called by Alibaba Cloud accounts and RAM users.</description></item>
+        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
         /// <item><description>This operation is idempotent based on the Alibaba Cloud account ID. Repeated calls do not result in multiple activations.</description></item>
         /// </list>
         /// </description>
@@ -186,20 +186,20 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates the learning capability for the current Alibaba Cloud account and supports querying the activation status.</para>
+        /// <para>Activates the Qwen Learning AI Suite capability for the current Alibaba Cloud account and supports querying the activation status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation activates the Qwen learning AI suite capability for the current Alibaba Cloud account.</description></item>
-        /// <item><description>You must call this operation first. You can call business API operations such as problem solving and grading only after <c>ACTIVE</c> is returned.</description></item>
+        /// <item><description>This operation activates the Qwen Learning AI Suite capability for the current Alibaba Cloud account.</description></item>
+        /// <item><description>You must call this operation first and wait until <c>ACTIVE</c> is returned before you can call business API operations such as problem solving and grading.</description></item>
         /// </list>
-        /// <h3>Precautions</h3>
+        /// <h3>Important notes</h3>
         /// <list type="bullet">
-        /// <item><description>Both Alibaba Cloud accounts and RAM users can call this operation.</description></item>
-        /// <item><description>When a RAM user calls this operation, ensure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
+        /// <item><description>This operation can be called by Alibaba Cloud accounts and RAM users.</description></item>
+        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
         /// <item><description>This operation is idempotent based on the Alibaba Cloud account ID. Repeated calls do not result in multiple activations.</description></item>
         /// </list>
         /// </description>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a single-page homework image and asynchronously retrieves the grading results.</para>
+        /// <para>Submits a single-page homework image to asynchronously retrieve the grading results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -228,11 +228,11 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation is used to submit a homework image to the server for question segmentation, recognition, and grading.</description></item>
-        /// <item><description>You can submit the image by using <c>imageBase64</c> or <c>imageUrl</c>. <c>imageBase64</c> is preferred.</description></item>
-        /// <item><description>The optional parameter <c>dewarp</c> specifies whether to correct the image distortion. Default value: <c>true</c>.</description></item>
-        /// <item><description>Provide <c>requestId</c> to facilitate troubleshooting and reconciliation.</description></item>
+        /// <item><description>You can submit the image by using imageBase64 or imageUrl. imageBase64 takes precedence.</description></item>
+        /// <item><description>The optional parameter dewarp specifies whether to correct the image distortion. Default value: true.</description></item>
+        /// <item><description>Provide requestId to facilitate troubleshooting and reconciliation.</description></item>
         /// <item><description>Image size limit: The Base64-encoded image cannot exceed 15 MB.</description></item>
-        /// <item><description>All requests and responses are in JSON format.</description></item>
+        /// <item><description>All requests and responses use the JSON format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a single-page homework image and asynchronously retrieves the grading results.</para>
+        /// <para>Submits a single-page homework image to asynchronously retrieve the grading results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -299,11 +299,11 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation is used to submit a homework image to the server for question segmentation, recognition, and grading.</description></item>
-        /// <item><description>You can submit the image by using <c>imageBase64</c> or <c>imageUrl</c>. <c>imageBase64</c> is preferred.</description></item>
-        /// <item><description>The optional parameter <c>dewarp</c> specifies whether to correct the image distortion. Default value: <c>true</c>.</description></item>
-        /// <item><description>Provide <c>requestId</c> to facilitate troubleshooting and reconciliation.</description></item>
+        /// <item><description>You can submit the image by using imageBase64 or imageUrl. imageBase64 takes precedence.</description></item>
+        /// <item><description>The optional parameter dewarp specifies whether to correct the image distortion. Default value: true.</description></item>
+        /// <item><description>Provide requestId to facilitate troubleshooting and reconciliation.</description></item>
         /// <item><description>Image size limit: The Base64-encoded image cannot exceed 15 MB.</description></item>
-        /// <item><description>All requests and responses are in JSON format.</description></item>
+        /// <item><description>All requests and responses use the JSON format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -362,7 +362,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a single-page homework image and asynchronously retrieves the grading results.</para>
+        /// <para>Submits a single-page homework image to asynchronously retrieve the grading results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -370,11 +370,11 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation is used to submit a homework image to the server for question segmentation, recognition, and grading.</description></item>
-        /// <item><description>You can submit the image by using <c>imageBase64</c> or <c>imageUrl</c>. <c>imageBase64</c> is preferred.</description></item>
-        /// <item><description>The optional parameter <c>dewarp</c> specifies whether to correct the image distortion. Default value: <c>true</c>.</description></item>
-        /// <item><description>Provide <c>requestId</c> to facilitate troubleshooting and reconciliation.</description></item>
+        /// <item><description>You can submit the image by using imageBase64 or imageUrl. imageBase64 takes precedence.</description></item>
+        /// <item><description>The optional parameter dewarp specifies whether to correct the image distortion. Default value: true.</description></item>
+        /// <item><description>Provide requestId to facilitate troubleshooting and reconciliation.</description></item>
         /// <item><description>Image size limit: The Base64-encoded image cannot exceed 15 MB.</description></item>
-        /// <item><description>All requests and responses are in JSON format.</description></item>
+        /// <item><description>All requests and responses use the JSON format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -394,7 +394,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a single-page homework image and asynchronously retrieves the grading results.</para>
+        /// <para>Submits a single-page homework image to asynchronously retrieve the grading results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -402,11 +402,11 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation is used to submit a homework image to the server for question segmentation, recognition, and grading.</description></item>
-        /// <item><description>You can submit the image by using <c>imageBase64</c> or <c>imageUrl</c>. <c>imageBase64</c> is preferred.</description></item>
-        /// <item><description>The optional parameter <c>dewarp</c> specifies whether to correct the image distortion. Default value: <c>true</c>.</description></item>
-        /// <item><description>Provide <c>requestId</c> to facilitate troubleshooting and reconciliation.</description></item>
+        /// <item><description>You can submit the image by using imageBase64 or imageUrl. imageBase64 takes precedence.</description></item>
+        /// <item><description>The optional parameter dewarp specifies whether to correct the image distortion. Default value: true.</description></item>
+        /// <item><description>Provide requestId to facilitate troubleshooting and reconciliation.</description></item>
         /// <item><description>Image size limit: The Base64-encoded image cannot exceed 15 MB.</description></item>
-        /// <item><description>All requests and responses are in JSON format.</description></item>
+        /// <item><description>All requests and responses use the JSON format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -426,24 +426,24 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides question resolution services by using image URLs or Base64 encoding.</para>
+        /// <para>Provides problem-solving services by using image URLs or Base64 encoding.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request instructions</h2>
         /// <list type="bullet">
-        /// <item><description>This API retrieves question resolution results by using the URL or Base64 encoding of a question image.</description></item>
+        /// <item><description>This operation retrieves problem-solving results by using the URL or Base64 encoding of a problem image.</description></item>
         /// <item><description>Only a single image is supported per request, and the image format must be JPG, JPEG, or PNG.</description></item>
         /// <item><description>The image must be clear and complete. Avoid tilted, obscured, or irrelevant content.</description></item>
         /// <item><description>Each request can process only one image. Multi-image or plain text requests are not supported.</description></item>
         /// <item><description>The recommended image size is up to 1 MB, with a maximum limit of 10 MB. The width and height of the image must not exceed 8,000 pixels, and the total number of pixels must not exceed 2.6 million.</description></item>
-        /// <item><description>Use the HTTPS protocol to call the API and provide image URLs.</description></item>
+        /// <item><description>You must use HTTPS to call the API operation and provide image URLs.</description></item>
         /// <item><description>The user_id must be an anonymized identifier. Do not pass direct identity information such as names or phone numbers.</description></item>
-        /// <item><description>This API uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.</description></item>
-        /// <item><description>A successful response returns the question resolution process step by step through a series of message events and ends with a complete event. If an error occurs, an error event is returned.</description></item>
+        /// <item><description>This operation uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.</description></item>
+        /// <item><description>A successful response returns the problem-solving process progressively through a series of message events and ends with a complete event. If an error occurs, an error event is sent.</description></item>
         /// <item><description>For retryable errors such as TOO_MANY_ACTIVE_STREAMS, use an exponential backoff strategy to retry the request.</description></item>
-        /// <item><description>Set a reasonable timeout period for the client, which must be at least 3 minutes, and ensure that the proxy layer does not cache SSE responses.</description></item>
+        /// <item><description>The client must set a reasonable timeout period of at least 3 minutes and ensure that the proxy layer does not cache SSE responses.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -494,24 +494,24 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides question resolution services by using image URLs or Base64 encoding.</para>
+        /// <para>Provides problem-solving services by using image URLs or Base64 encoding.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request instructions</h2>
         /// <list type="bullet">
-        /// <item><description>This API retrieves question resolution results by using the URL or Base64 encoding of a question image.</description></item>
+        /// <item><description>This operation retrieves problem-solving results by using the URL or Base64 encoding of a problem image.</description></item>
         /// <item><description>Only a single image is supported per request, and the image format must be JPG, JPEG, or PNG.</description></item>
         /// <item><description>The image must be clear and complete. Avoid tilted, obscured, or irrelevant content.</description></item>
         /// <item><description>Each request can process only one image. Multi-image or plain text requests are not supported.</description></item>
         /// <item><description>The recommended image size is up to 1 MB, with a maximum limit of 10 MB. The width and height of the image must not exceed 8,000 pixels, and the total number of pixels must not exceed 2.6 million.</description></item>
-        /// <item><description>Use the HTTPS protocol to call the API and provide image URLs.</description></item>
+        /// <item><description>You must use HTTPS to call the API operation and provide image URLs.</description></item>
         /// <item><description>The user_id must be an anonymized identifier. Do not pass direct identity information such as names or phone numbers.</description></item>
-        /// <item><description>This API uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.</description></item>
-        /// <item><description>A successful response returns the question resolution process step by step through a series of message events and ends with a complete event. If an error occurs, an error event is returned.</description></item>
+        /// <item><description>This operation uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.</description></item>
+        /// <item><description>A successful response returns the problem-solving process progressively through a series of message events and ends with a complete event. If an error occurs, an error event is sent.</description></item>
         /// <item><description>For retryable errors such as TOO_MANY_ACTIVE_STREAMS, use an exponential backoff strategy to retry the request.</description></item>
-        /// <item><description>Set a reasonable timeout period for the client, which must be at least 3 minutes, and ensure that the proxy layer does not cache SSE responses.</description></item>
+        /// <item><description>The client must set a reasonable timeout period of at least 3 minutes and ensure that the proxy layer does not cache SSE responses.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -562,24 +562,24 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides question resolution services by using image URLs or Base64 encoding.</para>
+        /// <para>Provides problem-solving services by using image URLs or Base64 encoding.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request instructions</h2>
         /// <list type="bullet">
-        /// <item><description>This API retrieves question resolution results by using the URL or Base64 encoding of a question image.</description></item>
+        /// <item><description>This operation retrieves problem-solving results by using the URL or Base64 encoding of a problem image.</description></item>
         /// <item><description>Only a single image is supported per request, and the image format must be JPG, JPEG, or PNG.</description></item>
         /// <item><description>The image must be clear and complete. Avoid tilted, obscured, or irrelevant content.</description></item>
         /// <item><description>Each request can process only one image. Multi-image or plain text requests are not supported.</description></item>
         /// <item><description>The recommended image size is up to 1 MB, with a maximum limit of 10 MB. The width and height of the image must not exceed 8,000 pixels, and the total number of pixels must not exceed 2.6 million.</description></item>
-        /// <item><description>Use the HTTPS protocol to call the API and provide image URLs.</description></item>
+        /// <item><description>You must use HTTPS to call the API operation and provide image URLs.</description></item>
         /// <item><description>The user_id must be an anonymized identifier. Do not pass direct identity information such as names or phone numbers.</description></item>
-        /// <item><description>This API uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.</description></item>
-        /// <item><description>A successful response returns the question resolution process step by step through a series of message events and ends with a complete event. If an error occurs, an error event is returned.</description></item>
+        /// <item><description>This operation uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.</description></item>
+        /// <item><description>A successful response returns the problem-solving process progressively through a series of message events and ends with a complete event. If an error occurs, an error event is sent.</description></item>
         /// <item><description>For retryable errors such as TOO_MANY_ACTIVE_STREAMS, use an exponential backoff strategy to retry the request.</description></item>
-        /// <item><description>Set a reasonable timeout period for the client, which must be at least 3 minutes, and ensure that the proxy layer does not cache SSE responses.</description></item>
+        /// <item><description>The client must set a reasonable timeout period of at least 3 minutes and ensure that the proxy layer does not cache SSE responses.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -599,24 +599,24 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides question resolution services by using image URLs or Base64 encoding.</para>
+        /// <para>Provides problem-solving services by using image URLs or Base64 encoding.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request instructions</h2>
         /// <list type="bullet">
-        /// <item><description>This API retrieves question resolution results by using the URL or Base64 encoding of a question image.</description></item>
+        /// <item><description>This operation retrieves problem-solving results by using the URL or Base64 encoding of a problem image.</description></item>
         /// <item><description>Only a single image is supported per request, and the image format must be JPG, JPEG, or PNG.</description></item>
         /// <item><description>The image must be clear and complete. Avoid tilted, obscured, or irrelevant content.</description></item>
         /// <item><description>Each request can process only one image. Multi-image or plain text requests are not supported.</description></item>
         /// <item><description>The recommended image size is up to 1 MB, with a maximum limit of 10 MB. The width and height of the image must not exceed 8,000 pixels, and the total number of pixels must not exceed 2.6 million.</description></item>
-        /// <item><description>Use the HTTPS protocol to call the API and provide image URLs.</description></item>
+        /// <item><description>You must use HTTPS to call the API operation and provide image URLs.</description></item>
         /// <item><description>The user_id must be an anonymized identifier. Do not pass direct identity information such as names or phone numbers.</description></item>
-        /// <item><description>This API uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.</description></item>
-        /// <item><description>A successful response returns the question resolution process step by step through a series of message events and ends with a complete event. If an error occurs, an error event is returned.</description></item>
+        /// <item><description>This operation uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.</description></item>
+        /// <item><description>A successful response returns the problem-solving process progressively through a series of message events and ends with a complete event. If an error occurs, an error event is sent.</description></item>
         /// <item><description>For retryable errors such as TOO_MANY_ACTIVE_STREAMS, use an exponential backoff strategy to retry the request.</description></item>
-        /// <item><description>Set a reasonable timeout period for the client, which must be at least 3 minutes, and ensure that the proxy layer does not cache SSE responses.</description></item>
+        /// <item><description>The client must set a reasonable timeout period of at least 3 minutes and ensure that the proxy layer does not cache SSE responses.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -643,11 +643,11 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the status and detailed results of single-page homework grading by using the <c>taskId</c> returned when the task is submitted.</description></item>
-        /// <item><description>The caller should poll this operation at an interval of 1 to 2 seconds until the task status changes to <c>finished</c> or <c>failed</c>.</description></item>
-        /// <item><description>When the task status is <c>finished</c>, the response contains complete grading information, including question recognition, grading conclusions, dewarped images, and rendered images.</description></item>
-        /// <item><description>If the task fails (the status is <c>failed</c>), check the <c>message</c> field in the response or the specific fault information in <c>data</c>.</description></item>
-        /// <item><description>All requests and responses are in JSON format.</description></item>
+        /// <item><description>This operation queries the status and detailed results of single-page job grading by using the taskId returned when the node is submitted.</description></item>
+        /// <item><description>The caller must poll this operation at an interval of 1 to 2 seconds until the node status changes to success or failed.</description></item>
+        /// <item><description>When the node status is success, the response contains complete grading information, including question recognition, grading conclusions, corrected images, and rendering.</description></item>
+        /// <item><description>If the node fails and the status is failed, check the message field in the response or the specific fault information in data.</description></item>
+        /// <item><description>All requests and responses use the JSON format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -701,11 +701,11 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the status and detailed results of single-page homework grading by using the <c>taskId</c> returned when the task is submitted.</description></item>
-        /// <item><description>The caller should poll this operation at an interval of 1 to 2 seconds until the task status changes to <c>finished</c> or <c>failed</c>.</description></item>
-        /// <item><description>When the task status is <c>finished</c>, the response contains complete grading information, including question recognition, grading conclusions, dewarped images, and rendered images.</description></item>
-        /// <item><description>If the task fails (the status is <c>failed</c>), check the <c>message</c> field in the response or the specific fault information in <c>data</c>.</description></item>
-        /// <item><description>All requests and responses are in JSON format.</description></item>
+        /// <item><description>This operation queries the status and detailed results of single-page job grading by using the taskId returned when the node is submitted.</description></item>
+        /// <item><description>The caller must poll this operation at an interval of 1 to 2 seconds until the node status changes to success or failed.</description></item>
+        /// <item><description>When the node status is success, the response contains complete grading information, including question recognition, grading conclusions, corrected images, and rendering.</description></item>
+        /// <item><description>If the node fails and the status is failed, check the message field in the response or the specific fault information in data.</description></item>
+        /// <item><description>All requests and responses use the JSON format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -759,11 +759,11 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the status and detailed results of single-page homework grading by using the <c>taskId</c> returned when the task is submitted.</description></item>
-        /// <item><description>The caller should poll this operation at an interval of 1 to 2 seconds until the task status changes to <c>finished</c> or <c>failed</c>.</description></item>
-        /// <item><description>When the task status is <c>finished</c>, the response contains complete grading information, including question recognition, grading conclusions, dewarped images, and rendered images.</description></item>
-        /// <item><description>If the task fails (the status is <c>failed</c>), check the <c>message</c> field in the response or the specific fault information in <c>data</c>.</description></item>
-        /// <item><description>All requests and responses are in JSON format.</description></item>
+        /// <item><description>This operation queries the status and detailed results of single-page job grading by using the taskId returned when the node is submitted.</description></item>
+        /// <item><description>The caller must poll this operation at an interval of 1 to 2 seconds until the node status changes to success or failed.</description></item>
+        /// <item><description>When the node status is success, the response contains complete grading information, including question recognition, grading conclusions, corrected images, and rendering.</description></item>
+        /// <item><description>If the node fails and the status is failed, check the message field in the response or the specific fault information in data.</description></item>
+        /// <item><description>All requests and responses use the JSON format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -790,11 +790,11 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the status and detailed results of single-page homework grading by using the <c>taskId</c> returned when the task is submitted.</description></item>
-        /// <item><description>The caller should poll this operation at an interval of 1 to 2 seconds until the task status changes to <c>finished</c> or <c>failed</c>.</description></item>
-        /// <item><description>When the task status is <c>finished</c>, the response contains complete grading information, including question recognition, grading conclusions, dewarped images, and rendered images.</description></item>
-        /// <item><description>If the task fails (the status is <c>failed</c>), check the <c>message</c> field in the response or the specific fault information in <c>data</c>.</description></item>
-        /// <item><description>All requests and responses are in JSON format.</description></item>
+        /// <item><description>This operation queries the status and detailed results of single-page job grading by using the taskId returned when the node is submitted.</description></item>
+        /// <item><description>The caller must poll this operation at an interval of 1 to 2 seconds until the node status changes to success or failed.</description></item>
+        /// <item><description>When the node status is success, the response contains complete grading information, including question recognition, grading conclusions, corrected images, and rendering.</description></item>
+        /// <item><description>If the node fails and the status is failed, check the message field in the response or the specific fault information in data.</description></item>
+        /// <item><description>All requests and responses use the JSON format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -819,15 +819,15 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
-        /// <para>This operation queries whether a specified Alibaba Cloud account or RAM user has successfully activated the Qwen learning AI suite. Before calling any business API operations, you must use this operation to confirm that the service status is <c>ACTIVE</c>. If the service is not activated, perform the corresponding operations based on the returned status information, such as waiting for a period of time and retrying.</para>
+        /// <h2>Operation description</h2>
+        /// <para>This operation queries whether a specified Alibaba Cloud account or RAM user has successfully activated the Qwen Learning AI suite. Before you call any business API operations, you must use this operation to confirm that the service status is <c>ACTIVE</c>. If the service is not activated, perform the corresponding operations based on the returned status information, such as waiting for a period of time and retrying.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>This operation supports calls from Alibaba Cloud accounts and RAM users.</description></item>
-        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
+        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
         /// <item><description>This operation is idempotent based on the Alibaba Cloud account ID. Repeated calls do not result in multiple activations.</description></item>
-        /// <item><description>If the status is <c>ACTIVATING</c>, retry the query after the time interval recommended by the returned <c>retry_after_seconds</c> field.</description></item>
-        /// <item><description>If a failure occurs (<c>FAILED</c>), refer to the specific error code, take corresponding measures, and then try again.</description></item>
+        /// <item><description>When the status is <c>ACTIVATING</c>, query again after the time interval recommended by the <c>retry_after_seconds</c> field in the response.</description></item>
+        /// <item><description>If the status is <c>FAILED</c>, refer to the specific error codes and take appropriate measures before retrying.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -873,15 +873,15 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
-        /// <para>This operation queries whether a specified Alibaba Cloud account or RAM user has successfully activated the Qwen learning AI suite. Before calling any business API operations, you must use this operation to confirm that the service status is <c>ACTIVE</c>. If the service is not activated, perform the corresponding operations based on the returned status information, such as waiting for a period of time and retrying.</para>
+        /// <h2>Operation description</h2>
+        /// <para>This operation queries whether a specified Alibaba Cloud account or RAM user has successfully activated the Qwen Learning AI suite. Before you call any business API operations, you must use this operation to confirm that the service status is <c>ACTIVE</c>. If the service is not activated, perform the corresponding operations based on the returned status information, such as waiting for a period of time and retrying.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>This operation supports calls from Alibaba Cloud accounts and RAM users.</description></item>
-        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
+        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
         /// <item><description>This operation is idempotent based on the Alibaba Cloud account ID. Repeated calls do not result in multiple activations.</description></item>
-        /// <item><description>If the status is <c>ACTIVATING</c>, retry the query after the time interval recommended by the returned <c>retry_after_seconds</c> field.</description></item>
-        /// <item><description>If a failure occurs (<c>FAILED</c>), refer to the specific error code, take corresponding measures, and then try again.</description></item>
+        /// <item><description>When the status is <c>ACTIVATING</c>, query again after the time interval recommended by the <c>retry_after_seconds</c> field in the response.</description></item>
+        /// <item><description>If the status is <c>FAILED</c>, refer to the specific error codes and take appropriate measures before retrying.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -927,15 +927,15 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
-        /// <para>This operation queries whether a specified Alibaba Cloud account or RAM user has successfully activated the Qwen learning AI suite. Before calling any business API operations, you must use this operation to confirm that the service status is <c>ACTIVE</c>. If the service is not activated, perform the corresponding operations based on the returned status information, such as waiting for a period of time and retrying.</para>
+        /// <h2>Operation description</h2>
+        /// <para>This operation queries whether a specified Alibaba Cloud account or RAM user has successfully activated the Qwen Learning AI suite. Before you call any business API operations, you must use this operation to confirm that the service status is <c>ACTIVE</c>. If the service is not activated, perform the corresponding operations based on the returned status information, such as waiting for a period of time and retrying.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>This operation supports calls from Alibaba Cloud accounts and RAM users.</description></item>
-        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
+        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
         /// <item><description>This operation is idempotent based on the Alibaba Cloud account ID. Repeated calls do not result in multiple activations.</description></item>
-        /// <item><description>If the status is <c>ACTIVATING</c>, retry the query after the time interval recommended by the returned <c>retry_after_seconds</c> field.</description></item>
-        /// <item><description>If a failure occurs (<c>FAILED</c>), refer to the specific error code, take corresponding measures, and then try again.</description></item>
+        /// <item><description>When the status is <c>ACTIVATING</c>, query again after the time interval recommended by the <c>retry_after_seconds</c> field in the response.</description></item>
+        /// <item><description>If the status is <c>FAILED</c>, refer to the specific error codes and take appropriate measures before retrying.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -960,15 +960,15 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
-        /// <para>This operation queries whether a specified Alibaba Cloud account or RAM user has successfully activated the Qwen learning AI suite. Before calling any business API operations, you must use this operation to confirm that the service status is <c>ACTIVE</c>. If the service is not activated, perform the corresponding operations based on the returned status information, such as waiting for a period of time and retrying.</para>
+        /// <h2>Operation description</h2>
+        /// <para>This operation queries whether a specified Alibaba Cloud account or RAM user has successfully activated the Qwen Learning AI suite. Before you call any business API operations, you must use this operation to confirm that the service status is <c>ACTIVE</c>. If the service is not activated, perform the corresponding operations based on the returned status information, such as waiting for a period of time and retrying.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>This operation supports calls from Alibaba Cloud accounts and RAM users.</description></item>
-        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
+        /// <item><description>When a RAM user calls this operation, make sure that the RAM user has the required permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.</description></item>
         /// <item><description>This operation is idempotent based on the Alibaba Cloud account ID. Repeated calls do not result in multiple activations.</description></item>
-        /// <item><description>If the status is <c>ACTIVATING</c>, retry the query after the time interval recommended by the returned <c>retry_after_seconds</c> field.</description></item>
-        /// <item><description>If a failure occurs (<c>FAILED</c>), refer to the specific error code, take corresponding measures, and then try again.</description></item>
+        /// <item><description>When the status is <c>ACTIVATING</c>, query again after the time interval recommended by the <c>retry_after_seconds</c> field in the response.</description></item>
+        /// <item><description>If the status is <c>FAILED</c>, refer to the specific error codes and take appropriate measures before retrying.</description></item>
         /// </list>
         /// </description>
         /// 

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The activation result. This parameter is null when an error occurs.</para>
+        /// <para>The activation result. This parameter is null if an error occurs.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -37,12 +37,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
             public string FailMessage { get; set; }
 
             /// <summary>
-            /// <para>The activation status. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>ACTIVE: Activated.</description></item>
-            /// <item><description>ACTIVATING: Activating.</description></item>
-            /// <item><description>FAILED: Activation failed.</description></item>
-            /// </list>
+            /// <para>The activation status. Valid values: ACTIVE: Activated, ACTIVATING: Activating, FAILED: Activation failed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -64,7 +59,7 @@ namespace AlibabaCloud.SDK.QwenEduAiSuite20261102.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The POP request ID. This parameter is not returned when signature or identity verification fails.</para>
+        /// <para>The POP request ID. This parameter is not returned if signature verification or identity authentication fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5C5E3F0A-2B0E-4F7B-9C55-0E1A6A0E2F11</para>
