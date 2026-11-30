@@ -6829,6 +6829,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["DBName"] = request.DBName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeType))
             {
                 query["NodeType"] = request.NodeType;
@@ -6922,6 +6926,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBName))
             {
                 query["DBName"] = request.DBName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeType))
             {
@@ -9252,6 +9260,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["DBClusterId"] = request.DBClusterId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
                 query["OwnerAccount"] = request.OwnerAccount;
@@ -9328,6 +9340,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -13325,10 +13341,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that the following requirements are met:</para>
+        /// <para>The cluster must meet the following conditions. Otherwise, the creation fails:</para>
         /// <list type="bullet">
         /// <item><description>The cluster is in the Running state.</description></item>
-        /// <item><description>The cluster is unlocked.</description></item>
+        /// <item><description>The lock mode of the cluster is Normal.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13358,6 +13374,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["CharacterSetName"] = request.CharacterSetName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Collate))
             {
                 query["Collate"] = request.Collate;
@@ -13377,6 +13397,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBName))
             {
                 query["DBName"] = request.DBName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -13420,10 +13444,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that the following requirements are met:</para>
+        /// <para>The cluster must meet the following conditions. Otherwise, the creation fails:</para>
         /// <list type="bullet">
         /// <item><description>The cluster is in the Running state.</description></item>
-        /// <item><description>The cluster is unlocked.</description></item>
+        /// <item><description>The lock mode of the cluster is Normal.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13453,6 +13477,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["CharacterSetName"] = request.CharacterSetName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Collate))
             {
                 query["Collate"] = request.Collate;
@@ -13472,6 +13500,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBName))
             {
                 query["DBName"] = request.DBName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -13515,10 +13547,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that the following requirements are met:</para>
+        /// <para>The cluster must meet the following conditions. Otherwise, the creation fails:</para>
         /// <list type="bullet">
         /// <item><description>The cluster is in the Running state.</description></item>
-        /// <item><description>The cluster is unlocked.</description></item>
+        /// <item><description>The lock mode of the cluster is Normal.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13542,10 +13574,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that the following requirements are met:</para>
+        /// <para>The cluster must meet the following conditions. Otherwise, the creation fails:</para>
         /// <list type="bullet">
         /// <item><description>The cluster is in the Running state.</description></item>
-        /// <item><description>The cluster is unlocked.</description></item>
+        /// <item><description>The lock mode of the cluster is Normal.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15184,7 +15216,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a knowledge base synchronization link.</para>
+        /// <para>Creates a synchronization link for a knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15253,6 +15285,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["SheetMcpEndpoint"] = request.SheetMcpEndpoint;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceConfig))
+            {
+                query["SourceConfig"] = request.SourceConfig;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceDeleteSyncEnabled))
             {
                 query["SourceDeleteSyncEnabled"] = request.SourceDeleteSyncEnabled;
@@ -15306,7 +15342,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a knowledge base synchronization link.</para>
+        /// <para>Creates a synchronization link for a knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15375,6 +15411,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["SheetMcpEndpoint"] = request.SheetMcpEndpoint;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceConfig))
+            {
+                query["SourceConfig"] = request.SourceConfig;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceDeleteSyncEnabled))
             {
                 query["SourceDeleteSyncEnabled"] = request.SourceDeleteSyncEnabled;
@@ -15428,7 +15468,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a knowledge base synchronization link.</para>
+        /// <para>Creates a synchronization link for a knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15446,7 +15486,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a knowledge base synchronization link.</para>
+        /// <para>Creates a synchronization link for a knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22797,6 +22837,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["BackupRetentionPolicyOnClusterDeletion"] = request.BackupRetentionPolicyOnClusterDeletion;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudProvider))
             {
                 query["CloudProvider"] = request.CloudProvider;
@@ -22804,6 +22848,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -22863,6 +22911,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["BackupRetentionPolicyOnClusterDeletion"] = request.BackupRetentionPolicyOnClusterDeletion;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudProvider))
             {
                 query["CloudProvider"] = request.CloudProvider;
@@ -22870,6 +22922,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -24007,8 +24063,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The cluster must be in the Running state and unlocked. Otherwise, the specified database cannot be deleted.</description></item>
-        /// <item><description>The delete operation is performed in an asynchronous manner. A long period of time may be required to delete a large database. A success response for this operation only indicates that the request to delete the database is sent. You must query the database to check whether the database is deleted.</description></item>
+        /// <item><description>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</description></item>
+        /// <item><description>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -24027,6 +24083,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -24034,6 +24094,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBName))
             {
                 query["DBName"] = request.DBName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -24079,8 +24143,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The cluster must be in the Running state and unlocked. Otherwise, the specified database cannot be deleted.</description></item>
-        /// <item><description>The delete operation is performed in an asynchronous manner. A long period of time may be required to delete a large database. A success response for this operation only indicates that the request to delete the database is sent. You must query the database to check whether the database is deleted.</description></item>
+        /// <item><description>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</description></item>
+        /// <item><description>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -24099,6 +24163,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -24106,6 +24174,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBName))
             {
                 query["DBName"] = request.DBName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -24151,8 +24223,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The cluster must be in the Running state and unlocked. Otherwise, the specified database cannot be deleted.</description></item>
-        /// <item><description>The delete operation is performed in an asynchronous manner. A long period of time may be required to delete a large database. A success response for this operation only indicates that the request to delete the database is sent. You must query the database to check whether the database is deleted.</description></item>
+        /// <item><description>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</description></item>
+        /// <item><description>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -24179,8 +24251,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The cluster must be in the Running state and unlocked. Otherwise, the specified database cannot be deleted.</description></item>
-        /// <item><description>The delete operation is performed in an asynchronous manner. A long period of time may be required to delete a large database. A success response for this operation only indicates that the request to delete the database is sent. You must query the database to check whether the database is deleted.</description></item>
+        /// <item><description>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</description></item>
+        /// <item><description>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -52344,13 +52416,13 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the synchronization links of a knowledge base.</para>
+        /// <para>Queries the knowledge base synchronization list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>This section describes the complete dependency chain for obtaining the KnowledgeBaseId: you must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId), and the KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Include links to the documentation of each dependent API.</para>
+        /// <para>This Prerequisites section describes the complete dependency chain for obtaining the KnowledgeBaseId. You must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId). The KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Refer to the documentation for each dependent API.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -52408,13 +52480,13 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the synchronization links of a knowledge base.</para>
+        /// <para>Queries the knowledge base synchronization list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>This section describes the complete dependency chain for obtaining the KnowledgeBaseId: you must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId), and the KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Include links to the documentation of each dependent API.</para>
+        /// <para>This Prerequisites section describes the complete dependency chain for obtaining the KnowledgeBaseId. You must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId). The KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Refer to the documentation for each dependent API.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -52472,13 +52544,13 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the synchronization links of a knowledge base.</para>
+        /// <para>Queries the knowledge base synchronization list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>This section describes the complete dependency chain for obtaining the KnowledgeBaseId: you must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId), and the KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Include links to the documentation of each dependent API.</para>
+        /// <para>This Prerequisites section describes the complete dependency chain for obtaining the KnowledgeBaseId. You must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId). The KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Refer to the documentation for each dependent API.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -52496,13 +52568,13 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the synchronization links of a knowledge base.</para>
+        /// <para>Queries the knowledge base synchronization list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>This section describes the complete dependency chain for obtaining the KnowledgeBaseId: you must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId), and the KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Include links to the documentation of each dependent API.</para>
+        /// <para>This Prerequisites section describes the complete dependency chain for obtaining the KnowledgeBaseId. You must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId). The KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Refer to the documentation for each dependent API.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -62864,6 +62936,170 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the Serverless enabling status, current settings, or default upper and lower limits when disabled, and the maximum allowed elastic PCUs of the associated Search cluster.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.</para>
+        /// <list type="bullet">
+        /// <item><description>Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.</description></item>
+        /// <item><description>Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.</description></item>
+        /// <item><description>TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+        /// The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSearchServerlessConfRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSearchServerlessConfResponse
+        /// </returns>
+        public DescribeSearchServerlessConfResponse DescribeSearchServerlessConfWithOptions(DescribeSearchServerlessConfRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSearchServerlessConf",
+                Version = "2017-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSearchServerlessConfResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Serverless enabling status, current settings, or default upper and lower limits when disabled, and the maximum allowed elastic PCUs of the associated Search cluster.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.</para>
+        /// <list type="bullet">
+        /// <item><description>Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.</description></item>
+        /// <item><description>Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.</description></item>
+        /// <item><description>TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+        /// The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSearchServerlessConfRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSearchServerlessConfResponse
+        /// </returns>
+        public async Task<DescribeSearchServerlessConfResponse> DescribeSearchServerlessConfWithOptionsAsync(DescribeSearchServerlessConfRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSearchServerlessConf",
+                Version = "2017-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSearchServerlessConfResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Serverless enabling status, current settings, or default upper and lower limits when disabled, and the maximum allowed elastic PCUs of the associated Search cluster.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.</para>
+        /// <list type="bullet">
+        /// <item><description>Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.</description></item>
+        /// <item><description>Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.</description></item>
+        /// <item><description>TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+        /// The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSearchServerlessConfRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSearchServerlessConfResponse
+        /// </returns>
+        public DescribeSearchServerlessConfResponse DescribeSearchServerlessConf(DescribeSearchServerlessConfRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeSearchServerlessConfWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Serverless enabling status, current settings, or default upper and lower limits when disabled, and the maximum allowed elastic PCUs of the associated Search cluster.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.</para>
+        /// <list type="bullet">
+        /// <item><description>Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.</description></item>
+        /// <item><description>Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.</description></item>
+        /// <item><description>TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+        /// The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSearchServerlessConfRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSearchServerlessConfResponse
+        /// </returns>
+        public async Task<DescribeSearchServerlessConfResponse> DescribeSearchServerlessConfAsync(DescribeSearchServerlessConfRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeSearchServerlessConfWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the list of shared backup sets.</para>
         /// </summary>
         /// 
@@ -66332,6 +66568,154 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Disables the Serverless capability of the associated Search cluster.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
+        /// This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableSearchServerlessRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableSearchServerlessResponse
+        /// </returns>
+        public DisableSearchServerlessResponse DisableSearchServerlessWithOptions(DisableSearchServerlessRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DisableSearchServerless",
+                Version = "2017-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DisableSearchServerlessResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Disables the Serverless capability of the associated Search cluster.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
+        /// This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableSearchServerlessRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableSearchServerlessResponse
+        /// </returns>
+        public async Task<DisableSearchServerlessResponse> DisableSearchServerlessWithOptionsAsync(DisableSearchServerlessRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DisableSearchServerless",
+                Version = "2017-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DisableSearchServerlessResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Disables the Serverless capability of the associated Search cluster.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
+        /// This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableSearchServerlessRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableSearchServerlessResponse
+        /// </returns>
+        public DisableSearchServerlessResponse DisableSearchServerless(DisableSearchServerlessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DisableSearchServerlessWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Disables the Serverless capability of the associated Search cluster.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
+        /// This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableSearchServerlessRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableSearchServerlessResponse
+        /// </returns>
+        public async Task<DisableSearchServerlessResponse> DisableSearchServerlessAsync(DisableSearchServerlessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DisableSearchServerlessWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Enables the dataset management service for a cold storage instance.</para>
         /// </summary>
         /// 
@@ -68024,6 +68408,214 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</para>
+        /// <list type="bullet">
+        /// <item><description>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</description></item>
+        /// <item><description>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</description></item>
+        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+        /// A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableSearchServerlessRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableSearchServerlessResponse
+        /// </returns>
+        public EnableSearchServerlessResponse EnableSearchServerlessWithOptions(EnableSearchServerlessRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScaleMax))
+            {
+                query["ScaleMax"] = request.ScaleMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScaleMin))
+            {
+                query["ScaleMin"] = request.ScaleMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleCpuEnlargeThreshold))
+            {
+                query["ServerlessRuleCpuEnlargeThreshold"] = request.ServerlessRuleCpuEnlargeThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleCpuShrinkThreshold))
+            {
+                query["ServerlessRuleCpuShrinkThreshold"] = request.ServerlessRuleCpuShrinkThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleMode))
+            {
+                query["ServerlessRuleMode"] = request.ServerlessRuleMode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EnableSearchServerless",
+                Version = "2017-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EnableSearchServerlessResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</para>
+        /// <list type="bullet">
+        /// <item><description>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</description></item>
+        /// <item><description>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</description></item>
+        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+        /// A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableSearchServerlessRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableSearchServerlessResponse
+        /// </returns>
+        public async Task<EnableSearchServerlessResponse> EnableSearchServerlessWithOptionsAsync(EnableSearchServerlessRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScaleMax))
+            {
+                query["ScaleMax"] = request.ScaleMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScaleMin))
+            {
+                query["ScaleMin"] = request.ScaleMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleCpuEnlargeThreshold))
+            {
+                query["ServerlessRuleCpuEnlargeThreshold"] = request.ServerlessRuleCpuEnlargeThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleCpuShrinkThreshold))
+            {
+                query["ServerlessRuleCpuShrinkThreshold"] = request.ServerlessRuleCpuShrinkThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleMode))
+            {
+                query["ServerlessRuleMode"] = request.ServerlessRuleMode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EnableSearchServerless",
+                Version = "2017-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EnableSearchServerlessResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</para>
+        /// <list type="bullet">
+        /// <item><description>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</description></item>
+        /// <item><description>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</description></item>
+        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+        /// A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableSearchServerlessRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableSearchServerlessResponse
+        /// </returns>
+        public EnableSearchServerlessResponse EnableSearchServerless(EnableSearchServerlessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return EnableSearchServerlessWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</para>
+        /// <list type="bullet">
+        /// <item><description>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</description></item>
+        /// <item><description>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</description></item>
+        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+        /// A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableSearchServerlessRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableSearchServerlessResponse
+        /// </returns>
+        public async Task<EnableSearchServerlessResponse> EnableSearchServerlessAsync(EnableSearchServerlessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await EnableSearchServerlessWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Evaluates resource availability.</para>
         /// </summary>
         /// 
@@ -69572,23 +70164,18 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants a standard account the permissions to access one or more databases in a specified PolarDB cluster.</para>
+        /// <para>Grants a standard account access to a specified database in a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>An account can be authorized to access one or more databases.</para>
-        /// </description></item>
-        /// <item><description><para>If the specified account already has the access permissions on the specified databases, the operation returns a successful response.</para>
-        /// </description></item>
-        /// <item><description><para>Before you call this operation, make sure that the cluster is in the Running state. Otherwise, the operation fails.</para>
-        /// </description></item>
-        /// <item><description><para>This operation is supported only for PolarDB for MySQL clusters.</para>
-        /// </description></item>
-        /// <item><description><para>By default, a privileged account for a cluster has all the permissions on the databases in the cluster.</para>
-        /// </description></item>
+        /// <item><description>An account can be associated with one or more databases.</description></item>
+        /// <item><description>If the target account already has access permissions to the specified database, the operation directly returns a success response.</description></item>
+        /// <item><description>The cluster must be in the running state. Otherwise, the operation fails.</description></item>
+        /// <item><description>Only PolarDB for MySQL is supported.</description></item>
+        /// <item><description>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -69615,6 +70202,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["AccountPrivilege"] = request.AccountPrivilege;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -69622,6 +70213,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBName))
             {
                 query["DBName"] = request.DBName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -69660,23 +70255,18 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants a standard account the permissions to access one or more databases in a specified PolarDB cluster.</para>
+        /// <para>Grants a standard account access to a specified database in a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>An account can be authorized to access one or more databases.</para>
-        /// </description></item>
-        /// <item><description><para>If the specified account already has the access permissions on the specified databases, the operation returns a successful response.</para>
-        /// </description></item>
-        /// <item><description><para>Before you call this operation, make sure that the cluster is in the Running state. Otherwise, the operation fails.</para>
-        /// </description></item>
-        /// <item><description><para>This operation is supported only for PolarDB for MySQL clusters.</para>
-        /// </description></item>
-        /// <item><description><para>By default, a privileged account for a cluster has all the permissions on the databases in the cluster.</para>
-        /// </description></item>
+        /// <item><description>An account can be associated with one or more databases.</description></item>
+        /// <item><description>If the target account already has access permissions to the specified database, the operation directly returns a success response.</description></item>
+        /// <item><description>The cluster must be in the running state. Otherwise, the operation fails.</description></item>
+        /// <item><description>Only PolarDB for MySQL is supported.</description></item>
+        /// <item><description>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -69703,6 +70293,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["AccountPrivilege"] = request.AccountPrivilege;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -69710,6 +70304,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBName))
             {
                 query["DBName"] = request.DBName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -69748,23 +70346,18 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants a standard account the permissions to access one or more databases in a specified PolarDB cluster.</para>
+        /// <para>Grants a standard account access to a specified database in a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>An account can be authorized to access one or more databases.</para>
-        /// </description></item>
-        /// <item><description><para>If the specified account already has the access permissions on the specified databases, the operation returns a successful response.</para>
-        /// </description></item>
-        /// <item><description><para>Before you call this operation, make sure that the cluster is in the Running state. Otherwise, the operation fails.</para>
-        /// </description></item>
-        /// <item><description><para>This operation is supported only for PolarDB for MySQL clusters.</para>
-        /// </description></item>
-        /// <item><description><para>By default, a privileged account for a cluster has all the permissions on the databases in the cluster.</para>
-        /// </description></item>
+        /// <item><description>An account can be associated with one or more databases.</description></item>
+        /// <item><description>If the target account already has access permissions to the specified database, the operation directly returns a success response.</description></item>
+        /// <item><description>The cluster must be in the running state. Otherwise, the operation fails.</description></item>
+        /// <item><description>Only PolarDB for MySQL is supported.</description></item>
+        /// <item><description>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -69784,23 +70377,18 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants a standard account the permissions to access one or more databases in a specified PolarDB cluster.</para>
+        /// <para>Grants a standard account access to a specified database in a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>An account can be authorized to access one or more databases.</para>
-        /// </description></item>
-        /// <item><description><para>If the specified account already has the access permissions on the specified databases, the operation returns a successful response.</para>
-        /// </description></item>
-        /// <item><description><para>Before you call this operation, make sure that the cluster is in the Running state. Otherwise, the operation fails.</para>
-        /// </description></item>
-        /// <item><description><para>This operation is supported only for PolarDB for MySQL clusters.</para>
-        /// </description></item>
-        /// <item><description><para>By default, a privileged account for a cluster has all the permissions on the databases in the cluster.</para>
-        /// </description></item>
+        /// <item><description>An account can be associated with one or more databases.</description></item>
+        /// <item><description>If the target account already has access permissions to the specified database, the operation directly returns a success response.</description></item>
+        /// <item><description>The cluster must be in the running state. Otherwise, the operation fails.</description></item>
+        /// <item><description>Only PolarDB for MySQL is supported.</description></item>
+        /// <item><description>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -72652,7 +73240,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the password of a database account for a specified PolarDB cluster.</para>
+        /// <para>Modifies the password of a PolarDB database account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -72673,9 +73261,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["AccountName"] = request.AccountName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewAccountPassword))
             {
@@ -72722,7 +73318,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the password of a database account for a specified PolarDB cluster.</para>
+        /// <para>Modifies the password of a PolarDB database account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -72743,9 +73339,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["AccountName"] = request.AccountName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewAccountPassword))
             {
@@ -72792,7 +73396,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the password of a database account for a specified PolarDB cluster.</para>
+        /// <para>Modifies the password of a PolarDB database account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -72810,7 +73414,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the password of a database account for a specified PolarDB cluster.</para>
+        /// <para>Modifies the password of a PolarDB database account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -75042,6 +75646,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["BackupRetentionPolicyOnClusterDeletion"] = request.BackupRetentionPolicyOnClusterDeletion;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -75077,6 +75685,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataLevel2BackupRetentionPeriod))
             {
                 query["DataLevel2BackupRetentionPeriod"] = request.DataLevel2BackupRetentionPeriod;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -75169,6 +75781,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["BackupRetentionPolicyOnClusterDeletion"] = request.BackupRetentionPolicyOnClusterDeletion;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -75204,6 +75820,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataLevel2BackupRetentionPeriod))
             {
                 query["DataLevel2BackupRetentionPeriod"] = request.DataLevel2BackupRetentionPeriod;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -76524,7 +77144,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</para>
+        /// <para>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76541,6 +77161,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterIPArrayAttribute))
             {
                 query["DBClusterIPArrayAttribute"] = request.DBClusterIPArrayAttribute;
@@ -76552,6 +77176,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModifyMode))
             {
@@ -76614,7 +77242,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</para>
+        /// <para>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76631,6 +77259,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterIPArrayAttribute))
             {
                 query["DBClusterIPArrayAttribute"] = request.DBClusterIPArrayAttribute;
@@ -76642,6 +77274,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModifyMode))
             {
@@ -76704,7 +77340,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</para>
+        /// <para>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76722,7 +77358,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</para>
+        /// <para>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76740,7 +77376,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a cluster and applies them to specified nodes.</para>
+        /// <para>Modifies cluster parameters and applies them to specified nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76761,6 +77397,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["ClearBinlog"] = request.ClearBinlog;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -76768,6 +77408,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBNodeIds))
             {
                 query["DBNodeIds"] = request.DBNodeIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FromTimeService))
             {
@@ -76830,7 +77474,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a cluster and applies them to specified nodes.</para>
+        /// <para>Modifies cluster parameters and applies them to specified nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76851,6 +77495,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["ClearBinlog"] = request.ClearBinlog;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -76858,6 +77506,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBNodeIds))
             {
                 query["DBNodeIds"] = request.DBNodeIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FromTimeService))
             {
@@ -76920,7 +77572,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a cluster and applies them to specified nodes.</para>
+        /// <para>Modifies cluster parameters and applies them to specified nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76938,7 +77590,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a cluster and applies them to specified nodes.</para>
+        /// <para>Modifies cluster parameters and applies them to specified nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77616,7 +78268,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the description of a PolarDB cluster.</para>
+        /// <para>Modifies the name of a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77633,6 +78285,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterDescription))
             {
                 query["DBClusterDescription"] = request.DBClusterDescription;
@@ -77640,6 +78296,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -77678,7 +78338,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the description of a PolarDB cluster.</para>
+        /// <para>Modifies the name of a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77695,6 +78355,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterDescription))
             {
                 query["DBClusterDescription"] = request.DBClusterDescription;
@@ -77702,6 +78366,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -77740,7 +78408,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the description of a PolarDB cluster.</para>
+        /// <para>Modifies the name of a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77758,7 +78426,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the description of a PolarDB cluster.</para>
+        /// <para>Modifies the name of a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77944,7 +78612,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the cluster endpoint attributes of a PolarDB cluster, including the read/write mode, whether new nodes are automatically added to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pooling.</para>
+        /// <para>Modifies the attributes of a PolarDB cluster endpoint, including the read/write mode, whether to automatically add new nodes to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pool settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77965,6 +78633,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["AutoAddNewNodes"] = request.AutoAddNewNodes;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -77976,6 +78648,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBEndpointId))
             {
                 query["DBEndpointId"] = request.DBEndpointId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointConfig))
             {
@@ -78038,7 +78714,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the cluster endpoint attributes of a PolarDB cluster, including the read/write mode, whether new nodes are automatically added to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pooling.</para>
+        /// <para>Modifies the attributes of a PolarDB cluster endpoint, including the read/write mode, whether to automatically add new nodes to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pool settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78059,6 +78735,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["AutoAddNewNodes"] = request.AutoAddNewNodes;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -78070,6 +78750,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBEndpointId))
             {
                 query["DBEndpointId"] = request.DBEndpointId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointConfig))
             {
@@ -78132,7 +78816,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the cluster endpoint attributes of a PolarDB cluster, including the read/write mode, whether new nodes are automatically added to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pooling.</para>
+        /// <para>Modifies the attributes of a PolarDB cluster endpoint, including the read/write mode, whether to automatically add new nodes to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pool settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78150,7 +78834,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the cluster endpoint attributes of a PolarDB cluster, including the read/write mode, whether new nodes are automatically added to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pooling.</para>
+        /// <para>Modifies the attributes of a PolarDB cluster endpoint, including the read/write mode, whether to automatically add new nodes to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pool settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -87436,6 +88120,218 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Modifies the upper and lower limits of elastic PCUs, elastic sensitivity, and CPU scale-up and scale-down thresholds for an associated Search cluster, and enables or disables the feature based on the current status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
+        /// Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.</para>
+        /// <list type="bullet">
+        /// <item><description>Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.</description></item>
+        /// <item><description>Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.</description></item>
+        /// <item><description>When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+        /// The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+        /// A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifySearchServerlessConfRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySearchServerlessConfResponse
+        /// </returns>
+        public ModifySearchServerlessConfResponse ModifySearchServerlessConfWithOptions(ModifySearchServerlessConfRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScaleMax))
+            {
+                query["ScaleMax"] = request.ScaleMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScaleMin))
+            {
+                query["ScaleMin"] = request.ScaleMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleCpuEnlargeThreshold))
+            {
+                query["ServerlessRuleCpuEnlargeThreshold"] = request.ServerlessRuleCpuEnlargeThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleCpuShrinkThreshold))
+            {
+                query["ServerlessRuleCpuShrinkThreshold"] = request.ServerlessRuleCpuShrinkThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleMode))
+            {
+                query["ServerlessRuleMode"] = request.ServerlessRuleMode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifySearchServerlessConf",
+                Version = "2017-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifySearchServerlessConfResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the upper and lower limits of elastic PCUs, elastic sensitivity, and CPU scale-up and scale-down thresholds for an associated Search cluster, and enables or disables the feature based on the current status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
+        /// Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.</para>
+        /// <list type="bullet">
+        /// <item><description>Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.</description></item>
+        /// <item><description>Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.</description></item>
+        /// <item><description>When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+        /// The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+        /// A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifySearchServerlessConfRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySearchServerlessConfResponse
+        /// </returns>
+        public async Task<ModifySearchServerlessConfResponse> ModifySearchServerlessConfWithOptionsAsync(ModifySearchServerlessConfRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScaleMax))
+            {
+                query["ScaleMax"] = request.ScaleMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScaleMin))
+            {
+                query["ScaleMin"] = request.ScaleMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleCpuEnlargeThreshold))
+            {
+                query["ServerlessRuleCpuEnlargeThreshold"] = request.ServerlessRuleCpuEnlargeThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleCpuShrinkThreshold))
+            {
+                query["ServerlessRuleCpuShrinkThreshold"] = request.ServerlessRuleCpuShrinkThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessRuleMode))
+            {
+                query["ServerlessRuleMode"] = request.ServerlessRuleMode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifySearchServerlessConf",
+                Version = "2017-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifySearchServerlessConfResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the upper and lower limits of elastic PCUs, elastic sensitivity, and CPU scale-up and scale-down thresholds for an associated Search cluster, and enables or disables the feature based on the current status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
+        /// Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.</para>
+        /// <list type="bullet">
+        /// <item><description>Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.</description></item>
+        /// <item><description>Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.</description></item>
+        /// <item><description>When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+        /// The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+        /// A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifySearchServerlessConfRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySearchServerlessConfResponse
+        /// </returns>
+        public ModifySearchServerlessConfResponse ModifySearchServerlessConf(ModifySearchServerlessConfRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ModifySearchServerlessConfWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the upper and lower limits of elastic PCUs, elastic sensitivity, and CPU scale-up and scale-down thresholds for an associated Search cluster, and enables or disables the feature based on the current status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
+        /// Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.</para>
+        /// <list type="bullet">
+        /// <item><description>Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.</description></item>
+        /// <item><description>Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.</description></item>
+        /// <item><description>When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+        /// The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+        /// A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifySearchServerlessConfRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySearchServerlessConfResponse
+        /// </returns>
+        public async Task<ModifySearchServerlessConfResponse> ModifySearchServerlessConfAsync(ModifySearchServerlessConfRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ModifySearchServerlessConfWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Modifies the IP address whitelist of a specified PolarDB cluster.</para>
         /// </summary>
         /// 
@@ -96329,6 +97225,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["SheetMcpEndpoint"] = request.SheetMcpEndpoint;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceConfig))
+            {
+                query["SourceConfig"] = request.SourceConfig;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceDeleteSyncEnabled))
             {
                 query["SourceDeleteSyncEnabled"] = request.SourceDeleteSyncEnabled;
@@ -96438,6 +97338,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SheetMcpEndpoint))
             {
                 query["SheetMcpEndpoint"] = request.SheetMcpEndpoint;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceConfig))
+            {
+                query["SourceConfig"] = request.SourceConfig;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceDeleteSyncEnabled))
             {

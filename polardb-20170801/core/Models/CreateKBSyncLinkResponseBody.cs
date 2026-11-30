@@ -20,7 +20,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ClientId { get; set; }
 
         /// <summary>
-        /// <para>The creation time. The time follows the ISO 8601 standard and uses the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).</para>
+        /// <para>The creation time.</para>
+        /// <para>The time is in ISO 8601 format and follows the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-14T05:58:42Z</para>
@@ -80,7 +81,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The current configuration. This does not indicate that synchronization is complete. This parameter may not be returned if it is not set.</para>
+        /// <para>Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SELECTED</para>
@@ -90,7 +91,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string SelectionMode { get; set; }
 
         /// <summary>
-        /// <para>The current configuration. This does not indicate that synchronization is complete. This parameter may not be returned if it is not set.</para>
+        /// <para>Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.</para>
         /// </summary>
         [NameInMap("SelectionRules")]
         [Validation(Required=false)]

@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string KnowledgeBaseId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the query results. Default value: 1.</para>
+        /// <para>The page number of the query result. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

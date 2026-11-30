@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public List<DescribeKBSyncLinksResponseBodyItems> Items { get; set; }
         public class DescribeKBSyncLinksResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The client ID.</para>
+            /// <para>The client identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cli_xxxxxxbe8</para>
@@ -30,7 +30,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ClientId { get; set; }
 
             /// <summary>
-            /// <para>The creation time. The time is in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).</para>
+            /// <para>The creation time.</para>
+            /// <para>The time follows the ISO 8601 standard in UTC (format: YYYY-MM-DDTHH:mm:ssZ).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-11T09:55:19Z</para>
@@ -70,7 +71,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string LinkId { get; set; }
 
             /// <summary>
-            /// <para>The name of the link.</para>
+            /// <para>The name of the synchronization link.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testName</para>
@@ -80,7 +81,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string LinkName { get; set; }
 
             /// <summary>
-            /// <para>The address of the source directory for synchronization.</para>
+            /// <para>The address of the synchronization source directory.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://example.feishu.cn/wiki/space/xxxxxx">https://example.feishu.cn/wiki/space/xxxxxx</a></para>
@@ -88,6 +89,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             [NameInMap("SourceDir")]
             [Validation(Required=false)]
             public string SourceDir { get; set; }
+
+            /// <summary>
+            /// <para>The data source type. Valid values: OSS, DINGTALK, FEISHU, SHAREPOINT, and DINGTALK_MINUTES. DINGTALK_MINUTES indicates an independent source for DingTalk AI Minutes.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>DINGTALK_MINUTES</para>
+            /// </summary>
+            [NameInMap("SourceType")]
+            [Validation(Required=false)]
+            public string SourceType { get; set; }
 
             /// <summary>
             /// <para>The synchronization interval. Unit: minutes.</para>
@@ -118,7 +129,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         }
 
         /// <summary>
-        /// <para>The page number of the returned page.</para>
+        /// <para>The current page number of the returned results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -128,7 +139,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page in the returned results.</para>
+        /// <para>The number of entries per page in the current returned results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>

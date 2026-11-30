@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class CreateAccountRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the account. The description must meet the following requirements:</para>
+        /// <para>The description of the account. It must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>Cannot start with <c>http://</c> or <c>https://</c>.</description></item>
-        /// <item><description>Is 2 to 256 characters in length.</description></item>
+        /// <item><description>It cannot start with <c>http://</c> or <c>https://</c>.</description></item>
+        /// <item><description>It must be 2 to 256 characters in length.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,12 +24,12 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AccountDescription { get; set; }
 
         /// <summary>
-        /// <para>The account name. The name must meet the following requirements:</para>
+        /// <para>The account name. It must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>Starts with a lowercase letter and ends with a letter or digit.</description></item>
-        /// <item><description>Contains only lowercase letters, digits, or underscores (_).</description></item>
-        /// <item><description>Is 2 to 16 characters in length.</description></item>
-        /// <item><description>Cannot use certain reserved usernames such as root or admin.</description></item>
+        /// <item><description>It must start with a lowercase letter and end with a letter or a digit.</description></item>
+        /// <item><description>It can contain lowercase letters, digits, and underscores (_).</description></item>
+        /// <item><description>It must be 2 to 16 characters in length.</description></item>
+        /// <item><description>It cannot be a reserved username, such as root or admin.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -41,10 +41,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AccountName { get; set; }
 
         /// <summary>
-        /// <para>The account password. The password must meet the following requirements:</para>
+        /// <para>The account password. It must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>Contains at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</description></item>
-        /// <item><description>Is 8 to 32 characters in length.</description></item>
+        /// <item><description>It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</description></item>
+        /// <item><description>It must be 8 to 32 characters in length.</description></item>
         /// <item><description>Special characters include <c>!@#$%^&amp;*()_+-=</c>.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -59,17 +59,17 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The permissions of the account. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><b>ReadWrite</b>: read and write</description></item>
-        /// <item><description><b>ReadOnly</b>: read-only</description></item>
-        /// <item><description><b>DMLOnly</b>: DML only</description></item>
-        /// <item><description><b>DDLOnly</b>: DDL only</description></item>
-        /// <item><description><b>ReadIndex</b>: read-only and index</description></item>
+        /// <item><description><b>ReadWrite</b>: read and write.</description></item>
+        /// <item><description><b>ReadOnly</b>: read-only.</description></item>
+        /// <item><description><b>DMLOnly</b>: DML-only.</description></item>
+        /// <item><description><b>DDLOnly</b>: DDL-only.</description></item>
+        /// <item><description><b>ReadIndex</b>: read-only and index.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The DBName parameter must be specified for AccountPrivilege to take effect.</description></item>
-        /// <item><description>If you specify multiple database names for the DBName parameter, you must grant the corresponding permissions to each database. Separate multiple permissions with commas (,) and make sure that the total length of the AccountPrivilege string does not exceed 900 characters. For example, to grant read and write permissions on database DB1 and read-only permissions on database DB2, set DBName to <c>DB1,DB2</c> and set AccountPrivilege to <c>ReadWrite,ReadOnly</c>.</description></item>
-        /// <item><description>This parameter is supported only for standard accounts of PolarDB for MySQL clusters.</description></item>
+        /// <item><description>This parameter takes effect only when the <c>DBName</c> parameter is specified.</description></item>
+        /// <item><description>If you specify multiple database names for the <c>DBName</c> parameter, you must grant the corresponding permissions to each database. Separate multiple permissions with commas (,), and ensure that the length of the <c>AccountPrivilege</c> string does not exceed 900 characters. For example, to grant read and write permissions on DB1 and read-only permissions on DB2, set <c>DBName</c> to <c>DB1,DB2</c> and <c>AccountPrivilege</c> to <c>ReadWrite,ReadOnly</c>.</description></item>
+        /// <item><description>This parameter can be configured only for standard accounts in PolarDB for MySQL clusters.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -90,9 +90,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>If this parameter is left empty, a <b>Super</b> account is created by default.</description></item>
-        /// <item><description>If the cluster is a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster, you can create multiple privileged accounts for each cluster. Privileged accounts have more permissions than standard accounts. For more information, see <a href="https://help.aliyun.com/document_detail/68508.html">Create a database account</a>.</description></item>
-        /// <item><description>If the cluster is a PolarDB for MySQL cluster, you can create at most one privileged account for each cluster. Privileged accounts have more permissions than standard accounts. For more information, see <a href="https://help.aliyun.com/document_detail/68508.html">Create a database account</a>.</description></item>
-        /// <item><description>DynamoDB accounts are dedicated accounts created for the DynamoDB compatibility feature of PolarDB for PostgreSQL. For more information, see <a href="https://help.aliyun.com/document_detail/2979941.html">DynamoDB usage instructions</a>.</description></item>
+        /// <item><description>For PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL clusters, you can create multiple privileged accounts per cluster. Privileged accounts have more permissions than standard accounts. For more information, see <a href="https://help.aliyun.com/document_detail/68508.html">Create a database account</a>.</description></item>
+        /// <item><description>For PolarDB for MySQL clusters, you can create only one privileged account per cluster. Privileged accounts have more permissions than standard accounts. For more information, see <a href="https://help.aliyun.com/document_detail/68508.html">Create a database account</a>.</description></item>
+        /// <item><description>A DynamoDB account is a dedicated account created for the DynamoDB compatibility feature of PolarDB for PostgreSQL. For more information, see <a href="https://help.aliyun.com/document_detail/2979941.html">DynamoDB usage notes</a>.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AccountType { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value. Make sure that the value is unique among different requests. The token is case-sensitive and cannot exceed 64 ASCII characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the token on the client side. The token must be unique across different requests and is case-sensitive. It can be up to 64 ASCII characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6000170000591aed949d0f54a343f1a4233c1e7d1c5c******</para>
@@ -125,9 +125,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The name of the database that the account is authorized to access. You can specify multiple database names separated by commas (,).</para>
+        /// <para>The names of the databases that the account is authorized to access. You can specify multiple database names separated by commas (,).</para>
         /// <remarks>
-        /// <para>This parameter is supported only for standard accounts of PolarDB for MySQL clusters.</para>
+        /// <para>This parameter is supported only for standard accounts in PolarDB for MySQL clusters.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -138,9 +138,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBName { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to perform a dry run. true: performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned. false (default): performs the actual operation.</para>
+        /// </summary>
+        [NameInMap("DryRun")]
+        [Validation(Required=false)]
+        public bool? DryRun { get; set; }
+
+        /// <summary>
         /// <para>The node type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Search: required when creating an account for a PolarDB Search node</description></item>
+        /// <item><description>Search: required when creating an account for a PolarDB Search node.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -159,15 +166,15 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to grant permissions on all existing databases and all new databases in the current cluster. Valid values:</para>
+        /// <para>Specifies whether to grant permissions on all existing and future databases in the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0 or empty</b>: does not grant permissions.</para>
+        /// <item><description><para><b>0 or empty</b>: Do not grant permissions.</para>
         /// </description></item>
-        /// <item><description><para><b>1</b>: grants permissions.</para>
+        /// <item><description><para><b>1</b>: Grant permissions.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The AccountPrivilege parameter must be specified for this parameter to take effect.</description></item>
-        /// <item><description>If this parameter is set to <c>1</c>, the permissions specified by AccountPrivilege are granted on all databases.</description></item>
+        /// <item><description>This parameter takes effect only when the <c>AccountPrivilege</c> parameter is specified.</description></item>
+        /// <item><description>If this parameter is set to <c>1</c>, the permissions specified by <c>AccountPrivilege</c> are granted to all databases.</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
