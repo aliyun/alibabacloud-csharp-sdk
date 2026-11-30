@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query only running subtasks. If you set this parameter to true, the system queries all running subtasks of the current tenant across root tasks. In this case, you do not need to specify RootTaskId.</para>
+        /// <para>Specifies whether to query only running subtasks. If set to true, all running subtasks of the current tenant are queried across root tasks. In this case, RootTaskId is not required.</para>
         /// </summary>
         [NameInMap("OnlyRunning")]
         [Validation(Required=false)]

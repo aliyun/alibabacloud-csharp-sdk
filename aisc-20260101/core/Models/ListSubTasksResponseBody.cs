@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
         public List<ListSubTasksResponseBodyData> Data { get; set; }
         public class ListSubTasksResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The display name of the agent. It is parsed from the application information based on the target of the subtask. This field is empty if the application record is missing.</para>
+            /// <para>The display name of the agent. It is parsed from the application information based on the subtask target. This field is empty if the application record is missing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent-01</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
             public string FileHash { get; set; }
 
             /// <summary>
-            /// <para>The millisecond-level timestamp when the subtask finishes execution. This field is empty if the subtask has not finished.</para>
+            /// <para>The timestamp in milliseconds when the subtask finishes. This field is empty if the subtask has not finished.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1764036120000</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
             public long? GmtTaskFinished { get; set; }
 
             /// <summary>
-            /// <para>The millisecond-level timestamp when the subtask starts execution. This field is empty if the subtask has not started.</para>
+            /// <para>The timestamp in milliseconds when the subtask starts. This field is empty if the subtask has not started.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1764036000000</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
             public ListSubTasksResponseBodyDataTaskResultMessage TaskResultMessage { get; set; }
             public class ListSubTasksResponseBodyDataTaskResultMessage : TeaModel {
                 /// <summary>
-                /// <para>The check results of the comprehensive health check task, which provides the status and description for each check item.</para>
+                /// <para>The check result of the full check task, which provides the status and description for each check item.</para>
                 /// </summary>
                 [NameInMap("FullCheckResult")]
                 [Validation(Required=false)]
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                     public ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan AssetScan { get; set; }
                     public class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan : TeaModel {
                         /// <summary>
-                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</para>
+                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>dispatched</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                         public string Status { get; set; }
 
                         /// <summary>
-                        /// <para>The ID of the policy corresponding to the check item. This field is used only by health check items.</para>
+                        /// <para>The policy ID corresponding to the check item. This field is used only by the health check item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1001</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                     public ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck HealthCheck { get; set; }
                     public class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck : TeaModel {
                         /// <summary>
-                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</para>
+                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>strategyId=1001</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                         public string Status { get; set; }
 
                         /// <summary>
-                        /// <para>The ID of the policy corresponding to the check item. This field is used only by health check items.</para>
+                        /// <para>The policy ID corresponding to the check item. This field is used only by the health check item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1001</para>
@@ -189,14 +189,14 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                     }
 
                     /// <summary>
-                    /// <para>The result of the MCP check item. If the detector is not connected, the result defaults to success.</para>
+                    /// <para>The result of the MCP detection check item. If the detector is not integrated, the result defaults to success.</para>
                     /// </summary>
                     [NameInMap("McpCheck")]
                     [Validation(Required=false)]
                     public ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck McpCheck { get; set; }
                     public class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck : TeaModel {
                         /// <summary>
-                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</para>
+                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>mcp check task created, detector not implemented yet</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                         public string Status { get; set; }
 
                         /// <summary>
-                        /// <para>The ID of the policy corresponding to the check item. This field is used only by health check items.</para>
+                        /// <para>The policy ID corresponding to the check item. This field is used only by the health check item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1001</para>
@@ -245,7 +245,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                     public ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck MemoryCheck { get; set; }
                     public class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck : TeaModel {
                         /// <summary>
-                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</para>
+                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>memory check task created, detector not implemented yet</para>
@@ -275,7 +275,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                         public string Status { get; set; }
 
                         /// <summary>
-                        /// <para>The ID of the policy corresponding to the check item. This field is used only by health check items.</para>
+                        /// <para>The policy ID corresponding to the check item. This field is used only by the health check item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1001</para>
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                     public ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck SessionCheck { get; set; }
                     public class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck : TeaModel {
                         /// <summary>
-                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</para>
+                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>session check task created, detector not implemented yet</para>
@@ -324,7 +324,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                         public string Status { get; set; }
 
                         /// <summary>
-                        /// <para>The ID of the policy corresponding to the check item. This field is used only by health check items.</para>
+                        /// <para>The policy ID corresponding to the check item. This field is used only by the health check item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1001</para>
@@ -343,7 +343,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                     public ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck SkillCheck { get; set; }
                     public class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck : TeaModel {
                         /// <summary>
-                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</para>
+                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>dispatched</para>
@@ -373,7 +373,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                         public string Status { get; set; }
 
                         /// <summary>
-                        /// <para>The ID of the policy corresponding to the check item. This field is used only by health check items.</para>
+                        /// <para>The policy ID corresponding to the check item. This field is used only by the health check item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1001</para>
@@ -392,7 +392,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                     public ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan VulScan { get; set; }
                     public class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan : TeaModel {
                         /// <summary>
-                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</para>
+                        /// <para>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>submitted</para>
@@ -422,7 +422,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                         public string Status { get; set; }
 
                         /// <summary>
-                        /// <para>The ID of the policy corresponding to the check item. This field is used only by health check items.</para>
+                        /// <para>The policy ID corresponding to the check item. This field is used only by the health check item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1001</para>
@@ -442,6 +442,26 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                 [Validation(Required=false)]
                 public ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult SkillCheckResult { get; set; }
                 public class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult : TeaModel {
+                    /// <summary>
+                    /// <para>The temporary download URL for the English report of the Skill package.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para><a href="https://skill-">https://skill-</a>****</para>
+                    /// </summary>
+                    [NameInMap("EnReportUrl")]
+                    [Validation(Required=false)]
+                    public string EnReportUrl { get; set; }
+
+                    /// <summary>
+                    /// <para>The English risk name of the Skill package.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>Medium-Risk Skill</para>
+                    /// </summary>
+                    [NameInMap("EnRiskName")]
+                    [Validation(Required=false)]
+                    public string EnRiskName { get; set; }
+
                     /// <summary>
                     /// <para>The file check risk information.</para>
                     /// </summary>
@@ -720,7 +740,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                         public string Path { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the check result. Valid values:</para>
+                        /// <para>The result type of the check. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description><b>0</b>: No risk.</description></item>
                         /// <item><description><b>1</b>: Risk detected.</description></item>
@@ -734,6 +754,26 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
                         public string ResultType { get; set; }
 
                     }
+
+                    /// <summary>
+                    /// <para>The check score of the Skill package.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>95</para>
+                    /// </summary>
+                    [NameInMap("Score")]
+                    [Validation(Required=false)]
+                    public int? Score { get; set; }
+
+                    /// <summary>
+                    /// <para>The temporary download URL for the Chinese report of the Skill package.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para><a href="https://skill-">https://skill-</a>****</para>
+                    /// </summary>
+                    [NameInMap("ZhReportUrl")]
+                    [Validation(Required=false)]
+                    public string ZhReportUrl { get; set; }
 
                 }
 
@@ -759,7 +799,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
         public ListSubTasksResponseBodyPageInfo PageInfo { get; set; }
         public class ListSubTasksResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page.</para>
+            /// <para>The number of entries displayed on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

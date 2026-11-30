@@ -1,3 +1,10 @@
+2026-11-30 Version: 1.3.3
+- Update API ListSubTasks: add response parameters Body.Data.$.TaskResultMessage.SkillCheckResult.EnReportUrl.
+- Update API ListSubTasks: add response parameters Body.Data.$.TaskResultMessage.SkillCheckResult.EnRiskName.
+- Update API ListSubTasks: add response parameters Body.Data.$.TaskResultMessage.SkillCheckResult.Score.
+- Update API ListSubTasks: add response parameters Body.Data.$.TaskResultMessage.SkillCheckResult.ZhReportUrl.
+
+
 2026-11-26 Version: 1.3.2
 - Update API ListSubTasks: add request parameters OnlyRunning.
 - Update API ListSubTasks: add request parameters ResourceDirectoryAccountId.
