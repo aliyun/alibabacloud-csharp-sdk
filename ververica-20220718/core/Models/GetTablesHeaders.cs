@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public Dictionary<string, string> CommonHeaders { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID.</para>
+        /// <para>The workspace ID. You can view the ID by clicking <b>More</b> &gt; <b>Workspace Details</b> for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query the workspaces on which you have edit permissions. The returned WorkspaceId is the workspace ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

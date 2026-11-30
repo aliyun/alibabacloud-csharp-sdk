@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class GetAppliedScheduledPlanResponseBody : TeaModel {
         /// <summary>
-        /// <para>The scheduled plan for the application.</para>
+        /// <para>The data structure that represents the schedule of the application.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ScheduledPlanAppliedInfo Data { get; set; }
 
         /// <summary>
-        /// <para>The error code. This parameter is returned if the request fails. If the request is successful, this parameter is empty.</para>
+        /// <para>The business error code. This parameter is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is returned if the request fails. If the request is successful, this parameter is empty.</para>
+        /// <para>The business error message. This parameter is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 is always returned. Use the success parameter to determine whether the request was successful.</para>
+        /// <para>The business status code, which is always 200. Use the success parameter to determine whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

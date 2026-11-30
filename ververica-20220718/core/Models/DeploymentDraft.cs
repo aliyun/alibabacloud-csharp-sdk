@@ -78,6 +78,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <para>Key-value pairs to apply as labels.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;environment&quot;:&quot;production&quot;}</para>
         /// </summary>
         [NameInMap("labels")]
         [Validation(Required=false)]

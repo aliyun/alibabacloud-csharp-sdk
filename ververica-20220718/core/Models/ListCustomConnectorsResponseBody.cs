@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class ListCustomConnectorsResponseBody : TeaModel {
         /// <summary>
-        /// <para>If the value of success was true, the list of custom connectors in the namespace was returned. If the value of success was false, a null value was returned.</para>
+        /// <para>The list of custom connectors in the project. If success is true, the list of custom connectors in the project is returned. If success is false, this parameter is empty.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was false, an error code was returned.</para>
+        /// <item><description><para>If success is false, a business error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was true, a null value was returned.</para>
+        /// <item><description><para>If success is true, an empty value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -33,9 +33,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was false, an error message was returned.</para>
+        /// <item><description><para>If success is false, a business error message is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was true, a null value was returned.</para>
+        /// <item><description><para>If success is true, an empty value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</para>
+        /// <para>The business status code. The value is uniformly 200. The success parameter indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -9,6 +9,12 @@ using Tea;
 namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class Catalog : TeaModel {
+        /// <summary>
+        /// <para>The catalog extension configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
+        /// </summary>
         [NameInMap("extensionConf")]
         [Validation(Required=false)]
         public Dictionary<string, string> ExtensionConf { get; set; }
@@ -27,6 +33,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         /// <summary>
         /// <para>The catalog configuration parameters.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
         /// </summary>
         [NameInMap("properties")]
         [Validation(Required=false)]

@@ -27,6 +27,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <para>The additional annotations.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;k&quot;:&quot;v&quot;}</para>
         /// </summary>
         [NameInMap("annotations")]
         [Validation(Required=false)]

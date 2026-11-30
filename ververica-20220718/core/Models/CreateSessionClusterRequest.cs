@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class CreateSessionClusterRequest : TeaModel {
         /// <summary>
-        /// <para>The data structure of the session cluster to create.</para>
+        /// <para>The data structure that represents the session cluster to be created.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

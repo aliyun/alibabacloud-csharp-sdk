@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class GetLatestJobStartLogResponseBody : TeaModel {
         /// <summary>
-        /// <para>If the value of success was false, the latest logs of the deployment were returned. If the value of success was true, a null value was returned.</para>
+        /// <para>The latest job run log. This parameter is not empty when success is true, and is empty when success is false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;[main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] - --------------------------------------------------------------------------------\n2024-05-22 11:46:39,871 [main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint&quot;</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.</para>
+        /// <para>The business error code. This parameter is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.</para>
+        /// <para>The business error message. This parameter is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The status code returned. The value was fixed to 200.</para>
+        /// <para>The business status code, which is always 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

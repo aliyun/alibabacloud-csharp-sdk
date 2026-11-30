@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class FlinkApiProxyRequest : TeaModel {
         /// <summary>
-        /// <para>The path of the Flink UI.</para>
+        /// <para>The path of the Flink REST API. For example, you can use /jobs/jobid/config to obtain the configuration information of the job corresponding to the job ID. For more information, see the <a href="https://nightlies.apache.org/flink/flink-docs-release-1.19/zh/docs/ops/rest_api/">Flink community REST API documentation</a>.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("flinkApiPath")]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The resource ID.</para>
+        /// <para>The ID of the resource. If the resource type is jobs, use the job ID. If the resource type is sessionclusters, use the name of the session cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,11 +42,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         /// <summary>
         /// <para>The type of the resource. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>jobs</para>
+        /// <item><description>
+        /// jobs
         /// </description></item>
-        /// <item><description><para>sessionclusters</para>
+        /// <item><description>
+        /// sessionclusters
         /// </description></item>
         /// </list>
+        /// 
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

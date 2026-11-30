@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         /// <list type="bullet">
         /// <item><description><para>If success is false, a business error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>If success is true, an empty value is returned.</para>
+        /// <item><description><para>If success is true, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         /// <list type="bullet">
         /// <item><description><para>If success is false, a business error message is returned.</para>
         /// </description></item>
-        /// <item><description><para>If success is true, an empty value is returned.</para>
+        /// <item><description><para>If success is true, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code, which is always 200. Use the success field to determine whether the request was successful.</para>
+        /// <para>The business status code, which is always 200. The success parameter indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

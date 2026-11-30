@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class DeleteDeploymentTargetResponseBody : TeaModel {
         /// <summary>
-        /// <para>This data structure represents the deleted deployment target.</para>
+        /// <para>The data structure that represents the deleted deployment target.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public DeploymentTarget Data { get; set; }
 
         /// <summary>
-        /// <para>The error code. This parameter is returned when success is false. If success is true, this parameter is empty.</para>
+        /// <para>The error code. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is returned when success is false. If success is true, this parameter is empty.</para>
+        /// <para>The error message. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The status code. The value is always 200. Use the success parameter to determine if the request was successful.</para>
+        /// <para>The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

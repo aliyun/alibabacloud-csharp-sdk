@@ -11,10 +11,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
     public class ListDeploymentsResponseBody : TeaModel {
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>When success is true, returns a list of jobs that meet the query conditions;</para>
-        /// </description></item>
-        /// <item><description><para>When success is false, returns an empty value.</para>
-        /// </description></item>
+        /// <item><description>If success is true, the list of jobs that meet the query conditions is returned.</description></item>
+        /// <item><description>If success is false, a null value is returned.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("data")]
@@ -23,10 +21,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>When success is false, returns a business error code;</para>
-        /// </description></item>
-        /// <item><description><para>When success is true, returns an empty value.</para>
-        /// </description></item>
+        /// <item><description>If success is false, the business error code is returned.</description></item>
+        /// <item><description>If success is true, a null value is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,10 +34,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>When success is false, returns a business error message;</para>
-        /// </description></item>
-        /// <item><description><para>When success is true, returns an empty value.</para>
-        /// </description></item>
+        /// <item><description>If success is false, the business error message is returned.</description></item>
+        /// <item><description>If success is true, a null value is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -52,7 +46,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>Static field with a fixed value of 200.</para>
+        /// <para>Fixed value: 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -62,7 +56,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>Pagination parameter: page index, indicating the requested page number.</para>
+        /// <para>The index of the requested page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -72,7 +66,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>Pagination parameter: the number of elements on the requested page.</para>
+        /// <para>The number of elements on the requested page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -82,7 +76,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</para>
@@ -92,7 +86,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the business request succeeded.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

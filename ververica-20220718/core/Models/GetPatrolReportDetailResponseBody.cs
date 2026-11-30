@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
             public string CompletedAt { get; set; }
 
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                 public GetPatrolReportDetailResponseBodyDataOverviewRiskSummary RiskSummary { get; set; }
                 public class GetPatrolReportDetailResponseBodyDataOverviewRiskSummary : TeaModel {
                     /// <summary>
-                    /// <para>The number of critical-level jobs.</para>
+                    /// <para>The number of jobs at the Critical level.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                     public int? Critical { get; set; }
 
                     /// <summary>
-                    /// <para>The number of info-level jobs.</para>
+                    /// <para>The number of jobs at the Info level.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                     public int? Info { get; set; }
 
                     /// <summary>
-                    /// <para>The number of warning-level jobs.</para>
+                    /// <para>The number of jobs at the Warning level.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -170,7 +170,10 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                 public List<string> DeploymentIds { get; set; }
 
                 /// <summary>
-                /// <para>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is the list of tag values.</para>
+                /// <para>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;environment&quot;:[&quot;production&quot;]}</para>
                 /// </summary>
                 [NameInMap("tags")]
                 [Validation(Required=false)]
@@ -285,7 +288,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
             }
 
             /// <summary>
-            /// <para>The update time.</para>
+            /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -308,7 +311,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         }
 
         /// <summary>
-        /// <para>The business error code. This value is not empty when success is false. This value is empty when success is true.</para>
+        /// <para>The business error code. This value is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -318,7 +321,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The business error message. This value is not empty when success is false. This value is empty when success is true.</para>
+        /// <para>The business error message. This value is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -328,7 +331,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The business status code, which is always 200. Use success to determine whether the business request was successful.</para>
+        /// <para>The business status code, which is always 200. Use the success parameter to determine whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -348,7 +351,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the business request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

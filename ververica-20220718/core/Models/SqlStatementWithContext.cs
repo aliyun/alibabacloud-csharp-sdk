@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public List<string> AdditionalDependencies { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the deployment is a batch deployment.</para>
+        /// <para>Specifies whether the job is a batch job.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -28,14 +28,17 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public bool? BatchMode { get; set; }
 
         /// <summary>
-        /// <para>The Realtime Compute for Apache Flink configuration.</para>
+        /// <para>The Flink configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;execution.checkpointing.interval&quot;:&quot;180s&quot;}</para>
         /// </summary>
         [NameInMap("flinkConfiguration")]
         [Validation(Required=false)]
         public Dictionary<string, object> FlinkConfiguration { get; set; }
 
         /// <summary>
-        /// <para>The code of the deployment.</para>
+        /// <para>The code content.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,24 +46,15 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         ///     name VARCHAR,
         ///     score BIGINT
         /// ) WITH (
-        ///    \&quot;connector\&quot; = \&quot;datagen\&quot;
-        /// );
-        /// CREATE TEMPORARY TABLE print_table (
-        ///    name VARCHAR,
-        ///    score BIGINT
-        /// ) WITH (
-        ///   \&quot;connector\&quot;=\&quot;print\&quot;,
-        ///   \&quot;logger\&quot;=\&quot;true\&quot;
+        ///    &quot;connector&quot; = &quot;datagen&quot;
         /// );</para>
-        /// <para>INSERT INTO print_table
-        /// select * from datagen_source;</para>
         /// </summary>
         [NameInMap("statement")]
         [Validation(Required=false)]
         public string Statement { get; set; }
 
         /// <summary>
-        /// <para>The engine version.</para>
+        /// <para>The DPI engine version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vvr-8.0.6-flink-1.17</para>

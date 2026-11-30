@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         /// <para>The script of the SQL deployment.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>CREATE TEMPORARY TABLE datagen_source(   name VARCHAR ) WITH (   \&quot;connector\&quot; = \&quot;datagen\&quot; ); CREATE TEMPORARY TABLE blackhole_sink(   name  VARCHAR ) with (   \&quot;connector\&quot; = \&quot;blackhole\&quot; ); INSERT INTO blackhole_sink SELECT name from datagen_source;</para>
+        /// <para>CREATE TEMPORARY TABLE datagen_source(   name VARCHAR ) WITH (   &quot;connector&quot; = &quot;datagen&quot; ); CREATE TEMPORARY TABLE blackhole_sink(   name  VARCHAR ) with (   &quot;connector&quot; = &quot;blackhole&quot; ); INSERT INTO blackhole_sink SELECT name from datagen_source;</para>
         /// </summary>
         [NameInMap("sqlScript")]
         [Validation(Required=false)]

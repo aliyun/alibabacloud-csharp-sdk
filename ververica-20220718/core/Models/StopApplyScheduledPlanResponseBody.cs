@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class StopApplyScheduledPlanResponseBody : TeaModel {
         /// <summary>
-        /// <para>The application information for the scheduled plan.</para>
+        /// <para>The data structure that represents the scheduled plan application information.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ScheduledPlanAppliedInfo Data { get; set; }
 
         /// <summary>
-        /// <para>The error code. This parameter is not empty if the request fails. This parameter is empty if the request is successful.</para>
+        /// <para>The business error code. This value is not empty if the success parameter is false, and is empty if the success parameter is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is not empty if the request fails. This parameter is empty if the request is successful.</para>
+        /// <para>The business error message. This value is not empty if the success parameter is false, and is empty if the success parameter is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 is always returned. Use the \<c>success\\</c> parameter to check if the request was successful.</para>
+        /// <para>The business status code, which is always 200. Use the success parameter to determine whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

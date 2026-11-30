@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class Job : TeaModel {
         /// <summary>
-        /// <para>Job instance content template.</para>
+        /// <para>The content template of the job instance.</para>
         /// </summary>
         [NameInMap("artifact")]
         [Validation(Required=false)]
         public Artifact Artifact { get; set; }
 
         /// <summary>
-        /// <para>Batch mode resource settings.</para>
+        /// <para>The resource settings for batch mode.</para>
         /// </summary>
         [NameInMap("batchResourceSetting")]
         [Validation(Required=false)]
         public BatchResourceSetting BatchResourceSetting { get; set; }
 
         /// <summary>
-        /// <para>Creation time.</para>
+        /// <para>The creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1714058507</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>Creator.</para>
+        /// <para>The creator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>27846363877456****</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Creator { get; set; }
 
         /// <summary>
-        /// <para>Creator name.</para>
+        /// <para>The name of the creator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>****@streamcompute.onaliyun.com</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string CreatorName { get; set; }
 
         /// <summary>
-        /// <para>Deployment ID.</para>
+        /// <para>The ID of the deployed job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>354dde66-a3ae-463e-967a-0b4107fd****</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string DeploymentId { get; set; }
 
         /// <summary>
-        /// <para>Deployment name.</para>
+        /// <para>The name of the deployed job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>flinktest</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string DeploymentName { get; set; }
 
         /// <summary>
-        /// <para>Job instance end time.</para>
+        /// <para>The end time of the job instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1660277235</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>Job engine version.</para>
+        /// <para>The DPI engine version of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vvr-4.0.14-flink-1.13</para>
@@ -94,12 +94,10 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string EngineVersion { get; set; }
 
         /// <summary>
-        /// <para>Job instance execution mode.</para>
+        /// <para>The execution mode of the job instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>STREAM: Stream mode.</para>
-        /// </description></item>
-        /// <item><description><para>BATCH: Batch mode.</para>
-        /// </description></item>
+        /// <item><description>STREAMING: streaming mode</description></item>
+        /// <item><description>BATCH: batch mode</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -110,7 +108,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ExecutionMode { get; set; }
 
         /// <summary>
-        /// <para>Full parameter settings for the job instance.</para>
+        /// <para>The full parameter settings of the job instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{execution.checkpointing.unaligned: false}</para>
@@ -120,7 +118,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public Dictionary<string, object> FlinkConf { get; set; }
 
         /// <summary>
-        /// <para>Job instance ID.</para>
+        /// <para>The ID of the job instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>354dde66-a3ae-463e-967a-0b4107fd****</para>
@@ -130,28 +128,28 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>Job variables.</para>
+        /// <para>The job variables.</para>
         /// </summary>
         [NameInMap("localVariables")]
         [Validation(Required=false)]
         public List<LocalVariable> LocalVariables { get; set; }
 
         /// <summary>
-        /// <para>Job instance log configuration.</para>
+        /// <para>The log configuration of the job instance.</para>
         /// </summary>
         [NameInMap("logging")]
         [Validation(Required=false)]
         public Logging Logging { get; set; }
 
         /// <summary>
-        /// <para>Job instance resource information.</para>
+        /// <para>The resource information of the job instance.</para>
         /// </summary>
         [NameInMap("metric")]
         [Validation(Required=false)]
         public JobMetric Metric { get; set; }
 
         /// <summary>
-        /// <para>Modification time.</para>
+        /// <para>The modification time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1714058800</para>
@@ -161,7 +159,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ModifiedAt { get; set; }
 
         /// <summary>
-        /// <para>Modifier.</para>
+        /// <para>The modifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>27846363877456****</para>
@@ -171,7 +169,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Modifier { get; set; }
 
         /// <summary>
-        /// <para>Modifier name.</para>
+        /// <para>The name of the modifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>****@streamcompute.onaliyun.com</para>
@@ -191,24 +189,24 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>Job instance startup policy.</para>
+        /// <para>The startup strategy of the job instance.</para>
         /// </summary>
         [NameInMap("restoreStrategy")]
         [Validation(Required=false)]
         public DeploymentRestoreStrategy RestoreStrategy { get; set; }
 
         /// <summary>
-        /// <para>If the job instance runs on a Session cluster, this shows the Session cluster name; otherwise, it is null.</para>
+        /// <para>The name of the session cluster. If the job instance runs in a session cluster, the value is the name of the session cluster. Otherwise, the value is null.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>preview</para>
+        /// <para>null</para>
         /// </summary>
         [NameInMap("sessionClusterName")]
         [Validation(Required=false)]
         public string SessionClusterName { get; set; }
 
         /// <summary>
-        /// <para>Job instance start time.</para>
+        /// <para>The start time of the job instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1660190835</para>
@@ -218,28 +216,28 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>Job instance status.</para>
+        /// <para>The status of the job instance.</para>
         /// </summary>
         [NameInMap("status")]
         [Validation(Required=false)]
         public JobStatus Status { get; set; }
 
         /// <summary>
-        /// <para>Stream mode resource settings.</para>
+        /// <para>The resource settings for streaming mode.</para>
         /// </summary>
         [NameInMap("streamingResourceSetting")]
         [Validation(Required=false)]
         public StreamingResourceSetting StreamingResourceSetting { get; set; }
 
         /// <summary>
-        /// <para>User job parameter settings.</para>
+        /// <para>The parameter settings of the user job.</para>
         /// </summary>
         [NameInMap("userFlinkConf")]
         [Validation(Required=false)]
         public Dictionary<string, object> UserFlinkConf { get; set; }
 
         /// <summary>
-        /// <para>Workspace.</para>
+        /// <para>The workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>edcef******b4f</para>

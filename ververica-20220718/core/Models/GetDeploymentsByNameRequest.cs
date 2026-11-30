@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class GetDeploymentsByNameRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to exclude job summary information, such as jobName and status, from the response. Set this to true to return only the JobId and improve performance.</para>
+        /// <para>Specifies whether to ignore the job summary information, such as jobName and status, in the response and return only the JobId to improve performance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public bool? IgnoreJobSummary { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to exclude resource configuration information, such as parallelism and the number of CUs, to reduce the response size.</para>
+        /// <para>Specifies whether to ignore the resource configuration information, such as parallelism and the number of CUs, to reduce the response data size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class ScheduledPlanExecutedStatus : TeaModel {
         /// <summary>
+        /// <para>The restart type.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>HOT_UPDATE</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RestartType { get; set; }
 
         /// <summary>
+        /// <para>The current status.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>UPGRADED</para>
         /// </summary>

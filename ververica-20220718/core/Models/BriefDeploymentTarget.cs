@@ -20,10 +20,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The name of the queue used for the deployment.</para>
+        /// <para>The name.</para>
+        /// <list type="bullet">
+        /// <item><description>perjob type: Use the deployment target name, which can be obtained by calling the ListDeploymentTargets operation.</description></item>
+        /// <item><description>session type: Use the session cluster name.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>vvp-workload</para>
+        /// <para>default-queue</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]

@@ -19,6 +19,12 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         [Validation(Required=false)]
         public string Expression { get; set; }
 
+        /// <summary>
+        /// <para>The logical data type of the column.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>VARCHAR(20)</para>
+        /// </summary>
         [NameInMap("logicalType")]
         [Validation(Required=false)]
         public string LogicalType { get; set; }
@@ -42,7 +48,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the column can have a null value.</para>
+        /// <para>Indicates whether the column is nullable.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -52,7 +58,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public bool? Nullable { get; set; }
 
         /// <summary>
-        /// <para>The data type of the column.</para>
+        /// <para>The field type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string</para>

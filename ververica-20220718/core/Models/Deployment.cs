@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class Deployment : TeaModel {
         /// <summary>
-        /// <para>The data structure required to start the deployed job.</para>
+        /// <para>The data structure that is required for a user to start a deployed job.</para>
         /// </summary>
         [NameInMap("artifact")]
         [Validation(Required=false)]
         public Artifact Artifact { get; set; }
 
         /// <summary>
-        /// <para>Resource settings for a batch job.</para>
+        /// <para>The batch job resource settings.</para>
         /// </summary>
         [NameInMap("batchResourceSetting")]
         [Validation(Required=false)]
         public BatchResourceSetting BatchResourceSetting { get; set; }
 
         /// <summary>
-        /// <para>Creation time.</para>
+        /// <para>The creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1714058507</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>Creator.</para>
+        /// <para>The creator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>27846363877456****</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Creator { get; set; }
 
         /// <summary>
-        /// <para>Name of the creator.</para>
+        /// <para>The name of the creator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>****@streamcompute.onaliyun.com</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string CreatorName { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the deployed job has been modified after it was started.</para>
+        /// <para>The flag that indicates whether the deployed job has been modified after it was started.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public bool? DeploymentHasChanged { get; set; }
 
         /// <summary>
-        /// <para>Deployed job ID.</para>
+        /// <para>The ID of the deployed job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-0000-0000-0000012312****</para>
@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string DeploymentId { get; set; }
 
         /// <summary>
-        /// <para>Deployment target.</para>
+        /// <para>The deployment target.</para>
         /// </summary>
         [NameInMap("deploymentTarget")]
         [Validation(Required=false)]
         public BriefDeploymentTarget DeploymentTarget { get; set; }
 
         /// <summary>
-        /// <para>Description.</para>
+        /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>this is a deployment description</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Engine version.</para>
+        /// <para>The DPI engine version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vvr-6.0.0-flink-1.15</para>
@@ -101,12 +101,10 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string EngineVersion { get; set; }
 
         /// <summary>
-        /// <para>Execution mode.</para>
+        /// <para>The execution mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>STREAMING: stream mode.</para>
-        /// </description></item>
-        /// <item><description><para>BATCH: batch mode.</para>
-        /// </description></item>
+        /// <item><description>STREAMING: streaming mode</description></item>
+        /// <item><description>BATCH: batch mode</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -117,7 +115,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ExecutionMode { get; set; }
 
         /// <summary>
-        /// <para>Flink configuration.</para>
+        /// <para>The Flink configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;taskmanager.numberOfTaskSlots&quot;:&quot;1&quot;}</para>
@@ -127,35 +125,38 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public Dictionary<string, object> FlinkConf { get; set; }
 
         /// <summary>
-        /// <para>A summary of information about the job instances under the deployed job.</para>
+        /// <para>The summary of job instance information for the deployed job.</para>
         /// </summary>
         [NameInMap("jobSummary")]
         [Validation(Required=false)]
         public JobSummary JobSummary { get; set; }
 
         /// <summary>
-        /// <para>Job labels.</para>
+        /// <para>The job labels.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;environment&quot;:&quot;production&quot;}</para>
         /// </summary>
         [NameInMap("labels")]
         [Validation(Required=false)]
         public Dictionary<string, object> Labels { get; set; }
 
         /// <summary>
-        /// <para>Job variables.</para>
+        /// <para>The job variables.</para>
         /// </summary>
         [NameInMap("localVariables")]
         [Validation(Required=false)]
         public List<LocalVariable> LocalVariables { get; set; }
 
         /// <summary>
-        /// <para>Log configuration.</para>
+        /// <para>The log configuration.</para>
         /// </summary>
         [NameInMap("logging")]
         [Validation(Required=false)]
         public Logging Logging { get; set; }
 
         /// <summary>
-        /// <para>Modification time.</para>
+        /// <para>The modification time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1714058843</para>
@@ -165,7 +166,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ModifiedAt { get; set; }
 
         /// <summary>
-        /// <para>Modifier.</para>
+        /// <para>The modifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>27846363877456****</para>
@@ -175,7 +176,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Modifier { get; set; }
 
         /// <summary>
-        /// <para>Name of the modifier.</para>
+        /// <para>The name of the modifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>****@streamcompute.onaliyun.com</para>
@@ -185,7 +186,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ModifierName { get; set; }
 
         /// <summary>
-        /// <para>Deployed job name.</para>
+        /// <para>The name of the deployed job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>deploymentName</para>
@@ -195,7 +196,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The name of the namespace.</para>
+        /// <para>The name of the project space.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default-namespace</para>
@@ -205,7 +206,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>Associated job draft ID.</para>
+        /// <para>The ID of the associated job draft.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-0000-0000-000000000003</para>
@@ -215,14 +216,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ReferencedDeploymentDraftId { get; set; }
 
         /// <summary>
-        /// <para>Resource settings for a stream job.</para>
+        /// <para>The streaming job resource settings.</para>
         /// </summary>
         [NameInMap("streamingResourceSetting")]
         [Validation(Required=false)]
         public StreamingResourceSetting StreamingResourceSetting { get; set; }
 
         /// <summary>
-        /// <para>Workspace.</para>
+        /// <para>The workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>edcef******b4f</para>

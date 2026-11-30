@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class ListPatrolReportsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The paginated data of inspection reports.</para>
+        /// <para>The paged data of inspection reports.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                 public string CompletedAt { get; set; }
 
                 /// <summary>
-                /// <para>The creation time.</para>
+                /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
                 /// 
                 /// <b>Example:</b>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                 public int? InspectedJobs { get; set; }
 
                 /// <summary>
-                /// <para>The namespace.</para>
+                /// <para>The project name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>default-namespace</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                 public string Namespace { get; set; }
 
                 /// <summary>
-                /// <para>The number of jobs with delay and backpressure.</para>
+                /// <para>The number of jobs with latency and backpressure.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                 public string ReportId { get; set; }
 
                 /// <summary>
-                /// <para>The number of jobs with a Critical risk level.</para>
+                /// <para>The number of jobs with a critical risk level.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                 public int? RiskCriticalCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of jobs with an Info risk level.</para>
+                /// <para>The number of jobs with an info risk level.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                 public int? RiskInfoCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of jobs with a Warning risk level.</para>
+                /// <para>The number of jobs with a warning risk level.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -160,7 +160,10 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                     public List<string> DeploymentIds { get; set; }
 
                     /// <summary>
-                    /// <para>The tag mapping. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</para>
+                    /// <para>The tag mappings. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;environment&quot;:[&quot;production&quot;]}</para>
                     /// </summary>
                     [NameInMap("tags")]
                     [Validation(Required=false)]
@@ -220,7 +223,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
                 public string TriggerType { get; set; }
 
                 /// <summary>
-                /// <para>The update time.</para>
+                /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
                 /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
                 /// 
                 /// <b>Example:</b>
@@ -253,7 +256,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
             public int? Page { get; set; }
 
             /// <summary>
-            /// <para>The number of records per page.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -263,7 +266,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
             public int? Size { get; set; }
 
             /// <summary>
-            /// <para>The total number of records.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -275,7 +278,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         }
 
         /// <summary>
-        /// <para>The business error code. This value is not empty when success is false. This value is empty when success is true.</para>
+        /// <para>The business error code. This field is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -285,7 +288,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The business error message. This value is not empty when success is false. This value is empty when success is true.</para>
+        /// <para>The business error message. This field is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -295,7 +298,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The business status code, which is always 200. Use the success field to determine whether the business request was successful.</para>
+        /// <para>The business status code, which is always 200. Use the success field to determine whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -315,7 +318,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the business request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

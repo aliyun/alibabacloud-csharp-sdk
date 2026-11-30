@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class HotUpdateJobFailureInfo : TeaModel {
         /// <summary>
-        /// <para>The error level.</para>
+        /// <para>The error severity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LOW</para>

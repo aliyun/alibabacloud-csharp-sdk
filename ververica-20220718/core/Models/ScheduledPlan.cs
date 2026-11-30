@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class ScheduledPlan : TeaModel {
         /// <summary>
+        /// <para>The creation time.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1723197248</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string CreatedAt { get; set; }
 
         /// <summary>
+        /// <para>The creator.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>27846363877456****</para>
         /// </summary>
@@ -26,6 +30,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Creator { get; set; }
 
         /// <summary>
+        /// <para>The creator name.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>****@streamcompute.onaliyun.com</para>
         /// </summary>
@@ -34,6 +40,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string CreatorName { get; set; }
 
         /// <summary>
+        /// <para>The job instance ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-0000-0000-000000000001</para>
         /// </summary>
@@ -42,6 +50,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string DeploymentId { get; set; }
 
         /// <summary>
+        /// <para>The modification time.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1723197248</para>
         /// </summary>
@@ -50,6 +60,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ModifiedAt { get; set; }
 
         /// <summary>
+        /// <para>The modifier.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>27846363877456****</para>
         /// </summary>
@@ -58,6 +70,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Modifier { get; set; }
 
         /// <summary>
+        /// <para>The modifier name.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>****@streamcompute.onaliyun.com</para>
         /// </summary>
@@ -66,6 +80,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ModifierName { get; set; }
 
         /// <summary>
+        /// <para>The scheduled plan name.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>test-scheduled-plan</para>
         /// </summary>
@@ -74,6 +90,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Name { get; set; }
 
         /// <summary>
+        /// <para>The namespace ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>default-namespace</para>
         /// </summary>
@@ -82,6 +100,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Namespace { get; set; }
 
         /// <summary>
+        /// <para>The scheduled plan source.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>USER_DEFINED</para>
         /// </summary>
@@ -89,11 +109,16 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         [Validation(Required=false)]
         public string Origin { get; set; }
 
+        /// <summary>
+        /// <para>The periodic scheduling policies.</para>
+        /// </summary>
         [NameInMap("periodicSchedulingPolicies")]
         [Validation(Required=false)]
         public List<PeriodicSchedulingPolicy> PeriodicSchedulingPolicies { get; set; }
 
         /// <summary>
+        /// <para>The scheduled plan ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>f3b4ec1e-85dc-4b1d-9726-1d7f4c37****</para>
         /// </summary>
@@ -102,6 +127,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ScheduledPlanId { get; set; }
 
         /// <summary>
+        /// <para>The scheduled plan status.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>FINISHED</para>
         /// </summary>
@@ -110,6 +137,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Status { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the scheduled plan is updated by a user.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>
@@ -118,6 +147,8 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public bool? UpdatedByUser { get; set; }
 
         /// <summary>
+        /// <para>The workspace ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>edcef******b4f</para>
         /// </summary>

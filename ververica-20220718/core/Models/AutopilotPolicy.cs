@@ -28,6 +28,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
             /// <summary>
             /// <para>The advanced rule parameters. An empty map indicates that internal default parameters are used. You can override specific internal parameters by using key-value pairs. The entire map is replaced.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;memory-utilization-based.memory-usage.target-utilization&quot;:&quot;0.6&quot;}</para>
             /// </summary>
             [NameInMap("parameters")]
             [Validation(Required=false)]

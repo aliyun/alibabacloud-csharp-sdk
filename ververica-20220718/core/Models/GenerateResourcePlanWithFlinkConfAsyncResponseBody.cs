@@ -11,9 +11,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
     public class GenerateResourcePlanWithFlinkConfAsyncResponseBody : TeaModel {
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was true, the asynchronous generation result was returned.</para>
+        /// <item><description><para>If success is true, the asynchronous operation result information is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was false, a null value was returned.</para>
+        /// <item><description><para>If success is false, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// </summary>
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public GenerateResourcePlanWithFlinkConfAsyncResponseBodyData Data { get; set; }
         public class GenerateResourcePlanWithFlinkConfAsyncResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the ticket for you to query the asynchronous generation result.</para>
+            /// <para>The ticket ID used to query the asynchronous operation result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>b3dcdb25-bf36-457d-92ba-a36077e8****</para>
@@ -35,9 +35,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was false, an error code was returned.</para>
+        /// <item><description><para>If success is false, the business error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was true, a null value was returned.</para>
+        /// <item><description><para>If success is true, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -50,9 +50,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was false, an error message was returned.</para>
+        /// <item><description><para>If success is false, the business error message is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was true, a null value was returned.</para>
+        /// <item><description><para>If success is true, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The value was fixed to 200.</para>
+        /// <para>The fixed value 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

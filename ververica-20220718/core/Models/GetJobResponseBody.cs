@@ -9,15 +9,21 @@ using Tea;
 namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class GetJobResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The access denial details. This parameter is returned only when the user does not have the permissions to perform the operation.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>&quot;&quot;</para>
+        /// </summary>
         [NameInMap("accessDeniedDetail")]
         [Validation(Required=false)]
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>The job instance information if <c>success</c> is <c>true</c>.</para>
+        /// <item><description><para>If success is true, the queried instance information is returned.</para>
         /// </description></item>
-        /// <item><description><para>An empty object if <c>success</c> is <c>false</c>.</para>
+        /// <item><description><para>If success is false, an empty value is returned.</para>
         /// </description></item>
         /// </list>
         /// </summary>
@@ -27,9 +33,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>An error code if <c>success</c> is <c>false</c>.</para>
+        /// <item><description><para>If success is false, a business error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>An empty string if <c>success</c> is <c>true</c>.</para>
+        /// <item><description><para>If success is true, an empty value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -42,9 +48,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>An error message if <c>success</c> is <c>false</c>.</para>
+        /// <item><description><para>If success is false, a business error message is returned.</para>
         /// </description></item>
-        /// <item><description><para>An empty string if <c>success</c> is <c>true</c>.</para>
+        /// <item><description><para>If success is true, an empty value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -56,7 +62,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>A fixed value of 200.</para>
+        /// <para>Fixed value: 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -76,7 +82,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

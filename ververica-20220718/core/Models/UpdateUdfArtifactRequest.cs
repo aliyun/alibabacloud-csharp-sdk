@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class UpdateUdfArtifactRequest : TeaModel {
         /// <summary>
-        /// <para>The details of the JAR file of the UDF.</para>
+        /// <para>The details of the custom function file.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

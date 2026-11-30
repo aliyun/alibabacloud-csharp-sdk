@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class TriggerPatrolResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response data of the triggered inspection.</para>
+        /// <para>The response data for the triggered inspection.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public TriggerPatrolResponseBodyData Data { get; set; }
         public class TriggerPatrolResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The generated report ID.</para>
+            /// <para>The ID of the generated report.</para>
             /// 
             /// <b>Example:</b>
             /// <para>inspection-cf8f8843-64e4-4b45-9500-06790107130f</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         }
 
         /// <summary>
-        /// <para>When success is false, this value is not empty and indicates the business error code. When success is true, this value is empty.</para>
+        /// <para>The business error code. This parameter is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>When success is false, this value is not empty and indicates the business error message. When success is true, this value is empty.</para>
+        /// <para>The business error message. This parameter is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The business status code, which is uniformly 200. Use success to determine whether the business request is successful.</para>
+        /// <para>The business status code. The value is uniformly 200. The success parameter indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

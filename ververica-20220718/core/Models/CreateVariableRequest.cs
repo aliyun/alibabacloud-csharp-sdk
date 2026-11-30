@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class CreateVariableRequest : TeaModel {
         /// <summary>
-        /// <para>The parameter that is used to create the variable.</para>
+        /// <para>The data content for creating a variable.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

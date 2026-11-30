@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class BatchResourceSetting : TeaModel {
         /// <summary>
-        /// <para>The resource parameters in basic mode.</para>
+        /// <para>The basic mode resource settings.</para>
         /// </summary>
         [NameInMap("basicResourceSetting")]
         [Validation(Required=false)]

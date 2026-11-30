@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class ValidateSqlStatementResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data, which represents the details of SQL validation results.</para>
+        /// <para>The details of the SQL validation result.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public SqlStatementValidationResult Data { get; set; }
 
         /// <summary>
-        /// <para>If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.</para>
+        /// <para>The business error code. This parameter is not empty when success is false and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.</para>
+        /// <para>The business error message. This parameter is not empty when success is false and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The status code returned. The value was fixed to 200.</para>
+        /// <para>The business status code, which is always 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

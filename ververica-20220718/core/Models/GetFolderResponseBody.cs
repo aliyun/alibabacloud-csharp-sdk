@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class GetFolderResponseBody : TeaModel {
         /// <summary>
-        /// <para>The folder information data structure.</para>
+        /// <para>The data structure of the folder information.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>When success is false, a business error code is returned.</para>
+        /// <item><description><para>When success is false, the business error code is returned.</para>
         /// </description></item>
         /// <item><description><para>When success is true, an empty value is returned.</para>
         /// </description></item>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>When success is false, a business error message is returned.</para>
+        /// <item><description><para>When success is false, the business error message is returned.</para>
         /// </description></item>
         /// <item><description><para>When success is true, an empty value is returned.</para>
         /// </description></item>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The business status code. If this value is not empty and is not 200, the business request failed.</para>
+        /// <para>The business status code, which is uniformly 200. The success parameter indicates whether the business request is successful. If this parameter is not empty and its value is not 200, the business processing failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the business request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

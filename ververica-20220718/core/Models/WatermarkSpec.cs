@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class WatermarkSpec : TeaModel {
         /// <summary>
-        /// <para>The column of the event time attribute.</para>
+        /// <para>The column for the event time property.</para>
         /// 
         /// <b>Example:</b>
         /// <para>time</para>
@@ -23,12 +23,18 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         /// <para>The watermark expression.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>INTERVAL \&quot;5\&quot; SECOND</para>
+        /// <para>INTERVAL &quot;5&quot; SECOND</para>
         /// </summary>
         [NameInMap("watermarkExpression")]
         [Validation(Required=false)]
         public string WatermarkExpression { get; set; }
 
+        /// <summary>
+        /// <para>The watermark type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>PERIODIC</para>
+        /// </summary>
         [NameInMap("watermarkType")]
         [Validation(Required=false)]
         public string WatermarkType { get; set; }

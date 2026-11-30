@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class ListDeploymentsRequest : TeaModel {
         /// <summary>
-        /// <para>Creator UID.</para>
+        /// <para>The UID of the creator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>183899668*******</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Creator { get; set; }
 
         /// <summary>
-        /// <para>Deployment execution mode.</para>
+        /// <para>The execution mode of the deployment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>STREAMING</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ExecutionMode { get; set; }
 
         /// <summary>
-        /// <para>Label name.</para>
+        /// <para>The label name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>key</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string LabelKey { get; set; }
 
         /// <summary>
-        /// <para>Tag values. Multiple values are separated by semicolons.</para>
+        /// <para>The label values. Separate multiple values with semicolons.</para>
         /// 
         /// <b>Example:</b>
         /// <para>value1,value2</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string LabelValueArray { get; set; }
 
         /// <summary>
-        /// <para>Modifier UID.</para>
+        /// <para>The UID of the modifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>183899668*******</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Modifier { get; set; }
 
         /// <summary>
-        /// <para>Deployment name.</para>
+        /// <para>The deployment name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vvp_ds_0522</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Pagination parameter. Page index indicating the requested page number. Minimum value is 1. Default value is 1.</para>
+        /// <para>The index of the requested page. Minimum value: 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>Pagination parameter. Number of elements on the requested page. Maximum value is 100, minimum value is 1, and default value is 10.</para>
+        /// <para>The number of elements on the requested page. Maximum value: 100. Minimum value: 1. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Sorting method. Supports returning data in descending order by creation time or updated time.</para>
+        /// <para>The sorting method. Data can be returned in descending order of creation time or modification time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gmt_create</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string SortName { get; set; }
 
         /// <summary>
-        /// <para>The status of the latest job for the deployment.</para>
+        /// <para>The latest job status of the deployment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>

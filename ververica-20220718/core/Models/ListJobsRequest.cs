@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string DeploymentId { get; set; }
 
         /// <summary>
-        /// <para>The page number to return. Minimum value: 1. Default value: 1.</para>
+        /// <para>The page number. Minimum value: 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Maximum value: 100. Minimum value: 1. Default value: 10.</para>
+        /// <para>The number of entries per page. Valid values: 1 to 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The field to sort the results by.</para>
+        /// <para>The sorting rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gmt_create</para>
@@ -50,6 +50,12 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         [Validation(Required=false)]
         public string SortName { get; set; }
 
+        /// <summary>
+        /// <para>The sort order. Valid values: asc (ascending) and desc (descending).</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>desc</para>
+        /// </summary>
         [NameInMap("sortOrder")]
         [Validation(Required=false)]
         public string SortOrder { get; set; }

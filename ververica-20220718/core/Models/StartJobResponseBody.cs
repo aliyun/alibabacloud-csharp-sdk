@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class StartJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed information about the access denial.</para>
+        /// <para>The details of the access denial. This is returned only when the user does not have the required permissions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>&quot;&quot;</para>
         /// </summary>
         [NameInMap("accessDeniedDetail")]
         [Validation(Required=false)]
@@ -18,9 +21,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>When \<c>success\\</c> is \<c>true\\</c>, the created instance information is returned.</para>
+        /// <item><description><para>If success is true, the created instance information is returned.</para>
         /// </description></item>
-        /// <item><description><para>Returns an empty value if \<c>success\\</c> is false.</para>
+        /// <item><description><para>If success is false, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// </summary>
@@ -30,9 +33,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If success is false, the call returns a business error code.If success is true, the call returns business data. The following table describes the data format.If success is true, the call returns business data. The following table describes the data format.</para>
+        /// <item><description><para>If success is false, the business error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>When success is true, an empty value is returned.</para>
+        /// <item><description><para>If success is true, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -45,9 +48,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If success is false, a business error message is returned.</para>
+        /// <item><description><para>If success is false, the business error message is returned.</para>
         /// </description></item>
-        /// <item><description><para>When \<c>success\\</c> is true, an empty value is returned.</para>
+        /// <item><description><para>If success is true, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -59,7 +62,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>Fixed value: 200.</para>
+        /// <para>The fixed value 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -69,7 +72,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</para>
@@ -79,7 +82,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the service request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

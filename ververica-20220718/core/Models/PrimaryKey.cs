@@ -29,13 +29,20 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ConstraintName { get; set; }
 
         /// <summary>
+        /// <para>CONSTRAINT_TYPE_INVALID;
+        /// CONSTRAINT_TYPE_PRIMARY_KEY;
+        /// CONSTRAINT_TYPE_UNIQUE;</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>CONSTRAINT_TYPE_PRIMARY_KEY</para>
         /// </summary>
         [NameInMap("constraintType")]
         [Validation(Required=false)]
         public string ConstraintType { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether the primary key constraint is enforced by the system.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("enforced")]

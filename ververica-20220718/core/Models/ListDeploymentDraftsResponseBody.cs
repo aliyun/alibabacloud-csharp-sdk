@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class ListDeploymentDraftsResponseBody : TeaModel {
         /// <summary>
-        /// <para>A list of job drafts that match the query. This parameter is returned if the request is successful. If the request fails, this parameter is empty.</para>
+        /// <para>The list of job drafts that meet the query conditions. If success is false, this value is empty.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If the request fails, the error code is returned.</para>
+        /// <item><description><para>If success is false, the business error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the request is successful, this parameter is empty.</para>
+        /// <item><description><para>If success is true, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -33,9 +33,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If the request fails, the error message is returned.</para>
+        /// <item><description><para>If success is false, the business error message is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the request is successful, this parameter is empty.</para>
+        /// <item><description><para>If success is true, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. If this parameter is not empty and its value is not 200, the request failed.</para>
+        /// <para>The business status code. If the value is not empty and is not 200, the business processing failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The page number of the returned page.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>The number of entries on the returned page.</para>
+        /// <para>The number of elements on the requested page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries that match the query.</para>
+        /// <para>The total number of elements that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>69</para>

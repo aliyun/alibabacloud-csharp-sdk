@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class JobStartParameters : TeaModel {
         /// <summary>
-        /// <para>Job ID</para>
+        /// <para>The job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>737d0921-c5ac-47fc-9ba9-07a1e0b4****</para>
@@ -20,21 +20,24 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string DeploymentId { get; set; }
 
         /// <summary>
-        /// <para>Job instance ID</para>
+        /// <para>The job instance ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>00000000-0000-0000-0000-000000005043</para>
         /// </summary>
         [NameInMap("jobId")]
         [Validation(Required=false)]
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>Job variables</para>
+        /// <para>The job variables.</para>
         /// </summary>
         [NameInMap("localVariables")]
         [Validation(Required=false)]
         public List<LocalVariable> LocalVariables { get; set; }
 
         /// <summary>
-        /// <para>Resource queue for job execution</para>
+        /// <para>The resource queue for job execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default-queue</para>
@@ -44,7 +47,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ResourceQueueName { get; set; }
 
         /// <summary>
-        /// <para>Job start offset settings</para>
+        /// <para>The job startup position settings.</para>
         /// </summary>
         [NameInMap("restoreStrategy")]
         [Validation(Required=false)]

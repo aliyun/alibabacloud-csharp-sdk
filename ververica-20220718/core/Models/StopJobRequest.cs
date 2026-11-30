@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class StopJobRequest : TeaModel {
         /// <summary>
-        /// <para>The parameters to stop the job instance.</para>
+        /// <para>The parameters for stopping a job instance.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

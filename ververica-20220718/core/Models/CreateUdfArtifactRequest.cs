@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class CreateUdfArtifactRequest : TeaModel {
         /// <summary>
-        /// <para>The resource file of the UDF.</para>
+        /// <para>The custom function resource file.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

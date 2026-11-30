@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class GetValidateDeploymentDraftResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result object of the in-depth check for the job draft.</para>
+        /// <para>The execution result object of the deep check for the stream draft.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public AsyncDraftValidateResult Data { get; set; }
 
         /// <summary>
-        /// <para>If success is false, this parameter is not empty and indicates the business error code. If success is true, this parameter is empty.</para>
+        /// <para>The business error code. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>If success is false, this parameter is not empty and indicates the business error message. If success is true, this parameter is empty.</para>
+        /// <para>The business error message. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The business status code. This is always 200. The success parameter indicates whether the business request was successful.</para>
+        /// <para>The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the business request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

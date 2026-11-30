@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class UpdateMemberRequest : TeaModel {
         /// <summary>
-        /// <para>The permission information about the member.</para>
+        /// <para>The details of the member authorization information.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

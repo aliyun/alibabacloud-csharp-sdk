@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class UpdateSessionClusterResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data structure of the updated session cluster.</para>
+        /// <para>The data structure representing the session cluster to be updated.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public SessionCluster Data { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the request fails. This parameter is empty if the request is successful.</para>
+        /// <para>The business error code. This parameter is not empty when success is set to false, and is empty when success is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request fails. This parameter is empty if the request is successful.</para>
+        /// <para>The business error message. This parameter is not empty when success is set to false, and is empty when success is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. The value is always 200. Use the \<c>success\\</c> parameter to determine if the request was successful.</para>
+        /// <para>The business status code, which is always 200. The success field indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

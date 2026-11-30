@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class DeleteSessionClusterResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data structure of the deleted session cluster.</para>
+        /// <para>The data structure that represents the deleted session cluster.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public SessionCluster Data { get; set; }
 
         /// <summary>
-        /// <para>This parameter is not empty and indicates the error code if \<c>success\\</c> is \<c>false\\</c>. This parameter is empty if \<c>success\\</c> is \<c>true\\</c>.</para>
+        /// <para>The business error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>This parameter is not empty and indicates the error message if \<c>success\\</c> is \<c>false\\</c>. This parameter is empty if \<c>success\\</c> is \<c>true\\</c>.</para>
+        /// <para>The business error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 is returned. The \<c>success\\</c> parameter indicates whether the request was successful.</para>
+        /// <para>The business status code. The value is fixed to 200. Use the success parameter to check whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

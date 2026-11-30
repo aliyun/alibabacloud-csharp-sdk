@@ -13,18 +13,24 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         /// <para>The comment.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>测试订单表</para>
+        /// <para>Test order table</para>
         /// </summary>
         [NameInMap("comment")]
         [Validation(Required=false)]
         public string Comment { get; set; }
 
+        /// <summary>
+        /// <para>The table metadata.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
+        /// </summary>
         [NameInMap("metadata")]
         [Validation(Required=false)]
         public Dictionary<string, string> Metadata { get; set; }
 
         /// <summary>
-        /// <para>The name of the table.</para>
+        /// <para>The table name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,28 +41,37 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The partition key column.</para>
+        /// <para>The partition keys.</para>
         /// </summary>
         [NameInMap("partitionKeys")]
         [Validation(Required=false)]
         public List<string> PartitionKeys { get; set; }
 
         /// <summary>
-        /// <para>The parameter configurations of the table.</para>
+        /// <para>The table parameter settings.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
         /// </summary>
         [NameInMap("properties")]
         [Validation(Required=false)]
         public Dictionary<string, object> Properties { get; set; }
 
         /// <summary>
-        /// <para>The schema information about the table.</para>
+        /// <para>The table schema information.</para>
         /// </summary>
         [NameInMap("schema")]
         [Validation(Required=false)]
         public Schema Schema { get; set; }
 
         /// <summary>
+        /// <para>TABLE;
+        ///   MATERIALIZED_TABLE;
+        ///   VIEW;</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>TABLE</para>
         /// </summary>
         [NameInMap("tableType")]
         [Validation(Required=false)]

@@ -29,12 +29,18 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         [Validation(Required=false)]
         public long? DiagnoseTime { get; set; }
 
+        /// <summary>
+        /// <para>The health score. Valid values: 0 to 100 when not null.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>100</para>
+        /// </summary>
         [NameInMap("healthScore")]
         [Validation(Required=false)]
         public int? HealthScore { get; set; }
 
         /// <summary>
-        /// <para>The namespace.</para>
+        /// <para>The project namespace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default-namespace-*****</para>

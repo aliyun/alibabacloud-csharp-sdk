@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string DeploymentId { get; set; }
 
         /// <summary>
-        /// <para>The job ID. This parameter is optional.</para>
+        /// <para>The instance ID. This parameter is optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>99a8fc49-e090-430a-85d8-3ee8c79c****</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 100. Default value: 10.</para>
+        /// <para>The number of entries per page. Maximum value: 100. Minimum value: 1. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

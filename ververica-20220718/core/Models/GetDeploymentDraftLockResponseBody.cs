@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class GetDeploymentDraftLockResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the edit lock.</para>
+        /// <para>The data structure of the edit lock.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>An error code is returned if the request fails.</para>
+        /// <item><description><para>If the value of the success parameter is false, an error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>This parameter is empty if the request succeeds.</para>
+        /// <item><description><para>If the value of the success parameter is true, null is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -33,9 +33,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>An error message is returned if the request fails.</para>
+        /// <item><description><para>If the value of the success parameter is false, an error message is returned.</para>
         /// </description></item>
-        /// <item><description><para>This parameter is empty if the request succeeds.</para>
+        /// <item><description><para>If the value of the success parameter is true, null is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. A value other than 200 indicates that the request failed.</para>
+        /// <para>The business status code. If the value is not empty and is not 200, the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class CreateSqlFileRequest : TeaModel {
         /// <summary>
-        /// <para>The request body, which contains the SQL file content and related metadata to be created.</para>
+        /// <para>The request body, which contains the content and related metadata of the SQL file to be created.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

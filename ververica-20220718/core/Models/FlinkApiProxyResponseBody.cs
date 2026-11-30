@@ -11,9 +11,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
     public class FlinkApiProxyResponseBody : TeaModel {
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was true, the result of the proxy request was returned.</para>
+        /// <item><description><para>If the success parameter is set to true, the result of the proxy request is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was false, a null value was returned.</para>
+        /// <item><description><para>If the success parameter is set to false, an empty value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,9 +26,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was false, an error code was returned.</para>
+        /// <item><description><para>If the success parameter is set to false, the business error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was true, a null value was returned.</para>
+        /// <item><description><para>If the success parameter is set to true, an empty value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -41,9 +41,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was false, an error message was returned.</para>
+        /// <item><description><para>If the success parameter is set to false, the business error message is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was true, a null value was returned.</para>
+        /// <item><description><para>If the success parameter is set to true, an empty value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The value was fixed to 200.</para>
+        /// <para>The HTTP status code. The value is fixed as 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

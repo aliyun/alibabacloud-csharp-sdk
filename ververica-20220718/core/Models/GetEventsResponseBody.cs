@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class GetEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>A list of runtime events matching the filter criteria. Returned only when the request is successful (<c>success</c> is <c>true</c>).</para>
+        /// <para>The list of jobs that meet the conditions. This parameter is returned only when the success parameter is set to true.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public List<Event> Data { get; set; }
 
         /// <summary>
-        /// <para>The business error code. Returned only when the request fails (that is, <c>success</c> is <c>false</c>).</para>
+        /// <para>The error code. This parameter is returned only when the success parameter is set to false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The business error message. Returned only when the request fails (that is, <c>success</c> is <c>false</c>).</para>
+        /// <para>The error message. This parameter is returned only when the success parameter is set to false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The business status code. This field always returns <c>200</c>. To confirm the request\&quot;s success, check the <c>success</c> parameter.</para>
+        /// <para>The business status code, which is always 200. Use the success parameter to determine whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The page number of the returned page.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>The number of entries on this page.</para>
+        /// <para>The number of elements on the requested page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the business request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries that match the query.</para>
+        /// <para>The total number of elements that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>

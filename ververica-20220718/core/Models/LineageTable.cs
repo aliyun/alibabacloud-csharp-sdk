@@ -28,6 +28,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <para>The information about the table. The information includes the user who creates the table, the user who modifies the table, and the creation time and modification time of the table.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;createdAt&quot;:&quot;1794225600000&quot;,&quot;modifiedAt&quot;:&quot;1794225660000&quot;,&quot;creator&quot;:&quot;data-team&quot;,&quot;modifier&quot;:&quot;data-team&quot;}</para>
         /// </summary>
         [NameInMap("properties")]
         [Validation(Required=false)]
@@ -45,6 +48,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <para>The parameters of the table.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;connector&quot;:&quot;kafka&quot;}</para>
         /// </summary>
         [NameInMap("with")]
         [Validation(Required=false)]

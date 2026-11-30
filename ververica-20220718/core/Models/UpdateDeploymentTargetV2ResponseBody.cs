@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class UpdateDeploymentTargetV2ResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the deployment target.</para>
+        /// <para>The deployment target details.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>As shown in the response example.</para>
+        /// <para>As shown in the response example</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public DeploymentTarget Data { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the request fails. This parameter is empty if the request is successful.</para>
+        /// <para>The business error code. This parameter is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request fails. This parameter is empty if the request is successful.</para>
+        /// <para>The business error message. This parameter is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 is always returned. Use the success parameter to determine whether the request was successful.</para>
+        /// <para>The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

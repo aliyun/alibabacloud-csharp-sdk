@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public ValidateDeploymentDraftAsyncResponseBodyData Data { get; set; }
         public class ValidateDeploymentDraftAsyncResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the asynchronous ticket. Use this ID to query the result of the asynchronous operation.</para>
+            /// <para>The asynchronous ticket ID. You can use this ID to query the result of the asynchronous operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>b3dcdb25-bf36-457d-92ba-a36077e8****</para>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         }
 
         /// <summary>
-        /// <para>The error code. This parameter is returned when the request fails. If the request is successful, this parameter is empty.</para>
+        /// <para>The business error code. This field is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is returned when the request fails. If the request is successful, this parameter is empty.</para>
+        /// <para>The business error message. This field is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The status code. This is always 200. Use the success parameter to determine if the request was successful.</para>
+        /// <para>The business status code, which is always 200. The success field indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>The diagnostics result.</para>
+        /// <para>The diagnosis result.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>As shown in the response example.</para>
+        /// <para>As shown in the response example</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public JobDiagnosis Data { get; set; }
 
         /// <summary>
-        /// <para>The error code. This parameter is not empty when success is false, indicating a business error code. This parameter is empty when success is true.</para>
+        /// <para>The business error code. This parameter is returned when success is false and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is not empty when success is false, indicating a business error message. This parameter is empty when success is true.</para>
+        /// <para>The business error message. This parameter is returned when success is false and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code, which is always 200. Use the success parameter to determine whether the request was successful.</para>
+        /// <para>The business status code. The value is always 200. Use the success parameter to check whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

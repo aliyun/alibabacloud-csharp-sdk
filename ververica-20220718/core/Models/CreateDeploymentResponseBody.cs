@@ -10,10 +10,11 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class CreateDeploymentResponseBody : TeaModel {
         /// <summary>
+        /// <para>The response data.</para>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was true, the deployment that you created was returned.</para>
+        /// <item><description><para>If success is true, the created job information is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was false, a null value was returned.</para>
+        /// <item><description><para>If success is false, an empty value is returned.</para>
         /// </description></item>
         /// </list>
         /// </summary>
@@ -22,37 +23,39 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public Deployment Data { get; set; }
 
         /// <summary>
+        /// <para>The error code.</para>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was false, an error code was returned.</para>
+        /// <item><description><para>If success is false, the business error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was true, a null value was returned.</para>
+        /// <item><description><para>If success is true, an empty value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>&quot;&quot;</para>
+        /// <para>&quot;400&quot;</para>
         /// </summary>
         [NameInMap("errorCode")]
         [Validation(Required=false)]
         public string ErrorCode { get; set; }
 
         /// <summary>
+        /// <para>The error message.</para>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was false, an error message was returned.</para>
+        /// <item><description><para>If success is false, the business error message is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was true, a null value was returned.</para>
+        /// <item><description><para>If success is true, an empty value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>&quot;&quot;</para>
+        /// <para>&quot;password wrong&quot;</para>
         /// </summary>
         [NameInMap("errorMessage")]
         [Validation(Required=false)]
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The value was fixed to 200.</para>
+        /// <para>The business status code, which is fixed to 200. The success field indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -72,7 +75,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

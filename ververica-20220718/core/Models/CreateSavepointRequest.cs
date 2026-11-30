@@ -21,10 +21,10 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string DeploymentId { get; set; }
 
         /// <summary>
-        /// <para>The description of the savepoint.</para>
+        /// <para>The description of the job snapshot.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Job snapshot description</para>
+        /// <para>Retained for version upgrade</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -33,9 +33,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         /// <summary>
         /// <para>Specifies whether to use the native format mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The native format mode is used.</para>
+        /// <item><description><para>true: Use.</para>
         /// </description></item>
-        /// <item><description><para>false: The native format mode is not used.</para>
+        /// <item><description><para>false: Do not use.</para>
         /// </description></item>
         /// </list>
         /// 

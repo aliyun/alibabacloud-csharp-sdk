@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class CreateScheduledPlanRequest : TeaModel {
         /// <summary>
-        /// <para>This data structure represents the scheduled plan to be created.</para>
+        /// <para>The data structure that represents the scheduled plan to be created.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

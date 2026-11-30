@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 is always returned. Use the \<c>success\\</c> parameter to determine whether the request was successful.</para>
+        /// <para>The HTTP status code. A value of 200 is always returned. Use the `success` parameter to determine whether the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

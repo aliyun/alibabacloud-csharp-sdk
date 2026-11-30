@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class StartJobWithParamsRequest : TeaModel {
         /// <summary>
-        /// <para>Parameters to start the job instance.</para>
+        /// <para>The startup parameters for the job instance.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

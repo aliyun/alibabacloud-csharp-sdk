@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class UpdatePatrolConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The inspection configuration response data.</para>
+        /// <para>The response data for the inspection configuration.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public UpdatePatrolConfigResponseBodyData Data { get; set; }
         public class UpdatePatrolConfigResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The configuration creation time, in milliseconds (UNIX timestamp).</para>
+            /// <para>The time when the configuration was created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1756200000000</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
             public long? ConfigCreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The configuration update time, in milliseconds (UNIX timestamp).</para>
+            /// <para>The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1756250000000</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
             public long? ConfigUpdatedAt { get; set; }
 
             /// <summary>
-            /// <para>The cron expression that defines the inspection scheduling time.</para>
+            /// <para>The Cron expression that defines the inspection schedule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0 2 * * *</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
             public string Cron { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the inspection.</para>
+            /// <para>Specifies whether to enable inspection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The namespace.</para>
+            /// <para>The project name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default-namespace</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
             public string Namespace { get; set; }
 
             /// <summary>
-            /// <para>The next inspection time, in milliseconds (UNIX timestamp).</para>
+            /// <para>The next inspection time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1756260000000</para>
@@ -92,6 +92,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
                 /// <summary>
                 /// <para>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;environment&quot;:[&quot;production&quot;]}</para>
                 /// </summary>
                 [NameInMap("tags")]
                 [Validation(Required=false)]
@@ -132,7 +135,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         }
 
         /// <summary>
-        /// <para>The error code. This parameter is not empty when success is false. This parameter is empty when success is true.</para>
+        /// <para>The business error code. This parameter is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -142,7 +145,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is not empty when success is false. This parameter is empty when success is true.</para>
+        /// <para>The business error message. This parameter is not empty when success is false, and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -152,7 +155,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code, which is always 200. Use the success parameter to determine whether the request was successful.</para>
+        /// <para>The business status code, which is uniformly set to 200. Use the success parameter to indicate whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -172,7 +175,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the business request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

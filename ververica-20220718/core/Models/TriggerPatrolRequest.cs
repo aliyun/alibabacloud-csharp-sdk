@@ -25,6 +25,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
             /// <summary>
             /// <para>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;environment&quot;:[&quot;production&quot;]}</para>
             /// </summary>
             [NameInMap("tags")]
             [Validation(Required=false)]

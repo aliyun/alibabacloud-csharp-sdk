@@ -9,16 +9,21 @@ using Tea;
 namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class StopJobResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The access denial details. This parameter is returned only when the user does not have the required permissions to perform the operation.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>&quot;&quot;</para>
+        /// </summary>
         [NameInMap("accessDeniedDetail")]
         [Validation(Required=false)]
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
+        /// <para>The instance data.</para>
         /// <list type="bullet">
-        /// <item><description><para>The details of the stopped job instance, returned if the request succeeds.</para>
-        /// </description></item>
-        /// <item><description><para>Empty if the request fails.</para>
-        /// </description></item>
+        /// <item><description>If success is true, the data of the stopped instance is returned.</description></item>
+        /// <item><description>If success is false, an empty value is returned.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("data")]
@@ -26,11 +31,10 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public Job Data { get; set; }
 
         /// <summary>
+        /// <para>The business error code.</para>
         /// <list type="bullet">
-        /// <item><description><para>The error code that is returned if the request fails.</para>
-        /// </description></item>
-        /// <item><description><para>Empty if the request succeeds.</para>
-        /// </description></item>
+        /// <item><description>If success is false, a business error code is returned.</description></item>
+        /// <item><description>If success is true, an empty value is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -41,11 +45,10 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
+        /// <para>The business error message.</para>
         /// <list type="bullet">
-        /// <item><description><para>The error message that is returned if the request fails.</para>
-        /// </description></item>
-        /// <item><description><para>Empty if the request succeeds.</para>
-        /// </description></item>
+        /// <item><description>If success is false, a business error message is returned.</description></item>
+        /// <item><description>If success is true, an empty value is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,7 +59,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The value is fixed at 200.</para>
+        /// <para>The business status code, which is fixed at 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -76,7 +79,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request succeeded.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

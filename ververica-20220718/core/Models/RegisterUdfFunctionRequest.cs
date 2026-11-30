@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class RegisterUdfFunctionRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the class that corresponds to the UDF.</para>
+        /// <para>The class name corresponding to the user-defined function.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ClassName { get; set; }
 
         /// <summary>
-        /// <para>The name of the UDF. In most cases, the name of the UDF is the same as the class name. You can specify a name for the UDF.</para>
+        /// <para>The function name. It is generally the same as the class name, but you can specify a custom name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string FunctionName { get; set; }
 
         /// <summary>
-        /// <para>The name of the JAR or Python file that corresponds to the UDF.</para>
+        /// <para>The name of the JAR or Python file corresponding to the user-defined function.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

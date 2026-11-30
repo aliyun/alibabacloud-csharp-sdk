@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class ListPatrolReportsRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the query. Unit: milliseconds (UNIX timestamp).</para>
+        /// <para>The end time for the query, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1718086400000</para>
@@ -30,12 +30,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>Filters reports by inspection scope type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>ALL</description></item>
-        /// <item><description>TAGS</description></item>
-        /// <item><description>DEPLOYMENTS</description></item>
-        /// </list>
+        /// <para>The inspection scope type filter. Valid values: ALL, TAGS, and DEPLOYMENTS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ALL</para>
@@ -55,7 +50,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? Size { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. Unit: milliseconds (UNIX timestamp).</para>
+        /// <para>The start time for the query, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1718000000000</para>
@@ -65,13 +60,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public long? StartDate { get; set; }
 
         /// <summary>
-        /// <para>Filters reports by status. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>PENDING</description></item>
-        /// <item><description>IN_PROGRESS</description></item>
-        /// <item><description>COMPLETED</description></item>
-        /// <item><description>FAILED</description></item>
-        /// </list>
+        /// <para>The report status filter. Valid values: PENDING, IN_PROGRESS, COMPLETED, and FAILED.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PENDING</para>
@@ -81,12 +70,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Filters reports by trigger type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>CRON</description></item>
-        /// <item><description>MANUAL</description></item>
-        /// <item><description>INNER_API</description></item>
-        /// </list>
+        /// <para>The trigger type filter. Valid values: CRON, MANUAL, and INNER_API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CRON</para>

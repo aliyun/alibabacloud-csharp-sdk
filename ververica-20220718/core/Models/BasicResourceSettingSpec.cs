@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public double? Cpu { get; set; }
 
         /// <summary>
-        /// <para>The capacity of the memory. Unit: GiB.</para>
+        /// <para>The memory size, in GiB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4 GiB</para>

@@ -9,15 +9,21 @@ using Tea;
 namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class ListJobsResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The details of the access denial. This parameter is returned only when the user does not have the required permissions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>&quot;&quot;</para>
+        /// </summary>
         [NameInMap("accessDeniedDetail")]
         [Validation(Required=false)]
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>An array of job instances for a successful request (when <c>success</c> is <c>true</c>).</para>
+        /// <item><description><para>If success is true, the information of all instances that meet the conditions is returned.</para>
         /// </description></item>
-        /// <item><description><para>An empty array for a failed request (when <c>success</c> is <c>false</c>).</para>
+        /// <item><description><para>If success is false, null is returned.</para>
         /// </description></item>
         /// </list>
         /// </summary>
@@ -27,9 +33,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>The error code for a failed request (when <c>success</c> is <c>false</c>).</para>
+        /// <item><description><para>If success is false, the error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>An empty string if the request is successful (when <c>success</c> is <c>true</c>).</para>
+        /// <item><description><para>If success is true, null is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -42,9 +48,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>The error message for a failed request (when <c>success</c> is <c>false</c>).</para>
+        /// <item><description><para>If success is false, the error message is returned.</para>
         /// </description></item>
-        /// <item><description><para>An empty string if the request is successful (when <c>success</c> is <c>true</c>).</para>
+        /// <item><description><para>If success is true, null is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -56,7 +62,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>A fixed value of 200.</para>
+        /// <para>The HTTP status code. Fixed value: 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -66,7 +72,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The page number of the returned results.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -76,7 +82,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>The number of entries returned on the current page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -86,7 +92,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</para>
@@ -96,7 +102,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -106,7 +112,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries that match the query.</para>
+        /// <para>The total number of entries that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class CreateScheduledPlanResponseBody : TeaModel {
         /// <summary>
-        /// <para>This data structure represents the created scheduled plan.</para>
+        /// <para>The data structure that represents the scheduled plan to be created.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ScheduledPlan Data { get; set; }
 
         /// <summary>
-        /// <para>If success is false, this parameter is not empty and indicates the business error code. If success is true, this parameter is empty.</para>
+        /// <para>The business error code. This field is not empty when the success field is false, and is empty when the success field is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>If success is false, this parameter is not empty and indicates the business error message. If success is true, this parameter is empty.</para>
+        /// <para>The business error message. This field is not empty when the success field is false, and is empty when the success field is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The business status code. This is always 200. Use the success parameter to determine if the business request was successful.</para>
+        /// <para>The business status code, which is always 200. Use the success field to determine whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the business request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>

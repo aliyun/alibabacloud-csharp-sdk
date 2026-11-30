@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class UpdateVariableResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denial. This parameter is returned in scenarios where the account is not authorized to perform operations.</para>
+        /// <para>The detailed information about access denial. This field is returned when the user does not have the required permissions to perform the operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>“”</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>The variable structure after the update.</para>
+        /// <para>The structure of the updated variable.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public Variable Data { get; set; }
 
         /// <summary>
-        /// <para>If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.</para>
+        /// <para>The business error code. This field is not empty when success is false and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.</para>
+        /// <para>The business error message. This field is not empty when success is false and is empty when success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</para>
+        /// <para>The business status code. The value is always 200. The success field indicates whether the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

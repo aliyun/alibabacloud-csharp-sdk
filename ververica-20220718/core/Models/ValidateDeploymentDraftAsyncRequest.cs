@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class ValidateDeploymentDraftAsyncRequest : TeaModel {
         /// <summary>
-        /// <para>The parameter object for the job draft.</para>
+        /// <para>The job draft parameter object.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

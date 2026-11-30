@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class ChatAiAgentResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether this text segment is complete (the last segment of the message it belongs to).</para>
+        /// <para>Specifies whether the text segment is completed, indicating that it is the last segment of the message to which it belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The error message when the tool call fails (only when success is false).</para>
+        /// <para>The error message when the call fails. This parameter is returned only when success is false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TIMEOUT</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The error type when the tool call fails (only when success is false).</para>
+        /// <para>The error type when the call fails. This parameter is returned only when success is false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TIMEOUT</para>
@@ -53,16 +53,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         /// <para>The event type.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>hitlPending</para>
         /// </summary>
         [NameInMap("event")]
         [Validation(Required=false)]
         public string Event { get; set; }
 
         /// <summary>
-        /// <para>The tool input key-value pairs. The structure varies depending on the toolName.</para>
+        /// <para>The key-value pairs of the tool input parameters. The structure varies based on the toolName.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{ &quot;namespace&quot;: &quot;vvp-dev-team&quot;, &quot;jobId&quot;: &quot;aa91ec66-...&quot;, &quot;deploymentId&quot;: &quot;b78aae4c-...&quot; }</para>
@@ -72,14 +70,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public object Input { get; set; }
 
         /// <summary>
-        /// <para>The list of items pending approval.</para>
+        /// <para>The list of pending approval items.</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
         public List<ChatAiAgentResponseBodyItems> Items { get; set; }
         public class ChatAiAgentResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The original tool parameter key-value pairs.</para>
+            /// <para>The original key-value pairs of the tool parameters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -99,7 +97,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The approval item ID, used when returning hitlDecisions.</para>
+            /// <para>The ID of the approval item, which is used when passing back hitlDecisions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;&quot;</para>
@@ -121,7 +119,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         }
 
         /// <summary>
-        /// <para>The error message (for error events).</para>
+        /// <para>The error message for an error event.</para>
         /// 
         /// <b>Example:</b>
         /// <para>“”</para>
@@ -131,7 +129,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The session ID for this conversation.</para>
+        /// <para>The ID of the current session.</para>
         /// 
         /// <b>Example:</b>
         /// <para>462E2707-590E-51B6-9940-0AB33044828B-deliverData-202603020950-WCSN4MEC8T</para>
@@ -141,7 +139,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string SessionId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the tool calling invoke is successful.</para>
+        /// <para>Specifies whether the tool invoke is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -154,16 +152,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         /// <para>The text output from the assistant.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>Confirm whether to perform this operation</para>
         /// </summary>
         [NameInMap("text")]
         [Validation(Required=false)]
         public string Text { get; set; }
 
         /// <summary>
-        /// <para>The tool calling ID, used to pair the invoke call and result.</para>
+        /// <para>The tool invoke ID, which is used to pair the invoke and result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;c1&quot;</para>
@@ -173,7 +169,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ToolCallId { get; set; }
 
         /// <summary>
-        /// <para>The tool function name.</para>
+        /// <para>The name of the tool function.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;get_job_events&quot;</para>

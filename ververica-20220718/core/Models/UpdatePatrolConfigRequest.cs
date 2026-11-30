@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class UpdatePatrolConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The cron expression that defines the inspection scheduling time.</para>
+        /// <para>The Cron expression that defines the inspection schedule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0 2 * * *</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string Cron { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the inspection.</para>
+        /// <para>Specifies whether to enable inspection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -45,6 +45,9 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 
             /// <summary>
             /// <para>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;environment&quot;:[&quot;production&quot;]}</para>
             /// </summary>
             [NameInMap("tags")]
             [Validation(Required=false)]
