@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public MultiModalAgentSSEResponseBodyData Data { get; set; }
         public class MultiModalAgentSSEResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The timestamp when the session was created.</para>
+            /// <para>The timestamp when the session is created.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1783328536</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public long? Created { get; set; }
 
             /// <summary>
-            /// <para>The value of DataId passed in the API request. This field is not returned if DataId is not specified in the request.</para>
+            /// <para>The value of dataId passed in the API request. If no value is passed in the request, this field is not returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dataId-XXX</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string DataId { get; set; }
 
             /// <summary>
-            /// <para>For streaming output, this value is null during generation. When generation ends, the value is stop if the generation stopped due to a stop token.</para>
+            /// <para>If streaming output is used, the value is null during generation. If the generation ends because of a stop token, the value is stop.</para>
             /// 
             /// <b>Example:</b>
             /// <para>stop</para>
@@ -60,21 +60,21 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             /// <para>The output result.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>&quot;Violation, reason XX&quot;</para>
+            /// <para>&quot;Violation, reason: XX&quot;</para>
             /// </summary>
             [NameInMap("Output")]
             [Validation(Required=false)]
             public string Output { get; set; }
 
             /// <summary>
-            /// <para>The credits usage information.</para>
+            /// <para>The credits usage.</para>
             /// </summary>
             [NameInMap("Usage")]
             [Validation(Required=false)]
             public MultiModalAgentSSEResponseBodyDataUsage Usage { get; set; }
             public class MultiModalAgentSSEResponseBodyDataUsage : TeaModel {
                 /// <summary>
-                /// <para>The number of credits consumed.</para>
+                /// <para>The consumed credits.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.23</para>

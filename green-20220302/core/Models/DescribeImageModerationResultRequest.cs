@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class DescribeImageModerationResultRequest : TeaModel {
         /// <summary>
-        /// <para>The \<c>ReqId\\</c> returned by the asynchronous Image Moderation Pro API.</para>
+        /// <para>The Data.ReqId field returned by the ImageAsyncModeration operation. This field is used to query the results of the asynchronous image moderation task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B0963D30-BAB4-562F-9ED0-7A23AEC51C7C</para>

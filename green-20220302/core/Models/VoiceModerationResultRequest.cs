@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class VoiceModerationResultRequest : TeaModel {
         /// <summary>
-        /// <para>The moderation service type. Supported values include <c>nickname_detection</c> for user nickname moderation. Support for more types is planned.</para>
+        /// <para>The type of the moderation service. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>nickname_detection: User nickname.</description></item>
+        /// <item><description>To be determined.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>nickname_detection</para>
@@ -20,11 +24,11 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public string Service { get; set; }
 
         /// <summary>
-        /// <para>Parameters that the gateway sends to the backend service.</para>
+        /// <para>The description of the parameters that the gateway sends to the backend service in an API request.</para>
         /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/43988.html">ServiceParameter</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>暂无</para>
+        /// <para>{&quot;taskId&quot;:&quot;AAAAA-BBBBB&quot;}</para>
         /// </summary>
         [NameInMap("ServiceParameters")]
         [Validation(Required=false)]

@@ -10,7 +10,13 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class TextModerationRequest : TeaModel {
         /// <summary>
-        /// <para>The type of moderation service. Valid values:</para>
+        /// <para>The type of the moderation service. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>nickname_detection: user nickname</description></item>
+        /// <item><description>chat_detection: chat interaction</description></item>
+        /// <item><description>comment_detection: feed comment</description></item>
+        /// <item><description>pgc_detection: PGC educational material</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>nickname_detection</para>
@@ -20,10 +26,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public string Service { get; set; }
 
         /// <summary>
-        /// <para>The parameters for the moderation service. The value must be a JSON string.</para>
+        /// <para>The parameter set required for the moderation service. The value is a JSON string.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;content&quot;:&quot;The map is still black&quot;}</para>
+        /// <para>{&quot;content&quot;:&quot;The map is still dark&quot;}</para>
         /// </summary>
         [NameInMap("ServiceParameters")]
         [Validation(Required=false)]

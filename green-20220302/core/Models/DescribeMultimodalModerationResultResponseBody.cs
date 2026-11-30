@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class DescribeMultimodalModerationResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code, which matches the HTTP status code.</para>
+        /// <para>The error code, which is consistent with the HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,38 +27,38 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public DescribeMultimodalModerationResultResponseBodyData Data { get; set; }
         public class DescribeMultimodalModerationResultResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Comment moderation results.</para>
+            /// <para>The comment moderation results.</para>
             /// </summary>
             [NameInMap("CommentDatas")]
             [Validation(Required=false)]
             public List<DescribeMultimodalModerationResultResponseBodyDataCommentDatas> CommentDatas { get; set; }
             public class DescribeMultimodalModerationResultResponseBodyDataCommentDatas : TeaModel {
                 /// <summary>
-                /// <para>Moderation results.</para>
+                /// <para>The moderation results.</para>
                 /// </summary>
                 [NameInMap("CommentDatas")]
                 [Validation(Required=false)]
                 public List<DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatas> CommentDatas { get; set; }
                 public class DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatas : TeaModel {
                     /// <summary>
-                    /// <para>Comment moderation results.</para>
+                    /// <para>The comment moderation results.</para>
                     /// </summary>
                     [NameInMap("Results")]
                     [Validation(Required=false)]
                     public List<DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatasResults> Results { get; set; }
                     public class DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatasResults : TeaModel {
                         /// <summary>
-                        /// <para>Description of the Label field.</para>
+                        /// <para>The description of the Label field.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>疑似含有烟火类内容元素</para>
+                        /// <para>Suspected to contain fireworks-related content</para>
                         /// </summary>
                         [NameInMap("Description")]
                         [Validation(Required=false)]
                         public string Description { get; set; }
 
                         /// <summary>
-                        /// <para>Risk label.</para>
+                        /// <para>The risk label.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>violent_explosion</para>
@@ -72,24 +72,24 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 }
 
                 /// <summary>
-                /// <para>Comment moderation results.</para>
+                /// <para>The comment moderation results.</para>
                 /// </summary>
                 [NameInMap("Results")]
                 [Validation(Required=false)]
                 public List<DescribeMultimodalModerationResultResponseBodyDataCommentDatasResults> Results { get; set; }
                 public class DescribeMultimodalModerationResultResponseBodyDataCommentDatasResults : TeaModel {
                     /// <summary>
-                    /// <para>Description of the Label field.</para>
+                    /// <para>The description of the Label field.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>疑似含有烟火类内容元素</para>
+                    /// <para>Suspected to contain fireworks-related content</para>
                     /// </summary>
                     [NameInMap("Description")]
                     [Validation(Required=false)]
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>Risk label.</para>
+                    /// <para>The risk label.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>violent_explosion</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             }
 
             /// <summary>
-            /// <para>The dataId value passed in the API request. This field is absent if no dataId was provided in the request.</para>
+            /// <para>The value of the dataId parameter passed in the API request. If this parameter is not passed in the request, this field is not returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>data1234</para>
@@ -113,31 +113,31 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string DataId { get; set; }
 
             /// <summary>
-            /// <para>Main post moderation results.</para>
+            /// <para>The main post moderation results.</para>
             /// </summary>
             [NameInMap("MainData")]
             [Validation(Required=false)]
             public DescribeMultimodalModerationResultResponseBodyDataMainData MainData { get; set; }
             public class DescribeMultimodalModerationResultResponseBodyDataMainData : TeaModel {
                 /// <summary>
-                /// <para>Main post moderation results.</para>
+                /// <para>The main post moderation results.</para>
                 /// </summary>
                 [NameInMap("Results")]
                 [Validation(Required=false)]
                 public List<DescribeMultimodalModerationResultResponseBodyDataMainDataResults> Results { get; set; }
                 public class DescribeMultimodalModerationResultResponseBodyDataMainDataResults : TeaModel {
                     /// <summary>
-                    /// <para>Description of the Label field.</para>
+                    /// <para>The description of the Label field.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>疑似含有烟火类内容元素</para>
+                    /// <para>Suspected to contain fireworks-related content</para>
                     /// </summary>
                     [NameInMap("Description")]
                     [Validation(Required=false)]
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>Risk label.</para>
+                    /// <para>The risk label.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>violent_explosion</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             }
 
             /// <summary>
-            /// <para>The ReqId field returned by the asynchronous moderation API.</para>
+            /// <para>The ReqId field returned by the asynchronous moderation operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string ReqId { get; set; }
 
             /// <summary>
-            /// <para>Risk level.</para>
+            /// <para>The risk level.</para>
             /// 
             /// <b>Example:</b>
             /// <para>high</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         }
 
         /// <summary>
-        /// <para>The response message for this request.</para>
+        /// <para>The response message for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>

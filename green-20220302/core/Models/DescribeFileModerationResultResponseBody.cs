@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class DescribeFileModerationResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success.</para>
+        /// <para>The status code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeFileModerationResultResponseBodyData Data { get; set; }
         public class DescribeFileModerationResultResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The AccountId provided in the request.</para>
+            /// <para>The AccountId parameter passed in the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>accountIdtest123</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string DataId { get; set; }
 
             /// <summary>
-            /// <para>Optional. The document type.</para>
+            /// <para>The document type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>doc</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public List<DescribeFileModerationResultResponseBodyDataPageResultImageResultLabelResult> LabelResult { get; set; }
                     public class DescribeFileModerationResultResponseBodyDataPageResultImageResultLabelResult : TeaModel {
                         /// <summary>
-                        /// <para>The confidence score.</para>
+                        /// <para>The risk score.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>25.0</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string RiskLevel { get; set; }
 
                     /// <summary>
-                    /// <para>The called service.</para>
+                    /// <para>The invoked service.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>baselineCheck</para>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string Labels { get; set; }
 
                     /// <summary>
-                    /// <para>The generation results of the text plus version.</para>
+                    /// <para>The text Plus version generation results.</para>
                     /// </summary>
                     [NameInMap("Result")]
                     [Validation(Required=false)]
@@ -285,7 +285,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                             /// <para>The matched keywords.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>Popular items</para>
+                            /// <para>Liked by everyone</para>
                             /// </summary>
                             [NameInMap("KeyWords")]
                             [Validation(Required=false)]
@@ -334,7 +334,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public string RiskLevel { get; set; }
 
                         /// <summary>
-                        /// <para>The positions of the prohibited words.</para>
+                        /// <para>The positions corresponding to the violation words.</para>
                         /// </summary>
                         [NameInMap("RiskPositions")]
                         [Validation(Required=false)]
@@ -351,7 +351,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                             public long? EndPos { get; set; }
 
                             /// <summary>
-                            /// <para>The prohibited word.</para>
+                            /// <para>The violation word.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>Visit porn websites</para>
@@ -373,10 +373,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         }
 
                         /// <summary>
-                        /// <para>The matched prohibited words.</para>
+                        /// <para>The matched violation words.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>Popular items</para>
+                        /// <para>Liked by everyone</para>
                         /// </summary>
                         [NameInMap("RiskWords")]
                         [Validation(Required=false)]
@@ -395,10 +395,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string RiskLevel { get; set; }
 
                     /// <summary>
-                    /// <para>The details of the matched risks.</para>
+                    /// <para>The matched risk details.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xxx</para>
+                    /// <para>Matched content security risk words</para>
                     /// </summary>
                     [NameInMap("RiskTips")]
                     [Validation(Required=false)]
@@ -408,7 +408,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     /// <para>The matched risk keywords.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xxx</para>
+                    /// <para>Political content, abuse</para>
                     /// </summary>
                     [NameInMap("RiskWords")]
                     [Validation(Required=false)]
@@ -447,7 +447,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 }
 
                 /// <summary>
-                /// <para>The storage URL for the text content.</para>
+                /// <para>The URL where the text content is saved.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://detect-obj.oss-cn-hangzhou.aliyuncs.com/sample/xxxx.txt">https://detect-obj.oss-cn-hangzhou.aliyuncs.com/sample/xxxx.txt</a></para>
@@ -548,21 +548,21 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryExt Ext { get; set; }
                     public class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryExt : TeaModel {
                         /// <summary>
-                        /// <para>The AI-generated and synthetic content detection details.</para>
+                        /// <para>The AI-generated content detection details.</para>
                         /// </summary>
                         [NameInMap("AigcData")]
                         [Validation(Required=false)]
                         public DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryExtAigcData AigcData { get; set; }
                         public class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryExtAigcData : TeaModel {
                             /// <summary>
-                            /// <para>The implicit identification information of AI-generated and synthetic content.</para>
+                            /// <para>The implicit label information of AI-generated content.</para>
                             /// </summary>
                             [NameInMap("AIGC")]
                             [Validation(Required=false)]
                             public DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryExtAigcDataAIGC AIGC { get; set; }
                             public class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryExtAigcDataAIGC : TeaModel {
                                 /// <summary>
-                                /// <para>The code of the content producer.</para>
+                                /// <para>The content producer code.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>00119144030008867405X210001</para>
@@ -572,7 +572,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                                 public string ContentProducer { get; set; }
 
                                 /// <summary>
-                                /// <para>The code of the content distributor.</para>
+                                /// <para>The content propagator code.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>00119144030008867405X220001</para>
@@ -585,14 +585,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                                 /// <para>The content attribute declared by the implicit label.</para>
                                 /// 
                                 /// <b>Example:</b>
-                                /// <para>Classified as AI-generated and synthetic content</para>
+                                /// <para>Classified as AI-generated content</para>
                                 /// </summary>
                                 [NameInMap("Label")]
                                 [Validation(Required=false)]
                                 public string Label { get; set; }
 
                                 /// <summary>
-                                /// <para>The production ID of the content.</para>
+                                /// <para>The content production ID.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>tos-cn-i-tb4s082cfz/ad88d9b125694f57b2c72235e5c42af1</para>
@@ -602,7 +602,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                                 public string ProduceID { get; set; }
 
                                 /// <summary>
-                                /// <para>The distribution ID of the content.</para>
+                                /// <para>The content propagation ID.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>tos-cn-i-tb4s082cfz/ad88d9b125694f57b2c72235e5c42af1</para>
@@ -612,7 +612,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                                 public string PropagateID { get; set; }
 
                                 /// <summary>
-                                /// <para>The first reserved field.</para>
+                                /// <para>The reserved field 1.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>None</para>
@@ -622,7 +622,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                                 public string ReservedCode1 { get; set; }
 
                                 /// <summary>
-                                /// <para>The second reserved field.</para>
+                                /// <para>The reserved field 2.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>None</para>
@@ -634,13 +634,13 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                             }
 
                             /// <summary>
-                            /// <para>The comprehensive forgery detection analysis report generated by the large model.</para>
+                            /// <para>The comprehensive forgery detection analysis report generated by the large language model.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <h3>Comprehensive user-facing report</h3>
-                            /// <h4>Quick overall image inspection</h4>
+                            /// <h3>Comprehensive report for users</h3>
+                            /// <h4>Quick overall image check</h4>
                             /// <list type="bullet">
-                            /// <item><description><b>Image subject</b>: A scanned document titled &quot;Letter of Authorization&quot;, containing the company names of both authorizing parties and a red official seal.</description></item>
+                            /// <item><description><b>Image subject</b>: A scanned document titled &quot;Authorization Letter&quot;, containing the names of both authorizing parties and a red official seal</description></item>
                             /// </list>
                             /// </summary>
                             [NameInMap("Explain")]
@@ -730,7 +730,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         /// <para>The label descriptions.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>No risks detected</para>
+                        /// <para>No risk detected</para>
                         /// </summary>
                         [NameInMap("Description")]
                         [Validation(Required=false)]
@@ -783,7 +783,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The file download URL.</para>
+            /// <para>The URL for downloading the file.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://detect-obj.oss-cn-hangzhou.aliyuncs.com/sample/xxxx.pdf">https://detect-obj.oss-cn-hangzhou.aliyuncs.com/sample/xxxx.pdf</a></para>
@@ -805,7 +805,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6CF2815C-C8C7-4A01-B52E-FF6E24F53492</para>

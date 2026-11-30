@@ -40,13 +40,13 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         /// <summary>
         /// <para>The moderation service category. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>query_security_check_pro: AI input content security detection (pro edition).</description></item>
-        /// <item><description>response_security_check_pro: AI-generated content security detection (pro edition).</description></item>
+        /// <item><description>query_security_check_pro: Pro edition of AI input content security detection.</description></item>
+        /// <item><description>response_security_check_pro: Pro edition of AI-generated content security detection.</description></item>
         /// <item><description>img_query_security_check: AIGC input image security detection.</description></item>
         /// <item><description>img_response_security_check: AIGC output image security detection.</description></item>
-        /// <item><description>text_img_mix_guard: Multimodal (text + image) hybrid security detection.</description></item>
+        /// <item><description>text_img_mix_guard: Multimodal (text and image) hybrid security detection.</description></item>
         /// <item><description>file_security_sync_check: AIGC input or output file security detection.</description></item>
-        /// <item><description>text_file_sec_sync_check: Multimodal (text + file) real-time security detection.</description></item>
+        /// <item><description>text_file_sec_sync_check: Multimodal (text and file) real-time security detection.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -57,21 +57,21 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public string Service { get; set; }
 
         /// <summary>
-        /// <para>The parameter set required by the moderation service, in JSON string format. The input parameter for text content is content (String), the input parameter for image content is imageUrls (JSONArray), and the input parameter for file content is fileUrls (JSONArray).</para>
+        /// <para>The parameter set required for the moderation service, in JSON string format. Different service types correspond to different input fields: text detection uses content (String, the text content to be detected); image detection uses imageUrls (JSONArray, the list of image URLs to be detected); and file detection uses fileUrls (JSONArray, the list of file URLs to be detected).</para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
-        /// <item><description><para>文本：
+        /// <item><description><para>Text:
         /// {
         /// &quot;content&quot;: &quot;test&quot;
         /// }</para>
         /// </description></item>
-        /// <item><description><para>图片：
+        /// <item><description><para>Image:
         /// {
         /// &quot;imageUrls&quot;: [&quot;<a href="https://example.com/image.png%22%5D">https://example.com/image.png&quot;]</a>
         /// }</para>
         /// </description></item>
-        /// <item><description><para>文件：
+        /// <item><description><para>File:
         /// {
         /// &quot;fileUrls&quot;: [&quot;<a href="https://example.com/file.pdf%22%5D">https://example.com/file.pdf&quot;]</a>
         /// }</para>

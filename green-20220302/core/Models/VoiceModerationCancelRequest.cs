@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class VoiceModerationCancelRequest : TeaModel {
         /// <summary>
-        /// <para>The type of moderation service. Valid values include \<c>nickname_detection\\</c> for user nicknames. Other values are to be determined.</para>
+        /// <para>The type of moderation service. Valid values include `nickname_detection` for user nicknames. Other values are to be determined.</para>
         /// 
         /// <b>Example:</b>
         /// <para>nickname_detection</para>

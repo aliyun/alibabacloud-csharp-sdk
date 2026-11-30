@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the document moderation results.</para>
+        /// <para>Queries document moderation results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the document moderation results.</para>
+        /// <para>Queries document moderation results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the document moderation results.</para>
+        /// <para>Queries document moderation results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the document moderation results.</para>
+        /// <para>Queries document moderation results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -196,14 +196,14 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of an Image Moderation Pro task.</para>
+        /// <para>Retrieves the task result of the enhanced image moderation node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Billing information: This operation is not billed.</description></item>
-        /// <item><description>QPS limit: This operation is limited to 100 queries per second (QPS) for each user. If you exceed this limit, your API calls are throttled, which may affect your business. We recommend that you call this operation at a reasonable rate.</description></item>
+        /// <item><description>Billing information: This API operation is free of charge.</description></item>
+        /// <item><description>QPS limit: The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -246,14 +246,14 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of an Image Moderation Pro task.</para>
+        /// <para>Retrieves the task result of the enhanced image moderation node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Billing information: This operation is not billed.</description></item>
-        /// <item><description>QPS limit: This operation is limited to 100 queries per second (QPS) for each user. If you exceed this limit, your API calls are throttled, which may affect your business. We recommend that you call this operation at a reasonable rate.</description></item>
+        /// <item><description>Billing information: This API operation is free of charge.</description></item>
+        /// <item><description>QPS limit: The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -296,14 +296,14 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of an Image Moderation Pro task.</para>
+        /// <para>Retrieves the task result of the enhanced image moderation node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Billing information: This operation is not billed.</description></item>
-        /// <item><description>QPS limit: This operation is limited to 100 queries per second (QPS) for each user. If you exceed this limit, your API calls are throttled, which may affect your business. We recommend that you call this operation at a reasonable rate.</description></item>
+        /// <item><description>Billing information: This API operation is free of charge.</description></item>
+        /// <item><description>QPS limit: The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -322,14 +322,14 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of an Image Moderation Pro task.</para>
+        /// <para>Retrieves the task result of the enhanced image moderation node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Billing information: This operation is not billed.</description></item>
-        /// <item><description>QPS limit: This operation is limited to 100 queries per second (QPS) for each user. If you exceed this limit, your API calls are throttled, which may affect your business. We recommend that you call this operation at a reasonable rate.</description></item>
+        /// <item><description>Billing information: This API operation is free of charge.</description></item>
+        /// <item><description>QPS limit: The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -496,15 +496,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the results of an asynchronous multimodal moderation task.</para>
+        /// <para>Queries the results of asynchronous multimodal moderation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Billing information: This API call is free.</description></item>
-        /// <item><description>Query timeout: Wait 30 seconds after you submit an asynchronous moderation task before querying the result. Do not wait longer than 24 hours, or the result will be automatically deleted.</description></item>
-        /// <item><description>This API has a per-user rate limiting limit of 10 requests per second. Exceeding this limit triggers rate limiting, which may affect your service. Call the API responsibly.</description></item>
+        /// <item><description>Billing information: This API operation is free of charge.</description></item>
+        /// <item><description>Query timeout: Set the query interval to 30 seconds (that is, query the results 30 seconds after you submit the asynchronous moderation task). The maximum interval is 24 hours. Otherwise, the results are automatically deleted.</description></item>
+        /// <item><description>The queries per second (QPS) limit per user is 10. If you exceed the limit, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -547,15 +547,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the results of an asynchronous multimodal moderation task.</para>
+        /// <para>Queries the results of asynchronous multimodal moderation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Billing information: This API call is free.</description></item>
-        /// <item><description>Query timeout: Wait 30 seconds after you submit an asynchronous moderation task before querying the result. Do not wait longer than 24 hours, or the result will be automatically deleted.</description></item>
-        /// <item><description>This API has a per-user rate limiting limit of 10 requests per second. Exceeding this limit triggers rate limiting, which may affect your service. Call the API responsibly.</description></item>
+        /// <item><description>Billing information: This API operation is free of charge.</description></item>
+        /// <item><description>Query timeout: Set the query interval to 30 seconds (that is, query the results 30 seconds after you submit the asynchronous moderation task). The maximum interval is 24 hours. Otherwise, the results are automatically deleted.</description></item>
+        /// <item><description>The queries per second (QPS) limit per user is 10. If you exceed the limit, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -598,15 +598,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the results of an asynchronous multimodal moderation task.</para>
+        /// <para>Queries the results of asynchronous multimodal moderation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Billing information: This API call is free.</description></item>
-        /// <item><description>Query timeout: Wait 30 seconds after you submit an asynchronous moderation task before querying the result. Do not wait longer than 24 hours, or the result will be automatically deleted.</description></item>
-        /// <item><description>This API has a per-user rate limiting limit of 10 requests per second. Exceeding this limit triggers rate limiting, which may affect your service. Call the API responsibly.</description></item>
+        /// <item><description>Billing information: This API operation is free of charge.</description></item>
+        /// <item><description>Query timeout: Set the query interval to 30 seconds (that is, query the results 30 seconds after you submit the asynchronous moderation task). The maximum interval is 24 hours. Otherwise, the results are automatically deleted.</description></item>
+        /// <item><description>The queries per second (QPS) limit per user is 10. If you exceed the limit, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -625,15 +625,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the results of an asynchronous multimodal moderation task.</para>
+        /// <para>Queries the results of asynchronous multimodal moderation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Billing information: This API call is free.</description></item>
-        /// <item><description>Query timeout: Wait 30 seconds after you submit an asynchronous moderation task before querying the result. Do not wait longer than 24 hours, or the result will be automatically deleted.</description></item>
-        /// <item><description>This API has a per-user rate limiting limit of 10 requests per second. Exceeding this limit triggers rate limiting, which may affect your service. Call the API responsibly.</description></item>
+        /// <item><description>Billing information: This API operation is free of charge.</description></item>
+        /// <item><description>Query timeout: Set the query interval to 30 seconds (that is, query the results 30 seconds after you submit the asynchronous moderation task). The maximum interval is 24 hours. Otherwise, the results are automatically deleted.</description></item>
+        /// <item><description>The queries per second (QPS) limit per user is 10. If you exceed the limit, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -652,7 +652,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an upload token.</para>
+        /// <para>Retrieves the upload token.</para>
         /// </summary>
         /// 
         /// <param name="runtime">
@@ -682,7 +682,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an upload token.</para>
+        /// <para>Retrieves the upload token.</para>
         /// </summary>
         /// 
         /// <param name="runtime">
@@ -712,7 +712,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an upload token.</para>
+        /// <para>Retrieves the upload token.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -726,7 +726,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an upload token.</para>
+        /// <para>Retrieves the upload token.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -1024,15 +1024,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API is used for asynchronous image moderation. Asynchronous moderation tasks do not return detection results in real time. You can obtain the detection results using a callback or by polling. The detection results are retained for up to three days.</para>
+        /// <para>Submits an asynchronous image moderation task. Asynchronous moderation tasks do not return moderation results in real time. You must obtain the results by using a callback or polling. The moderation results are retained for up to 3 days.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The following image formats are supported: PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.</description></item>
-        /// <item><description>The image size cannot exceed 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may compromise the accuracy of the Content Moderation algorithm.</description></item>
-        /// <item><description>The timeout period for image downloads is 3 seconds. If an image download exceeds this duration, a download timeout error is returned.</description></item>
+        /// <item><description>The supported image formats are PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.</description></item>
+        /// <item><description>The image size is limited to 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may affect the performance of the content moderation algorithm.</description></item>
+        /// <item><description>The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1079,15 +1079,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API is used for asynchronous image moderation. Asynchronous moderation tasks do not return detection results in real time. You can obtain the detection results using a callback or by polling. The detection results are retained for up to three days.</para>
+        /// <para>Submits an asynchronous image moderation task. Asynchronous moderation tasks do not return moderation results in real time. You must obtain the results by using a callback or polling. The moderation results are retained for up to 3 days.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The following image formats are supported: PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.</description></item>
-        /// <item><description>The image size cannot exceed 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may compromise the accuracy of the Content Moderation algorithm.</description></item>
-        /// <item><description>The timeout period for image downloads is 3 seconds. If an image download exceeds this duration, a download timeout error is returned.</description></item>
+        /// <item><description>The supported image formats are PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.</description></item>
+        /// <item><description>The image size is limited to 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may affect the performance of the content moderation algorithm.</description></item>
+        /// <item><description>The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1134,15 +1134,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API is used for asynchronous image moderation. Asynchronous moderation tasks do not return detection results in real time. You can obtain the detection results using a callback or by polling. The detection results are retained for up to three days.</para>
+        /// <para>Submits an asynchronous image moderation task. Asynchronous moderation tasks do not return moderation results in real time. You must obtain the results by using a callback or polling. The moderation results are retained for up to 3 days.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The following image formats are supported: PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.</description></item>
-        /// <item><description>The image size cannot exceed 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may compromise the accuracy of the Content Moderation algorithm.</description></item>
-        /// <item><description>The timeout period for image downloads is 3 seconds. If an image download exceeds this duration, a download timeout error is returned.</description></item>
+        /// <item><description>The supported image formats are PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.</description></item>
+        /// <item><description>The image size is limited to 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may affect the performance of the content moderation algorithm.</description></item>
+        /// <item><description>The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1161,15 +1161,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API is used for asynchronous image moderation. Asynchronous moderation tasks do not return detection results in real time. You can obtain the detection results using a callback or by polling. The detection results are retained for up to three days.</para>
+        /// <para>Submits an asynchronous image moderation task. Asynchronous moderation tasks do not return moderation results in real time. You must obtain the results by using a callback or polling. The moderation results are retained for up to 3 days.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The following image formats are supported: PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.</description></item>
-        /// <item><description>The image size cannot exceed 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may compromise the accuracy of the Content Moderation algorithm.</description></item>
-        /// <item><description>The timeout period for image downloads is 3 seconds. If an image download exceeds this duration, a download timeout error is returned.</description></item>
+        /// <item><description>The supported image formats are PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.</description></item>
+        /// <item><description>The image size is limited to 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may affect the performance of the content moderation algorithm.</description></item>
+        /// <item><description>The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1612,7 +1612,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The channel callback API for manual review results in Content Moderation.</para>
+        /// <para>Receives channel callbacks for Content Moderation human review results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1674,7 +1674,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The channel callback API for manual review results in Content Moderation.</para>
+        /// <para>Receives channel callbacks for Content Moderation human review results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1736,7 +1736,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The channel callback API for manual review results in Content Moderation.</para>
+        /// <para>Receives channel callbacks for Content Moderation human review results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1754,7 +1754,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The channel callback API for manual review results in Content Moderation.</para>
+        /// <para>Receives channel callbacks for Content Moderation human review results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2020,7 +2020,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously detects content by calling the multimodal Agent API.</para>
+        /// <para>Synchronously detects content by using the multimodal agent API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2071,7 +2071,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously detects content by calling the multimodal Agent API.</para>
+        /// <para>Synchronously detects content by using the multimodal agent API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2122,7 +2122,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously detects content by calling the multimodal Agent API.</para>
+        /// <para>Synchronously detects content by using the multimodal agent API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2145,7 +2145,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously detects content by calling the multimodal Agent API.</para>
+        /// <para>Synchronously detects content by using the multimodal agent API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2168,12 +2168,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously moderates multimodal content through the Agent API.</para>
+        /// <para>Detects content synchronously by using the multimodal agent API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The content moderation Agent.</para>
+        /// <para>The content security moderation agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2223,12 +2223,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously moderates multimodal content through the Agent API.</para>
+        /// <para>Detects content synchronously by using the multimodal agent API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The content moderation Agent.</para>
+        /// <para>The content security moderation agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2278,12 +2278,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously moderates multimodal content through the Agent API.</para>
+        /// <para>Detects content synchronously by using the multimodal agent API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The content moderation Agent.</para>
+        /// <para>The content security moderation agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2301,12 +2301,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously moderates multimodal content through the Agent API.</para>
+        /// <para>Detects content synchronously by using the multimodal agent API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The content moderation Agent.</para>
+        /// <para>The content security moderation agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2324,7 +2324,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>API for synchronous detection</para>
+        /// <para>Performs multimodal synchronous detection by using AI security guardrails, providing comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2370,7 +2370,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>API for synchronous detection</para>
+        /// <para>Performs multimodal synchronous detection by using AI security guardrails, providing comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2416,7 +2416,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>API for synchronous detection</para>
+        /// <para>Performs multimodal synchronous detection by using AI security guardrails, providing comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2434,7 +2434,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>API for synchronous detection</para>
+        /// <para>Performs multimodal synchronous detection by using AI security guardrails, providing comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2452,12 +2452,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An asynchronous multimodal AI safety guardrail API for audio and video. It provides comprehensive detection of non-compliant content, sensitive content, prompt injection attacks, malicious files, and malicious URLs.</para>
+        /// <para>Performs multimodal asynchronous detection for AI security guardrails. It supports audio and video modalities and provides comprehensive detection capabilities, including content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If an API is subject to billing, add the following sentence in bold: &quot;Before using this API, ensure that you fully understand the billing methods and pricing of the XXX product.&quot; The word &quot;pricing&quot; must be a hyperlink to https\://www\.aliyun.com/price/product#/ecs/detail.</para>
+        /// <para>If the API operation involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/ecs/detail">pricing</a> of the XXX product before you call this operation.</b>&quot; as the first sentence.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2503,12 +2503,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An asynchronous multimodal AI safety guardrail API for audio and video. It provides comprehensive detection of non-compliant content, sensitive content, prompt injection attacks, malicious files, and malicious URLs.</para>
+        /// <para>Performs multimodal asynchronous detection for AI security guardrails. It supports audio and video modalities and provides comprehensive detection capabilities, including content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If an API is subject to billing, add the following sentence in bold: &quot;Before using this API, ensure that you fully understand the billing methods and pricing of the XXX product.&quot; The word &quot;pricing&quot; must be a hyperlink to https\://www\.aliyun.com/price/product#/ecs/detail.</para>
+        /// <para>If the API operation involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/ecs/detail">pricing</a> of the XXX product before you call this operation.</b>&quot; as the first sentence.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2554,12 +2554,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An asynchronous multimodal AI safety guardrail API for audio and video. It provides comprehensive detection of non-compliant content, sensitive content, prompt injection attacks, malicious files, and malicious URLs.</para>
+        /// <para>Performs multimodal asynchronous detection for AI security guardrails. It supports audio and video modalities and provides comprehensive detection capabilities, including content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If an API is subject to billing, add the following sentence in bold: &quot;Before using this API, ensure that you fully understand the billing methods and pricing of the XXX product.&quot; The word &quot;pricing&quot; must be a hyperlink to https\://www\.aliyun.com/price/product#/ecs/detail.</para>
+        /// <para>If the API operation involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/ecs/detail">pricing</a> of the XXX product before you call this operation.</b>&quot; as the first sentence.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2577,12 +2577,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An asynchronous multimodal AI safety guardrail API for audio and video. It provides comprehensive detection of non-compliant content, sensitive content, prompt injection attacks, malicious files, and malicious URLs.</para>
+        /// <para>Performs multimodal asynchronous detection for AI security guardrails. It supports audio and video modalities and provides comprehensive detection capabilities, including content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If an API is subject to billing, add the following sentence in bold: &quot;Before using this API, ensure that you fully understand the billing methods and pricing of the XXX product.&quot; The word &quot;pricing&quot; must be a hyperlink to https\://www\.aliyun.com/price/product#/ecs/detail.</para>
+        /// <para>If the API operation involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/ecs/detail">pricing</a> of the XXX product before you call this operation.</b>&quot; as the first sentence.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2600,12 +2600,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the asynchronous moderation results of the AI security guardrail for multimodal content, including audio and video modalities.</para>
+        /// <para>Queries the asynchronous results of AI security guardrails for multimodal content, supporting audio and video modalities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the API operation involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and pricing of the XXX service before you call this API operation.</b>&quot; as the first sentence. Make &quot;pricing&quot; a hyperlink to <a href="https://www.aliyun.com/price/product#/ecs/detail">https://www.aliyun.com/price/product#/ecs/detail</a>.</para>
+        /// <para>If the API involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/ecs/detail">pricing</a> of the XXX product before you call this API operation.</b>&quot; as the first sentence.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2651,12 +2651,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the asynchronous moderation results of the AI security guardrail for multimodal content, including audio and video modalities.</para>
+        /// <para>Queries the asynchronous results of AI security guardrails for multimodal content, supporting audio and video modalities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the API operation involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and pricing of the XXX service before you call this API operation.</b>&quot; as the first sentence. Make &quot;pricing&quot; a hyperlink to <a href="https://www.aliyun.com/price/product#/ecs/detail">https://www.aliyun.com/price/product#/ecs/detail</a>.</para>
+        /// <para>If the API involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/ecs/detail">pricing</a> of the XXX product before you call this API operation.</b>&quot; as the first sentence.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2702,12 +2702,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the asynchronous moderation results of the AI security guardrail for multimodal content, including audio and video modalities.</para>
+        /// <para>Queries the asynchronous results of AI security guardrails for multimodal content, supporting audio and video modalities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the API operation involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and pricing of the XXX service before you call this API operation.</b>&quot; as the first sentence. Make &quot;pricing&quot; a hyperlink to <a href="https://www.aliyun.com/price/product#/ecs/detail">https://www.aliyun.com/price/product#/ecs/detail</a>.</para>
+        /// <para>If the API involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/ecs/detail">pricing</a> of the XXX product before you call this API operation.</b>&quot; as the first sentence.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2725,12 +2725,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the asynchronous moderation results of the AI security guardrail for multimodal content, including audio and video modalities.</para>
+        /// <para>Queries the asynchronous results of AI security guardrails for multimodal content, supporting audio and video modalities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the API operation involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and pricing of the XXX service before you call this API operation.</b>&quot; as the first sentence. Make &quot;pricing&quot; a hyperlink to <a href="https://www.aliyun.com/price/product#/ecs/detail">https://www.aliyun.com/price/product#/ecs/detail</a>.</para>
+        /// <para>If the API involves fees, add the bold text &quot;<b>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/ecs/detail">pricing</a> of the XXX product before you call this API operation.</b>&quot; as the first sentence.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2748,7 +2748,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs synchronous multimodal content moderation. Supports image base64 strings.</para>
+        /// <para>Detects multimodal content synchronously and supports Base64-encoded image strings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2804,7 +2804,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs synchronous multimodal content moderation. Supports image base64 strings.</para>
+        /// <para>Detects multimodal content synchronously and supports Base64-encoded image strings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2860,7 +2860,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs synchronous multimodal content moderation. Supports image base64 strings.</para>
+        /// <para>Detects multimodal content synchronously and supports Base64-encoded image strings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2878,7 +2878,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs synchronous multimodal content moderation. Supports image base64 strings.</para>
+        /// <para>Detects multimodal content synchronously and supports Base64-encoded image strings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2896,7 +2896,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides a WebSocket-based multimodal detection API for AI safety guardrails. This API supports content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, malicious URL detection, and other comprehensive detection capabilities.</para>
+        /// <para>Provides a multimodal detection API for AI security guardrails over the WebSocket protocol, offering comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2934,7 +2934,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides a WebSocket-based multimodal detection API for AI safety guardrails. This API supports content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, malicious URL detection, and other comprehensive detection capabilities.</para>
+        /// <para>Provides a multimodal detection API for AI security guardrails over the WebSocket protocol, offering comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2972,7 +2972,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides a WebSocket-based multimodal detection API for AI safety guardrails. This API supports content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, malicious URL detection, and other comprehensive detection capabilities.</para>
+        /// <para>Provides a multimodal detection API for AI security guardrails over the WebSocket protocol, offering comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2990,7 +2990,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides a WebSocket-based multimodal detection API for AI safety guardrails. This API supports content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, malicious URL detection, and other comprehensive detection capabilities.</para>
+        /// <para>Provides a multimodal detection API for AI security guardrails over the WebSocket protocol, offering comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3008,15 +3008,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Multimodal-Asynchronous Detection</para>
+        /// <para>Performs asynchronous multimodal detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The asynchronous URL moderation service supports two billing methods: pay-as-you-go and resource plan usage.</para>
+        /// <para>The asynchronous URL detection service supports two billing methods: pay-as-you-go and resource plans.</para>
         /// <list type="bullet">
-        /// <item><description>After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. No charges apply if you do not invoke the service.</description></item>
-        /// <item><description>If your moderation volume is large or your moderation needs are relatively stable, purchase a resource plan in advance. Larger resource plans offer greater discounts. You can stack multiple resource plans.</description></item>
+        /// <item><description>After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. You are not charged if you do not call the service.</description></item>
+        /// <item><description>If you have a large moderation volume or relatively fixed moderation requirements, purchase resource plans in advance. Larger resource plan specifications provide greater discounts. You can purchase and use multiple resource plans.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3063,15 +3063,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Multimodal-Asynchronous Detection</para>
+        /// <para>Performs asynchronous multimodal detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The asynchronous URL moderation service supports two billing methods: pay-as-you-go and resource plan usage.</para>
+        /// <para>The asynchronous URL detection service supports two billing methods: pay-as-you-go and resource plans.</para>
         /// <list type="bullet">
-        /// <item><description>After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. No charges apply if you do not invoke the service.</description></item>
-        /// <item><description>If your moderation volume is large or your moderation needs are relatively stable, purchase a resource plan in advance. Larger resource plans offer greater discounts. You can stack multiple resource plans.</description></item>
+        /// <item><description>After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. You are not charged if you do not call the service.</description></item>
+        /// <item><description>If you have a large moderation volume or relatively fixed moderation requirements, purchase resource plans in advance. Larger resource plan specifications provide greater discounts. You can purchase and use multiple resource plans.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3118,15 +3118,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Multimodal-Asynchronous Detection</para>
+        /// <para>Performs asynchronous multimodal detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The asynchronous URL moderation service supports two billing methods: pay-as-you-go and resource plan usage.</para>
+        /// <para>The asynchronous URL detection service supports two billing methods: pay-as-you-go and resource plans.</para>
         /// <list type="bullet">
-        /// <item><description>After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. No charges apply if you do not invoke the service.</description></item>
-        /// <item><description>If your moderation volume is large or your moderation needs are relatively stable, purchase a resource plan in advance. Larger resource plans offer greater discounts. You can stack multiple resource plans.</description></item>
+        /// <item><description>After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. You are not charged if you do not call the service.</description></item>
+        /// <item><description>If you have a large moderation volume or relatively fixed moderation requirements, purchase resource plans in advance. Larger resource plan specifications provide greater discounts. You can purchase and use multiple resource plans.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3145,15 +3145,15 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Multimodal-Asynchronous Detection</para>
+        /// <para>Performs asynchronous multimodal detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The asynchronous URL moderation service supports two billing methods: pay-as-you-go and resource plan usage.</para>
+        /// <para>The asynchronous URL detection service supports two billing methods: pay-as-you-go and resource plans.</para>
         /// <list type="bullet">
-        /// <item><description>After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. No charges apply if you do not invoke the service.</description></item>
-        /// <item><description>If your moderation volume is large or your moderation needs are relatively stable, purchase a resource plan in advance. Larger resource plans offer greater discounts. You can stack multiple resource plans.</description></item>
+        /// <item><description>After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. You are not charged if you do not call the service.</description></item>
+        /// <item><description>If you have a large moderation volume or relatively fixed moderation requirements, purchase resource plans in advance. Larger resource plan specifications provide greater discounts. You can purchase and use multiple resource plans.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3172,12 +3172,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This service uses dynamic policies and models to defend against adversarial content. It provides moderation services for various business scenarios and detects different types of violations.</para>
+        /// <para>Provides content moderation services for various business scenarios by using dynamic policies and model-enhanced adversarial mutation to identify various violation risks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, review the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> for Text Moderation Plus.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> of Text Moderation Enhanced Edition.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3223,12 +3223,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This service uses dynamic policies and models to defend against adversarial content. It provides moderation services for various business scenarios and detects different types of violations.</para>
+        /// <para>Provides content moderation services for various business scenarios by using dynamic policies and model-enhanced adversarial mutation to identify various violation risks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, review the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> for Text Moderation Plus.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> of Text Moderation Enhanced Edition.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3274,12 +3274,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This service uses dynamic policies and models to defend against adversarial content. It provides moderation services for various business scenarios and detects different types of violations.</para>
+        /// <para>Provides content moderation services for various business scenarios by using dynamic policies and model-enhanced adversarial mutation to identify various violation risks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, review the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> for Text Moderation Plus.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> of Text Moderation Enhanced Edition.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3297,12 +3297,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This service uses dynamic policies and models to defend against adversarial content. It provides moderation services for various business scenarios and detects different types of violations.</para>
+        /// <para>Provides content moderation services for various business scenarios by using dynamic policies and model-enhanced adversarial mutation to identify various violation risks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, review the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> for Text Moderation Plus.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> of Text Moderation Enhanced Edition.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3320,12 +3320,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Text Moderation Plus is an upgraded service that moderates the input instructions and generated text of large language models (LLMs). This service can retrieve standard answers for specific input instructions and lets you enable or disable moderation labels.</para>
+        /// <para>Provides the PLUS edition of the enhanced text moderation service, which moderates input prompts and generated text for large language models (LLMs). It supports retrieving standard answers for specific model input prompts and allows you to enable or disable moderation labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activate AI Guardrails Pro</a> and make sure that you understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> for Text Moderation Plus.</para>
+        /// <para>Before you call this operation, make sure that you have <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activated the enhanced Content Moderation service</a> and fully understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> of the PLUS edition of the enhanced text moderation service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3371,12 +3371,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Text Moderation Plus is an upgraded service that moderates the input instructions and generated text of large language models (LLMs). This service can retrieve standard answers for specific input instructions and lets you enable or disable moderation labels.</para>
+        /// <para>Provides the PLUS edition of the enhanced text moderation service, which moderates input prompts and generated text for large language models (LLMs). It supports retrieving standard answers for specific model input prompts and allows you to enable or disable moderation labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activate AI Guardrails Pro</a> and make sure that you understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> for Text Moderation Plus.</para>
+        /// <para>Before you call this operation, make sure that you have <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activated the enhanced Content Moderation service</a> and fully understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> of the PLUS edition of the enhanced text moderation service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3422,12 +3422,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Text Moderation Plus is an upgraded service that moderates the input instructions and generated text of large language models (LLMs). This service can retrieve standard answers for specific input instructions and lets you enable or disable moderation labels.</para>
+        /// <para>Provides the PLUS edition of the enhanced text moderation service, which moderates input prompts and generated text for large language models (LLMs). It supports retrieving standard answers for specific model input prompts and allows you to enable or disable moderation labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activate AI Guardrails Pro</a> and make sure that you understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> for Text Moderation Plus.</para>
+        /// <para>Before you call this operation, make sure that you have <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activated the enhanced Content Moderation service</a> and fully understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> of the PLUS edition of the enhanced text moderation service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3445,12 +3445,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Text Moderation Plus is an upgraded service that moderates the input instructions and generated text of large language models (LLMs). This service can retrieve standard answers for specific input instructions and lets you enable or disable moderation labels.</para>
+        /// <para>Provides the PLUS edition of the enhanced text moderation service, which moderates input prompts and generated text for large language models (LLMs). It supports retrieving standard answers for specific model input prompts and allows you to enable or disable moderation labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activate AI Guardrails Pro</a> and make sure that you understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> for Text Moderation Plus.</para>
+        /// <para>Before you call this operation, make sure that you have <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activated the enhanced Content Moderation service</a> and fully understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> of the PLUS edition of the enhanced text moderation service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3928,12 +3928,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the task result of a video moderation node from the enhanced video moderation service.</para>
+        /// <para>Queries the task result of the video moderation node in Video Moderation Enhanced Edition.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not billed. Set the polling interval to 30 seconds (query results 30 seconds after submitting the asynchronous detection task). The maximum query window is 24 hours. After 24 hours, results are automatically deleted.</para>
+        /// <para>This API operation is free of charge. Set the query interval to 30 seconds (that is, query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3979,12 +3979,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the task result of a video moderation node from the enhanced video moderation service.</para>
+        /// <para>Queries the task result of the video moderation node in Video Moderation Enhanced Edition.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not billed. Set the polling interval to 30 seconds (query results 30 seconds after submitting the asynchronous detection task). The maximum query window is 24 hours. After 24 hours, results are automatically deleted.</para>
+        /// <para>This API operation is free of charge. Set the query interval to 30 seconds (that is, query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4030,12 +4030,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the task result of a video moderation node from the enhanced video moderation service.</para>
+        /// <para>Queries the task result of the video moderation node in Video Moderation Enhanced Edition.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not billed. Set the polling interval to 30 seconds (query results 30 seconds after submitting the asynchronous detection task). The maximum query window is 24 hours. After 24 hours, results are automatically deleted.</para>
+        /// <para>This API operation is free of charge. Set the query interval to 30 seconds (that is, query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4053,12 +4053,12 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the task result of a video moderation node from the enhanced video moderation service.</para>
+        /// <para>Queries the task result of the video moderation node in Video Moderation Enhanced Edition.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not billed. Set the polling interval to 30 seconds (query results 30 seconds after submitting the asynchronous detection task). The maximum query window is 24 hours. After 24 hours, results are automatically deleted.</para>
+        /// <para>This API operation is free of charge. Set the query interval to 30 seconds (that is, query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4332,7 +4332,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the detection results for enhanced voice moderation.</para>
+        /// <para>Retrieves the detection results of the enhanced audio moderation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4378,7 +4378,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the detection results for enhanced voice moderation.</para>
+        /// <para>Retrieves the detection results of the enhanced audio moderation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4424,7 +4424,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the detection results for enhanced voice moderation.</para>
+        /// <para>Retrieves the detection results of the enhanced audio moderation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4442,7 +4442,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the detection results for enhanced voice moderation.</para>
+        /// <para>Retrieves the detection results of the enhanced audio moderation.</para>
         /// </summary>
         /// 
         /// <param name="request">

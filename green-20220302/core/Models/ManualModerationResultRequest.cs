@@ -16,7 +16,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>\&quot;taskId\&quot;:\&quot;m_tx_8oaprwnGUKuuLYNwV21JRf-VQjzQX3\&quot;</para>
+        /// <para>&quot;taskId&quot;:&quot;m_tx_8oaprwnGUKuuLYNwV21JRf-VQjzQX3&quot;</para>
         /// </summary>
         [NameInMap("ServiceParameters")]
         [Validation(Required=false)]

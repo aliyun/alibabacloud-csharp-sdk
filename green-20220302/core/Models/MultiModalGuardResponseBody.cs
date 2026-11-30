@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public MultiModalGuardResponseBodyData Data { get; set; }
         public class MultiModalGuardResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The data ID of the detection object.</para>
+            /// <para>The data ID of the detected object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>data1234</para>
@@ -44,7 +44,13 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public List<MultiModalGuardResponseBodyDataDetail> Detail { get; set; }
             public class MultiModalGuardResponseBodyDataDetail : TeaModel {
                 /// <summary>
-                /// <para>The risk level.</para>
+                /// <para>The risk level. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>high: High risk. If a custom dictionary is hit, the risk level defaults to high.</description></item>
+                /// <item><description>medium: Medium risk.</description></item>
+                /// <item><description>low: Low risk.</description></item>
+                /// <item><description>none: No risk detected.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>none</para>
@@ -61,7 +67,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public List<MultiModalGuardResponseBodyDataDetailResult> Result { get; set; }
                 public class MultiModalGuardResponseBodyDataDetailResult : TeaModel {
                     /// <summary>
-                    /// <para>The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.</para>
+                    /// <para>The confidence score, ranging from 0 to 100, rounded to two decimal places.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -71,17 +77,17 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public float? Confidence { get; set; }
 
                     /// <summary>
-                    /// <para>The description of the label.</para>
+                    /// <para>The label description.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>疑似违禁行为</para>
+                    /// <para>Suspected prohibited behavior</para>
                     /// </summary>
                     [NameInMap("Description")]
                     [Validation(Required=false)]
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The extended information about the detection results.</para>
+                    /// <para>The extended information of the detection results.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{}</para>
@@ -101,7 +107,13 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string Label { get; set; }
 
                     /// <summary>
-                    /// <para>The risk level.</para>
+                    /// <para>The risk level. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>high: High risk. If a custom dictionary is hit, the risk level defaults to high.</description></item>
+                    /// <item><description>medium: Medium risk.</description></item>
+                    /// <item><description>low: Low risk.</description></item>
+                    /// <item><description>none: No risk detected.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>none</para>
@@ -113,7 +125,13 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 }
 
                 /// <summary>
-                /// <para>The moderation suggestion. Valid values: -<b>block</b>: The content is non-compliant. -<b>pass</b>: The content is compliant.</para>
+                /// <para>The moderation suggestion. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>block: Block the content.</description></item>
+                /// <item><description>pass: Allow the content.</description></item>
+                /// <item><description>watch: Monitor the content.</description></item>
+                /// <item><description>mask: Mask the content.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pass</para>
@@ -123,7 +141,17 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public string Suggestion { get; set; }
 
                 /// <summary>
-                /// <para>The type.</para>
+                /// <para>The detection type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>contentModeration: content compliance detection.</description></item>
+                /// <item><description>promptAttack: prompt attack detection.</description></item>
+                /// <item><description>sensitiveData: sensitive content detection.</description></item>
+                /// <item><description>modelHallucination: model hallucination.</description></item>
+                /// <item><description>maliciousFile: malicious file detection.</description></item>
+                /// <item><description>maliciousUrl: malicious URL detection.</description></item>
+                /// <item><description>waterMark: digital watermark identifier.</description></item>
+                /// <item><description>customLabel: custom detection agent.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>contentModeration</para>
@@ -135,7 +163,13 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             }
 
             /// <summary>
-            /// <para>The moderation suggestion. Valid values: -block: The content is non-compliant. -pass: The content is compliant.</para>
+            /// <para>The moderation suggestion. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>block: Block the content.</description></item>
+            /// <item><description>pass: Allow the content.</description></item>
+            /// <item><description>watch: Monitor the content.</description></item>
+            /// <item><description>mask: Mask the content.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>pass</para>

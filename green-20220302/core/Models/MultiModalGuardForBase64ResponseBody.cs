@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             /// <para>The data ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>data-demo-001</para>
             /// </summary>
             [NameInMap("DataId")]
             [Validation(Required=false)]
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The extension information.</para>
+                    /// <para>The extended information.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>JSON-formatted data</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 }
 
                 /// <summary>
-                /// <para>The suggested action.</para>
+                /// <para>The recommended action.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pass</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             }
 
             /// <summary>
-            /// <para>The suggested action.</para>
+            /// <para>The recommended action.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pass</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>XXXX</para>
+        /// <para>9d2573c1-9e19-4d45-a42c-8a63d2170e10</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

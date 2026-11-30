@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public MultiModalGuardAsyncResultResponseBodyData Data { get; set; }
         public class MultiModalGuardAsyncResultResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The segmented audio moderation results.</para>
+            /// <para>The segmented results of audio moderation.</para>
             /// </summary>
             [NameInMap("AudioResult")]
             [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public List<MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetails> SliceDetails { get; set; }
                 public class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetails : TeaModel {
                     /// <summary>
-                    /// <para>The moderation details.</para>
+                    /// <para>The detection details.</para>
                     /// </summary>
                     [NameInMap("Detail")]
                     [Validation(Required=false)]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         /// <summary>
                         /// <para>The risk level. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>high: High risk. If a custom dictionary is hit, the risk level is high by default.</description></item>
+                        /// <item><description>high: High risk. If a custom dictionary is hit, the risk level defaults to high.</description></item>
                         /// <item><description>medium: Medium risk.</description></item>
                         /// <item><description>low: Low risk.</description></item>
                         /// <item><description>none: No risk detected.</description></item>
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public string Level { get; set; }
 
                         /// <summary>
-                        /// <para>The list of moderation results.</para>
+                        /// <para>The list of detection results.</para>
                         /// </summary>
                         [NameInMap("Result")]
                         [Validation(Required=false)]
                         public List<MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult> Result { get; set; }
                         public class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult : TeaModel {
                             /// <summary>
-                            /// <para>The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.</para>
+                            /// <para>The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>90</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                             public string Description { get; set; }
 
                             /// <summary>
-                            /// <para>The extended information of the moderation result.</para>
+                            /// <para>The extended information of the detection result.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>{}</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                             /// <summary>
                             /// <para>The risk level. Valid values:</para>
                             /// <list type="bullet">
-                            /// <item><description>high: High risk. If a custom dictionary is hit, the risk level is high by default.</description></item>
+                            /// <item><description>high: High risk. If a custom dictionary is hit, the risk level defaults to high.</description></item>
                             /// <item><description>medium: Medium risk.</description></item>
                             /// <item><description>low: Low risk.</description></item>
                             /// <item><description>none: No risk detected.</description></item>
@@ -131,10 +131,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         /// <summary>
                         /// <para>The moderation suggestion. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>block: Block the content.</description></item>
-                        /// <item><description>pass: Allow the content.</description></item>
-                        /// <item><description>watch: Review the content.</description></item>
-                        /// <item><description>mask: Mask the content.</description></item>
+                        /// <item><description>block: Block.</description></item>
+                        /// <item><description>pass: Pass.</description></item>
+                        /// <item><description>watch: Monitor.</description></item>
+                        /// <item><description>mask: Redact.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -145,9 +145,9 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public string Suggestion { get; set; }
 
                         /// <summary>
-                        /// <para>The moderation type. Valid values:</para>
+                        /// <para>The detection type. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>contentModeration: Content compliance moderation.</description></item>
+                        /// <item><description>contentModeration: Content compliance detection.</description></item>
                         /// <item><description>promptAttack: Prompt attack detection.</description></item>
                         /// <item><description>sensitiveData: Sensitive content detection.</description></item>
                         /// <item><description>modelHallucination: Model hallucination detection.</description></item>
@@ -186,10 +186,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     /// <summary>
                     /// <para>The moderation suggestion. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>block: Block the content.</description></item>
-                    /// <item><description>pass: Allow the content.</description></item>
-                    /// <item><description>watch: Review the content.</description></item>
-                    /// <item><description>mask: Mask the content.</description></item>
+                    /// <item><description>block: Block.</description></item>
+                    /// <item><description>pass: Pass.</description></item>
+                    /// <item><description>watch: Monitor.</description></item>
+                    /// <item><description>mask: Redact.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             }
 
             /// <summary>
-            /// <para>The value of the dataId parameter passed in the API request. If this parameter is not passed in the request, this field is not returned.</para>
+            /// <para>The value of dataId passed in the API request. If this parameter is not passed in the request, this field is not returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>data1234</para>
@@ -261,14 +261,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public MultiModalGuardAsyncResultResponseBodyDataFrameResult FrameResult { get; set; }
             public class MultiModalGuardAsyncResultResponseBodyDataFrameResult : TeaModel {
                 /// <summary>
-                /// <para>The frame moderation results.</para>
+                /// <para>The frame detection results.</para>
                 /// </summary>
                 [NameInMap("Frames")]
                 [Validation(Required=false)]
                 public List<MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames> Frames { get; set; }
                 public class MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames : TeaModel {
                     /// <summary>
-                    /// <para>The list of moderation results.</para>
+                    /// <para>The list of detection results.</para>
                     /// </summary>
                     [NameInMap("Detail")]
                     [Validation(Required=false)]
@@ -277,7 +277,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         /// <summary>
                         /// <para>The risk level. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>high: High risk. If a custom dictionary is hit, the risk level is high by default.</description></item>
+                        /// <item><description>high: High risk. If a custom dictionary is hit, the risk level defaults to high.</description></item>
                         /// <item><description>medium: Medium risk.</description></item>
                         /// <item><description>low: Low risk.</description></item>
                         /// <item><description>none: No risk detected.</description></item>
@@ -291,14 +291,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public string Level { get; set; }
 
                         /// <summary>
-                        /// <para>The moderation result.</para>
+                        /// <para>The detection result.</para>
                         /// </summary>
                         [NameInMap("Result")]
                         [Validation(Required=false)]
                         public List<MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult> Result { get; set; }
                         public class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult : TeaModel {
                             /// <summary>
-                            /// <para>The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.</para>
+                            /// <para>The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>80</para>
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                             public string Description { get; set; }
 
                             /// <summary>
-                            /// <para>The extended information of the moderation result.</para>
+                            /// <para>The extended information of the detection result.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>{}</para>
@@ -340,7 +340,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                             /// <summary>
                             /// <para>The risk level. Valid values:</para>
                             /// <list type="bullet">
-                            /// <item><description>high: High risk. If a custom dictionary is hit, the risk level is high by default.</description></item>
+                            /// <item><description>high: High risk. If a custom dictionary is hit, the risk level defaults to high.</description></item>
                             /// <item><description>medium: Medium risk.</description></item>
                             /// <item><description>low: Low risk.</description></item>
                             /// <item><description>none: No risk detected.</description></item>
@@ -358,10 +358,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         /// <summary>
                         /// <para>The moderation suggestion. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>block: Block the content.</description></item>
-                        /// <item><description>pass: Allow the content.</description></item>
-                        /// <item><description>watch: Review the content.</description></item>
-                        /// <item><description>mask: Mask the content.</description></item>
+                        /// <item><description>block: Block.</description></item>
+                        /// <item><description>pass: Pass.</description></item>
+                        /// <item><description>watch: Monitor.</description></item>
+                        /// <item><description>mask: Redact.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -372,9 +372,9 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public string Suggestion { get; set; }
 
                         /// <summary>
-                        /// <para>The moderation type. Valid values:</para>
+                        /// <para>The detection type. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>contentModeration: Content compliance moderation.</description></item>
+                        /// <item><description>contentModeration: Content compliance detection.</description></item>
                         /// <item><description>promptAttack: Prompt attack detection.</description></item>
                         /// <item><description>sensitiveData: Sensitive content detection.</description></item>
                         /// <item><description>modelHallucination: Model hallucination detection.</description></item>
@@ -411,7 +411,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string ErrorMsg { get; set; }
 
                     /// <summary>
-                    /// <para>The position of the captured frame.</para>
+                    /// <para>The frame offset.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1.5</para>
@@ -423,10 +423,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     /// <summary>
                     /// <para>The moderation suggestion. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>block: Block the content.</description></item>
-                    /// <item><description>pass: Allow the content.</description></item>
-                    /// <item><description>watch: Review the content.</description></item>
-                    /// <item><description>mask: Mask the content.</description></item>
+                    /// <item><description>block: Block.</description></item>
+                    /// <item><description>pass: Pass.</description></item>
+                    /// <item><description>watch: Monitor.</description></item>
+                    /// <item><description>mask: Redact.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -471,10 +471,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 /// <summary>
                 /// <para>The moderation suggestion. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>block: Block the content.</description></item>
-                /// <item><description>pass: Allow the content.</description></item>
-                /// <item><description>watch: Review the content.</description></item>
-                /// <item><description>mask: Mask the content.</description></item>
+                /// <item><description>block: Block.</description></item>
+                /// <item><description>pass: Pass.</description></item>
+                /// <item><description>watch: Monitor.</description></item>
+                /// <item><description>mask: Redact.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -497,7 +497,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string LiveId { get; set; }
 
             /// <summary>
-            /// <para>The data masking result.</para>
+            /// <para>The data redaction result.</para>
             /// </summary>
             [NameInMap("RedactResult")]
             [Validation(Required=false)]
@@ -514,7 +514,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public string ProcessType { get; set; }
 
                 /// <summary>
-                /// <para>The name of the OSS bucket that stores the masked object.</para>
+                /// <para>The name of the OSS bucket that stores the redacted object.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test_bucket</para>
@@ -524,7 +524,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public string ResultOssBucketName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the OSS object for the masked data.</para>
+                /// <para>The name of the redacted OSS object.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>video.mp4</para>
@@ -534,7 +534,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public string ResultOssObjectName { get; set; }
 
                 /// <summary>
-                /// <para>The region of the masked OSS object.</para>
+                /// <para>The region of the redacted OSS object.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shanghai</para>
@@ -544,7 +544,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public string ResultOssRegionId { get; set; }
 
                 /// <summary>
-                /// <para>The temporary URL of the masked object.</para>
+                /// <para>The temporary URL of the redacted object.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://XX">https://XX</a></para>
@@ -554,7 +554,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public string ResultUrl { get; set; }
 
                 /// <summary>
-                /// <para>The URL of the object before masking.</para>
+                /// <para>The source URL before redaction.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://XX">https://XX</a></para>
@@ -578,10 +578,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             /// <summary>
             /// <para>The suggestion. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>block: Block the content.</description></item>
-            /// <item><description>pass: Allow the content.</description></item>
-            /// <item><description>watch: Review the content.</description></item>
-            /// <item><description>mask: Mask the content.</description></item>
+            /// <item><description>block: Block.</description></item>
+            /// <item><description>pass: Pass.</description></item>
+            /// <item><description>watch: Monitor.</description></item>
+            /// <item><description>mask: Redact.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

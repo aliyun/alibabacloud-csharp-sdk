@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class MultiModalAgentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. A value of 200 indicates success.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -64,16 +64,16 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public string Label { get; set; }
 
                 /// <summary>
-                /// <para>The result description when the session is terminated.</para>
+                /// <para>The result description when the session is terminated. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>SESSION_KILLED</b>: The session is terminated.</description></item>
+                /// <item><description><b>SESSION_KILLED</b>: The session is terminated successfully.</description></item>
                 /// <item><description><b>SESSION_EXPIRED</b>: The session has expired.</description></item>
-                /// <item><description><b>SESSION_NO_PERMISSION</b>: The account used to terminate the session has insufficient permissions.</description></item>
-                /// <item><description><b>SESSION_ACCOUNT_ERROR</b>: The account or password used to terminate the session is incorrect.</description></item>
-                /// <item><description><b>SESSION_IGNORED_USER</b>: The session belongs to an account that does not need to be terminated.</description></item>
-                /// <item><description><b>SESSION_INTERNAL_USER_OR_COMMAND</b>: The session or command belongs to an Alibaba Cloud operations account.</description></item>
+                /// <item><description><b>SESSION_NO_PERMISSION</b>: Operations account used to terminate the session has insufficient permissions.</description></item>
+                /// <item><description><b>SESSION_ACCOUNT_ERROR</b>: Operations account or password used to terminate the session is incorrect.</description></item>
+                /// <item><description><b>SESSION_IGNORED_USER</b>: The session of operations account does not need to be terminated.</description></item>
+                /// <item><description><b>SESSION_INTERNAL_USER_OR_COMMAND</b>: The session or command belongs to an Alibaba Cloud O&amp;M account.</description></item>
                 /// <item><description><b>SESSION_KILL_TASK_TIMEOUT</b>: The session termination timed out.</description></item>
-                /// <item><description><b>SESSION_OTHER_ERROR</b>: Other errors.</description></item>
+                /// <item><description><b>SESSION_OTHER_ERROR</b>: Other errors occurred.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -88,13 +88,13 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             /// <summary>
             /// <para>The risk level, which is returned based on the configured high and low risk scores. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>high: high risk.</para>
+            /// <item><description><para>high: high risk</para>
             /// </description></item>
-            /// <item><description><para>medium: medium risk.</para>
+            /// <item><description><para>medium: medium risk</para>
             /// </description></item>
-            /// <item><description><para>low: low risk.</para>
+            /// <item><description><para>low: low risk</para>
             /// </description></item>
-            /// <item><description><para>none: no risk detected.</para>
+            /// <item><description><para>none: no risk detected</para>
             /// </description></item>
             /// </list>
             /// 
@@ -114,6 +114,9 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public class MultiModalAgentResponseBodyDataUsage : TeaModel {
                 /// <summary>
                 /// <para>The agent details.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;Agent1&quot;:{&quot;promptLength&quot;:789,&quot;contentLength&quot;:1376},&quot;Agent2&quot;:{&quot;promptLength&quot;:587,&quot;contentLength&quot;:1376}}</para>
                 /// </summary>
                 [NameInMap("AgentDetail")]
                 [Validation(Required=false)]
@@ -130,7 +133,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public long? ContentLength { get; set; }
 
                 /// <summary>
-                /// <para>The credits consumed.</para>
+                /// <para>The consumed credits.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.23</para>
@@ -164,7 +167,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</para>

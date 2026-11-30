@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         /// <para>The TaskId of the task to cancel.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;taskId\&quot;:\&quot;vi_s_4O9gp7GfNQdx9GOqdekFmk-1z2RJT\&quot;}</para>
+        /// <para>{&quot;taskId&quot;:&quot;vi_s_4O9gp7GfNQdx9GOqdekFmk-1z2RJT&quot;}</para>
         /// </summary>
         [NameInMap("ServiceParameters")]
         [Validation(Required=false)]

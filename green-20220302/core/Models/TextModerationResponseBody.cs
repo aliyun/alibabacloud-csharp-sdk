@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class TextModerationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public TextModerationResponseBodyData Data { get; set; }
         public class TextModerationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The \<c>accountId\\</c> specified in the request.</para>
+            /// <para>The account ID passed in the request parameters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             /// <summary>
             /// <para>The data ID of the moderated object.</para>
             /// <remarks>
-            /// <para>If you specify the dataId parameter in the request, its value is returned in this parameter.</para>
+            /// <para>If dataId is specified in the moderation request parameters, the corresponding dataId is returned.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -50,34 +50,34 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string DataId { get; set; }
 
             /// <summary>
-            /// <para>The description of the label.</para>
+            /// <para>The label description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>疑似广告内容</para>
+            /// <para>Suspected advertising content</para>
             /// </summary>
             [NameInMap("descriptions")]
             [Validation(Required=false)]
             public string Descriptions { get; set; }
 
             /// <summary>
-            /// <para>The \<c>deviceId\\</c> specified in the request.</para>
+            /// <para>The device ID passed in the request parameters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxxxx</para>
+            /// <para>device-demo-001</para>
             /// </summary>
             [NameInMap("deviceId")]
             [Validation(Required=false)]
             public string DeviceId { get; set; }
 
             /// <summary>
-            /// <para>Auxiliary reference information for the text.</para>
+            /// <para>The auxiliary reference information for the text.</para>
             /// </summary>
             [NameInMap("ext")]
             [Validation(Required=false)]
             public TextModerationResponseBodyDataExt Ext { get; set; }
             public class TextModerationResponseBodyDataExt : TeaModel {
                 /// <summary>
-                /// <para>The output from the Large Language Model (LLM).</para>
+                /// <para>The output content of the large language model.</para>
                 /// </summary>
                 [NameInMap("llmContent")]
                 [Validation(Required=false)]
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     /// <para>The output content.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>正常。文本中无风险内容。</para>
+                    /// <para>Normal. The text contains no risky content</para>
                     /// </summary>
                     [NameInMap("outputText")]
                     [Validation(Required=false)]
@@ -98,7 +98,19 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             }
 
             /// <summary>
-            /// <para>The moderation labels. If multiple labels are returned, they are separated by commas (,). Valid values: ad: advertisement profanity: profanity contraband: contraband sexual_content: sexual content violence: violent and terrorist content nonsense: meaningless content spam: spam negative_content: undesirable content cyberbullying: cyberbullying C_customized: A match in a custom library</para>
+            /// <para>The labels. Multiple labels are separated by commas (,). Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>ad: advertisement</description></item>
+            /// <item><description>profanity: profanity</description></item>
+            /// <item><description>contraband: contraband</description></item>
+            /// <item><description>sexual_content: pornography</description></item>
+            /// <item><description>violence: violence and terrorism</description></item>
+            /// <item><description>nonsense: spamming</description></item>
+            /// <item><description>spam: spam</description></item>
+            /// <item><description>negative_content: negative scenario</description></item>
+            /// <item><description>cyberbullying: cyberbullying</description></item>
+            /// <item><description>C_customized: custom library hit</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>porn</para>
@@ -108,7 +120,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string Labels { get; set; }
 
             /// <summary>
-            /// <para>The ID of the manual review task.</para>
+            /// <para>The manual moderation task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxxxx-xxxxx</para>
@@ -118,32 +130,23 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string ManualTaskId { get; set; }
 
             /// <summary>
-            /// <para>A JSON string that contains the reason for the moderation result. The string includes the following fields:</para>
+            /// <para>The JSON string for cause identification, which contains the following fields:</para>
             /// <ol>
-            /// <item><description><para>riskTips: The sub-labels.</para>
-            /// </description></item>
-            /// <item><description><para>riskWords: The detected risk words.</para>
-            /// </description></item>
-            /// <item><description><para>adNums: The detected ad-related numbers.</para>
-            /// </description></item>
-            /// <item><description><para>customizedWords: The detected custom words.</para>
-            /// </description></item>
-            /// <item><description><para>customizedLibs: The names of the custom libraries that contain a match.</para>
-            /// </description></item>
-            /// <item><description><para>riskLevel: The risk level, which is recommended by the system. Valid values:</para>
-            /// </description></item>
+            /// <item><description>riskTips: the fine-grained labels.</description></item>
+            /// <item><description>riskWords: the hit risk words.</description></item>
+            /// <item><description>adNums: the hit advertisement accounts.</description></item>
+            /// <item><description>customizedWords: the hit custom words.</description></item>
+            /// <item><description>customizedLibs: the names of the hit custom word libraries.</description></item>
+            /// <item><description>riskLevel: the risk level, which is returned based on the risk level recommended by the system. Valid values:</description></item>
             /// </ol>
             /// <list type="bullet">
-            /// <item><description><para>high: high risk</para>
-            /// </description></item>
-            /// <item><description><para>medium: medium risk</para>
-            /// </description></item>
-            /// <item><description><para>low: low risk</para>
-            /// </description></item>
+            /// <item><description>high: high risk</description></item>
+            /// <item><description>medium: medium risk</description></item>
+            /// <item><description>low: low risk</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;riskLevel\&quot;:\&quot;high\&quot;,\&quot;riskTips\&quot;:\&quot;色情_低俗词\&quot;,\&quot;riskWords\&quot;:\&quot;色情服务\&quot;}</para>
+            /// <para>{&quot;riskLevel&quot;:&quot;high&quot;,&quot;riskTips&quot;:&quot;Pornography_Vulgar words&quot;,&quot;riskWords&quot;:&quot;Pornographic services&quot;}</para>
             /// </summary>
             [NameInMap("reason")]
             [Validation(Required=false)]
@@ -152,7 +155,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         }
 
         /// <summary>
-        /// <para>The response message for the request.</para>
+        /// <para>The response message returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>

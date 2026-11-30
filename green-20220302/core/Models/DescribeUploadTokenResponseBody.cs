@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class DescribeUploadTokenResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates that the request was successful.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -37,17 +37,17 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string AccessKeyId { get; set; }
 
             /// <summary>
-            /// <para>The temporary authorization secret.</para>
+            /// <para>The AccessKey secret of the temporary credential.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxx</para>
+            /// <para>wJalrXUtnFEMIK7MDENGbPxRfiCYEXAMPLEKEY</para>
             /// </summary>
             [NameInMap("AccessKeySecret")]
             [Validation(Required=false)]
             public string AccessKeySecret { get; set; }
 
             /// <summary>
-            /// <para>The bucket name.</para>
+            /// <para>The name of the bucket.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss-cip-shanghai</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public int? Expiration { get; set; }
 
             /// <summary>
-            /// <para>The file prefix.</para>
+            /// <para>The file name prefix.</para>
             /// 
             /// <b>Example:</b>
             /// <para>upload/1xxb89/</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string OssInternalEndPoint { get; set; }
 
             /// <summary>
-            /// <para>The Internet endpoint of OSS.</para>
+            /// <para>The public endpoint of OSS.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://oss-cn-shanghai.aliyuncs.com">https://oss-cn-shanghai.aliyuncs.com</a></para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             /// <para>The security token of the temporary credential for file upload.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxx</para>
+            /// <para>CAISrgJ1q6Ft5B2yfSjIr5EXAMPLETOKEN</para>
             /// </summary>
             [NameInMap("SecurityToken")]
             [Validation(Required=false)]

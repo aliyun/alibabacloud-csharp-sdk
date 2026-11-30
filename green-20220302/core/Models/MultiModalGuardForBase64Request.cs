@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class MultiModalGuardForBase64Request : TeaModel {
         /// <summary>
-        /// <para>The base64-encoded string of the document.</para>
+        /// <para>The Base64-encoded document string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{base64}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public string FileBase64Str { get; set; }
 
         /// <summary>
-        /// <para>The base64-encoded string of the image.</para>
+        /// <para>The Base64-encoded image string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{base64}</para>

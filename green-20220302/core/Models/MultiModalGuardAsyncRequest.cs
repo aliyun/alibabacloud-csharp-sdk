@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class MultiModalGuardAsyncRequest : TeaModel {
         /// <summary>
-        /// <para>The moderation service type. Valid values: <c>audio_security_check</c> and <c>video_security_check</c>.</para>
+        /// <para>The moderation service type. Valid values: audio_security_check and video_security_check.</para>
         /// 
         /// <b>Example:</b>
         /// <para>audio_security_check</para>

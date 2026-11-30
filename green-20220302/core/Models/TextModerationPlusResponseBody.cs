@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class TextModerationPlusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates that the request was successful.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The data that is returned.</para>
+        /// <para>The moderation result data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public TextModerationPlusResponseBodyData Data { get; set; }
         public class TextModerationPlusResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The AccountId from the request.</para>
+            /// <para>The AccountId parameter specified in the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456789</para>
@@ -37,37 +37,37 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string AccountId { get; set; }
 
             /// <summary>
-            /// <para>The suggested actions.</para>
+            /// <para>The suggestion.</para>
             /// </summary>
             [NameInMap("Advice")]
             [Validation(Required=false)]
             public List<TextModerationPlusResponseBodyDataAdvice> Advice { get; set; }
             public class TextModerationPlusResponseBodyDataAdvice : TeaModel {
                 /// <summary>
-                /// <para>The suggested answer.</para>
+                /// <para>The answer.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>XXX</para>
+                /// <para>This is a sample answer</para>
                 /// </summary>
                 [NameInMap("Answer")]
                 [Validation(Required=false)]
                 public string Answer { get; set; }
 
                 /// <summary>
-                /// <para>The label that was hit.</para>
+                /// <para>The matched label.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>XXX</para>
+                /// <para>inappropriate_profanity</para>
                 /// </summary>
                 [NameInMap("HitLabel")]
                 [Validation(Required=false)]
                 public string HitLabel { get; set; }
 
                 /// <summary>
-                /// <para>The name of the keyword library that was hit.</para>
+                /// <para>The name of the matched library.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>XXX</para>
+                /// <para>Sample keyword dictionary</para>
                 /// </summary>
                 [NameInMap("HitLibName")]
                 [Validation(Required=false)]
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string AttackLevel { get; set; }
 
             /// <summary>
-            /// <para>The prompt attack detection results.</para>
+            /// <para>The prompt attack detection result.</para>
             /// </summary>
             [NameInMap("AttackResult")]
             [Validation(Required=false)]
@@ -135,9 +135,9 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             }
 
             /// <summary>
-            /// <para>The ID of the data that was moderated.</para>
+            /// <para>The data ID of the moderated object.</para>
             /// <remarks>
-            /// <para>If you specify the \<c>dataId\\</c> parameter in the request, the value of this parameter is returned.</para>
+            /// <para>If dataId is specified in the request parameters, the corresponding data ID is returned here.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -158,24 +158,24 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string DetectedLanguage { get; set; }
 
             /// <summary>
-            /// <para>The auxiliary information.</para>
+            /// <para>The auxiliary reference information for the text.</para>
             /// </summary>
             [NameInMap("Ext")]
             [Validation(Required=false)]
             public TextModerationPlusResponseBodyDataExt Ext { get; set; }
             public class TextModerationPlusResponseBodyDataExt : TeaModel {
                 /// <summary>
-                /// <para>The LLM output.</para>
+                /// <para>The output content of the large language model.</para>
                 /// </summary>
                 [NameInMap("LlmContent")]
                 [Validation(Required=false)]
                 public TextModerationPlusResponseBodyDataExtLlmContent LlmContent { get; set; }
                 public class TextModerationPlusResponseBodyDataExtLlmContent : TeaModel {
                     /// <summary>
-                    /// <para>The output.</para>
+                    /// <para>The output content.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>正常。文本中无风险内容。</para>
+                    /// <para>Normal. The text contains no risky content</para>
                     /// </summary>
                     [NameInMap("OutputText")]
                     [Validation(Required=false)]
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             }
 
             /// <summary>
-            /// <para>The ID of the manual review task.</para>
+            /// <para>The ID of the manual moderation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxxxx-xxxxx</para>
@@ -196,14 +196,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string ManualTaskId { get; set; }
 
             /// <summary>
-            /// <para>The moderation results.</para>
+            /// <para>The result.</para>
             /// </summary>
             [NameInMap("Result")]
             [Validation(Required=false)]
             public List<TextModerationPlusResponseBodyDataResult> Result { get; set; }
             public class TextModerationPlusResponseBodyDataResult : TeaModel {
                 /// <summary>
-                /// <para>The confidence score. The value ranges from 0 to 100. The value is accurate to two decimal places.</para>
+                /// <para>The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>81.22</para>
@@ -213,27 +213,27 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public float? Confidence { get; set; }
 
                 /// <summary>
-                /// <para>The custom keywords that were hit.</para>
+                /// <para>The custom keyword matches.</para>
                 /// </summary>
                 [NameInMap("CustomizedHit")]
                 [Validation(Required=false)]
                 public List<TextModerationPlusResponseBodyDataResultCustomizedHit> CustomizedHit { get; set; }
                 public class TextModerationPlusResponseBodyDataResultCustomizedHit : TeaModel {
                     /// <summary>
-                    /// <para>The keywords that were hit, separated by commas.</para>
+                    /// <para>The matched keywords, separated by commas.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xxx</para>
+                    /// <para>Custom keywords</para>
                     /// </summary>
                     [NameInMap("KeyWords")]
                     [Validation(Required=false)]
                     public string KeyWords { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the keyword library.</para>
+                    /// <para>The name of the library.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>测试词库</para>
+                    /// <para>Test dictionary</para>
                     /// </summary>
                     [NameInMap("LibName")]
                     [Validation(Required=false)]
@@ -242,10 +242,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 }
 
                 /// <summary>
-                /// <para>The description of the label.</para>
+                /// <para>The label description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>未检测出风险</para>
+                /// <para>No risk detected</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
@@ -262,14 +262,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public string Label { get; set; }
 
                 /// <summary>
-                /// <para>The position information of the risk words.</para>
+                /// <para>The position information of risk words.</para>
                 /// </summary>
                 [NameInMap("RiskPositions")]
                 [Validation(Required=false)]
                 public List<TextModerationPlusResponseBodyDataResultRiskPositions> RiskPositions { get; set; }
                 public class TextModerationPlusResponseBodyDataResultRiskPositions : TeaModel {
                     /// <summary>
-                    /// <para>The end position of the non-compliant word.</para>
+                    /// <para>The end position of the sensitive word.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>6</para>
@@ -279,17 +279,17 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public int? EndPos { get; set; }
 
                     /// <summary>
-                    /// <para>The non-compliant word.</para>
+                    /// <para>The violating keyword.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>词A</para>
+                    /// <para>Word A</para>
                     /// </summary>
                     [NameInMap("RiskWord")]
                     [Validation(Required=false)]
                     public string RiskWord { get; set; }
 
                     /// <summary>
-                    /// <para>The start position of the non-compliant word.</para>
+                    /// <para>The start position of the sensitive word.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>4</para>
@@ -301,10 +301,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 }
 
                 /// <summary>
-                /// <para>The risk keywords that were hit.</para>
+                /// <para>The matched risk keywords.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>XXX</para>
+                /// <para>Word A, Word B</para>
                 /// </summary>
                 [NameInMap("RiskWords")]
                 [Validation(Required=false)]
@@ -343,7 +343,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string SensitiveLevel { get; set; }
 
             /// <summary>
-            /// <para>The sensitive data detection results.</para>
+            /// <para>The sensitive data detection result.</para>
             /// </summary>
             [NameInMap("SensitiveResult")]
             [Validation(Required=false)]
@@ -353,7 +353,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 /// <para>The description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>省份</para>
+                /// <para>Province</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
@@ -401,7 +401,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         }
 
         /// <summary>
-        /// <para>A human-readable description of the error.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -411,7 +411,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</para>

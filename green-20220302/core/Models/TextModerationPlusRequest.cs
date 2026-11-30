@@ -20,10 +20,12 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public string Service { get; set; }
 
         /// <summary>
-        /// <para>The set of parameters required for the moderation service. The value must be a JSON string.</para>
+        /// <para>The parameter set required for the moderation service. The value is a JSON string.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;content&quot;:&quot;Test content&quot;}</para>
+        /// <para>{
+        ///         &quot;content&quot;: &quot;Test content&quot;
+        ///     }</para>
         /// </summary>
         [NameInMap("ServiceParameters")]
         [Validation(Required=false)]
