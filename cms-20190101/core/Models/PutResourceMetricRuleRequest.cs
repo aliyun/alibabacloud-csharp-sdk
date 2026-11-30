@@ -356,13 +356,13 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// <summary>
             /// <para>The alert conditions created by using expressions. This includes but is not limited to the following scenarios:</para>
             /// <list type="bullet">
-            /// <item><description>Set an alert blacklist for specific resources. Example: <c>$instanceId != \\&quot;i-io8kfvcpp7x5****\\&quot; &amp;&amp; $Average &gt; 50</c>. This indicates that no alert is triggered even if the <c>Average</c> value of the instance <c>i-io8kfvcpp7x5****</c> in the alert rule is greater than 50.</description></item>
-            /// <item><description>Set a special alert threshold for a specific instance in the rule. Example: <c>$Average &gt; ($instanceId == \\&quot;i-io8kfvcpp7x5****\\&quot;? 80: 50)</c>. This indicates that an alert is triggered only when the <c>Average</c> value of the instance <c>i-io8kfvcpp7x5****</c> in the alert rule is greater than 80. For other instances, an alert is triggered when the <c>Average</c> value is greater than 50.</description></item>
+            /// <item><description>Set an alert blacklist for specific resources. Example: <c>$instanceId != \&quot;i-io8kfvcpp7x5****\&quot; &amp;&amp; $Average &gt; 50</c>. This indicates that no alert is triggered even if the <c>Average</c> value of the instance <c>i-io8kfvcpp7x5****</c> in the alert rule is greater than 50.</description></item>
+            /// <item><description>Set a special alert threshold for a specific instance in the rule. Example: <c>$Average &gt; ($instanceId == \&quot;i-io8kfvcpp7x5****\&quot;? 80: 50)</c>. This indicates that an alert is triggered only when the <c>Average</c> value of the instance <c>i-io8kfvcpp7x5****</c> in the alert rule is greater than 80. For other instances, an alert is triggered when the <c>Average</c> value is greater than 50.</description></item>
             /// <item><description>Limit the number of instances that exceed the threshold in the rule. Example: <c>count($Average &gt; 20) &gt; 3</c>. This indicates that an alert is triggered only when the number of instances whose <c>Average</c> value is greater than 20 in the alert rule is greater than 3.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>$Average &gt; ($instanceId == \&quot;i-io8kfvcpp7x5****\&quot;? 80: 50)</para>
+            /// <para>$Average &gt; ($instanceId == &quot;i-io8kfvcpp7x5****&quot;? 80: 50)</para>
             /// </summary>
             [NameInMap("ExpressionRaw")]
             [Validation(Required=false)]

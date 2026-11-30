@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// </description></item>
             /// <item><description><para>Maintenance: O&amp;M.</para>
             /// </description></item>
-            /// <item><description><para>\*: unlimited.</para>
+            /// <item><description><para>*: unlimited.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// </description></item>
             /// <item><description><para>INFO: information.</para>
             /// </description></item>
-            /// <item><description><para>\*: all levels.</para>
+            /// <item><description><para>*: all levels.</para>
             /// </description></item>
             /// </list>
             /// 

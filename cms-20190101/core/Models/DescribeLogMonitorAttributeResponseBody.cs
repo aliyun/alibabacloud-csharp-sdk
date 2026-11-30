@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public long? GroupId { get; set; }
 
             /// <summary>
-            /// <para>The dimension based on which log data is aggregated. This parameter is equivalent to the \<c>GROUP BY\\</c> clause in an SQL statement. You can specify a dimension to group monitoring data. If you do not specify this parameter, all monitoring data is aggregated based on the aggregation method.</para>
+            /// <para>The dimension based on which log data is aggregated. This parameter is equivalent to the `GROUP BY` clause in an SQL statement. You can specify a dimension to group monitoring data. If you do not specify this parameter, all monitoring data is aggregated based on the aggregation method.</para>
             /// </summary>
             [NameInMap("Groupbys")]
             [Validation(Required=false)]
@@ -202,8 +202,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public List<string> Tumblingwindows { get; set; }
 
             /// <summary>
-            /// <para>The filter conditions. This parameter is used with \<c>ValueFilterRelation\\</c>. This parameter is equivalent to the \<c>WHERE\\</c> clause in an SQL statement.</para>
-            /// <para>If you do not specify this parameter, all data is processed. For example, if a log contains a \<c>Level\\</c> field and you want to count the number of logs where the value of \<c>Level\\</c> is \<c>Error\\</c>, you can set the aggregation function to \<c>count\\</c> and specify a filter condition where \<c>Level\\</c> equals \<c>Error\\</c>.</para>
+            /// <para>The filter conditions. This parameter is used with `ValueFilterRelation`. This parameter is equivalent to the `WHERE` clause in an SQL statement.</para>
+            /// <para>If you do not specify this parameter, all data is processed. For example, if a log contains a `Level` field and you want to count the number of logs where the value of `Level` is `Error`, you can set the aggregation function to `count` and specify a filter condition where `Level` equals `Error`.</para>
             /// </summary>
             [NameInMap("ValueFilter")]
             [Validation(Required=false)]
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             }
 
             /// <summary>
-            /// <para>The logical operator for the filter conditions. This parameter is used with \<c>ValueFilter\\</c>. Valid values:</para>
+            /// <para>The logical operator for the filter conditions. This parameter is used with `ValueFilter`. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>and: The logical AND operator.</para>
             /// </description></item>

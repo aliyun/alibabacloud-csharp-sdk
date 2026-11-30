@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;timestamp\&quot;:1618368900000,\&quot;Average\&quot;:95.8291666666667,\&quot;Minimum\&quot;:65.48,\&quot;Maximum\&quot;:100.0},{\&quot;timestamp\&quot;:1618368960000,\&quot;Average\&quot;:95.8683333333333,\&quot;Minimum\&quot;:67.84,\&quot;Maximum\&quot;:100.0}]</para>
+        /// <para>[{&quot;timestamp&quot;:1618368900000,&quot;Average&quot;:95.8291666666667,&quot;Minimum&quot;:65.48,&quot;Maximum&quot;:100.0},{&quot;timestamp&quot;:1618368960000,&quot;Average&quot;:95.8683333333333,&quot;Minimum&quot;:67.84,&quot;Maximum&quot;:100.0}]</para>
         /// </summary>
         [NameInMap("Datapoints")]
         [Validation(Required=false)]

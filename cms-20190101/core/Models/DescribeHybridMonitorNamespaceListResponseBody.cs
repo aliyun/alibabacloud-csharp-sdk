@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>products:- namespace: acs_ecs_dashboard metric_info: - metric_list: - cpu_total dimension: \&quot;\&quot;</para>
+                /// <para>products:- namespace: acs_ecs_dashboard metric_info: - metric_list: - cpu_total dimension: &quot;&quot;</para>
                 /// </summary>
                 [NameInMap("YAMLConfig")]
                 [Validation(Required=false)]

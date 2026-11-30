@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// <para>The dimension map used to query the monitoring data of a specified resource. Valid values of N: 1 to 21.</para>
             /// <para>Format: a set of key-value pairs. A common key-value pair is <c>{&quot;Key&quot;:&quot;Value&quot;}</c>.</para>
             /// <para>The key and value must be 1 to 64 characters in length. If the length exceeds 64 characters, the string is truncated to 64 characters.</para>
-            /// <para>The key and value can contain letters, digits, periods (.), hyphens (-), underscores (_), forward slashes (/), and backslashes (\).</para>
+            /// <para>The key and value can contain letters, digits, periods (.), hyphens (-), underscores (_), forward slashes (/), and backslashes ().</para>
             /// <remarks>
             /// <para>You must specify the Dimensions parameter as a JSON string to represent the map object. The key-value pairs must be specified in order.</para>
             /// </remarks>

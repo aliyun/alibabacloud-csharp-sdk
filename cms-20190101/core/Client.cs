@@ -3766,7 +3766,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of creating a site monitoring task named <c>HanZhou_ECS1</c>. The monitored address of the task is <c>https://www.aliyun.com</c> and the monitoring type is <c>HTTPS</c>.</para>
+        /// <para>This topic provides an example of creating a site monitoring task named <c>HanZhou_ECS1</c>. The monitored address of the task is <c>https://www.aliyun.com</c>, and the monitoring type is <c>HTTP</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3798,6 +3798,10 @@ namespace AlibabaCloud.SDK.Cms20190101
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomSchedule))
             {
                 query["CustomSchedule"] = request.CustomSchedule;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Interval))
             {
@@ -3849,7 +3853,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of creating a site monitoring task named <c>HanZhou_ECS1</c>. The monitored address of the task is <c>https://www.aliyun.com</c> and the monitoring type is <c>HTTPS</c>.</para>
+        /// <para>This topic provides an example of creating a site monitoring task named <c>HanZhou_ECS1</c>. The monitored address of the task is <c>https://www.aliyun.com</c>, and the monitoring type is <c>HTTP</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3881,6 +3885,10 @@ namespace AlibabaCloud.SDK.Cms20190101
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomSchedule))
             {
                 query["CustomSchedule"] = request.CustomSchedule;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Interval))
             {
@@ -3932,7 +3940,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of creating a site monitoring task named <c>HanZhou_ECS1</c>. The monitored address of the task is <c>https://www.aliyun.com</c> and the monitoring type is <c>HTTPS</c>.</para>
+        /// <para>This topic provides an example of creating a site monitoring task named <c>HanZhou_ECS1</c>. The monitored address of the task is <c>https://www.aliyun.com</c>, and the monitoring type is <c>HTTP</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3955,7 +3963,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of creating a site monitoring task named <c>HanZhou_ECS1</c>. The monitored address of the task is <c>https://www.aliyun.com</c> and the monitoring type is <c>HTTPS</c>.</para>
+        /// <para>This topic provides an example of creating a site monitoring task named <c>HanZhou_ECS1</c>. The monitored address of the task is <c>https://www.aliyun.com</c>, and the monitoring type is <c>HTTP</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19709,7 +19717,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables one or more site monitoring tasks by calling the DisableSiteMonitors operation.</para>
+        /// <para>Disables one or more site monitoring tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19726,6 +19734,10 @@ namespace AlibabaCloud.SDK.Cms20190101
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskIds))
             {
                 query["TaskIds"] = request.TaskIds;
@@ -19751,7 +19763,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables one or more site monitoring tasks by calling the DisableSiteMonitors operation.</para>
+        /// <para>Disables one or more site monitoring tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19768,6 +19780,10 @@ namespace AlibabaCloud.SDK.Cms20190101
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskIds))
             {
                 query["TaskIds"] = request.TaskIds;
@@ -19793,7 +19809,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables one or more site monitoring tasks by calling the DisableSiteMonitors operation.</para>
+        /// <para>Disables one or more site monitoring tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19811,7 +19827,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables one or more site monitoring tasks by calling the DisableSiteMonitors operation.</para>
+        /// <para>Disables one or more site monitoring tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22446,7 +22462,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口操作已创建的站点监控任务。请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> 查询目标账号下的任务并取得 <c>TaskId</c>；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> 核对 <c>ResourceQuota.SiteMonitorTask</c> 的配额和使用量，以及 <c>SuitInfo</c> 套餐信息；没有可用创建配额时先调整套餐或配额。</para>
+        /// <para>This operation modifies an existing site monitoring task. Before calling this operation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks under the target account and obtain the <c>TaskId</c>. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to check the quota and usage of <c>ResourceQuota.SiteMonitorTask</c>, as well as the <c>SuitInfo</c> package information. If no available quota exists, adjust the package or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22474,6 +22490,10 @@ namespace AlibabaCloud.SDK.Cms20190101
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomSchedule))
             {
                 query["CustomSchedule"] = request.CustomSchedule;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Interval))
             {
@@ -22525,7 +22545,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口操作已创建的站点监控任务。请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> 查询目标账号下的任务并取得 <c>TaskId</c>；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> 核对 <c>ResourceQuota.SiteMonitorTask</c> 的配额和使用量，以及 <c>SuitInfo</c> 套餐信息；没有可用创建配额时先调整套餐或配额。</para>
+        /// <para>This operation modifies an existing site monitoring task. Before calling this operation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks under the target account and obtain the <c>TaskId</c>. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to check the quota and usage of <c>ResourceQuota.SiteMonitorTask</c>, as well as the <c>SuitInfo</c> package information. If no available quota exists, adjust the package or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22553,6 +22573,10 @@ namespace AlibabaCloud.SDK.Cms20190101
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomSchedule))
             {
                 query["CustomSchedule"] = request.CustomSchedule;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Interval))
             {
@@ -22604,7 +22628,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口操作已创建的站点监控任务。请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> 查询目标账号下的任务并取得 <c>TaskId</c>；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> 核对 <c>ResourceQuota.SiteMonitorTask</c> 的配额和使用量，以及 <c>SuitInfo</c> 套餐信息；没有可用创建配额时先调整套餐或配额。</para>
+        /// <para>This operation modifies an existing site monitoring task. Before calling this operation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks under the target account and obtain the <c>TaskId</c>. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to check the quota and usage of <c>ResourceQuota.SiteMonitorTask</c>, as well as the <c>SuitInfo</c> package information. If no available quota exists, adjust the package or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22627,7 +22651,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口操作已创建的站点监控任务。请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> 查询目标账号下的任务并取得 <c>TaskId</c>；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> 核对 <c>ResourceQuota.SiteMonitorTask</c> 的配额和使用量，以及 <c>SuitInfo</c> 套餐信息；没有可用创建配额时先调整套餐或配额。</para>
+        /// <para>This operation modifies an existing site monitoring task. Before calling this operation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks under the target account and obtain the <c>TaskId</c>. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to check the quota and usage of <c>ResourceQuota.SiteMonitorTask</c>, as well as the <c>SuitInfo</c> package information. If no available quota exists, adjust the package or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">

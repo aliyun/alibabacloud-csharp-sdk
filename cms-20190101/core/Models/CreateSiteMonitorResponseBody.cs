@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class CreateSiteMonitorResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code. A value of 200 indicates success.</para>
+        /// <para>The status code.</para>
+        /// <remarks>
+        /// <para>200 indicates success.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -40,7 +43,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The details of the monitoring task result.</para>
+        /// <para>The result details of the monitoring task.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -101,11 +104,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation is successful. Valid values:</para>
+        /// <para>Indicates whether the operation was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The operation is successful.</para>
+        /// <item><description><para>true: The operation was successful.</para>
         /// </description></item>
-        /// <item><description><para>false: The operation fails.</para>
+        /// <item><description><para>false: The operation failed.</para>
         /// </description></item>
         /// </list>
         /// 

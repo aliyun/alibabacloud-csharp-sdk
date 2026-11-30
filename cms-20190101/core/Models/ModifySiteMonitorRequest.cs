@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Address { get; set; }
 
         /// <summary>
-        /// <para>The ID of the alert rule. The alert rule must already exist in CloudMonitor. You can call the <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a> operation to query the alert rule ID.</para>
+        /// <para>The ID of the alert rule. The alert rule must already exist in CloudMonitor. You can call the DescribeMetricRuleList operation to query the alert rule ID. For more information, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>49f7c317-7645-4cc9-94fd-ea42e122****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string AlertIds { get; set; }
 
         /// <summary>
-        /// <para>The custom probing schedule. You can select a specific time period from Monday to Sunday for probing.</para>
+        /// <para>The custom detection period. You can only select a specific time period from Monday to Sunday for detection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;start_hour&quot;:0,&quot;end_hour&quot;:24, &quot;days&quot;:[0], &quot;time_zone&quot;:&quot;Local&quot;}</para>
@@ -38,6 +38,18 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         [NameInMap("CustomSchedule")]
         [Validation(Required=false)]
         public string CustomSchedule { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to perform only a dry run. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Performs a dry run. The system checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, and does not trigger probing, billing, or notifications. If the check passes, an HTTP 400 error and DryRunOperation are returned. If the check fails, the actual business error is returned.</description></item>
+        /// <item><description>false: Performs the actual operation.
+        /// Default value: false.</description></item>
+        /// </list>
+        /// </summary>
+        [NameInMap("DryRun")]
+        [Validation(Required=false)]
+        public bool? DryRun { get; set; }
 
         /// <summary>
         /// <para>The monitoring frequency. Valid values: 1, 5, and 15. Unit: minutes. Default value: 1.</para>
@@ -61,9 +73,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string IntervalUnit { get; set; }
 
         /// <summary>
-        /// <para>The probe information. The value is a JSON array. Example: <c>[{&quot;city&quot;:&quot;546&quot;,&quot;isp&quot;:&quot;465&quot;},{&quot;city&quot;:&quot;572&quot;,&quot;isp&quot;:&quot;465&quot;},{&quot;city&quot;:&quot;738&quot;,&quot;isp&quot;:&quot;465&quot;}]</c>. The <c>city</c> values correspond to Beijing, Hangzhou, and Qingdao.</para>
+        /// <para>The probe information. The value is a JSON array. Example: <c>[{&quot;city&quot;:&quot;546&quot;,&quot;isp&quot;:&quot;465&quot;},{&quot;city&quot;:&quot;572&quot;,&quot;isp&quot;:&quot;465&quot;},{&quot;city&quot;:&quot;738&quot;,&quot;isp&quot;:&quot;465&quot;}]</c>. The <c>city</c> values correspond to Beijing, Hangzhou, and Qingdao, respectively.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/115045.html">DescribeSiteMonitorISPCityList</a> operation to obtain the detection point information. If this parameter is left empty, the system randomly selects three detection points.</para>
+        /// <para>You can call the DescribeSiteMonitorISPCityList operation to obtain the detection point information. For more information, see <a href="https://help.aliyun.com/document_detail/115045.html">DescribeSiteMonitorISPCityList</a>. If this parameter is left empty, the system randomly selects three detection points.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

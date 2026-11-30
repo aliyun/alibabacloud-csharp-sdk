@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <para>The dimension map used to query monitoring data of a specified resource.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;userId\&quot;:\&quot;120886317861****\&quot;,\&quot;region\&quot;:\&quot;cn-huhehaote\&quot;,\&quot;queue\&quot;:\&quot;test-0128\&quot;}</para>
+        /// <para>{&quot;userId&quot;:&quot;120886317861****&quot;,&quot;region&quot;:&quot;cn-huhehaote&quot;,&quot;queue&quot;:&quot;test-0128&quot;}</para>
         /// </summary>
         [NameInMap("Dimensions")]
         [Validation(Required=false)]

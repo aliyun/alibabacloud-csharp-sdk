@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>The interval between \<c>StartTime\\</c> and \<c>EndTime\\</c> must be less than or equal to 31 days.</para>
+        /// <para>The interval between `StartTime` and `EndTime` must be less than or equal to 31 days.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The number of entries to return on each page for a paged query.</para>
         /// <remarks>
-        /// <para>The maximum value of \<c>Length\\</c> in a single request is 1440.</para>
+        /// <para>The maximum value of `Length` in a single request is 1440.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The pagination cursor.</para>
         /// <remarks>
-        /// <para>If you do not set this parameter, the first page of data is returned. If a value is returned for this parameter, it indicates that more data is available. To retrieve the next page, use the returned value as the \<c>NextToken\\</c> in your next request. A null value indicates that all data has been retrieved.</para>
+        /// <para>If you do not set this parameter, the first page of data is returned. If a value is returned for this parameter, it indicates that more data is available. To retrieve the next page, use the returned value as the `NextToken` in your next request. A null value indicates that all data has been retrieved.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -139,11 +139,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The time range is a left-open and right-closed interval. The value of \<c>StartTime\\</c> must be earlier than the value of \<c>EndTime\\</c>.</description></item>
+        /// <item><description>The time range is a left-open and right-closed interval. The value of `StartTime` must be earlier than the value of `EndTime`.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The interval between \<c>StartTime\\</c> and \<c>EndTime\\</c> must be less than or equal to 31 days.</description></item>
+        /// <item><description>The interval between `StartTime` and `EndTime` must be less than or equal to 31 days.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

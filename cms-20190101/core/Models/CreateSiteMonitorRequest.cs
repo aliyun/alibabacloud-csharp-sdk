@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string AlertIds { get; set; }
 
         /// <summary>
-        /// <para>The custom detection period. You can only select a specific time period from Monday to Sunday for detection.</para>
+        /// <para>The custom detection cycle. You can only select a specific time period from Monday to Sunday for detection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;start_hour&quot;:0,&quot;end_hour&quot;:24, &quot;days&quot;:[0], &quot;time_zone&quot;:&quot;Local&quot;}</para>
@@ -49,6 +49,18 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         [NameInMap("CustomSchedule")]
         [Validation(Required=false)]
         public string CustomSchedule { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to perform only a dry run. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, or triggering monitoring, billing, or notifications. If the check passes, the system returns HTTP 400 and DryRunOperation. If the check fails, the system returns an actual business error.</description></item>
+        /// <item><description>false: performs the actual operation.
+        /// Default value: false.</description></item>
+        /// </list>
+        /// </summary>
+        [NameInMap("DryRun")]
+        [Validation(Required=false)]
+        public bool? DryRun { get; set; }
 
         /// <summary>
         /// <para>The monitoring frequency. Valid values: 1 minute, 5 minutes, 15 minutes, 30 minutes, and 60 minutes. Default value: 1 minute.</para>
@@ -96,7 +108,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string TaskName { get; set; }
 
         /// <summary>
-        /// <para>The monitoring type of the site monitoring node. Currently, site monitoring nodes support the following types: HTTP(S), PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET.</para>
+        /// <para>The monitoring type of the monitoring task. Site monitoring tasks support the following types: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET. The HTTP type applies to both HTTP and HTTPS addresses. There is no separate HTTPS type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// <para>The name of the application group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>生产应用分组</para>
+            /// <para>Production application group</para>
             /// </summary>
             [NameInMap("GroupName")]
             [Validation(Required=false)]
