@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             /// <para>The list of SQL execution result contents.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;values\&quot;:[\&quot;wj*****\&quot;,\&quot;test\&quot;,\&quot;2025-04-15\&quot;]}]</para>
+            /// <para>[{&quot;values&quot;:[&quot;wj*****&quot;,&quot;test&quot;,&quot;2025-04-15&quot;]}]</para>
             /// </summary>
             [NameInMap("contents")]
             [Validation(Required=false)]

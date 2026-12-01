@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public int? ActiveDeadlineSeconds { get; set; }
 
         /// <summary>
-        /// <para>The number of failure retries. Currently fixed at 0.</para>
+        /// <para>The number of retries after a failure. The value is fixed to 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -30,12 +30,12 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public int? BackoffLimit { get; set; }
 
         /// <summary>
-        /// <para>The status of the corresponding Ray cluster. Valid values:</para>
+        /// <para>The state of the corresponding Ray cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Deleted: Deleted.</description></item>
-        /// <item><description>Submitted: Submitted but creation has not started.</description></item>
-        /// <item><description>Pending: Being created.</description></item>
-        /// <item><description>Running: Running.</description></item>
+        /// <item><description>Deleted: The cluster is deleted.</description></item>
+        /// <item><description>Submitted: The cluster is submitted but creation has not started.</description></item>
+        /// <item><description>Pending: The cluster is being created.</description></item>
+        /// <item><description>Running: The cluster is running.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string CreatorName { get; set; }
 
         /// <summary>
-        /// <para>The consumed CU resources. This value is returned 10 minutes after the cluster is released.</para>
+        /// <para>The consumed compute unit (CU) resources. This value is returned 10 minutes after the cluster is released.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1899</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public double? CuHours { get; set; }
 
         /// <summary>
-        /// <para>The dashboard URL of the Ray cluster. When the Ray cluster is in the Running state, this is the Runtime UI. After the cluster enters the Deleted state, this is the History UI. History UI is supported only in err-1.2.0 and later versions.</para>
+        /// <para>The URL of the Ray cluster dashboard. When the Ray cluster is in the Running state, this is the Runtime UI. When the cluster is in the Deleted state, this is the History UI. The History UI is supported only in err-1.2.0 and later.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://emr-ray-gateway-cn-hangzhou.aliyuncs.com/workspace/w-xxxxxxxx/raycluster/ray-xxxxxx/dashboard?token=xxxxxx">https://emr-ray-gateway-cn-hangzhou.aliyuncs.com/workspace/w-xxxxxxxx/raycluster/ray-xxxxxx/dashboard?token=xxxxxx</a></para>
@@ -76,7 +76,12 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string DashboardUrl { get; set; }
 
         /// <summary>
-        /// <para>The extra dashboard UI URLs. This field is currently empty.</para>
+        /// <para>The additional dashboard UI URLs. This field is currently empty.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <list type="bullet">
+        /// <item><description></description></item>
+        /// </list>
         /// </summary>
         [NameInMap("dashboardUrlExtra")]
         [Validation(Required=false)]
@@ -93,7 +98,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string DisplayReleaseVersion { get; set; }
 
         /// <summary>
-        /// <para>The task duration, in seconds.</para>
+        /// <para>The task duration in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2459764</para>
@@ -103,7 +108,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public long? Duration { get; set; }
 
         /// <summary>
-        /// <para>The task end time. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The task end time. It is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1762949372000</para>
@@ -153,7 +158,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string EntrypointNumGpus { get; set; }
 
         /// <summary>
-        /// <para>The custom resource request JSON string for the entrypoint task.</para>
+        /// <para>The JSON string of custom resource requests for the entrypoint task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;fpu&quot;: 1}</para>
@@ -163,7 +168,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string EntrypointResources { get; set; }
 
         /// <summary>
-        /// <para>The extra parameters in JSON format.</para>
+        /// <para>The additional parameters in JSON format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;userDefinedFiles&quot;: &quot;oss://mybucket/artifact/config.json,oss://mybucket/artifact/config2.json&quot;, &quot;userRequirementsFile&quot;: &quot;oss://mybucket/requirements.txt&quot;}</para>
@@ -190,7 +195,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public double? GpuHours { get; set; }
 
             /// <summary>
-            /// <para>The GPU type.</para>
+            /// <para>The GPU instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs.gn6i-c4g1.xlarge</para>
@@ -202,7 +207,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         }
 
         /// <summary>
-        /// <para>The parameters of the Ray cluster head node.</para>
+        /// <para>The parameters of the head node in the Ray cluster.</para>
         /// </summary>
         [NameInMap("headSpec")]
         [Validation(Required=false)]
@@ -229,7 +234,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string DisplayReleaseVersion { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether automatic scaling is enabled for worker nodes.</para>
+            /// <para>Specifies whether to enable auto-scaling for worker nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -239,7 +244,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public bool? EnableAutoScaling { get; set; }
 
             /// <summary>
-            /// <para>The GPU type.</para>
+            /// <para>The GPU instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs.gn6i-c4g1.xlarge</para>
@@ -249,7 +254,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string GpuSpec { get; set; }
 
             /// <summary>
-            /// <para>The idle timeout for worker nodes when automatic scaling is enabled.</para>
+            /// <para>The idle time of worker nodes after auto-scaling is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -259,7 +264,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public int? IdleTimeoutSeconds { get; set; }
 
             /// <summary>
-            /// <para>The memory size, in GiB.</para>
+            /// <para>The memory size in GiB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8Gi</para>
@@ -269,7 +274,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Memory { get; set; }
 
             /// <summary>
-            /// <para>The queue name.</para>
+            /// <para>The name of the queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>root_queue</para>
@@ -311,7 +316,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string LogPath { get; set; }
 
         /// <summary>
-        /// <para>The execution information.</para>
+        /// <para>The execution message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Job finished successfully.</para>
@@ -321,7 +326,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The task metadata JSON string.</para>
+        /// <para>The JSON string of the task metadata.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;owner&quot;: &quot;alice&quot;}</para>
@@ -341,7 +346,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The network connectivity name.</para>
+        /// <para>The name of the network connectivity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc</para>
@@ -361,7 +366,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The Ray runtime environment JSON string.</para>
+        /// <para>The JSON string of the Ray runtime environment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;pip&quot;:[&quot;requests==2.26.0&quot;,&quot;pendulum==2.1.2&quot;],&quot;env_vars&quot;:{&quot;KEY&quot;:&quot;VALUE&quot;}}</para>
@@ -381,7 +386,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public bool? ShutdownAfterJobFinishes { get; set; }
 
         /// <summary>
-        /// <para>The start time. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The start time. It is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1750327083303</para>
@@ -398,9 +403,9 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         /// <item><description>Running: The task is running.</description></item>
         /// <item><description>Succeeded: The task succeeded.</description></item>
         /// <item><description>Failed: The task failed.</description></item>
-        /// <item><description>Cancelling: The task is being canceled.</description></item>
-        /// <item><description>Cancelled: The task is canceled.</description></item>
-        /// <item><description>Timeout: The task timed out and was canceled.</description></item>
+        /// <item><description>Cancelling: The task is being cancelled.</description></item>
+        /// <item><description>Cancelled: The task is cancelled.</description></item>
+        /// <item><description>Timeout: The task is cancelled due to a timeout.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -411,7 +416,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Ray Job.</para>
+        /// <para>The ID of the Ray job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rj-xxxxxxxxxx</para>
@@ -421,7 +426,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string SubmissionId { get; set; }
 
         /// <summary>
-        /// <para>The job submission mode.</para>
+        /// <para>The job submission method.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HTTPMode</para>
@@ -431,7 +436,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string SubmissionMode { get; set; }
 
         /// <summary>
-        /// <para>The task submission time. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The task submission time. It is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1750327082303</para>
@@ -448,7 +453,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public List<Tag> Tags { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data development node.</para>
+        /// <para>The ID of the data development task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TSK-682e0112f6f24d9f9305b92174846985</para>
@@ -458,7 +463,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string TaskBizId { get; set; }
 
         /// <summary>
-        /// <para>The number of seconds to wait before destroying the cluster. This parameter takes effect only when shutdownAfterJobFinishes is set to true.</para>
+        /// <para>The waiting time in seconds before the cluster is destroyed. This parameter takes effect only when shutdownAfterJobFinishes is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -475,7 +480,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public List<string> VolumeIds { get; set; }
 
         /// <summary>
-        /// <para>The Ray cluster worker node information.</para>
+        /// <para>The information about worker nodes in the Ray cluster.</para>
         /// </summary>
         [NameInMap("workerSpecs")]
         [Validation(Required=false)]
@@ -502,7 +507,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string DisplayReleaseVersion { get; set; }
 
             /// <summary>
-            /// <para>The GPU type.</para>
+            /// <para>The GPU instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs.gn6i-c4g1.xlarge</para>
@@ -512,7 +517,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string GpuSpec { get; set; }
 
             /// <summary>
-            /// <para>The worker node group name.</para>
+            /// <para>The name of the worker node group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>WorkerGroup1</para>
@@ -522,7 +527,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of workers.</para>
+            /// <para>The maximum number of worker nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -532,7 +537,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public int? MaxReplica { get; set; }
 
             /// <summary>
-            /// <para>The memory size, in GiB.</para>
+            /// <para>The memory size in GiB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8Gi</para>
@@ -542,7 +547,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Memory { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of workers.</para>
+            /// <para>The minimum number of worker nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -552,7 +557,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public int? MinReplica { get; set; }
 
             /// <summary>
-            /// <para>The queue name.</para>
+            /// <para>The name of the queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>root_queue</para>
@@ -574,7 +579,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         }
 
         /// <summary>
-        /// <para>The URL of the task code working directory.</para>
+        /// <para>The URL of the working directory for the task code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://mybucket/hello.zip</para>

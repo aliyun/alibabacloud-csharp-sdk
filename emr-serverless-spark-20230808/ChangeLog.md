@@ -1,3 +1,7 @@
+2026-12-01 Version: 2.6.1
+- Update API GetWorkspace: add response parameters Body.workspace.features.systemComponentMetering.
+
+
 2026-11-24 Version: 2.5.0
 - Generated csharp 2023-08-08 for emr-serverless-spark.
 

@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         /// <para>The Kyuubi service configurations.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;key\&quot;:\&quot;kyuubi.engine.share.level\&quot;,\&quot;value\&quot;:\&quot;USER\&quot;}]</para>
+        /// <para>[{&quot;key&quot;:&quot;kyuubi.engine.share.level&quot;,&quot;value&quot;:&quot;USER&quot;}]</para>
         /// </summary>
         [NameInMap("kyuubiConfigs")]
         [Validation(Required=false)]
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         /// <para>The Spark configurations.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;key\&quot;:\&quot;spark.app.name\&quot;,\&quot;value\&quot;:\&quot;test\&quot;}]</para>
+        /// <para>[{&quot;key&quot;:&quot;spark.app.name&quot;,&quot;value&quot;:&quot;test&quot;}]</para>
         /// </summary>
         [NameInMap("sparkConfigs")]
         [Validation(Required=false)]

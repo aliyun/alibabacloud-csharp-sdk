@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string CodeType { get; set; }
 
             /// <summary>
-            /// <para>The configuration overrides for the Spark job run.</para>
+            /// <para>The Spark job configurations.</para>
             /// </summary>
             [NameInMap("configurationOverrides")]
             [Validation(Required=false)]
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string DisplayReleaseVersion { get; set; }
 
             /// <summary>
-            /// <para>The end time of the job run. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the job run ended. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1684122914000</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public int? ExecutionTimeoutSeconds { get; set; }
 
             /// <summary>
-            /// <para>The timestamp in milliseconds when the resources become ready, indicating the first report time. The first report time takes precedence. If it is empty, the job report time is used as a fallback. If neither has a value, null is returned.</para>
+            /// <para>The timestamp in milliseconds when the resources become ready, which is the first report time. If the first report time is empty, the job report time is used. If both values are missing, null is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1684119314000</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public long? FirstReportTime { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the Fusion engine acceleration is enabled.</para>
+            /// <para>Specifies whether Fusion engine acceleration is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -128,14 +128,14 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string JobRunId { get; set; }
 
             /// <summary>
-            /// <para>The execution log path.</para>
+            /// <para>The path to the execution log.</para>
             /// </summary>
             [NameInMap("log")]
             [Validation(Required=false)]
             public RunLog Log { get; set; }
 
             /// <summary>
-            /// <para>The job run name.</para>
+            /// <para>The name of the job run.</para>
             /// 
             /// <b>Example:</b>
             /// <para>jobName</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Priority { get; set; }
 
             /// <summary>
-            /// <para>The database engine version of the Spark DPI engine for the node.</para>
+            /// <para>The database engine version of the Spark DPI engine used to run the node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>esr-3.3.1</para>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string ResourceOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The name of the resource queue for the job run.</para>
+            /// <para>The name of the queue used to run the job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>root_queue</para>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string ResourceQueueId { get; set; }
 
             /// <summary>
-            /// <para>The resource startup duration in milliseconds, which is calculated by subtracting the first submission time from the resource ready time. If the first submission time or the resource ready time is missing, or if the calculation result is negative, null is returned instead of 0.</para>
+            /// <para>The resource startup duration in milliseconds, calculated by subtracting the first submit time from the resource ready time. If the first submit time or the resource ready time is missing, or if the result is negative, null is returned instead of 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60000</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public long? ResourceStartupDurationMs { get; set; }
 
             /// <summary>
-            /// <para>The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.</para>
+            /// <para>The job run duration in milliseconds, calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing, or if the result is negative, null is returned instead of 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120000</para>
@@ -254,7 +254,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             }
 
             /// <summary>
-            /// <para>The submission time of the job run. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the job run was submitted. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1684119314000</para>
@@ -271,7 +271,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public List<Tag> Tags { get; set; }
 
             /// <summary>
-            /// <para>The details of the tokens consumed.</para>
+            /// <para>The details of the number of tokens consumed.</para>
             /// </summary>
             [NameInMap("tokenDetails")]
             [Validation(Required=false)]
@@ -291,16 +291,14 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 /// <para>The input modality.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>text</para>
                 /// </summary>
                 [NameInMap("inputModality")]
                 [Validation(Required=false)]
                 public string InputModality { get; set; }
 
                 /// <summary>
-                /// <para>The model name.</para>
+                /// <para>The name of the model.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qwen-plus</para>
@@ -310,7 +308,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public string ModelName { get; set; }
 
                 /// <summary>
-                /// <para>The input token range.</para>
+                /// <para>The range of input tokens.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0&lt;Token≤256K</para>
@@ -352,7 +350,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public long? TotalTokens { get; set; }
 
             /// <summary>
-            /// <para>The Web UI of the job run.</para>
+            /// <para>The web UI of the job run.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://spark-ui">http://spark-ui</a></para>

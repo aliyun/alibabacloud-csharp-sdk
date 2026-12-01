@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class GetWorkspaceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C8944****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public int? AutoRenewPeriod { get; set; }
 
             /// <summary>
-            /// <para>The auto-renewal cycle. This parameter is required for subscription resources.</para>
+            /// <para>The auto-renewal epoch. This parameter is required for subscription resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>YEAR, MONTH, WEEK, DAY, HOUR, MINUTE</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string DlfCatalogId { get; set; }
 
             /// <summary>
-            /// <para>The type of the associated DLF.</para>
+            /// <para>The type of the bound DLF.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DLF-NEXT</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string DlfType { get; set; }
 
             /// <summary>
-            /// <para>The duration of the subscription period. This parameter is required for subscription resources.</para>
+            /// <para>The subscription duration. This parameter is required for subscription resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -117,18 +117,25 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string FailReason { get; set; }
 
             /// <summary>
-            /// <para>The features of the workspace.</para>
+            /// <para>The workspace features.</para>
             /// </summary>
             [NameInMap("features")]
             [Validation(Required=false)]
             public GetWorkspaceResponseBodyWorkspaceFeatures Features { get; set; }
             public class GetWorkspaceResponseBodyWorkspaceFeatures : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether fine-grained permissions are enabled for the workspace.</para>
+                /// <para>Specifies whether fine-grained access control is enabled for the workspace.</para>
                 /// </summary>
                 [NameInMap("fineGrainedAuthz")]
                 [Validation(Required=false)]
                 public bool? FineGrainedAuthz { get; set; }
+
+                /// <summary>
+                /// <para>Specifies whether system components are metered at a fixed 2 CUs.</para>
+                /// </summary>
+                [NameInMap("systemComponentMetering")]
+                [Validation(Required=false)]
+                public bool? SystemComponentMetering { get; set; }
 
             }
 
@@ -177,7 +184,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string PaymentType { get; set; }
 
             /// <summary>
-            /// <para>The information about the subscription resource quota.</para>
+            /// <para>The information about the upfront resource quota.</para>
             /// </summary>
             [NameInMap("prePaidQuota")]
             [Validation(Required=false)]
@@ -194,7 +201,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public string AllocatedResource { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether auto-renewal is enabled for the resource. Valid values:</para>
+                /// <para>Specifies whether auto-renewal is enabled for the resource.</para>
                 /// <list type="bullet">
                 /// <item><description>true: Auto-renewal is enabled. The resource is automatically renewed upon expiration.</description></item>
                 /// <item><description>false: Auto-renewal is disabled. The resource is stopped upon expiration.</description></item>
@@ -367,7 +374,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public int? GpuNum { get; set; }
 
                 /// <summary>
-                /// <para>The GPU model.</para>
+                /// <para>The GPU instance type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ecs.gn7i-c8g1.2xlarge</para>
@@ -459,7 +466,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The reason for the workspace release.</para>
+            /// <para>The reason why the workspace was released.</para>
             /// 
             /// <b>Example:</b>
             /// <para>stable</para>
@@ -469,7 +476,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string ReleaseType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the resource group.</para>
+            /// <para>The resource group ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-aek4f7uj74wdthi</para>
@@ -489,7 +496,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string ResourceOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The resource specification.</para>
+            /// <para>The resource specifications.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;cu&quot;: 100}</para>
@@ -548,7 +555,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 /// <para>The tag key.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[\&quot;COST\&quot;]</para>
+                /// <para>[&quot;COST&quot;]</para>
                 /// </summary>
                 [NameInMap("tagKey")]
                 [Validation(Required=false)]
@@ -580,7 +587,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             /// <para>The name of the workspace.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Spark batch job workspace-1</para>
+            /// <para>SparkBatchJobWorkspace-1</para>
             /// </summary>
             [NameInMap("workspaceName")]
             [Validation(Required=false)]

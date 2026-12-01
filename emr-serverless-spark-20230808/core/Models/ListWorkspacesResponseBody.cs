@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 /// <para>The amount of resources currently allocated.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;cpu\&quot;:\&quot;1\&quot;,\&quot;memory\&quot;:\&quot;4Gi\&quot;,\&quot;cu\&quot;:\&quot;1\&quot;}</para>
+                /// <para>{&quot;cpu&quot;:&quot;1&quot;,&quot;memory&quot;:&quot;4Gi&quot;,&quot;cu&quot;:&quot;1&quot;}</para>
                 /// </summary>
                 [NameInMap("allocatedResource")]
                 [Validation(Required=false)]
@@ -271,7 +271,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 /// <para>The maximum amount of resources that can be used.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;cpu\&quot;:\&quot;1\&quot;,\&quot;memory\&quot;:\&quot;4Gi\&quot;,\&quot;cu\&quot;:\&quot;1\&quot;}</para>
+                /// <para>{&quot;cpu&quot;:&quot;1&quot;,&quot;memory&quot;:&quot;4Gi&quot;,&quot;cu&quot;:&quot;1&quot;}</para>
                 /// </summary>
                 [NameInMap("maxResource")]
                 [Validation(Required=false)]
@@ -306,7 +306,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 /// <para>The amount of resources currently used.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;cpu\&quot;:\&quot;0\&quot;,\&quot;memory\&quot;:\&quot;0Gi\&quot;,\&quot;cu\&quot;:\&quot;0\&quot;}</para>
+                /// <para>{&quot;cpu&quot;:&quot;0&quot;,&quot;memory&quot;:&quot;0Gi&quot;,&quot;cu&quot;:&quot;0&quot;}</para>
                 /// </summary>
                 [NameInMap("usedResource")]
                 [Validation(Required=false)]
@@ -563,7 +563,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 /// <para>The tag key.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[\&quot;COST\&quot;]</para>
+                /// <para>[&quot;COST&quot;]</para>
                 /// </summary>
                 [NameInMap("tagKey")]
                 [Validation(Required=false)]

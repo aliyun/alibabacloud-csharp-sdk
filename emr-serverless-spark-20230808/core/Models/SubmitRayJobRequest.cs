@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class SubmitRayJobRequest : TeaModel {
         /// <summary>
-        /// <para>The job timeout period, which includes the cluster creation and job execution time. The job is canceled if it exceeds this period.</para>
+        /// <para>The job timeout period, which includes the cluster creation time and job execution time. If this period is exceeded, the job is canceled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3600</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public int? ActiveDeadlineSeconds { get; set; }
 
         /// <summary>
-        /// <para>The ID of the existing Ray cluster.</para>
+        /// <para>The ID of the existing Ray cluster to submit to. This parameter is not fully supported. Do not use it.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ray-xxxxxxxxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The Ray DPI engine database engine version number.</para>
+        /// <para>The Ray DPI engine version number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>err-1.2.0 (Ray 2.55.1, Python 3.12)</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         /// <para>The entrypoint command.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>python -c &quot;print(\&quot;hello ray job\&quot;)&quot;</para>
+        /// <para>python -c &quot;print(&quot;hello ray job&quot;)&quot;</para>
         /// </summary>
         [NameInMap("entrypoint")]
         [Validation(Required=false)]
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string EntrypointResources { get; set; }
 
         /// <summary>
-        /// <para>The JSON string for additional parameters.</para>
+        /// <para>The JSON string for extra parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;userDefinedFiles&quot;: &quot;oss://mybucket/artifact/config.json,oss://mybucket/artifact/config2.json&quot;, &quot;userRequirementsFile&quot;: &quot;oss://mybucket/requirements.txt&quot;}</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Cpu { get; set; }
 
             /// <summary>
-            /// <para>The Ray DPI engine database engine version.</para>
+            /// <para>The Ray DPI engine version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>err-1.3.0 (Ray 2.55.1, Python 3.12)</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string DisplayReleaseVersion { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable auto-scaling for worker nodes.</para>
+            /// <para>Specifies whether to enable auto scaling for workers.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string GpuSpec { get; set; }
 
             /// <summary>
-            /// <para>The idle time for worker nodes after auto-scaling is enabled.</para>
+            /// <para>The worker idle time after auto scaling is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -332,7 +332,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of workers when automatic scaling is enabled.</para>
+            /// <para>The maximum number of workers after auto-scaling is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -352,7 +352,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Memory { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of workers when automatic scaling is enabled.</para>
+            /// <para>The minimum number of workers after auto-scaling is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

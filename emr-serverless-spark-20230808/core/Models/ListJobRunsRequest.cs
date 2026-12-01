@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         /// <para>The Spark configurations.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;key\&quot;:\&quot;spark.app.name\&quot;,\&quot;value\&quot;:\&quot;test\&quot;}]</para>
+        /// <para>[{&quot;key&quot;:&quot;spark.app.name&quot;,&quot;value&quot;:&quot;test&quot;}]</para>
         /// </summary>
         [NameInMap("applicationConfigs")]
         [Validation(Required=false)]
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         /// <para>The runtime configurations.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;key\&quot;:\&quot;mainClass\&quot;,\&quot;value\&quot;:\&quot;yourClass\&quot;}]</para>
+        /// <para>[{&quot;key&quot;:&quot;mainClass&quot;,&quot;value&quot;:&quot;yourClass&quot;}]</para>
         /// </summary>
         [NameInMap("runtimeConfigs")]
         [Validation(Required=false)]

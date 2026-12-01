@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class TaskInstance : TeaModel {
         /// <summary>
-        /// <para>The ID of the folder.</para>
+        /// <para>The folder business ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>w-d8********</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string BizId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who creates the job.</para>
+        /// <para>The creator UID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>150978934701****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public long? Creator { get; set; }
 
         /// <summary>
-        /// <para>The job run ID.</para>
+        /// <para>The node run ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>jr-93d98d2f7061****</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string FenixRunId { get; set; }
 
         /// <summary>
-        /// <para>The time when the job was created.</para>
+        /// <para>The creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-09-05T02:03:19Z</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string GmtCreated { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data development job.</para>
+        /// <para>The data development node ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TSK-d87******************</para>
@@ -60,14 +60,14 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string TaskBizId { get; set; }
 
         /// <summary>
-        /// <para>The details of the job.</para>
+        /// <para>The node details.</para>
         /// </summary>
         [NameInMap("taskInfo")]
         [Validation(Required=false)]
         public Task TaskInfo { get; set; }
 
         /// <summary>
-        /// <para>The job run ID.</para>
+        /// <para>The node instance status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Running</para>

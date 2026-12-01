@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Comment { get; set; }
 
             /// <summary>
-            /// <para>The secret content.</para>
+            /// <para>The content of the secret.</para>
             /// 
             /// <b>Example:</b>
             /// <para>password</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string CreatorName { get; set; }
 
             /// <summary>
-            /// <para>The secret name.</para>
+            /// <para>The name of the secret.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mysecret</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string SecretId { get; set; }
 
             /// <summary>
-            /// <para>The secret type. The value is fixed to secret.</para>
+            /// <para>The type of the secret. The value is fixed to secret.</para>
             /// 
             /// <b>Example:</b>
             /// <para>secret</para>

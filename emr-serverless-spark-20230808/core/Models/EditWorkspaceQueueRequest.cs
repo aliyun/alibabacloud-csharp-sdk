@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The queue environment type.</para>
+        /// <para>The environment type of the queue.</para>
         /// </summary>
         [NameInMap("environments")]
         [Validation(Required=false)]
@@ -35,6 +35,9 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 
         /// <summary>
         /// <para>The ID of the subscription GPU quota instance.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>i-bp1gpuexample****</para>
         /// </summary>
         [NameInMap("instanceId")]
         [Validation(Required=false)]
@@ -48,7 +51,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public EditWorkspaceQueueRequestResourceSpec ResourceSpec { get; set; }
         public class EditWorkspaceQueueRequestResourceSpec : TeaModel {
             /// <summary>
-            /// <para>The resource limit for the workspace queue.</para>
+            /// <para>The maximum resource limit for the workspace queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -69,6 +72,9 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 
             /// <summary>
             /// <para>The number of GPU machines.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
             /// </summary>
             [NameInMap("gpuMachineNum")]
             [Validation(Required=false)]
