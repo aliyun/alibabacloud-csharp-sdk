@@ -18,14 +18,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public CreateDatasetRequestCreateCommand CreateCommand { get; set; }
         public class CreateDatasetRequestCreateCommand : TeaModel {
             /// <summary>
-            /// <para>The API information for the online dataset.</para>
+            /// <para>The API information for online datasets.</para>
             /// </summary>
             [NameInMap("ApiInfo")]
             [Validation(Required=false)]
             public CreateDatasetRequestCreateCommandApiInfo ApiInfo { get; set; }
             public class CreateDatasetRequestCreateCommandApiInfo : TeaModel {
                 /// <summary>
-                /// <para>The execution timeout period in seconds.</para>
+                /// <para>The execution timeout in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1</para>
+                /// <para>2</para>
                 /// </summary>
                 [NameInMap("ExecuteMode")]
                 [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The data service API group.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1011</para>
+                /// <para>217</para>
                 /// </summary>
                 [NameInMap("OsApiGroup")]
                 [Validation(Required=false)]
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The data service project.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1022</para>
+                /// <para>61</para>
                 /// </summary>
                 [NameInMap("OsProject")]
                 [Validation(Required=false)]
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1</para>
+                /// <para>2</para>
                 /// </summary>
                 [NameInMap("Protocol")]
                 [Validation(Required=false)]
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public int? RequestMethod { get; set; }
 
                 /// <summary>
-                /// <para>The list of request parameters.</para>
+                /// <para>The request parameter list.</para>
                 /// </summary>
                 [NameInMap("RequestParamList")]
                 [Validation(Required=false)]
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <para>The default value.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>test</para>
+                    /// <para>default</para>
                     /// </summary>
                     [NameInMap("DefaultValue")]
                     [Validation(Required=false)]
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <para>The description.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>test</para>
+                    /// <para>test value</para>
                     /// </summary>
                     [NameInMap("Descr")]
                     [Validation(Required=false)]
@@ -120,26 +120,29 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
                     /// <summary>
                     /// <para>Specifies whether the parameter is required.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>false</para>
                     /// </summary>
                     [NameInMap("Must")]
                     [Validation(Required=false)]
                     public bool? Must { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the parameter.</para>
+                    /// <para>The parameter name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>col01</para>
+                    /// <para>test</para>
                     /// </summary>
                     [NameInMap("ParamName")]
                     [Validation(Required=false)]
                     public string ParamName { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the parameter.</para>
+                    /// <para>The parameter type.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>int</para>
+                    /// <para>string</para>
                     /// </summary>
                     [NameInMap("ParamType")]
                     [Validation(Required=false)]
@@ -158,7 +161,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 }
 
                 /// <summary>
-                /// <para>The list of response parameters.</para>
+                /// <para>The response parameter list.</para>
                 /// </summary>
                 [NameInMap("ResponseParamList")]
                 [Validation(Required=false)]
@@ -168,7 +171,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <para>The description.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>test</para>
+                    /// <para>test value</para>
                     /// </summary>
                     [NameInMap("Descr")]
                     [Validation(Required=false)]
@@ -176,26 +179,29 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
                     /// <summary>
                     /// <para>Specifies whether the parameter is a URL parameter.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>false</para>
                     /// </summary>
                     [NameInMap("IsUrl")]
                     [Validation(Required=false)]
                     public bool? IsUrl { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the parameter.</para>
+                    /// <para>The parameter name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>col01</para>
+                    /// <para>test</para>
                     /// </summary>
                     [NameInMap("ParamName")]
                     [Validation(Required=false)]
                     public string ParamName { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the parameter.</para>
+                    /// <para>The parameter type.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>int</para>
+                    /// <para>string</para>
                     /// </summary>
                     [NameInMap("ParamType")]
                     [Validation(Required=false)]
@@ -214,7 +220,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 }
 
                 /// <summary>
-                /// <para>The timeout period in seconds.</para>
+                /// <para>The timeout in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60</para>
@@ -226,7 +232,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The content type of the dataset. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.</para>
+            /// <para>The dataset content type. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -257,7 +263,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para><b>The directory (obtained from the file service by using the file ID).</b></para>
+            /// <para><b>The directory, which is obtained from the file service by using the file ID.</b></para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -288,11 +294,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string MetadataStorageType { get; set; }
 
             /// <summary>
-            /// <para>The name of the dataset.</para>
+            /// <para>The dataset name.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xx test</para>
+            /// <para>xx_test</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
@@ -309,7 +315,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string Owner { get; set; }
 
             /// <summary>
-            /// <para>The Scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).</para>
+            /// <para>The dataset Scenarios. Valid values: OFFLINE (offline, default) and REALTIME (real-time).</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -330,7 +336,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string StorageType { get; set; }
 
             /// <summary>
-            /// <para>The type of the dataset. Valid values: FILE, TABLE, and HYBRID.</para>
+            /// <para>The dataset type. Valid values: FILE, TABLE, and HYBRID.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -427,7 +433,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig MetadataStorageConfig { get; set; }
                 public class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig : TeaModel {
                     /// <summary>
-                    /// <para>The data source ID. The data source must match the metadata storage type.</para>
+                    /// <para>The data source ID.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -490,7 +496,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string ProdSchema { get; set; }
 
                     /// <summary>
-                    /// <para>The table name. Only lowercase letters, digits, and underscores (_) are allowed. The name must start with a lowercase letter and can be up to 64 characters in length.</para>
+                    /// <para>The table name.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -587,7 +593,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                             public bool? Url { get; set; }
 
                             /// <summary>
-                            /// <para>The vector index configuration. This configuration is applied when the column type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.</para>
+                            /// <para>The vector index configuration.</para>
                             /// </summary>
                             [NameInMap("VectorIndexConfig")]
                             [Validation(Required=false)]
@@ -598,7 +604,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                                 /// <para>This parameter is required.</para>
                                 /// 
                                 /// <b>Example:</b>
-                                /// <para>instance:mongodb</para>
+                                /// <para>1024</para>
                                 /// </summary>
                                 [NameInMap("Dimension")]
                                 [Validation(Required=false)]
@@ -619,14 +625,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                                 /// <para>The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.</para>
                                 /// 
                                 /// <b>Example:</b>
-                                /// <para>{M:30, efConstruction:360}</para>
+                                /// <para>{&quot;M&quot;:30,&quot;efConstruction&quot;:360}</para>
                                 /// </summary>
                                 [NameInMap("IndexParams")]
                                 [Validation(Required=false)]
                                 public Dictionary<string, object> IndexParams { get; set; }
 
                                 /// <summary>
-                                /// <para>The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.</para>
+                                /// <para>The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.</para>
                                 /// <para>This parameter is required.</para>
                                 /// 
                                 /// <b>Example:</b>
@@ -637,7 +643,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                                 public string IndexType { get; set; }
 
                                 /// <summary>
-                                /// <para>The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.</para>
+                                /// <para>The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.</para>
                                 /// <para>This parameter is required.</para>
                                 /// 
                                 /// <b>Example:</b>
@@ -656,14 +662,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 }
 
                 /// <summary>
-                /// <para>The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.</para>
+                /// <para>The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.</para>
                 /// </summary>
                 [NameInMap("RealtimeMetaTableConfig")]
                 [Validation(Required=false)]
                 public CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfig RealtimeMetaTableConfig { get; set; }
                 public class CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfig : TeaModel {
                     /// <summary>
-                    /// <para>The data source type of the meta table. Only KAFKA is supported in the current phase.</para>
+                    /// <para>The data source type of the metadata table. Only KAFKA is supported in the current phase.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -674,18 +680,18 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string DatasourceType { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the meta table.</para>
+                    /// <para>The name of the metadata table.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Test meta table</para>
+                    /// <para>Test metadata table</para>
                     /// </summary>
                     [NameInMap("MetaTableName")]
                     [Validation(Required=false)]
                     public string MetaTableName { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the project to which the meta table belongs. Cross-project access is supported.</para>
+                    /// <para>The ID of the project to which the metadata table belongs. Cross-project access is supported.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -793,7 +799,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                                 /// <para>This parameter is required.</para>
                                 /// 
                                 /// <b>Example:</b>
-                                /// <para>instance:MySQL.monitor</para>
+                                /// <para>1024</para>
                                 /// </summary>
                                 [NameInMap("Dimension")]
                                 [Validation(Required=false)]
@@ -814,14 +820,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                                 /// <para>The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.</para>
                                 /// 
                                 /// <b>Example:</b>
-                                /// <para>{M:30, efConstruction:360}</para>
+                                /// <para>{&quot;M&quot;:30,&quot;efConstruction&quot;:360}</para>
                                 /// </summary>
                                 [NameInMap("IndexParams")]
                                 [Validation(Required=false)]
                                 public Dictionary<string, object> IndexParams { get; set; }
 
                                 /// <summary>
-                                /// <para>The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.</para>
+                                /// <para>The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.</para>
                                 /// <para>This parameter is required.</para>
                                 /// 
                                 /// <b>Example:</b>
@@ -832,7 +838,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                                 public string IndexType { get; set; }
 
                                 /// <summary>
-                                /// <para>The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.</para>
+                                /// <para>The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.</para>
                                 /// <para>This parameter is required.</para>
                                 /// 
                                 /// <b>Example:</b>

@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<string> AssociatedTechMetricFullNames { get; set; }
 
             /// <summary>
-            /// <para>The name of the business owner. Enter the username of the owner\&quot;s account.</para>
+            /// <para>The name of the business owner. Enter the username of the owner&quot;s account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SuperAdmin</para>

@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The search keyword.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xx</para>
+            /// <para>Sample user</para>
             /// </summary>
             [NameInMap("SearchText")]
             [Validation(Required=false)]

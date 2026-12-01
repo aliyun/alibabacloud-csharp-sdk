@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class GetUserGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. OK indicates that the request is normal.</para>
+        /// <para>The error code. OK indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The user account name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xx</para>
+                /// <para>example-user</para>
                 /// </summary>
                 [NameInMap("AccountName")]
                 [Validation(Required=false)]
@@ -116,10 +116,10 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The user group description.</para>
+            /// <para>The description of the user group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xx</para>
+            /// <para>Sample user group description</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -139,14 +139,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The role of the current user in the user group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xx</para>
+            /// <para>SECURITY_ADMIN</para>
             /// </summary>
             [NameInMap("MyRole")]
             [Validation(Required=false)]
             public string MyRole { get; set; }
 
             /// <summary>
-            /// <para>The user group name.</para>
+            /// <para>The name of the user group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xx test</para>

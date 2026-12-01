@@ -25,14 +25,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1030111021</para>
+        /// <para>{&quot;Env&quot;:&quot;DEV&quot;,&quot;PageNo&quot;:1,&quot;PageSize&quot;:20}</para>
         /// </summary>
         [NameInMap("ListQuery")]
         [Validation(Required=false)]
         public ListProjectMembersRequestListQuery ListQuery { get; set; }
         public class ListProjectMembersRequestListQuery : TeaModel {
             /// <summary>
-            /// <para>The project environment.</para>
+            /// <para>The environment identifier. Valid values: DEV and PROD. Set this parameter to DEV for DEV projects, and to PROD for PROD and BASIC projects.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public int? PageNo { get; set; }
 
             /// <summary>
-            /// <para>The number of records per page.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

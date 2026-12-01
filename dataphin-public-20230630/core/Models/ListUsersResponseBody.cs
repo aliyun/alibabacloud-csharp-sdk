@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code of the backend response.</para>
+        /// <para>The HTTP status code returned by the backend.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string MobilePhone { get; set; }
 
                 /// <summary>
-                /// <para>The user name.</para>
+                /// <para>The username.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example-user</para>

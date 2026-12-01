@@ -131,7 +131,23 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public int? IsAuthorized { get; set; }
 
                     /// <summary>
-                    /// <para>The data type of the parameter.</para>
+                    /// <para>The data type of the parameter. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>3: long integer</description></item>
+                    /// <item><description>0: string</description></item>
+                    /// <item><description>4: single-precision floating-point number</description></item>
+                    /// <item><description>11: array</description></item>
+                    /// <item><description>8: binary data</description></item>
+                    /// <item><description>2: short integer</description></item>
+                    /// <item><description>10: date and time (yyyy-MM-dd HH:mm:ss)</description></item>
+                    /// <item><description>1: integer</description></item>
+                    /// <item><description>12: integer array</description></item>
+                    /// <item><description>9: high-precision decimal number</description></item>
+                    /// <item><description>6: byte</description></item>
+                    /// <item><description>5: double-precision floating-point number</description></item>
+                    /// <item><description>13: string array</description></item>
+                    /// <item><description>7: boolean value</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -141,7 +157,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public int? ParameterDataType { get; set; }
 
                     /// <summary>
-                    /// <para>The description of the parameter.</para>
+                    /// <para>The description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>description1</para>
@@ -190,7 +206,23 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public int? IsAuthorized { get; set; }
 
                     /// <summary>
-                    /// <para>The data type of the parameter.</para>
+                    /// <para>The data type of the parameter. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>3: long integer</description></item>
+                    /// <item><description>0: string</description></item>
+                    /// <item><description>4: single-precision floating-point number</description></item>
+                    /// <item><description>11: array</description></item>
+                    /// <item><description>8: binary data</description></item>
+                    /// <item><description>2: short integer</description></item>
+                    /// <item><description>10: date and time (yyyy-MM-dd HH:mm:ss)</description></item>
+                    /// <item><description>1: integer</description></item>
+                    /// <item><description>12: integer array</description></item>
+                    /// <item><description>9: high-precision decimal number</description></item>
+                    /// <item><description>6: byte</description></item>
+                    /// <item><description>5: double-precision floating-point number</description></item>
+                    /// <item><description>13: string array</description></item>
+                    /// <item><description>7: boolean value</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -200,7 +232,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public int? ParameterDataType { get; set; }
 
                     /// <summary>
-                    /// <para>The description of the parameter.</para>
+                    /// <para>The description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>description1</para>
@@ -232,7 +264,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The validity period of API permissions in the development environment.</para>
+                /// <para>The validity period of the API permission in the development environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2035-12-31</para>
@@ -242,7 +274,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string DevAuthPeriod { get; set; }
 
                 /// <summary>
-                /// <para>The validity period of API permissions in the production environment.</para>
+                /// <para>The validity period of the API permission in the production environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2035-12-31</para>

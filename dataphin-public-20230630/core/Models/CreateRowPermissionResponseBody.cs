@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class CreateRowPermissionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. OK indicates that the request is successful.</para>
+        /// <para>The error code. A value of OK indicates that the request is normal.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <para>The creation result.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>true</para>
+        /// <para>482706153</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The resource specification.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\n  \&quot;kind\&quot; : \&quot;kubernetes\&quot;,\n  \&quot;kubernetes\{&quot;namespace&quot; : &quot;n1730341728989z7&quot;,    &quot;clusterName&quot; : &quot;a51578bdcce145&quot;  },  &quot;state&quot; : &quot;ONLINE&quot;}</para>
+            /// <para>{\n  &quot;kind&quot; : &quot;kubernetes&quot;,\n  &quot;kubernetes{&quot;namespace&quot; : &quot;n1730341728989z7&quot;,    &quot;clusterName&quot; : &quot;a51578bdcce145&quot;  },  &quot;state&quot; : &quot;ONLINE&quot;}</para>
             /// </summary>
             [NameInMap("Spec")]
             [Validation(Required=false)]

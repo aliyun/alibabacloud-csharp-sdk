@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The full path of the parent directory of the file. If this parameter is left empty, the root directory \&quot;/\&quot; is used.</para>
+                /// <para>The full path of the parent directory of the file. If this parameter is left empty, the root directory &quot;/&quot; is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>

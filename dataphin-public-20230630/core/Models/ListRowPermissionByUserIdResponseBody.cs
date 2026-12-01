@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class ListRowPermissionByUserIdResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. A value of OK indicates that the request is successful.</para>
+        /// <para>The error code. OK indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public ListRowPermissionByUserIdResponseBodyPageResult PageResult { get; set; }
         public class ListRowPermissionByUserIdResponseBodyPageResult : TeaModel {
             /// <summary>
-            /// <para>The query result.</para>
+            /// <para>The query results.</para>
             /// </summary>
             [NameInMap("Data")]
             [Validation(Required=false)]
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <para>Indicates whether the rule is deleted.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>0</para>
+                    /// <para>false</para>
                     /// </summary>
                     [NameInMap("IsDelete")]
                     [Validation(Required=false)]
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public List<ListRowPermissionByUserIdResponseBodyPageResultDataTables> Tables { get; set; }
                 public class ListRowPermissionByUserIdResponseBodyPageResultDataTables : TeaModel {
                     /// <summary>
-                    /// <para>The field of the table.</para>
+                    /// <para>The table column.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>business_id</para>

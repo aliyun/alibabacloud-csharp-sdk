@@ -1,3 +1,7 @@
+2026-12-01 Version: 2.15.2
+- Update API PublishObjectList: add request parameters PublishCommand.OpenPublishApprove.
+
+
 2026-11-19 Version: 2.15.1
 - Update API BatchCreateKgEntity: add request parameters CreateCommand.EntityList.$.BizId.
 - Update API BatchCreateKgEntity: add response parameters Body.CreateResult.SuccessEntityList.$.BizId.

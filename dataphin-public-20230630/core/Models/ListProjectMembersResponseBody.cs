@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class ListProjectMembersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request error code. A value of OK indicates that the request is successful.</para>
+        /// <para>The error code. OK indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request error message.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the editor.</para>
+                /// <para>The ID of the last editor.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>101111</para>
@@ -94,24 +94,24 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string LastModifier { get; set; }
 
                 /// <summary>
-                /// <para>The name of the editor.</para>
+                /// <para>The username of the last editor.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Test User</para>
+                /// <para>Test user</para>
                 /// </summary>
                 [NameInMap("LastModifierName")]
                 [Validation(Required=false)]
                 public string LastModifierName { get; set; }
 
                 /// <summary>
-                /// <para>The list of role codes bound to the member, including system and custom project roles. This list can be used to add or edit project members.</para>
+                /// <para>The list of role codes for the member. This list includes the codes of all system roles and custom project roles, which correspond to the RoleList[].RoleKey values returned by ListProjectRoles. You can use these role codes as the RoleCodeList input parameter for AddProjectMember or UpdateProjectMember. If the member has only custom roles, RoleIdList is an empty list. In this case, read this field to obtain the complete role information.</para>
                 /// </summary>
                 [NameInMap("RoleCodeList")]
                 [Validation(Required=false)]
                 public List<string> RoleCodeList { get; set; }
 
                 /// <summary>
-                /// <para>The roles.</para>
+                /// <para>The list of numeric IDs for system roles. This list returns only system roles that can be converted to numeric IDs and is used for backward compatibility. Custom roles are not mapped to numeric IDs. If the member has only custom roles, an empty list is returned. Read RoleCodeList to obtain the complete codes of system roles and custom roles.</para>
                 /// </summary>
                 [NameInMap("RoleIdList")]
                 [Validation(Required=false)]
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The username of the member.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Test User</para>
+                /// <para>Test user</para>
                 /// </summary>
                 [NameInMap("UserName")]
                 [Validation(Required=false)]

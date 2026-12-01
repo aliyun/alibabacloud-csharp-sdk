@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public bool? CascadeDeleteLineage { get; set; }
 
             /// <summary>
-            /// <para>The detailed lineage. For tables, the detailed lineage refers to field lineage.</para>
+            /// <para>The detailed lineages. For tables, detailed lineages refer to column lineages.</para>
             /// </summary>
             [NameInMap("DetailedLineages")]
             [Validation(Required=false)]
@@ -68,6 +68,9 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
                     /// <summary>
                     /// <para>The extended properties.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
                     /// </summary>
                     [NameInMap("ExtProperties")]
                     [Validation(Required=false)]
@@ -84,7 +87,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Guid { get; set; }
 
                     /// <summary>
-                    /// <para>The asset type. Specify this parameter as needed.</para>
+                    /// <para>The asset type. Specify this parameter based on the actual scenario.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>COLUMN</para>
@@ -104,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.</para>
+                    /// <para>The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>odps.300000001.project1.table1</para>
@@ -165,6 +168,9 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
                     /// <summary>
                     /// <para>The extended properties.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
                     /// </summary>
                     [NameInMap("ExtProperties")]
                     [Validation(Required=false)]
@@ -181,7 +187,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Guid { get; set; }
 
                     /// <summary>
-                    /// <para>The asset type. Specify this parameter as needed.</para>
+                    /// <para>The asset type. Specify this parameter based on the actual scenario.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>COLUMN</para>
@@ -201,7 +207,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.</para>
+                    /// <para>The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>odps.300000001.project1.table1</para>
@@ -264,6 +270,9 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
                 /// <summary>
                 /// <para>The extended properties.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
                 /// </summary>
                 [NameInMap("ExtProperties")]
                 [Validation(Required=false)]
@@ -363,6 +372,9 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
                 /// <summary>
                 /// <para>The extended properties.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
                 /// </summary>
                 [NameInMap("ExtProperties")]
                 [Validation(Required=false)]
@@ -443,7 +455,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? TenantId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the current user.</para>
+            /// <para>The current user ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>300004567</para>
@@ -466,7 +478,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the operator.</para>
+        /// <para>The operator ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>

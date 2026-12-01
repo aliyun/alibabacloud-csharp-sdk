@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string EndBizDate { get; set; }
 
             /// <summary>
-            /// <para>The execution status of idle nodes. Valid values: NORMAL, PAUSED, and IDLE.</para>
+            /// <para>The execution status of idle nodes, such as NORMAL, PAUSED, and IDLE.</para>
             /// 
             /// <b>Example:</b>
             /// <para>NORMAL</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string ExecuteStatusOfIdleNode { get; set; }
 
             /// <summary>
-            /// <para>The execution status of paused nodes. Valid values: NORMAL, PAUSED, and IDLE.</para>
+            /// <para>The execution status of paused nodes, such as NORMAL, PAUSED, and IDLE.</para>
             /// 
             /// <b>Example:</b>
             /// <para>NORMAL</para>
@@ -104,12 +104,12 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <summary>
                 /// <para>The filter key. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>PROJECT: project</description></item>
-                /// <item><description>NODE_OUTPUT_NAME: node output name</description></item>
-                /// <item><description>NODE_NAME: node name</description></item>
-                /// <item><description>NODE_ID: node ID</description></item>
-                /// <item><description>TARGETS: specified destination</description></item>
-                /// <item><description>SOURCES: specified source</description></item>
+                /// <item><description>PROJECT: Project.</description></item>
+                /// <item><description>NODE_OUTPUT_NAME: Node output name.</description></item>
+                /// <item><description>NODE_NAME: Node name.</description></item>
+                /// <item><description>NODE_ID: Node ID.</description></item>
+                /// <item><description>TARGETS: Specified destination.</description></item>
+                /// <item><description>SOURCES: Specified source.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The global parameters at runtime.</para>
+            /// <para>The runtime global parameters.</para>
             /// </summary>
             [NameInMap("GlobalParamList")]
             [Validation(Required=false)]
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The latest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.</para>
+            /// <para>The latest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20:59</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string MaxDueTime { get; set; }
 
             /// <summary>
-            /// <para>The earliest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.</para>
+            /// <para>The earliest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00:00</para>
@@ -181,14 +181,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The name of the data backfill task. If you do not specify this parameter, the system generates a name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xx test</para>
+            /// <para>xx_test</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The IDs of the root nodes for data backfill. Multiple root nodes are supported.</para>
+            /// <para>The root nodes for the data backfill task. Multiple root nodes are supported.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("NodeIdList")]
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<CreateNodeSupplementRequestCreateCommandNodeIdList> NodeIdList { get; set; }
             public class CreateNodeSupplementRequestCreateCommandNodeIdList : TeaModel {
                 /// <summary>
-                /// <para>The list of field IDs. This parameter can be specified when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.</para>
+                /// <para>The list of field IDs. This parameter is applicable when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.</para>
                 /// </summary>
                 [NameInMap("FieldIdList")]
                 [Validation(Required=false)]
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The custom parameters at runtime, configured by node.</para>
+            /// <para>The custom parameters for runtime, configured by node.</para>
             /// </summary>
             [NameInMap("NodeParamsList")]
             [Validation(Required=false)]
@@ -285,10 +285,10 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>Corresponds to the Task Run Time option in the data backfill dialog box on the page. Valid values:</para>
+            /// <para>Specifies whether to run the instances immediately. This parameter corresponds to the Task Run Time option in the data backfill dialog box. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: ignores the scheduled run time of instances and runs all instances immediately.</description></item>
-            /// <item><description>false: waits for the scheduled run time of instances and runs each instance only when its scheduled time is reached.
+            /// <item><description>true: ignores the scheduled run time of the instances and runs all instances immediately.</description></item>
+            /// <item><description>false: waits for the scheduled run time of the instances and runs each instance only when its scheduled time arrives.
             /// Default value: true.</description></item>
             /// </list>
             /// </summary>
@@ -322,8 +322,8 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <summary>
         /// <para>The environment identifier. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>DEV: development environment </description></item>
-        /// <item><description>PROD: production environment (default)</description></item>
+        /// <item><description>DEV: development environment. </description></item>
+        /// <item><description>PROD: production environment. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -345,7 +345,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the operator.</para>
+        /// <para>The operator user ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>

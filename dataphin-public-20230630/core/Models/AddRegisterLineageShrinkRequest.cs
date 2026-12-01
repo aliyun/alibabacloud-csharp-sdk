@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class AddRegisterLineageShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The command to register data lineage.</para>
+        /// <para>The command for registering lineage.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("AddRegisterLineageCommand")]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The operator ID.</para>
+        /// <para>The operator user ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>

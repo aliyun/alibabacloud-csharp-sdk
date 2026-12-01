@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <summary>
         /// <para>The environment identifier. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>DEV: development environment </description></item>
-        /// <item><description>PROD: production environment. This is the default value.</description></item>
+        /// <item><description>DEV: Development environment. </description></item>
+        /// <item><description>PROD: Production environment. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string OpUserId { get; set; }
 
         /// <summary>
-        /// <para>The request to resume scheduling.</para>
+        /// <para>The resume scheduling request.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ResumeCommand")]

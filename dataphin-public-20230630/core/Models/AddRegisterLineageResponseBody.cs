@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The backend response exception details.</para>
+        /// <para>The backend response error details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>internal error</para>

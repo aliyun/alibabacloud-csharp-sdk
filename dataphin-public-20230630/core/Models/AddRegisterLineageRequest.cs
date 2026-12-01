@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class AddRegisterLineageRequest : TeaModel {
         /// <summary>
-        /// <para>The command to register data lineage.</para>
+        /// <para>The command for registering lineage.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("AddRegisterLineageCommand")]
@@ -18,14 +18,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public AddRegisterLineageRequestAddRegisterLineageCommand AddRegisterLineageCommand { get; set; }
         public class AddRegisterLineageRequestAddRegisterLineageCommand : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to check the existence of the asset itself. Default value: false.</para>
+            /// <para>Specifies whether to verify the existence of the asset. By default, the existence is not verified.</para>
             /// </summary>
             [NameInMap("CheckAssetExist")]
             [Validation(Required=false)]
             public bool? CheckAssetExist { get; set; }
 
             /// <summary>
-            /// <para>The detailed lineages. For tables, the detailed lineages refer to field lineages. Leave this parameter empty if you do not want to add field lineages.</para>
+            /// <para>The detailed lineage. For tables, detailed lineage refers to column lineage. Leave this parameter empty if you do not want to add column lineage.</para>
             /// </summary>
             [NameInMap("DetailedLineages")]
             [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesSource Source { get; set; }
                 public class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesSource : TeaModel {
                     /// <summary>
-                    /// <para>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
+                    /// <para>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dataphin</para>
@@ -68,6 +68,9 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
                     /// <summary>
                     /// <para>The extended properties.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
                     /// </summary>
                     [NameInMap("ExtProperties")]
                     [Validation(Required=false)]
@@ -84,7 +87,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Guid { get; set; }
 
                     /// <summary>
-                    /// <para>The asset type. Specify this parameter based on the actual scenario.</para>
+                    /// <para>The asset type. Specify this parameter based on the actual situation.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>COLUMN</para>
@@ -104,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.</para>
+                    /// <para>The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>odps.300000001.project1.table1</para>
@@ -114,7 +117,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string ParentGuid { get; set; }
 
                     /// <summary>
-                    /// <para>The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.</para>
+                    /// <para>The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>BY_GUID, BY_PROPERTY</para>
@@ -124,7 +127,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string ReferenceType { get; set; }
 
                     /// <summary>
-                    /// <para>The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
+                    /// <para>The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>project1, bizUnit1</para>
@@ -144,7 +147,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesTarget Target { get; set; }
                 public class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesTarget : TeaModel {
                     /// <summary>
-                    /// <para>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
+                    /// <para>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dataphin</para>
@@ -165,6 +168,9 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
                     /// <summary>
                     /// <para>The extended properties.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
                     /// </summary>
                     [NameInMap("ExtProperties")]
                     [Validation(Required=false)]
@@ -181,7 +187,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Guid { get; set; }
 
                     /// <summary>
-                    /// <para>The asset type. Specify this parameter based on the actual scenario.</para>
+                    /// <para>The asset type. Specify this parameter based on the actual situation.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>COLUMN</para>
@@ -201,7 +207,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.</para>
+                    /// <para>The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>odps.300000001.project1.table1</para>
@@ -211,7 +217,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string ParentGuid { get; set; }
 
                     /// <summary>
-                    /// <para>The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.</para>
+                    /// <para>The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>BY_GUID, BY_PROPERTY</para>
@@ -221,7 +227,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string ReferenceType { get; set; }
 
                     /// <summary>
-                    /// <para>The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
+                    /// <para>The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>project1, bizUnit1</para>
@@ -236,6 +242,9 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
             /// <summary>
             /// <para>The lineage relationship properties.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
             /// </summary>
             [NameInMap("RelationProperties")]
             [Validation(Required=false)]
@@ -250,7 +259,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public AddRegisterLineageRequestAddRegisterLineageCommandSource Source { get; set; }
             public class AddRegisterLineageRequestAddRegisterLineageCommandSource : TeaModel {
                 /// <summary>
-                /// <para>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
+                /// <para>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dataphin</para>
@@ -271,6 +280,9 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
                 /// <summary>
                 /// <para>The extended properties.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
                 /// </summary>
                 [NameInMap("ExtProperties")]
                 [Validation(Required=false)]
@@ -297,7 +309,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string MetadataSubType { get; set; }
 
                 /// <summary>
-                /// <para>The Asset Type. Specify this parameter as needed.</para>
+                /// <para>The Asset Type. Specify this parameter based on actual conditions.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -329,7 +341,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ReferenceType { get; set; }
 
                 /// <summary>
-                /// <para>The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
+                /// <para>The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>project1, bizUnit1</para>
@@ -349,7 +361,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public AddRegisterLineageRequestAddRegisterLineageCommandTarget Target { get; set; }
             public class AddRegisterLineageRequestAddRegisterLineageCommandTarget : TeaModel {
                 /// <summary>
-                /// <para>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
+                /// <para>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dataphin</para>
@@ -370,6 +382,9 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
                 /// <summary>
                 /// <para>The extended properties.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
                 /// </summary>
                 [NameInMap("ExtProperties")]
                 [Validation(Required=false)]
@@ -396,7 +411,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string MetadataSubType { get; set; }
 
                 /// <summary>
-                /// <para>The Asset Type. Specify this parameter as needed.</para>
+                /// <para>The Asset Type. Specify this parameter based on actual conditions.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -428,7 +443,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ReferenceType { get; set; }
 
                 /// <summary>
-                /// <para>The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
+                /// <para>The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>project1, bizUnit1</para>
@@ -473,7 +488,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The operator ID.</para>
+        /// <para>The operator user ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>

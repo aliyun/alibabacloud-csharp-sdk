@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The operator ID.</para>
+        /// <para>The ID of the operator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public PublishObjectListRequestPublishCommand PublishCommand { get; set; }
         public class PublishObjectListRequestPublishCommand : TeaModel {
             /// <summary>
-            /// <para>The publish comment. The maximum length is 1,024 characters.</para>
+            /// <para>The publish message. The maximum string length is 1,024 characters.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -48,6 +48,16 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             [NameInMap("Comment")]
             [Validation(Required=false)]
             public string Comment { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether to enable publish approval. Default value: false.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true/false</para>
+            /// </summary>
+            [NameInMap("OpenPublishApprove")]
+            [Validation(Required=false)]
+            public bool? OpenPublishApprove { get; set; }
 
             /// <summary>
             /// <para>The project ID.</para>
@@ -61,7 +71,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The list of submit record IDs for the items to be published. A maximum of 50 submit IDs are supported.</para>
+            /// <para>The list of IDs of the submit records to be published. A maximum of 50 submit IDs are supported.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("SubmitIdList")]

@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1030111021</para>
+        /// <para>{&quot;Env&quot;:&quot;DEV&quot;,&quot;PageNo&quot;:1,&quot;PageSize&quot;:20}</para>
         /// </summary>
         [NameInMap("ListQuery")]
         [Validation(Required=false)]

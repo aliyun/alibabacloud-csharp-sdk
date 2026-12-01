@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string AccountName { get; set; }
 
                 /// <summary>
-                /// <para>The DingTalk number.</para>
+                /// <para>The DingTalk ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123@dingding</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The display name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xxTest</para>
+                /// <para>xx test</para>
                 /// </summary>
                 [NameInMap("DisplayName")]
                 [Validation(Required=false)]
@@ -83,6 +83,12 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 [Validation(Required=false)]
                 public string SourceId { get; set; }
 
+                /// <summary>
+                /// <para>The source type.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>aliyun</para>
+                /// </summary>
                 [NameInMap("SourceType")]
                 [Validation(Required=false)]
                 public string SourceType { get; set; }

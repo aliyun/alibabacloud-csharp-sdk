@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// 
                 /// <b>Example:</b>
                 /// <para>#!/bin/bash
-                /// echo \&quot;hello world\&quot;</para>
+                /// echo &quot;hello world&quot;</para>
                 /// </summary>
                 [NameInMap("Content")]
                 [Validation(Required=false)]

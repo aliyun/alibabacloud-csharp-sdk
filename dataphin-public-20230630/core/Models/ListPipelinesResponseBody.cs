@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class ListPipelinesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. OK indicates that the request is successful.</para>
+        /// <para>The request error code. OK indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public ListPipelinesResponseBodyData Data { get; set; }
         public class ListPipelinesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of task information on the current page.</para>
+            /// <para>The list of tasks on the current page.</para>
             /// </summary>
             [NameInMap("List")]
             [Validation(Required=false)]
             public List<ListPipelinesResponseBodyDataList> List { get; set; }
             public class ListPipelinesResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>The list of user IDs of the development owners.</para>
+                /// <para>The list of user IDs of the developers.</para>
                 /// </summary>
                 [NameInMap("DevelopOwners")]
                 [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The directory.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>/dwd/Financial domain/</para>
+                /// <para>/dwd/Finance domain/</para>
                 /// </summary>
                 [NameInMap("Directory")]
                 [Validation(Required=false)]
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of records that meet the query conditions.</para>
+            /// <para>The total number of records that meet the conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>105</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The error message.</para>
+        /// <para>The error message of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>

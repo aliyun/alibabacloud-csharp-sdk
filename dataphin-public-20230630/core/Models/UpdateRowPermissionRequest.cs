@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The operator user ID.</para>
+        /// <para>The ID of the operator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns> MappingColumns { get; set; }
             public class UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns : TeaModel {
                 /// <summary>
-                /// <para>The mapping column description.</para>
+                /// <para>The description of the mapping column.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Business ID</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ColumnDesc { get; set; }
 
                 /// <summary>
-                /// <para>The mapping column name.</para>
+                /// <para>The name of the mapping column.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ColumnName { get; set; }
 
                 /// <summary>
-                /// <para>The mapping column type.</para>
+                /// <para>The type of the mapping column.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<UpdateRowPermissionRequestUpdateRowPermissionCommandRules> Rules { get; set; }
             public class UpdateRowPermissionRequestUpdateRowPermissionCommandRules : TeaModel {
                 /// <summary>
-                /// <para>The rule expression.</para>
+                /// <para>The rule expressions.</para>
                 /// <para>This parameter is required.</para>
                 /// </summary>
                 [NameInMap("Expressions")]
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public List<UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions> Expressions { get; set; }
                 public class UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions : TeaModel {
                     /// <summary>
-                    /// <para>The mapping column name.</para>
+                    /// <para>The name of the mapping column.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>The expression operand value.</para>
+                    /// <para>The operand values of the expression.</para>
                     /// </summary>
                     [NameInMap("Values")]
                     [Validation(Required=false)]
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>Specifies whether to delete the rule.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>0</para>
+                /// <para>true</para>
                 /// </summary>
                 [NameInMap("IsDelete")]
                 [Validation(Required=false)]
@@ -281,7 +281,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ColumnName { get; set; }
 
                 /// <summary>
-                /// <para>The mapping column name.</para>
+                /// <para>The name of the mapping column.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -292,7 +292,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string MappingColumnName { get; set; }
 
                 /// <summary>
-                /// <para>The table GUID.</para>
+                /// <para>The GUID of the table.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>

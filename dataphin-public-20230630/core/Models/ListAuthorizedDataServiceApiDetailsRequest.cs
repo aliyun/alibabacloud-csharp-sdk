@@ -12,9 +12,6 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <summary>
         /// <para>The query request.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>30001011</para>
         /// </summary>
         [NameInMap("ListQuery")]
         [Validation(Required=false)]
@@ -25,7 +22,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <summary>
             /// <para>The application key.</para>
             /// <remarks>
-            /// <para>Notice: Deprecated. Use AppKeyStr.</notice></para>
+            /// <para>Notice: Deprecated. Use AppKeyStr instead.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

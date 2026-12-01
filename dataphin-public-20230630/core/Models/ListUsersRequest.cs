@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class ListUsersRequest : TeaModel {
         /// <summary>
-        /// <para>The paged query for paging.</para>
+        /// <para>The paging query.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ListQuery")]

@@ -52,8 +52,8 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <summary>
         /// <para>The submit ID.</para>
         /// <list type="bullet">
-        /// <item><description>Normal mode: The flow ID is returned.</description></item>
-        /// <item><description>Massive mode: The submitted job ID is returned. You can call GetOperationSubmitStatus to query the submission status. After the submission succeeds, the flow ID is returned.</description></item>
+        /// <item><description>Normal mode: the flow ID.</description></item>
+        /// <item><description>Massive mode: the submitted job ID. You can call GetOperationSubmitStatus to query the submission status. The flow ID is returned after the submission succeeds.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>true/false</para>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
