@@ -32,14 +32,14 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public bool? Effective { get; set; }
 
         /// <summary>
-        /// <para>The error details returned upon failure, including the error code, message, and request correlation ID.</para>
+        /// <para>The error details returned upon failure, including the error code, error message, and request correlation ID.</para>
         /// </summary>
         [NameInMap("error")]
         [Validation(Required=false)]
         public ManageAgentEntitlementsResponseBodyError Error { get; set; }
         public class ManageAgentEntitlementsResponseBodyError : TeaModel {
             /// <summary>
-            /// <para>The error code for programmatic identification.</para>
+            /// <para>The machine-readable error code.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The request correlation ID for troubleshooting.</para>
+            /// <para>The request correlation ID used for troubleshooting.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

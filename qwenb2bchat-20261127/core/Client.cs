@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends text or multimodal messages for internet-connected conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. The available agents and media capabilities depend on your activated services.</para>
+        /// <para>Sends text or multimodal messages for web-enabled conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. Available agents and media capabilities depend on your activated services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends text or multimodal messages for internet-connected conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. The available agents and media capabilities depend on your activated services.</para>
+        /// <para>Sends text or multimodal messages for web-enabled conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. Available agents and media capabilities depend on your activated services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends text or multimodal messages for internet-connected conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. The available agents and media capabilities depend on your activated services.</para>
+        /// <para>Sends text or multimodal messages for web-enabled conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. Available agents and media capabilities depend on your activated services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends text or multimodal messages for internet-connected conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. The available agents and media capabilities depend on your activated services.</para>
+        /// <para>Sends text or multimodal messages for web-enabled conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. Available agents and media capabilities depend on your activated services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -262,18 +262,18 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries, upgrades, or downgrades the edition entitlements of the Internet agent.</para>
+        /// <para>Queries, upgrades, or downgrades the edition entitlements for the network-connected agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>Query and manage Internet agent entitlements</h1>
-        /// <para>Customers who have activated the service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</para>
+        /// <h1>Query and manage network-connected agent entitlements</h1>
+        /// <para>Customers who have activated the service through self-service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Item</th>
-        /// <th>Details</th>
+        /// <th>Content</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
@@ -310,19 +310,19 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>edition</c></td>
         /// <td>string</td>
-        /// <td>Required for upgrades and downgrades</td>
+        /// <td>Required for upgrade or downgrade</td>
         /// <td>None</td>
-        /// <td>The target edition. The order is <c>BASIC</c> for Basic Edition, <c>FLAGSHIP</c> for Ultimate Edition, and <c>PROFESSIONAL</c> for Professional Edition. You can specify any edition that aligns with the upgrade or downgrade direction.</td>
+        /// <td>The target edition. The order is Basic Edition (<c>BASIC</c>), Flagship Edition (<c>FLAGSHIP</c>), and Professional Edition (<c>PROFESSIONAL</c>). You can specify any edition that matches the upgrade or downgrade direction.</td>
         /// </tr>
         /// <tr>
         /// <td><c>operationId</c></td>
         /// <td>string</td>
-        /// <td>Required for upgrades and downgrades</td>
+        /// <td>Required for upgrade or downgrade</td>
         /// <td>None</td>
-        /// <td>An idempotency key consisting of 1 to 64 letters, digits, or <c>._-</c>. Use the same value for retries of the same operation.</td>
+        /// <td>A string of 1 to 64 characters, including letters, digits, and <c>._-</c>. Use the same value for retries of the same operation.</td>
         /// </tr>
         /// <tr>
-        /// <td>Set the request header <c>Content-Type: application/json</c>. Set <c>X-GW-Access</c> to the tenant AccessKey ID, <c>X-GW-Timestamp</c> to the current UNIX timestamp in milliseconds, <c>X-GW-Nonce</c> to a random string for the current request, and <c>X-GW-Signature</c> to the signature. Calculate the HMAC-SHA256 signature by using the tenant AccessKey secret on the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Concatenate the segments with line breaks. Do not add a line break after the last segment.</td>
+        /// <td>Set the <c>Content-Type: application/json</c> request header. Set <c>X-GW-Access</c> to the tenant AccessKey ID, <c>X-GW-Timestamp</c> to the current UNIX timestamp in milliseconds, <c>X-GW-Nonce</c> to a random string for the current request, and <c>X-GW-Signature</c> to the signature. Use the tenant AccessKey secret to calculate the HMAC-SHA256 signature for the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Connect each segment with a line break. Do not add a line break after the last segment.</td>
         /// <td></td>
         /// <td></td>
         /// <td></td>
@@ -355,7 +355,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>edition</c></td>
         /// <td>string</td>
-        /// <td>The current entitlement edition. The value is <c>NONE</c> if no edition is granted or the service is suspended.</td>
+        /// <td>The current entitlement edition. The value is <c>NONE</c> if no edition is granted or the entitlement is disabled.</td>
         /// </tr>
         /// <tr>
         /// <td><c>effective</c></td>
@@ -365,7 +365,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>error</c></td>
         /// <td>object</td>
-        /// <td>The error object returned when an error occurs, including <c>code</c>, <c>message</c>, and <c>requestId</c>.</td>
+        /// <td>The error object, which includes <c>code</c>, <c>message</c>, and <c>requestId</c> when an error occurs.</td>
         /// </tr>
         /// </tbody></table>
         /// </description>
@@ -446,18 +446,18 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries, upgrades, or downgrades the edition entitlements of the Internet agent.</para>
+        /// <para>Queries, upgrades, or downgrades the edition entitlements for the network-connected agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>Query and manage Internet agent entitlements</h1>
-        /// <para>Customers who have activated the service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</para>
+        /// <h1>Query and manage network-connected agent entitlements</h1>
+        /// <para>Customers who have activated the service through self-service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Item</th>
-        /// <th>Details</th>
+        /// <th>Content</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
@@ -494,19 +494,19 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>edition</c></td>
         /// <td>string</td>
-        /// <td>Required for upgrades and downgrades</td>
+        /// <td>Required for upgrade or downgrade</td>
         /// <td>None</td>
-        /// <td>The target edition. The order is <c>BASIC</c> for Basic Edition, <c>FLAGSHIP</c> for Ultimate Edition, and <c>PROFESSIONAL</c> for Professional Edition. You can specify any edition that aligns with the upgrade or downgrade direction.</td>
+        /// <td>The target edition. The order is Basic Edition (<c>BASIC</c>), Flagship Edition (<c>FLAGSHIP</c>), and Professional Edition (<c>PROFESSIONAL</c>). You can specify any edition that matches the upgrade or downgrade direction.</td>
         /// </tr>
         /// <tr>
         /// <td><c>operationId</c></td>
         /// <td>string</td>
-        /// <td>Required for upgrades and downgrades</td>
+        /// <td>Required for upgrade or downgrade</td>
         /// <td>None</td>
-        /// <td>An idempotency key consisting of 1 to 64 letters, digits, or <c>._-</c>. Use the same value for retries of the same operation.</td>
+        /// <td>A string of 1 to 64 characters, including letters, digits, and <c>._-</c>. Use the same value for retries of the same operation.</td>
         /// </tr>
         /// <tr>
-        /// <td>Set the request header <c>Content-Type: application/json</c>. Set <c>X-GW-Access</c> to the tenant AccessKey ID, <c>X-GW-Timestamp</c> to the current UNIX timestamp in milliseconds, <c>X-GW-Nonce</c> to a random string for the current request, and <c>X-GW-Signature</c> to the signature. Calculate the HMAC-SHA256 signature by using the tenant AccessKey secret on the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Concatenate the segments with line breaks. Do not add a line break after the last segment.</td>
+        /// <td>Set the <c>Content-Type: application/json</c> request header. Set <c>X-GW-Access</c> to the tenant AccessKey ID, <c>X-GW-Timestamp</c> to the current UNIX timestamp in milliseconds, <c>X-GW-Nonce</c> to a random string for the current request, and <c>X-GW-Signature</c> to the signature. Use the tenant AccessKey secret to calculate the HMAC-SHA256 signature for the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Connect each segment with a line break. Do not add a line break after the last segment.</td>
         /// <td></td>
         /// <td></td>
         /// <td></td>
@@ -539,7 +539,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>edition</c></td>
         /// <td>string</td>
-        /// <td>The current entitlement edition. The value is <c>NONE</c> if no edition is granted or the service is suspended.</td>
+        /// <td>The current entitlement edition. The value is <c>NONE</c> if no edition is granted or the entitlement is disabled.</td>
         /// </tr>
         /// <tr>
         /// <td><c>effective</c></td>
@@ -549,7 +549,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>error</c></td>
         /// <td>object</td>
-        /// <td>The error object returned when an error occurs, including <c>code</c>, <c>message</c>, and <c>requestId</c>.</td>
+        /// <td>The error object, which includes <c>code</c>, <c>message</c>, and <c>requestId</c> when an error occurs.</td>
         /// </tr>
         /// </tbody></table>
         /// </description>
@@ -630,18 +630,18 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries, upgrades, or downgrades the edition entitlements of the Internet agent.</para>
+        /// <para>Queries, upgrades, or downgrades the edition entitlements for the network-connected agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>Query and manage Internet agent entitlements</h1>
-        /// <para>Customers who have activated the service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</para>
+        /// <h1>Query and manage network-connected agent entitlements</h1>
+        /// <para>Customers who have activated the service through self-service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Item</th>
-        /// <th>Details</th>
+        /// <th>Content</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
@@ -678,19 +678,19 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>edition</c></td>
         /// <td>string</td>
-        /// <td>Required for upgrades and downgrades</td>
+        /// <td>Required for upgrade or downgrade</td>
         /// <td>None</td>
-        /// <td>The target edition. The order is <c>BASIC</c> for Basic Edition, <c>FLAGSHIP</c> for Ultimate Edition, and <c>PROFESSIONAL</c> for Professional Edition. You can specify any edition that aligns with the upgrade or downgrade direction.</td>
+        /// <td>The target edition. The order is Basic Edition (<c>BASIC</c>), Flagship Edition (<c>FLAGSHIP</c>), and Professional Edition (<c>PROFESSIONAL</c>). You can specify any edition that matches the upgrade or downgrade direction.</td>
         /// </tr>
         /// <tr>
         /// <td><c>operationId</c></td>
         /// <td>string</td>
-        /// <td>Required for upgrades and downgrades</td>
+        /// <td>Required for upgrade or downgrade</td>
         /// <td>None</td>
-        /// <td>An idempotency key consisting of 1 to 64 letters, digits, or <c>._-</c>. Use the same value for retries of the same operation.</td>
+        /// <td>A string of 1 to 64 characters, including letters, digits, and <c>._-</c>. Use the same value for retries of the same operation.</td>
         /// </tr>
         /// <tr>
-        /// <td>Set the request header <c>Content-Type: application/json</c>. Set <c>X-GW-Access</c> to the tenant AccessKey ID, <c>X-GW-Timestamp</c> to the current UNIX timestamp in milliseconds, <c>X-GW-Nonce</c> to a random string for the current request, and <c>X-GW-Signature</c> to the signature. Calculate the HMAC-SHA256 signature by using the tenant AccessKey secret on the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Concatenate the segments with line breaks. Do not add a line break after the last segment.</td>
+        /// <td>Set the <c>Content-Type: application/json</c> request header. Set <c>X-GW-Access</c> to the tenant AccessKey ID, <c>X-GW-Timestamp</c> to the current UNIX timestamp in milliseconds, <c>X-GW-Nonce</c> to a random string for the current request, and <c>X-GW-Signature</c> to the signature. Use the tenant AccessKey secret to calculate the HMAC-SHA256 signature for the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Connect each segment with a line break. Do not add a line break after the last segment.</td>
         /// <td></td>
         /// <td></td>
         /// <td></td>
@@ -723,7 +723,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>edition</c></td>
         /// <td>string</td>
-        /// <td>The current entitlement edition. The value is <c>NONE</c> if no edition is granted or the service is suspended.</td>
+        /// <td>The current entitlement edition. The value is <c>NONE</c> if no edition is granted or the entitlement is disabled.</td>
         /// </tr>
         /// <tr>
         /// <td><c>effective</c></td>
@@ -733,7 +733,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>error</c></td>
         /// <td>object</td>
-        /// <td>The error object returned when an error occurs, including <c>code</c>, <c>message</c>, and <c>requestId</c>.</td>
+        /// <td>The error object, which includes <c>code</c>, <c>message</c>, and <c>requestId</c> when an error occurs.</td>
         /// </tr>
         /// </tbody></table>
         /// </description>
@@ -754,18 +754,18 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries, upgrades, or downgrades the edition entitlements of the Internet agent.</para>
+        /// <para>Queries, upgrades, or downgrades the edition entitlements for the network-connected agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>Query and manage Internet agent entitlements</h1>
-        /// <para>Customers who have activated the service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</para>
+        /// <h1>Query and manage network-connected agent entitlements</h1>
+        /// <para>Customers who have activated the service through self-service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Item</th>
-        /// <th>Details</th>
+        /// <th>Content</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
@@ -802,19 +802,19 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>edition</c></td>
         /// <td>string</td>
-        /// <td>Required for upgrades and downgrades</td>
+        /// <td>Required for upgrade or downgrade</td>
         /// <td>None</td>
-        /// <td>The target edition. The order is <c>BASIC</c> for Basic Edition, <c>FLAGSHIP</c> for Ultimate Edition, and <c>PROFESSIONAL</c> for Professional Edition. You can specify any edition that aligns with the upgrade or downgrade direction.</td>
+        /// <td>The target edition. The order is Basic Edition (<c>BASIC</c>), Flagship Edition (<c>FLAGSHIP</c>), and Professional Edition (<c>PROFESSIONAL</c>). You can specify any edition that matches the upgrade or downgrade direction.</td>
         /// </tr>
         /// <tr>
         /// <td><c>operationId</c></td>
         /// <td>string</td>
-        /// <td>Required for upgrades and downgrades</td>
+        /// <td>Required for upgrade or downgrade</td>
         /// <td>None</td>
-        /// <td>An idempotency key consisting of 1 to 64 letters, digits, or <c>._-</c>. Use the same value for retries of the same operation.</td>
+        /// <td>A string of 1 to 64 characters, including letters, digits, and <c>._-</c>. Use the same value for retries of the same operation.</td>
         /// </tr>
         /// <tr>
-        /// <td>Set the request header <c>Content-Type: application/json</c>. Set <c>X-GW-Access</c> to the tenant AccessKey ID, <c>X-GW-Timestamp</c> to the current UNIX timestamp in milliseconds, <c>X-GW-Nonce</c> to a random string for the current request, and <c>X-GW-Signature</c> to the signature. Calculate the HMAC-SHA256 signature by using the tenant AccessKey secret on the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Concatenate the segments with line breaks. Do not add a line break after the last segment.</td>
+        /// <td>Set the <c>Content-Type: application/json</c> request header. Set <c>X-GW-Access</c> to the tenant AccessKey ID, <c>X-GW-Timestamp</c> to the current UNIX timestamp in milliseconds, <c>X-GW-Nonce</c> to a random string for the current request, and <c>X-GW-Signature</c> to the signature. Use the tenant AccessKey secret to calculate the HMAC-SHA256 signature for the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Connect each segment with a line break. Do not add a line break after the last segment.</td>
         /// <td></td>
         /// <td></td>
         /// <td></td>
@@ -847,7 +847,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>edition</c></td>
         /// <td>string</td>
-        /// <td>The current entitlement edition. The value is <c>NONE</c> if no edition is granted or the service is suspended.</td>
+        /// <td>The current entitlement edition. The value is <c>NONE</c> if no edition is granted or the entitlement is disabled.</td>
         /// </tr>
         /// <tr>
         /// <td><c>effective</c></td>
@@ -857,7 +857,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
         /// <tr>
         /// <td><c>error</c></td>
         /// <td>object</td>
-        /// <td>The error object returned when an error occurs, including <c>code</c>, <c>message</c>, and <c>requestId</c>.</td>
+        /// <td>The error object, which includes <c>code</c>, <c>message</c>, and <c>requestId</c> when an error occurs.</td>
         /// </tr>
         /// </tbody></table>
         /// </description>
@@ -878,7 +878,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the internet-connected agent activation API or applies for initial activation for the current Alibaba Cloud account.</para>
+        /// <para>Validates the Internet-enabled agent activation API, or applies for initial activation for the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -949,7 +949,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the internet-connected agent activation API or applies for initial activation for the current Alibaba Cloud account.</para>
+        /// <para>Validates the Internet-enabled agent activation API, or applies for initial activation for the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1020,7 +1020,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the internet-connected agent activation API or applies for initial activation for the current Alibaba Cloud account.</para>
+        /// <para>Validates the Internet-enabled agent activation API, or applies for initial activation for the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1039,7 +1039,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the internet-connected agent activation API or applies for initial activation for the current Alibaba Cloud account.</para>
+        /// <para>Validates the Internet-enabled agent activation API, or applies for initial activation for the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1058,7 +1058,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description includes the complete handshake, control frames, audio frames, response events, and error handling protocols.</para>
+        /// <para>Streams voice audio over a WebSocket connection to receive recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description covers the complete handshake, control frames, audio frames, response events, and error handling protocols.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1127,7 +1127,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description includes the complete handshake, control frames, audio frames, response events, and error handling protocols.</para>
+        /// <para>Streams voice audio over a WebSocket connection to receive recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description covers the complete handshake, control frames, audio frames, response events, and error handling protocols.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1196,7 +1196,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description includes the complete handshake, control frames, audio frames, response events, and error handling protocols.</para>
+        /// <para>Streams voice audio over a WebSocket connection to receive recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description covers the complete handshake, control frames, audio frames, response events, and error handling protocols.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1215,7 +1215,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description includes the complete handshake, control frames, audio frames, response events, and error handling protocols.</para>
+        /// <para>Streams voice audio over a WebSocket connection to receive recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description covers the complete handshake, control frames, audio frames, response events, and error handling protocols.</para>
         /// </summary>
         /// 
         /// <param name="request">

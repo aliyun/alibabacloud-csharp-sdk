@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
 {
     public class OpenServiceRequest : TeaModel {
         /// <summary>
-        /// <para>Required. The JSON boolean value with no default value. If set to false, the API only validates the interface, authentication, identity, and request parameters, and returns TEST_OK upon success without actual activation. If set to true, the API initiates service activation. If OPENING is returned, the activation is still being processed. Repeatedly sending true still triggers the activation operation and is not a read-only status query. String values such as true or false are invalid.</para>
+        /// <para>Specifies whether to activate the service. This is a required JSON boolean value with no default value. Set to <c>false</c> to validate the API, authentication, identity, and request parameters only. A successful validation returns <c>TEST_OK</c> without actual activation. Set to <c>true</c> to initiate service activation. If <c>OPENING</c> is returned, the activation is still in progress. Repeatedly sending <c>true</c> still triggers an activation operation and is not a read-only status query. String values such as <c>true</c> or <c>false</c> are invalid.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

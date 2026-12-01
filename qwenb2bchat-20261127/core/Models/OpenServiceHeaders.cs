@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public Dictionary<string, string> CommonHeaders { get; set; }
 
         /// <summary>
-        /// <para>The AccessKey used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.</para>
+        /// <para>The access key used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>your-gateway-access-key</para>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public string XGWAccess { get; set; }
 
         /// <summary>
-        /// <para>The random string used for legacy tenant signatures, regenerated for each request. Omit this header during pre-release self-service activation and probing.</para>
+        /// <para>The random string used for legacy tenant signatures. Regenerate it for each request. Omit this parameter during staging self-service activation and probing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cbe5a839-2a4e-4992-a621-10f1ba894cd8</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public string XGWNonce { get; set; }
 
         /// <summary>
-        /// <para>The HMAC-SHA256 signature used for legacy tenant signatures, represented as a 64-character lowercase hexadecimal string. Omit this header during pre-release self-service activation and probing.</para>
+        /// <para>The HMAC-SHA256 signature used for legacy tenant signatures, which is a 64-character lowercase hexadecimal string. Omit this parameter during staging self-service activation and probing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0000000000000000000000000000000000000000000000000000000000000000</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public string XGWSignature { get; set; }
 
         /// <summary>
-        /// <para>The UNIX millisecond timestamp used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.</para>
+        /// <para>The UNIX millisecond timestamp used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1800000000000</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public string XGWTimestamp { get; set; }
 
         /// <summary>
-        /// <para>Required. The customer request correlation ID. Exactly one ID is allowed, matching the pattern [A-Za-z0-9._:-]{1,128}. The reserved prefix gw-ingress- cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.</para>
+        /// <para>The required customer request correlation ID. Exactly one ID is allowed, matching the pattern <c>[A-Za-z0-9._:-]{1,128}</c>. The <c>gw-ingress-</c> reserved prefix cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

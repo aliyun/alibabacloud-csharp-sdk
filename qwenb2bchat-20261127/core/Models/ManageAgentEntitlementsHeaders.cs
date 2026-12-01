@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public Dictionary<string, string> CommonHeaders { get; set; }
 
         /// <summary>
-        /// <para>Required. The tenant AccessKey ID returned upon initial activation.</para>
+        /// <para>The required tenant AccessKey ID returned upon initial activation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public string XGWAccess { get; set; }
 
         /// <summary>
-        /// <para>Required. A random string for the current request, which is included in the tenant signature.</para>
+        /// <para>The required random string for the current request, which is used for tenant signature calculation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public string XGWNonce { get; set; }
 
         /// <summary>
-        /// <para>Required. The lowercase hexadecimal HMAC-SHA256 signature calculated by using the tenant AccessKey secret.</para>
+        /// <para>The required HMAC-SHA256 signature in lowercase hexadecimal, calculated by using the tenant AccessKey secret.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public string XGWSignature { get; set; }
 
         /// <summary>
-        /// <para>Required. The current UNIX timestamp in milliseconds, which is included in the tenant signature.</para>
+        /// <para>The required current UNIX timestamp in milliseconds, which is used for tenant signature calculation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
