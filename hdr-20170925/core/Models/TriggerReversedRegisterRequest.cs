@@ -13,6 +13,12 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         [Validation(Required=false)]
         public string SecurityToken { get; set; }
 
+        /// <summary>
+        /// <para>ID of the protected server</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>sr-0007rvzart0bneyhl4q1</para>
+        /// </summary>
         [NameInMap("ServerId")]
         [Validation(Required=false)]
         public string ServerId { get; set; }

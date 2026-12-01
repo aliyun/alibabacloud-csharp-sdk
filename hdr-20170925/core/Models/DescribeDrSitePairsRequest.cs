@@ -1,0 +1,61 @@
+// This file is auto-generated, don't edit it. Thanks.
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+using Tea;
+
+namespace AlibabaCloud.SDK.Hdr20170925.Models
+{
+    public class DescribeDrSitePairsRequest : TeaModel {
+        /// <summary>
+        /// <para>The page number of the current page in a paged query. Default value: 1.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1</para>
+        /// </summary>
+        [NameInMap("PageNumber")]
+        [Validation(Required=false)]
+        public int? PageNumber { get; set; }
+
+        /// <summary>
+        /// <para>The number of entries per page in a paged query. Default value: 10.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10</para>
+        /// </summary>
+        [NameInMap("PageSize")]
+        [Validation(Required=false)]
+        public int? PageSize { get; set; }
+
+        /// <summary>
+        /// <para>format is JSON list String</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>s-0007l1j3pd3vpljjlpv3,s-000es8qawka2wsqqsw2a</para>
+        /// </summary>
+        [NameInMap("SitePairIds")]
+        [Validation(Required=false)]
+        public string SitePairIds { get; set; }
+
+        /// <summary>
+        /// <para>filter by site pair type, split with ,</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>zone2zone</para>
+        /// </summary>
+        [NameInMap("SitePairType")]
+        [Validation(Required=false)]
+        public string SitePairType { get; set; }
+
+        /// <summary>
+        /// <para>query statistics</para>
+        /// </summary>
+        [NameInMap("Statistics")]
+        [Validation(Required=false)]
+        public bool? Statistics { get; set; }
+
+    }
+
+}

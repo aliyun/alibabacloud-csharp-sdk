@@ -9,22 +9,52 @@ using Tea;
 namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeSitePairsResponseBody : TeaModel {
+        /// <summary>
+        /// <para>Status code.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>200</para>
+        /// </summary>
         [NameInMap("Code")]
         [Validation(Required=false)]
         public string Code { get; set; }
 
+        /// <summary>
+        /// <para>Error message.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>successful</para>
+        /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
         public string Message { get; set; }
 
+        /// <summary>
+        /// <para>Current page number.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>5</para>
+        /// </summary>
         [NameInMap("PageNumber")]
         [Validation(Required=false)]
         public int? PageNumber { get; set; }
 
+        /// <summary>
+        /// <para>Number of entries per page for paged query. Default value is 10.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10</para>
+        /// </summary>
         [NameInMap("PageSize")]
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>Request ID</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>24CFBF97-EAD7-5D53-8D50-7F9E9D20C3A3</para>
+        /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
@@ -107,10 +137,22 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 
         }
 
+        /// <summary>
+        /// <para>Indicates whether the operation succeeded.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>True</para>
+        /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
         public bool? Success { get; set; }
 
+        /// <summary>
+        /// <para>Total quantity.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>28</para>
+        /// </summary>
         [NameInMap("TotalCount")]
         [Validation(Required=false)]
         public int? TotalCount { get; set; }
