@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public CreateInspectionTaskResponseBodyData Data { get; set; }
         public class CreateInspectionTaskResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The inspection task ID.</para>
+            /// <para>The ID of the inspection task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9adf8567-b619-4d37-8ff2-01d38a76****</para>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Task created successfully</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The request result.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

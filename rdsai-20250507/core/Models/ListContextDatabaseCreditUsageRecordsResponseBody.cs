@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string Dimension { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query range passed in the request, exclusive.</para>
+        /// <para>The end time of the query range passed in the request, exclusive of this moment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-15T00:00:00Z</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public List<ListContextDatabaseCreditUsageRecordsResponseBodyRecords> Records { get; set; }
         public class ListContextDatabaseCreditUsageRecordsResponseBodyRecords : TeaModel {
             /// <summary>
-            /// <para>The credit consumption of this record. It is returned as a decimal string with up to 6 decimal places. 1 credit = 1 CNY. The amount is recorded at the time of metering and does not change with subsequent price adjustments. It is null when unpriced, which does not indicate zero consumption.</para>
+            /// <para>The credit consumption of this record. It is returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. The amount is recorded at the time of metering and does not change with subsequent price adjustments. If unpriced, the value is null, which does not indicate zero consumption.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.0742</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Credits { get; set; }
 
             /// <summary>
-            /// <para>The billing item of this record. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory base read), MemoryWrite (memory base write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth).</para>
+            /// <para>The billing item of this record. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory base read), MemoryWrite (memory base write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context evolution).</para>
             /// 
             /// <b>Example:</b>
             /// <para>ContextGrowth</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Item { get; set; }
 
             /// <summary>
-            /// <para>The ID of the member that generated this record. Historical or system records may not have a member ID, in which case null is returned.</para>
+            /// <para>The member ID that generated this record. Historical or system records may not have a member ID, in which case null is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mb-abcdefghijklmno</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string MemberId { get; set; }
 
             /// <summary>
-            /// <para>The usage of this record. The unit is specified by Unit in the same record.</para>
+            /// <para>The usage of this record. The unit is specified by the Unit field in the same record.</para>
             /// 
             /// <b>Example:</b>
             /// <para>74200</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public long? Quantity { get; set; }
 
             /// <summary>
-            /// <para>The request time when this metering record was generated, in ISO 8601 UTC time format ending with Z.</para>
+            /// <para>The request time that generated this metering record, in ISO 8601 UTC time format ending with Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-14T08:30:12Z</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string RequestTime { get; set; }
 
             /// <summary>
-            /// <para>The context growth sub-item. Recognized values include KnowledgeOrganization (knowledge organization), MemoryPromotion (memory promotion), KnowledgeReview (knowledge review), KnowledgeEvolution (knowledge evolution), and MemoryEvolution (memory evolution). null is returned for other billing items, missing sub-items, or unrecognized sub-items.</para>
+            /// <para>The context evolution sub-item. Recognized values include KnowledgeOrganization (knowledge organization), MemoryPromotion (memory promotion), KnowledgeReview (knowledge review), KnowledgeEvolution (knowledge evolution), and MemoryEvolution (memory evolution). For other billing items, missing sub-items, or unrecognized sub-items, null is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>KnowledgeReview</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query range passed in the request, inclusive.</para>
+        /// <para>The start time of the query range passed in the request, inclusive of this moment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-15T00:00:00Z</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The total number of metering records that match the filter conditions, which is not affected by pagination.</para>
+        /// <para>The total number of metering records that meet the filter conditions, which is not affected by pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

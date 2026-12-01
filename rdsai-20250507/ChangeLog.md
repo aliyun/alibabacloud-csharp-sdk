@@ -1,3 +1,18 @@
+2026-12-01 Version: 3.12.2
+- Update API CreateContextDatabaseSyncConnection: add request parameters EgressAllowlist.
+- Update API CreateContextDatabaseSyncConnection: add request parameters SourceDomain.
+- Update API GetContextDatabaseSyncConnection: add response parameters Body.Data.EgressAllowlist.
+- Update API GetContextDatabaseSyncConnection: add response parameters Body.Data.SourceDomain.
+- Update API GetContextDatabaseSyncConnectionAuthorization: add response parameters Body.Data.EgressAllowlist.
+- Update API GetContextDatabaseSyncConnectionAuthorization: add response parameters Body.Data.SourceDomain.
+- Update API ListContextDatabaseSyncConnections: add response parameters Body.Data.Connections.$.EgressAllowlist.
+- Update API ListContextDatabaseSyncConnections: add response parameters Body.Data.Connections.$.SourceDomain.
+- Update API ListContextDatabaseSyncPlugins: add response parameters Body.Data.$.UserEgressAllowlist.
+- Update API ListContextDatabaseSyncPlugins: add response parameters Body.Data.$.UserSourceDomain.
+- Update API ModifyAppInstance: add request parameters VSwitchId.
+- Update API UpdateContextDatabaseSyncConnection: add request parameters EgressAllowlist.
+
+
 2026-11-27 Version: 3.12.1
 - Generated csharp 2025-05-07 for RdsAi.
 

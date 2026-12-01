@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class GetStandAloneReportsRequest : TeaModel {
         /// <summary>
-        /// <para>The end time filter in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied based on the end time.</para>
+        /// <para>The end time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If not specified, no filtering is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-01-19T02:20:20Z</para>
@@ -40,6 +40,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public long? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The report type. Valid values: mysql: standard inspection compatible type. rds_custom_report: extended report type. If not specified, no filtering by report type is applied.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>mysql</para>
         /// </summary>
@@ -48,7 +50,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string ReportType { get; set; }
 
         /// <summary>
-        /// <para>The start time filter in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied based on the start time.</para>
+        /// <para>The start time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If not specified, no filtering is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-03-11T02:09:00Z</para>

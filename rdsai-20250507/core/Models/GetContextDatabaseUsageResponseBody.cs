@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <summary>
         /// <para>The query dimension. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>Workspace</c>: A single workspace.</description></item>
-        /// <item><description><c>Account</c>: All workspaces under the caller account.</description></item>
+        /// <item><description>Workspace: A single workspace.</description></item>
+        /// <item><description>Account: All workspaces under the caller account.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string Dimension { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query range passed in the request, exclusive.</para>
+        /// <para>The end time of the query range passed in the request, exclusive of this moment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-01T00:00:00Z</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The usage list. It returns all seven metering items in a fixed order. If an item has no data within the query range, its usage is 0.</para>
+        /// <para>The usage list. Returns all 7 metering items in a fixed order. If an item has no data within the query range, its usage is 0.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Item { get; set; }
 
             /// <summary>
-            /// <para>The usage of the item within the query range. The unit is specified by <c>Unit</c>. The number of calls, tokens, and context evolutions are accumulated over the range. Storage is calculated by averaging the occupancy snapshots of each workspace within the range and rounding to the nearest integer byte. For the account dimension, the average values of all workspaces are summed.</para>
+            /// <para>The usage of the item within the query range, in the unit specified by <c>Unit</c>. The number of calls, tokens, and context evolution are accumulated over the range. Storage is calculated by averaging the usage snapshots of each workspace within the range and rounding to the nearest whole byte. At the account dimension, the average values of all workspaces are summed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>15</para>
@@ -63,10 +63,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             /// <summary>
             /// <para>The metering unit. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>Count</c>: The number of calls.</description></item>
-            /// <item><description><c>Token</c>: The number of tokens.</description></item>
-            /// <item><description><c>MicroCredit</c>: One millionth of a credit.</description></item>
-            /// <item><description><c>Byte</c>: Bytes.</description></item>
+            /// <item><description>Count: The number of calls.</description></item>
+            /// <item><description>Token: The number of tokens.</description></item>
+            /// <item><description>MicroCredit: One millionth of a credit.</description></item>
+            /// <item><description>Byte: Bytes.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         }
 
         /// <summary>
-        /// <para>The ID of the API request. You can use the ID to troubleshoot issues.</para>
+        /// <para>The ID of the API request, used to troubleshoot call issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query range passed in the request, inclusive.</para>
+        /// <para>The start time of the query range passed in the request, inclusive of this moment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-07-01T00:00:00Z</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the queried workspace. This field has a value only when <c>Dimension</c> is set to <c>Workspace</c>. It is empty for the account dimension.</para>
+        /// <para>The ID of the queried workspace. This parameter has a value only when <c>Dimension</c> is <c>Workspace</c>. It is empty at the account dimension.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ws-x9z4ctzed9gfu2w</para>

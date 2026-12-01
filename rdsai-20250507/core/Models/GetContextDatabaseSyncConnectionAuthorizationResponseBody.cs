@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string AuthKind { get; set; }
 
             /// <summary>
-            /// <para>The authorization status.</para>
+            /// <para>The authorization state.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ready</para>
@@ -65,6 +65,13 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             [NameInMap("DisplayName")]
             [Validation(Required=false)]
             public string DisplayName { get; set; }
+
+            /// <summary>
+            /// <para>The egress allowlist that takes effect for the connection, which includes the origin of SourceDomain. This value is null if it is not configured.</para>
+            /// </summary>
+            [NameInMap("EgressAllowlist")]
+            [Validation(Required=false)]
+            public List<string> EgressAllowlist { get; set; }
 
             /// <summary>
             /// <para>The connection ID, which is a system-generated UUID.</para>
@@ -125,6 +132,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             [NameInMap("SecretUpdatedAt")]
             [Validation(Required=false)]
             public string SecretUpdatedAt { get; set; }
+
+            /// <summary>
+            /// <para>The base URL of the privately deployed instance. This value is null for cloud plugins or when it is not configured.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://kb.example.com/wiki">https://kb.example.com/wiki</a></para>
+            /// </summary>
+            [NameInMap("SourceDomain")]
+            [Validation(Required=false)]
+            public string SourceDomain { get; set; }
 
             /// <summary>
             /// <para>The update time.</para>

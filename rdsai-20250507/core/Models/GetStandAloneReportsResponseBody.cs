@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class GetStandAloneReportsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Successfully retrieved the inspection report list</para>
+        /// <para>The inspection report list was retrieved successfully</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string CreatedTime { get; set; }
 
             /// <summary>
-            /// <para>The inspection end time in the YYYY-MM-DDTHH:mm:ssZ format.</para>
+            /// <para>The end time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-23T08:20:31Z</para>
@@ -67,6 +67,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string EndTime { get; set; }
 
             /// <summary>
+            /// <para>The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. For custom templates, the complete execution scope is subject to the template content.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>instance_info,resource_usage</para>
             /// </summary>
@@ -75,6 +77,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string InspectionItems { get; set; }
 
             /// <summary>
+            /// <para>The region ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>cn-beijing</para>
             /// </summary>
@@ -83,6 +87,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string RegionId { get; set; }
 
             /// <summary>
+            /// <para>The language used in the report. Valid values: zh-CN: Simplified Chinese. zh-TW: Traditional Chinese. en-US: English. ja-JP: Japanese.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>zh-CN</para>
             /// </summary>
@@ -91,6 +97,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string ReportLanguage { get; set; }
 
             /// <summary>
+            /// <para>The report type. Valid values: mysql: standard inspection compatible type. rds_custom_report: extended report type.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>mysql</para>
             /// </summary>
@@ -99,7 +107,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string ReportType { get; set; }
 
             /// <summary>
-            /// <para>The inspection start time in the YYYY-MM-DDTHH:mm:ssZ format.</para>
+            /// <para>The start time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-23T08:00:31Z</para>
@@ -119,7 +127,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The inspection report ID.</para>
+            /// <para>The ID of the inspection report.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0f19210c-7bb8-4e38-a099-f94152df****</para>
@@ -129,6 +137,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string TaskId { get; set; }
 
             /// <summary>
+            /// <para>The ID of the inspection template used to generate the inspection report.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>system-default-mysql-template</para>
             /// </summary>
@@ -137,8 +147,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string TemplateId { get; set; }
 
             /// <summary>
+            /// <para>The name of the inspection template used to generate the inspection report.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>MySQL 默认巡检模板</para>
+            /// <para>MySQL default inspection template</para>
             /// </summary>
             [NameInMap("TemplateName")]
             [Validation(Required=false)]
@@ -157,7 +169,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The request result.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

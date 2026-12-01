@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class CreateInspectionTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the inspection range. Format: YYYY-MM-DDTHH:mm:ssZ (UTC). Default value: the current time.</para>
+        /// <para>The end time of the inspection range. Format: YYYY-MM-DDTHH:mm:ssZ (ISO 8601 standard UTC time format). Default value: the last 24 hours.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-01-30T02:10:48Z</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The list of inspection items. Separate multiple values with commas (,). If this parameter is left empty or not specified, all inspection items are executed.</para>
+        /// <para>The inspection items. Separate multiple items with commas (,). If this parameter is empty or not provided, all inspection items are executed.</para>
         /// <h3>Available inspection items:</h3>
         /// <list type="bullet">
-        /// <item><description>instance_info (instance information)</description></item>
-        /// <item><description>resource_usage (resource usage)</description></item>
-        /// <item><description>connection_session_management (connection and session management)</description></item>
-        /// <item><description>performance_metrics (performance metrics)</description></item>
-        /// <item><description>slow_query_analysis (slow query analysis)</description></item>
-        /// <item><description>error_log_analysis (error log analysis)</description></item>
-        /// <item><description>lock_wait_deadlock_analysis (lock wait and deadlock analysis)</description></item>
-        /// <item><description>backup_recovery_analysis (backup and recovery analysis)</description></item>
-        /// <item><description>high_availability_disaster_recovery_analysis (high availability and disaster recovery inspection)</description></item>
-        /// <item><description>security_configuration_analysis (security configuration inspection)</description></item>
-        /// <item><description>storage_engine_analysis (storage engine inspection)</description></item>
-        /// <item><description>schema_object_analysis (schema and object inspection)</description></item>
+        /// <item><description>instance_info (Instance information)</description></item>
+        /// <item><description>resource_usage (Resource usage)</description></item>
+        /// <item><description>connection_session_management (Connection and session management)</description></item>
+        /// <item><description>performance_metrics (Performance metrics)</description></item>
+        /// <item><description>slow_query_analysis (Slow query analysis)</description></item>
+        /// <item><description>error_log_analysis (Error log analysis)</description></item>
+        /// <item><description>lock_wait_deadlock_analysis (Lock wait and deadlock analysis)</description></item>
+        /// <item><description>backup_recovery_analysis (Backup and recovery analysis)</description></item>
+        /// <item><description>high_availability_disaster_recovery_analysis (High availability and disaster recovery inspection)</description></item>
+        /// <item><description>security_configuration_analysis (Security configuration inspection)</description></item>
+        /// <item><description>storage_engine_analysis (Storage engine inspection)</description></item>
+        /// <item><description>schema_object_analysis (Schema and object inspection)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string InspectionItems { get; set; }
 
         /// <summary>
-        /// <para>The list of associated instance IDs. Separate multiple IDs with commas (,).</para>
+        /// <para>The list of associated instance IDs. Separate multiple values with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-2ze6mk259v322****,rm-2zef3b65430j0****</para>
@@ -55,6 +55,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string InstanceIds { get; set; }
 
         /// <summary>
+        /// <para>The region ID of the OpenAPI request.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>cn-beijing</para>
         /// </summary>
@@ -63,6 +65,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string RegionId { get; set; }
 
         /// <summary>
+        /// <para>The language of the report. Default value: zh-CN. Valid values: zh-CN, zh-TW, ja-JP, and en-US.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>zh-CN</para>
         /// </summary>
@@ -71,6 +75,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string ReportLanguage { get; set; }
 
         /// <summary>
+        /// <para>The region ID to which the report business belongs. This parameter takes effect only when ReportType is set to rds_custom_report. It is not required for standard inspections.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>cn-beijing</para>
         /// </summary>
@@ -79,6 +85,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string ReportRegionId { get; set; }
 
         /// <summary>
+        /// <para>The report type. A value of mysql indicates the standard inspection compatibility type. A value of rds_custom_report indicates the extended report type. If this parameter is not specified, the standard inspection pipeline is used.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>mysql</para>
         /// </summary>
@@ -87,7 +95,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string ReportType { get; set; }
 
         /// <summary>
-        /// <para>The start time of the inspection range. Format: YYYY-MM-DDTHH:mm:ssZ (UTC). Default value: 24 hours before the current time.</para>
+        /// <para>The start time of the inspection range. Format: YYYY-MM-DDTHH:mm:ssZ (ISO 8601 standard UTC time format). Default value: the last 24 hours.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-12-28T16:00:00Z</para>
@@ -97,6 +105,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string StartTime { get; set; }
 
         /// <summary>
+        /// <para>The ID of the inspection template. You can call the ListInspectionConfigs operation with ConfigType set to template to query the templates accessible to the current user. If this parameter is not specified for a standard MySQL inspection, the system default template is used. For other database engines, specify a template that matches the target engine.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>system-default-mysql-template</para>
         /// </summary>

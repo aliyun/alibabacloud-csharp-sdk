@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class GetContextDatabaseCreditUsageSummaryByMemberRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the query interval, exclusive. It must be later than <c>StartTime</c>. Use the ISO 8601 time format, such as <c>2026-10-08T00:00:00Z</c> (UTC).</para>
+        /// <para>The end time of the query range, exclusive. It must be later than StartTime. Use the ISO 8601 format, such as <c>2026-10-08T00:00:00Z</c> (UTC).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The billing item used to filter records. Supported values include KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth). If omitted, all billing items that consume credits are included. Specifying storage items or unlisted values returns an <c>InvalidParameter</c> error.</para>
+        /// <para>The billing item used to filter records. Supported values include KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth). If omitted, all billing items that consume credits are included. Specifying storage items or unlisted values returns an InvalidParameter error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MemoryWrite</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string Item { get; set; }
 
         /// <summary>
-        /// <para>The member ID used to filter the aggregated results. If specified, only this member is analyzed without changing the caller identity. An empty list is returned if no matching records are found.</para>
+        /// <para>The member ID used to filter the aggregated results. If specified, only this member is analyzed, and the caller identity remains unchanged. An empty list is returned if no matching records are found.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mb-abcdefghijklmno</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query interval, inclusive. Use the ISO 8601 time format, such as <c>2026-10-01T00:00:00Z</c> (UTC).</para>
+        /// <para>The start time of the query range, inclusive. Use the ISO 8601 format, such as <c>2026-10-01T00:00:00Z</c> (UTC).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

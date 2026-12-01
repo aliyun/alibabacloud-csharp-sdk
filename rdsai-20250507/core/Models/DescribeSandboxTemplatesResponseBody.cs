@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class DescribeSandboxTemplatesResponseBody : TeaModel {
         /// <summary>
-        /// <para>A reserved parameter. Ignore this parameter.</para>
+        /// <para>The backup parameter. You can ignore this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The position from which the current query starts. If this parameter is left empty, the query starts from the beginning.</para>
+        /// <para>The position from which the current read starts. An empty value indicates that the read starts from the beginning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAc3HCuYhJi/wvpk4xOr0VLYz/NvD85HpgBeRBCusEIeVQ0dHZH9jr+NP3X9Jx0iSoql55b9nd4PIDm252/a0f+U=</para>
@@ -67,7 +67,11 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public List<DescribeSandboxTemplatesResponseBodySandboxTemplates> SandboxTemplates { get; set; }
         public class DescribeSandboxTemplatesResponseBodySandboxTemplates : TeaModel {
             /// <summary>
-            /// <para>The creation source of the sandbox template. Valid values: user (created by a user) and system (created by the system).</para>
+            /// <para>The creation source of the sandbox template. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>user: Created by a user.</description></item>
+            /// <item><description>system: Created by the system.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>user</para>
@@ -77,7 +81,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string CreatedBy { get; set; }
 
             /// <summary>
-            /// <para>The number of vCPUs allocated to the sandbox created by using this template.</para>
+            /// <para>The number of CPUs for the sandbox created by using this template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -87,7 +91,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string DefaultCpu { get; set; }
 
             /// <summary>
-            /// <para>The default disk space of the sandbox created by using this template.</para>
+            /// <para>The default disk space size of the sandbox created by using this template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30Gi</para>
@@ -147,7 +151,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The number of replicas of the sandbox template.</para>
+            /// <para>The number of replicas for the sandbox template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -157,14 +161,14 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public long? Replicas { get; set; }
 
             /// <summary>
-            /// <para>The custom tags of the sandbox template. The key is the tag name and the value is the tag value.</para>
+            /// <para>The custom tags of the sandbox template. The key is the tag name, and the value is the tag value.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
             public Dictionary<string, string> Tags { get; set; }
 
             /// <summary>
-            /// <para>The ID of the sandbox template. Specify this ID when you create a sandbox by using this template.</para>
+            /// <para>The ID of the sandbox template. Specify this ID when you use the template to create a sandbox.</para>
             /// 
             /// <b>Example:</b>
             /// <para>code-interpreter-asdxxxx</para>
@@ -176,7 +180,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         }
 
         /// <summary>
-        /// <para>The total number of entries that meet the request conditions.</para>
+        /// <para>The total count of data under the current request conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

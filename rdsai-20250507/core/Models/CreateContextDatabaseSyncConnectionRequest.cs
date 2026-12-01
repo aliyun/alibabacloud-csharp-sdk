@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string AuthKind { get; set; }
 
         /// <summary>
-        /// <para>The idempotency token.</para>
+        /// <para>The idempotence token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sync-connection-20260923-001</para>
@@ -35,11 +35,18 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>R&amp;D team DingTalk data source</para>
+        /// <para>R&amp;D Team DingTalk Data Source</para>
         /// </summary>
         [NameInMap("DisplayName")]
         [Validation(Required=false)]
         public string DisplayName { get; set; }
+
+        /// <summary>
+        /// <para>The connection-level additional outbound whitelist used to allow other HTTPS origins required for the plugin to access the instance. Elements must be HTTPS origins without paths, query parameters, or fragments, with a maximum of 20 entries. The host must resolve to a public IP address. Passing an empty array indicates no additions. This parameter can only be submitted when the plugin returns UserEgressAllowlist=true.</para>
+        /// </summary>
+        [NameInMap("EgressAllowlist")]
+        [Validation(Required=false)]
+        public List<string> EgressAllowlist { get; set; }
 
         /// <summary>
         /// <para>The plugin ID.</para>
@@ -51,6 +58,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         [NameInMap("PluginId")]
         [Validation(Required=false)]
         public string PluginId { get; set; }
+
+        /// <summary>
+        /// <para>The base URL of the private deployment instance, which can include a subpath such as <a href="https://kb.example.com/wiki">https://kb.example.com/wiki</a>. This parameter is required when the plugin returns UserSourceDomain=true. Only HTTPS absolute addresses are supported. The host must be a publicly accessible domain name, not an IP address or a wildcard. The URL cannot contain user information, query parameters, or fragments. This parameter cannot be modified after creation.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para><a href="https://kb.example.com/wiki">https://kb.example.com/wiki</a></para>
+        /// </summary>
+        [NameInMap("SourceDomain")]
+        [Validation(Required=false)]
+        public string SourceDomain { get; set; }
 
         /// <summary>
         /// <para>The workspace ID.</para>

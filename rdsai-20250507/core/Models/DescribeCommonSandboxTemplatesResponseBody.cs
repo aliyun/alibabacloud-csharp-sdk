@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class DescribeCommonSandboxTemplatesResponseBody : TeaModel {
         /// <summary>
-        /// <para>A reserved parameter. You do not need to specify this parameter.</para>
+        /// <para>A reserved parameter. You can ignore this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that determines the start point of the query. Set this parameter to empty to start the query from the beginning.</para>
+        /// <para>The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAc3HCuYhJi/wvpk4xOr0VLYz/NvD85HpgBeRBCusEIeVQ0dHZH9jr+NP3X9Jx0iSoql55b9nd4PIDm252/a0f+U=</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public List<DescribeCommonSandboxTemplatesResponseBodyTemplates> Templates { get; set; }
         public class DescribeCommonSandboxTemplatesResponseBodyTemplates : TeaModel {
             /// <summary>
-            /// <para>The default number of CPUs for a sandbox created by using this template.</para>
+            /// <para>The default number of CPUs for sandboxes created by using this template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -57,6 +57,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string DefaultCpu { get; set; }
 
             /// <summary>
+            /// <para>The default disk space for sandboxes created by using this template.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>30Gi</para>
             /// </summary>
@@ -65,7 +67,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string DefaultDisk { get; set; }
 
             /// <summary>
-            /// <para>The default memory size for a sandbox created by using this template. The unit ends with Gi.</para>
+            /// <para>The default memory size for sandboxes created by using this template, in Gi.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1Gi</para>
@@ -75,7 +77,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string DefaultMemory { get; set; }
 
             /// <summary>
-            /// <para>The default number of prewarmed sandboxes.</para>
+            /// <para>The default number of pre-warmed sandboxes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -85,7 +87,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public long? DefaultReplicas { get; set; }
 
             /// <summary>
-            /// <para>The sandbox template description.</para>
+            /// <para>The description of the sandbox template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Execute user-provided Python code in the sandbox environment. Runs any Python script the user provides and returns the output.</para>
@@ -95,7 +97,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The sandbox template name.</para>
+            /// <para>The name of the sandbox template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>desktop</para>

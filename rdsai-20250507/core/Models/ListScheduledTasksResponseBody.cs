@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class ListScheduledTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Task information queried successfully</para>
@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The inspection description.</para>
+            /// <para>The description of the inspection.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Automatically inspect production ApsaraDB RDS instances at 2:00 AM every day</para>
+            /// <para>Automatically inspects ApsaraDB RDS instances in the production environment at 02:00 every day</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             /// <item><description>Saturday: Saturday</description></item>
             /// <item><description>Sunday: Sunday</description></item>
             /// </list>
-            /// <h3>Note: DAILY overrides weekly values. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.</h3>
+            /// <h3>Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.</h3>
             /// 
             /// <b>Example:</b>
             /// <para>Monday</para>
@@ -98,6 +98,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Frequency { get; set; }
 
             /// <summary>
+            /// <para>The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>instance_info,resource_usage</para>
             /// </summary>
@@ -116,7 +118,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public long? InstanceCount { get; set; }
 
             /// <summary>
-            /// <para>The task name.</para>
+            /// <para>The name of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Inspection test</para>
@@ -126,6 +128,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Name { get; set; }
 
             /// <summary>
+            /// <para>The region ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>cn-beijing</para>
             /// </summary>
@@ -134,6 +138,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string RegionId { get; set; }
 
             /// <summary>
+            /// <para>The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>zh-CN</para>
             /// </summary>
@@ -142,6 +148,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string ReportLanguage { get; set; }
 
             /// <summary>
+            /// <para>The report type. mysql indicates the standard inspection compatibility type, and rds_custom_report indicates the extended report type.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>mysql</para>
             /// </summary>
@@ -170,6 +178,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string TaskStartTime { get; set; }
 
             /// <summary>
+            /// <para>The ID of the inspection template associated with the scheduled inspection task.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>system-default-mysql-template</para>
             /// </summary>
@@ -178,8 +188,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string TemplateId { get; set; }
 
             /// <summary>
+            /// <para>The name of the inspection template associated with the scheduled inspection task.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>MySQL 默认巡检模板</para>
+            /// <para>MySQL default inspection template</para>
             /// </summary>
             [NameInMap("TemplateName")]
             [Validation(Required=false)]
@@ -208,7 +220,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

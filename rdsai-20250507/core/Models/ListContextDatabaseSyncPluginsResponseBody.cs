@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The plugin type. This operation returns only plugins of the source type.</para>
+            /// <para>The plugin type. This operation returns only source plugins.</para>
             /// 
             /// <b>Example:</b>
             /// <para>source</para>
@@ -77,14 +77,28 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Kind { get; set; }
 
             /// <summary>
-            /// <para>The datasource config template (JSON character string, structure varies depending on the plugin).</para>
+            /// <para>The datasource config template. It is a JSON string and its structure varies depending on the plugin.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;hint&quot;:&quot;Select import scope&quot;,&quot;fields&quot;:[{&quot;key&quot;:&quot;folderIds&quot;,&quot;type&quot;:&quot;string-list&quot;,&quot;label&quot;:&quot;Folder / document scope&quot;}]}</para>
+            /// <para>{&quot;hint&quot;:&quot;Select the import scope&quot;,&quot;fields&quot;:[{&quot;key&quot;:&quot;folderIds&quot;,&quot;type&quot;:&quot;string-list&quot;,&quot;label&quot;:&quot;Folder / Document scope&quot;}]}</para>
             /// </summary>
             [NameInMap("SourceConfig")]
             [Validation(Required=false)]
             public string SourceConfig { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether the plugin allows users to append an egress allowlist (EgressAllowlist) for the connection. If this parameter is set to true, you can submit this field when creating or updating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 egress_allowlist_not_supported error.</para>
+            /// </summary>
+            [NameInMap("UserEgressAllowlist")]
+            [Validation(Required=false)]
+            public bool? UserEgressAllowlist { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether the plugin requires users to specify an instance address (SourceDomain) for the connection. If this parameter is set to true, you must provide SourceDomain when creating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 source_domain_not_supported error.</para>
+            /// </summary>
+            [NameInMap("UserSourceDomain")]
+            [Validation(Required=false)]
+            public bool? UserSourceDomain { get; set; }
 
             /// <summary>
             /// <para>The version.</para>

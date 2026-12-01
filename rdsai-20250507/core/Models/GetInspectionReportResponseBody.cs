@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string Group { get; set; }
 
                 /// <summary>
-                /// <para>The attached resource names.</para>
+                /// <para>The name of the attached resource.</para>
                 /// </summary>
                 [NameInMap("Items")]
                 [Validation(Required=false)]
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                     public string Message { get; set; }
 
                     /// <summary>
-                    /// <para>The category name.</para>
+                    /// <para>The name of the category.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>instance_runningstatus</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             }
 
             /// <summary>
-            /// <para>The inspection end time in the format of YYYY-MM-DDTHH:mm:ssZ.</para>
+            /// <para>The end time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-31T02:05:04Z</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public GetInspectionReportResponseBodyDataLevelSummary LevelSummary { get; set; }
             public class GetInspectionReportResponseBodyDataLevelSummary : TeaModel {
                 /// <summary>
-                /// <para>The number of error items.</para>
+                /// <para>Error.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public long? Error { get; set; }
 
                 /// <summary>
-                /// <para>The number of failed items.</para>
+                /// <para>Failed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public long? Failed { get; set; }
 
                 /// <summary>
-                /// <para>The number of normal items.</para>
+                /// <para>Normal.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public long? Normal { get; set; }
 
                 /// <summary>
-                /// <para>The number of warning items.</para>
+                /// <para>Warning.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -195,12 +195,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             /// <summary>
             /// <para>The Markdown text.</para>
             /// <list type="bullet">
-            /// <item><description>If the InstanceId parameter is not specified, the reports for all instances in the inspection report are returned, but the MarkdownText field is empty (&quot;&quot;).</description></item>
-            /// <item><description>If the InstanceId parameter is specified, the report for the specified instance is returned, and the MarkdownText field contains the detailed content.</description></item>
+            /// <item><description>If the InstanceId request parameter is not specified: the reports for all instances in this inspection report are returned, but the MarkdownText field is empty (&quot;&quot;).</description></item>
+            /// <item><description>If the InstanceId request parameter is specified: the report for the specified instance is returned, and the MarkdownText field contains the specific content.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <h1>RDS Instance Inspection Report\n\n<b>Instance ID</b>: <c>rm-2zep6e5u6l2yu****</c>\n\n<b>Engine Type</b>: MySQL\n\n<b>Region</b>: cn-beijing\n\n<b>Time Range (UTC)</b>: 2026-02-04T03:31:00Z ~ 2026-02-05T03:31:00Z\n\n&gt; This inspection includes <b>60</b> checks, of which 1 warning, 57 normal, and 2 failed to retrieve data..</h1>
+            /// <h1>RDS Instance Inspection Report\n\n<b>Instance ID</b>: <c>rm-2zep6e5u6l2yu****</c>\n\n<b>Engine Type</b>: MySQL\n\n<b>Region</b>: cn-beijing\n\n<b>Time Range (UTC)</b>: 2026-02-04T03:31:00Z ~ 2026-02-05T03:31:00Z\n\n&gt; This inspection includes a total of <b>60</b> checks, including 1 warning, 57 normal items, and 2 data retrieval failures..</h1>
             /// </summary>
             [NameInMap("MarkdownText")]
             [Validation(Required=false)]
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The inspection start time in the format of YYYY-MM-DDTHH:mm:ssZ.</para>
+            /// <para>The start time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-11-06T16:00:00Z</para>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <para>The Markdown text.</para>
         /// 
         /// <b>Example:</b>
-        /// <h1>RDS Batch Inspection Summary Report\n\n&gt; This batch inspection checked <b>1</b> instance; <b>1</b> instance was found with warnings (1 warning in total)..</h1>
+        /// <h1>RDS Batch Inspection Summary Report\n\n&gt; This batch inspection checked a total of <b>1</b> instance and found <b>1</b> instance with warnings (1 warning in total)..</h1>
         /// </summary>
         [NameInMap("MarkdownText")]
         [Validation(Required=false)]
@@ -259,6 +259,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string TaskId { get; set; }
 
         /// <summary>
+        /// <para>The ID of the inspection template used to generate the inspection report.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>system-default-mysql-template</para>
         /// </summary>
@@ -267,8 +269,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string TemplateId { get; set; }
 
         /// <summary>
+        /// <para>The name of the inspection template used to generate the inspection report.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>MySQL 默认巡检模板</para>
+        /// <para>MySQL default inspection template</para>
         /// </summary>
         [NameInMap("TemplateName")]
         [Validation(Required=false)]

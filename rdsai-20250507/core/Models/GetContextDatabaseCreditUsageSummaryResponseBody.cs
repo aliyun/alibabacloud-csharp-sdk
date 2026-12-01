@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public List<GetContextDatabaseCreditUsageSummaryResponseBodyBuckets> Buckets { get; set; }
         public class GetContextDatabaseCreditUsageSummaryResponseBodyBuckets : TeaModel {
             /// <summary>
-            /// <para>The start time of the bucket, in ISO 8601 UTC time format ending with <c>Z</c>.</para>
+            /// <para>The start time of the bucket, in ISO 8601 UTC time format ending with Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-01T00:00:00Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string BucketStart { get; set; }
 
             /// <summary>
-            /// <para>The total credit consumption of priced records in the bucket. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string <c>0</c> when all records are unpriced.</para>
+            /// <para>The total credit consumption of priced records in the bucket. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string 0 when all records are unpriced.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.2513</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Credits { get; set; }
 
             /// <summary>
-            /// <para>The billing item corresponding to the bucket. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth).</para>
+            /// <para>The billing item corresponding to the bucket. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context evolution).</para>
             /// 
             /// <b>Example:</b>
             /// <para>ContextGrowth</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string Dimension { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query interval passed in the request, exclusive.</para>
+        /// <para>The end time of the query range passed in the request, exclusive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-15T00:00:00Z</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string Interval { get; set; }
 
         /// <summary>
-        /// <para>The ID of the API request, which is used to troubleshoot call issues.</para>
+        /// <para>The ID of the OpenAPI request, used to troubleshoot call issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query interval passed in the request, inclusive.</para>
+        /// <para>The start time of the query range passed in the request, inclusive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-15T00:00:00Z</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The total credit consumption of priced records that meet the filter conditions within the query interval. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string <c>0</c> when there are no priced records. Unpriced records are not included in the total. Do not treat this value as the final bill amount.</para>
+        /// <para>The total credit consumption of priced records that meet the filter conditions within the query range. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string 0 when there are no priced records. Unpriced records are not included in the total, and this value should not be considered the final bill amount.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.2513</para>

@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>A reserved parameter. Ignore this parameter.</para>
+        /// <para>The backup parameter. You can ignore this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
