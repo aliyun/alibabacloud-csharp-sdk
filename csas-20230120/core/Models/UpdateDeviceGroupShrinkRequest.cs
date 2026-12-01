@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
 {
     public class UpdateDeviceGroupShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the device label. Set this parameter to an empty string to clear the description. The description can contain letters, digits, Chinese characters, spaces, periods (.), underscores (_), and hyphens (-).</para>
+        /// <para>The description of the device tag. If you pass an empty string, the description is cleared. The description can contain Chinese characters, uppercase and lowercase letters, digits, spaces, periods (.), underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Test device group description</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the device label.</para>
+        /// <para>The ID of the device tag.</para>
         /// 
         /// <b>Example:</b>
         /// <para>device-group-5191cf830a5e****</para>
@@ -43,14 +43,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string DynamicOperator { get; set; }
 
         /// <summary>
-        /// <para>The matching rule of the dynamic device label.</para>
+        /// <para>The matching rule for the dynamic device tag.</para>
         /// </summary>
         [NameInMap("DynamicRule")]
         [Validation(Required=false)]
         public string DynamicRuleShrink { get; set; }
 
         /// <summary>
-        /// <para>The name of the device label. The name must be 1 to 128 characters in length and can contain letters, digits, Chinese characters, periods (.), underscores (_), and hyphens (-). Spaces are not supported.</para>
+        /// <para>The name of the device tag. The name must be 1 to 128 characters in length and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-). Spaces are not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>

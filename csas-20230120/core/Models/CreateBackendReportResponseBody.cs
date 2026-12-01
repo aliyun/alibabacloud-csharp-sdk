@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public int? FailedCount { get; set; }
 
         /// <summary>
-        /// <para>The processing results of each combination of user and report object. If some combinations fail, the operation still returns the results of all combinations.</para>
+        /// <para>The processing results of each user × report object combination. If some combinations fail, the operation still returns the results of all combinations.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
         public List<CreateBackendReportResponseBodyItems> Items { get; set; }
         public class CreateBackendReportResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The ID of the approval instance generated after the combination is successfully created. This parameter is not returned if the creation fails.</para>
+            /// <para>The approval instance ID generated after successful creation. Not returned if the creation fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>approval-6b5188a28634****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string ApprovalId { get; set; }
 
             /// <summary>
-            /// <para>The error code returned when the current combination fails to be created. This parameter is not returned if the creation is successful.</para>
+            /// <para>The error code returned when the creation of the current combination fails. Not returned if the creation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TargetNotFound</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The effective status of the report. If the creation is successful, Enabled is returned, which indicates that the report is valid.</para>
+            /// <para>The effective status of the report. Returns Enabled when the creation is successful, indicating that the report is valid.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Enabled</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string EffectStatus { get; set; }
 
             /// <summary>
-            /// <para>The error message returned when the current combination fails to be created. This parameter is not returned if the creation is successful.</para>
+            /// <para>The error message returned when the creation of the current combination fails. Not returned if the creation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>target user is not found</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The report object corresponding to the current combination. The fields vary based on the policy type.</para>
+            /// <para>The report object corresponding to the current combination. The fields vary based on the PolicyType.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;ApplicationId&quot;:&quot;pa-application-92b60359213a****&quot;}]</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public object ReportObject { get; set; }
 
             /// <summary>
-            /// <para>The report type. If the creation is successful, BackendReport is returned, which indicates a backend report.</para>
+            /// <para>The report type. Fixed to BackendReport when the creation is successful, indicating a backend report.</para>
             /// 
             /// <b>Example:</b>
             /// <para>BackendReport</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string ReportType { get; set; }
 
             /// <summary>
-            /// <para>The approval status. If the creation is successful, Approved is returned, which indicates that the request is approved.</para>
+            /// <para>The approval status. Returns Approved when the creation is successful, indicating that the request is approved.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Approved</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public bool? Success { get; set; }
 
             /// <summary>
-            /// <para>The target user corresponding to the current combination.</para>
+            /// <para>The reported user corresponding to the current combination.</para>
             /// </summary>
             [NameInMap("Target")]
             [Validation(Required=false)]
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public int? SuccessCount { get; set; }
 
         /// <summary>
-        /// <para>The number of deduplicated target users.</para>
+        /// <para>The number of deduplicated reported users.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public int? TargetCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of combinations of users and report objects after expansion.</para>
+        /// <para>The total number of expanded user × report object combinations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

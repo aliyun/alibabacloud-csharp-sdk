@@ -28083,7 +28083,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a device label.</para>
+        /// <para>Updates a device tag.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -28147,7 +28147,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a device label.</para>
+        /// <para>Updates a device tag.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -28211,7 +28211,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a device label.</para>
+        /// <para>Updates a device tag.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28229,7 +28229,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a device label.</para>
+        /// <para>Updates a device tag.</para>
         /// </summary>
         /// 
         /// <param name="request">

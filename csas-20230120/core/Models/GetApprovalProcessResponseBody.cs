@@ -713,7 +713,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 /// <para>The username of the approver.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>张三</para>
+                /// <para>Zhang San</para>
                 /// </summary>
                 [NameInMap("Username")]
                 [Validation(Required=false)]

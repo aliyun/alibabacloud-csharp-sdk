@@ -1,3 +1,7 @@
+2026-12-01 Version: 1.31.2
+- Update API CreateBackendReport: add request parameters ReportObjects.$.ChannelId.
+
+
 2026-11-26 Version: 1.31.1
 - Update API ListDeviceBelongIdentifiers: add request parameters IdentifierValues.
 

@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The type of the device group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>static</b>: A static device group. Members are terminal devices that are manually added.</description></item>
+            /// <item><description><b>static</b>: A static device group. Its members are terminal devices that are manually added.</description></item>
             /// <item><description><b>dynamic</b>: A dynamic device group.</description></item>
             /// </list>
             /// 
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string IsDefault { get; set; }
 
             /// <summary>
-            /// <para>The IDs of the devices associated with the device group.</para>
+            /// <para>The IDs of the terminal devices associated with the device group.</para>
             /// </summary>
             [NameInMap("MatchDevTags")]
             [Validation(Required=false)]
