@@ -18,43 +18,10 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "VpcIpam";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
-            this._endpointMap = new Dictionary<string, string>
-            {
-                {"us-west-1", "vpcipam.us-west-1.aliyuncs.com"},
-                {"us-east-1", "vpcipam.us-east-1.aliyuncs.com"},
-                {"me-east-1", "vpcipam.me-east-1.aliyuncs.com"},
-                {"me-central-1", "vpcipam.me-central-1.aliyuncs.com"},
-                {"eu-west-1", "vpcipam.eu-west-1.aliyuncs.com"},
-                {"eu-central-1", "vpcipam.eu-central-1.aliyuncs.com"},
-                {"cn-zhangjiakou", "vpcipam.cn-zhangjiakou.aliyuncs.com"},
-                {"cn-wulanchabu", "vpcipam.cn-wulanchabu.aliyuncs.com"},
-                {"cn-wuhan-lr", "vpcipam.cn-wuhan-lr.aliyuncs.com"},
-                {"cn-shenzhen-finance-1", "vpcipam.cn-shenzhen-finance-1.aliyuncs.com"},
-                {"cn-shenzhen", "vpcipam.cn-shenzhen.aliyuncs.com"},
-                {"cn-shanghai-finance-1", "vpcipam.cn-shanghai-finance-1.aliyuncs.com"},
-                {"cn-shanghai", "vpcipam.cn-shanghai.aliyuncs.com"},
-                {"cn-qingdao", "vpcipam.cn-qingdao.aliyuncs.com"},
-                {"cn-nanjing", "vpcipam.cn-nanjing.aliyuncs.com"},
-                {"cn-huhehaote", "vpcipam.cn-huhehaote.aliyuncs.com"},
-                {"cn-hongkong", "vpcipam.cn-hongkong.aliyuncs.com"},
-                {"cn-heyuan", "vpcipam.cn-heyuan.aliyuncs.com"},
-                {"cn-hangzhou-finance", "vpcipam.cn-hangzhou-finance.aliyuncs.com"},
-                {"cn-hangzhou", "vpcipam.cn-hangzhou.aliyuncs.com"},
-                {"cn-guangzhou", "vpcipam.cn-guangzhou.aliyuncs.com"},
-                {"cn-fuzhou", "vpcipam.cn-fuzhou.aliyuncs.com"},
-                {"cn-chengdu", "vpcipam.cn-chengdu.aliyuncs.com"},
-                {"cn-beijing-finance-1", "vpcipam.cn-beijing-finance-1.aliyuncs.com"},
-                {"cn-beijing", "vpcipam.cn-beijing.aliyuncs.com"},
-                {"ap-southeast-7", "vpcipam.ap-southeast-7.aliyuncs.com"},
-                {"ap-southeast-6", "vpcipam.ap-southeast-6.aliyuncs.com"},
-                {"ap-southeast-5", "vpcipam.ap-southeast-5.aliyuncs.com"},
-                {"ap-southeast-3", "vpcipam.ap-southeast-3.aliyuncs.com"},
-                {"ap-southeast-2", "vpcipam.ap-southeast-2.aliyuncs.com"},
-                {"ap-southeast-1", "vpcipam.ap-southeast-1.aliyuncs.com"},
-                {"ap-northeast-2", "vpcipam.ap-northeast-2.aliyuncs.com"},
-                {"ap-northeast-1", "vpcipam.ap-northeast-1.aliyuncs.com"},
-            };
             CheckConfig(config);
             this._endpoint = GetEndpoint("vpcipam", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -75,8 +42,24 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>添加ipam可信服务纳管成员</para>
+        /// <para>Adds members to be managed by the IPAM trusted service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Multi-account management in IPAM can only be performed by the IPAM delegated administrator of a resource directory.</description></item>
+        /// <item><description>The IPAM delegated administrator can select an IPAM instance in only one region for multi-account management. The total number of managed member accounts cannot exceed 1,000.
+        /// <notice>When the managed member is of the Folder type, the number of managed member accounts is calculated based on the number of resource directory member accounts contained in the folder.</notice></description></item>
+        /// <item><description>The types of managed members include Folder and Account:<list type="bullet">
+        /// <item><description>Folder: The IPAM delegated administrator can view the IP address usage of all resource directory member accounts under the folder in the region where IPAM takes effect.</description></item>
+        /// <item><description>Account: The IPAM delegated administrator can view the IP address usage of a specified resource directory account in the region where IPAM takes effect.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Managed members are not allowed to share resource discovery with the IPAM delegated administrator. The IPAM delegated administrator is also not allowed to manage members that have already shared their resource discovery with the administrator.</description></item>
+        /// <item><description>After the IPAM delegated administrator adds a managed member for the first time, the IPAM trusted service for the resource directory is enabled.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpamMembersRequest
@@ -145,8 +128,24 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>添加ipam可信服务纳管成员</para>
+        /// <para>Adds members to be managed by the IPAM trusted service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Multi-account management in IPAM can only be performed by the IPAM delegated administrator of a resource directory.</description></item>
+        /// <item><description>The IPAM delegated administrator can select an IPAM instance in only one region for multi-account management. The total number of managed member accounts cannot exceed 1,000.
+        /// <notice>When the managed member is of the Folder type, the number of managed member accounts is calculated based on the number of resource directory member accounts contained in the folder.</notice></description></item>
+        /// <item><description>The types of managed members include Folder and Account:<list type="bullet">
+        /// <item><description>Folder: The IPAM delegated administrator can view the IP address usage of all resource directory member accounts under the folder in the region where IPAM takes effect.</description></item>
+        /// <item><description>Account: The IPAM delegated administrator can view the IP address usage of a specified resource directory account in the region where IPAM takes effect.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Managed members are not allowed to share resource discovery with the IPAM delegated administrator. The IPAM delegated administrator is also not allowed to manage members that have already shared their resource discovery with the administrator.</description></item>
+        /// <item><description>After the IPAM delegated administrator adds a managed member for the first time, the IPAM trusted service for the resource directory is enabled.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpamMembersRequest
@@ -215,8 +214,24 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>添加ipam可信服务纳管成员</para>
+        /// <para>Adds members to be managed by the IPAM trusted service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Multi-account management in IPAM can only be performed by the IPAM delegated administrator of a resource directory.</description></item>
+        /// <item><description>The IPAM delegated administrator can select an IPAM instance in only one region for multi-account management. The total number of managed member accounts cannot exceed 1,000.
+        /// <notice>When the managed member is of the Folder type, the number of managed member accounts is calculated based on the number of resource directory member accounts contained in the folder.</notice></description></item>
+        /// <item><description>The types of managed members include Folder and Account:<list type="bullet">
+        /// <item><description>Folder: The IPAM delegated administrator can view the IP address usage of all resource directory member accounts under the folder in the region where IPAM takes effect.</description></item>
+        /// <item><description>Account: The IPAM delegated administrator can view the IP address usage of a specified resource directory account in the region where IPAM takes effect.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Managed members are not allowed to share resource discovery with the IPAM delegated administrator. The IPAM delegated administrator is also not allowed to manage members that have already shared their resource discovery with the administrator.</description></item>
+        /// <item><description>After the IPAM delegated administrator adds a managed member for the first time, the IPAM trusted service for the resource directory is enabled.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpamMembersRequest
@@ -233,8 +248,24 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>添加ipam可信服务纳管成员</para>
+        /// <para>Adds members to be managed by the IPAM trusted service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Multi-account management in IPAM can only be performed by the IPAM delegated administrator of a resource directory.</description></item>
+        /// <item><description>The IPAM delegated administrator can select an IPAM instance in only one region for multi-account management. The total number of managed member accounts cannot exceed 1,000.
+        /// <notice>When the managed member is of the Folder type, the number of managed member accounts is calculated based on the number of resource directory member accounts contained in the folder.</notice></description></item>
+        /// <item><description>The types of managed members include Folder and Account:<list type="bullet">
+        /// <item><description>Folder: The IPAM delegated administrator can view the IP address usage of all resource directory member accounts under the folder in the region where IPAM takes effect.</description></item>
+        /// <item><description>Account: The IPAM delegated administrator can view the IP address usage of a specified resource directory account in the region where IPAM takes effect.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Managed members are not allowed to share resource discovery with the IPAM delegated administrator. The IPAM delegated administrator is also not allowed to manage members that have already shared their resource discovery with the administrator.</description></item>
+        /// <item><description>After the IPAM delegated administrator adds a managed member for the first time, the IPAM trusted service for the resource directory is enabled.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpamMembersRequest
@@ -251,8 +282,21 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为IPAM地址池预置CIDR</para>
+        /// <para>Provisions a CIDR block for an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before provisioning a CIDR block, ensure that you have created an IPAM pool. You can call <b>CreateIpamPool</b> to create a pool.</description></item>
+        /// <item><description>If the parent pool does not have a provisioned CIDR block, you cannot provision a CIDR block for the child pool.</description></item>
+        /// <item><description>If the parent pool has a provisioned CIDR block, you can provision a CIDR block for the child pool. The provisioned CIDR block must be a subset of the CIDR block provisioned for the parent pool.</description></item>
+        /// <item><description>If the parent pool has a provisioned CIDR block and a CIDR allocation, the CIDR block provisioned for the child pool cannot conflict with the existing CIDR allocation.</description></item>
+        /// <item><description>Requests to provision a CIDR block for a pool must be initiated from the IPAM hosted region.</description></item>
+        /// <item><description>The CIDR block provisioned for an IPAM pool cannot conflict with the CIDR blocks provisioned for other pools within the same scope.</description></item>
+        /// <item><description>The number of CIDR blocks that can be provisioned for a pool is limited. By default, a public IPv6 top-level pool supports up to 1 CIDR block, and other types of pools support up to 50 CIDR blocks.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpamPoolCidrRequest
@@ -313,8 +357,21 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为IPAM地址池预置CIDR</para>
+        /// <para>Provisions a CIDR block for an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before provisioning a CIDR block, ensure that you have created an IPAM pool. You can call <b>CreateIpamPool</b> to create a pool.</description></item>
+        /// <item><description>If the parent pool does not have a provisioned CIDR block, you cannot provision a CIDR block for the child pool.</description></item>
+        /// <item><description>If the parent pool has a provisioned CIDR block, you can provision a CIDR block for the child pool. The provisioned CIDR block must be a subset of the CIDR block provisioned for the parent pool.</description></item>
+        /// <item><description>If the parent pool has a provisioned CIDR block and a CIDR allocation, the CIDR block provisioned for the child pool cannot conflict with the existing CIDR allocation.</description></item>
+        /// <item><description>Requests to provision a CIDR block for a pool must be initiated from the IPAM hosted region.</description></item>
+        /// <item><description>The CIDR block provisioned for an IPAM pool cannot conflict with the CIDR blocks provisioned for other pools within the same scope.</description></item>
+        /// <item><description>The number of CIDR blocks that can be provisioned for a pool is limited. By default, a public IPv6 top-level pool supports up to 1 CIDR block, and other types of pools support up to 50 CIDR blocks.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpamPoolCidrRequest
@@ -375,8 +432,21 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为IPAM地址池预置CIDR</para>
+        /// <para>Provisions a CIDR block for an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before provisioning a CIDR block, ensure that you have created an IPAM pool. You can call <b>CreateIpamPool</b> to create a pool.</description></item>
+        /// <item><description>If the parent pool does not have a provisioned CIDR block, you cannot provision a CIDR block for the child pool.</description></item>
+        /// <item><description>If the parent pool has a provisioned CIDR block, you can provision a CIDR block for the child pool. The provisioned CIDR block must be a subset of the CIDR block provisioned for the parent pool.</description></item>
+        /// <item><description>If the parent pool has a provisioned CIDR block and a CIDR allocation, the CIDR block provisioned for the child pool cannot conflict with the existing CIDR allocation.</description></item>
+        /// <item><description>Requests to provision a CIDR block for a pool must be initiated from the IPAM hosted region.</description></item>
+        /// <item><description>The CIDR block provisioned for an IPAM pool cannot conflict with the CIDR blocks provisioned for other pools within the same scope.</description></item>
+        /// <item><description>The number of CIDR blocks that can be provisioned for a pool is limited. By default, a public IPv6 top-level pool supports up to 1 CIDR block, and other types of pools support up to 50 CIDR blocks.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpamPoolCidrRequest
@@ -393,8 +463,21 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为IPAM地址池预置CIDR</para>
+        /// <para>Provisions a CIDR block for an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before provisioning a CIDR block, ensure that you have created an IPAM pool. You can call <b>CreateIpamPool</b> to create a pool.</description></item>
+        /// <item><description>If the parent pool does not have a provisioned CIDR block, you cannot provision a CIDR block for the child pool.</description></item>
+        /// <item><description>If the parent pool has a provisioned CIDR block, you can provision a CIDR block for the child pool. The provisioned CIDR block must be a subset of the CIDR block provisioned for the parent pool.</description></item>
+        /// <item><description>If the parent pool has a provisioned CIDR block and a CIDR allocation, the CIDR block provisioned for the child pool cannot conflict with the existing CIDR allocation.</description></item>
+        /// <item><description>Requests to provision a CIDR block for a pool must be initiated from the IPAM hosted region.</description></item>
+        /// <item><description>The CIDR block provisioned for an IPAM pool cannot conflict with the CIDR blocks provisioned for other pools within the same scope.</description></item>
+        /// <item><description>The number of CIDR blocks that can be provisioned for a pool is limited. By default, a public IPv6 top-level pool supports up to 1 CIDR block, and other types of pools support up to 50 CIDR blocks.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpamPoolCidrRequest
@@ -411,8 +494,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>关联资源发现和IPAM实例。</para>
+        /// <para>Associates resource discovery with an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>A specified resource discovery instance and an IPAM instance can have only one association. Duplicate associations are not allowed.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AssociateIpamResourceDiscoveryRequest
@@ -485,8 +575,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>关联资源发现和IPAM实例。</para>
+        /// <para>Associates resource discovery with an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>A specified resource discovery instance and an IPAM instance can have only one association. Duplicate associations are not allowed.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AssociateIpamResourceDiscoveryRequest
@@ -559,8 +656,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>关联资源发现和IPAM实例。</para>
+        /// <para>Associates resource discovery with an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>A specified resource discovery instance and an IPAM instance can have only one association. Duplicate associations are not allowed.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AssociateIpamResourceDiscoveryRequest
@@ -577,8 +681,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>关联资源发现和IPAM实例。</para>
+        /// <para>Associates resource discovery with an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>A specified resource discovery instance and an IPAM instance can have only one association. Duplicate associations are not allowed.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AssociateIpamResourceDiscoveryRequest
@@ -593,6 +704,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return await AssociateIpamResourceDiscoveryWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the resource group to which an IPAM resource belongs.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ChangeResourceGroupRequest
         /// </param>
@@ -658,6 +774,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<ChangeResourceGroupResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the resource group to which an IPAM resource belongs.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ChangeResourceGroupRequest
         /// </param>
@@ -723,6 +844,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<ChangeResourceGroupResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the resource group to which an IPAM resource belongs.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ChangeResourceGroupRequest
         /// </param>
@@ -736,6 +862,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return ChangeResourceGroupWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the resource group to which an IPAM resource belongs.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ChangeResourceGroupRequest
         /// </param>
@@ -751,8 +882,22 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建IPAM实例。</para>
+        /// <para>Creates an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <list type="bullet">
+        /// <item><description>Each Alibaba Cloud account can create only one IPAM instance in each region.</description></item>
+        /// <item><description>Currently, IPAM supports only the allocation of IPv4 addresses.</description></item>
+        /// <item><description>When you create an IPAM instance:<list type="bullet">
+        /// <item><description>If no custom resource discovery instance exists in the current region, the system automatically creates a default resource discovery instance and associates it with the IPAM instance.</description></item>
+        /// <item><description>If a custom resource discovery instance already exists in the current region, the system converts it into a default resource discovery instance and associates it with the IPAM instance.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamRequest
@@ -837,8 +982,22 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建IPAM实例。</para>
+        /// <para>Creates an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <list type="bullet">
+        /// <item><description>Each Alibaba Cloud account can create only one IPAM instance in each region.</description></item>
+        /// <item><description>Currently, IPAM supports only the allocation of IPv4 addresses.</description></item>
+        /// <item><description>When you create an IPAM instance:<list type="bullet">
+        /// <item><description>If no custom resource discovery instance exists in the current region, the system automatically creates a default resource discovery instance and associates it with the IPAM instance.</description></item>
+        /// <item><description>If a custom resource discovery instance already exists in the current region, the system converts it into a default resource discovery instance and associates it with the IPAM instance.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamRequest
@@ -923,8 +1082,22 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建IPAM实例。</para>
+        /// <para>Creates an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <list type="bullet">
+        /// <item><description>Each Alibaba Cloud account can create only one IPAM instance in each region.</description></item>
+        /// <item><description>Currently, IPAM supports only the allocation of IPv4 addresses.</description></item>
+        /// <item><description>When you create an IPAM instance:<list type="bullet">
+        /// <item><description>If no custom resource discovery instance exists in the current region, the system automatically creates a default resource discovery instance and associates it with the IPAM instance.</description></item>
+        /// <item><description>If a custom resource discovery instance already exists in the current region, the system converts it into a default resource discovery instance and associates it with the IPAM instance.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamRequest
@@ -941,8 +1114,22 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建IPAM实例。</para>
+        /// <para>Creates an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <list type="bullet">
+        /// <item><description>Each Alibaba Cloud account can create only one IPAM instance in each region.</description></item>
+        /// <item><description>Currently, IPAM supports only the allocation of IPv4 addresses.</description></item>
+        /// <item><description>When you create an IPAM instance:<list type="bullet">
+        /// <item><description>If no custom resource discovery instance exists in the current region, the system automatically creates a default resource discovery instance and associates it with the IPAM instance.</description></item>
+        /// <item><description>If a custom resource discovery instance already exists in the current region, the system converts it into a default resource discovery instance and associates it with the IPAM instance.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamRequest
@@ -959,8 +1146,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建地址池。</para>
+        /// <para>Creates an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamPoolRequest
@@ -1077,8 +1271,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建地址池。</para>
+        /// <para>Creates an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamPoolRequest
@@ -1195,8 +1396,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建地址池。</para>
+        /// <para>Creates an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamPoolRequest
@@ -1213,8 +1421,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建地址池。</para>
+        /// <para>Creates an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamPoolRequest
@@ -1231,8 +1446,18 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>从IPAM地址池创建自定义预留网段</para>
+        /// <para>Creates a custom reserved CIDR block from an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to the pool. You can call the <b>CreateIpamPool</b> and <b>AddIpamPoolCidr</b> operations to create an IPAM pool and add a CIDR block to the pool, respectively.</description></item>
+        /// <item><description>When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the corresponding mask must fall within the range specified for the IPAM pool.</description></item>
+        /// <item><description>If the IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool resides.</description></item>
+        /// <item><description>The custom reserved CIDR block to be created must not conflict with existing CIDR allocations in the IPAM pool.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamPoolAllocationRequest
@@ -1301,8 +1526,18 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>从IPAM地址池创建自定义预留网段</para>
+        /// <para>Creates a custom reserved CIDR block from an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to the pool. You can call the <b>CreateIpamPool</b> and <b>AddIpamPoolCidr</b> operations to create an IPAM pool and add a CIDR block to the pool, respectively.</description></item>
+        /// <item><description>When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the corresponding mask must fall within the range specified for the IPAM pool.</description></item>
+        /// <item><description>If the IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool resides.</description></item>
+        /// <item><description>The custom reserved CIDR block to be created must not conflict with existing CIDR allocations in the IPAM pool.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamPoolAllocationRequest
@@ -1371,8 +1606,18 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>从IPAM地址池创建自定义预留网段</para>
+        /// <para>Creates a custom reserved CIDR block from an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to the pool. You can call the <b>CreateIpamPool</b> and <b>AddIpamPoolCidr</b> operations to create an IPAM pool and add a CIDR block to the pool, respectively.</description></item>
+        /// <item><description>When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the corresponding mask must fall within the range specified for the IPAM pool.</description></item>
+        /// <item><description>If the IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool resides.</description></item>
+        /// <item><description>The custom reserved CIDR block to be created must not conflict with existing CIDR allocations in the IPAM pool.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamPoolAllocationRequest
@@ -1389,8 +1634,18 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>从IPAM地址池创建自定义预留网段</para>
+        /// <para>Creates a custom reserved CIDR block from an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to the pool. You can call the <b>CreateIpamPool</b> and <b>AddIpamPoolCidr</b> operations to create an IPAM pool and add a CIDR block to the pool, respectively.</description></item>
+        /// <item><description>When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the corresponding mask must fall within the range specified for the IPAM pool.</description></item>
+        /// <item><description>If the IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool resides.</description></item>
+        /// <item><description>The custom reserved CIDR block to be created must not conflict with existing CIDR allocations in the IPAM pool.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamPoolAllocationRequest
@@ -1407,8 +1662,16 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建自定义类型资源发现。</para>
+        /// <para>Creates a custom resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Each Alibaba Cloud account supports only one resource discovery instance per region.</description></item>
+        /// <item><description>This API operation only supports creating custom resource discovery instances.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamResourceDiscoveryRequest
@@ -1493,8 +1756,16 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建自定义类型资源发现。</para>
+        /// <para>Creates a custom resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Each Alibaba Cloud account supports only one resource discovery instance per region.</description></item>
+        /// <item><description>This API operation only supports creating custom resource discovery instances.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamResourceDiscoveryRequest
@@ -1579,8 +1850,16 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建自定义类型资源发现。</para>
+        /// <para>Creates a custom resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Each Alibaba Cloud account supports only one resource discovery instance per region.</description></item>
+        /// <item><description>This API operation only supports creating custom resource discovery instances.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamResourceDiscoveryRequest
@@ -1597,8 +1876,16 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建自定义类型资源发现。</para>
+        /// <para>Creates a custom resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Each Alibaba Cloud account supports only one resource discovery instance per region.</description></item>
+        /// <item><description>This API operation only supports creating custom resource discovery instances.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateIpamResourceDiscoveryRequest
@@ -1613,6 +1900,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return await CreateIpamResourceDiscoveryWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates private and public IPAM scopes to manage private and public IP addresses, respectively.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateIpamScopeRequest
         /// </param>
@@ -1679,6 +1971,10 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             {
                 query["Tag"] = request.Tag;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VSwitchConflictDetection))
+            {
+                query["VSwitchConflictDetection"] = request.VSwitchConflictDetection;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -1698,6 +1994,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<CreateIpamScopeResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates private and public IPAM scopes to manage private and public IP addresses, respectively.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateIpamScopeRequest
         /// </param>
@@ -1764,6 +2065,10 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             {
                 query["Tag"] = request.Tag;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VSwitchConflictDetection))
+            {
+                query["VSwitchConflictDetection"] = request.VSwitchConflictDetection;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -1783,6 +2088,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<CreateIpamScopeResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates private and public IPAM scopes to manage private and public IP addresses, respectively.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateIpamScopeRequest
         /// </param>
@@ -1796,6 +2106,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return CreateIpamScopeWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates private and public IPAM scopes to manage private and public IP addresses, respectively.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateIpamScopeRequest
         /// </param>
@@ -1811,8 +2126,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除IPAM实例。</para>
+        /// <para>Deletes an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>Before deleting an IPAM instance, ensure that all IPAM pools under the IPAM instance are deleted. You can call the <b>DeleteIpamPool</b> operation to delete IPAM pools.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that all newly created IPAM scopes under the IPAM instance are deleted. You can call the <b>DeleteIpamScope</b> operation to delete IPAM scopes.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that the default resource discovery instance under the IPAM instance is not shared.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamRequest
@@ -1881,8 +2207,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除IPAM实例。</para>
+        /// <para>Deletes an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>Before deleting an IPAM instance, ensure that all IPAM pools under the IPAM instance are deleted. You can call the <b>DeleteIpamPool</b> operation to delete IPAM pools.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that all newly created IPAM scopes under the IPAM instance are deleted. You can call the <b>DeleteIpamScope</b> operation to delete IPAM scopes.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that the default resource discovery instance under the IPAM instance is not shared.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamRequest
@@ -1951,8 +2288,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除IPAM实例。</para>
+        /// <para>Deletes an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>Before deleting an IPAM instance, ensure that all IPAM pools under the IPAM instance are deleted. You can call the <b>DeleteIpamPool</b> operation to delete IPAM pools.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that all newly created IPAM scopes under the IPAM instance are deleted. You can call the <b>DeleteIpamScope</b> operation to delete IPAM scopes.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that the default resource discovery instance under the IPAM instance is not shared.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamRequest
@@ -1969,8 +2317,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除IPAM实例。</para>
+        /// <para>Deletes an IPAM instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>Before deleting an IPAM instance, ensure that all IPAM pools under the IPAM instance are deleted. You can call the <b>DeleteIpamPool</b> operation to delete IPAM pools.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that all newly created IPAM scopes under the IPAM instance are deleted. You can call the <b>DeleteIpamScope</b> operation to delete IPAM scopes.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that the default resource discovery instance under the IPAM instance is not shared.</description></item>
+        /// <item><description>Before deleting an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamRequest
@@ -1987,8 +2346,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除地址池。</para>
+        /// <para>Deletes an IPAM pool instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Before deleting a parent pool, ensure that all subpools under the parent pool have been deleted.</description></item>
+        /// <item><description>You cannot delete a parent pool if an effective region is configured for the parent pool and the parent pool has allocated IP addresses.</description></item>
+        /// <item><description>You cannot delete a subpool if an effective region is configured for the subpool and the subpool has allocated IP addresses.</description></item>
+        /// <item><description>You cannot delete a pool if the pool is shared.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamPoolRequest
@@ -2057,8 +2427,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除地址池。</para>
+        /// <para>Deletes an IPAM pool instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Before deleting a parent pool, ensure that all subpools under the parent pool have been deleted.</description></item>
+        /// <item><description>You cannot delete a parent pool if an effective region is configured for the parent pool and the parent pool has allocated IP addresses.</description></item>
+        /// <item><description>You cannot delete a subpool if an effective region is configured for the subpool and the subpool has allocated IP addresses.</description></item>
+        /// <item><description>You cannot delete a pool if the pool is shared.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamPoolRequest
@@ -2127,8 +2508,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除地址池。</para>
+        /// <para>Deletes an IPAM pool instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Before deleting a parent pool, ensure that all subpools under the parent pool have been deleted.</description></item>
+        /// <item><description>You cannot delete a parent pool if an effective region is configured for the parent pool and the parent pool has allocated IP addresses.</description></item>
+        /// <item><description>You cannot delete a subpool if an effective region is configured for the subpool and the subpool has allocated IP addresses.</description></item>
+        /// <item><description>You cannot delete a pool if the pool is shared.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamPoolRequest
@@ -2145,8 +2537,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除地址池。</para>
+        /// <para>Deletes an IPAM pool instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Before deleting a parent pool, ensure that all subpools under the parent pool have been deleted.</description></item>
+        /// <item><description>You cannot delete a parent pool if an effective region is configured for the parent pool and the parent pool has allocated IP addresses.</description></item>
+        /// <item><description>You cannot delete a subpool if an effective region is configured for the subpool and the subpool has allocated IP addresses.</description></item>
+        /// <item><description>You cannot delete a pool if the pool is shared.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamPoolRequest
@@ -2163,7 +2566,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>释放IPAM地址池的CIDR分配</para>
+        /// <para>Releases a CIDR allocation from an IP Address Management (IPAM) address pool. Supported allocation types include virtual private cloud (VPC) and custom allocation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2217,7 +2620,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>释放IPAM地址池的CIDR分配</para>
+        /// <para>Releases a CIDR allocation from an IP Address Management (IPAM) address pool. Supported allocation types include virtual private cloud (VPC) and custom allocation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2271,7 +2674,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>释放IPAM地址池的CIDR分配</para>
+        /// <para>Releases a CIDR allocation from an IP Address Management (IPAM) address pool. Supported allocation types include virtual private cloud (VPC) and custom allocation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2289,7 +2692,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>释放IPAM地址池的CIDR分配</para>
+        /// <para>Releases a CIDR allocation from an IP Address Management (IPAM) address pool. Supported allocation types include virtual private cloud (VPC) and custom allocation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2307,8 +2710,18 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除Ipam地址池Cidr</para>
+        /// <para>Deletes a preset CIDR block from an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>If CIDR blocks are preset in both the parent pool and the child pool, you must delete the CIDR block from the child pool before you delete the CIDR block from the parent pool.</description></item>
+        /// <item><description>If a CIDR block is preset only in the parent pool, you can directly delete the CIDR block from the parent pool.</description></item>
+        /// <item><description>If allocations are created under the preset CIDR block, you must delete the allocations before you delete the CIDR block.</description></item>
+        /// <item><description>Requests to delete a preset CIDR block from an IPAM pool must be initiated from the IPAM hosted region.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamPoolCidrRequest
@@ -2365,8 +2778,18 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除Ipam地址池Cidr</para>
+        /// <para>Deletes a preset CIDR block from an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>If CIDR blocks are preset in both the parent pool and the child pool, you must delete the CIDR block from the child pool before you delete the CIDR block from the parent pool.</description></item>
+        /// <item><description>If a CIDR block is preset only in the parent pool, you can directly delete the CIDR block from the parent pool.</description></item>
+        /// <item><description>If allocations are created under the preset CIDR block, you must delete the allocations before you delete the CIDR block.</description></item>
+        /// <item><description>Requests to delete a preset CIDR block from an IPAM pool must be initiated from the IPAM hosted region.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamPoolCidrRequest
@@ -2423,8 +2846,18 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除Ipam地址池Cidr</para>
+        /// <para>Deletes a preset CIDR block from an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>If CIDR blocks are preset in both the parent pool and the child pool, you must delete the CIDR block from the child pool before you delete the CIDR block from the parent pool.</description></item>
+        /// <item><description>If a CIDR block is preset only in the parent pool, you can directly delete the CIDR block from the parent pool.</description></item>
+        /// <item><description>If allocations are created under the preset CIDR block, you must delete the allocations before you delete the CIDR block.</description></item>
+        /// <item><description>Requests to delete a preset CIDR block from an IPAM pool must be initiated from the IPAM hosted region.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamPoolCidrRequest
@@ -2441,8 +2874,18 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除Ipam地址池Cidr</para>
+        /// <para>Deletes a preset CIDR block from an IPAM pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>If CIDR blocks are preset in both the parent pool and the child pool, you must delete the CIDR block from the child pool before you delete the CIDR block from the parent pool.</description></item>
+        /// <item><description>If a CIDR block is preset only in the parent pool, you can directly delete the CIDR block from the parent pool.</description></item>
+        /// <item><description>If allocations are created under the preset CIDR block, you must delete the allocations before you delete the CIDR block.</description></item>
+        /// <item><description>Requests to delete a preset CIDR block from an IPAM pool must be initiated from the IPAM hosted region.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamPoolCidrRequest
@@ -2459,8 +2902,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除自定义类型的资源发现。</para>
+        /// <para>Deletes a custom resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You cannot delete a resource discovery instance that is shared.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamResourceDiscoveryRequest
@@ -2529,8 +2979,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除自定义类型的资源发现。</para>
+        /// <para>Deletes a custom resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You cannot delete a resource discovery instance that is shared.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamResourceDiscoveryRequest
@@ -2599,8 +3056,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除自定义类型的资源发现。</para>
+        /// <para>Deletes a custom resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You cannot delete a resource discovery instance that is shared.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamResourceDiscoveryRequest
@@ -2617,8 +3081,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除自定义类型的资源发现。</para>
+        /// <para>Deletes a custom resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You cannot delete a resource discovery instance that is shared.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteIpamResourceDiscoveryRequest
@@ -2633,6 +3104,20 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return await DeleteIpamResourceDiscoveryWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an IPAM scope.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>You cannot delete the two default IPAM scopes created by the system.</description></item>
+        /// <item><description>Before you delete a custom IPAM scope, make sure that all IPAM pools in the scope are deleted. You can call the <b>DeleteIpamPool</b> operation to delete IPAM pools.</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteIpamScopeRequest
         /// </param>
@@ -2698,6 +3183,20 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<DeleteIpamScopeResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an IPAM scope.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>You cannot delete the two default IPAM scopes created by the system.</description></item>
+        /// <item><description>Before you delete a custom IPAM scope, make sure that all IPAM pools in the scope are deleted. You can call the <b>DeleteIpamPool</b> operation to delete IPAM pools.</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteIpamScopeRequest
         /// </param>
@@ -2763,6 +3262,20 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<DeleteIpamScopeResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an IPAM scope.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>You cannot delete the two default IPAM scopes created by the system.</description></item>
+        /// <item><description>Before you delete a custom IPAM scope, make sure that all IPAM pools in the scope are deleted. You can call the <b>DeleteIpamPool</b> operation to delete IPAM pools.</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteIpamScopeRequest
         /// </param>
@@ -2776,6 +3289,20 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return DeleteIpamScopeWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an IPAM scope.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>You cannot delete the two default IPAM scopes created by the system.</description></item>
+        /// <item><description>Before you delete a custom IPAM scope, make sure that all IPAM pools in the scope are deleted. You can call the <b>DeleteIpamPool</b> operation to delete IPAM pools.</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteIpamScopeRequest
         /// </param>
@@ -2791,7 +3318,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>解关联资源发现和IPAM实例。</para>
+        /// <para>Disassociates a resource discovery from an IP Address Manager (IPAM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2865,7 +3392,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>解关联资源发现和IPAM实例。</para>
+        /// <para>Disassociates a resource discovery from an IP Address Manager (IPAM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2939,7 +3466,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>解关联资源发现和IPAM实例。</para>
+        /// <para>Disassociates a resource discovery from an IP Address Manager (IPAM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2957,7 +3484,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>解关联资源发现和IPAM实例。</para>
+        /// <para>Disassociates a resource discovery from an IP Address Manager (IPAM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2975,7 +3502,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询指定IPAM地址池CIDR分配的信息</para>
+        /// <para>Queries the details of a specified IPAM pool CIDR allocation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3013,7 +3540,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询指定IPAM地址池CIDR分配的信息</para>
+        /// <para>Queries the details of a specified IPAM pool CIDR allocation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3051,7 +3578,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询指定IPAM地址池CIDR分配的信息</para>
+        /// <para>Queries the details of a specified IPAM pool CIDR allocation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3069,7 +3596,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询指定IPAM地址池CIDR分配的信息</para>
+        /// <para>Queries the details of a specified IPAM pool CIDR allocation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3087,7 +3614,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取地址池可用CIDR。</para>
+        /// <para>Retrieves an available CIDR block from an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3125,7 +3652,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取地址池可用CIDR。</para>
+        /// <para>Retrieves an available CIDR block from an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3163,7 +3690,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取地址池可用CIDR。</para>
+        /// <para>Retrieves an available CIDR block from an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3181,7 +3708,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取地址池可用CIDR。</para>
+        /// <para>Retrieves an available CIDR block from an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3199,7 +3726,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM功能的开通状态。</para>
+        /// <para>Queries the activation status of the IPAM feature.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3261,7 +3788,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM功能的开通状态。</para>
+        /// <para>Queries the activation status of the IPAM feature.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3323,7 +3850,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM功能的开通状态。</para>
+        /// <para>Queries the activation status of the IPAM feature.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3341,7 +3868,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM功能的开通状态。</para>
+        /// <para>Queries the activation status of the IPAM feature.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3359,8 +3886,21 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询VPC或VSwitch下已使用IP信息。</para>
+        /// <para>Lists the IP addresses used by discovered resources in a VPC or vSwitch.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Supported query combinations:</para>
+        /// <list type="bullet">
+        /// <item><description><c>VpcId</c> only</description></item>
+        /// <item><description><c>VSwitchId</c> only</description></item>
+        /// <item><description><c>VpcId</c> + <c>VSwitchId</c></description></item>
+        /// <item><description><c>VpcId</c> + <c>CidrBlock</c></description></item>
+        /// <item><description><c>VSwitchId</c> + <c>CidrBlock</c></description></item>
+        /// <item><description><c>VpcId</c> + <c>VSwitchId</c> + <c>CidrBlock</c></description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListIpamDiscoveredIpAddressesRequest
@@ -3429,8 +3969,21 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询VPC或VSwitch下已使用IP信息。</para>
+        /// <para>Lists the IP addresses used by discovered resources in a VPC or vSwitch.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Supported query combinations:</para>
+        /// <list type="bullet">
+        /// <item><description><c>VpcId</c> only</description></item>
+        /// <item><description><c>VSwitchId</c> only</description></item>
+        /// <item><description><c>VpcId</c> + <c>VSwitchId</c></description></item>
+        /// <item><description><c>VpcId</c> + <c>CidrBlock</c></description></item>
+        /// <item><description><c>VSwitchId</c> + <c>CidrBlock</c></description></item>
+        /// <item><description><c>VpcId</c> + <c>VSwitchId</c> + <c>CidrBlock</c></description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListIpamDiscoveredIpAddressesRequest
@@ -3499,8 +4052,21 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询VPC或VSwitch下已使用IP信息。</para>
+        /// <para>Lists the IP addresses used by discovered resources in a VPC or vSwitch.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Supported query combinations:</para>
+        /// <list type="bullet">
+        /// <item><description><c>VpcId</c> only</description></item>
+        /// <item><description><c>VSwitchId</c> only</description></item>
+        /// <item><description><c>VpcId</c> + <c>VSwitchId</c></description></item>
+        /// <item><description><c>VpcId</c> + <c>CidrBlock</c></description></item>
+        /// <item><description><c>VSwitchId</c> + <c>CidrBlock</c></description></item>
+        /// <item><description><c>VpcId</c> + <c>VSwitchId</c> + <c>CidrBlock</c></description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListIpamDiscoveredIpAddressesRequest
@@ -3517,8 +4083,21 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询VPC或VSwitch下已使用IP信息。</para>
+        /// <para>Lists the IP addresses used by discovered resources in a VPC or vSwitch.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Supported query combinations:</para>
+        /// <list type="bullet">
+        /// <item><description><c>VpcId</c> only</description></item>
+        /// <item><description><c>VSwitchId</c> only</description></item>
+        /// <item><description><c>VpcId</c> + <c>VSwitchId</c></description></item>
+        /// <item><description><c>VpcId</c> + <c>CidrBlock</c></description></item>
+        /// <item><description><c>VSwitchId</c> + <c>CidrBlock</c></description></item>
+        /// <item><description><c>VpcId</c> + <c>VSwitchId</c> + <c>CidrBlock</c></description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListIpamDiscoveredIpAddressesRequest
@@ -3535,7 +4114,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资源发现下的资源信息</para>
+        /// <para>Queries the information about resources in resource discovery.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3597,7 +4176,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资源发现下的资源信息</para>
+        /// <para>Queries the information about resources in resource discovery.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3659,7 +4238,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资源发现下的资源信息</para>
+        /// <para>Queries the information about resources in resource discovery.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3677,7 +4256,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资源发现下的资源信息</para>
+        /// <para>Queries the information about resources in resource discovery.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3695,7 +4274,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam可信服务纳管成员</para>
+        /// <para>Queries the members managed by the IPAM trusted service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3765,7 +4344,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam可信服务纳管成员</para>
+        /// <para>Queries the members managed by the IPAM trusted service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3835,7 +4414,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam可信服务纳管成员</para>
+        /// <para>Queries the members managed by the IPAM trusted service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3853,7 +4432,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam可信服务纳管成员</para>
+        /// <para>Queries the members managed by the IPAM trusted service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3871,7 +4450,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM地址池的CIDR分配信息</para>
+        /// <para>Queries the CIDR allocations of an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3937,7 +4516,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM地址池的CIDR分配信息</para>
+        /// <para>Queries the CIDR allocations of an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4003,7 +4582,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM地址池的CIDR分配信息</para>
+        /// <para>Queries the CIDR allocations of an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4021,7 +4600,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM地址池的CIDR分配信息</para>
+        /// <para>Queries the CIDR allocations of an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4039,7 +4618,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询Ipam地址池Cidr列表</para>
+        /// <para>Queries the provisioned CIDR blocks of an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4097,7 +4676,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询Ipam地址池Cidr列表</para>
+        /// <para>Queries the provisioned CIDR blocks of an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4155,7 +4734,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询Ipam地址池Cidr列表</para>
+        /// <para>Queries the provisioned CIDR blocks of an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4173,7 +4752,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询Ipam地址池Cidr列表</para>
+        /// <para>Queries the provisioned CIDR blocks of an IPAM pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4191,7 +4770,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM地址池信息</para>
+        /// <para>Queries IPAM pool information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4297,7 +4876,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM地址池信息</para>
+        /// <para>Queries IPAM pool information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4403,7 +4982,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM地址池信息</para>
+        /// <para>Queries IPAM pool information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4421,7 +5000,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM地址池信息</para>
+        /// <para>Queries IPAM pool information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4439,7 +5018,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM作用范围内的资源</para>
+        /// <para>Queries resources within an IPAM scope.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4513,7 +5092,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM作用范围内的资源</para>
+        /// <para>Queries resources within an IPAM scope.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4587,7 +5166,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM作用范围内的资源</para>
+        /// <para>Queries resources within an IPAM scope.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4605,7 +5184,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询IPAM作用范围内的资源</para>
+        /// <para>Queries resources within an IPAM scope.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4623,7 +5202,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam资源发现实例</para>
+        /// <para>Queries IPAM resource discovery instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4713,7 +5292,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam资源发现实例</para>
+        /// <para>Queries IPAM resource discovery instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4803,7 +5382,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam资源发现实例</para>
+        /// <para>Queries IPAM resource discovery instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4821,7 +5400,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam资源发现实例</para>
+        /// <para>Queries IPAM resource discovery instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4839,7 +5418,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查看资源发现和IPAM的关联关系。</para>
+        /// <para>Lists the associations between resource discoveries and IP Address Managers (IPAMs).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4913,7 +5492,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查看资源发现和IPAM的关联关系。</para>
+        /// <para>Lists the associations between resource discoveries and IP Address Managers (IPAMs).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4987,7 +5566,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查看资源发现和IPAM的关联关系。</para>
+        /// <para>Lists the associations between resource discoveries and IP Address Managers (IPAMs).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5005,7 +5584,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查看资源发现和IPAM的关联关系。</para>
+        /// <para>Lists the associations between resource discoveries and IP Address Managers (IPAMs).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5021,6 +5600,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return await ListIpamResourceDiscoveryAssociationsWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of IPAM scopes.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ListIpamScopesRequest
         /// </param>
@@ -5106,6 +5690,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<ListIpamScopesResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of IPAM scopes.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ListIpamScopesRequest
         /// </param>
@@ -5191,6 +5780,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<ListIpamScopesResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of IPAM scopes.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ListIpamScopesRequest
         /// </param>
@@ -5204,6 +5798,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return ListIpamScopesWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of IPAM scopes.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ListIpamScopesRequest
         /// </param>
@@ -5219,7 +5818,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam</para>
+        /// <para>Queries IPAM instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5301,7 +5900,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam</para>
+        /// <para>Queries IPAM instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5383,7 +5982,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam</para>
+        /// <para>Queries IPAM instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5401,7 +6000,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询ipam</para>
+        /// <para>Queries IPAM instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5419,8 +6018,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资源标签列表</para>
+        /// <para>Queries the tags that are associated with resources.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>You must specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in a request to identify the resources to query.</description></item>
+        /// <item><description><b>Tag.N</b> is a resource tag that consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. An error is returned if you specify only <b>Tag.N.Value</b>.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b>, the query returns only the resources that are specified by <b>ResourceId.N</b> and are associated with all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the query returns only resources that are associated with all the specified key-value pairs.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListTagResourcesRequest
@@ -5497,8 +6107,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资源标签列表</para>
+        /// <para>Queries the tags that are associated with resources.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>You must specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in a request to identify the resources to query.</description></item>
+        /// <item><description><b>Tag.N</b> is a resource tag that consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. An error is returned if you specify only <b>Tag.N.Value</b>.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b>, the query returns only the resources that are specified by <b>ResourceId.N</b> and are associated with all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the query returns only resources that are associated with all the specified key-value pairs.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListTagResourcesRequest
@@ -5575,8 +6196,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资源标签列表</para>
+        /// <para>Queries the tags that are associated with resources.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>You must specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in a request to identify the resources to query.</description></item>
+        /// <item><description><b>Tag.N</b> is a resource tag that consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. An error is returned if you specify only <b>Tag.N.Value</b>.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b>, the query returns only the resources that are specified by <b>ResourceId.N</b> and are associated with all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the query returns only resources that are associated with all the specified key-value pairs.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListTagResourcesRequest
@@ -5593,8 +6225,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资源标签列表</para>
+        /// <para>Queries the tags that are associated with resources.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>You must specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in a request to identify the resources to query.</description></item>
+        /// <item><description><b>Tag.N</b> is a resource tag that consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. An error is returned if you specify only <b>Tag.N.Value</b>.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b>, the query returns only the resources that are specified by <b>ResourceId.N</b> and are associated with all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the query returns only resources that are associated with all the specified key-value pairs.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListTagResourcesRequest
@@ -5611,7 +6254,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>开通IPAM功能。</para>
+        /// <para>Activates the IP Address Management (IPAM) service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5673,7 +6316,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>开通IPAM功能。</para>
+        /// <para>Activates the IP Address Management (IPAM) service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5735,7 +6378,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>开通IPAM功能。</para>
+        /// <para>Activates the IP Address Management (IPAM) service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5753,7 +6396,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>开通IPAM功能。</para>
+        /// <para>Activates the IP Address Management (IPAM) service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5771,8 +6414,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>移除ipam可信服务纳管成员</para>
+        /// <para>Removes members managed by the IPAM trusted service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>After the IPAM delegated administrator removes the last managed member, the IPAM trusted service for the resource directory is disabled.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveIpamMembersRequest
@@ -5841,8 +6491,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>移除ipam可信服务纳管成员</para>
+        /// <para>Removes members managed by the IPAM trusted service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>After the IPAM delegated administrator removes the last managed member, the IPAM trusted service for the resource directory is disabled.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveIpamMembersRequest
@@ -5911,8 +6568,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>移除ipam可信服务纳管成员</para>
+        /// <para>Removes members managed by the IPAM trusted service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>After the IPAM delegated administrator removes the last managed member, the IPAM trusted service for the resource directory is disabled.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveIpamMembersRequest
@@ -5929,8 +6593,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>移除ipam可信服务纳管成员</para>
+        /// <para>Removes members managed by the IPAM trusted service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>After the IPAM delegated administrator removes the last managed member, the IPAM trusted service for the resource directory is disabled.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveIpamMembersRequest
@@ -5947,8 +6618,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为资源实例绑定资源标签</para>
+        /// <para>Adds a tag to a resource.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3><a href="#"></a>Usage notes</h3>
+        /// <para>Tags are used to classify instances. Each tag consists of a key-value pair. Before you use tags, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>Each tag key that is added to an instance must be unique.</description></item>
+        /// <item><description>You cannot create tags without adding them to instances. All tags must be added to instances.</description></item>
+        /// <item><description>You can add at most 20 tags to each instance. Before you add a tag to an instance, the system automatically checks the number of existing tags. An error message is returned if the maximum number of tags is reached.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// TagResourcesRequest
@@ -6017,8 +6699,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为资源实例绑定资源标签</para>
+        /// <para>Adds a tag to a resource.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3><a href="#"></a>Usage notes</h3>
+        /// <para>Tags are used to classify instances. Each tag consists of a key-value pair. Before you use tags, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>Each tag key that is added to an instance must be unique.</description></item>
+        /// <item><description>You cannot create tags without adding them to instances. All tags must be added to instances.</description></item>
+        /// <item><description>You can add at most 20 tags to each instance. Before you add a tag to an instance, the system automatically checks the number of existing tags. An error message is returned if the maximum number of tags is reached.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// TagResourcesRequest
@@ -6087,8 +6780,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为资源实例绑定资源标签</para>
+        /// <para>Adds a tag to a resource.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3><a href="#"></a>Usage notes</h3>
+        /// <para>Tags are used to classify instances. Each tag consists of a key-value pair. Before you use tags, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>Each tag key that is added to an instance must be unique.</description></item>
+        /// <item><description>You cannot create tags without adding them to instances. All tags must be added to instances.</description></item>
+        /// <item><description>You can add at most 20 tags to each instance. Before you add a tag to an instance, the system automatically checks the number of existing tags. An error message is returned if the maximum number of tags is reached.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// TagResourcesRequest
@@ -6105,8 +6809,19 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为资源实例绑定资源标签</para>
+        /// <para>Adds a tag to a resource.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3><a href="#"></a>Usage notes</h3>
+        /// <para>Tags are used to classify instances. Each tag consists of a key-value pair. Before you use tags, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>Each tag key that is added to an instance must be unique.</description></item>
+        /// <item><description>You cannot create tags without adding them to instances. All tags must be added to instances.</description></item>
+        /// <item><description>You can add at most 20 tags to each instance. Before you add a tag to an instance, the system automatically checks the number of existing tags. An error message is returned if the maximum number of tags is reached.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// TagResourcesRequest
@@ -6123,7 +6838,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为资源解绑资源标签</para>
+        /// <para>Removes a tag from a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6197,7 +6912,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为资源解绑资源标签</para>
+        /// <para>Removes a tag from a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6271,7 +6986,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为资源解绑资源标签</para>
+        /// <para>Removes a tag from a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6289,7 +7004,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为资源解绑资源标签</para>
+        /// <para>Removes a tag from a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6307,8 +7022,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新ipam</para>
+        /// <para>Modifies an IP Address Management (IPAM) instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The managed region of an IPAM instance cannot be removed.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateIpamRequest
@@ -6393,8 +7115,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新ipam</para>
+        /// <para>Modifies an IP Address Management (IPAM) instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The managed region of an IPAM instance cannot be removed.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateIpamRequest
@@ -6479,8 +7208,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新ipam</para>
+        /// <para>Modifies an IP Address Management (IPAM) instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The managed region of an IPAM instance cannot be removed.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateIpamRequest
@@ -6497,8 +7233,15 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新ipam</para>
+        /// <para>Modifies an IP Address Management (IPAM) instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The managed region of an IPAM instance cannot be removed.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateIpamRequest
@@ -6513,6 +7256,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return await UpdateIpamWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the basic information of an IPAM pool.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIpamPoolRequest
         /// </param>
@@ -6606,6 +7354,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<UpdateIpamPoolResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the basic information of an IPAM pool.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIpamPoolRequest
         /// </param>
@@ -6699,6 +7452,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<UpdateIpamPoolResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the basic information of an IPAM pool.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIpamPoolRequest
         /// </param>
@@ -6712,6 +7470,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return UpdateIpamPoolWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the basic information of an IPAM pool.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIpamPoolRequest
         /// </param>
@@ -6727,7 +7490,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新IPAM地址池分配信息</para>
+        /// <para>Updates a CIDR allocation from an IPAM address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6789,7 +7552,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新IPAM地址池分配信息</para>
+        /// <para>Updates a CIDR allocation from an IPAM address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6851,7 +7614,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新IPAM地址池分配信息</para>
+        /// <para>Updates a CIDR allocation from an IPAM address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6869,7 +7632,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新IPAM地址池分配信息</para>
+        /// <para>Updates a CIDR allocation from an IPAM address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6887,8 +7650,16 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新自定义类型资源发现。</para>
+        /// <para>Modifies a resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can add or remove operating regions only for custom resource discovery instances.</description></item>
+        /// <item><description>When you remove an operating region from a resource discovery instance, you cannot remove the managed region of the resource discovery instance.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateIpamResourceDiscoveryRequest
@@ -6973,8 +7744,16 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新自定义类型资源发现。</para>
+        /// <para>Modifies a resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can add or remove operating regions only for custom resource discovery instances.</description></item>
+        /// <item><description>When you remove an operating region from a resource discovery instance, you cannot remove the managed region of the resource discovery instance.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateIpamResourceDiscoveryRequest
@@ -7059,8 +7838,16 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新自定义类型资源发现。</para>
+        /// <para>Modifies a resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can add or remove operating regions only for custom resource discovery instances.</description></item>
+        /// <item><description>When you remove an operating region from a resource discovery instance, you cannot remove the managed region of the resource discovery instance.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateIpamResourceDiscoveryRequest
@@ -7077,8 +7864,16 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新自定义类型资源发现。</para>
+        /// <para>Modifies a resource discovery instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can add or remove operating regions only for custom resource discovery instances.</description></item>
+        /// <item><description>When you remove an operating region from a resource discovery instance, you cannot remove the managed region of the resource discovery instance.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateIpamResourceDiscoveryRequest
@@ -7093,6 +7888,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return await UpdateIpamResourceDiscoveryWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the basic information of an IPAM scope.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIpamScopeRequest
         /// </param>
@@ -7147,6 +7947,10 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VSwitchConflictDetection))
+            {
+                query["VSwitchConflictDetection"] = request.VSwitchConflictDetection;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -7166,6 +7970,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<UpdateIpamScopeResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the basic information of an IPAM scope.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIpamScopeRequest
         /// </param>
@@ -7220,6 +8029,10 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VSwitchConflictDetection))
+            {
+                query["VSwitchConflictDetection"] = request.VSwitchConflictDetection;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -7239,6 +8052,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return TeaModel.ToObject<UpdateIpamScopeResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the basic information of an IPAM scope.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIpamScopeRequest
         /// </param>
@@ -7252,6 +8070,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228
             return UpdateIpamScopeWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the basic information of an IPAM scope.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIpamScopeRequest
         /// </param>

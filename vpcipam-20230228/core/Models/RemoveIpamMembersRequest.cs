@@ -9,25 +9,66 @@ using Tea;
 namespace AlibabaCloud.SDK.VpcIpam20230228.Models
 {
     public class RemoveIpamMembersRequest : TeaModel {
+        /// <summary>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>123e4567-e89b-12d3-a456-426655440000</para>
+        /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to only precheck the request. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>true</b>: Sends a precheck request. The members managed by the IPAM trusted service are not removed. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.</description></item>
+        /// <item><description><b>false</b> (default): Sends a regular request. If the request passes the precheck, an HTTP 2xx status code is returned and the members managed by the IPAM trusted service are removed.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]
         public bool? DryRun { get; set; }
 
         /// <summary>
+        /// <para>The members managed by the IPAM trusted service.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Members")]
         [Validation(Required=false)]
         public List<RemoveIpamMembersRequestMembers> Members { get; set; }
         public class RemoveIpamMembersRequestMembers : TeaModel {
+            /// <summary>
+            /// <para>The ID of the member.</para>
+            /// <list type="bullet">
+            /// <item><description><para><b>Folder ID</b>: The ID of the folder.</para>
+            /// </description></item>
+            /// <item><description><para><b>Account UID</b>: The UID of the member accounts in the resource directory.</para>
+            /// </description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>fd-ccccncASqa</para>
+            /// </summary>
             [NameInMap("MemberId")]
             [Validation(Required=false)]
             public string MemberId { get; set; }
 
+            /// <summary>
+            /// <para>The type of the member. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><para><b>Folder</b>: folder</para>
+            /// </description></item>
+            /// <item><description><para><b>Account</b>: member accounts in the resource directory</para>
+            /// </description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Folder</para>
+            /// </summary>
             [NameInMap("MemberType")]
             [Validation(Required=false)]
             public string MemberType { get; set; }
@@ -43,7 +84,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
+        /// <para>The ID of the region where IPAM is hosted. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cn-hangzhou</para>
         /// </summary>
         [NameInMap("RegionId")]
         [Validation(Required=false)]
