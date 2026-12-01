@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
 {
     public class GetCustomerOrderListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denial.</para>
+        /// <para>The access denial details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -80,14 +80,14 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             /// <para>The customer classification.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Type C</para>
+            /// <para>Class C</para>
             /// </summary>
             [NameInMap("CustomerClassification")]
             [Validation(Required=false)]
             public string CustomerClassification { get; set; }
 
             /// <summary>
-            /// <para>The customer UID.</para>
+            /// <para>The UID of the customer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public long? CustomerUid { get; set; }
 
             /// <summary>
-            /// <para>The coupon amount.</para>
+            /// <para>The voucher amount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -127,12 +127,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public long? OrderId { get; set; }
 
             /// <summary>
-            /// <para>The order status. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>1: unpaid</description></item>
-            /// <item><description>2: paid</description></item>
-            /// <item><description>3: canceled.</description></item>
-            /// </list>
+            /// <para>The order status. Valid values: 1: Unpaid. 2: Paid. 3: Canceled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -142,7 +137,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public int? OrderStatus { get; set; }
 
             /// <summary>
-            /// <para>The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, OTHERS.</para>
+            /// <para>The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, and OTHERS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>BUY</para>
@@ -162,10 +157,10 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string PaidAt { get; set; }
 
             /// <summary>
-            /// <para>The payment type. Valid values:</para>
+            /// <para>The payment method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: non-delegated payment</description></item>
-            /// <item><description>2: delegated payment.</description></item>
+            /// <item><description>1: Self-paid.</description></item>
+            /// <item><description>2: Paid on behalf.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -216,13 +211,15 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The employee who follows up with the customer.</para>
+            /// <para>The RAM account of the customer manager.</para>
             /// </summary>
             [NameInMap("RamAccountForCustomerManagers")]
             [Validation(Required=false)]
             public List<string> RamAccountForCustomerManagers { get; set; }
 
             /// <summary>
+            /// <para>The transaction mode. Valid values: 1: Domestic reseller. 2: Domestic payer.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1</para>
             /// </summary>
@@ -263,7 +260,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -283,7 +280,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

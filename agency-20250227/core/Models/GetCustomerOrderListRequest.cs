@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string CustomerAccount { get; set; }
 
         /// <summary>
-        /// <para>The customer UID.</para>
+        /// <para>The UID of the customer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public long? CustomerUid { get; set; }
 
         /// <summary>
-        /// <para>The start timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.</para>
+        /// <para>The start timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1727789348000</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public long? OrderCreateAfter { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.</para>
+        /// <para>The end timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1741008566000</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public long? OrderId { get; set; }
 
         /// <summary>
-        /// <para>The start timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.</para>
+        /// <para>The start timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1727789348000</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public long? OrderPayAfter { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.</para>
+        /// <para>The end timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1741008566000</para>
@@ -82,9 +82,9 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         /// <summary>
         /// <para>The order status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1: unpaid</description></item>
-        /// <item><description>2: canceled</description></item>
-        /// <item><description>3: paid.</description></item>
+        /// <item><description>1: Unpaid.</description></item>
+        /// <item><description>2: Canceled.</description></item>
+        /// <item><description>3: Paid.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -144,10 +144,10 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public double? PayAmountBefore { get; set; }
 
         /// <summary>
-        /// <para>The payment type. Valid values:</para>
+        /// <para>The payment method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1: non-delegated payment</description></item>
-        /// <item><description>2: delegated payment.</description></item>
+        /// <item><description>1: Self-paid.</description></item>
+        /// <item><description>2: Paid on behalf.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         /// <para>The product name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Elastic computing</para>
+        /// <para>Elastic Compute</para>
         /// </summary>
         [NameInMap("ProductName")]
         [Validation(Required=false)]
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The employee who follows up with the customer.</para>
+        /// <para>The RAM account of the customer manager.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234532</para>
@@ -198,6 +198,8 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string RamAccountForCustomerManager { get; set; }
 
         /// <summary>
+        /// <para>The transaction mode.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
