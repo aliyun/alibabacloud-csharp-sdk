@@ -1,3 +1,11 @@
+2026-12-01 Version: 1.1.0
+- Support API DescribeSaeMsgByPodList.
+- Support API DescribeSasApplications.
+- Support API DescribeSasAttachRecords.
+- Support API DescribeSasEcsAttachMsg.
+- Support API DescribeSasInstances.
+
+
 2026-03-02 Version: 1.0.3
 - Update API DescribeAttacks: add response parameters Body.Attacks.$.LlmAsset.
 

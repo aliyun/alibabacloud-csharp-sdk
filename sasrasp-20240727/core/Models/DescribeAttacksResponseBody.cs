@@ -9,11 +9,16 @@ using Tea;
 namespace AlibabaCloud.SDK.SasRasp20240727.Models
 {
     public class DescribeAttacksResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The list of attack data.</para>
+        /// </summary>
         [NameInMap("Attacks")]
         [Validation(Required=false)]
         public List<DescribeAttacksResponseBodyAttacks> Attacks { get; set; }
         public class DescribeAttacksResponseBodyAttacks : TeaModel {
             /// <summary>
+            /// <para>The application directory.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>/app</para>
             /// </summary>
@@ -22,6 +27,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string AppDir { get; set; }
 
             /// <summary>
+            /// <para>The application ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>661dece60bb1</para>
             /// </summary>
@@ -30,6 +37,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string AppId { get; set; }
 
             /// <summary>
+            /// <para>The application name.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>zhxy</para>
             /// </summary>
@@ -38,6 +47,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string AppName { get; set; }
 
             /// <summary>
+            /// <para>The virtual device.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>null</para>
             /// </summary>
@@ -46,6 +57,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Avd { get; set; }
 
             /// <summary>
+            /// <para>The process command line.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>jar</para>
             /// </summary>
@@ -54,6 +67,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Cmdline { get; set; }
 
             /// <summary>
+            /// <para>The confidence level.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>high</para>
             /// </summary>
@@ -62,14 +77,18 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Confidence { get; set; }
 
             /// <summary>
+            /// <para>The detected content.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;Exist\&quot;: \&quot;false\&quot;}</para>
+            /// <para>{&quot;Exist&quot;: &quot;false&quot;}</para>
             /// </summary>
             [NameInMap("Content")]
             [Validation(Required=false)]
             public string Content { get; set; }
 
             /// <summary>
+            /// <para>The content length.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1024</para>
             /// </summary>
@@ -78,6 +97,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public long? ContentLength { get; set; }
 
             /// <summary>
+            /// <para>The total number of entries.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1</para>
             /// </summary>
@@ -86,14 +107,18 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public long? Count { get; set; }
 
             /// <summary>
+            /// <para>The returned data.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;All\&quot;: 12, \&quot;Online\&quot;: 9}</para>
+            /// <para>{&quot;All&quot;: 12, &quot;Online&quot;: 9}</para>
             /// </summary>
             [NameInMap("Data")]
             [Validation(Required=false)]
             public string Data { get; set; }
 
             /// <summary>
+            /// <para>The alert handling status.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>0</para>
             /// </summary>
@@ -102,6 +127,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public int? HandleStatus { get; set; }
 
             /// <summary>
+            /// <para>The alert handling time.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1758607200</para>
             /// </summary>
@@ -110,14 +137,18 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public long? HandleTimestamp { get; set; }
 
             /// <summary>
+            /// <para>The header name.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;X-Total-Count\&quot;: 1}</para>
+            /// <para>{&quot;X-Total-Count&quot;: 1}</para>
             /// </summary>
             [NameInMap("Headers")]
             [Validation(Required=false)]
             public string Headers { get; set; }
 
             /// <summary>
+            /// <para>The host ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>100.116.60.78</para>
             /// </summary>
@@ -126,6 +157,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string HostId { get; set; }
 
             /// <summary>
+            /// <para>The hostname.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>hostnames</para>
             /// </summary>
@@ -133,11 +166,16 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             [Validation(Required=false)]
             public string Hostname { get; set; }
 
+            /// <summary>
+            /// <para>The list of input parameter items.</para>
+            /// </summary>
             [NameInMap("InputParamItemList")]
             [Validation(Required=false)]
             public List<DescribeAttacksResponseBodyAttacksInputParamItemList> InputParamItemList { get; set; }
             public class DescribeAttacksResponseBodyAttacksInputParamItemList : TeaModel {
                 /// <summary>
+                /// <para>The processed key.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>4E7772EA-1AD0-5583-BA55-A4****</para>
                 /// </summary>
@@ -146,6 +184,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
                 public string ProcessedKey { get; set; }
 
                 /// <summary>
+                /// <para>The original key.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>4E7772EA-1AD0-5583-BA55-A4****</para>
                 /// </summary>
@@ -154,6 +194,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
                 public string RawKey { get; set; }
 
                 /// <summary>
+                /// <para>The value.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>10.101.9.189</para>
                 /// </summary>
@@ -163,11 +205,24 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
 
             }
 
+            /// <summary>
+            /// <para>The installation method. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>1: Static installation.</description></item>
+            /// <item><description>2: Dynamic installation.</description></item>
+            /// <item><description>3: ACK installation.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1</para>
+            /// </summary>
             [NameInMap("InstallType")]
             [Validation(Required=false)]
             public long? InstallType { get; set; }
 
             /// <summary>
+            /// <para>The IP address information.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>47.92.92.85</para>
             /// </summary>
@@ -176,6 +231,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Ip { get; set; }
 
             /// <summary>
+            /// <para>The JDK version.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1.8.0_342</para>
             /// </summary>
@@ -184,6 +241,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Jdk { get; set; }
 
             /// <summary>
+            /// <para>The language.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>cn</para>
             /// </summary>
@@ -192,6 +251,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Language { get; set; }
 
             /// <summary>
+            /// <para>The language version of the application descriptor.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1.0</para>
             /// </summary>
@@ -199,11 +260,16 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             [Validation(Required=false)]
             public string LanguageVersion { get; set; }
 
+            /// <summary>
+            /// <para>Indicates whether the attack involves large language model assets.</para>
+            /// </summary>
             [NameInMap("LlmAsset")]
             [Validation(Required=false)]
             public bool? LlmAsset { get; set; }
 
             /// <summary>
+            /// <para>The timestamp of the earliest message currently stored in the topic.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1727281449756</para>
             /// </summary>
@@ -211,11 +277,19 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             [Validation(Required=false)]
             public long? MaxTimestamp { get; set; }
 
+            /// <summary>
+            /// <para>The attack information.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Reads sensitive files through a dangerous stack</para>
+            /// </summary>
             [NameInMap("Message")]
             [Validation(Required=false)]
             public string Message { get; set; }
 
             /// <summary>
+            /// <para>The request method.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>POST</para>
             /// </summary>
@@ -224,6 +298,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Method { get; set; }
 
             /// <summary>
+            /// <para>The middleware instance ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>null</para>
             /// </summary>
@@ -232,6 +308,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string MiddlewareInstanceId { get; set; }
 
             /// <summary>
+            /// <para>The timestamp of the latest message currently stored in the topic.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1727281449756</para>
             /// </summary>
@@ -240,6 +318,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public long? MinTimestamp { get; set; }
 
             /// <summary>
+            /// <para>The operating system type of the server.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>linux</para>
             /// </summary>
@@ -248,6 +328,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Os { get; set; }
 
             /// <summary>
+            /// <para>The system architecture.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>linux</para>
             /// </summary>
@@ -256,6 +338,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string OsArch { get; set; }
 
             /// <summary>
+            /// <para>The model name.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>aliyun_V3_5.1</para>
             /// </summary>
@@ -264,6 +348,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string OsVersion { get; set; }
 
             /// <summary>
+            /// <para>The database information.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>PUBLIC_CLOUD</para>
             /// </summary>
@@ -272,6 +358,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Param { get; set; }
 
             /// <summary>
+            /// <para>The response body.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>245256</para>
             /// </summary>
@@ -280,6 +368,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Payload { get; set; }
 
             /// <summary>
+            /// <para>The minimum packet length.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>100</para>
             /// </summary>
@@ -288,6 +378,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public long? PayloadLength { get; set; }
 
             /// <summary>
+            /// <para>The process.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>29719</para>
             /// </summary>
@@ -296,6 +388,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Pid { get; set; }
 
             /// <summary>
+            /// <para>The RASP version.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>php</para>
             /// </summary>
@@ -304,6 +398,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string RaspVersion { get; set; }
 
             /// <summary>
+            /// <para>The geographical information.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>
             /// </summary>
@@ -312,6 +408,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Region { get; set; }
 
             /// <summary>
+            /// <para>The IP address of the attacker.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>192.168.1.1</para>
             /// </summary>
@@ -320,14 +418,18 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Remote { get; set; }
 
             /// <summary>
+            /// <para>The subject alternative name of the certificate.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;TagKey\&quot;: \&quot;acs:rm:rgId\&quot;, \&quot;TagValue\&quot;: \&quot;rg-aek25bwhtt22cjq\&quot;}]</para>
+            /// <para>[{&quot;TagKey&quot;: &quot;acs:rm:rgId&quot;, &quot;TagValue&quot;: &quot;rg-aek25bwhtt22cjq&quot;}]</para>
             /// </summary>
             [NameInMap("Result")]
             [Validation(Required=false)]
             public string Result { get; set; }
 
             /// <summary>
+            /// <para>The defense status.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>2</para>
             /// </summary>
@@ -336,6 +438,13 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string RuleResult { get; set; }
 
             /// <summary>
+            /// <para>The severity level of the attack. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>low: Low.</description></item>
+            /// <item><description>medium: Medium.</description></item>
+            /// <item><description>high: High.</description></item>
+            /// </list>
+            /// 
             /// <b>Example:</b>
             /// <para>low</para>
             /// </summary>
@@ -343,11 +452,16 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             [Validation(Required=false)]
             public string Severity { get; set; }
 
+            /// <summary>
+            /// <para>The list of stack traces.</para>
+            /// </summary>
             [NameInMap("Stacktrace")]
             [Validation(Required=false)]
             public List<string> Stacktrace { get; set; }
 
             /// <summary>
+            /// <para>The latest occurrence time. The value is a UNIX timestamp in seconds.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1724033134746</para>
             /// </summary>
@@ -356,6 +470,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Time { get; set; }
 
             /// <summary>
+            /// <para>The timestamp.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1712284140</para>
             /// </summary>
@@ -364,6 +480,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public long? Timestamp { get; set; }
 
             /// <summary>
+            /// <para>The attack type.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>exact</para>
             /// </summary>
@@ -372,7 +490,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>unionId。</para>
+            /// <para>The union ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>23yaet4dg6ek3s7aj</para>
@@ -382,6 +500,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string UnionId { get; set; }
 
             /// <summary>
+            /// <para>The request URL.</para>
+            /// 
             /// <b>Example:</b>
             /// <para><a href="https://other-general-huadong1.oss-cn-hangzhou.aliyuncs.com/uploadWidget/TaxiInvoice_01.jpeg">https://other-general-huadong1.oss-cn-hangzhou.aliyuncs.com/uploadWidget/TaxiInvoice_01.jpeg</a></para>
             /// </summary>
@@ -392,6 +512,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         }
 
         /// <summary>
+        /// <para>The request ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>4E7772EA-1AD0-5583-BA55-A4E7B65F****</para>
         /// </summary>
@@ -400,6 +522,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>The total number of entries.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>289</para>
         /// </summary>

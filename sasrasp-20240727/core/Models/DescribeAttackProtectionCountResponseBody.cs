@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
 {
     public class DescribeAttackProtectionCountResponseBody : TeaModel {
         /// <summary>
+        /// <para>The number of blocked high-risk alerts.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public long? BlockHighCount { get; set; }
 
         /// <summary>
+        /// <para>The number of blocked low-risk alerts.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -26,6 +30,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public long? BlockLowCount { get; set; }
 
         /// <summary>
+        /// <para>The number of blocked medium-risk alerts.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -34,6 +40,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public long? BlockMediumCount { get; set; }
 
         /// <summary>
+        /// <para>The number of monitored high-risk events.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -42,6 +50,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public long? MonitorHighCount { get; set; }
 
         /// <summary>
+        /// <para>The number of monitored low-risk events.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -50,6 +60,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public long? MonitorLowCount { get; set; }
 
         /// <summary>
+        /// <para>The number of monitored medium-risk events.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -58,6 +70,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public long? MonitorMediumCount { get; set; }
 
         /// <summary>
+        /// <para>The request ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>400E8C8C-ADD3-5F25-9038-BDC057841D20</para>
         /// </summary>
@@ -66,6 +80,8 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>The total number of requests.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>61134279</para>
         /// </summary>

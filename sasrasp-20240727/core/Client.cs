@@ -18,7 +18,10 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
-            this._endpointRule = "";
+            this._productId = "SasRasp";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
+            this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("sasrasp", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -39,7 +42,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>DescribeAttackProtectionCount</para>
+        /// <para>Queries the attack prevention counters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -89,7 +92,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>DescribeAttackProtectionCount</para>
+        /// <para>Queries the attack prevention counters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -139,7 +142,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>DescribeAttackProtectionCount</para>
+        /// <para>Queries the attack prevention counters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -157,7 +160,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>DescribeAttackProtectionCount</para>
+        /// <para>Queries the attack prevention counters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -175,7 +178,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询攻击项</para>
+        /// <para>Queries the details of attack information on the attack alert page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -295,7 +298,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询攻击项</para>
+        /// <para>Queries the details of attack information on the attack alert page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -415,7 +418,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询攻击项</para>
+        /// <para>Queries the details of attack information on the attack alert page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -433,7 +436,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询攻击项</para>
+        /// <para>Queries the details of attack information on the attack alert page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -447,6 +450,938 @@ namespace AlibabaCloud.SDK.SasRasp20240727
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DescribeAttacksWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSaeMsgByPodListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSaeMsgByPodListResponse
+        /// </returns>
+        public DescribeSaeMsgByPodListResponse DescribeSaeMsgByPodListWithOptions(DescribeSaeMsgByPodListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PodIdList))
+            {
+                query["PodIdList"] = request.PodIdList;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSaeMsgByPodList",
+                Version = "2024-07-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSaeMsgByPodListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSaeMsgByPodListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSaeMsgByPodListResponse
+        /// </returns>
+        public async Task<DescribeSaeMsgByPodListResponse> DescribeSaeMsgByPodListWithOptionsAsync(DescribeSaeMsgByPodListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PodIdList))
+            {
+                query["PodIdList"] = request.PodIdList;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSaeMsgByPodList",
+                Version = "2024-07-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSaeMsgByPodListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSaeMsgByPodListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSaeMsgByPodListResponse
+        /// </returns>
+        public DescribeSaeMsgByPodListResponse DescribeSaeMsgByPodList(DescribeSaeMsgByPodListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeSaeMsgByPodListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSaeMsgByPodListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSaeMsgByPodListResponse
+        /// </returns>
+        public async Task<DescribeSaeMsgByPodListResponse> DescribeSaeMsgByPodListAsync(DescribeSaeMsgByPodListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeSaeMsgByPodListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the application group information of SAS RASP.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasApplicationsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasApplicationsResponse
+        /// </returns>
+        public DescribeSasApplicationsResponse DescribeSasApplicationsWithOptions(DescribeSasApplicationsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationName))
+            {
+                query["ApplicationName"] = request.ApplicationName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeHasIpTask))
+            {
+                query["ExcludeHasIpTask"] = request.ExcludeHasIpTask;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtectionMode))
+            {
+                query["ProtectionMode"] = request.ProtectionMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtectionSwitch))
+            {
+                query["ProtectionSwitch"] = request.ProtectionSwitch;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RaspType))
+            {
+                query["RaspType"] = request.RaspType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortField))
+            {
+                query["SortField"] = request.SortField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSasApplications",
+                Version = "2024-07-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSasApplicationsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the application group information of SAS RASP.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasApplicationsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasApplicationsResponse
+        /// </returns>
+        public async Task<DescribeSasApplicationsResponse> DescribeSasApplicationsWithOptionsAsync(DescribeSasApplicationsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationName))
+            {
+                query["ApplicationName"] = request.ApplicationName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeHasIpTask))
+            {
+                query["ExcludeHasIpTask"] = request.ExcludeHasIpTask;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtectionMode))
+            {
+                query["ProtectionMode"] = request.ProtectionMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtectionSwitch))
+            {
+                query["ProtectionSwitch"] = request.ProtectionSwitch;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RaspType))
+            {
+                query["RaspType"] = request.RaspType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortField))
+            {
+                query["SortField"] = request.SortField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSasApplications",
+                Version = "2024-07-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSasApplicationsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the application group information of SAS RASP.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasApplicationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasApplicationsResponse
+        /// </returns>
+        public DescribeSasApplicationsResponse DescribeSasApplications(DescribeSasApplicationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeSasApplicationsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the application group information of SAS RASP.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasApplicationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasApplicationsResponse
+        /// </returns>
+        public async Task<DescribeSasApplicationsResponse> DescribeSasApplicationsAsync(DescribeSasApplicationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeSasApplicationsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query on the RASP probe onboarding records of a specified application by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasAttachRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasAttachRecordsResponse
+        /// </returns>
+        public DescribeSasAttachRecordsResponse DescribeSasAttachRecordsWithOptions(DescribeSasAttachRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationId))
+            {
+                query["ApplicationId"] = request.ApplicationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AttachRegionId))
+            {
+                query["AttachRegionId"] = request.AttachRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AttachState))
+            {
+                query["AttachState"] = request.AttachState;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AttachSwitch))
+            {
+                query["AttachSwitch"] = request.AttachSwitch;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EcsUuID))
+            {
+                query["EcsUuID"] = request.EcsUuID;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HostIdList))
+            {
+                query["HostIdList"] = request.HostIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstallState))
+            {
+                query["InstallState"] = request.InstallState;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceName))
+            {
+                query["InstanceName"] = request.InstanceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InternetIp))
+            {
+                query["InternetIp"] = request.InternetIp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntranetIp))
+            {
+                query["IntranetIp"] = request.IntranetIp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaeAppId))
+            {
+                query["SaeAppId"] = request.SaeAppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VendorName))
+            {
+                query["VendorName"] = request.VendorName;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSasAttachRecords",
+                Version = "2024-07-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSasAttachRecordsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query on the RASP probe onboarding records of a specified application by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasAttachRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasAttachRecordsResponse
+        /// </returns>
+        public async Task<DescribeSasAttachRecordsResponse> DescribeSasAttachRecordsWithOptionsAsync(DescribeSasAttachRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationId))
+            {
+                query["ApplicationId"] = request.ApplicationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AttachRegionId))
+            {
+                query["AttachRegionId"] = request.AttachRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AttachState))
+            {
+                query["AttachState"] = request.AttachState;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AttachSwitch))
+            {
+                query["AttachSwitch"] = request.AttachSwitch;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EcsUuID))
+            {
+                query["EcsUuID"] = request.EcsUuID;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HostIdList))
+            {
+                query["HostIdList"] = request.HostIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstallState))
+            {
+                query["InstallState"] = request.InstallState;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceName))
+            {
+                query["InstanceName"] = request.InstanceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InternetIp))
+            {
+                query["InternetIp"] = request.InternetIp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntranetIp))
+            {
+                query["IntranetIp"] = request.IntranetIp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaeAppId))
+            {
+                query["SaeAppId"] = request.SaeAppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VendorName))
+            {
+                query["VendorName"] = request.VendorName;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSasAttachRecords",
+                Version = "2024-07-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSasAttachRecordsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query on the RASP probe onboarding records of a specified application by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasAttachRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasAttachRecordsResponse
+        /// </returns>
+        public DescribeSasAttachRecordsResponse DescribeSasAttachRecords(DescribeSasAttachRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeSasAttachRecordsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query on the RASP probe onboarding records of a specified application by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasAttachRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasAttachRecordsResponse
+        /// </returns>
+        public async Task<DescribeSasAttachRecordsResponse> DescribeSasAttachRecordsAsync(DescribeSasAttachRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeSasAttachRecordsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasEcsAttachMsgRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasEcsAttachMsgResponse
+        /// </returns>
+        public DescribeSasEcsAttachMsgResponse DescribeSasEcsAttachMsgWithOptions(DescribeSasEcsAttachMsgRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EcsUuID))
+            {
+                query["EcsUuID"] = request.EcsUuID;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSasEcsAttachMsg",
+                Version = "2024-07-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSasEcsAttachMsgResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasEcsAttachMsgRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasEcsAttachMsgResponse
+        /// </returns>
+        public async Task<DescribeSasEcsAttachMsgResponse> DescribeSasEcsAttachMsgWithOptionsAsync(DescribeSasEcsAttachMsgRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EcsUuID))
+            {
+                query["EcsUuID"] = request.EcsUuID;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSasEcsAttachMsg",
+                Version = "2024-07-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSasEcsAttachMsgResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasEcsAttachMsgRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasEcsAttachMsgResponse
+        /// </returns>
+        public DescribeSasEcsAttachMsgResponse DescribeSasEcsAttachMsg(DescribeSasEcsAttachMsgRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeSasEcsAttachMsgWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasEcsAttachMsgRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasEcsAttachMsgResponse
+        /// </returns>
+        public async Task<DescribeSasEcsAttachMsgResponse> DescribeSasEcsAttachMsgAsync(DescribeSasEcsAttachMsgRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeSasEcsAttachMsgWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasInstancesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasInstancesResponse
+        /// </returns>
+        public DescribeSasInstancesResponse DescribeSasInstancesWithOptions(DescribeSasInstancesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccessMethod))
+            {
+                query["AccessMethod"] = request.AccessMethod;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentVersion))
+            {
+                query["AgentVersion"] = request.AgentVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationId))
+            {
+                query["ApplicationId"] = request.ApplicationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CircuitSwitch))
+            {
+                query["CircuitSwitch"] = request.CircuitSwitch;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HostIdList))
+            {
+                query["HostIdList"] = request.HostIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HostName))
+            {
+                query["HostName"] = request.HostName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Hostname))
+            {
+                query["Hostname"] = request.Hostname;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Ip))
+            {
+                query["Ip"] = request.Ip;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RaspType))
+            {
+                query["RaspType"] = request.RaspType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaleValidity))
+            {
+                query["SaleValidity"] = request.SaleValidity;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.State))
+            {
+                query["State"] = request.State;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSasInstances",
+                Version = "2024-07-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSasInstancesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasInstancesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasInstancesResponse
+        /// </returns>
+        public async Task<DescribeSasInstancesResponse> DescribeSasInstancesWithOptionsAsync(DescribeSasInstancesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccessMethod))
+            {
+                query["AccessMethod"] = request.AccessMethod;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentVersion))
+            {
+                query["AgentVersion"] = request.AgentVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationId))
+            {
+                query["ApplicationId"] = request.ApplicationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CircuitSwitch))
+            {
+                query["CircuitSwitch"] = request.CircuitSwitch;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HostIdList))
+            {
+                query["HostIdList"] = request.HostIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HostName))
+            {
+                query["HostName"] = request.HostName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Hostname))
+            {
+                query["Hostname"] = request.Hostname;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Ip))
+            {
+                query["Ip"] = request.Ip;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RaspType))
+            {
+                query["RaspType"] = request.RaspType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaleValidity))
+            {
+                query["SaleValidity"] = request.SaleValidity;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.State))
+            {
+                query["State"] = request.State;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSasInstances",
+                Version = "2024-07-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSasInstancesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasInstancesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasInstancesResponse
+        /// </returns>
+        public DescribeSasInstancesResponse DescribeSasInstances(DescribeSasInstancesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeSasInstancesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSasInstancesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSasInstancesResponse
+        /// </returns>
+        public async Task<DescribeSasInstancesResponse> DescribeSasInstancesAsync(DescribeSasInstancesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeSasInstancesWithOptionsAsync(request, runtime);
         }
 
     }
