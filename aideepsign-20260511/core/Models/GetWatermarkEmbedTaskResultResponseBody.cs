@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class GetWatermarkEmbedTaskResultResponseBody : TeaModel {
         /// <summary>
-        /// <para><b>The business error code.</b> The value OK is returned if the request is successful.</para>
+        /// <para><b>The business error code.</b> OK is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para><b>The HTTP status code.</b> The value 200 is returned if the request is successful.</para>
+        /// <para><b>The HTTP status code.</b> 200 is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The failure reason when the task fails. This parameter is returned only when Status is failed.</para>
+        /// <para>The cause of the task failure. This parameter is returned only when Status is failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>poll timeout: no result within 10m0s</para>
@@ -50,13 +50,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The task status. The processing time is approximately equal to the media duration. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>pending: The task is waiting.</description></item>
-        /// <item><description>running: The task is running.</description></item>
-        /// <item><description>succeeded: The task succeeded.</description></item>
-        /// <item><description>failed: The task failed.</description></item>
-        /// </list>
+        /// <para>The task status. Valid values: pending, running, succeeded, and failed. The processing time is approximately equal to the media duration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>succeeded</para>
@@ -66,7 +60,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -76,7 +70,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The invisible watermark embedding task ID.</para>
+        /// <para>The ID of the invisible watermark embedding task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f47ac10b-58cc-4372-a567-0e02b2c3d479</para>
@@ -86,7 +80,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The pre-signed URL for accessing the watermarked file. This parameter is returned only when Status is succeeded.</para>
+        /// <para>The pre-signed URL of the watermarked file. This parameter is returned only when Status is succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://oss-bucket.example.com/aideepsign/">https://oss-bucket.example.com/aideepsign/</a>...</para>

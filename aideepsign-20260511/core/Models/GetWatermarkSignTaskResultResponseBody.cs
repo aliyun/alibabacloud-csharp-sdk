@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class GetWatermarkSignTaskResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The <b>business error code</b>. <c>OK</c> is returned when the request succeeds.</para>
+        /// <para>The <b>business error code</b>. <c>&quot;OK&quot;</c> is returned when the request succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The error code of the task. This parameter is returned when Status is FAILED.</para>
+        /// <para>The task error code. This parameter is returned when Status is FAILED.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C2PA_CERTIFICATE_SERVICE_UNAVAILABLE</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message of the task. This parameter is returned under the same conditions as ErrorCode.</para>
+        /// <para>The task error message. The return condition is the same as that of ErrorCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>the certificate service is temporarily unavailable</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The destination object key returned when the signing result is written to the user\&quot;s bucket. This parameter is returned only when the task succeeds.</para>
+        /// <para>The destination object key returned when the signing result is written to the user bucket. This parameter is returned only when the task succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ai-deepsign-signed/example_signed.png</para>
@@ -90,11 +90,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string SignedFileUrl { get; set; }
 
         /// <summary>
-        /// <para>The current processing stage. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>WATERMARK: Invisible watermark embedding.</description></item>
-        /// <item><description>SIGNING: C2PA signing.</description></item>
-        /// </list>
+        /// <para>The current processing stage. Valid values: WATERMARK (invisible watermark embedding) and SIGNING (C2PA signing).</para>
         /// 
         /// <b>Example:</b>
         /// <para>SIGNING</para>
@@ -104,13 +100,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Stage { get; set; }
 
         /// <summary>
-        /// <para>The task status. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>PROCESSING: The task is being processed.</description></item>
-        /// <item><description>SUCCEEDED: The task succeeded. This is a final state.</description></item>
-        /// <item><description>FAILED: The task failed. This is a final state.</description></item>
-        /// <item><description>CANCELED: The task is canceled. This is a final state.</description></item>
-        /// </list>
+        /// <para>The task status. Valid values: PROCESSING (processing), SUCCEEDED (succeeded), FAILED (failed), and CANCELED (canceled). SUCCEEDED, FAILED, and CANCELED are final states.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCEEDED</para>
@@ -120,7 +110,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request succeeded.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -130,7 +120,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The ID of the combined task.</para>
+        /// <para>The ID of the merged task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f47ac10b-58cc-4372-a567-0e02b2c3d479</para>

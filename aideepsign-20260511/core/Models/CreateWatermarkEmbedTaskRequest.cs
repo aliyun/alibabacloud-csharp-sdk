@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class CreateWatermarkEmbedTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not provide idempotency.</para>
+        /// <para>The reserved idempotency field, which is currently not supported. Passing this field does not cause an error, but it does not take effect for idempotency.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5A2CFF0E-5718-45B5-9D4D-70B3FF3898</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The file type. Valid values: image, video, and audio. The value must match the actual file type. If the input is an audio file, the output is always in WAV format.</para>
+        /// <para>The file type. Valid values: image, video, and audio. The value must match the actual file type. When the input is an audio file, the output is always in WAV format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string FileType { get; set; }
 
         /// <summary>
-        /// <para>The URL of the file to be processed. Images and videos are supported. Only HTTP and HTTPS protocols are supported. Videos must be shorter than 10 minutes and smaller than 100 MB.</para>
+        /// <para>The URL of the file to be processed. The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1). For more information, see the request description.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/demo.mp4">https://example.com/demo.mp4</a></para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The reserved field. No valid values are available. We recommend that you do not pass this field when you call the operation.</para>
+        /// <para>The reserved field, which currently has no valid values. Do not pass this field when calling the operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Reserved { get; set; }
 
         /// <summary>
-        /// <para>The watermark content. The embedded text can be restored from the output file by calling the extraction operation.</para>
+        /// <para>The content of the watermark. This text can be restored from the embedded output by calling the extraction operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

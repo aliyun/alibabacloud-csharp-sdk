@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class GetImageDefectDetectionTaskResultResponseBody : TeaModel {
         /// <summary>
-        /// <para><b>The image abnormality reason.</b> This field is returned only when <c>Status</c> is <c>succeeded</c>.</para>
+        /// <para><b>The image abnormality reason.</b> This parameter is returned only when <c>Status</c> is <c>succeeded</c>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The main subject of the image is blurry</para>
+        /// <para>Blurry main subject</para>
         /// </summary>
         [NameInMap("AbnormalityReason")]
         [Validation(Required=false)]
         public string AbnormalityReason { get; set; }
 
         /// <summary>
-        /// <para><b>The image abnormality score.</b> The value ranges from 0 to 1. A higher value indicates a more severe image abnormality. This field is returned only when <c>Status</c> is <c>succeeded</c>.</para>
+        /// <para><b>The image abnormality score.</b> Valid values: 0 to 1. A higher value indicates a more severe image abnormality. This parameter is returned only when <c>Status</c> is <c>succeeded</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.9667</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public float? AbnormalityScore { get; set; }
 
         /// <summary>
-        /// <para><b>The business error code.</b> The value &quot;OK&quot; is returned for successful requests.</para>
+        /// <para><b>Business error code.</b> &quot;OK&quot; is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para><b>The HTTP status code.</b> The value 200 is returned for successful requests.</para>
+        /// <para><b>HTTP status code.</b> The value 200 is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The failure reason. This field is returned only when <c>Status</c> is <c>failed</c>.</para>
+        /// <para>The failure reason when the task fails. This parameter is returned only when <c>Status</c> is <c>failed</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>poll timeout: no result within 30m0s</para>
@@ -70,17 +70,17 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The raw downstream detection result (JSON string). The <c>AbnormalityScore</c> and <c>AbnormalityReason</c> fields are parsed from this raw result. The raw result is retained for debugging and passing through newly added upstream fields.</para>
+        /// <para>The original downstream detection result as a JSON string. <c>AbnormalityScore</c> and <c>AbnormalityReason</c> are parsed from this original result. The original result is retained for troubleshooting and to pass through new fields added by the upstream service.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;image_abnormality_score&quot;: 0.75, &quot;image_abnormality_reason&quot;: &quot;The main subject of the image is blurry&quot;}</para>
+        /// <para>{&quot;image_abnormality_score&quot;: 0.75, &quot;image_abnormality_reason&quot;: &quot;Blurry main subject&quot;}</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
         public string Result { get; set; }
 
         /// <summary>
-        /// <para>The risk code. <b>This field is deprecated and has no meaning.</b> Determine whether an abnormality exists based on the AbnormalityScore, AbnormalityReason, and Result fields.</para>
+        /// <para>The risk code. <b>[Deprecated]</b> This field is deprecated and meaningless. To determine whether an abnormality exists, check fields such as AbnormalityScore, AbnormalityReason, and Result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;0&quot;</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

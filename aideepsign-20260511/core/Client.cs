@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, MP4, and audio formats including FLAC, M4A, MP3, and WAV. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
+        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
         /// Before you call this operation, make sure that the <c>AliyunServiceRoleForAIDeepSign</c> service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> are optional parameters. The values specified during creation are applied to each file in the batch.
         /// A successful creation only indicates that the task has been accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the status and statistics. You can use <c>PauseC2paBucketSignTask</c>, <c>ResumeC2paBucketSignTask</c>, and <c>CancelC2paBucketSignTask</c> to control the task.
         /// The signature files are written to <c>ai-deepsign-signed/&lt;TaskId&gt;/&lt;folder of the object relative to SourcePrefix&gt;/&lt;original file name&gt;_signed.&lt;extension&gt;</c> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as <c>ai-deepsign-signed/&lt;TaskId&gt;/c2pa_report.json</c>.
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, MP4, and audio formats including FLAC, M4A, MP3, and WAV. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
+        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
         /// Before you call this operation, make sure that the <c>AliyunServiceRoleForAIDeepSign</c> service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> are optional parameters. The values specified during creation are applied to each file in the batch.
         /// A successful creation only indicates that the task has been accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the status and statistics. You can use <c>PauseC2paBucketSignTask</c>, <c>ResumeC2paBucketSignTask</c>, and <c>CancelC2paBucketSignTask</c> to control the task.
         /// The signature files are written to <c>ai-deepsign-signed/&lt;TaskId&gt;/&lt;folder of the object relative to SourcePrefix&gt;/&lt;original file name&gt;_signed.&lt;extension&gt;</c> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as <c>ai-deepsign-signed/&lt;TaskId&gt;/c2pa_report.json</c>.
@@ -349,7 +349,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, MP4, and audio formats including FLAC, M4A, MP3, and WAV. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
+        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
         /// Before you call this operation, make sure that the <c>AliyunServiceRoleForAIDeepSign</c> service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> are optional parameters. The values specified during creation are applied to each file in the batch.
         /// A successful creation only indicates that the task has been accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the status and statistics. You can use <c>PauseC2paBucketSignTask</c>, <c>ResumeC2paBucketSignTask</c>, and <c>CancelC2paBucketSignTask</c> to control the task.
         /// The signature files are written to <c>ai-deepsign-signed/&lt;TaskId&gt;/&lt;folder of the object relative to SourcePrefix&gt;/&lt;original file name&gt;_signed.&lt;extension&gt;</c> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as <c>ai-deepsign-signed/&lt;TaskId&gt;/c2pa_report.json</c>.
@@ -376,7 +376,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, MP4, and audio formats including FLAC, M4A, MP3, and WAV. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
+        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
         /// Before you call this operation, make sure that the <c>AliyunServiceRoleForAIDeepSign</c> service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> are optional parameters. The values specified during creation are applied to each file in the batch.
         /// A successful creation only indicates that the task has been accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the status and statistics. You can use <c>PauseC2paBucketSignTask</c>, <c>ResumeC2paBucketSignTask</c>, and <c>CancelC2paBucketSignTask</c> to control the task.
         /// The signature files are written to <c>ai-deepsign-signed/&lt;TaskId&gt;/&lt;folder of the object relative to SourcePrefix&gt;/&lt;original file name&gt;_signed.&lt;extension&gt;</c> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as <c>ai-deepsign-signed/&lt;TaskId&gt;/c2pa_report.json</c>.
@@ -403,8 +403,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// You can declare the content source, software name, and custom business data by using the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signed file.
+        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
         /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
         /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
@@ -434,6 +434,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BucketRegionId))
             {
                 query["BucketRegionId"] = request.BucketRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CawgCredentialId))
+            {
+                query["CawgCredentialId"] = request.CawgCredentialId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomAssertions))
             {
@@ -493,8 +497,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// You can declare the content source, software name, and custom business data by using the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signed file.
+        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
         /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
         /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
@@ -524,6 +528,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BucketRegionId))
             {
                 query["BucketRegionId"] = request.BucketRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CawgCredentialId))
+            {
+                query["CawgCredentialId"] = request.CawgCredentialId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomAssertions))
             {
@@ -583,8 +591,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// You can declare the content source, software name, and custom business data by using the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signed file.
+        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
         /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
         /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
@@ -609,8 +617,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// You can declare the content source, software name, and custom business data by using the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signed file.
+        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
         /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
         /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
@@ -638,10 +646,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.</description></item>
-        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. Reference: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>After a successful submission, a task ID is immediately returned. Regardless of whether the task is completed immediately or is still being processed, you must poll the GetImageDefectDetectionTaskResult operation to obtain the final detection result.</description></item>
+        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
+        /// <item><description>After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.</description></item>
         /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.</description></item>
-        /// <item><description>The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
+        /// <item><description>The image size must not exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -696,10 +704,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.</description></item>
-        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. Reference: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>After a successful submission, a task ID is immediately returned. Regardless of whether the task is completed immediately or is still being processed, you must poll the GetImageDefectDetectionTaskResult operation to obtain the final detection result.</description></item>
+        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
+        /// <item><description>After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.</description></item>
         /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.</description></item>
-        /// <item><description>The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
+        /// <item><description>The image size must not exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -754,10 +762,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.</description></item>
-        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. Reference: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>After a successful submission, a task ID is immediately returned. Regardless of whether the task is completed immediately or is still being processed, you must poll the GetImageDefectDetectionTaskResult operation to obtain the final detection result.</description></item>
+        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
+        /// <item><description>After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.</description></item>
         /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.</description></item>
-        /// <item><description>The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
+        /// <item><description>The image size must not exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -784,10 +792,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.</description></item>
-        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. Reference: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>After a successful submission, a task ID is immediately returned. Regardless of whether the task is completed immediately or is still being processed, you must poll the GetImageDefectDetectionTaskResult operation to obtain the final detection result.</description></item>
+        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
+        /// <item><description>After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.</description></item>
         /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.</description></item>
-        /// <item><description>The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
+        /// <item><description>The image size must not exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -814,9 +822,9 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description><b>ImageUrl</b> is required and must be a publicly accessible HTTP or HTTPS URL.</description></item>
-        /// <item><description>Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and then use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>The <b>DetectType</b> parameter is deprecated. This parameter is still accepted (<c>tamper</c> or <c>aigc</c>) but does not affect the actual detection mode. Regardless of the value passed, tampering detection is executed and <c>DetectMode=tamper</c> is returned. Do not pass this parameter when you invoke the operation.</description></item>
-        /// <item><description>The <b>UseTamperSmallModel</b> parameter specifies whether to use a small model. If it is set to <c>true</c>, the small model is used and no large model report is generated. If it is set to <c>false</c> or left empty, the large model is used by default and a comprehensive analysis report from the large model is returned.</description></item>
+        /// <item><description>Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></description></item>
+        /// <item><description>The <b>DetectType</b> parameter is deprecated. This parameter is still accepted (<c>tamper</c> or <c>aigc</c>) but does not affect the actual detection pattern. Tampering detection is executed regardless of the value, and <c>DetectMode=tamper</c> is returned. New invokers should not pass this parameter.</description></item>
+        /// <item><description>The <b>UseTamperSmallModel</b> parameter specifies whether to use a small model. If Settings is <c>true</c>, the small model is used and no large model report is generated. If Settings is <c>false</c> or left empty, the large model is used by default, and a comprehensive analysis report from the large model is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -879,9 +887,9 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description><b>ImageUrl</b> is required and must be a publicly accessible HTTP or HTTPS URL.</description></item>
-        /// <item><description>Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and then use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>The <b>DetectType</b> parameter is deprecated. This parameter is still accepted (<c>tamper</c> or <c>aigc</c>) but does not affect the actual detection mode. Regardless of the value passed, tampering detection is executed and <c>DetectMode=tamper</c> is returned. Do not pass this parameter when you invoke the operation.</description></item>
-        /// <item><description>The <b>UseTamperSmallModel</b> parameter specifies whether to use a small model. If it is set to <c>true</c>, the small model is used and no large model report is generated. If it is set to <c>false</c> or left empty, the large model is used by default and a comprehensive analysis report from the large model is returned.</description></item>
+        /// <item><description>Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></description></item>
+        /// <item><description>The <b>DetectType</b> parameter is deprecated. This parameter is still accepted (<c>tamper</c> or <c>aigc</c>) but does not affect the actual detection pattern. Tampering detection is executed regardless of the value, and <c>DetectMode=tamper</c> is returned. New invokers should not pass this parameter.</description></item>
+        /// <item><description>The <b>UseTamperSmallModel</b> parameter specifies whether to use a small model. If Settings is <c>true</c>, the small model is used and no large model report is generated. If Settings is <c>false</c> or left empty, the large model is used by default, and a comprehensive analysis report from the large model is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -944,9 +952,9 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description><b>ImageUrl</b> is required and must be a publicly accessible HTTP or HTTPS URL.</description></item>
-        /// <item><description>Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and then use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>The <b>DetectType</b> parameter is deprecated. This parameter is still accepted (<c>tamper</c> or <c>aigc</c>) but does not affect the actual detection mode. Regardless of the value passed, tampering detection is executed and <c>DetectMode=tamper</c> is returned. Do not pass this parameter when you invoke the operation.</description></item>
-        /// <item><description>The <b>UseTamperSmallModel</b> parameter specifies whether to use a small model. If it is set to <c>true</c>, the small model is used and no large model report is generated. If it is set to <c>false</c> or left empty, the large model is used by default and a comprehensive analysis report from the large model is returned.</description></item>
+        /// <item><description>Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></description></item>
+        /// <item><description>The <b>DetectType</b> parameter is deprecated. This parameter is still accepted (<c>tamper</c> or <c>aigc</c>) but does not affect the actual detection pattern. Tampering detection is executed regardless of the value, and <c>DetectMode=tamper</c> is returned. New invokers should not pass this parameter.</description></item>
+        /// <item><description>The <b>UseTamperSmallModel</b> parameter specifies whether to use a small model. If Settings is <c>true</c>, the small model is used and no large model report is generated. If Settings is <c>false</c> or left empty, the large model is used by default, and a comprehensive analysis report from the large model is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -973,9 +981,9 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description><b>ImageUrl</b> is required and must be a publicly accessible HTTP or HTTPS URL.</description></item>
-        /// <item><description>Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and then use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>The <b>DetectType</b> parameter is deprecated. This parameter is still accepted (<c>tamper</c> or <c>aigc</c>) but does not affect the actual detection mode. Regardless of the value passed, tampering detection is executed and <c>DetectMode=tamper</c> is returned. Do not pass this parameter when you invoke the operation.</description></item>
-        /// <item><description>The <b>UseTamperSmallModel</b> parameter specifies whether to use a small model. If it is set to <c>true</c>, the small model is used and no large model report is generated. If it is set to <c>false</c> or left empty, the large model is used by default and a comprehensive analysis report from the large model is returned.</description></item>
+        /// <item><description>Images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland and use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></description></item>
+        /// <item><description>The <b>DetectType</b> parameter is deprecated. This parameter is still accepted (<c>tamper</c> or <c>aigc</c>) but does not affect the actual detection pattern. Tampering detection is executed regardless of the value, and <c>DetectMode=tamper</c> is returned. New invokers should not pass this parameter.</description></item>
+        /// <item><description>The <b>UseTamperSmallModel</b> parameter specifies whether to use a small model. If Settings is <c>true</c>, the small model is used and no large model report is generated. If Settings is <c>false</c> or left empty, the large model is used by default, and a comprehensive analysis report from the large model is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1798,18 +1806,45 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an image or video file for invisible watermark embedding and returns a task ID for querying the result.</para>
+        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>FileUrl</b> must be a publicly accessible HTTP or HTTPS URL. Files from outside the Chinese mainland are not supported. Only file URLs accessible over the public network in the Chinese mainland are supported. Upload the file to an Object Storage Service (OSS) bucket in a region in the Chinese mainland and then use the presigned URL of the file as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
-        /// <item><description><b>FileType</b> must match the actual file type and must be the same for both embedding and fetch.</description></item>
-        /// <item><description>The maximum supported file size is <b>512 MB</b>.</description></item>
-        /// <item><description>The node completion time is approximately equal to the duration of the file. For example, embedding a 10-second video takes about 10 seconds.</description></item>
-        /// <item><description>If the commit failed, no node record is created, and a synchronization fault is returned directly.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType</b> must match the actual file type. The file type specified for extraction must also match the one specified for embedding.</description></item>
+        /// <item><description>The maximum supported file size is <b>150 MB</b>.</description></item>
+        /// <item><description>Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.</description></item>
+        /// <item><description>Video duration limit: ≤ 180s.</description></item>
+        /// <item><description>The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.</description></item>
+        /// <item><description>If the submission fails, no task record is created, and a synchronous error is returned directly.
+        /// Supported file formats (input/output)<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Category</th>
+        /// <th>Input</th>
+        /// <th>Output</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>image</td>
+        /// <td>JPEG, JPG, PNG, BMP, WEBP</td>
+        /// <td>Same as the input format</td>
+        /// </tr>
+        /// <tr>
+        /// <td>video</td>
+        /// <td>MP4, MOV, MKV, AVI, TS</td>
+        /// <td>Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input</td>
+        /// </tr>
+        /// <tr>
+        /// <td>audio</td>
+        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR</td>
+        /// <td>Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input</td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -1872,18 +1907,45 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an image or video file for invisible watermark embedding and returns a task ID for querying the result.</para>
+        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>FileUrl</b> must be a publicly accessible HTTP or HTTPS URL. Files from outside the Chinese mainland are not supported. Only file URLs accessible over the public network in the Chinese mainland are supported. Upload the file to an Object Storage Service (OSS) bucket in a region in the Chinese mainland and then use the presigned URL of the file as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
-        /// <item><description><b>FileType</b> must match the actual file type and must be the same for both embedding and fetch.</description></item>
-        /// <item><description>The maximum supported file size is <b>512 MB</b>.</description></item>
-        /// <item><description>The node completion time is approximately equal to the duration of the file. For example, embedding a 10-second video takes about 10 seconds.</description></item>
-        /// <item><description>If the commit failed, no node record is created, and a synchronization fault is returned directly.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType</b> must match the actual file type. The file type specified for extraction must also match the one specified for embedding.</description></item>
+        /// <item><description>The maximum supported file size is <b>150 MB</b>.</description></item>
+        /// <item><description>Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.</description></item>
+        /// <item><description>Video duration limit: ≤ 180s.</description></item>
+        /// <item><description>The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.</description></item>
+        /// <item><description>If the submission fails, no task record is created, and a synchronous error is returned directly.
+        /// Supported file formats (input/output)<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Category</th>
+        /// <th>Input</th>
+        /// <th>Output</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>image</td>
+        /// <td>JPEG, JPG, PNG, BMP, WEBP</td>
+        /// <td>Same as the input format</td>
+        /// </tr>
+        /// <tr>
+        /// <td>video</td>
+        /// <td>MP4, MOV, MKV, AVI, TS</td>
+        /// <td>Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input</td>
+        /// </tr>
+        /// <tr>
+        /// <td>audio</td>
+        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR</td>
+        /// <td>Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input</td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -1946,18 +2008,45 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an image or video file for invisible watermark embedding and returns a task ID for querying the result.</para>
+        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>FileUrl</b> must be a publicly accessible HTTP or HTTPS URL. Files from outside the Chinese mainland are not supported. Only file URLs accessible over the public network in the Chinese mainland are supported. Upload the file to an Object Storage Service (OSS) bucket in a region in the Chinese mainland and then use the presigned URL of the file as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
-        /// <item><description><b>FileType</b> must match the actual file type and must be the same for both embedding and fetch.</description></item>
-        /// <item><description>The maximum supported file size is <b>512 MB</b>.</description></item>
-        /// <item><description>The node completion time is approximately equal to the duration of the file. For example, embedding a 10-second video takes about 10 seconds.</description></item>
-        /// <item><description>If the commit failed, no node record is created, and a synchronization fault is returned directly.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType</b> must match the actual file type. The file type specified for extraction must also match the one specified for embedding.</description></item>
+        /// <item><description>The maximum supported file size is <b>150 MB</b>.</description></item>
+        /// <item><description>Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.</description></item>
+        /// <item><description>Video duration limit: ≤ 180s.</description></item>
+        /// <item><description>The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.</description></item>
+        /// <item><description>If the submission fails, no task record is created, and a synchronous error is returned directly.
+        /// Supported file formats (input/output)<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Category</th>
+        /// <th>Input</th>
+        /// <th>Output</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>image</td>
+        /// <td>JPEG, JPG, PNG, BMP, WEBP</td>
+        /// <td>Same as the input format</td>
+        /// </tr>
+        /// <tr>
+        /// <td>video</td>
+        /// <td>MP4, MOV, MKV, AVI, TS</td>
+        /// <td>Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input</td>
+        /// </tr>
+        /// <tr>
+        /// <td>audio</td>
+        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR</td>
+        /// <td>Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input</td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -1976,18 +2065,45 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an image or video file for invisible watermark embedding and returns a task ID for querying the result.</para>
+        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>FileUrl</b> must be a publicly accessible HTTP or HTTPS URL. Files from outside the Chinese mainland are not supported. Only file URLs accessible over the public network in the Chinese mainland are supported. Upload the file to an Object Storage Service (OSS) bucket in a region in the Chinese mainland and then use the presigned URL of the file as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
-        /// <item><description><b>FileType</b> must match the actual file type and must be the same for both embedding and fetch.</description></item>
-        /// <item><description>The maximum supported file size is <b>512 MB</b>.</description></item>
-        /// <item><description>The node completion time is approximately equal to the duration of the file. For example, embedding a 10-second video takes about 10 seconds.</description></item>
-        /// <item><description>If the commit failed, no node record is created, and a synchronization fault is returned directly.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType</b> must match the actual file type. The file type specified for extraction must also match the one specified for embedding.</description></item>
+        /// <item><description>The maximum supported file size is <b>150 MB</b>.</description></item>
+        /// <item><description>Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.</description></item>
+        /// <item><description>Video duration limit: ≤ 180s.</description></item>
+        /// <item><description>The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.</description></item>
+        /// <item><description>If the submission fails, no task record is created, and a synchronous error is returned directly.
+        /// Supported file formats (input/output)<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Category</th>
+        /// <th>Input</th>
+        /// <th>Output</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>image</td>
+        /// <td>JPEG, JPG, PNG, BMP, WEBP</td>
+        /// <td>Same as the input format</td>
+        /// </tr>
+        /// <tr>
+        /// <td>video</td>
+        /// <td>MP4, MOV, MKV, AVI, TS</td>
+        /// <td>Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input</td>
+        /// </tr>
+        /// <tr>
+        /// <td>audio</td>
+        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR</td>
+        /// <td>Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input</td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -2006,17 +2122,43 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an image or video file to extract an invisible watermark and returns the task ID.</para>
+        /// <para>Submits an invisible watermark extraction task to extract invisible watermarks from image, video, or audio files, and returns a task ID for asynchronous query of the extraction results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>FileUrl</b> must be a publicly accessible HTTP or HTTPS URL. Files on external networks are not supported. Only files accessible over the public network in the Chinese mainland are supported. Upload the file to an OSS bucket in a region in the Chinese mainland and use the presigned URL of the file as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
-        /// <item><description><b>FileType must be consistent with the embedding phase</b>: Ensure that the file type (image, video, or audio) for fetching matches the file type used when the watermark was embedded.</description></item>
-        /// <item><description><b>File size limit</b>: The maximum file size is 512 MB.</description></item>
-        /// <item><description><b>Processing time</b>: The processing time is approximately equal to the actual playback duration of the file. For example, it takes about 10 seconds to complete the watermark fetching procedure for a 10-second video.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
+        /// <item><description><b>FileType must match the embedding type</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
+        /// <item><description><b>Region isolation</b>: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
+        /// <item><description><b>File size limit</b>: The maximum file size is <b>150 MB</b>.</description></item>
+        /// <item><description><b>Processing duration</b>: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+        /// Supported file formats (input)<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Tier</th>
+        /// <th>Input</th>
+        /// <th>Output</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>image</td>
+        /// <td>JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side)</td>
+        /// <td>No media artifacts. Returns Detected and watermark content.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>video</td>
+        /// <td>FFmpeg-decodable containers such as MP4, MOV, MKV, AVI, and TS</td>
+        /// <td>Same as above</td>
+        /// </tr>
+        /// <tr>
+        /// <td>audio</td>
+        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content</td>
+        /// <td>Same as above</td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -2071,17 +2213,43 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an image or video file to extract an invisible watermark and returns the task ID.</para>
+        /// <para>Submits an invisible watermark extraction task to extract invisible watermarks from image, video, or audio files, and returns a task ID for asynchronous query of the extraction results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>FileUrl</b> must be a publicly accessible HTTP or HTTPS URL. Files on external networks are not supported. Only files accessible over the public network in the Chinese mainland are supported. Upload the file to an OSS bucket in a region in the Chinese mainland and use the presigned URL of the file as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
-        /// <item><description><b>FileType must be consistent with the embedding phase</b>: Ensure that the file type (image, video, or audio) for fetching matches the file type used when the watermark was embedded.</description></item>
-        /// <item><description><b>File size limit</b>: The maximum file size is 512 MB.</description></item>
-        /// <item><description><b>Processing time</b>: The processing time is approximately equal to the actual playback duration of the file. For example, it takes about 10 seconds to complete the watermark fetching procedure for a 10-second video.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
+        /// <item><description><b>FileType must match the embedding type</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
+        /// <item><description><b>Region isolation</b>: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
+        /// <item><description><b>File size limit</b>: The maximum file size is <b>150 MB</b>.</description></item>
+        /// <item><description><b>Processing duration</b>: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+        /// Supported file formats (input)<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Tier</th>
+        /// <th>Input</th>
+        /// <th>Output</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>image</td>
+        /// <td>JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side)</td>
+        /// <td>No media artifacts. Returns Detected and watermark content.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>video</td>
+        /// <td>FFmpeg-decodable containers such as MP4, MOV, MKV, AVI, and TS</td>
+        /// <td>Same as above</td>
+        /// </tr>
+        /// <tr>
+        /// <td>audio</td>
+        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content</td>
+        /// <td>Same as above</td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -2136,17 +2304,43 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an image or video file to extract an invisible watermark and returns the task ID.</para>
+        /// <para>Submits an invisible watermark extraction task to extract invisible watermarks from image, video, or audio files, and returns a task ID for asynchronous query of the extraction results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>FileUrl</b> must be a publicly accessible HTTP or HTTPS URL. Files on external networks are not supported. Only files accessible over the public network in the Chinese mainland are supported. Upload the file to an OSS bucket in a region in the Chinese mainland and use the presigned URL of the file as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
-        /// <item><description><b>FileType must be consistent with the embedding phase</b>: Ensure that the file type (image, video, or audio) for fetching matches the file type used when the watermark was embedded.</description></item>
-        /// <item><description><b>File size limit</b>: The maximum file size is 512 MB.</description></item>
-        /// <item><description><b>Processing time</b>: The processing time is approximately equal to the actual playback duration of the file. For example, it takes about 10 seconds to complete the watermark fetching procedure for a 10-second video.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
+        /// <item><description><b>FileType must match the embedding type</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
+        /// <item><description><b>Region isolation</b>: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
+        /// <item><description><b>File size limit</b>: The maximum file size is <b>150 MB</b>.</description></item>
+        /// <item><description><b>Processing duration</b>: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+        /// Supported file formats (input)<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Tier</th>
+        /// <th>Input</th>
+        /// <th>Output</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>image</td>
+        /// <td>JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side)</td>
+        /// <td>No media artifacts. Returns Detected and watermark content.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>video</td>
+        /// <td>FFmpeg-decodable containers such as MP4, MOV, MKV, AVI, and TS</td>
+        /// <td>Same as above</td>
+        /// </tr>
+        /// <tr>
+        /// <td>audio</td>
+        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content</td>
+        /// <td>Same as above</td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -2165,17 +2359,43 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an image or video file to extract an invisible watermark and returns the task ID.</para>
+        /// <para>Submits an invisible watermark extraction task to extract invisible watermarks from image, video, or audio files, and returns a task ID for asynchronous query of the extraction results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>FileUrl</b> must be a publicly accessible HTTP or HTTPS URL. Files on external networks are not supported. Only files accessible over the public network in the Chinese mainland are supported. Upload the file to an OSS bucket in a region in the Chinese mainland and use the presigned URL of the file as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
-        /// <item><description><b>FileType must be consistent with the embedding phase</b>: Ensure that the file type (image, video, or audio) for fetching matches the file type used when the watermark was embedded.</description></item>
-        /// <item><description><b>File size limit</b>: The maximum file size is 512 MB.</description></item>
-        /// <item><description><b>Processing time</b>: The processing time is approximately equal to the actual playback duration of the file. For example, it takes about 10 seconds to complete the watermark fetching procedure for a 10-second video.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
+        /// <item><description><b>FileType must match the embedding type</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
+        /// <item><description><b>Region isolation</b>: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
+        /// <item><description><b>File size limit</b>: The maximum file size is <b>150 MB</b>.</description></item>
+        /// <item><description><b>Processing duration</b>: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+        /// Supported file formats (input)<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Tier</th>
+        /// <th>Input</th>
+        /// <th>Output</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>image</td>
+        /// <td>JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side)</td>
+        /// <td>No media artifacts. Returns Detected and watermark content.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>video</td>
+        /// <td>FFmpeg-decodable containers such as MP4, MOV, MKV, AVI, and TS</td>
+        /// <td>Same as above</td>
+        /// </tr>
+        /// <tr>
+        /// <td>audio</td>
+        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content</td>
+        /// <td>Same as above</td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -2199,7 +2419,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2294,7 +2514,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2389,7 +2609,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2412,7 +2632,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2938,18 +3158,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and result of an image defect detection task, including the abnormality score and reason.</para>
+        /// <para>Queries the status and results of an image defect detection task, including the abnormality score and reason.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation queries the execution status and result of an image defect detection task created by <c>CreateImageDefectDetectionTask</c>. Follow these polling conventions:</para>
+        /// <para>This operation queries the execution status and results of an image defect detection task created by calling <c>CreateImageDefectDetectionTask</c>. Make sure to follow these polling conventions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Set the polling interval to at least 5 seconds</b>: When the task is in the <c>running</c> state, each call to this operation triggers a real downstream query. Excessively frequent polling only increases system load and does not speed up result retrieval.</description></item>
-        /// <item><description><b>Total timeout is 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> with the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new downstream query requests.</description></item>
-        /// <item><description>After the task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored result without triggering additional downstream processing.
-        /// Note: The content in the <c>Result</c> field may be HTML-escaped JSON data. Unescape it before parsing.</description></item>
+        /// <item><description><b>Recommended polling interval of no less than 5 seconds</b>: When a task is in the <c>running</c> state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.</description></item>
+        /// <item><description><b>Total timeout of 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> and attaches the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new query requests to the downstream service.</description></item>
+        /// <item><description>After a task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+        /// Note that the content in the <c>Result</c> field may be HTML-escaped JSON data. You must unescape the data before parsing it.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2996,18 +3216,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and result of an image defect detection task, including the abnormality score and reason.</para>
+        /// <para>Queries the status and results of an image defect detection task, including the abnormality score and reason.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation queries the execution status and result of an image defect detection task created by <c>CreateImageDefectDetectionTask</c>. Follow these polling conventions:</para>
+        /// <para>This operation queries the execution status and results of an image defect detection task created by calling <c>CreateImageDefectDetectionTask</c>. Make sure to follow these polling conventions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Set the polling interval to at least 5 seconds</b>: When the task is in the <c>running</c> state, each call to this operation triggers a real downstream query. Excessively frequent polling only increases system load and does not speed up result retrieval.</description></item>
-        /// <item><description><b>Total timeout is 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> with the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new downstream query requests.</description></item>
-        /// <item><description>After the task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored result without triggering additional downstream processing.
-        /// Note: The content in the <c>Result</c> field may be HTML-escaped JSON data. Unescape it before parsing.</description></item>
+        /// <item><description><b>Recommended polling interval of no less than 5 seconds</b>: When a task is in the <c>running</c> state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.</description></item>
+        /// <item><description><b>Total timeout of 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> and attaches the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new query requests to the downstream service.</description></item>
+        /// <item><description>After a task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+        /// Note that the content in the <c>Result</c> field may be HTML-escaped JSON data. You must unescape the data before parsing it.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3054,18 +3274,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and result of an image defect detection task, including the abnormality score and reason.</para>
+        /// <para>Queries the status and results of an image defect detection task, including the abnormality score and reason.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation queries the execution status and result of an image defect detection task created by <c>CreateImageDefectDetectionTask</c>. Follow these polling conventions:</para>
+        /// <para>This operation queries the execution status and results of an image defect detection task created by calling <c>CreateImageDefectDetectionTask</c>. Make sure to follow these polling conventions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Set the polling interval to at least 5 seconds</b>: When the task is in the <c>running</c> state, each call to this operation triggers a real downstream query. Excessively frequent polling only increases system load and does not speed up result retrieval.</description></item>
-        /// <item><description><b>Total timeout is 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> with the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new downstream query requests.</description></item>
-        /// <item><description>After the task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored result without triggering additional downstream processing.
-        /// Note: The content in the <c>Result</c> field may be HTML-escaped JSON data. Unescape it before parsing.</description></item>
+        /// <item><description><b>Recommended polling interval of no less than 5 seconds</b>: When a task is in the <c>running</c> state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.</description></item>
+        /// <item><description><b>Total timeout of 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> and attaches the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new query requests to the downstream service.</description></item>
+        /// <item><description>After a task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+        /// Note that the content in the <c>Result</c> field may be HTML-escaped JSON data. You must unescape the data before parsing it.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3084,18 +3304,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and result of an image defect detection task, including the abnormality score and reason.</para>
+        /// <para>Queries the status and results of an image defect detection task, including the abnormality score and reason.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation queries the execution status and result of an image defect detection task created by <c>CreateImageDefectDetectionTask</c>. Follow these polling conventions:</para>
+        /// <para>This operation queries the execution status and results of an image defect detection task created by calling <c>CreateImageDefectDetectionTask</c>. Make sure to follow these polling conventions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Set the polling interval to at least 5 seconds</b>: When the task is in the <c>running</c> state, each call to this operation triggers a real downstream query. Excessively frequent polling only increases system load and does not speed up result retrieval.</description></item>
-        /// <item><description><b>Total timeout is 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> with the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new downstream query requests.</description></item>
-        /// <item><description>After the task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored result without triggering additional downstream processing.
-        /// Note: The content in the <c>Result</c> field may be HTML-escaped JSON data. Unescape it before parsing.</description></item>
+        /// <item><description><b>Recommended polling interval of no less than 5 seconds</b>: When a task is in the <c>running</c> state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.</description></item>
+        /// <item><description><b>Total timeout of 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> and attaches the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new query requests to the downstream service.</description></item>
+        /// <item><description>After a task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+        /// Note that the content in the <c>Result</c> field may be HTML-escaped JSON data. You must unescape the data before parsing it.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3123,8 +3343,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <para>Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.</para>
         /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>Use a valid TaskId for the query.</description></item>
-        /// <item><description>If the task is not completed, increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
+        /// <item><description>Make sure that you use a valid TaskId for the query.</description></item>
+        /// <item><description>If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3180,8 +3400,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <para>Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.</para>
         /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>Use a valid TaskId for the query.</description></item>
-        /// <item><description>If the task is not completed, increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
+        /// <item><description>Make sure that you use a valid TaskId for the query.</description></item>
+        /// <item><description>If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3237,8 +3457,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <para>Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.</para>
         /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>Use a valid TaskId for the query.</description></item>
-        /// <item><description>If the task is not completed, increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
+        /// <item><description>Make sure that you use a valid TaskId for the query.</description></item>
+        /// <item><description>If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3266,8 +3486,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <para>Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.</para>
         /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>Use a valid TaskId for the query.</description></item>
-        /// <item><description>If the task is not completed, increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
+        /// <item><description>Make sure that you use a valid TaskId for the query.</description></item>
+        /// <item><description>If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3955,13 +4175,13 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the execution status and result of an invisible watermark embedding task created by <c>CreateWatermarkEmbedTask</c>.</description></item>
-        /// <item><description>Tasks are processed asynchronously on the server side. Call this operation to retrieve the latest status.</description></item>
-        /// <item><description><b>Polling recommendations</b>: Ensure that the polling interval is at least 5 seconds. For video tasks, the expected completion time is approximately equal to the media duration (about 1x speed). Image tasks are completed within 5 minutes.</description></item>
-        /// <item><description><b>Timeout mechanism</b>: The total timeout window for video tasks is 10 minutes, and for image tasks is 5 minutes. Tasks that are not completed within this period are marked as failed, and the corresponding error message is returned.</description></item>
-        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task has reached a desired state, and the result no longer changes.</description></item>
+        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling <c>CreateWatermarkEmbedTask</c>.</description></item>
+        /// <item><description>The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
+        /// <item><description><b>Timeout mechanism</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.</description></item>
+        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task reaches the desired state, and the result does not change afterwards.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4013,13 +4233,13 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the execution status and result of an invisible watermark embedding task created by <c>CreateWatermarkEmbedTask</c>.</description></item>
-        /// <item><description>Tasks are processed asynchronously on the server side. Call this operation to retrieve the latest status.</description></item>
-        /// <item><description><b>Polling recommendations</b>: Ensure that the polling interval is at least 5 seconds. For video tasks, the expected completion time is approximately equal to the media duration (about 1x speed). Image tasks are completed within 5 minutes.</description></item>
-        /// <item><description><b>Timeout mechanism</b>: The total timeout window for video tasks is 10 minutes, and for image tasks is 5 minutes. Tasks that are not completed within this period are marked as failed, and the corresponding error message is returned.</description></item>
-        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task has reached a desired state, and the result no longer changes.</description></item>
+        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling <c>CreateWatermarkEmbedTask</c>.</description></item>
+        /// <item><description>The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
+        /// <item><description><b>Timeout mechanism</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.</description></item>
+        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task reaches the desired state, and the result does not change afterwards.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4071,13 +4291,13 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the execution status and result of an invisible watermark embedding task created by <c>CreateWatermarkEmbedTask</c>.</description></item>
-        /// <item><description>Tasks are processed asynchronously on the server side. Call this operation to retrieve the latest status.</description></item>
-        /// <item><description><b>Polling recommendations</b>: Ensure that the polling interval is at least 5 seconds. For video tasks, the expected completion time is approximately equal to the media duration (about 1x speed). Image tasks are completed within 5 minutes.</description></item>
-        /// <item><description><b>Timeout mechanism</b>: The total timeout window for video tasks is 10 minutes, and for image tasks is 5 minutes. Tasks that are not completed within this period are marked as failed, and the corresponding error message is returned.</description></item>
-        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task has reached a desired state, and the result no longer changes.</description></item>
+        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling <c>CreateWatermarkEmbedTask</c>.</description></item>
+        /// <item><description>The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
+        /// <item><description><b>Timeout mechanism</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.</description></item>
+        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task reaches the desired state, and the result does not change afterwards.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4101,13 +4321,13 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the execution status and result of an invisible watermark embedding task created by <c>CreateWatermarkEmbedTask</c>.</description></item>
-        /// <item><description>Tasks are processed asynchronously on the server side. Call this operation to retrieve the latest status.</description></item>
-        /// <item><description><b>Polling recommendations</b>: Ensure that the polling interval is at least 5 seconds. For video tasks, the expected completion time is approximately equal to the media duration (about 1x speed). Image tasks are completed within 5 minutes.</description></item>
-        /// <item><description><b>Timeout mechanism</b>: The total timeout window for video tasks is 10 minutes, and for image tasks is 5 minutes. Tasks that are not completed within this period are marked as failed, and the corresponding error message is returned.</description></item>
-        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task has reached a desired state, and the result no longer changes.</description></item>
+        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling <c>CreateWatermarkEmbedTask</c>.</description></item>
+        /// <item><description>The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
+        /// <item><description><b>Timeout mechanism</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.</description></item>
+        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task reaches the desired state, and the result does not change afterwards.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4131,11 +4351,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Request notes</h2>
         /// <list type="bullet">
-        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).</description></item>
-        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to <c>failed</c>.</description></item>
-        /// <item><description><b>Final state confirmation</b>: <c>succeeded</c> and <c>failed</c> are final states. The results do not change after a task reaches a final state.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).</description></item>
+        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.</description></item>
+        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The results do not change after a task reaches a final state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4187,11 +4407,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Request notes</h2>
         /// <list type="bullet">
-        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).</description></item>
-        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to <c>failed</c>.</description></item>
-        /// <item><description><b>Final state confirmation</b>: <c>succeeded</c> and <c>failed</c> are final states. The results do not change after a task reaches a final state.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).</description></item>
+        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.</description></item>
+        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The results do not change after a task reaches a final state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4243,11 +4463,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Request notes</h2>
         /// <list type="bullet">
-        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).</description></item>
-        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to <c>failed</c>.</description></item>
-        /// <item><description><b>Final state confirmation</b>: <c>succeeded</c> and <c>failed</c> are final states. The results do not change after a task reaches a final state.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).</description></item>
+        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.</description></item>
+        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The results do not change after a task reaches a final state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4271,11 +4491,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Request notes</h2>
         /// <list type="bullet">
-        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).</description></item>
-        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to <c>failed</c>.</description></item>
-        /// <item><description><b>Final state confirmation</b>: <c>succeeded</c> and <c>failed</c> are final states. The results do not change after a task reaches a final state.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).</description></item>
+        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.</description></item>
+        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The results do not change after a task reaches a final state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4294,12 +4514,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of the combined node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of the merged node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and results of the combined task submitted by CreateWatermarkSignTask, and returns the current processing stage (invisible watermark embedding or C2PA signing) and the URL of the final output.</para>
+        /// <para>Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4345,12 +4565,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of the combined node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of the merged node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and results of the combined task submitted by CreateWatermarkSignTask, and returns the current processing stage (invisible watermark embedding or C2PA signing) and the URL of the final output.</para>
+        /// <para>Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4396,12 +4616,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of the combined node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of the merged node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and results of the combined task submitted by CreateWatermarkSignTask, and returns the current processing stage (invisible watermark embedding or C2PA signing) and the URL of the final output.</para>
+        /// <para>Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4419,12 +4639,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of the combined node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of the merged node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and results of the combined task submitted by CreateWatermarkSignTask, and returns the current processing stage (invisible watermark embedding or C2PA signing) and the URL of the final output.</para>
+        /// <para>Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.</para>
         /// </description>
         /// 
         /// <param name="request">

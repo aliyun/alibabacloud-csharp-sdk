@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the combined task, which is returned by the CreateWatermarkSignTask operation.</para>
+        /// <para>The ID of the merged task returned by the CreateWatermarkSignTask operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

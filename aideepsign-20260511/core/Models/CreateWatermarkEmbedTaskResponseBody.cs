@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The ID of the invisible watermark embedding task. You can use this ID to call GetWatermarkEmbedTaskResult to query the result.</para>
+        /// <para>The ID of the invisible watermark embedding task, which is used to call the GetWatermarkEmbedTaskResult operation to query the result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f47ac10b-58cc-4372-a567-0e02b2c3d479</para>

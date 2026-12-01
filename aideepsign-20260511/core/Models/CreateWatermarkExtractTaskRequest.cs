@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class CreateWatermarkExtractTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not take effect.</para>
+        /// <para>The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not produce an idempotency effect.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5A2CFF0E-5718-45B5-9D4D-70B3FF3898</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The file type. Valid values: <c>image</c>, <c>video</c>, and <c>audio</c>. The value must be the same as the FileType used when the watermark was embedded.</para>
+        /// <para>The file type. Valid values: <c>image</c>, <c>video</c>, and <c>audio</c>. The value must be the same as the <c>FileType</c> used when the watermark was embedded.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string FileType { get; set; }
 
         /// <summary>
-        /// <para>The URL of the file from which the watermark is to be extracted. Images and videos are supported. Only the HTTP and HTTPS protocols are supported.</para>
+        /// <para>The URL of the file from which the watermark is to be extracted. Images, videos, and audio files are supported. Only HTTP and HTTPS protocols are supported. The maximum file size is 150 MB. <b>The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the site you are calling (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1).</b></para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/demo.mp4">https://example.com/demo.mp4</a></para>

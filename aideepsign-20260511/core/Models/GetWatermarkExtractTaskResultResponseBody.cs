@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The average extraction confidence level, which ranges from 0 to 1. This field is returned only when Status is succeeded.</para>
+        /// <para>The average extraction confidence level. Valid values: 0 to 1. This parameter is returned only when Status is succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.99</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public double? AvgAcc { get; set; }
 
         /// <summary>
-        /// <para>The business error code. <c>OK</c> is returned if the request is successful.</para>
+        /// <para>The business error code. OK is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public bool? Detected { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. 200 is returned if the request is successful.</para>
+        /// <para>The HTTP status code. A value of 200 is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The cause of the task failure. This field is returned only when Status is failed.</para>
+        /// <para>The cause of the task failure. This parameter is returned only when Status is failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request has failed due to a temporary failure of the server.</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The extracted watermark content. This field is returned only when <c>Status</c> is <c>succeeded</c> and <c>Detected=true</c>.</para>
+        /// <para>The extracted watermark content. This parameter is returned only when Status is succeeded and Detected is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wm-e2e-85970647</para>

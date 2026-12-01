@@ -1,3 +1,7 @@
+2026-12-01 Version: 2.1.1
+- Update API CreateC2paSignTask: add request parameters CawgCredentialId.
+
+
 2026-11-17 Version: 2.1.0
 - Generated csharp 2026-05-11 for AIDeepSign.
 
