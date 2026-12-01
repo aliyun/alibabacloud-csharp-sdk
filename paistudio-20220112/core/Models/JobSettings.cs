@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
     public class JobSettings : TeaModel {
         /// <summary>
         /// <para>The additional advanced parameter settings.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</para>
         /// </summary>
         [NameInMap("AdvancedSettings")]
         [Validation(Required=false)]
@@ -57,7 +60,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public bool? EnableErrorMonitoringInAIMaster { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable OSS append writing.</para>
+        /// <para>Specifies whether to run OSS append writes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -107,7 +110,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string ErrorMonitoringArgs { get; set; }
 
         /// <summary>
-        /// <para>The retention duration after the job ends, in minutes.</para>
+        /// <para>The retention duration in minutes after the job is completed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -117,7 +120,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public int? JobReservedMinutes { get; set; }
 
         /// <summary>
-        /// <para>The retention policy after the job ends.</para>
+        /// <para>The retention policy after the job is completed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Always</para>
@@ -127,7 +130,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string JobReservedPolicy { get; set; }
 
         /// <summary>
-        /// <para>The oversold resource usage type for the job, which can be not accepted, accepted, or only accepted.</para>
+        /// <para>The oversold resource usage mode for the job, which can be not accepted, acceptable, or only accepted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AcceptQuotaOverSold</para>
@@ -137,7 +140,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string OversoldType { get; set; }
 
         /// <summary>
-        /// <para>The pipeline ID.</para>
+        /// <para>The workflow ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pid-123456</para>
@@ -158,6 +161,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The custom labels.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;example&quot;:&quot;1&quot;}</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]

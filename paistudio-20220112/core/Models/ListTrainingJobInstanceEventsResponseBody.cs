@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class ListTrainingJobInstanceEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>List of events.</para>
+        /// <para>The list of events.</para>
         /// </summary>
         [NameInMap("Events")]
         [Validation(Required=false)]
         public List<string> Events { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Total number of events.</para>
+        /// <para>The total number of events.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

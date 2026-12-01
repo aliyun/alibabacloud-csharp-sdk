@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <summary>
         /// <para>Scaling Min Quota.</para>
         /// <remarks>
-        /// <para>Notice: NodeSpecs specifies the post-scaling specifications and quantity. If the Count in NodeSpecs is less than the current Quota\&quot;s Count, it indicates scale-in. Otherwise, it indicates scale-out.</para>
+        /// <para>Notice: NodeSpecs specifies the post-scaling specifications and quantity. If the Count in NodeSpecs is less than the current Quota&quot;s Count, it indicates scale-in. Otherwise, it indicates scale-out.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("Min")]

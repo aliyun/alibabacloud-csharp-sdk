@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
     public class ResourceLimitDetails : TeaModel {
         /// <summary>
         /// <para>The GC level.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>GC3</para>
         /// </summary>
         [NameInMap("GCLevel")]
         [Validation(Required=false)]
@@ -24,7 +27,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public Dictionary<string, object> ResourceLimit { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to ignore the resource check.</para>
+        /// <para>Specifies whether to ignore resource checks.</para>
         /// </summary>
         [NameInMap("ShouldIgnoreResourceCheck")]
         [Validation(Required=false)]

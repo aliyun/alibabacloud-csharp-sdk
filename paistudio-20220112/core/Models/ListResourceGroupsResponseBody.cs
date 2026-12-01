@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <para>The list of resource groups.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>RG1</para>
+        /// <para>[{&quot;Name&quot;:&quot;RG1&quot;}]</para>
         /// </summary>
         [NameInMap("ResourceGroups")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class ListTrainingJobLogsRequest : TeaModel {
         /// <summary>
-        /// <para>The end UTC time in ISO 8601 format. If empty, the current time is used.</para>
+        /// <para>The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The page size.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start UTC time in ISO 8601 format. If empty, the task start time is used.</para>
+        /// <para>The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the training task. This parameter is deprecated. Use InstanceId instead.</para>
+        /// <para>The instance ID of the training node. <b>[Deprecated]</b> Use InstanceId instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>train129f212o89d-master-0</para>

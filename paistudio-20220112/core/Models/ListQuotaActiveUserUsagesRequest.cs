@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return. Default value: 1.</para>
+        /// <para>The page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>999</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public bool? SelfOnly { get; set; }
 
         /// <summary>
-        /// <para>The name of the field by which to sort the response. Valid values:</para>
+        /// <para>The field by which to sort the returned results. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>QuotaId</description></item>
         /// <item><description>SubmittedCPU</description></item>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string Username { get; set; }
 
         /// <summary>
-        /// <para>The number of workloads.</para>
+        /// <para>The number of tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

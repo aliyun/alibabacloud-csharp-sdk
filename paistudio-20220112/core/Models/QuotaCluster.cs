@@ -27,7 +27,10 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public List<DataSource> DataSources { get; set; }
 
         /// <summary>
-        /// <para>The service access endpoints.</para>
+        /// <para>The service endpoints.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key&quot;:&quot;dlc16u8sndvcmu74-dashboard.cn-wulanchabu.aliyuncs.com&quot;}</para>
         /// </summary>
         [NameInMap("Endpoints")]
         [Validation(Required=false)]

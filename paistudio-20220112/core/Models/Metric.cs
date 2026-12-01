@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class Metric : TeaModel {
         /// <summary>
-        /// <para>The UNIX timestamp.</para>
+        /// <para>The timestamp.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>rg17tmvwiokh****</para>
+        /// <para>1675220407000</para>
         /// </summary>
         [NameInMap("Time")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class ListTrainingJobInstanceMetricsRequest : TeaModel {
         /// <summary>
-        /// <para>The end UTC time in ISO 8601 format. If left empty, the current time is used.</para>
+        /// <para>The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
         /// 
         /// <b>Example:</b>
@@ -33,14 +33,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <summary>
         /// <para>The metric type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>GpuCoreUsage: POD GPU utilization.</description></item>
-        /// <item><description>GpuMemoryUsage: POD GPU memory utilization.</description></item>
-        /// <item><description>CpuCoreUsage: POD CPU utilization.</description></item>
-        /// <item><description>MemoryUsage: POD memory utilization.</description></item>
-        /// <item><description>NetworkInputRate: POD network write rate (TCP/IP) (MB/s).</description></item>
-        /// <item><description>NetworkOutputRate: POD network read rate (TCP/IP) (MB/s).</description></item>
-        /// <item><description>DiskReadRate: POD disk read rate (MB/s).</description></item>
-        /// <item><description>DiskWriteRate: POD disk write rate (MB/s).</description></item>
+        /// <item><description>GpuCoreUsage: the GPU utilization of the pod.</description></item>
+        /// <item><description>GpuMemoryUsage: the GPU memory utilization of the pod.</description></item>
+        /// <item><description>CpuCoreUsage: the CPU utilization of the pod.</description></item>
+        /// <item><description>MemoryUsage: the memory utilization of the pod.</description></item>
+        /// <item><description>NetworkInputRate: the network inbound rate (TCP/IP) of the pod (MB/s).</description></item>
+        /// <item><description>NetworkOutputRate: the network outbound rate (TCP/IP) of the pod (MB/s).</description></item>
+        /// <item><description>DiskReadRate: the disk read rate of the pod (MB/s).</description></item>
+        /// <item><description>DiskWriteRate: the disk write rate of the pod (MB/s).</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string MetricType { get; set; }
 
         /// <summary>
-        /// <para>The start UTC time in ISO 8601 format. If left empty, the job start time is used.</para>
+        /// <para>The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
         /// 
         /// <b>Example:</b>

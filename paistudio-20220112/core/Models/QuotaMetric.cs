@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <para>The performance metrics.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>23000</para>
+        /// <para>[{&quot;Value&quot;:&quot;23000&quot;}]</para>
         /// </summary>
         [NameInMap("Metrics")]
         [Validation(Required=false)]

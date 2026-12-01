@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class ListNodePodsRequest : TeaModel {
         /// <summary>
-        /// <para>The GPU index number.</para>
+        /// <para>The GPU indexes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GPUIndexes { get; set; }
 
         /// <summary>
-        /// <para>The resource type used by the pod.</para>
+        /// <para>The type of resources used by the pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ForceQuotaOversold</para>

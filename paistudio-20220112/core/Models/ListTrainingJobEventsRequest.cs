@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class ListTrainingJobEventsRequest : TeaModel {
         /// <summary>
-        /// <para>End UTC time (ISO8601 format). If empty, it is the current time.</para>
+        /// <para>The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>Page number (default is 1).</para>
+        /// <para>The page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>Page size (default is 100).</para>
+        /// <para>The page size. Default value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Start UTC time (ISO8601 format). If empty, it is the task start time.</para>
+        /// <para>The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the training job is used.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
         /// 
         /// <b>Example:</b>

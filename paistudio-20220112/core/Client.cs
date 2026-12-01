@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "PaiStudio";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -594,7 +597,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a resource quota by calling the CreateQuota operation.</para>
+        /// <para>Creates a resource quota.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -680,7 +683,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a resource quota by calling the CreateQuota operation.</para>
+        /// <para>Creates a resource quota.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -766,7 +769,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a resource quota by calling the CreateQuota operation.</para>
+        /// <para>Creates a resource quota.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -785,7 +788,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a resource quota by calling the CreateQuota operation.</para>
+        /// <para>Creates a resource quota.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1948,7 +1951,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a training task.</para>
+        /// <para>Deletes a training job.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -1984,7 +1987,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a training task.</para>
+        /// <para>Deletes a training job.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2020,7 +2023,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a training task.</para>
+        /// <para>Deletes a training job.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2035,7 +2038,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a training task.</para>
+        /// <para>Deletes a training job.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3836,7 +3839,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the runtime fault error message of a training node.</para>
+        /// <para>Retrieves the error message for a runtime fault of a training node.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3872,7 +3875,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the runtime fault error message of a training node.</para>
+        /// <para>Retrieves the error message for a runtime fault of a training node.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3908,7 +3911,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the runtime fault error message of a training node.</para>
+        /// <para>Retrieves the error message for a runtime fault of a training node.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3923,7 +3926,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the runtime fault error message of a training node.</para>
+        /// <para>Retrieves the error message for a runtime fault of a training node.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3938,7 +3941,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the latest metrics for a training task.</para>
+        /// <para>Retrieves the latest metrics of a training job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3984,7 +3987,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the latest metrics for a training task.</para>
+        /// <para>Retrieves the latest metrics of a training job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4030,7 +4033,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the latest metrics for a training task.</para>
+        /// <para>Retrieves the latest metrics of a training job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4049,7 +4052,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the latest metrics for a training task.</para>
+        /// <para>Retrieves the latest metrics of a training job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4578,16 +4581,16 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves detailed information about all pods on a specified node.</para>
+        /// <para>Queries the details of all pods on a specified node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This feature is currently available only on the Lingjun AI Computing Service platform and is accessible to customers through a whitelist.</description></item>
-        /// <item><description>NodeName and ResourceGroupId are required parameters that represent the node name and the ID of the resource group to which the node belongs.</description></item>
-        /// <item><description>Optional parameters include OversoldTypes and GPUIndexes, which are used to further filter or specify conditions.</description></item>
+        /// <item><description>This feature is currently available only on the Lingjun platform and is open to customers through a whitelist.</description></item>
+        /// <item><description><c>NodeName</c> and <c>ResourceGroupId</c> are required parameters, which specify the node name and the ID of the resource group to which the node belongs, respectively.</description></item>
+        /// <item><description>Optional parameters include <c>OversoldTypes</c> and <c>GPUIndexes</c>, which are used to further filter or specify conditions.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4642,16 +4645,16 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves detailed information about all pods on a specified node.</para>
+        /// <para>Queries the details of all pods on a specified node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This feature is currently available only on the Lingjun AI Computing Service platform and is accessible to customers through a whitelist.</description></item>
-        /// <item><description>NodeName and ResourceGroupId are required parameters that represent the node name and the ID of the resource group to which the node belongs.</description></item>
-        /// <item><description>Optional parameters include OversoldTypes and GPUIndexes, which are used to further filter or specify conditions.</description></item>
+        /// <item><description>This feature is currently available only on the Lingjun platform and is open to customers through a whitelist.</description></item>
+        /// <item><description><c>NodeName</c> and <c>ResourceGroupId</c> are required parameters, which specify the node name and the ID of the resource group to which the node belongs, respectively.</description></item>
+        /// <item><description>Optional parameters include <c>OversoldTypes</c> and <c>GPUIndexes</c>, which are used to further filter or specify conditions.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4706,16 +4709,16 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves detailed information about all pods on a specified node.</para>
+        /// <para>Queries the details of all pods on a specified node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This feature is currently available only on the Lingjun AI Computing Service platform and is accessible to customers through a whitelist.</description></item>
-        /// <item><description>NodeName and ResourceGroupId are required parameters that represent the node name and the ID of the resource group to which the node belongs.</description></item>
-        /// <item><description>Optional parameters include OversoldTypes and GPUIndexes, which are used to further filter or specify conditions.</description></item>
+        /// <item><description>This feature is currently available only on the Lingjun platform and is open to customers through a whitelist.</description></item>
+        /// <item><description><c>NodeName</c> and <c>ResourceGroupId</c> are required parameters, which specify the node name and the ID of the resource group to which the node belongs, respectively.</description></item>
+        /// <item><description>Optional parameters include <c>OversoldTypes</c> and <c>GPUIndexes</c>, which are used to further filter or specify conditions.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4735,16 +4738,16 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves detailed information about all pods on a specified node.</para>
+        /// <para>Queries the details of all pods on a specified node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This feature is currently available only on the Lingjun AI Computing Service platform and is accessible to customers through a whitelist.</description></item>
-        /// <item><description>NodeName and ResourceGroupId are required parameters that represent the node name and the ID of the resource group to which the node belongs.</description></item>
-        /// <item><description>Optional parameters include OversoldTypes and GPUIndexes, which are used to further filter or specify conditions.</description></item>
+        /// <item><description>This feature is currently available only on the Lingjun platform and is open to customers through a whitelist.</description></item>
+        /// <item><description><c>NodeName</c> and <c>ResourceGroupId</c> are required parameters, which specify the node name and the ID of the resource group to which the node belongs, respectively.</description></item>
+        /// <item><description>Optional parameters include <c>OversoldTypes</c> and <c>GPUIndexes</c>, which are used to further filter or specify conditions.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4764,17 +4767,17 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the available node types.</para>
+        /// <para>Retrieves a list of node specifications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Lists the node types that match the specified filter criteria.</description></item>
-        /// <item><description>You must specify either the <c>ResourceGroupIds</c> or <c>QuotaId</c> parameter. The specified resource group IDs or quota ID must belong to the requesting user.</description></item>
-        /// <item><description>You can filter the results by using parameters such as accelerator type and GPU type.</description></item>
-        /// <item><description>The response includes details and statistics for each node type, indicating the availability of your resources.</description></item>
+        /// <item><description>This API retrieves a list of resource node specifications that meet specific conditional filters.</description></item>
+        /// <item><description>You must specify either the <c>ResourceGroupIds</c> or <c>QuotaId</c> parameter. Make sure that the passed resource group ID or quota ID matches the requesting user.</description></item>
+        /// <item><description>You can filter the results by using various parameters, such as the accelerator type and GPU type, to meet the requirements of different scenarios.</description></item>
+        /// <item><description>The response includes the details and statistics information of resource node specifications to help you better understand the currently active resources.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4837,17 +4840,17 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the available node types.</para>
+        /// <para>Retrieves a list of node specifications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Lists the node types that match the specified filter criteria.</description></item>
-        /// <item><description>You must specify either the <c>ResourceGroupIds</c> or <c>QuotaId</c> parameter. The specified resource group IDs or quota ID must belong to the requesting user.</description></item>
-        /// <item><description>You can filter the results by using parameters such as accelerator type and GPU type.</description></item>
-        /// <item><description>The response includes details and statistics for each node type, indicating the availability of your resources.</description></item>
+        /// <item><description>This API retrieves a list of resource node specifications that meet specific conditional filters.</description></item>
+        /// <item><description>You must specify either the <c>ResourceGroupIds</c> or <c>QuotaId</c> parameter. Make sure that the passed resource group ID or quota ID matches the requesting user.</description></item>
+        /// <item><description>You can filter the results by using various parameters, such as the accelerator type and GPU type, to meet the requirements of different scenarios.</description></item>
+        /// <item><description>The response includes the details and statistics information of resource node specifications to help you better understand the currently active resources.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4910,17 +4913,17 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the available node types.</para>
+        /// <para>Retrieves a list of node specifications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Lists the node types that match the specified filter criteria.</description></item>
-        /// <item><description>You must specify either the <c>ResourceGroupIds</c> or <c>QuotaId</c> parameter. The specified resource group IDs or quota ID must belong to the requesting user.</description></item>
-        /// <item><description>You can filter the results by using parameters such as accelerator type and GPU type.</description></item>
-        /// <item><description>The response includes details and statistics for each node type, indicating the availability of your resources.</description></item>
+        /// <item><description>This API retrieves a list of resource node specifications that meet specific conditional filters.</description></item>
+        /// <item><description>You must specify either the <c>ResourceGroupIds</c> or <c>QuotaId</c> parameter. Make sure that the passed resource group ID or quota ID matches the requesting user.</description></item>
+        /// <item><description>You can filter the results by using various parameters, such as the accelerator type and GPU type, to meet the requirements of different scenarios.</description></item>
+        /// <item><description>The response includes the details and statistics information of resource node specifications to help you better understand the currently active resources.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4940,17 +4943,17 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the available node types.</para>
+        /// <para>Retrieves a list of node specifications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Lists the node types that match the specified filter criteria.</description></item>
-        /// <item><description>You must specify either the <c>ResourceGroupIds</c> or <c>QuotaId</c> parameter. The specified resource group IDs or quota ID must belong to the requesting user.</description></item>
-        /// <item><description>You can filter the results by using parameters such as accelerator type and GPU type.</description></item>
-        /// <item><description>The response includes details and statistics for each node type, indicating the availability of your resources.</description></item>
+        /// <item><description>This API retrieves a list of resource node specifications that meet specific conditional filters.</description></item>
+        /// <item><description>You must specify either the <c>ResourceGroupIds</c> or <c>QuotaId</c> parameter. Make sure that the passed resource group ID or quota ID matches the requesting user.</description></item>
+        /// <item><description>You can filter the results by using various parameters, such as the accelerator type and GPU type, to meet the requirements of different scenarios.</description></item>
+        /// <item><description>The response includes the details and statistics information of resource node specifications to help you better understand the currently active resources.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4975,7 +4978,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
+        /// <para>You can use ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5156,7 +5159,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
+        /// <para>You can use ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5337,7 +5340,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
+        /// <para>You can use ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5361,7 +5364,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
+        /// <para>You can use ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5380,12 +5383,12 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of users in the current resource quota and the resources that they use.</para>
+        /// <para>Retrieves the list of users for the current resource quota and their resource usage.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the resource usage of users for the specified QuotaId.</para>
+        /// <para>Retrieves the resource usage of users for a specified quota ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5463,12 +5466,12 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of users in the current resource quota and the resources that they use.</para>
+        /// <para>Retrieves the list of users for the current resource quota and their resource usage.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the resource usage of users for the specified QuotaId.</para>
+        /// <para>Retrieves the resource usage of users for a specified quota ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5546,12 +5549,12 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of users in the current resource quota and the resources that they use.</para>
+        /// <para>Retrieves the list of users for the current resource quota and their resource usage.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the resource usage of users for the specified QuotaId.</para>
+        /// <para>Retrieves the resource usage of users for a specified quota ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5570,12 +5573,12 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of users in the current resource quota and the resources that they use.</para>
+        /// <para>Retrieves the list of users for the current resource quota and their resource usage.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the resource usage of users for the specified QuotaId.</para>
+        /// <para>Retrieves the resource usage of users for a specified quota ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5908,7 +5911,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of resource quotas.</para>
+        /// <para>Queries a list of resource quotas.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6022,7 +6025,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of resource quotas.</para>
+        /// <para>Queries a list of resource quotas.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6136,7 +6139,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of resource quotas.</para>
+        /// <para>Queries a list of resource quotas.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6155,7 +6158,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of resource quotas.</para>
+        /// <para>Queries a list of resource quotas.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6872,7 +6875,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve events for a specific training task to gain detailed insight into the training process.</para>
+        /// <para>Retrieves the events of a specified training job to provide detailed information about the training process.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6930,7 +6933,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve events for a specific training task to gain detailed insight into the training process.</para>
+        /// <para>Retrieves the events of a specified training job to provide detailed information about the training process.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6988,7 +6991,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve events for a specific training task to gain detailed insight into the training process.</para>
+        /// <para>Retrieves the events of a specified training job to provide detailed information about the training process.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7007,7 +7010,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve events for a specific training task to gain detailed insight into the training process.</para>
+        /// <para>Retrieves the events of a specified training job to provide detailed information about the training process.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7026,7 +7029,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve events for a training job instance.</para>
+        /// <para>Retrieves the events of a training job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7084,7 +7087,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve events for a training job instance.</para>
+        /// <para>Retrieves the events of a training job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7142,7 +7145,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve events for a training job instance.</para>
+        /// <para>Retrieves the events of a training job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7161,7 +7164,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve events for a training job instance.</para>
+        /// <para>Retrieves the events of a training job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7342,7 +7345,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the logs for a training task.</para>
+        /// <para>Retrieves the logs of a training job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7408,7 +7411,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the logs for a training task.</para>
+        /// <para>Retrieves the logs of a training job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7474,7 +7477,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the logs for a training task.</para>
+        /// <para>Retrieves the logs of a training job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7493,7 +7496,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the logs for a training task.</para>
+        /// <para>Retrieves the logs of a training job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7682,7 +7685,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about the output models of a training job.</para>
+        /// <para>Retrieves the model information generated by a training job.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -7718,7 +7721,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about the output models of a training job.</para>
+        /// <para>Retrieves the model information generated by a training job.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -7754,7 +7757,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about the output models of a training job.</para>
+        /// <para>Retrieves the model information generated by a training job.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -7769,7 +7772,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about the output models of a training job.</para>
+        /// <para>Retrieves the model information generated by a training job.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -7784,7 +7787,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of training jobs.</para>
+        /// <para>Lists training jobs.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7888,7 +7891,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of training jobs.</para>
+        /// <para>Lists training jobs.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7992,7 +7995,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of training jobs.</para>
+        /// <para>Lists training jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8011,7 +8014,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of training jobs.</para>
+        /// <para>Lists training jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">

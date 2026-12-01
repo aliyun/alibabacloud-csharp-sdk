@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class CreateQuotaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The resource quota ID.</para>
+        /// <para>The ID of the resource quota.</para>
         /// 
         /// <b>Example:</b>
         /// <para>quotad2kd8ljpsno</para>

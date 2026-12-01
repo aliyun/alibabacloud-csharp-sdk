@@ -10,14 +10,17 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class WorkloadInfo : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the task is scheduled.</para>
+        /// <para>The scheduling status of the task.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("IsScheduled")]
         [Validation(Required=false)]
         public string IsScheduled { get; set; }
 
         /// <summary>
-        /// <para>The task priority.</para>
+        /// <para>The priority of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -27,14 +30,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The information about the queue where the task resides.</para>
+        /// <para>The information about the queue to which the task belongs.</para>
         /// </summary>
         [NameInMap("QueueMetas")]
         [Validation(Required=false)]
         public List<QueueMeta> QueueMetas { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account that created the task.</para>
+        /// <para>The Alibaba Cloud account ID of the task creator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456789</para>
@@ -44,7 +47,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string TenantId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the RAM user that created the task.</para>
+        /// <para>The RAM user ID of the task creator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456789</para>
@@ -64,7 +67,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string UserName { get; set; }
 
         /// <summary>
-        /// <para>The time when the task was created.</para>
+        /// <para>The creation time of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-06-22T00:00:00Z</para>
@@ -74,7 +77,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string WorkloadCreatedTime { get; set; }
 
         /// <summary>
-        /// <para>The task ID.</para>
+        /// <para>The ID of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlcxxxx</para>
@@ -84,7 +87,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string WorkloadId { get; set; }
 
         /// <summary>
-        /// <para>The task name.</para>
+        /// <para>The name of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-job</para>
@@ -94,7 +97,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string WorkloadName { get; set; }
 
         /// <summary>
-        /// <para>The task status.</para>
+        /// <para>The status of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Running</para>
@@ -104,7 +107,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string WorkloadStatus { get; set; }
 
         /// <summary>
-        /// <para>The task type.</para>
+        /// <para>The type of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlc</para>
@@ -114,7 +117,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string WorkloadType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workspace where the task resides.</para>
+        /// <para>The ID of the workspace to which the task belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345</para>
@@ -124,7 +127,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string WorkspaceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the workspace where the task resides.</para>
+        /// <para>The name of the workspace to which the task belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>myshellprod</para>

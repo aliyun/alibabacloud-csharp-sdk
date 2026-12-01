@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string ControlPlaneClusterId { get; set; }
 
         /// <summary>
-        /// <para>The default driver version of the resource quota.</para>
+        /// <para>The default driver version for the resource quota.</para>
         /// 
         /// <b>Example:</b>
         /// <para>470.199.02</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public bool? EnableGPUShare { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether sub-quota resources can be preempted.</para>
+        /// <para>Specifies whether subquota resources can be preempted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -61,14 +61,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public bool? EnablePreemptSubquotaWorkloads { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether guaranteed resource preemption for the current quota is enabled.</para>
+        /// <para>Specifies whether guaranteed resource preemption within the quota is enabled.</para>
         /// </summary>
         [NameInMap("EnableSelfQuotaPreemption")]
         [Validation(Required=false)]
         public bool? EnableSelfQuotaPreemption { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether sub-quota resources can be preempted.</para>
+        /// <para>Specifies whether subquota resources can be preempted.</para>
         /// </summary>
         [NameInMap("EnableSubQuotaPreemption")]
         [Validation(Required=false)]
@@ -110,14 +110,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public SandboxCacheConfig SandboxCacheConfig { get; set; }
 
         /// <summary>
-        /// <para>The self-quota preemption configuration.</para>
+        /// <para>The preemption configuration for the current quota.</para>
         /// </summary>
         [NameInMap("SelfQuotaPreemptionConfig")]
         [Validation(Required=false)]
         public SelfQuotaPreemptionConfig SelfQuotaPreemptionConfig { get; set; }
 
         /// <summary>
-        /// <para>The sub-quota task preemption configuration.</para>
+        /// <para>The subquota workload preemption configuration.</para>
         /// </summary>
         [NameInMap("SubQuotaPreemptionConfig")]
         [Validation(Required=false)]
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public bool? SupportRDMA { get; set; }
 
         /// <summary>
-        /// <para>The scenarios of the resource quota.</para>
+        /// <para>The scenarios for the resource quota.</para>
         /// </summary>
         [NameInMap("UseCase")]
         [Validation(Required=false)]

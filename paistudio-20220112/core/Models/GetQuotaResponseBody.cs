@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GPUType { get; set; }
 
         /// <summary>
-        /// <para>The time when the quota was created, in ISO 8601 format and UTC time zone.</para>
+        /// <para>The time when the quota was created, in ISO 8601 format and UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-06-22T00:00:00Z</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtCreatedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the quota was last modified, in ISO 8601 format and UTC time zone.</para>
+        /// <para>The time when the quota was last modified, in ISO 8601 format and UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-06-22T00:00:00Z</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string QueueStrategy { get; set; }
 
         /// <summary>
-        /// <para>The specifications and status of the cluster composed of resources in the quota.</para>
+        /// <para>The specifications and status of the cluster composed of resources within the quota.</para>
         /// </summary>
         [NameInMap("QuotaCluster")]
         [Validation(Required=false)]
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The resource group information corresponding to the resource quota.</para>
+        /// <para>The resource groups associated with the resource quota.</para>
         /// </summary>
         [NameInMap("ResourceGroupIds")]
         [Validation(Required=false)]
@@ -227,14 +227,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The list of sub-quotas of the quota.</para>
+        /// <para>The list of sub-quotas under the quota.</para>
         /// </summary>
         [NameInMap("SubQuotas")]
         [Validation(Required=false)]
         public List<QuotaIdName> SubQuotas { get; set; }
 
         /// <summary>
-        /// <para>The version information. This parameter takes effect when the resource type is ECS.</para>
+        /// <para>The version information. This takes effect when the resource type is ECS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.0</para>

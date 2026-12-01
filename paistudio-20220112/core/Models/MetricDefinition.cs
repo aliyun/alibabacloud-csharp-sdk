@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>.<em>train:loss=([-+]?[0-9]</em>\\.?[0-9]+(?:[eE][-+]?[0-9]+)?).*</para>
+        /// <para>.<em>train:loss=([-+]?[0-9]</em>\.?[0-9]+(?:[eE][-+]?[0-9]+)?).*</para>
         /// </summary>
         [NameInMap("Regex")]
         [Validation(Required=false)]

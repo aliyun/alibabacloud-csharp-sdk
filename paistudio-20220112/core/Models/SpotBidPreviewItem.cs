@@ -95,6 +95,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The phase.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Pending</para>
         /// </summary>
         [NameInMap("phase")]
         [Validation(Required=false)]

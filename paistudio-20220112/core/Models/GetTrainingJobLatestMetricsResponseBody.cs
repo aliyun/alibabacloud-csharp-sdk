@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public List<GetTrainingJobLatestMetricsResponseBodyMetrics> Metrics { get; set; }
         public class GetTrainingJobLatestMetricsResponseBodyMetrics : TeaModel {
             /// <summary>
-            /// <para>The name of the metric.</para>
+            /// <para>The names of the metrics.</para>
             /// 
             /// <b>Example:</b>
             /// <para>loss</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string Timestamp { get; set; }
 
             /// <summary>
-            /// <para>The value of the metric.</para>
+            /// <para>The metric value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.97</para>

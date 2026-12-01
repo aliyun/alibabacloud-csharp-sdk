@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <para>The default routing. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.</description></item>
-        /// <item><description>eth1: uses the user\&quot;s elastic network interfaces (ENIs) to access external networks through the private gateway.</description></item>
+        /// <item><description>eth1: uses the user&quot;s elastic network interfaces (ENIs) to access external networks through the private gateway.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

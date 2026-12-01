@@ -31,6 +31,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The message content.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Task completed successfully.</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

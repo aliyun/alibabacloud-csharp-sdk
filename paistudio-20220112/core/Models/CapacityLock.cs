@@ -121,6 +121,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The ID of the private pool.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>pp-c6-6</para>
         /// </summary>
         [NameInMap("privatePoolId")]
         [Validation(Required=false)]

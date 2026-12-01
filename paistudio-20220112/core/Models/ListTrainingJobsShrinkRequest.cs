@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string AlgorithmName { get; set; }
 
         /// <summary>
-        /// <para>The algorithm provider.</para>
+        /// <para>The provider of the algorithm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pai</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string AlgorithmProvider { get; set; }
 
         /// <summary>
-        /// <para>The end time of the creation time range used to query jobs. Default value: the current time. The time is in ISO 8601 format and the UTC time zone.</para>
+        /// <para>The end time of the time range for querying job creation times. The default value is the current time. The time is in ISO 8601 format and in the UTC time zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-12-27T02:10:00Z</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the algorithm is temporary.</para>
+        /// <para>Specifies whether the algorithm is a temporary algorithm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>DESC</para>
+        /// <para>desc</para>
         /// </summary>
         [NameInMap("Order")]
         [Validation(Required=false)]
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The start time of the creation time range used to query jobs. Default value: 7 days ago. The time is in ISO 8601 format and the UTC time zone.</para>
+        /// <para>The start time of the time range for querying job creation times. The default value is 7 days ago. The time is in ISO 8601 format and in the UTC time zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-06-22T01:00:00Z</para>

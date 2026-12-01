@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[{\&quot;MinTotalCount\&quot;:1,\&quot;MaxTotalCount\&quot;:4,\&quot;RolePolicies\&quot;:{\&quot;chief\&quot;:{\&quot;Count\&quot;:1},\&quot;ps\&quot;:{\&quot;Count\&quot;:1},\&quot;worker\&quot;:{\&quot;Percentage\&quot;:100}}},{\&quot;MinTotalCount\&quot;:5,\&quot;MaxTotalCount\&quot;:10,\&quot;RolePolicies\&quot;:{\&quot;chief\&quot;:{\&quot;Count\&quot;:1},\&quot;ps\&quot;:{\&quot;Percentage\&quot;:20},\&quot;worker\&quot;:{\&quot;Percentage\&quot;:80}}},{\&quot;MinTotalCount\&quot;:11,\&quot;RolePolicies\&quot;:{\&quot;chief\&quot;:{\&quot;Count\&quot;:1},\&quot;ps\&quot;:{\&quot;Percentage\&quot;:40},\&quot;worker\&quot;:{\&quot;Percentage\&quot;:60}}}]</para>
+                /// <para>[{&quot;MinTotalCount&quot;:1,&quot;MaxTotalCount&quot;:4,&quot;RolePolicies&quot;:{&quot;chief&quot;:{&quot;Count&quot;:1},&quot;ps&quot;:{&quot;Count&quot;:1},&quot;worker&quot;:{&quot;Percentage&quot;:100}}},{&quot;MinTotalCount&quot;:5,&quot;MaxTotalCount&quot;:10,&quot;RolePolicies&quot;:{&quot;chief&quot;:{&quot;Count&quot;:1},&quot;ps&quot;:{&quot;Percentage&quot;:20},&quot;worker&quot;:{&quot;Percentage&quot;:80}}},{&quot;MinTotalCount&quot;:11,&quot;RolePolicies&quot;:{&quot;chief&quot;:{&quot;Count&quot;:1},&quot;ps&quot;:{&quot;Percentage&quot;:40},&quot;worker&quot;:{&quot;Percentage&quot;:60}}}]</para>
                 /// </summary>
                 [NameInMap("Value")]
                 [Validation(Required=false)]

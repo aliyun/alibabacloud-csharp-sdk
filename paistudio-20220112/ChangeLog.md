@@ -1,3 +1,7 @@
+2026-12-01 Version: 2.5.5
+- Update API ListNodeTypes: add response parameters Body.HyperNodeTypes.
+
+
 2026-10-28 Version: 2.5.4
 - Update API UpdateQuota: add request parameters body.ClusterSpec.
 - Update API UpdateQuota: add request parameters body.EnableGracefulUpgrade.

@@ -30,10 +30,24 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The card status.</para>
+        /// <para>The number of pods on the node.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>0：异常；1：正常</para>
+        /// <para>1</para>
+        /// </summary>
+        [NameInMap("PodNum")]
+        [Validation(Required=false)]
+        public int? PodNum { get; set; }
+
+        /// <summary>
+        /// <para>The GPU status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0: Abnormal.</description></item>
+        /// <item><description>1: Normal.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("Status")]
         [Validation(Required=false)]

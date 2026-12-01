@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class ListTrainingJobInstanceMetricsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of all monitoring metrics that match the filter conditions.</para>
+        /// <para>The list of all monitoring metrics that meet the filter conditions.</para>
         /// </summary>
         [NameInMap("InstanceMetrics")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public List<ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics> Metrics { get; set; }
             public class ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics : TeaModel {
                 /// <summary>
-                /// <para>The UTC time in ISO 8601 format.</para>
+                /// <para>The time in UTC. The time is in the ISO 8601 format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-11-08T16:00:00Z</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             }
 
             /// <summary>
-            /// <para>The node name.</para>
+            /// <para>The name of the node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>trains930928remn-master-0</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F082BD0D-21E1-5F9B-81A0-AB07485B03CD</para>

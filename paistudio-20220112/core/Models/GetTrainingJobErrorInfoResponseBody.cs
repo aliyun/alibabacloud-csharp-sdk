@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class GetTrainingJobErrorInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The fault error message.</para>
+        /// <para>The error message.</para>
         /// </summary>
         [NameInMap("ErrorInfo")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The fault error message.</para>
+            /// <para>The error message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>success</para>

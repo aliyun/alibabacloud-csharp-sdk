@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public List<string> Logs { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CBF05F13-B24C-5129-9048-4FA684DCD579</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of logs that match the filter condition.</para>
+        /// <para>The total number of logs that match the filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>23</para>

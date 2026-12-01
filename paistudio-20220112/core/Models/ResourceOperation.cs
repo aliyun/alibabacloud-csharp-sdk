@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class ResourceOperation : TeaModel {
         /// <summary>
-        /// <para>The ID of the creator of the resource change.</para>
+        /// <para>The resource change initiator ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1884692****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string CreatorId { get; set; }
 
         /// <summary>
-        /// <para>The time when the resource change was created.</para>
+        /// <para>The resource change creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-06-22T00:00:00Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtCreatedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the resource change ended.</para>
+        /// <para>The resource change end time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-06-22T00:02:00Z</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtEndTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the resource change was updated.</para>
+        /// <para>The resource change update time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-07-10T11:49:47Z</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtModifiedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the resource change started.</para>
+        /// <para>The resource change start time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-06-22T00:01:00Z</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtStartTime { get; set; }
 
         /// <summary>
-        /// <para>The object ID of the resource change.</para>
+        /// <para>The resource change object ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>quotaxxx</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string ObjectId { get; set; }
 
         /// <summary>
-        /// <para>The object type of the resource change.</para>
+        /// <para>The resource change object type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Quota</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string ObjectType { get; set; }
 
         /// <summary>
-        /// <para>The description of the resource change.</para>
+        /// <para>The resource change description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A user requests to change the Desired Capacity from 4 to 5.</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string OperationId { get; set; }
 
         /// <summary>
-        /// <para>The details of the resource change.</para>
+        /// <para>The resource change details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;ScaleQuota&quot;:{&quot;Min&quot;:{&quot;NodeSpecs&quot;:[{&quot;Type&quot;:&quot;ecs.gn6i-c8g1.2xlarge&quot;,&quot;Count&quot;:20,&quot;IncludeNodes&quot;:[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;],&quot;ExcludeNodes&quot;:[&quot;D&quot;]}]}}}</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string OperationSpecJson { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource change.</para>
+        /// <para>The resource change type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ScaleQuota</para>
@@ -121,6 +121,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The error code.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ResourceCreating</para>
         /// </summary>
         [NameInMap("ReasonCode")]
         [Validation(Required=false)]
@@ -130,14 +133,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>&quot;&quot;</para>
+        /// <para>Creating Quota Cluster</para>
         /// </summary>
         [NameInMap("ReasonMessage")]
         [Validation(Required=false)]
         public string ReasonMessage { get; set; }
 
         /// <summary>
-        /// <para>The status of the resource change.</para>
+        /// <para>The resource change status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Executing</para>

@@ -31,6 +31,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The GPU card type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>V100</para>
         /// </summary>
         [NameInMap("GpuCardType")]
         [Validation(Required=false)]
@@ -61,7 +64,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string NetworkPodId { get; set; }
 
         /// <summary>
-        /// <para>The region ID.</para>
+        /// <para>The region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

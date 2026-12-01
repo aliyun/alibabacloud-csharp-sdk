@@ -39,8 +39,8 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <summary>
         /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>desc: descending order.</description></item>
-        /// <item><description>asc: ascending order.</description></item>
+        /// <item><description>desc: descending order</description></item>
+        /// <item><description>asc: ascending order</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -83,8 +83,8 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <summary>
         /// <para>The list of resource types. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ECS: general compute resources.</description></item>
-        /// <item><description>Lingjun: Lingjun AI compute resources.</description></item>
+        /// <item><description>ECS: general compute resources</description></item>
+        /// <item><description>Lingjun: Lingjun AI compute resources</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. Minimum value: 1.</para>
+        /// <para>The page number. Minimum value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -92,11 +92,11 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <summary>
         /// <para>Filters the results by ParentQuotaId.</para>
         /// <list type="bullet">
-        /// <item><description><para>If this parameter is not specified, all quotas under the tenant are listed, including root quotas and child quotas.</para>
+        /// <item><description><para>If this parameter is not specified, all quotas under the tenant are returned, including the root quota and child quotas.</para>
         /// </description></item>
-        /// <item><description><para>If this parameter is left empty, all root quotas are listed.</para>
+        /// <item><description><para>If this parameter is left empty, all root quotas are returned.</para>
         /// </description></item>
-        /// <item><description><para>If this parameter is specified, all child quotas of the specified ParentQuotaId are listed.</para>
+        /// <item><description><para>If this parameter is specified, all child quotas of the specified ParentQuotaId are returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string ParentQuotaId { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by QuotaIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 100 IDs can be specified at a time.</para>
+        /// <para>Filters the results by quota ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 100 IDs at a time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>quota1ci8g793pgm,quotajradxh43rgb</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string QuotaIds { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by QuotaName. Fuzzy matching is supported.</para>
+        /// <para>Filters the results by QuotaName. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>quotajradxh43rgb</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by quota statuses. Separate multiple statuses with commas (,). Only exact matching is supported.</para>
+        /// <para>Filters the results by quota status. Separate multiple statuses with commas (,). Only exact match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Creating</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string Versions { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by WorkspaceIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 10 IDs can be specified at a time.</para>
+        /// <para>Filters the results by workspace ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 10 IDs at a time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21345,38727</para>

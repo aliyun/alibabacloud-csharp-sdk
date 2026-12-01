@@ -10,7 +10,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class ListNodeTypesResponseBody : TeaModel {
         /// <summary>
-        /// <para>A collection of node types.</para>
+        /// <para>The collection of resource hypernode specifications.</para>
+        /// </summary>
+        [NameInMap("HyperNodeTypes")]
+        [Validation(Required=false)]
+        public List<NodeType> HyperNodeTypes { get; set; }
+
+        /// <summary>
+        /// <para>The collection of resource node specifications.</para>
         /// </summary>
         [NameInMap("NodeTypes")]
         [Validation(Required=false)]
@@ -27,7 +34,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Statistics for the node types that match the filter criteria.</para>
+        /// <para>The node statistics information for the specification under the specified filter conditions.</para>
         /// </summary>
         [NameInMap("Statistics")]
         [Validation(Required=false)]

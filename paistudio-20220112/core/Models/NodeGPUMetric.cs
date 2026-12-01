@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string AcceleratorType { get; set; }
 
         /// <summary>
-        /// <para>The GPU count.</para>
+        /// <para>The number of GPUs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -47,6 +47,26 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GPUType { get; set; }
 
         /// <summary>
+        /// <para>The hypernode name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>lingjrev4snwupny-mggap81z7lkpz11q-hyper</para>
+        /// </summary>
+        [NameInMap("HyperNodeName")]
+        [Validation(Required=false)]
+        public string HyperNodeName { get; set; }
+
+        /// <summary>
+        /// <para>The hypernode specifications.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ml.abc.def</para>
+        /// </summary>
+        [NameInMap("HyperNodeType")]
+        [Validation(Required=false)]
+        public string HyperNodeType { get; set; }
+
+        /// <summary>
         /// <para>The memory utilization.</para>
         /// 
         /// <b>Example:</b>
@@ -67,6 +87,16 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string NodeId { get; set; }
 
         /// <summary>
+        /// <para>The node name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>lingjrev4snwupny-mggap81z7lkpz11q-33</para>
+        /// </summary>
+        [NameInMap("NodeName")]
+        [Validation(Required=false)]
+        public string NodeName { get; set; }
+
+        /// <summary>
         /// <para>The node type.</para>
         /// 
         /// <b>Example:</b>
@@ -75,6 +105,16 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         [NameInMap("NodeType")]
         [Validation(Required=false)]
         public string NodeType { get; set; }
+
+        /// <summary>
+        /// <para>The number of pods on the node.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1</para>
+        /// </summary>
+        [NameInMap("PodNum")]
+        [Validation(Required=false)]
+        public int? PodNum { get; set; }
 
         /// <summary>
         /// <para>The total memory.</para>

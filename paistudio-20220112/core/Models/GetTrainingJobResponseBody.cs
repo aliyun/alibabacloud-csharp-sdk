@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class GetTrainingJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The training algorithm ID.</para>
+        /// <para>The ID of the training algorithm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>algo-xsldfvu1334</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string AlgorithmId { get; set; }
 
         /// <summary>
-        /// <para>The algorithm name.</para>
+        /// <para>The name of the algorithm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>llm_training</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string AlgorithmName { get; set; }
 
         /// <summary>
-        /// <para>The algorithm provider.</para>
+        /// <para>The provider of the algorithm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pai</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public AlgorithmSpec AlgorithmSpec { get; set; }
 
         /// <summary>
-        /// <para>The algorithm version.</para>
+        /// <para>The version of the algorithm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v0.0.1</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public AssignNodeSpec AssignNodeSpec { get; set; }
 
         /// <summary>
-        /// <para>The compute resource configuration.</para>
+        /// <para>The configuration of the compute resources.</para>
         /// </summary>
         [NameInMap("ComputeResource")]
         [Validation(Required=false)]
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string EcsSpec { get; set; }
 
             /// <summary>
-            /// <para>The number of instances used by the resource quota.</para>
+            /// <para>The number of instances used in the resource quota.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public GetTrainingJobResponseBodyComputeResourceInstanceSpec InstanceSpec { get; set; }
             public class GetTrainingJobResponseBodyComputeResourceInstanceSpec : TeaModel {
                 /// <summary>
-                /// <para>The number of CPU cores for the instance.</para>
+                /// <para>The number of CPU cores of the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
                 public string CPU { get; set; }
 
                 /// <summary>
-                /// <para>The number of GPUs for the instance.</para>
+                /// <para>The number of GPUs of the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
                 public string GPUType { get; set; }
 
                 /// <summary>
-                /// <para>The memory size of the instance in GiB.</para>
+                /// <para>The memory size of the instance, in GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>32</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
                 public string Memory { get; set; }
 
                 /// <summary>
-                /// <para>The shared memory size of the instance in GiB.</para>
+                /// <para>The shared memory size of the instance, in GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>32</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             }
 
             /// <summary>
-            /// <para>The resource quota ID.</para>
+            /// <para>The ID of the resource quota.</para>
             /// 
             /// <b>Example:</b>
             /// <para>quotam670lixikcl</para>
@@ -180,14 +180,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string ResourceName { get; set; }
 
             /// <summary>
-            /// <para>The spot instance configuration.</para>
+            /// <para>The configuration of the spot instance.</para>
             /// </summary>
             [NameInMap("SpotSpec")]
             [Validation(Required=false)]
             public GetTrainingJobResponseBodyComputeResourceSpotSpec SpotSpec { get; set; }
             public class GetTrainingJobResponseBodyComputeResourceSpotSpec : TeaModel {
                 /// <summary>
-                /// <para>The maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.</para>
+                /// <para>The maximum hourly price discount of the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.9</para>
@@ -197,10 +197,10 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
                 public float? SpotDiscountLimit { get; set; }
 
                 /// <summary>
-                /// <para>The preemption policy for the instance. Valid values:</para>
+                /// <para>The preemption policy of the instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>SpotWithPriceLimit: Sets a maximum price for the spot instance.</description></item>
-                /// <item><description>SpotAsPriceGo: The system automatically bids and follows the current market price.</description></item>
+                /// <item><description>SpotWithPriceLimit: spot instances with a maximum price.</description></item>
+                /// <item><description>SpotAsPriceGo: spot instances whose price automatically follows the current market price.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public CredentialConfig CredentialConfig { get; set; }
 
         /// <summary>
-        /// <para>The running duration of the training job. Unit: seconds.</para>
+        /// <para>The running duration of the training task. Unit: seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7200</para>
@@ -242,21 +242,24 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public long? Duration { get; set; }
 
         /// <summary>
-        /// <para>The environment variables of the training job.</para>
+        /// <para>The environment variables of the training task.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key&quot;:&quot;debug=true&quot;}</para>
         /// </summary>
         [NameInMap("Environments")]
         [Validation(Required=false)]
         public Dictionary<string, string> Environments { get; set; }
 
         /// <summary>
-        /// <para>The experiment configuration associated with the training job.</para>
+        /// <para>The experiment configuration associated with the training task.</para>
         /// </summary>
         [NameInMap("ExperimentConfig")]
         [Validation(Required=false)]
         public GetTrainingJobResponseBodyExperimentConfig ExperimentConfig { get; set; }
         public class GetTrainingJobResponseBodyExperimentConfig : TeaModel {
             /// <summary>
-            /// <para>The ID of the experiment associated with the training job.</para>
+            /// <para>The ID of the experiment associated with the training task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exp-ds9aefia90v</para>
@@ -266,7 +269,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string ExperimentId { get; set; }
 
             /// <summary>
-            /// <para>The name of the experiment associated with the training job.</para>
+            /// <para>The name of the experiment associated with the training task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>large_language_model_train</para>
@@ -278,7 +281,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         }
 
         /// <summary>
-        /// <para>The time when the training job was created, in ISO 8601 format and the UTC time zone.</para>
+        /// <para>The time when the training job was created, in ISO 8601 format and UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-07-10T11:49:47Z</para>
@@ -288,7 +291,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the training job status was updated, in ISO 8601 format and the UTC time zone.</para>
+        /// <para>The time when the status of the training job was updated, in ISO 8601 format and UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-07-10T11:49:47Z</para>
@@ -298,14 +301,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtModifiedTime { get; set; }
 
         /// <summary>
-        /// <para>The training hyperparameter settings.</para>
+        /// <para>The parameter settings for training hyperparameters.</para>
         /// </summary>
         [NameInMap("HyperParameters")]
         [Validation(Required=false)]
         public List<GetTrainingJobResponseBodyHyperParameters> HyperParameters { get; set; }
         public class GetTrainingJobResponseBodyHyperParameters : TeaModel {
             /// <summary>
-            /// <para>The parameter name.</para>
+            /// <para>The name of the parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>learning_rate</para>
@@ -315,7 +318,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The parameter value.</para>
+            /// <para>The value of the parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.0001</para>
@@ -327,14 +330,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         }
 
         /// <summary>
-        /// <para>The training input data configuration.</para>
+        /// <para>The configuration of the training input data.</para>
         /// </summary>
         [NameInMap("InputChannels")]
         [Validation(Required=false)]
         public List<GetTrainingJobResponseBodyInputChannels> InputChannels { get; set; }
         public class GetTrainingJobResponseBodyInputChannels : TeaModel {
             /// <summary>
-            /// <para>The dataset ID.</para>
+            /// <para>The ID of the dataset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d-475megosidivjfgfq6</para>
@@ -364,7 +367,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The file system parameters for the input data.</para>
+            /// <para>The file system parameters of the input data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ossAppendable=true</para>
@@ -384,7 +387,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string RoleArn { get; set; }
 
             /// <summary>
-            /// <para>The dataset version.</para>
+            /// <para>The version of the dataset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v1</para>
@@ -403,7 +406,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public List<GetTrainingJobResponseBodyInstances> Instances { get; set; }
         public class GetTrainingJobResponseBodyInstances : TeaModel {
             /// <summary>
-            /// <para>The instance name.</para>
+            /// <para>The name of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>train1oug3yehan4-master-0</para>
@@ -413,7 +416,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The instance role.</para>
+            /// <para>The role of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>master</para>
@@ -445,14 +448,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public bool? IsTempAlgo { get; set; }
 
         /// <summary>
-        /// <para>The labels of the training job.</para>
+        /// <para>The list of labels for the training job.</para>
         /// </summary>
         [NameInMap("Labels")]
         [Validation(Required=false)]
         public List<GetTrainingJobResponseBodyLabels> Labels { get; set; }
         public class GetTrainingJobResponseBodyLabels : TeaModel {
             /// <summary>
-            /// <para>The label key.</para>
+            /// <para>The key of the label.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CreatedBy</para>
@@ -462,7 +465,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The label value.</para>
+            /// <para>The value of the label.</para>
             /// 
             /// <b>Example:</b>
             /// <para>QuickStart</para>
@@ -474,14 +477,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         }
 
         /// <summary>
-        /// <para>The list of metrics for the training job.</para>
+        /// <para>The list of latest metrics for the training job.</para>
         /// </summary>
         [NameInMap("LatestMetrics")]
         [Validation(Required=false)]
         public List<GetTrainingJobResponseBodyLatestMetrics> LatestMetrics { get; set; }
         public class GetTrainingJobResponseBodyLatestMetrics : TeaModel {
             /// <summary>
-            /// <para>The metric name.</para>
+            /// <para>The name of the metric.</para>
             /// 
             /// <b>Example:</b>
             /// <para>loss</para>
@@ -491,7 +494,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The time when the metric was collected, in ISO 8601 format and the UTC time zone.</para>
+            /// <para>The time when the metric was collected, in ISO 8601 format and UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-07-10T11:49:47Z</para>
@@ -501,7 +504,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string Timestamp { get; set; }
 
             /// <summary>
-            /// <para>The metric value.</para>
+            /// <para>The value of the metric.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.11</para>
@@ -513,21 +516,21 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         }
 
         /// <summary>
-        /// <para>The latest progress value of the training job.</para>
+        /// <para>The latest progress value of the training task.</para>
         /// </summary>
         [NameInMap("LatestProgress")]
         [Validation(Required=false)]
         public GetTrainingJobResponseBodyLatestProgress LatestProgress { get; set; }
         public class GetTrainingJobResponseBodyLatestProgress : TeaModel {
             /// <summary>
-            /// <para>The overall progress of the training job execution.</para>
+            /// <para>The overall progress of the training task execution.</para>
             /// </summary>
             [NameInMap("OverallProgress")]
             [Validation(Required=false)]
             public GetTrainingJobResponseBodyLatestProgressOverallProgress OverallProgress { get; set; }
             public class GetTrainingJobResponseBodyLatestProgressOverallProgress : TeaModel {
                 /// <summary>
-                /// <para>The timestamp of the progress in ISO 8601 format. The time zone is UTC.</para>
+                /// <para>The progress timestamp in ISO 8601 format. The time zone is UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-07-04T13:20:18Z</para>
@@ -549,14 +552,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             }
 
             /// <summary>
-            /// <para>The estimated remaining time for the training job execution in seconds.</para>
+            /// <para>The estimated remaining time for the training task execution, in seconds.</para>
             /// </summary>
             [NameInMap("RemainingTime")]
             [Validation(Required=false)]
             public GetTrainingJobResponseBodyLatestProgressRemainingTime RemainingTime { get; set; }
             public class GetTrainingJobResponseBodyLatestProgressRemainingTime : TeaModel {
                 /// <summary>
-                /// <para>The timestamp of the progress in ISO 8601 format. The time zone is UTC.</para>
+                /// <para>The progress timestamp in ISO 8601 format. The time zone is UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-07-04T13:20:18Z</para>
@@ -566,7 +569,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
                 public string Timestamp { get; set; }
 
                 /// <summary>
-                /// <para>The remaining time in seconds.</para>
+                /// <para>The remaining time, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3600</para>
@@ -580,14 +583,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         }
 
         /// <summary>
-        /// <para>The training output data configuration.</para>
+        /// <para>The configuration of the training output data.</para>
         /// </summary>
         [NameInMap("OutputChannels")]
         [Validation(Required=false)]
         public List<GetTrainingJobResponseBodyOutputChannels> OutputChannels { get; set; }
         public class GetTrainingJobResponseBodyOutputChannels : TeaModel {
             /// <summary>
-            /// <para>The dataset ID.</para>
+            /// <para>The ID of the dataset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d-8o0hh35po15ejcdq2p</para>
@@ -627,7 +630,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string RoleArn { get; set; }
 
             /// <summary>
-            /// <para>The dataset version.</para>
+            /// <para>The version of the dataset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v1</para>
@@ -639,7 +642,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         }
 
         /// <summary>
-        /// <para>The model generated by the training job.</para>
+        /// <para>The model generated by the training task.</para>
         /// </summary>
         [NameInMap("OutputModel")]
         [Validation(Required=false)]
@@ -668,7 +671,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         }
 
         /// <summary>
-        /// <para>The job priority.</para>
+        /// <para>The priority of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -678,7 +681,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The Python package configuration for the training job.</para>
+        /// <para>The Python package configuration for the training task.</para>
         /// </summary>
         [NameInMap("PythonRequirements")]
         [Validation(Required=false)]
@@ -705,7 +708,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string ReasonMessage { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -715,7 +718,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ARN of the role used for delegated authorization.</para>
+        /// <para>The ARN of the role used for authorization.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::{accountID}:role/{roleName}</para>
@@ -732,7 +735,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public GetTrainingJobResponseBodyScheduler Scheduler { get; set; }
         public class GetTrainingJobResponseBodyScheduler : TeaModel {
             /// <summary>
-            /// <para>The maximum running duration in minutes.</para>
+            /// <para>The maximum running time, in minutes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -742,7 +745,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string MaxRunningTimeInMinutes { get; set; }
 
             /// <summary>
-            /// <para>The maximum training duration in seconds. A value of 0 indicates that the maximum duration is not limited.</para>
+            /// <para>The maximum running time of the training job, in seconds. A value of 0 indicates that the maximum running time is not limited.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -754,14 +757,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         }
 
         /// <summary>
-        /// <para>The additional parameter settings for the training job.</para>
+        /// <para>The additional parameter settings for the training task.</para>
         /// </summary>
         [NameInMap("Settings")]
         [Validation(Required=false)]
         public JobSettings Settings { get; set; }
 
         /// <summary>
-        /// <para>The job status.</para>
+        /// <para>The status of the training job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Running</para>
@@ -778,7 +781,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public List<GetTrainingJobResponseBodyStatusTransitions> StatusTransitions { get; set; }
         public class GetTrainingJobResponseBodyStatusTransitions : TeaModel {
             /// <summary>
-            /// <para>The end time of the status, in ISO 8601 format and the UTC time zone.</para>
+            /// <para>The end time of the status, in ISO 8601 format and UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-07-10T11:49:47Z</para>
@@ -808,7 +811,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string ReasonMessage { get; set; }
 
             /// <summary>
-            /// <para>The start time of the status, in ISO 8601 format and the UTC time zone.</para>
+            /// <para>The start time of the status, in ISO 8601 format and UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-07-10T11:49:47Z</para>
@@ -818,7 +821,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The training job status.</para>
+            /// <para>The status of the training job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Creating</para>
@@ -870,7 +873,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string TrainingJobUrl { get; set; }
 
         /// <summary>
-        /// <para>The user ID.</para>
+        /// <para>The ID of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456789</para>
@@ -926,7 +929,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         }
 
         /// <summary>
-        /// <para>The workspace ID.</para>
+        /// <para>The ID of the workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>86995</para>

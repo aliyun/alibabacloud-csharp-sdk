@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public string AlgorithmName { get; set; }
 
             /// <summary>
-            /// <para>The algorithm provider.</para>
+            /// <para>The provider of the algorithm.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pai</para>
@@ -210,6 +210,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
             /// <summary>
             /// <para>The list of environment variables.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;key&quot;:&quot;debug=true&quot;}</para>
             /// </summary>
             [NameInMap("Environments")]
             [Validation(Required=false)]
@@ -495,7 +498,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public ListTrainingJobsResponseBodyTrainingJobsScheduler Scheduler { get; set; }
             public class ListTrainingJobsResponseBodyTrainingJobsScheduler : TeaModel {
                 /// <summary>
-                /// <para>The maximum training duration, in seconds. A value of 0 indicates that the maximum running time is not limited.</para>
+                /// <para>The maximum training duration, in seconds. A value of 0 indicates that the maximum duration is not limited.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>

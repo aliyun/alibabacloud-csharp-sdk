@@ -101,6 +101,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The order ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1234567890</para>
         /// </summary>
         [NameInMap("OrderID")]
         [Validation(Required=false)]
@@ -118,13 +121,16 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The PAI resource ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>pai-resource-example</para>
         /// </summary>
         [NameInMap("PAIResourceID")]
         [Validation(Required=false)]
         public string PAIResourceID { get; set; }
 
         /// <summary>
-        /// <para>The billing type.</para>
+        /// <para>The billing method.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PrePay</para>
@@ -134,7 +140,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string PayType { get; set; }
 
         /// <summary>
-        /// <para>The pricing cycle.</para>
+        /// <para>The billing cycle.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Monthly</para>

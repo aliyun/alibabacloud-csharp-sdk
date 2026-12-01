@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string NodeType { get; set; }
 
         /// <summary>
-        /// <para>The used CPU.</para>
+        /// <para>The requested CPU.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public long? RequestCPU { get; set; }
 
         /// <summary>
-        /// <para>The used GPU.</para>
+        /// <para>The requested GPU.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public long? RequestGPU { get; set; }
 
         /// <summary>
-        /// <para>The used memory.</para>
+        /// <para>The requested memory.</para>
         /// 
         /// <b>Example:</b>
         /// <para>102400000</para>
@@ -161,6 +161,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The node tasks.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;dlc&quot;:[&quot;dlcbt6j2b52k8b7v&quot;,&quot;dlc9ua96ri1kzj54&quot;],&quot;dsw&quot;:[&quot;dsw-16132&quot;]}</para>
         /// </summary>
         [NameInMap("TaskIdMap")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class GetTrainingJobLatestMetricsRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the metric.</para>
+        /// <para>The names of the metrics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>loss</para>

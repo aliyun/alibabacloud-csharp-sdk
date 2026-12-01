@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string CliqueID { get; set; }
 
         /// <summary>
-        /// <para>The performance level (PL) of the cloud disk.</para>
+        /// <para>The performance level of the cloud disk.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PL2</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string OrderStatuses { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1.</para>
+        /// <para>The page number. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page in a paged query. This parameter is used for paging.</para>
+        /// <para>The number of entries to return per page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The billing method of the node order.</para>
+        /// <para>The billing method of the node orders.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PREPAY</para>
@@ -257,13 +257,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string ReasonCodes { get; set; }
 
         /// <summary>
-        /// <para>The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or QuotaId.
-        /// Constraints:</para>
-        /// <ol>
-        /// <item><description>The user ID of the specified resource group must match the user ID of the request.</description></item>
-        /// <item><description>The resource groups in the list must be of the same type.</description></item>
-        /// <item><description>The VPCs associated with the resource groups in the list must be the same.</description></item>
-        /// </ol>
+        /// <para>The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg69rj0leslwdnbe</para>
@@ -283,7 +277,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string ResourceGroupName { get; set; }
 
         /// <summary>
-        /// <para>The field based on which the results are sorted.</para>
+        /// <para>The field by which to sort the results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GmtCreateTime</para>

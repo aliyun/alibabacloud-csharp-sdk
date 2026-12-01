@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class CacheService : TeaModel {
         /// <summary>
-        /// <para>The list of connected data source cache information for the cache service, where each element corresponds to a data source and its access port.</para>
+        /// <para>The list of cache information for data sources connected to the cache service. Each element corresponds to a data source and its access port.</para>
         /// </summary>
         [NameInMap("CacheInfos")]
         [Validation(Required=false)]
         public List<CacheInfo> CacheInfos { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cache service, which is the unique identifier of the cache service.</para>
+        /// <para>The ID of the cache service, which uniquely identifies the cache service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cachea1b2c3d4e5f</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string CacheServiceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cluster where the cache service is located.</para>
+        /// <para>The ID of the cluster where the cache service is deployed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// <para>The time when the cache service was created, in UTC and ISO 8601 format.</para>
+        /// <para>The creation time of the cache service, in UTC and ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-10T03:17:31Z</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtCreated { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the service discovery of the cache service uses the shard mode.</para>
+        /// <para>Indicates whether the service discovery of the cache service is in shard mode.</para>
         /// </summary>
         [NameInMap("IsSharded")]
         [Validation(Required=false)]
         public bool? IsSharded { get; set; }
 
         /// <summary>
-        /// <para>The type of RDMA network interface controller (NIC) used by the cache service. This parameter is returned only when SupportRDMA is true. Valid values: eic: EIC NIC. mlx: Mellanox NIC. If RDMA is not enabled, this parameter is empty.</para>
+        /// <para>The type of RDMA network interface controller (NIC) used by the cache service. This parameter is returned only when SupportRDMA is true. Valid values: eic for EIC NIC, and mlx for Mellanox NIC. If RDMA is disabled, this parameter is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eic</para>
@@ -84,6 +84,22 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string QuotaId { get; set; }
 
         /// <summary>
+        /// <para>The cache service configuration.</para>
+        /// </summary>
+        [NameInMap("Settings")]
+        [Validation(Required=false)]
+        public CacheServiceSettings Settings { get; set; }
+        public class CacheServiceSettings : TeaModel {
+            /// <summary>
+            /// <para>Specifies whether the distributed metadata cache is enabled. Default value: false.</para>
+            /// </summary>
+            [NameInMap("SupportMetadataCache")]
+            [Validation(Required=false)]
+            public bool? SupportMetadataCache { get; set; }
+
+        }
+
+        /// <summary>
         /// <para>The current status of the cache service.</para>
         /// 
         /// <b>Example:</b>
@@ -101,7 +117,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// </summary>
         [NameInMap("SupportRDMA")]
         [Validation(Required=false)]
-        public string SupportRDMA { get; set; }
+        public bool? SupportRDMA { get; set; }
 
         /// <summary>
         /// <para>The list of client quota IDs that are allowed to access the cache service.</para>
@@ -131,7 +147,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string UserId { get; set; }
 
         /// <summary>
-        /// <para>The user VPC network information of the cache service, including configurations such as the VPC, vSwitch, and security group.</para>
+        /// <para>The user VPC network information where the cache service is deployed, including configurations such as the VPC, vSwitch, and security group.</para>
         /// </summary>
         [NameInMap("UserVpc")]
         [Validation(Required=false)]

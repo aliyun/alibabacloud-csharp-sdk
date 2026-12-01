@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <para>Regular expression.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>^\+?[1-9][0-9]*$</para>
+        /// <para>^+?[1-9][0-9]*$</para>
         /// </summary>
         [NameInMap("Pattern")]
         [Validation(Required=false)]

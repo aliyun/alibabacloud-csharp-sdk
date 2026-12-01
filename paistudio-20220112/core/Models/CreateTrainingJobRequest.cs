@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
             public CreateTrainingJobRequestComputeResourceSpotSpec SpotSpec { get; set; }
             public class CreateTrainingJobRequestComputeResourceSpotSpec : TeaModel {
                 /// <summary>
-                /// <para>Sets the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.</para>
+                /// <para>Specifies the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>9</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
                 /// <para>The preemption policy for the instance. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>SpotWithPriceLimit: Sets a maximum price for the spot instance.</description></item>
-                /// <item><description>SpotAsPriceGo: The system automatically bids and follows the actual market price.</description></item>
+                /// <item><description>SpotAsPriceGo: The system automatically bids based on the current market price.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -220,6 +220,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The environment variables for the training job.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key&quot;:&quot;debug=true&quot;}</para>
         /// </summary>
         [NameInMap("Environments")]
         [Validation(Required=false)]
@@ -245,7 +248,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         }
 
         /// <summary>
-        /// <para>The training hyperparameter settings.</para>
+        /// <para>The hyperparameter settings for training.</para>
         /// </summary>
         [NameInMap("HyperParameters")]
         [Validation(Required=false)]
@@ -522,7 +525,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public CreateTrainingJobRequestUserVpc UserVpc { get; set; }
         public class CreateTrainingJobRequestUserVpc : TeaModel {
             /// <summary>
-            /// <para>The default route interface. A value of eth0 indicates that the default route uses the PAI VPC. A value of eth1 indicates that the default route uses the user VPC. Default value: eth0.</para>
+            /// <para>The default route interface. A value of eth0 indicates that the default route uses the PAI VPC, and a value of eth1 indicates that the default route uses the user VPC. Default value: eth0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eth0</para>

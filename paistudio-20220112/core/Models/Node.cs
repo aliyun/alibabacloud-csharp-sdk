@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class Node : TeaModel {
         /// <summary>
-        /// <para>The accelerator type of the node specifications (CPU/GPU).</para>
+        /// <para>The accelerator type of the resource node specifications (CPU/GPU).</para>
         /// 
         /// <b>Example:</b>
         /// <para>CPU</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string CPU { get; set; }
 
         /// <summary>
-        /// <para>The ID of the creator of the resource node.</para>
+        /// <para>The creator ID of the resource node.</para>
         /// 
         /// <b>Example:</b>
         /// <para>281044699048527748</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public long? DiskCapacity { get; set; }
 
         /// <summary>
-        /// <para>The data cloud disk performance level.</para>
+        /// <para>The data cloud disk specification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PL2</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The creation time of the resource node.</para>
+        /// <para>The time when the resource node was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-07-10T11:49:47Z</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The creation time of the resource node.</para>
+        /// <para>The time when the resource node was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-06-22T00:00:00Z</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtCreatedTime { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the resource node.</para>
+        /// <para>The time when the resource node expires.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-06-22T00:00:00Z</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtExpiredTime { get; set; }
 
         /// <summary>
-        /// <para>The update time of the resource node.</para>
+        /// <para>The time when the resource node was updated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-07-10T11:49:47Z</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string HyperZone { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether a quota is bound.</para>
+        /// <para>Specifies whether a quota is bound.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string LimitCPU { get; set; }
 
         /// <summary>
-        /// <para>The limit on the number of GPU cores.</para>
+        /// <para>The limit on the number of GPUs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -300,7 +300,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string NodeStatus { get; set; }
 
         /// <summary>
-        /// <para>The type of node specifications of the resource node.</para>
+        /// <para>The type of the resource node specifications.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.c8i.xlarge</para>
@@ -360,7 +360,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string RequestCPU { get; set; }
 
         /// <summary>
-        /// <para>The number of requested GPU cores.</para>
+        /// <para>The number of requested GPUs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -400,7 +400,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string ResourceGroupName { get; set; }
 
         /// <summary>
-        /// <para>The number of workloads that use this quota.</para>
+        /// <para>The number of workloads that use the current quota.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -417,7 +417,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public List<string> SubNodes { get; set; }
 
         /// <summary>
-        /// <para>The number of system-reserved CPU cores.</para>
+        /// <para>The number of CPU cores reserved for the system.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

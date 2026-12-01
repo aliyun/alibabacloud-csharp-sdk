@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class ListNodePodsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The node pod information.</para>
+        /// <para><b>Node pod information</b></para>
         /// </summary>
         [NameInMap("NodePodInfos")]
         [Validation(Required=false)]
