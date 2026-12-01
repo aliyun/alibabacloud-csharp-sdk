@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetPodLogsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The container information that may be associated with the node.</para>
+        /// <para>The information about the containers that may be associated with the node.</para>
         /// </summary>
         [NameInMap("ContainerInfo")]
         [Validation(Required=false)]
         public ContainerInfo ContainerInfo { get; set; }
 
         /// <summary>
-        /// <para>The containers used to filter logs. Separate multiple container names with commas (,).</para>
+        /// <para>The containers whose logs are filtered. Separate multiple container names with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>pytorch,aimaster-worker</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The log list.</para>
+        /// <para>The list of logs.</para>
         /// </summary>
         [NameInMap("Logs")]
         [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PodUid { get; set; }
 
         /// <summary>
-        /// <para>The request ID of this call, used for diagnostics and troubleshooting.</para>
+        /// <para>The ID of the request. You can use this ID for troubleshooting and diagnostics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>

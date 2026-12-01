@@ -1004,7 +1004,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a TensorBoard by using a node or a specified datasource config.</para>
+        /// <para>Creates a TensorBoard instance by using a node or a specified datasource config.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1126,7 +1126,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a TensorBoard by using a node or a specified datasource config.</para>
+        /// <para>Creates a TensorBoard instance by using a node or a specified datasource config.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1248,7 +1248,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a TensorBoard by using a node or a specified datasource config.</para>
+        /// <para>Creates a TensorBoard instance by using a node or a specified datasource config.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1267,7 +1267,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a TensorBoard by using a node or a specified datasource config.</para>
+        /// <para>Creates a TensorBoard instance by using a node or a specified datasource config.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1791,7 +1791,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1846,7 +1846,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1901,7 +1901,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1925,7 +1925,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2074,7 +2074,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves system events for a job.</para>
+        /// <para>Retrieves the system events of a job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2128,7 +2128,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves system events for a job.</para>
+        /// <para>Retrieves the system events of a job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2182,7 +2182,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves system events for a job.</para>
+        /// <para>Retrieves the system events of a job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2201,7 +2201,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves system events for a job.</para>
+        /// <para>Retrieves the system events of a job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2386,7 +2386,435 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of a specific computing power health check for a DLC job.</para>
+        /// <para>Retrieves the paginated system events of a task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetJobPagedEventsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobPagedEventsResponse
+        /// </returns>
+        public GetJobPagedEventsResponse GetJobPagedEventsWithOptions(string JobId, GetJobPagedEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyWords))
+            {
+                query["KeyWords"] = request.KeyWords;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxLines))
+            {
+                query["MaxLines"] = request.MaxLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                query["Offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Pods))
+            {
+                query["Pods"] = request.Pods;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Reverse))
+            {
+                query["Reverse"] = request.Reverse;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetJobPagedEvents",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pagedevents",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetJobPagedEventsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the paginated system events of a task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetJobPagedEventsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobPagedEventsResponse
+        /// </returns>
+        public async Task<GetJobPagedEventsResponse> GetJobPagedEventsWithOptionsAsync(string JobId, GetJobPagedEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyWords))
+            {
+                query["KeyWords"] = request.KeyWords;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxLines))
+            {
+                query["MaxLines"] = request.MaxLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                query["Offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Pods))
+            {
+                query["Pods"] = request.Pods;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Reverse))
+            {
+                query["Reverse"] = request.Reverse;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetJobPagedEvents",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pagedevents",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetJobPagedEventsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the paginated system events of a task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetJobPagedEventsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobPagedEventsResponse
+        /// </returns>
+        public GetJobPagedEventsResponse GetJobPagedEvents(string JobId, GetJobPagedEventsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetJobPagedEventsWithOptions(JobId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the paginated system events of a task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetJobPagedEventsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobPagedEventsResponse
+        /// </returns>
+        public async Task<GetJobPagedEventsResponse> GetJobPagedEventsAsync(string JobId, GetJobPagedEventsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetJobPagedEventsWithOptionsAsync(JobId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves paginated task-level aggregated logs.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <remarks>
+        /// <para>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// </remarks>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetJobPagedLogsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobPagedLogsResponse
+        /// </returns>
+        public GetJobPagedLogsResponse GetJobPagedLogsWithOptions(string JobId, GetJobPagedLogsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Containers))
+            {
+                query["Containers"] = request.Containers;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IgnoreTruncate))
+            {
+                query["IgnoreTruncate"] = request.IgnoreTruncate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyWords))
+            {
+                query["KeyWords"] = request.KeyWords;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxLines))
+            {
+                query["MaxLines"] = request.MaxLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                query["Offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Pods))
+            {
+                query["Pods"] = request.Pods;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Reverse))
+            {
+                query["Reverse"] = request.Reverse;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                query["Source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetJobPagedLogs",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pagedlogs",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetJobPagedLogsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves paginated task-level aggregated logs.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <remarks>
+        /// <para>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// </remarks>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetJobPagedLogsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobPagedLogsResponse
+        /// </returns>
+        public async Task<GetJobPagedLogsResponse> GetJobPagedLogsWithOptionsAsync(string JobId, GetJobPagedLogsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Containers))
+            {
+                query["Containers"] = request.Containers;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IgnoreTruncate))
+            {
+                query["IgnoreTruncate"] = request.IgnoreTruncate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyWords))
+            {
+                query["KeyWords"] = request.KeyWords;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxLines))
+            {
+                query["MaxLines"] = request.MaxLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                query["Offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Pods))
+            {
+                query["Pods"] = request.Pods;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Reverse))
+            {
+                query["Reverse"] = request.Reverse;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                query["Source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetJobPagedLogs",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pagedlogs",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetJobPagedLogsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves paginated task-level aggregated logs.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <remarks>
+        /// <para>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// </remarks>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetJobPagedLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobPagedLogsResponse
+        /// </returns>
+        public GetJobPagedLogsResponse GetJobPagedLogs(string JobId, GetJobPagedLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetJobPagedLogsWithOptions(JobId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves paginated task-level aggregated logs.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <remarks>
+        /// <para>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// </remarks>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetJobPagedLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobPagedLogsResponse
+        /// </returns>
+        public async Task<GetJobPagedLogsResponse> GetJobPagedLogsAsync(string JobId, GetJobPagedLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetJobPagedLogsWithOptionsAsync(JobId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves a specific computing power health check result for a DLC job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2440,7 +2868,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of a specific computing power health check for a DLC job.</para>
+        /// <para>Retrieves a specific computing power health check result for a DLC job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2494,7 +2922,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of a specific computing power health check for a DLC job.</para>
+        /// <para>Retrieves a specific computing power health check result for a DLC job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2513,7 +2941,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of a specific computing power health check for a DLC job.</para>
+        /// <para>Retrieves a specific computing power health check result for a DLC job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2916,7 +3344,323 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves system events for a specific node in a job to locate and troubleshoot issues.</para>
+        /// <para>Retrieves the context of an event.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodContextEventsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodContextEventsResponse
+        /// </returns>
+        public GetPodContextEventsResponse GetPodContextEventsWithOptions(string JobId, string PodId, GetPodContextEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackLines))
+            {
+                query["BackLines"] = request.BackLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForwardLines))
+            {
+                query["ForwardLines"] = request.ForwardLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetPodContextEvents",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pods/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(PodId) + "/contextevents",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetPodContextEventsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the context of an event.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodContextEventsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodContextEventsResponse
+        /// </returns>
+        public async Task<GetPodContextEventsResponse> GetPodContextEventsWithOptionsAsync(string JobId, string PodId, GetPodContextEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackLines))
+            {
+                query["BackLines"] = request.BackLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForwardLines))
+            {
+                query["ForwardLines"] = request.ForwardLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetPodContextEvents",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pods/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(PodId) + "/contextevents",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetPodContextEventsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the context of an event.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodContextEventsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodContextEventsResponse
+        /// </returns>
+        public GetPodContextEventsResponse GetPodContextEvents(string JobId, string PodId, GetPodContextEventsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetPodContextEventsWithOptions(JobId, PodId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the context of an event.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodContextEventsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodContextEventsResponse
+        /// </returns>
+        public async Task<GetPodContextEventsResponse> GetPodContextEventsAsync(string JobId, string PodId, GetPodContextEventsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetPodContextEventsWithOptionsAsync(JobId, PodId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the context logs of a specific log entry.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodContextLogsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodContextLogsResponse
+        /// </returns>
+        public GetPodContextLogsResponse GetPodContextLogsWithOptions(string JobId, string PodId, GetPodContextLogsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackLines))
+            {
+                query["BackLines"] = request.BackLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForwardLines))
+            {
+                query["ForwardLines"] = request.ForwardLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IgnoreTruncate))
+            {
+                query["IgnoreTruncate"] = request.IgnoreTruncate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetPodContextLogs",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pods/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(PodId) + "/contextlogs",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetPodContextLogsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the context logs of a specific log entry.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodContextLogsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodContextLogsResponse
+        /// </returns>
+        public async Task<GetPodContextLogsResponse> GetPodContextLogsWithOptionsAsync(string JobId, string PodId, GetPodContextLogsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackLines))
+            {
+                query["BackLines"] = request.BackLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForwardLines))
+            {
+                query["ForwardLines"] = request.ForwardLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IgnoreTruncate))
+            {
+                query["IgnoreTruncate"] = request.IgnoreTruncate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetPodContextLogs",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pods/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(PodId) + "/contextlogs",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetPodContextLogsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the context logs of a specific log entry.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodContextLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodContextLogsResponse
+        /// </returns>
+        public GetPodContextLogsResponse GetPodContextLogs(string JobId, string PodId, GetPodContextLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetPodContextLogsWithOptions(JobId, PodId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the context logs of a specific log entry.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodContextLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodContextLogsResponse
+        /// </returns>
+        public async Task<GetPodContextLogsResponse> GetPodContextLogsAsync(string JobId, string PodId, GetPodContextLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetPodContextLogsWithOptionsAsync(JobId, PodId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves system events of a specific node in a job to locate and troubleshoot issues.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2974,7 +3718,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves system events for a specific node in a job to locate and troubleshoot issues.</para>
+        /// <para>Retrieves system events of a specific node in a job to locate and troubleshoot issues.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3032,7 +3776,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves system events for a specific node in a job to locate and troubleshoot issues.</para>
+        /// <para>Retrieves system events of a specific node in a job to locate and troubleshoot issues.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3051,7 +3795,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves system events for a specific node in a job to locate and troubleshoot issues.</para>
+        /// <para>Retrieves system events of a specific node in a job to locate and troubleshoot issues.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3070,7 +3814,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.</para>
+        /// <para>Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3136,7 +3880,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.</para>
+        /// <para>Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3202,7 +3946,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.</para>
+        /// <para>Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3221,7 +3965,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.</para>
+        /// <para>Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3236,6 +3980,402 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await GetPodLogsWithOptionsAsync(JobId, PodId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the paginated system events for a node in a job.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodPagedEventsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodPagedEventsResponse
+        /// </returns>
+        public GetPodPagedEventsResponse GetPodPagedEventsWithOptions(string JobId, string PodId, GetPodPagedEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyWords))
+            {
+                query["KeyWords"] = request.KeyWords;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxLines))
+            {
+                query["MaxLines"] = request.MaxLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                query["Offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PodUids))
+            {
+                query["PodUids"] = request.PodUids;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Reverse))
+            {
+                query["Reverse"] = request.Reverse;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetPodPagedEvents",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pods/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(PodId) + "/pagedevents",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetPodPagedEventsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the paginated system events for a node in a job.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodPagedEventsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodPagedEventsResponse
+        /// </returns>
+        public async Task<GetPodPagedEventsResponse> GetPodPagedEventsWithOptionsAsync(string JobId, string PodId, GetPodPagedEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyWords))
+            {
+                query["KeyWords"] = request.KeyWords;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxLines))
+            {
+                query["MaxLines"] = request.MaxLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                query["Offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PodUids))
+            {
+                query["PodUids"] = request.PodUids;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Reverse))
+            {
+                query["Reverse"] = request.Reverse;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetPodPagedEvents",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pods/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(PodId) + "/pagedevents",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetPodPagedEventsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the paginated system events for a node in a job.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodPagedEventsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodPagedEventsResponse
+        /// </returns>
+        public GetPodPagedEventsResponse GetPodPagedEvents(string JobId, string PodId, GetPodPagedEventsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetPodPagedEventsWithOptions(JobId, PodId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the paginated system events for a node in a job.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodPagedEventsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodPagedEventsResponse
+        /// </returns>
+        public async Task<GetPodPagedEventsResponse> GetPodPagedEventsAsync(string JobId, string PodId, GetPodPagedEventsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetPodPagedEventsWithOptionsAsync(JobId, PodId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves a specific segment of logs for a specified pod in a paginated manner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodPagedLogsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodPagedLogsResponse
+        /// </returns>
+        public GetPodPagedLogsResponse GetPodPagedLogsWithOptions(string JobId, string PodId, GetPodPagedLogsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Containers))
+            {
+                query["Containers"] = request.Containers;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IgnoreTruncate))
+            {
+                query["IgnoreTruncate"] = request.IgnoreTruncate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyWords))
+            {
+                query["KeyWords"] = request.KeyWords;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxLines))
+            {
+                query["MaxLines"] = request.MaxLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                query["Offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PodUids))
+            {
+                query["PodUids"] = request.PodUids;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Reverse))
+            {
+                query["Reverse"] = request.Reverse;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                query["Source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetPodPagedLogs",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pods/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(PodId) + "/pagedlogs",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetPodPagedLogsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves a specific segment of logs for a specified pod in a paginated manner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodPagedLogsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodPagedLogsResponse
+        /// </returns>
+        public async Task<GetPodPagedLogsResponse> GetPodPagedLogsWithOptionsAsync(string JobId, string PodId, GetPodPagedLogsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Containers))
+            {
+                query["Containers"] = request.Containers;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IgnoreTruncate))
+            {
+                query["IgnoreTruncate"] = request.IgnoreTruncate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyWords))
+            {
+                query["KeyWords"] = request.KeyWords;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxLines))
+            {
+                query["MaxLines"] = request.MaxLines;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                query["Offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PodUids))
+            {
+                query["PodUids"] = request.PodUids;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Reverse))
+            {
+                query["Reverse"] = request.Reverse;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                query["Source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetPodPagedLogs",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(JobId) + "/pods/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(PodId) + "/pagedlogs",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetPodPagedLogsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves a specific segment of logs for a specified pod in a paginated manner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodPagedLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodPagedLogsResponse
+        /// </returns>
+        public GetPodPagedLogsResponse GetPodPagedLogs(string JobId, string PodId, GetPodPagedLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetPodPagedLogsWithOptions(JobId, PodId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves a specific segment of logs for a specified pod in a paginated manner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPodPagedLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPodPagedLogsResponse
+        /// </returns>
+        public async Task<GetPodPagedLogsResponse> GetPodPagedLogsAsync(string JobId, string PodId, GetPodPagedLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetPodPagedLogsWithOptionsAsync(JobId, PodId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5274,7 +6414,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all computing power health check results for a DLC job.</para>
+        /// <para>Retrieves all computing power health check results for a specific DLC job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5320,7 +6460,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all computing power health check results for a DLC job.</para>
+        /// <para>Retrieves all computing power health check results for a specific DLC job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5366,7 +6506,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all computing power health check results for a DLC job.</para>
+        /// <para>Retrieves all computing power health check results for a specific DLC job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5385,7 +6525,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all computing power health check results for a DLC job.</para>
+        /// <para>Retrieves all computing power health check results for a specific DLC job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5598,7 +6738,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
+        /// <para>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -5794,7 +6934,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
+        /// <para>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -5990,7 +7130,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
+        /// <para>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6009,7 +7149,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
+        /// <para>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6856,7 +7996,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of created TensorBoard instances.</para>
+        /// <para>Queries a list of created Tensorboards.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6978,7 +8118,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of created TensorBoard instances.</para>
+        /// <para>Queries a list of created Tensorboards.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7100,7 +8240,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of created TensorBoard instances.</para>
+        /// <para>Queries a list of created Tensorboards.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7119,7 +8259,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of created TensorBoard instances.</para>
+        /// <para>Queries a list of created Tensorboards.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7930,12 +9070,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates and attaches tags to specified resources.</para>
+        /// <para>Adds tags to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
+        /// <para>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7993,12 +9133,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates and attaches tags to specified resources.</para>
+        /// <para>Adds tags to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
+        /// <para>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8056,12 +9196,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates and attaches tags to specified resources.</para>
+        /// <para>Adds tags to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
+        /// <para>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8080,12 +9220,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates and attaches tags to specified resources.</para>
+        /// <para>Adds tags to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
+        /// <para>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">

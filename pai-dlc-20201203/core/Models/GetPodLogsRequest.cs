@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetPodLogsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters logs by specified containers. Separate multiple container names with commas (,).</para>
+        /// <para>Filters the logs of specified containers. Separate multiple container names with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>pytorch,aimaster-worker</para>
@@ -22,8 +22,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// <summary>
         /// <para>Specifies whether to download the log file. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>false (default): The log file is not downloaded.</description></item>
-        /// <item><description>true: The log file is downloaded.</description></item>
+        /// <item><description>false: does not download the log file.</description></item>
+        /// <item><description>true: downloads the log file.
+        /// Default value: false.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +35,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? DownloadToFile { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. Default value: current time.</para>
+        /// <para>The end time of the query. Default value: the current time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-11-08T17:00:00Z</para>
@@ -54,7 +55,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? MaxLines { get; set; }
 
         /// <summary>
-        /// <para>The node UID. To obtain the node UID, see <a href="https://help.aliyun.com/document_detail/459677.html">GetJob</a>.</para>
+        /// <para>The node UID. For more information about how to obtain a node UID, see <a href="https://help.aliyun.com/document_detail/459677.html">GetJob</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>fe846462-af2c-4521-bd6f-96787a57****</para>

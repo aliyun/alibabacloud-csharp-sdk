@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RoleArn { get; set; }
 
         /// <summary>
-        /// <para>The role type. Valid values: service and user.</para>
+        /// <para>The role type. Valid values: service, user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>service</para>

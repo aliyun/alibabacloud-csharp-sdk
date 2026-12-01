@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class UpdateJobRequest : TeaModel {
         /// <summary>
-        /// <para>The visibility of the job can only be increased, not decreased. Valid values:</para>
+        /// <para>The visibility of the job. The visibility can only be expanded, not reduced. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>PUBLIC: The job is visible to all users in the workspace.</description></item>
         /// </list>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class ListEcsSpecsRequest : TeaModel {
         /// <summary>
-        /// <para>The accelerator type. Valid values:</para>
+        /// <para>Filters by accelerator type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>CPU</description></item>
         /// <item><description>GPU</description></item>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string AcceleratorType { get; set; }
 
         /// <summary>
-        /// <para>The instance types to query. Separate multiple instance types with commas (,).</para>
+        /// <para>The list of instance types to query. Separate multiple instance types with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.g6.large,ecs.g6.xlarge</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The page number. Minimum value: 1.</para>
+        /// <para>The page number. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page in a paging query.</para>
+        /// <para>The number of entries to return on each page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The field by which to sort the returned results. Valid values:</para>
+        /// <para>Sorts the results by the specified response field. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>CPU</description></item>
         /// <item><description>GPU</description></item>

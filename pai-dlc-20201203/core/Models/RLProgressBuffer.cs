@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? Finished { get; set; }
 
         /// <summary>
-        /// <para>The completion percentage of the finished count relative to the target count, up to 100%. This value is provided when the target count is greater than 0. This value is not equivalent to the proportion of currently available samples indicated by the ready count.</para>
+        /// <para>The completion percentage of the finished count relative to the target count, up to 100%. Provided when the target count is greater than 0. This value does not represent the proportion of currently available samples indicated by the ready count.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? TrainBatchSize { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the consumed count is greater than 0, which means that batches have been fetched and the trainer is updating.</para>
+        /// <para>The training indicator. A consumed count greater than 0 indicates that batches have been retrieved and the trainer is updating.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

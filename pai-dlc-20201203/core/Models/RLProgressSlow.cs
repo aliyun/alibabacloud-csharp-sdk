@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public double? Elapsed { get; set; }
 
         /// <summary>
-        /// <para>The log timestamp of the slowest entry in UNIX seconds.</para>
+        /// <para>The log time of the slowest entry in UNIX seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1787474487</para>

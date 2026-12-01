@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RLFlowTransition : TeaModel {
         /// <summary>
-        /// <para>The average duration in seconds.</para>
+        /// <para>The average execution duration in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.9</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The phase identifier. Valid values: dispatch_wait, start_wait, env_prepare, generation, agent_finish, reward, buffer_wait, logprob, ref_logprob, advantage, update, and e2e.</para>
+        /// <para>The stage identifier: dispatch_wait / start_wait / env_prepare / generation / agent_finish / reward / buffer_wait / logprob / ref_logprob / advantage / update / e2e.</para>
         /// 
         /// <b>Example:</b>
         /// <para>traj</para>
@@ -40,17 +40,17 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Key { get; set; }
 
         /// <summary>
-        /// <para>The Chinese name of the phase.</para>
+        /// <para>The Chinese name of the stage.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>生成轨迹</para>
+        /// <para>Trajectory generation</para>
         /// </summary>
         [NameInMap("Label")]
         [Validation(Required=false)]
         public string Label { get; set; }
 
         /// <summary>
-        /// <para>The maximum duration in seconds.</para>
+        /// <para>The maximum execution duration in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9.2</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public double? Max { get; set; }
 
         /// <summary>
-        /// <para>The P50 duration in seconds.</para>
+        /// <para>The P50 execution duration in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.8</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public double? P50 { get; set; }
 
         /// <summary>
-        /// <para>The P90 duration in seconds.</para>
+        /// <para>The P90 execution duration in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5.9</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public double? P90 { get; set; }
 
         /// <summary>
-        /// <para>The P99 duration in seconds.</para>
+        /// <para>The P99 execution duration in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8.6</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public double? P99 { get; set; }
 
         /// <summary>
-        /// <para>The slowest 5 trajectories.</para>
+        /// <para>The top 5 slowest trajectories.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;PromptUid&quot;:&quot;321fa56f-e1e5-4eb3-8047-db7a230c9a75&quot;,&quot;SampleIndex&quot;:&quot;2&quot;,&quot;Sec&quot;:9.2}]</para>

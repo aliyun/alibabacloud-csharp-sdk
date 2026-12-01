@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list and details of TensorBoard instances.</para>
+        /// <para>The Tensorboard list and details.</para>
         /// </summary>
         [NameInMap("Tensorboards")]
         [Validation(Required=false)]
         public List<Tensorboard> Tensorboards { get; set; }
 
         /// <summary>
-        /// <para>The total number of data sources that meet the filter conditions.</para>
+        /// <para>The total number of data sources that meet the conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

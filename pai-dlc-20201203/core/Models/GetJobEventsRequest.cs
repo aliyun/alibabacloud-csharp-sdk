@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetJobEventsRequest : TeaModel {
         /// <summary>
-        /// <para>The end time (UTC) of the event query interval. Default value: current time.</para>
+        /// <para>The end time of the time range to query events in UTC. Default value: the current time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-11-08T18:00:00Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? MaxEventsNum { get; set; }
 
         /// <summary>
-        /// <para>The start time (UTC) of the event query interval. Default value: 7 days ago.</para>
+        /// <para>The start time of the time range to query events in UTC. Default value: 7 days ago.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-11-08T16:00:00Z</para>

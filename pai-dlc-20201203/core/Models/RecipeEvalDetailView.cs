@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RecipeEvalDetailView : TeaModel {
         /// <summary>
-        /// <para>The startup command for the evaluation.</para>
+        /// <para>The startup command for evaluation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>python -m verl.trainer.main_ppo val_only=true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Command { get; set; }
 
         /// <summary>
-        /// <para>The ID of the evaluation child table row, which is always the specifically parsed row.</para>
+        /// <para>The ID of the evaluation child table row, which always represents a specifically parsed row.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3001</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? DetailId { get; set; }
 
         /// <summary>
-        /// <para>The template environment variables of the evaluation child table. The data type is map&lt;string,string&gt;. The values are fully echoed without masking. Therefore, credentials must not be stored in the template. Jobs with Mode=Eval use the values from this child table, which are independent of the training child table.</para>
+        /// <para>The template environment variables of the evaluation child table. The data type is map&lt;string,string&gt;. The values are fully returned without masking. Therefore, do not store credentials in the template. Jobs with Mode=Eval use the values from this child table, which are independent of the training child table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;PYTHONPATH&quot;:&quot;/opt/eval/verl&quot;}</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Image { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the child table is explicitly published by the platform as a shared default evaluation child table. The parsing process first checks the default of the current workspace and then falls back to the public default officially preset and published. A value of false indicates a private detail. Details in other empty workspaces are not automatically used as the public default. Inheritance still requires Resource Access Management (RAM) permissions for the current workspace.</para>
+        /// <para>Specifies whether the child table is explicitly published by the platform as a shared default evaluation child table. The parsing process first queries the default of the current workspace, and then falls back to the public default officially preset and published. A value of false indicates a private detail. Details in other empty workspaces are not automatically used as the public default. Inheritance still requires Resource Access Management (RAM) permissions for the current workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The framework default parameter layer, which echoes the original JSON object.</para>
+        /// <para>The default parameter layer of the framework, which returns the original JSON object.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;data.val_files&quot;:[&quot;/mnt/input/gsm8k/test.parquet&quot;]}</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public Dictionary<string, object> ParamsJson { get; set; }
 
         /// <summary>
-        /// <para>The configuration renderer. Valid values: hydra.</para>
+        /// <para>The configuration renderer. Valid value: hydra.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hydra</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? CurrentIndex { get; set; }
 
         /// <summary>
-        /// <para>The disagg, colocate, or empty string.</para>
+        /// <para>The disagg, colocate, or empty string mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>colocate</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<RLProgressStage> Stages { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the stage pipeline for this step is completed.</para>
+        /// <para>Indicates whether the stage pipeline for the current step is completed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

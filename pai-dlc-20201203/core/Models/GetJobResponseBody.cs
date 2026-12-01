@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// <para>The visibility of the job. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>PUBLIC: Visible to all users in this workspace.</description></item>
-        /// <item><description>PRIVATE: Visible only to you and administrators in this workspace. This is the default value.</description></item>
+        /// <item><description>PRIVATE (default): Visible only to you and administrators in this workspace.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string Branch { get; set; }
 
             /// <summary>
-            /// <para>The code source ID.</para>
+            /// <para>The ID of the code source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>code******</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string CodeSourceId { get; set; }
 
             /// <summary>
-            /// <para>The code commit ID.</para>
+            /// <para>The commit ID of the code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>44da109b59f8596152987eaa8f3b2487xxxxxx</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<GetJobResponseBodyDataSources> DataSources { get; set; }
         public class GetJobResponseBodyDataSources : TeaModel {
             /// <summary>
-            /// <para>The data source ID.</para>
+            /// <para>The ID of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d*******</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string DataSourceId { get; set; }
 
             /// <summary>
-            /// <para>The local mount path. This parameter is optional. Default value: empty (indicating that the mount path in the data source is used).</para>
+            /// <para>The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).</para>
             /// 
             /// <b>Example:</b>
             /// <para>/mnt/data/</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string MountPath { get; set; }
 
             /// <summary>
-            /// <para>The URI of the data source.</para>
+            /// <para>The path of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The display name of the job.</para>
+        /// <para>The job name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tf-mnist-test</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? Duration { get; set; }
 
         /// <summary>
-        /// <para>The parameters for the elastic job.</para>
+        /// <para>The elastic job parameters.</para>
         /// </summary>
         [NameInMap("ElasticSpec")]
         [Validation(Required=false)]
@@ -305,7 +305,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The job replica statuses.</para>
+        /// <para>The job replica status.</para>
         /// </summary>
         [NameInMap("JobReplicaStatuses")]
         [Validation(Required=false)]
@@ -329,7 +329,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobType { get; set; }
 
         /// <summary>
-        /// <para>All pods running in the job.</para>
+        /// <para>All pods that are running the job.</para>
         /// </summary>
         [NameInMap("Pods")]
         [Validation(Required=false)]
@@ -490,7 +490,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The sub-status of the pod, such as the preemption status. Valid values:</para>
+                /// <para>The substatus of the pod, such as the preemption status. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>Normal</description></item>
                 /// <item><description>Evicted</description></item>
@@ -600,7 +600,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The sub-status of the pod, such as the preemption status. Valid values:</para>
+            /// <para>The substatus of the pod, such as the preemption status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Normal</description></item>
             /// <item><description>Evicted</description></item>
@@ -646,7 +646,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The status detail code, which categorizes the sub-status under the current status.</para>
+        /// <para>The reason code, which categorizes the sub-status under the current status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>JobStoppedByUser</para>
@@ -656,7 +656,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ReasonCode { get; set; }
 
         /// <summary>
-        /// <para>The detailed description of the job status.</para>
+        /// <para>The detailed description of the status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Job is stopped by user.</para>
@@ -736,7 +736,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The job restart records.</para>
+        /// <para>The job restart record.</para>
         /// </summary>
         [NameInMap("RestartRecord")]
         [Validation(Required=false)]
@@ -775,6 +775,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 
                 /// <summary>
                 /// <para>The error code.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>499</para>
                 /// </summary>
                 [NameInMap("ErrorCode")]
                 [Validation(Required=false)]
@@ -792,6 +795,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 
                 /// <summary>
                 /// <para>The error source.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>AIMaster</para>
                 /// </summary>
                 [NameInMap("ErrorSource")]
                 [Validation(Required=false)]
@@ -837,7 +843,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public long? JobRestartCount { get; set; }
 
             /// <summary>
-            /// <para>The phase where the event occurred.</para>
+            /// <para>The phase in which the event occurred.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Running</para>
             /// </summary>
             [NameInMap("OccurPhase")]
             [Validation(Required=false)]
@@ -884,7 +893,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string RestartFailReason { get; set; }
 
             /// <summary>
-            /// <para>The restart level, such as pod-level restart or job-level restart.</para>
+            /// <para>The restart level (Pod-level restart or job-level restart).</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>JobLevel</para>
             /// </summary>
             [NameInMap("RestartLevelType")]
             [Validation(Required=false)]
@@ -892,6 +904,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 
             /// <summary>
             /// <para>The restart status.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Succeeded</para>
             /// </summary>
             [NameInMap("RestartStatus")]
             [Validation(Required=false)]
@@ -910,7 +925,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         }
 
         /// <summary>
-        /// <para>The number of retries used and the maximum number of retries allowed for the job.</para>
+        /// <para>The number of retries used and the maximum number of retries for the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0/10</para>
@@ -972,14 +987,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The historical statuses of the job.</para>
+        /// <para>The historical statuses.</para>
         /// </summary>
         [NameInMap("StatusHistory")]
         [Validation(Required=false)]
         public List<StatusTransitionItem> StatusHistory { get; set; }
 
         /// <summary>
-        /// <para>The sub-status of the job, such as the preemption retry status.</para>
+        /// <para>The substatus of the job, such as the preemption retry status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Restarting</para>
@@ -1055,7 +1070,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string DefaultRoute { get; set; }
 
             /// <summary>
-            /// <para>The extended CIDR block. Example: 192.168.0.1/24.</para>
+            /// <para>The extended CIDR blocks. Example: 192.168.0.1/24.</para>
             /// </summary>
             [NameInMap("ExtendedCidrs")]
             [Validation(Required=false)]

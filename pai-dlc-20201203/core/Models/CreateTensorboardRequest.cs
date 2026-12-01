@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// <summary>
         /// <para>The visibility of the job. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PUBLIC: The job is visible to all users in the workspace.</description></item>
-        /// <item><description>PRIVATE: The job is visible only to you and administrators in the workspace.</description></item>
+        /// <item><description>PUBLIC: visible to all users in the workspace.</description></item>
+        /// <item><description>PRIVATE: visible only to you and administrators in the workspace.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The maximum running duration. Unit: minutes.</para>
+        /// <para>The maximum running duration in minutes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>240</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? MaxRunningTimeMinutes { get; set; }
 
         /// <summary>
-        /// <para>The memory size. Unit: GB.</para>
+        /// <para>The memory size in GB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? Memory { get; set; }
 
         /// <summary>
-        /// <para>The extended fields of custom dataset in JSON format. Currently, MountPath is supported, which specifies the custom mount path of custom dataset.</para>
+        /// <para>The extended fields of custom dataset in JSON format. Currently, the MountPath field is supported to specify the custom mount path for custom dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;mountpath&quot;:&quot;/root/data/&quot;}</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Options { get; set; }
 
         /// <summary>
-        /// <para>The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.</para>
+        /// <para>The priority of the job. Valid values: 1 to 9. Default value: 1.</para>
         /// <list type="bullet">
         /// <item><description>1: the lowest priority.</description></item>
         /// <item><description>9: the highest priority.</description></item>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<TensorboardDataSourceSpec> TensorboardDataSources { get; set; }
 
         /// <summary>
-        /// <para>The pay-as-you-go configuration information of the TensorBoard instance, which is used to create a TensorBoard job that uses pay-as-you-go resources.</para>
+        /// <para>The pay-as-you-go configuration for TensorBoard, which is used to create a TensorBoard job that uses pay-as-you-go resources.</para>
         /// </summary>
         [NameInMap("TensorboardSpec")]
         [Validation(Required=false)]

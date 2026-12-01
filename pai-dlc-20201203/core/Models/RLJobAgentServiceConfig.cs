@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RLJobAgentServiceConfig : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable the companion AgentService for the job. Default value: false.</para>
+        /// <para>Specifies whether to enable the associated AgentService for the job. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// <para>The list of name-value environment variables for AgentService. You cannot overwrite platform-reserved variables. The GetRLJob operation returns an asterisk (*) for the values of E2B_API_KEY and platform-specified credentials, and keeps other values unchanged. Automatic masking is not guaranteed for all custom sensitive values.</para>
+        /// <para>The list of name-value environment variables. You cannot override platform-reserved variables. The GetRLJob operation returns an asterisk (*) for the values of E2B_API_KEY and platform-specified credentials, and keeps other values unchanged. Automatic masking is not guaranteed for all custom sensitive values.</para>
         /// </summary>
         [NameInMap("Env")]
         [Validation(Required=false)]

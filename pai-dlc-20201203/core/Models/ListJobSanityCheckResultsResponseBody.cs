@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class ListJobSanityCheckResultsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1AC9xxx-3xxx-5xxx2-xxxx-FA5</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestID { get; set; }
 
         /// <summary>
-        /// <para>All computing power health check results.</para>
+        /// <para>The computing power health check results.</para>
         /// </summary>
         [NameInMap("SanityCheckResults")]
         [Validation(Required=false)]

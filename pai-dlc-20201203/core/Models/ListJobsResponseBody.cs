@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class ListJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The job list.</para>
+        /// <para>The list of jobs.</para>
         /// </summary>
         [NameInMap("Jobs")]
         [Validation(Required=false)]
         public List<JobItem> Jobs { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used for troubleshooting and diagnostics.</para>
+        /// <para>The request ID. Used for troubleshooting and technical support.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of jobs that meet the filtering conditions.</para>
+        /// <para>The total number of jobs that meet the filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
