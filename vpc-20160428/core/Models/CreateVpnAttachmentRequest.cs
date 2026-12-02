@@ -469,6 +469,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public class CreateVpnAttachmentRequestTunnelOptionsSpecificationTunnelBgpConfig : TeaModel {
                 /// <summary>
                 /// <para>The autonomous system number (ASN) on the Alibaba Cloud side of the tunnel. Valid values: <b>1</b> to <b>4294967295</b>. Default value: <b>45104</b>.</para>
+                /// <remarks>
+                /// <para>We recommend that you use a private ASN to establish a BGP connection with Alibaba Cloud. For more information about the ranges of private ASNs, see the related documentation.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <para>65530</para>

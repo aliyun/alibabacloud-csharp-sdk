@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The NAT gateway instance ID.</para>
+        /// <para>The instance ID of the NAT gateway.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ngw-bp1b0lic8uz4r6vf2****</para>
@@ -73,8 +73,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The source match type of the rate limiting rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>CIDR</b>: CIDR block match. This is the default value.</description></item>
-            /// <item><description><b>TUNNEL</b>: tunnel match. If this value is specified, a corresponding SNAT rule of the TUNNEL type must exist.</description></item>
+            /// <item><description><b>CIDR</b>: CIDR block match (default value).</description></item>
+            /// <item><description><b>TUNNEL</b>: Tunnel match. If this value is specified, a corresponding SNAT rule of the TUNNEL type must exist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -124,9 +124,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The status of the rate limiting rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Created</b>: The rule is available.</description></item>
-            /// <item><description><b>Deleting</b>: The rule is being deleted.</description></item>
-            /// <item><description><b>Modifying</b>: The rule is being modified.</description></item>
+            /// <item><description><b>Created</b>: Available.</description></item>
+            /// <item><description><b>Deleting</b>: Being deleted.</description></item>
+            /// <item><description><b>Modifying</b>: Being modified.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The tunnel index. If the MatchType parameter is set to TUNNEL, a corresponding SNAT rule must exist.</para>
+            /// <para>The tunnel index. If MatchType is set to TUNNEL, a corresponding SNAT rule must exist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

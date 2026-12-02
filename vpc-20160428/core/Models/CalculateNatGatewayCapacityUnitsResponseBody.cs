@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class CalculateNatGatewayCapacityUnitsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the calculated equivalent reserved CUs.</para>
+        /// <para>The details of the calculated equivalent resource reservation CUs.</para>
         /// </summary>
         [NameInMap("NatGatewayCapacity")]
         [Validation(Required=false)]

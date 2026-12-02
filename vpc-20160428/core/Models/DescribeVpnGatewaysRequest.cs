@@ -28,8 +28,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The type of the VPN gateway. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Traditional: a traditional VPN gateway that supports both IPsec-VPN and SSL-VPN features.</description></item>
-        /// <item><description>Enhanced.SiteToSite: an enhanced site-to-cloud VPN gateway that supports only the IPsec-VPN feature.</description></item>
+        /// <item><description>Traditional: traditional VPN gateway that covers IPsec and SSL features.</description></item>
+        /// <item><description>Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query. Valid values: <b>1</b> to <b>50</b>. Default value: <b>10</b>.</para>
+        /// <para>The number of entries per page for paging queries. Valid values: <b>1</b> to <b>50</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

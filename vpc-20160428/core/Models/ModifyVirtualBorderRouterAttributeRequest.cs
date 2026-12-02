@@ -14,12 +14,12 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <list type="bullet">
         /// <item><description><b>VlanId</b>: the VLAN ID of the VBR instance.</description></item>
         /// <item><description><b>CircuitCode</b>: the circuit encoding provided by the carrier for the Express Connect circuit.</description></item>
-        /// <item><description><b>LocalGatewayIp</b>: the IP address of the VBR on the Alibaba Cloud side.</description></item>
-        /// <item><description><b>PeerGatewayIp</b>: the IP address of the VBR on the customer side.</description></item>
-        /// <item><description><b>PeeringSubnetMask</b>: the subnet mask of the IP addresses of the VBR on the Alibaba Cloud side and the customer side.</description></item>
-        /// <item><description><b>LocalIpv6GatewayIp</b>: the IPv6 address of the VBR on the Alibaba Cloud side.</description></item>
-        /// <item><description><b>PeerIpv6GatewayIp</b>: the IPv6 address of the VBR on the customer side.</description></item>
-        /// <item><description><b>PeeringIpv6SubnetMask</b>: the subnet mask of the IPv6 addresses of the VBR on the Alibaba Cloud side and the customer side.</description></item>
+        /// <item><description><b>LocalGatewayIp</b>: the IP address of the VBR instance on the Alibaba Cloud side.</description></item>
+        /// <item><description><b>PeerGatewayIp</b>: the IP address of the VBR instance on the customer side.</description></item>
+        /// <item><description><b>PeeringSubnetMask</b>: the subnet mask of the IP addresses of the VBR instance on the Alibaba Cloud side and the customer side.</description></item>
+        /// <item><description><b>LocalIpv6GatewayIp</b>: the IPv6 address of the VBR instance on the Alibaba Cloud side.</description></item>
+        /// <item><description><b>PeerIpv6GatewayIp</b>: the IPv6 address of the VBR instance on the customer side.</description></item>
+        /// <item><description><b>PeeringIpv6SubnetMask</b>: the subnet mask of the IPv6 addresses of the VBR instance on the Alibaba Cloud side and the customer side.</description></item>
         /// <item><description><b>ipv6Enable</b>: specifies whether to enable IPv6.</description></item>
         /// <item><description><b>PhysicalConnectionId</b>: the instance ID of the Express Connect circuit.</description></item>
         /// </list>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string AssociatedPhysicalConnections { get; set; }
 
         /// <summary>
-        /// <para>The bandwidth value. Unit: Mbit/s.</para>
+        /// <para>The bandwidth. Unit: Mbit/s.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</para>
+        /// <para>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</para>
         /// <remarks>
         /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request is unique.</para>
         /// </remarks>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The description of the VBR.</para>
-        /// <para>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The description must be 2 to 256 characters in length. It must start with a letter or a Chinese character, and cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? DetectMultiplier { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable IPv6.</para>
+        /// <para>Specifies whether to enable IPv6. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>true</b>: enables IPv6.</para>
         /// </description></item>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? MinRxInterval { get; set; }
 
         /// <summary>
-        /// <para>The send interval for Bidirectional Forwarding Detection (BFD) packets. Valid values: <b>200</b> to <b>1000</b>. Unit: milliseconds.</para>
+        /// <para>Configures the send interval for Bidirectional Forwarding Detection (BFD) packets. Valid values: <b>200</b> to <b>1000</b>. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>300</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The maximum transmission unit (MTU) value supported by the VBR. Valid values: 1500 and 8500.
-        /// You can set this value only when the VBR is associated with an Express Connect Router (ECR). This value also affects all other VBRs and VPCs within the same ECR.</para>
+        /// You can set this value only when the VBR is associated with an Express Connect Router (ECR). This value also affects all other VBRs and VPCs in the same ECR.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1500</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The name of the VBR.</para>
-        /// <para>The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-). It cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and can contain digits, underscores (_), and hyphens (-). It cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>VBR</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <list type="bullet">
         /// <item><description><para>Only the owner of the VBR can specify or modify this property.</para>
         /// </description></item>
-        /// <item><description><para>This parameter is required when you create a VBR for the owner of the Express Connect circuit. This parameter is not required when you create a VBR for another account.</para>
+        /// <item><description><para>This parameter is required when you create a VBR for the owner of the Express Connect circuit, and is not required when you create a VBR for another account.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to allow service access between data centers.</para>
+        /// <para>Specifies whether to allow service access between data centers. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>true: allows service access between data centers.</para>
         /// </description></item>

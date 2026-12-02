@@ -11,9 +11,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
     public class CreateRouterInterfaceRequest : TeaModel {
         /// <summary>
         /// <para>The ID of the access point to which the VBR belongs. </para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36062.html">DescribeAccessPoints</a> operation to query the IDs of access points for Express Connect circuits.  </para>
+        /// <para>You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeAccessPoints">DescribeAccessPoints</a> operation to query the ID of the Express Connect circuit access point.  </para>
         /// <remarks>
-        /// <para>This parameter is required when you connect to an Express Connect circuit.</para>
+        /// <para>This parameter is required in Express Connect circuit scenarios.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -28,11 +28,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <list type="bullet">
         /// <item><description><para><b>false</b> (default): disables automatic payment. You must complete the payment in the User Center after the order is generated.   </para>
         /// </description></item>
-        /// <item><description><para><b>true</b>: enables automatic payment. The system automatically pays the order.</para>
+        /// <item><description><para><b>true</b>: enables automatic payment. The order is automatically paid.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is required when <b>InstanceChargeType</b> is set to <b>PrePaid</b>.</para>
+        /// <para>This parameter is required if <b>InstanceChargeType</b> is set to <b>PrePaid</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -45,8 +45,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to enable auto-renewal. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>false</b> (default): no.</description></item>
-        /// <item><description><b>true</b>: yes.</description></item>
+        /// <item><description><b>false</b> (default): disables auto-renewal.</description></item>
+        /// <item><description><b>true</b>: enables auto-renewal.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The description of the router interface.  </para>
-        /// <para>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with http:// or https://.</para>
         /// 
         /// <b>Example:</b>
         /// <para>abcabc</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the router interface is an uplink router interface of a VBR created in fast connection mode. Fast connection mode allows the router interfaces at the VBR and VPC ends to be automatically connected after they are created. Valid values:</para>
+        /// <para>Specifies whether the router interface is an uplink router interface created in fast connection mode for a VBR. The fast connection mode automatically connects the router interfaces at the VBR and VPC ends after they are created. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: yes.</description></item>
         /// <item><description><b>false</b> (default): no.</description></item>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>When <b>FastLinkMode</b> is set to <b>true</b>, <b>Role</b> must be set to <b>InitiatingSide</b>, and <b>AccessPointId</b>, <b>OppositeRouterType</b>, <b>OppsiteRouterId</b>, and <b>OppositeInterfaceOwnerId</b> are required.</description></item>
+        /// <item><description>If <b>FastLinkMode</b> is set to <b>true</b>, <b>Role</b> must be set to <b>InitiatingSide</b>, and <b>AccessPointId</b>, <b>OppositeRouterType</b>, <b>OppositeRouterId</b>, and <b>OppositeInterfaceOwnerId</b> are required.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -104,9 +104,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public bool? FastLinkMode { get; set; }
 
         /// <summary>
-        /// <para>The source IP address for health checks. It must be an unused IP address in the local VPC. </para>
+        /// <para>The source IP address for health checks. The IP address must be an unused IP address in the local VPC. </para>
         /// <remarks>
-        /// <para>You can specify this parameter when you connect to an Express Connect circuit.</para>
+        /// <para>You can specify this parameter in Express Connect circuit scenarios.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The destination IP address for health checks. </para>
         /// <remarks>
-        /// <para>This parameter is required when <b>HealthCheckSourceIp</b> is specified.</para>
+        /// <para>This parameter is required if <b>HealthCheckSourceIp</b> is specified.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The ID of the access point to which the peer belongs.</para>
         /// <remarks>
-        /// <para>This parameter is required when the peer router interface belongs to a VBR. It cannot be modified after the router interface is created.</para>
+        /// <para>This parameter is required if the peer router interface belongs to a VBR. The parameter cannot be modified after the router interface is created.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string OppositeInterfaceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the accepter.</para>
+        /// <para>The region ID of the connection accepter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -213,9 +213,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The type of the router associated with the peer router interface. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para><b>VRouter</b>: vRouter.</para>
+        /// <item><description><para><b>VRouter</b>: a vRouter.</para>
         /// </description></item>
-        /// <item><description><para><b>VBR</b>: Virtual Border Router.</para>
+        /// <item><description><para><b>VBR</b>: a Virtual Border Router (VBR).</para>
         /// </description></item>
         /// </list>
         /// 
@@ -237,13 +237,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The subscription duration. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para>If you select monthly subscription, valid values are <b>1</b> to <b>9</b>.</para>
+        /// <item><description><para>If you select monthly billing, valid values are <b>1</b> to <b>9</b>.</para>
         /// </description></item>
-        /// <item><description><para>If you select yearly subscription, valid values are <b>1</b> to <b>3</b>.</para>
+        /// <item><description><para>If you select yearly billing, valid values are <b>1</b> to <b>3</b>.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is required when <b>InstanceChargeType</b> is set to <b>PrePaid</b>.</para>
+        /// <para>This parameter is required if <b>InstanceChargeType</b> is set to <b>PrePaid</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -256,13 +256,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The billing cycle of the subscription. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para><b>Month</b> (default): monthly subscription.</para>
+        /// <item><description><para><b>Month</b> (default): monthly billing.</para>
         /// </description></item>
-        /// <item><description><para><b>Year</b>: yearly subscription.</para>
+        /// <item><description><para><b>Year</b>: yearly billing.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is required when <b>InstanceChargeType</b> is set to <b>PrePaid</b>.</para>
+        /// <para>This parameter is required if <b>InstanceChargeType</b> is set to <b>PrePaid</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -306,9 +306,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The role of the router interface. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para><b>InitiatingSide</b>: requester.   </para>
+        /// <item><description><para><b>InitiatingSide</b>: the connection initiator.   </para>
         /// </description></item>
-        /// <item><description><para><b>AcceptingSide</b>: accepter.</para>
+        /// <item><description><para><b>AcceptingSide</b>: the connection accepter.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -334,9 +334,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The type of the router associated with the router interface. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para><b>VRouter</b>: vRouter.</para>
+        /// <item><description><para><b>VRouter</b>: a vRouter.</para>
         /// </description></item>
-        /// <item><description><para><b>VBR</b>: Virtual Border Router.</para>
+        /// <item><description><para><b>VBR</b>: a Virtual Border Router (VBR).</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -377,7 +377,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>When <b>Role</b> is set to <b>AcceptingSide</b> (accepter), set <b>Spec</b> to <b>Negative</b>. This means that specifications are not required when you create an accepter router interface.</para>
+        /// <para>If <b>Role</b> is set to <b>AcceptingSide</b> (connection accepter), set <b>Spec</b> to <b>Negative</b>. This means that no specification is required when you create a router interface for the connection accepter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -397,7 +397,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public class CreateRouterInterfaceRequestTags : TeaModel {
             /// <summary>
             /// <para>The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. This value cannot be an empty string.</para>
-            /// <para>A tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>A tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceDept</para>
@@ -408,7 +408,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
             /// <summary>
             /// <para>The tag value of the resource. You can specify up to 20 tag values. This value can be an empty string.</para>
-            /// <para>A tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>A tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceJoshua</para>

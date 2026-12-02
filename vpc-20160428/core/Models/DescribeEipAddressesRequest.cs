@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <para>The ID of the EIP to query. </para>
         /// <para>You can enter up to 50 EIP instance IDs. Separate multiple instance IDs with commas (,).</para>
         /// <remarks>
-        /// <para>If you specify both <b>EipAddress</b> and <b>AllocationId</b>, you can enter up to 50 EIP instance IDs for <b>AllocationId</b> and up to 50 EIP addresses for <b>EipAddress</b>.</para>
+        /// <para>If you specify both the <b>EipAddress</b> and <b>AllocationId</b> parameters, you can enter up to 50 EIP instance IDs for <b>AllocationId</b> and up to 50 EIP addresses for <b>EipAddress</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string AssociatedInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the cloud service instance to associate with. Valid values: </para>
+        /// <para>The type of the cloud service instance to attach to the EIP. Valid values: </para>
         /// <list type="bullet">
         /// <item><description><b>EcsInstance</b> (default): an ECS instance in a VPC.</description></item>
         /// <item><description><b>SlbInstance</b>: a CLB instance in a VPC.</description></item>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <item><description><b>IpAddress</b>: an IP address.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>You can associate only one EIP with each ECS instance, CLB instance, high-availability virtual IP address, or IP address at a time. You can associate multiple EIPs with a NAT gateway. The number of EIPs that can be associated with a secondary ENI depends on the EIP association mode. For more information, see <a href="https://help.aliyun.com/document_detail/72125.html">Overview of EIPs</a>.</para>
+        /// <para>You can attach only one EIP to each ECS instance, CLB instance, high-availability virtual IP address, or IP address at a time. You can attach multiple EIPs to a NAT gateway. The number of EIPs that can be attached to a secondary ENI depends on the EIP attach mode. For more information, see <a href="https://help.aliyun.com/document_detail/72125.html">Overview of elastic IP addresses</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -97,9 +97,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: sends a check request and does not query resources. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the check, the corresponding error is returned. If the request passes the check, the <c>DryRunOperation</c> error code is returned.</para>
+        /// <item><description><para><b>true</b>: sends a precheck request without querying the resource status. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <c>DryRunOperation</c> error code is returned.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): sends a regular request. If the request passes the check, the HTTP 2xx status code is returned and the operation is performed.</para>
+        /// <item><description><para><b>false</b> (default): sends a normal request. After the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <para>The IP address of the EIP to query.</para>
         /// <para>You can enter up to 50 EIP addresses. Separate multiple IP addresses with commas (,).</para>
         /// <remarks>
-        /// <para>If you specify both <b>EipAddress</b> and <b>AllocationId</b>, you can enter up to 50 EIP addresses for <b>EipAddress</b> and up to 50 EIP instance IDs for <b>AllocationId</b>.</para>
+        /// <para>If you specify both the <b>EipAddress</b> and <b>AllocationId</b> parameters, you can enter up to 50 EIP addresses for <b>EipAddress</b> and up to 50 EIP instance IDs for <b>AllocationId</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -138,10 +138,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The line type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>BGP</b> (default): BGP (multi-ISP) line. BGP (multi-ISP) EIPs are supported in all regions.</description></item>
-        /// <item><description><b>BGP_PRO</b>: BGP (multi-ISP) Pro line. BGP (multi-ISP) Pro EIPs are supported only in the China (Hong Kong), Singapore, Japan (Tokyo), Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.</description></item>
+        /// <item><description><b>BGP</b> (default): BGP (multi-ISP) line. EIPs of the BGP (multi-ISP) line are supported in all regions.</description></item>
+        /// <item><description><b>BGP_PRO</b>: BGP (multi-ISP)_Pro line. EIPs of the BGP (multi-ISP)_Pro line are supported only in the Hong Kong (China), Singapore, Japan (Tokyo), Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.</description></item>
         /// </list>
-        /// <para>For more information about BGP (multi-ISP) and BGP (multi-ISP) Pro lines, see <a href="https://help.aliyun.com/document_detail/32321.html">EIP line types</a>.</para>
+        /// <para>For more information about the BGP (multi-ISP) line and BGP (multi-ISP)_Pro line, see <a href="https://help.aliyun.com/document_detail/32321.html">EIP line types</a>.</para>
         /// <para>If you are a whitelisted user of single-ISP bandwidth, you can also select the following types:</para>
         /// <list type="bullet">
         /// <item><description><b>ChinaTelecom</b>: China Telecom</description></item>
@@ -161,11 +161,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string ISP { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include inactive subscription data. Valid values:</para>
+        /// <para>Specifies whether to include subscription data that has not taken effect. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b> (default): does not include inactive subscription data.</para>
+        /// <item><description><para><b>false</b> (default): does not include subscription data that has not taken effect</para>
         /// </description></item>
-        /// <item><description><para><b>true</b>: includes inactive subscription data.</para>
+        /// <item><description><para><b>true</b>: includes subscription data that has not taken effect</para>
         /// </description></item>
         /// </list>
         /// 
@@ -179,9 +179,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The lock type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>financial</b>: locked due to overdue payments.</para>
+        /// <item><description><para><b>financial</b>: The EIP is locked due to overdue payments.</para>
         /// </description></item>
-        /// <item><description><para><b>security</b>: locked due to security reasons.</para>
+        /// <item><description><para><b>security</b>: The EIP is locked due to security reasons.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Maximum value: <b>100</b>. Default value: <b>10</b>.</para>
+        /// <para>The number of entries per page for a paged query. Maximum value: <b>100</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -263,8 +263,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether Anti-DDoS (Enhanced) is enabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>false</b>: disabled.</description></item>
-        /// <item><description><b>true</b>: enabled.</description></item>
+        /// <item><description><b>false</b>: Anti-DDoS (Enhanced) is disabled.</description></item>
+        /// <item><description><b>true</b>: Anti-DDoS (Enhanced) is enabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -302,15 +302,15 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The status of the EIP. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Associating</b>: being associated.</para>
+        /// <item><description><para><b>Associating</b>: The EIP is being associated.</para>
         /// </description></item>
-        /// <item><description><para><b>Unassociating</b>: being disassociated.</para>
+        /// <item><description><para><b>Unassociating</b>: The EIP is being disassociated.</para>
         /// </description></item>
-        /// <item><description><para><b>InUse</b>: allocated.</para>
+        /// <item><description><para><b>InUse</b>: The EIP is allocated.</para>
         /// </description></item>
-        /// <item><description><para><b>Available</b>: available.</para>
+        /// <item><description><para><b>Available</b>: The EIP is available.</para>
         /// </description></item>
-        /// <item><description><para><b>Releasing</b>: being released.</para>
+        /// <item><description><para><b>Releasing</b>: The EIP is being released.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -329,7 +329,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<DescribeEipAddressesRequestTag> Tag { get; set; }
         public class DescribeEipAddressesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. You can enter up to 20 tag keys. If you specify this parameter, it cannot be an empty string.</para>
+            /// <para>The tag key. You can specify up to 20 tag keys. If you specify this parameter, it cannot be an empty string.</para>
             /// <para>A tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
@@ -340,7 +340,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. You can enter up to 20 tag values. If you specify this parameter, it can be an empty string.</para>
+            /// <para>The tag value. You can specify up to 20 tag values. If you specify this parameter, it can be an empty string.</para>
             /// <para>A tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>

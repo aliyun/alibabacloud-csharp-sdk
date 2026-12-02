@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatus CapacityReservationStatus { get; set; }
         public class ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatus : TeaModel {
             /// <summary>
-            /// <para>The reason for the processing failure.</para>
+            /// <para>The reason for the failure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>No Available Resource</para>
@@ -29,11 +29,16 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The status of the resource reservation. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>pending: The reservation is in progress.</description></item>
-            /// <item><description>provisioned: The reservation is completed.</description></item>
-            /// <item><description>failed: The reservation failed.</description></item>
-            /// <item><description>deleting: The reservation is being deleted.</description></item>
-            /// <item><description>deleted: The reservation is deleted.</description></item>
+            /// <item><description><para>pending: The reservation is in progress.</para>
+            /// </description></item>
+            /// <item><description><para>provisioned: The resource is reserved.</para>
+            /// </description></item>
+            /// <item><description><para>failed: The reservation failed.</para>
+            /// </description></item>
+            /// <item><description><para>deleting: The reservation is being deleted.</para>
+            /// </description></item>
+            /// <item><description><para>deleted: The reservation is deleted.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -46,7 +51,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The remaining number of times that you can downgrade or cancel the resource reservation.</para>
+        /// <para>The remaining number of times that you can downgrade the configuration or cancel the resource reservation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -63,7 +68,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public ModifyNatGatewayCapacityReservationResponseBodyNatGatewayCapacity NatGatewayCapacity { get; set; }
         public class ModifyNatGatewayCapacityReservationResponseBodyNatGatewayCapacity : TeaModel {
             /// <summary>
-            /// <para>The number of LCUs reserved per hour.</para>
+            /// <para>The number of load balancer capacity units (LCUs) reserved per hour.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -112,7 +117,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public int? Cps { get; set; }
 
             /// <summary>
-            /// <para>The number of packets per second.</para>
+            /// <para>The number of packets. Unit: PPS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3200000</para>

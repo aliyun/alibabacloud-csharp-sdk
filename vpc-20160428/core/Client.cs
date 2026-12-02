@@ -1788,18 +1788,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds one or more traffic mirror sources to a traffic mirror session.</para>
+        /// <para>Adds traffic mirror sources to a traffic mirror session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>AddSourcesToTrafficMirrorSession</b> operation is asynchronous. The system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the addition status of the traffic mirror sources:<list type="bullet">
+        /// <item><description>The <b>AddSourcesToTrafficMirrorSession</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the addition status of the traffic mirror sources:<list type="bullet">
         /// <item><description>If the traffic mirror session is in the <b>Modifying</b> state, the traffic mirror sources are being added.</description></item>
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror sources are added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot call the <b>AddSourcesToTrafficMirrorSession</b> operation to concurrently add traffic mirror sources to the same traffic mirror session.</description></item>
+        /// <item><description>You cannot call the <b>AddSourcesToTrafficMirrorSession</b> operation to add traffic mirror sources to the same traffic mirror session concurrently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1874,18 +1874,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds one or more traffic mirror sources to a traffic mirror session.</para>
+        /// <para>Adds traffic mirror sources to a traffic mirror session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>AddSourcesToTrafficMirrorSession</b> operation is asynchronous. The system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the addition status of the traffic mirror sources:<list type="bullet">
+        /// <item><description>The <b>AddSourcesToTrafficMirrorSession</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the addition status of the traffic mirror sources:<list type="bullet">
         /// <item><description>If the traffic mirror session is in the <b>Modifying</b> state, the traffic mirror sources are being added.</description></item>
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror sources are added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot call the <b>AddSourcesToTrafficMirrorSession</b> operation to concurrently add traffic mirror sources to the same traffic mirror session.</description></item>
+        /// <item><description>You cannot call the <b>AddSourcesToTrafficMirrorSession</b> operation to add traffic mirror sources to the same traffic mirror session concurrently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1960,18 +1960,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds one or more traffic mirror sources to a traffic mirror session.</para>
+        /// <para>Adds traffic mirror sources to a traffic mirror session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>AddSourcesToTrafficMirrorSession</b> operation is asynchronous. The system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the addition status of the traffic mirror sources:<list type="bullet">
+        /// <item><description>The <b>AddSourcesToTrafficMirrorSession</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the addition status of the traffic mirror sources:<list type="bullet">
         /// <item><description>If the traffic mirror session is in the <b>Modifying</b> state, the traffic mirror sources are being added.</description></item>
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror sources are added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot call the <b>AddSourcesToTrafficMirrorSession</b> operation to concurrently add traffic mirror sources to the same traffic mirror session.</description></item>
+        /// <item><description>You cannot call the <b>AddSourcesToTrafficMirrorSession</b> operation to add traffic mirror sources to the same traffic mirror session concurrently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1990,18 +1990,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds one or more traffic mirror sources to a traffic mirror session.</para>
+        /// <para>Adds traffic mirror sources to a traffic mirror session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>AddSourcesToTrafficMirrorSession</b> operation is asynchronous. The system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the addition status of the traffic mirror sources:<list type="bullet">
+        /// <item><description>The <b>AddSourcesToTrafficMirrorSession</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the addition status of the traffic mirror sources:<list type="bullet">
         /// <item><description>If the traffic mirror session is in the <b>Modifying</b> state, the traffic mirror sources are being added.</description></item>
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror sources are added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot call the <b>AddSourcesToTrafficMirrorSession</b> operation to concurrently add traffic mirror sources to the same traffic mirror session.</description></item>
+        /// <item><description>You cannot call the <b>AddSourcesToTrafficMirrorSession</b> operation to add traffic mirror sources to the same traffic mirror session concurrently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12303,8 +12303,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>The <b>CreateFlowLog</b> operation is asynchronous. The system returns an instance ID, but the flow log is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/448670.html">DescribeFlowLogs</a> operation to query the creation status of the flow log:</para>
         /// <list type="bullet">
-        /// <item><description>If the flow log is in the <b>Activating</b> state, the flow log is being created.</description></item>
-        /// <item><description>If the flow log is in the <b>Active</b> state, the flow log is created and started.</description></item>
+        /// <item><description>When the flow log is in the <b>Activating</b> state, the flow log is being created.</description></item>
+        /// <item><description>When the flow log is in the <b>Active</b> state, the flow log is created and started.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12422,8 +12422,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>The <b>CreateFlowLog</b> operation is asynchronous. The system returns an instance ID, but the flow log is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/448670.html">DescribeFlowLogs</a> operation to query the creation status of the flow log:</para>
         /// <list type="bullet">
-        /// <item><description>If the flow log is in the <b>Activating</b> state, the flow log is being created.</description></item>
-        /// <item><description>If the flow log is in the <b>Active</b> state, the flow log is created and started.</description></item>
+        /// <item><description>When the flow log is in the <b>Activating</b> state, the flow log is being created.</description></item>
+        /// <item><description>When the flow log is in the <b>Active</b> state, the flow log is created and started.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12541,8 +12541,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>The <b>CreateFlowLog</b> operation is asynchronous. The system returns an instance ID, but the flow log is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/448670.html">DescribeFlowLogs</a> operation to query the creation status of the flow log:</para>
         /// <list type="bullet">
-        /// <item><description>If the flow log is in the <b>Activating</b> state, the flow log is being created.</description></item>
-        /// <item><description>If the flow log is in the <b>Active</b> state, the flow log is created and started.</description></item>
+        /// <item><description>When the flow log is in the <b>Activating</b> state, the flow log is being created.</description></item>
+        /// <item><description>When the flow log is in the <b>Active</b> state, the flow log is created and started.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12568,8 +12568,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>The <b>CreateFlowLog</b> operation is asynchronous. The system returns an instance ID, but the flow log is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/448670.html">DescribeFlowLogs</a> operation to query the creation status of the flow log:</para>
         /// <list type="bullet">
-        /// <item><description>If the flow log is in the <b>Activating</b> state, the flow log is being created.</description></item>
-        /// <item><description>If the flow log is in the <b>Active</b> state, the flow log is created and started.</description></item>
+        /// <item><description>When the flow log is in the <b>Activating</b> state, the flow log is being created.</description></item>
+        /// <item><description>When the flow log is in the <b>Active</b> state, the flow log is created and started.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16640,17 +16640,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a rate limiting rule to throttle traffic from specified source CIDR blocks.</para>
+        /// <para>Creates a rate limiting rule to limit the bandwidth for specified source CIDR blocks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term NAT gateway in this document refers to both types unless otherwise specified.
+        /// <para>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term &quot;NAT gateway&quot; in this topic refers to both types of NAT gateways unless otherwise specified.
         /// When you call this operation to add a rate limiting rule, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The CreateNatRateLimitRule operation is asynchronous. The system returns a rate limiting rule ID, but the rule is not immediately added. The addition task is still running in the background.<list type="bullet">
-        /// <item><description>If the rule is in the Creating state, the source IP address rate limiting rule is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the rule is in the Available state, the source IP address rate limiting rule is created.</description></item>
+        /// <item><description>The CreateNatRateLimitRule operation is asynchronous. After you send the request, the system returns a rate limiting rule ID. However, the rule is not immediately created, and the system continues to process the request in the background.<list type="bullet">
+        /// <item><description>If the rule is in the Creating state, the source IP address-based rate limiting rule is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the rule is in the Available state, the source IP address-based rate limiting rule is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -16731,17 +16731,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a rate limiting rule to throttle traffic from specified source CIDR blocks.</para>
+        /// <para>Creates a rate limiting rule to limit the bandwidth for specified source CIDR blocks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term NAT gateway in this document refers to both types unless otherwise specified.
+        /// <para>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term &quot;NAT gateway&quot; in this topic refers to both types of NAT gateways unless otherwise specified.
         /// When you call this operation to add a rate limiting rule, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The CreateNatRateLimitRule operation is asynchronous. The system returns a rate limiting rule ID, but the rule is not immediately added. The addition task is still running in the background.<list type="bullet">
-        /// <item><description>If the rule is in the Creating state, the source IP address rate limiting rule is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the rule is in the Available state, the source IP address rate limiting rule is created.</description></item>
+        /// <item><description>The CreateNatRateLimitRule operation is asynchronous. After you send the request, the system returns a rate limiting rule ID. However, the rule is not immediately created, and the system continues to process the request in the background.<list type="bullet">
+        /// <item><description>If the rule is in the Creating state, the source IP address-based rate limiting rule is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the rule is in the Available state, the source IP address-based rate limiting rule is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -16822,17 +16822,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a rate limiting rule to throttle traffic from specified source CIDR blocks.</para>
+        /// <para>Creates a rate limiting rule to limit the bandwidth for specified source CIDR blocks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term NAT gateway in this document refers to both types unless otherwise specified.
+        /// <para>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term &quot;NAT gateway&quot; in this topic refers to both types of NAT gateways unless otherwise specified.
         /// When you call this operation to add a rate limiting rule, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The CreateNatRateLimitRule operation is asynchronous. The system returns a rate limiting rule ID, but the rule is not immediately added. The addition task is still running in the background.<list type="bullet">
-        /// <item><description>If the rule is in the Creating state, the source IP address rate limiting rule is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the rule is in the Available state, the source IP address rate limiting rule is created.</description></item>
+        /// <item><description>The CreateNatRateLimitRule operation is asynchronous. After you send the request, the system returns a rate limiting rule ID. However, the rule is not immediately created, and the system continues to process the request in the background.<list type="bullet">
+        /// <item><description>If the rule is in the Creating state, the source IP address-based rate limiting rule is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the rule is in the Available state, the source IP address-based rate limiting rule is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -16853,17 +16853,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a rate limiting rule to throttle traffic from specified source CIDR blocks.</para>
+        /// <para>Creates a rate limiting rule to limit the bandwidth for specified source CIDR blocks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term NAT gateway in this document refers to both types unless otherwise specified.
+        /// <para>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term &quot;NAT gateway&quot; in this topic refers to both types of NAT gateways unless otherwise specified.
         /// When you call this operation to add a rate limiting rule, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The CreateNatRateLimitRule operation is asynchronous. The system returns a rate limiting rule ID, but the rule is not immediately added. The addition task is still running in the background.<list type="bullet">
-        /// <item><description>If the rule is in the Creating state, the source IP address rate limiting rule is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the rule is in the Available state, the source IP address rate limiting rule is created.</description></item>
+        /// <item><description>The CreateNatRateLimitRule operation is asynchronous. After you send the request, the system returns a rate limiting rule ID. However, the rule is not immediately created, and the system continues to process the request in the background.<list type="bullet">
+        /// <item><description>If the rule is in the Creating state, the source IP address-based rate limiting rule is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the rule is in the Available state, the source IP address-based rate limiting rule is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -19325,13 +19325,13 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <list type="bullet">
         /// <item><description><para>A maximum of one pair of interconnected router interfaces can exist between any two routers.  </para>
         /// </description></item>
-        /// <item><description><para>A maximum of five router interfaces can be created on a single router.  </para>
+        /// <item><description><para>You can create a maximum of five router interfaces on a single router.  </para>
         /// </description></item>
-        /// <item><description><para>If you have overdue payments for router interfaces under your account, you cannot create new router interfaces.  </para>
+        /// <item><description><para>You cannot create a router interface if your account has overdue payments for router interfaces.  </para>
         /// </description></item>
         /// <item><description><para>Routes in the same route table cannot have the same destination CIDR block (DestinationCidrBlock).   </para>
         /// </description></item>
-        /// <item><description><para>A Virtual Border Router (VBR) can only act as the requester and must be in the active state.  </para>
+        /// <item><description><para>A Virtual Border Router (VBR) can only act as the connection initiator and must be in the activated state.  </para>
         /// </description></item>
         /// <item><description><para>You can use this operation to create subscription and pay-as-you-go router interfaces.</para>
         /// </description></item>
@@ -19502,13 +19502,13 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <list type="bullet">
         /// <item><description><para>A maximum of one pair of interconnected router interfaces can exist between any two routers.  </para>
         /// </description></item>
-        /// <item><description><para>A maximum of five router interfaces can be created on a single router.  </para>
+        /// <item><description><para>You can create a maximum of five router interfaces on a single router.  </para>
         /// </description></item>
-        /// <item><description><para>If you have overdue payments for router interfaces under your account, you cannot create new router interfaces.  </para>
+        /// <item><description><para>You cannot create a router interface if your account has overdue payments for router interfaces.  </para>
         /// </description></item>
         /// <item><description><para>Routes in the same route table cannot have the same destination CIDR block (DestinationCidrBlock).   </para>
         /// </description></item>
-        /// <item><description><para>A Virtual Border Router (VBR) can only act as the requester and must be in the active state.  </para>
+        /// <item><description><para>A Virtual Border Router (VBR) can only act as the connection initiator and must be in the activated state.  </para>
         /// </description></item>
         /// <item><description><para>You can use this operation to create subscription and pay-as-you-go router interfaces.</para>
         /// </description></item>
@@ -19679,13 +19679,13 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <list type="bullet">
         /// <item><description><para>A maximum of one pair of interconnected router interfaces can exist between any two routers.  </para>
         /// </description></item>
-        /// <item><description><para>A maximum of five router interfaces can be created on a single router.  </para>
+        /// <item><description><para>You can create a maximum of five router interfaces on a single router.  </para>
         /// </description></item>
-        /// <item><description><para>If you have overdue payments for router interfaces under your account, you cannot create new router interfaces.  </para>
+        /// <item><description><para>You cannot create a router interface if your account has overdue payments for router interfaces.  </para>
         /// </description></item>
         /// <item><description><para>Routes in the same route table cannot have the same destination CIDR block (DestinationCidrBlock).   </para>
         /// </description></item>
-        /// <item><description><para>A Virtual Border Router (VBR) can only act as the requester and must be in the active state.  </para>
+        /// <item><description><para>A Virtual Border Router (VBR) can only act as the connection initiator and must be in the activated state.  </para>
         /// </description></item>
         /// <item><description><para>You can use this operation to create subscription and pay-as-you-go router interfaces.</para>
         /// </description></item>
@@ -19716,13 +19716,13 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <list type="bullet">
         /// <item><description><para>A maximum of one pair of interconnected router interfaces can exist between any two routers.  </para>
         /// </description></item>
-        /// <item><description><para>A maximum of five router interfaces can be created on a single router.  </para>
+        /// <item><description><para>You can create a maximum of five router interfaces on a single router.  </para>
         /// </description></item>
-        /// <item><description><para>If you have overdue payments for router interfaces under your account, you cannot create new router interfaces.  </para>
+        /// <item><description><para>You cannot create a router interface if your account has overdue payments for router interfaces.  </para>
         /// </description></item>
         /// <item><description><para>Routes in the same route table cannot have the same destination CIDR block (DestinationCidrBlock).   </para>
         /// </description></item>
-        /// <item><description><para>A Virtual Border Router (VBR) can only act as the requester and must be in the active state.  </para>
+        /// <item><description><para>A Virtual Border Router (VBR) can only act as the connection initiator and must be in the activated state.  </para>
         /// </description></item>
         /// <item><description><para>You can use this operation to create subscription and pay-as-you-go router interfaces.</para>
         /// </description></item>
@@ -21089,7 +21089,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateTrafficMirrorSession</b> operation is asynchronous. After you call this operation, the system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the creation status of the traffic mirror session:</para>
+        /// <para>The <b>CreateTrafficMirrorSession</b> operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the creation status of the traffic mirror session:</para>
         /// <list type="bullet">
         /// <item><description>If the traffic mirror session is in the <b>Creating</b> state, the traffic mirror session is being created.</description></item>
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror session is created.</description></item>
@@ -21212,7 +21212,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateTrafficMirrorSession</b> operation is asynchronous. After you call this operation, the system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the creation status of the traffic mirror session:</para>
+        /// <para>The <b>CreateTrafficMirrorSession</b> operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the creation status of the traffic mirror session:</para>
         /// <list type="bullet">
         /// <item><description>If the traffic mirror session is in the <b>Creating</b> state, the traffic mirror session is being created.</description></item>
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror session is created.</description></item>
@@ -21335,7 +21335,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateTrafficMirrorSession</b> operation is asynchronous. After you call this operation, the system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the creation status of the traffic mirror session:</para>
+        /// <para>The <b>CreateTrafficMirrorSession</b> operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the creation status of the traffic mirror session:</para>
         /// <list type="bullet">
         /// <item><description>If the traffic mirror session is in the <b>Creating</b> state, the traffic mirror session is being created.</description></item>
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror session is created.</description></item>
@@ -21362,7 +21362,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateTrafficMirrorSession</b> operation is asynchronous. After you call this operation, the system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the creation status of the traffic mirror session:</para>
+        /// <para>The <b>CreateTrafficMirrorSession</b> operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the creation status of the traffic mirror session:</para>
         /// <list type="bullet">
         /// <item><description>If the traffic mirror session is in the <b>Creating</b> state, the traffic mirror session is being created.</description></item>
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror session is created.</description></item>
@@ -21389,15 +21389,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a vSwitch, take note of the following items:</para>
+        /// <para>Take note of the following items when you call this operation to create a vSwitch:</para>
         /// <list type="bullet">
-        /// <item><description>You can create up to 150 vSwitches in a VPC.</description></item>
+        /// <item><description>You can create a maximum of 150 vSwitches in each VPC.</description></item>
         /// <item><description>The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.</description></item>
-        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC, which is 15,000 minus the current number of cloud service instances.</description></item>
+        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.</description></item>
         /// <item><description>Each cloud service instance can belong to only one vSwitch.</description></item>
         /// <item><description>vSwitches do not support multicast or broadcast.</description></item>
         /// <item><description>After a vSwitch is created, you cannot modify its CIDR block.</description></item>
-        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
+        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
         /// <item><description>If the vSwitch is in the <b>Pending</b> state, the vSwitch is being configured.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is active.</description></item>
         /// </list>
@@ -21515,15 +21515,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a vSwitch, take note of the following items:</para>
+        /// <para>Take note of the following items when you call this operation to create a vSwitch:</para>
         /// <list type="bullet">
-        /// <item><description>You can create up to 150 vSwitches in a VPC.</description></item>
+        /// <item><description>You can create a maximum of 150 vSwitches in each VPC.</description></item>
         /// <item><description>The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.</description></item>
-        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC, which is 15,000 minus the current number of cloud service instances.</description></item>
+        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.</description></item>
         /// <item><description>Each cloud service instance can belong to only one vSwitch.</description></item>
         /// <item><description>vSwitches do not support multicast or broadcast.</description></item>
         /// <item><description>After a vSwitch is created, you cannot modify its CIDR block.</description></item>
-        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
+        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
         /// <item><description>If the vSwitch is in the <b>Pending</b> state, the vSwitch is being configured.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is active.</description></item>
         /// </list>
@@ -21641,15 +21641,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a vSwitch, take note of the following items:</para>
+        /// <para>Take note of the following items when you call this operation to create a vSwitch:</para>
         /// <list type="bullet">
-        /// <item><description>You can create up to 150 vSwitches in a VPC.</description></item>
+        /// <item><description>You can create a maximum of 150 vSwitches in each VPC.</description></item>
         /// <item><description>The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.</description></item>
-        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC, which is 15,000 minus the current number of cloud service instances.</description></item>
+        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.</description></item>
         /// <item><description>Each cloud service instance can belong to only one vSwitch.</description></item>
         /// <item><description>vSwitches do not support multicast or broadcast.</description></item>
         /// <item><description>After a vSwitch is created, you cannot modify its CIDR block.</description></item>
-        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
+        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
         /// <item><description>If the vSwitch is in the <b>Pending</b> state, the vSwitch is being configured.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is active.</description></item>
         /// </list>
@@ -21679,15 +21679,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a vSwitch, take note of the following items:</para>
+        /// <para>Take note of the following items when you call this operation to create a vSwitch:</para>
         /// <list type="bullet">
-        /// <item><description>You can create up to 150 vSwitches in a VPC.</description></item>
+        /// <item><description>You can create a maximum of 150 vSwitches in each VPC.</description></item>
         /// <item><description>The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.</description></item>
-        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC, which is 15,000 minus the current number of cloud service instances.</description></item>
+        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.</description></item>
         /// <item><description>Each cloud service instance can belong to only one vSwitch.</description></item>
         /// <item><description>vSwitches do not support multicast or broadcast.</description></item>
         /// <item><description>After a vSwitch is created, you cannot modify its CIDR block.</description></item>
-        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
+        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
         /// <item><description>If the vSwitch is in the <b>Pending</b> state, the vSwitch is being configured.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is active.</description></item>
         /// </list>
@@ -23093,25 +23093,26 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a VPC, take note of the following items:</para>
+        /// <para>When you call this operation to create a VPC, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>A VPC can have only one primary IPv4 CIDR block. You can add IPv4 secondary CIDR blocks to expand the address space.</para>
+        /// <item><description><para>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</para>
         /// </description></item>
-        /// <item><description><para>After a VPC is created, you can expand or shrink the original IPv4 CIDR block. When you shrink the IPv4 CIDR block of a VPC, if IP addresses already in use fall outside the target CIDR block, the modification fails.</para>
+        /// <item><description><para>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to 300,000 private network IP addresses for cloud resources. This quota cannot be upgraded.</para>
+        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</para>
+        /// <list type="bullet">
+        /// <item><description><para>After a VPC is created, a vRouter and a route table are automatically created.</para>
         /// </description></item>
-        /// <item><description><para>After a VPC is created, a vRouter and a routing table are automatically created.</para>
+        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter mask takes effect. For example, between 10.0.0.0/16 and 10.0.0.0/24, 10.0.0.0/16 takes effect.</para>
+        /// </list>
         /// </description></item>
-        /// <item><description><para><b>CreateVpc</b> is an asynchronous operation. After you send a request, the system returns an instance ID, but the VPC is not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> to query the VPC creation status:</para>
+        /// <item><description><para>The <b>CreateVpc</b> operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> operation to query the creation status of the VPC:</para>
         /// <list type="bullet">
         /// <item><description>If the VPC is in the <b>Creating</b> state, the VPC is being created.</description></item>
         /// <item><description>If the VPC is in the <b>Created</b> state, the VPC is created.</description></item>
+        /// <item><description>The <b>CreateVpc</b> operation supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quotas</a>.</description></item>
         /// </list>
-        /// </description></item>
-        /// <item><description><para><b>CreateVpc</b> supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quota</a> limits.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -23240,25 +23241,26 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a VPC, take note of the following items:</para>
+        /// <para>When you call this operation to create a VPC, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>A VPC can have only one primary IPv4 CIDR block. You can add IPv4 secondary CIDR blocks to expand the address space.</para>
+        /// <item><description><para>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</para>
         /// </description></item>
-        /// <item><description><para>After a VPC is created, you can expand or shrink the original IPv4 CIDR block. When you shrink the IPv4 CIDR block of a VPC, if IP addresses already in use fall outside the target CIDR block, the modification fails.</para>
+        /// <item><description><para>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to 300,000 private network IP addresses for cloud resources. This quota cannot be upgraded.</para>
+        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</para>
+        /// <list type="bullet">
+        /// <item><description><para>After a VPC is created, a vRouter and a route table are automatically created.</para>
         /// </description></item>
-        /// <item><description><para>After a VPC is created, a vRouter and a routing table are automatically created.</para>
+        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter mask takes effect. For example, between 10.0.0.0/16 and 10.0.0.0/24, 10.0.0.0/16 takes effect.</para>
+        /// </list>
         /// </description></item>
-        /// <item><description><para><b>CreateVpc</b> is an asynchronous operation. After you send a request, the system returns an instance ID, but the VPC is not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> to query the VPC creation status:</para>
+        /// <item><description><para>The <b>CreateVpc</b> operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> operation to query the creation status of the VPC:</para>
         /// <list type="bullet">
         /// <item><description>If the VPC is in the <b>Creating</b> state, the VPC is being created.</description></item>
         /// <item><description>If the VPC is in the <b>Created</b> state, the VPC is created.</description></item>
+        /// <item><description>The <b>CreateVpc</b> operation supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quotas</a>.</description></item>
         /// </list>
-        /// </description></item>
-        /// <item><description><para><b>CreateVpc</b> supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quota</a> limits.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -23387,25 +23389,26 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a VPC, take note of the following items:</para>
+        /// <para>When you call this operation to create a VPC, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>A VPC can have only one primary IPv4 CIDR block. You can add IPv4 secondary CIDR blocks to expand the address space.</para>
+        /// <item><description><para>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</para>
         /// </description></item>
-        /// <item><description><para>After a VPC is created, you can expand or shrink the original IPv4 CIDR block. When you shrink the IPv4 CIDR block of a VPC, if IP addresses already in use fall outside the target CIDR block, the modification fails.</para>
+        /// <item><description><para>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to 300,000 private network IP addresses for cloud resources. This quota cannot be upgraded.</para>
+        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</para>
+        /// <list type="bullet">
+        /// <item><description><para>After a VPC is created, a vRouter and a route table are automatically created.</para>
         /// </description></item>
-        /// <item><description><para>After a VPC is created, a vRouter and a routing table are automatically created.</para>
+        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter mask takes effect. For example, between 10.0.0.0/16 and 10.0.0.0/24, 10.0.0.0/16 takes effect.</para>
+        /// </list>
         /// </description></item>
-        /// <item><description><para><b>CreateVpc</b> is an asynchronous operation. After you send a request, the system returns an instance ID, but the VPC is not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> to query the VPC creation status:</para>
+        /// <item><description><para>The <b>CreateVpc</b> operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> operation to query the creation status of the VPC:</para>
         /// <list type="bullet">
         /// <item><description>If the VPC is in the <b>Creating</b> state, the VPC is being created.</description></item>
         /// <item><description>If the VPC is in the <b>Created</b> state, the VPC is created.</description></item>
+        /// <item><description>The <b>CreateVpc</b> operation supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quotas</a>.</description></item>
         /// </list>
-        /// </description></item>
-        /// <item><description><para><b>CreateVpc</b> supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quota</a> limits.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -23430,25 +23433,26 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a VPC, take note of the following items:</para>
+        /// <para>When you call this operation to create a VPC, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>A VPC can have only one primary IPv4 CIDR block. You can add IPv4 secondary CIDR blocks to expand the address space.</para>
+        /// <item><description><para>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</para>
         /// </description></item>
-        /// <item><description><para>After a VPC is created, you can expand or shrink the original IPv4 CIDR block. When you shrink the IPv4 CIDR block of a VPC, if IP addresses already in use fall outside the target CIDR block, the modification fails.</para>
+        /// <item><description><para>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to 300,000 private network IP addresses for cloud resources. This quota cannot be upgraded.</para>
+        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</para>
+        /// <list type="bullet">
+        /// <item><description><para>After a VPC is created, a vRouter and a route table are automatically created.</para>
         /// </description></item>
-        /// <item><description><para>After a VPC is created, a vRouter and a routing table are automatically created.</para>
+        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter mask takes effect. For example, between 10.0.0.0/16 and 10.0.0.0/24, 10.0.0.0/16 takes effect.</para>
+        /// </list>
         /// </description></item>
-        /// <item><description><para><b>CreateVpc</b> is an asynchronous operation. After you send a request, the system returns an instance ID, but the VPC is not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> to query the VPC creation status:</para>
+        /// <item><description><para>The <b>CreateVpc</b> operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> operation to query the creation status of the VPC:</para>
         /// <list type="bullet">
         /// <item><description>If the VPC is in the <b>Creating</b> state, the VPC is being created.</description></item>
         /// <item><description>If the VPC is in the <b>Created</b> state, the VPC is created.</description></item>
+        /// <item><description>The <b>CreateVpc</b> operation supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quotas</a>.</description></item>
         /// </list>
-        /// </description></item>
-        /// <item><description><para><b>CreateVpc</b> supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quota</a> limits.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -33702,9 +33706,9 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteRouteTargetGroup</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call the ListRouteTargetGroup operation to query the deletion status of the route target group:<list type="bullet">
+        /// <item><description>The <b>DeleteRouteTargetGroup</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:<list type="bullet">
         /// <item><description>If the route target group is in the <b>Deleting</b> state, the route target group is being deleted.</description></item>
-        /// <item><description>If the specified route target group cannot be queried, the route target group is deleted.</description></item>
+        /// <item><description>If the specified route target group cannot be found, the route target group is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -33775,9 +33779,9 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteRouteTargetGroup</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call the ListRouteTargetGroup operation to query the deletion status of the route target group:<list type="bullet">
+        /// <item><description>The <b>DeleteRouteTargetGroup</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:<list type="bullet">
         /// <item><description>If the route target group is in the <b>Deleting</b> state, the route target group is being deleted.</description></item>
-        /// <item><description>If the specified route target group cannot be queried, the route target group is deleted.</description></item>
+        /// <item><description>If the specified route target group cannot be found, the route target group is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -33848,9 +33852,9 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteRouteTargetGroup</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call the ListRouteTargetGroup operation to query the deletion status of the route target group:<list type="bullet">
+        /// <item><description>The <b>DeleteRouteTargetGroup</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:<list type="bullet">
         /// <item><description>If the route target group is in the <b>Deleting</b> state, the route target group is being deleted.</description></item>
-        /// <item><description>If the specified route target group cannot be queried, the route target group is deleted.</description></item>
+        /// <item><description>If the specified route target group cannot be found, the route target group is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -33877,9 +33881,9 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteRouteTargetGroup</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call the ListRouteTargetGroup operation to query the deletion status of the route target group:<list type="bullet">
+        /// <item><description>The <b>DeleteRouteTargetGroup</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:<list type="bullet">
         /// <item><description>If the route target group is in the <b>Deleting</b> state, the route target group is being deleted.</description></item>
-        /// <item><description>If the specified route target group cannot be queried, the route target group is deleted.</description></item>
+        /// <item><description>If the specified route target group cannot be found, the route target group is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -40141,7 +40145,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and currently associated instance type. If you frequently skip pages during deep paging, the <b>Throttling.DeepPageSkip</b> error code may be returned. Reduce the query frequency or use sequential paging.</para>
+        /// <para>Queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and the type of the currently attached instance. If you frequently skip pages during deep paging, the <b>Throttling.DeepPageSkip</b> error code may be returned. Reduce the query frequency or use sequential paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -40284,7 +40288,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and currently associated instance type. If you frequently skip pages during deep paging, the <b>Throttling.DeepPageSkip</b> error code may be returned. Reduce the query frequency or use sequential paging.</para>
+        /// <para>Queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and the type of the currently attached instance. If you frequently skip pages during deep paging, the <b>Throttling.DeepPageSkip</b> error code may be returned. Reduce the query frequency or use sequential paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -40427,7 +40431,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and currently associated instance type. If you frequently skip pages during deep paging, the <b>Throttling.DeepPageSkip</b> error code may be returned. Reduce the query frequency or use sequential paging.</para>
+        /// <para>Queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and the type of the currently attached instance. If you frequently skip pages during deep paging, the <b>Throttling.DeepPageSkip</b> error code may be returned. Reduce the query frequency or use sequential paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -40450,7 +40454,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and currently associated instance type. If you frequently skip pages during deep paging, the <b>Throttling.DeepPageSkip</b> error code may be returned. Reduce the query frequency or use sequential paging.</para>
+        /// <para>Queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and the type of the currently attached instance. If you frequently skip pages during deep paging, the <b>Throttling.DeepPageSkip</b> error code may be returned. Reduce the query frequency or use sequential paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45488,7 +45492,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource reservations of NAT gateway instances.</para>
+        /// <para>Queries the capacity reservation of a NAT gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45526,7 +45530,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource reservations of NAT gateway instances.</para>
+        /// <para>Queries the capacity reservation of a NAT gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45564,7 +45568,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource reservations of NAT gateway instances.</para>
+        /// <para>Queries the capacity reservation of a NAT gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45582,7 +45586,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource reservations of NAT gateway instances.</para>
+        /// <para>Queries the capacity reservation of a NAT gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -61676,7 +61680,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of rate limiting rules.</para>
+        /// <para>Queries a list of rate limiting rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -61750,7 +61754,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of rate limiting rules.</para>
+        /// <para>Queries a list of rate limiting rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -61824,7 +61828,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of rate limiting rules.</para>
+        /// <para>Queries a list of rate limiting rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -61842,7 +61846,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of rate limiting rules.</para>
+        /// <para>Queries a list of rate limiting rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -67766,7 +67770,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>ModifyFlowLogAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the flow log is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<list type="bullet">
+        /// <item><description>The <b>ModifyFlowLogAttribute</b> operation is asynchronous. The system returns a request ID, but the flow log is not immediately modified. The modification task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<list type="bullet">
         /// <item><description>If the flow log is in the <b>Modifying</b> state, the flow log is being modified.</description></item>
         /// <item><description>If the flow log is in the <b>Active</b> or <b>Inactive</b> state, the flow log is modified.</description></item>
         /// </list>
@@ -67860,7 +67864,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>ModifyFlowLogAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the flow log is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<list type="bullet">
+        /// <item><description>The <b>ModifyFlowLogAttribute</b> operation is asynchronous. The system returns a request ID, but the flow log is not immediately modified. The modification task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<list type="bullet">
         /// <item><description>If the flow log is in the <b>Modifying</b> state, the flow log is being modified.</description></item>
         /// <item><description>If the flow log is in the <b>Active</b> or <b>Inactive</b> state, the flow log is modified.</description></item>
         /// </list>
@@ -67954,7 +67958,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>ModifyFlowLogAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the flow log is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<list type="bullet">
+        /// <item><description>The <b>ModifyFlowLogAttribute</b> operation is asynchronous. The system returns a request ID, but the flow log is not immediately modified. The modification task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<list type="bullet">
         /// <item><description>If the flow log is in the <b>Modifying</b> state, the flow log is being modified.</description></item>
         /// <item><description>If the flow log is in the <b>Active</b> or <b>Inactive</b> state, the flow log is modified.</description></item>
         /// </list>
@@ -67984,7 +67988,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>ModifyFlowLogAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the flow log is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<list type="bullet">
+        /// <item><description>The <b>ModifyFlowLogAttribute</b> operation is asynchronous. The system returns a request ID, but the flow log is not immediately modified. The modification task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<list type="bullet">
         /// <item><description>If the flow log is in the <b>Modifying</b> state, the flow log is being modified.</description></item>
         /// <item><description>If the flow log is in the <b>Active</b> or <b>Inactive</b> state, the flow log is modified.</description></item>
         /// </list>
@@ -71064,12 +71068,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the NAT gateway resource prefetch.</para>
+        /// <para>Modifies the NAT resource prefetch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway. This operation supports creating, updating, and deleting resource reservations.</para>
+        /// <para>Make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway before you call this operation. This operation supports creating, updating, and deleting resource reservations.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -71137,12 +71141,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the NAT gateway resource prefetch.</para>
+        /// <para>Modifies the NAT resource prefetch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway. This operation supports creating, updating, and deleting resource reservations.</para>
+        /// <para>Make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway before you call this operation. This operation supports creating, updating, and deleting resource reservations.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -71210,12 +71214,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the NAT gateway resource prefetch.</para>
+        /// <para>Modifies the NAT resource prefetch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway. This operation supports creating, updating, and deleting resource reservations.</para>
+        /// <para>Make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway before you call this operation. This operation supports creating, updating, and deleting resource reservations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -71233,12 +71237,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the NAT gateway resource prefetch.</para>
+        /// <para>Modifies the NAT resource prefetch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway. This operation supports creating, updating, and deleting resource reservations.</para>
+        /// <para>Make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway before you call this operation. This operation supports creating, updating, and deleting resource reservations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -76140,7 +76144,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the primary CIDR block or a secondary CIDR block of a virtual private cloud (VPC).</para>
+        /// <para>Modifies the primary or secondary CIDR block of a VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76202,7 +76206,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the primary CIDR block or a secondary CIDR block of a virtual private cloud (VPC).</para>
+        /// <para>Modifies the primary or secondary CIDR block of a VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76264,7 +76268,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the primary CIDR block or a secondary CIDR block of a virtual private cloud (VPC).</para>
+        /// <para>Modifies the primary or secondary CIDR block of a VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76282,7 +76286,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the primary CIDR block or a secondary CIDR block of a virtual private cloud (VPC).</para>
+        /// <para>Modifies the primary or secondary CIDR block of a VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -81739,7 +81743,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror sources are removed.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>RemoveSourcesFromTrafficMirrorSession</b> does not support concurrent removal of traffic mirror sources from the same traffic mirror session.</description></item>
+        /// <item><description>You cannot call <b>RemoveSourcesFromTrafficMirrorSession</b> to concurrently remove traffic mirror sources from the same traffic mirror session.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -81825,7 +81829,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror sources are removed.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>RemoveSourcesFromTrafficMirrorSession</b> does not support concurrent removal of traffic mirror sources from the same traffic mirror session.</description></item>
+        /// <item><description>You cannot call <b>RemoveSourcesFromTrafficMirrorSession</b> to concurrently remove traffic mirror sources from the same traffic mirror session.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -81911,7 +81915,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror sources are removed.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>RemoveSourcesFromTrafficMirrorSession</b> does not support concurrent removal of traffic mirror sources from the same traffic mirror session.</description></item>
+        /// <item><description>You cannot call <b>RemoveSourcesFromTrafficMirrorSession</b> to concurrently remove traffic mirror sources from the same traffic mirror session.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -81941,7 +81945,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <item><description>If the traffic mirror session is in the <b>Created</b> state, the traffic mirror sources are removed.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>RemoveSourcesFromTrafficMirrorSession</b> does not support concurrent removal of traffic mirror sources from the same traffic mirror session.</description></item>
+        /// <item><description>You cannot call <b>RemoveSourcesFromTrafficMirrorSession</b> to concurrently remove traffic mirror sources from the same traffic mirror session.</description></item>
         /// </list>
         /// </description>
         /// 

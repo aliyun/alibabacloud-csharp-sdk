@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string InternetIp { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether IPsec-VPN is enabled. Valid values:</para>
+        /// <para>Indicates whether the IPsec-VPN feature is enabled. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>enable</b>: enabled.</para>
         /// </description></item>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <list type="bullet">
             /// <item><description><para><b>1</b>: the renewal or renewal with specification change order has not taken effect.</para>
             /// </description></item>
-            /// <item><description><para><b>2</b>: the temporary upgrade order has taken effect. After the restoration time is reached, the system restores the VPN gateway to the specification before the temporary upgrade. In this case, <b>ReservationIpsec</b>, <b>ReservationMaxConnections</b>, <b>ReservationSpec</b>, and <b>ReservationSsl</b> indicate the specifications before the temporary upgrade.</para>
+            /// <item><description><para><b>2</b>: the temporary upgrade order has taken effect. After the restoration time is reached, the system restores the VPN gateway to the specification before the temporary upgrade. In this case, <b>ReservationIpsec</b>, <b>ReservationMaxConnections</b>, <b>ReservationSpec</b>, and <b>ReservationSsl</b> indicate the specification before the temporary upgrade.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -372,7 +372,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The IP address for SSL-VPN connections.</para>
-        /// <para>This parameter is returned only when the SSL-VPN feature is enabled on a VPN gateway instance that has a public network type and supports creating dual-tunnel IPsec-VPN connections.</para>
+        /// <para>This parameter is returned only when the SSL-VPN feature is enabled on a VPN gateway instance with a public network type that supports creating dual-tunnel IPsec-VPN connections.</para>
         /// 
         /// <b>Example:</b>
         /// <para>47.74.XX.XX</para>
@@ -411,7 +411,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <item><description><b>false</b>: not supported.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>VisuallySsl</b>: indicates whether the VPN gateway supports viewing SSL client connection information.<list type="bullet">
+        /// <item><description><b>VisuallySsl</b>: indicates whether the VPN gateway supports viewing connection information of SSL clients.<list type="bullet">
         /// <item><description><b>true</b>: supported.</description></item>
         /// <item><description><b>false</b>: not supported.</description></item>
         /// </list>

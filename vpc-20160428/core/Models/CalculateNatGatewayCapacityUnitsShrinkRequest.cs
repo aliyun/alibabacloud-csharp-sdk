@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class CalculateNatGatewayCapacityUnitsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</para>
         /// 
         /// <b>Example:</b>
         /// <para>02fb3da4-130e-11e9-8e44-001****</para>
@@ -22,8 +22,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to perform a dry run. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: sends the request without upgrading the Internet NAT gateway. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the check, an error message is returned. If the request passes the check, the DryRunOperation error code is returned.</description></item>
-        /// <item><description>false (default value): sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the Internet NAT gateway is directly upgraded.</description></item>
+        /// <item><description>true: performs a dry run and will send the request without upgrading the Internet NAT gateway. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.</description></item>
+        /// <item><description>false: sends a Normal request. If the request passes the check, a 2xx HTTP status code is returned and the Internet NAT gateway is upgraded.
+        /// Default value: false.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,14 +35,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string DryRun { get; set; }
 
         /// <summary>
-        /// <para>The details of the reserved capacity units (CUs) to be calculated.</para>
+        /// <para>The details of the resource reservation capacity units (CUs) to be calculated.</para>
         /// </summary>
         [NameInMap("NatGatewayCapacity")]
         [Validation(Required=false)]
         public string NatGatewayCapacityShrink { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the NAT gateway.</para>
+        /// <para>The NAT gateway instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ngw-2ze0dcn4mq31qx2jc****</para>
@@ -58,7 +59,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string NatGatewayPerformanceValuesShrink { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the NAT gateway.</para>
+        /// <para>The region ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

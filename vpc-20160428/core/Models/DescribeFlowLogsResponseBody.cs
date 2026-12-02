@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for paging in a paged query.</para>
+        /// <para>The number of entries per page for a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

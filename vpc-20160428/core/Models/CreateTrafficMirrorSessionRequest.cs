@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
     public class CreateTrafficMirrorSessionRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</para>
+        /// <para>You can generate the parameter value on your client to ensure that the value is unique across different requests. The client token supports only ASCII characters.</para>
         /// <remarks>
         /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request is unique.</para>
         /// </remarks>
@@ -26,9 +26,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: prechecks the request without creating the traffic mirror session. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <c>DryRunOperation</c> error code is returned.</para>
+        /// <item><description><para><b>true</b>: The system prechecks the request without creating the traffic mirror session. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <c>DryRunOperation</c> error code is returned.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): sends the request. If the request passes the precheck, the traffic mirror session is created.</para>
+        /// <item><description><para><b>false</b> (default): The system sends a normal request and creates the traffic mirror session after the request passes the precheck.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -42,9 +42,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to enable the traffic mirror session. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b> (default): disables the traffic mirror session.</para>
+        /// <item><description><para><b>false</b> (default): The traffic mirror session is not enabled.</para>
         /// </description></item>
-        /// <item><description><para><b>true</b>: enables the traffic mirror session.</para>
+        /// <item><description><para><b>true</b>: The traffic mirror session is enabled.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -64,11 +64,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The length of the original mirrored packet, excluding the length of the VXLAN packet. Default value: <b>1500</b>. Valid values: <b>64</b> to <b>8500</b>. Unit: bytes.</para>
+        /// <para>The length of the original packet to be mirrored, excluding the length of the VXLAN packet. Default value: <b>1500</b>. Valid values: <b>64</b> to <b>8500</b>. Unit: bytes.</para>
         /// <list type="bullet">
         /// <item><description><para>The value of this parameter affects the length of the packet received by the traffic mirror destination. For more information, see the mirrored packet length and MTU limits in <a href="https://help.aliyun.com/document_detail/207513.html">Traffic mirroring overview</a>.</para>
         /// </description></item>
-        /// <item><description><para>This parameter is available only in specific regions. For more information, see the description of the mirrored packet length parameter in <a href="https://help.aliyun.com/document_detail/207514.html">Create and manage traffic mirrors</a>.</para>
+        /// <item><description><para>This parameter is available only in specific regions. For more information, see the description of the mirrored packet length parameter in <a href="https://help.aliyun.com/document_detail/207514.html">Create and manage traffic mirroring</a>.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -80,8 +80,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PacketLength { get; set; }
 
         /// <summary>
-        /// <para>The priority of the traffic mirror session. Valid values: <b>1</b> to <b>32766</b>.</para>
-        /// <para>A smaller value indicates a higher priority. The priorities of traffic mirror sessions created by the same Alibaba Cloud account in the same region must be unique.</para>
+        /// <para>The priority of traffic mirror session. Valid values: <b>1</b> to <b>32766</b>.</para>
+        /// <para>A smaller value indicates a higher priority. The priorities of traffic mirror sessions created by the same account in the same region must be unique.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the traffic mirror session. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list. For more information about the regions that support traffic mirroring, see <a href="https://help.aliyun.com/document_detail/207513.html">Traffic mirroring overview</a>.</para>
+        /// <para>The region ID of the traffic mirror session. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID. For more information about the regions that support traffic mirroring, see <a href="https://help.aliyun.com/document_detail/207513.html">Traffic mirroring overview</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -128,8 +128,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<CreateTrafficMirrorSessionRequestTag> Tag { get; set; }
         public class CreateTrafficMirrorSessionRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</para>
-            /// <para>A tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</para>
+            /// <para>A tag key can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceDept</para>
@@ -139,8 +139,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.</para>
-            /// <para>A tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.</para>
+            /// <para>A tag value can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceJoshua</para>
@@ -185,18 +185,18 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string TrafficMirrorSessionName { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the traffic mirror source. Currently, elastic network interface controllers (NICs) are supported as traffic mirror sources. The default value of <b>N</b> is <b>1</b>, which means that you can add only one traffic mirror source to a traffic mirror session.</para>
+        /// <para>The instance ID of the traffic mirror source. Currently, network interface controllers (NICs) are supported as traffic mirror sources. The default value of <b>N</b> is <b>1</b>, which means that only one traffic mirror source can be added to a traffic mirror session.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>eni-j6c2fp57q8rr47rp****</para>
+        /// <para>[&quot;eni-j6c2fp57q8rr47rp****&quot;]</para>
         /// </summary>
         [NameInMap("TrafficMirrorSourceIds")]
         [Validation(Required=false)]
         public List<string> TrafficMirrorSourceIds { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the traffic mirror destination. Currently, elastic network interface controllers (NICs) and internal-facing SLB instances are supported as traffic mirror destinations.</para>
+        /// <para>The instance ID of the traffic mirror destination. Currently, network interface controllers (NICs) and private network load balancing instances are supported as traffic mirror destinations.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -207,11 +207,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string TrafficMirrorTargetId { get; set; }
 
         /// <summary>
-        /// <para>The type of the traffic mirror destination. Valid values:</para>
+        /// <para>The destination type of the traffic mirror destination. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>NetworkInterface</b>: elastic network interface controller (NIC).</para>
+        /// <item><description><para><b>NetworkInterface</b>: network interface controller (NIC).</para>
         /// </description></item>
-        /// <item><description><para><b>SLB</b>: internal-facing SLB instance.</para>
+        /// <item><description><para><b>SLB</b>: private network load balancing instance.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>

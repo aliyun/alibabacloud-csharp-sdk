@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class ModifyFlowLogAttributeRequest : TeaModel {
         /// <summary>
-        /// <para>The sampling interval of the flow log. Unit: minutes. Valid values: <b>1</b>, <b>5</b>, and <b>10</b>.</para>
+        /// <para>The new sampling interval of the flow log. Unit: minutes. Valid values: <b>1</b>, <b>5</b>, and <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? AggregationInterval { get; set; }
 
         /// <summary>
-        /// <para>The description of the flow log.</para>
-        /// <para>The description must be 1 to 256 characters in length, and cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The new description of the flow log.</para>
+        /// <para>The description must be 1 to 256 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is my Flowlog.</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The flow log ID.</para>
+        /// <para>The ID of the flow log.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,8 +42,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string FlowLogId { get; set; }
 
         /// <summary>
-        /// <para>The name of the flow log.</para>
-        /// <para>The name must be 1 to 128 characters in length, and cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The new name of the flow log.</para>
+        /// <para>The name must be 1 to 128 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>myFlowlog</para>
@@ -62,6 +62,12 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         [Validation(Required=false)]
         public string IpVersion { get; set; }
 
+        /// <summary>
+        /// <para>The custom log field format of the flow log. The format consists of one or more <c>${field_name}</c> strings separated by spaces. Fields cannot be repeated and must be supported. If this parameter is not specified or is set to <c>DEFAULT</c>, the default log fields are used. Supported fields: account-id, vpc-id, vswitch-id, vm-id, eni-id, start, end, srcaddr, srcport, dstaddr, dstport, packets, bytes, direction, protocol, action, traffic_path, type, log-status, tcp-flags, flow-encryption, and version. The flow-encryption field is an encrypted field and can be used only after it is separately enabled. The format can be up to 512 characters in length.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>${account-id} ${vpc-id} ${srcaddr} ${dstaddr}</para>
+        /// </summary>
         [NameInMap("LogFormat")]
         [Validation(Required=false)]
         public string LogFormat { get; set; }

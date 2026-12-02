@@ -51,16 +51,23 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         [Validation(Required=false)]
         public string IpVersion { get; set; }
 
+        /// <summary>
+        /// <para>The custom log field format of the flow log. The format consists of one or more <c>${field_name}</c> variables separated by spaces. The fields cannot be duplicated and must be supported. If this parameter is left empty or set to <c>DEFAULT</c>, the default log fields are used. Supported fields: account-id, vpc-id, vswitch-id, vm-id, eni-id, start, end, srcaddr, srcport, dstaddr, dstport, packets, bytes, direction, protocol, action, traffic_path, type, log-status, tcp-flags, flow-encryption, and version. The flow-encryption field is an encrypted field and can be used only after it is separately enabled. The format can be up to 512 characters in length.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>${account-id} ${vpc-id} ${srcaddr} ${dstaddr}</para>
+        /// </summary>
         [NameInMap("LogFormat")]
         [Validation(Required=false)]
         public string LogFormat { get; set; }
 
         /// <summary>
-        /// <para>The name of the Log Service Logstore that is used to store the captured traffic.</para>
+        /// <para>The name of the Logstore that stores the captured traffic.</para>
         /// <list type="bullet">
-        /// <item><description>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</description></item>
+        /// <item><description>The Logstore name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</description></item>
         /// <item><description>The name must start and end with a lowercase letter or a digit.</description></item>
         /// <item><description>The name must be 3 to 63 characters in length.</description></item>
+        /// <item><description>This parameter must be configured together with ProjectName. If ProjectName, LogStoreName, and TrafficAnalyzerId are all left empty, the system returns the MissingParam.TrafficAnalyzerIdOrLogProjectOrLogStore error.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -79,11 +86,12 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The name of the Log Service project that is used to manage the captured traffic.</para>
+        /// <para>The name of the Simple Log Service project that manages the captured traffic.</para>
         /// <list type="bullet">
-        /// <item><description>The name can contain only lowercase letters, digits, and hyphens (-).</description></item>
+        /// <item><description>The project name can contain only lowercase letters, digits, and hyphens (-).</description></item>
         /// <item><description>The name must start and end with a lowercase letter or a digit.</description></item>
         /// <item><description>The name must be 3 to 63 characters in length.</description></item>
+        /// <item><description>This parameter must be configured together with LogStoreName. If ProjectName, LogStoreName, and TrafficAnalyzerId are all left empty, the system returns the MissingParam.TrafficAnalyzerIdOrLogProjectOrLogStore error.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -94,7 +102,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the flow log. You can call the <a href="https://help.aliyun.com/document_detail/448570.html">DescribeRegions</a> operation to query region IDs.</para>
+        /// <para>The region ID of the flow log. You can call the <a href="https://help.aliyun.com/document_detail/448570.html">DescribeRegions</a> operation to obtain the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -134,9 +142,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource whose traffic you want to catch. Valid values:</para>
+        /// <para>The type of the resource whose traffic you want to capture. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>NetworkInterface</b>: elastic network interfaces (ENIs), which act as a network interface controller (NIC).</para>
+        /// <item><description><para><b>NetworkInterface</b>: elastic network interfaces (ENIs).</para>
         /// </description></item>
         /// <item><description><para><b>VSwitch</b>: all elastic network interfaces (ENIs) in the vSwitch.</para>
         /// </description></item>
@@ -184,18 +192,18 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The traffic path to catch. Valid values:</para>
+        /// <para>The traffic path to capture. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>all</b> (default): catches all traffic.</description></item>
-        /// <item><description><b>internetGateway</b>: catches traffic to access the Internet.</description></item>
-        /// <item><description><b>natGateway</b>: catches traffic through NAT gateways.</description></item>
-        /// <item><description><b>vpnGateway</b>: catches traffic through VPN gateways.</description></item>
-        /// <item><description><b>transitRouter</b>: catches traffic through TR.</description></item>
-        /// <item><description><b>gatewayEndpoint</b>: catches traffic through gateway endpoints to access cloud services.</description></item>
-        /// <item><description><b>vbr</b>: catches traffic through the border router (VBR) to access Express Connect circuits.</description></item>
-        /// <item><description><b>ecr</b>: catches traffic through the Express Connect Router (ECR).</description></item>
-        /// <item><description><b>ipv4Gateway</b>: catches traffic to access the Internet through IPv4 gateways.</description></item>
-        /// <item><description><b>gatewayLoadBalancerEndpoint</b>: catches traffic through the Gateway Load Balancer endpoint (GWLBe).</description></item>
+        /// <item><description><b>all</b> (default): captures all traffic.</description></item>
+        /// <item><description><b>internetGateway</b>: captures traffic that accesses the Internet.</description></item>
+        /// <item><description><b>natGateway</b>: captures traffic through NAT gateway.</description></item>
+        /// <item><description><b>vpnGateway</b>: captures traffic through VPN gateway.</description></item>
+        /// <item><description><b>transitRouter</b>: captures traffic through TR.</description></item>
+        /// <item><description><b>gatewayEndpoint</b>: captures traffic through gateway endpoint.</description></item>
+        /// <item><description><b>vbr</b>: captures traffic through VBR.</description></item>
+        /// <item><description><b>ecr</b>: captures traffic through ECR.</description></item>
+        /// <item><description><b>ipv4Gateway</b>: captures traffic that accesses the Internet through the IPv4 gateway.</description></item>
+        /// <item><description><b>gatewayLoadBalancerEndpoint</b>: captures traffic through GWLB endpoint (Gateway Load Balancer endpoint (GWLBe)).</description></item>
         /// </list>
         /// </summary>
         [NameInMap("TrafficPath")]
@@ -203,7 +211,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<string> TrafficPath { get; set; }
 
         /// <summary>
-        /// <para>The traffic type to catch. Valid values:</para>
+        /// <para>The traffic type to capture. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>All</b>: all traffic.</para>
         /// </description></item>

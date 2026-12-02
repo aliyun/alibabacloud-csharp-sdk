@@ -24,11 +24,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
+        /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: performs a dry run and does not add the traffic mirror sources. The system checks whether the required parameters are specified, the request format is valid, and the limits are met. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the <c>DryRunOperation</c> error code.</para>
+        /// <item><description><para><b>true</b>: Prechecks the request without adding the traffic mirror sources. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <c>DryRunOperation</c> error code is returned.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): sends a normal request. If the request passes the dry run, the system adds the traffic mirror sources.</para>
+        /// <item><description><para><b>false</b> (default): Sends the request. After the request passes the precheck, the traffic mirror sources are added.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The region ID of the traffic mirror session.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>For more information about the regions that support traffic mirroring, see <a href="https://help.aliyun.com/document_detail/207513.html">Traffic mirroring overview</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the traffic mirror session for which you want to add traffic mirror sources.</para>
+        /// <para>The instance ID of the traffic mirror session to which you want to add traffic mirror sources.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -80,11 +80,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string TrafficMirrorSessionId { get; set; }
 
         /// <summary>
-        /// <para>The instance IDs of the traffic mirror sources that you want to add. Currently, only elastic network interfaces (ENIs) are supported as traffic mirror sources. The default value of <b>N</b> is <b>1</b>, which indicates that only one traffic mirror source can be added to a traffic mirror session.</para>
+        /// <para>The instance IDs of the traffic mirror sources that you want to add. Currently, only elastic network interfaces (ENIs) are supported as traffic mirror sources. The default value of <b>N</b> is <b>1</b>, which indicates that you can add only one traffic mirror source to a traffic mirror session.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>eni-j6ccmrl8z3xkvxgw****</para>
+        /// <para>[&quot;eni-j6ccmrl8z3xkvxgw****&quot;]</para>
         /// </summary>
         [NameInMap("TrafficMirrorSourceIds")]
         [Validation(Required=false)]

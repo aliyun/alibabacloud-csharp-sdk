@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmxazb4ph6aiy****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the route table that is automatically created when the VPC is created.</para>
+        /// <para>The ID of the route table that is automatically created after you create a VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vtb-bp145q7glnuzdv****</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RouteTableId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the vRouter that is automatically created when the VPC is created.</para>
+        /// <para>The ID of the vRouter that is automatically created after you create a VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vrt-bp1lhl0taikrteen8****</para>

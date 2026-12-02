@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class CreateRouterInterfaceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The order ID. This parameter is returned when the subscription billing method is selected.</para>
+        /// <para>The order ID. This parameter is returned only when the billing method is set to subscription.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20210101123456</para>

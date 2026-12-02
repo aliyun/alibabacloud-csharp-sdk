@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class DescribeNatGatewayCapacityReservationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The resource reservation status.</para>
+        /// <para>The capacity reservation status.</para>
         /// </summary>
         [NameInMap("CapacityReservationStatus")]
         [Validation(Required=false)]
@@ -27,11 +27,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Reason { get; set; }
 
             /// <summary>
-            /// <para>The resource reservation status. Valid values:</para>
+            /// <para>The capacity reservation status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>pending: The reservation is in progress.</para>
+            /// <item><description><para>pending: The reservation is pending.</para>
             /// </description></item>
-            /// <item><description><para>provisioned: The reservation is completed.</para>
+            /// <item><description><para>provisioned: The reservation is provisioned.</para>
             /// </description></item>
             /// <item><description><para>failed: The reservation failed.</para>
             /// </description></item>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The remaining number of times that you can downgrade or cancel the resource reservation.</para>
+        /// <para>The remaining number of times that you can downgrade or cancel the capacity reservation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -61,10 +61,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string DecreaseRequestsRemaining { get; set; }
 
         /// <summary>
-        /// <para>The time when the resource reservation was last modified.</para>
+        /// <para>The time when the capacity reservation was last modified. The time is a UNIX timestamp in milliseconds, such as 1767323045000.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2026-07-02 10:07:51</para>
+        /// <para>1767323045000</para>
         /// </summary>
         [NameInMap("LastModifiedTime")]
         [Validation(Required=false)]
@@ -100,14 +100,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string NatGatewayId { get; set; }
 
         /// <summary>
-        /// <para>The performance metrics of the NAT gateway resource reservation.</para>
+        /// <para>The performance metrics of the NAT gateway capacity reservation.</para>
         /// </summary>
         [NameInMap("NatGatewayPerformanceValues")]
         [Validation(Required=false)]
         public DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerformanceValues NatGatewayPerformanceValues { get; set; }
         public class DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerformanceValues : TeaModel {
             /// <summary>
-            /// <para>The bandwidth value. Unit: Gbit/s.</para>
+            /// <para>The bandwidth value. Unit: Gbps.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public int? Bandwidth { get; set; }
 
             /// <summary>
-            /// <para>The number of new connections per second.</para>
+            /// <para>The number of new connections.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100000</para>
