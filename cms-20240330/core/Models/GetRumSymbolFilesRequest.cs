@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetRumSymbolFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The filter for the symbol file type. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and differs from the fileKind dimension in the upload API GetRumSymbolFileParams: uploading dsym (.dSYM.zip) corresponds to artifactType=dsym; standard symbol-zip (.zip) is not currently supported for filtering by artifactType.</para>
+        /// <para>The filter for the symbol file type. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and has a different value dimension from the fileKind parameter in the upload API GetRumSymbolFileParams. For example, uploading a dsym file (.dSYM.zip) corresponds to artifactType=dsym. Filtering by artifactType is not supported for standard symbol-zip files (.zip).</para>
         /// 
         /// <b>Example:</b>
         /// <para>txt</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> Keywords { get; set; }
 
         /// <summary>
-        /// <para>The paging token. To query the next page, specify the nextToken value returned in the previous response. The example is for illustration purposes only and cannot be used for actual queries.</para>
+        /// <para>The paged query token. When paging to the next page, specify the nextToken value returned in the previous response. The example value is for illustration only and cannot be used for actual queries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>next</para>

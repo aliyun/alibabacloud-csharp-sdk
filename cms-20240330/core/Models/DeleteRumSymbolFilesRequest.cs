@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class DeleteRumSymbolFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The list of object paths of the symbol files to delete. This parameter is required and cannot be an empty array. Set the value to the artifactPath returned by GetRumSymbolFiles. Up to 1,000 paths are supported per call. Only user-uploaded symbol files under the current application can be deleted. System symbol files cannot be deleted.</para>
+        /// <para>The list of object paths of the symbol files to be deleted. This parameter is required and cannot be an empty array. Set the value to the artifactPath returned by GetRumSymbolFiles. A maximum of 1,000 paths are supported per call. Only user-uploaded symbol files under the current application can be deleted. System symbol files cannot be deleted.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

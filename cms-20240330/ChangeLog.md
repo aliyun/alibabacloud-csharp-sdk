@@ -1,3 +1,6 @@
+2026-12-02 Version: 10.12.0
+- Generated csharp 2024-03-30 for Cms.
+
 2026-11-27 Version: 10.11.0
 - Generated csharp 2024-03-30 for Cms.
 

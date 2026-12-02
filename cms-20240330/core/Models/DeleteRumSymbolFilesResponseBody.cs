@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class DeleteRumSymbolFilesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The actual number of objects that were successfully deleted.</para>
+        /// <para>The number of objects that are successfully deleted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? DeletedObjectCount { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>request-1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? RequestedObjectCount { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether all delete operations succeeded. The value is true only if all deduplicated objects to be deleted are successfully deleted. If a partial deletion failure or exception occurs, the API directly returns an error.</para>
+        /// <para>Indicates whether all deletion operations are successful. Returns true only when all deduplicated objects to be deleted are successfully deleted. If partial deletion fails or an exception occurs, the API directly returns an error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string DebugId { get; set; }
 
         /// <summary>
-        /// <para>The type of the file to upload. Valid values: sourcemap (.map), dsym (.dSYM.zip), proguard (.txt), native-symbol (.so), name-cache (.json/.txt), pdb (.pdb), sym (.sym), and symbol-zip (.zip). This parameter is used to apply for upload signature parameters. The value dimension differs from the artifactType filter parameter in the GetRumSymbolFiles query operation. Specifically, dsym (.dSYM.zip) is classified as artifactType=dsym during queries. symbol-zip (.zip) files are directly uploaded and archived with their original file names, and the current query operation does not support filtering by zip for artifactType.</para>
+        /// <para>The type of the file to upload. Valid values: sourcemap (.map), dsym (.dSYM.zip), proguard (.txt), native-symbol (.so), name-cache (.json/.txt), pdb (.pdb), sym (.sym), and symbol-zip (.zip). This parameter is used to request upload signature parameters. Its valid values differ from those of the artifactType filter parameter in the GetRumSymbolFiles operation. For example, dsym (.dSYM.zip) is classified as artifactType=dsym in queries, and symbol-zip (.zip) is directly uploaded and archived by its original file name. The current query operation does not support filtering by zip for artifactType.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string FileKind { get; set; }
 
         /// <summary>
-        /// <para>The name of the symbol file to upload. The file extension must match the fileKind.</para>
+        /// <para>The name of the symbol file to be uploaded. The file name extension must match the fileKind.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ServiceId { get; set; }
 
         /// <summary>
-        /// <para>The version number of the application.</para>
+        /// <para>The application version.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

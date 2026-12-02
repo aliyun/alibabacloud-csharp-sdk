@@ -8553,6 +8553,144 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes an architecture document from the entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteEntityPortraitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteEntityPortraitResponse
+        /// </returns>
+        public DeleteEntityPortraitResponse DeleteEntityPortraitWithOptions(string workspace, string entityType, string entityId, string dimension, string docSlug, DeleteEntityPortraitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteEntityPortrait",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(dimension) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(docSlug),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteEntityPortraitResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an architecture document from the entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteEntityPortraitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteEntityPortraitResponse
+        /// </returns>
+        public async Task<DeleteEntityPortraitResponse> DeleteEntityPortraitWithOptionsAsync(string workspace, string entityType, string entityId, string dimension, string docSlug, DeleteEntityPortraitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteEntityPortrait",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(dimension) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(docSlug),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteEntityPortraitResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an architecture document from the entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteEntityPortraitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteEntityPortraitResponse
+        /// </returns>
+        public DeleteEntityPortraitResponse DeleteEntityPortrait(string workspace, string entityType, string entityId, string dimension, string docSlug, DeleteEntityPortraitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DeleteEntityPortraitWithOptions(workspace, entityType, entityId, dimension, docSlug, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an architecture document from the entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteEntityPortraitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteEntityPortraitResponse
+        /// </returns>
+        public async Task<DeleteEntityPortraitResponse> DeleteEntityPortraitAsync(string workspace, string entityType, string entityId, string dimension, string docSlug, DeleteEntityPortraitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DeleteEntityPortraitWithOptionsAsync(workspace, entityType, entityId, dimension, docSlug, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes an EntityStore.</para>
         /// </summary>
         /// 
@@ -10173,7 +10311,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes RUM symbol files.</para>
+        /// <para>Deletes the RUM symbol files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10227,7 +10365,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes RUM symbol files.</para>
+        /// <para>Deletes the RUM symbol files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10281,7 +10419,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes RUM symbol files.</para>
+        /// <para>Deletes the RUM symbol files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10300,7 +10438,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes RUM symbol files.</para>
+        /// <para>Deletes the RUM symbol files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15061,6 +15199,468 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Retrieves the cognitive profile of an entity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitResponse
+        /// </returns>
+        public GetEntityPortraitResponse GetEntityPortraitWithOptions(string workspace, string entityType, string entityId, GetEntityPortraitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dims))
+            {
+                query["dims"] = request.Dims;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetEntityPortrait",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetEntityPortraitResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the cognitive profile of an entity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitResponse
+        /// </returns>
+        public async Task<GetEntityPortraitResponse> GetEntityPortraitWithOptionsAsync(string workspace, string entityType, string entityId, GetEntityPortraitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dims))
+            {
+                query["dims"] = request.Dims;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetEntityPortrait",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetEntityPortraitResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the cognitive profile of an entity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitResponse
+        /// </returns>
+        public GetEntityPortraitResponse GetEntityPortrait(string workspace, string entityType, string entityId, GetEntityPortraitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the cognitive profile of an entity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitResponse
+        /// </returns>
+        public async Task<GetEntityPortraitResponse> GetEntityPortraitAsync(string workspace, string entityType, string entityId, GetEntityPortraitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetEntityPortraitWithOptionsAsync(workspace, entityType, entityId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the fact graph of an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitGraphRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitGraphResponse
+        /// </returns>
+        public GetEntityPortraitGraphResponse GetEntityPortraitGraphWithOptions(string workspace, string entityType, string entityId, GetEntityPortraitGraphRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dimension))
+            {
+                query["dimension"] = request.Dimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FactType))
+            {
+                query["factType"] = request.FactType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Q))
+            {
+                query["q"] = request.Q;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetEntityPortraitGraph",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait/graph",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetEntityPortraitGraphResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the fact graph of an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitGraphRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitGraphResponse
+        /// </returns>
+        public async Task<GetEntityPortraitGraphResponse> GetEntityPortraitGraphWithOptionsAsync(string workspace, string entityType, string entityId, GetEntityPortraitGraphRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dimension))
+            {
+                query["dimension"] = request.Dimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FactType))
+            {
+                query["factType"] = request.FactType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Q))
+            {
+                query["q"] = request.Q;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetEntityPortraitGraph",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait/graph",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetEntityPortraitGraphResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the fact graph of an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitGraphRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitGraphResponse
+        /// </returns>
+        public GetEntityPortraitGraphResponse GetEntityPortraitGraph(string workspace, string entityType, string entityId, GetEntityPortraitGraphRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetEntityPortraitGraphWithOptions(workspace, entityType, entityId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the fact graph of an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitGraphRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitGraphResponse
+        /// </returns>
+        public async Task<GetEntityPortraitGraphResponse> GetEntityPortraitGraphAsync(string workspace, string entityType, string entityId, GetEntityPortraitGraphRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetEntityPortraitGraphWithOptionsAsync(workspace, entityType, entityId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the status of an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitStatusRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitStatusResponse
+        /// </returns>
+        public GetEntityPortraitStatusResponse GetEntityPortraitStatusWithOptions(string workspace, string entityType, string entityId, GetEntityPortraitStatusRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetEntityPortraitStatus",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait/status",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetEntityPortraitStatusResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the status of an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitStatusRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitStatusResponse
+        /// </returns>
+        public async Task<GetEntityPortraitStatusResponse> GetEntityPortraitStatusWithOptionsAsync(string workspace, string entityType, string entityId, GetEntityPortraitStatusRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetEntityPortraitStatus",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait/status",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetEntityPortraitStatusResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the status of an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitStatusRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitStatusResponse
+        /// </returns>
+        public GetEntityPortraitStatusResponse GetEntityPortraitStatus(string workspace, string entityType, string entityId, GetEntityPortraitStatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetEntityPortraitStatusWithOptions(workspace, entityType, entityId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the status of an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEntityPortraitStatusRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEntityPortraitStatusResponse
+        /// </returns>
+        public async Task<GetEntityPortraitStatusResponse> GetEntityPortraitStatusAsync(string workspace, string entityType, string entityId, GetEntityPortraitStatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetEntityPortraitStatusWithOptionsAsync(workspace, entityType, entityId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the storage information of an EntityStore.</para>
         /// </summary>
         /// 
@@ -17359,7 +17959,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the symbol files uploaded by RUM users and supports filtering by platform, file type, version, and keywords.</para>
+        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17433,7 +18033,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the symbol files uploaded by RUM users and supports filtering by platform, file type, version, and keywords.</para>
+        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17507,7 +18107,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the symbol files uploaded by RUM users and supports filtering by platform, file type, version, and keywords.</para>
+        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17526,7 +18126,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the symbol files uploaded by RUM users and supports filtering by platform, file type, version, and keywords.</para>
+        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17545,7 +18145,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the symbolicated stack for RUM.</para>
+        /// <para>Retrieves the RUM symbolicated stack.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17619,7 +18219,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the symbolicated stack for RUM.</para>
+        /// <para>Retrieves the RUM symbolicated stack.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17693,7 +18293,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the symbolicated stack for RUM.</para>
+        /// <para>Retrieves the RUM symbolicated stack.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17712,7 +18312,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the symbolicated stack for RUM.</para>
+        /// <para>Retrieves the RUM symbolicated stack.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27430,7 +28030,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: <c>ECS_Template1</c> and <c>ECS_Template2</c>.</para>
+        /// <para>This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: <c>ECS_Template1</c> and <c>ECS_Template2</c>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -27505,7 +28105,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: <c>ECS_Template1</c> and <c>ECS_Template2</c>.</para>
+        /// <para>This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: <c>ECS_Template1</c> and <c>ECS_Template2</c>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -27580,7 +28180,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: <c>ECS_Template1</c> and <c>ECS_Template2</c>.</para>
+        /// <para>This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: <c>ECS_Template1</c> and <c>ECS_Template2</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27604,7 +28204,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: <c>ECS_Template1</c> and <c>ECS_Template2</c>.</para>
+        /// <para>This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: <c>ECS_Template1</c> and <c>ECS_Template2</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27619,6 +28219,370 @@ namespace AlibabaCloud.SDK.Cms20240330
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await QueryAlertRulesWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries evidence for an entity profile.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryEntityPortraitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryEntityPortraitResponse
+        /// </returns>
+        public QueryEntityPortraitResponse QueryEntityPortraitWithOptions(string workspace, string entityType, string entityId, QueryEntityPortraitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dimension))
+            {
+                body["dimension"] = request.Dimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LookbackDays))
+            {
+                body["lookbackDays"] = request.LookbackDays;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedRawEvidence))
+            {
+                body["needRawEvidence"] = request.NeedRawEvidence;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StrictTimeFilter))
+            {
+                body["strictTimeFilter"] = request.StrictTimeFilter;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Symptom))
+            {
+                body["symptom"] = request.Symptom;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TokenBudget))
+            {
+                body["tokenBudget"] = request.TokenBudget;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryEntityPortrait",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait/query",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryEntityPortraitResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries evidence for an entity profile.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryEntityPortraitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryEntityPortraitResponse
+        /// </returns>
+        public async Task<QueryEntityPortraitResponse> QueryEntityPortraitWithOptionsAsync(string workspace, string entityType, string entityId, QueryEntityPortraitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dimension))
+            {
+                body["dimension"] = request.Dimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LookbackDays))
+            {
+                body["lookbackDays"] = request.LookbackDays;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedRawEvidence))
+            {
+                body["needRawEvidence"] = request.NeedRawEvidence;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StrictTimeFilter))
+            {
+                body["strictTimeFilter"] = request.StrictTimeFilter;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Symptom))
+            {
+                body["symptom"] = request.Symptom;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TokenBudget))
+            {
+                body["tokenBudget"] = request.TokenBudget;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryEntityPortrait",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait/query",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryEntityPortraitResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries evidence for an entity profile.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryEntityPortraitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryEntityPortraitResponse
+        /// </returns>
+        public QueryEntityPortraitResponse QueryEntityPortrait(string workspace, string entityType, string entityId, QueryEntityPortraitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries evidence for an entity profile.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryEntityPortraitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryEntityPortraitResponse
+        /// </returns>
+        public async Task<QueryEntityPortraitResponse> QueryEntityPortraitAsync(string workspace, string entityType, string entityId, QueryEntityPortraitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryEntityPortraitWithOptionsAsync(workspace, entityType, entityId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs inference based on an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ReflectEntityPortraitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReflectEntityPortraitResponse
+        /// </returns>
+        public ReflectEntityPortraitResponse ReflectEntityPortraitWithOptions(string workspace, string entityType, string entityId, ReflectEntityPortraitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dimension))
+            {
+                body["dimension"] = request.Dimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxTokens))
+            {
+                body["maxTokens"] = request.MaxTokens;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Question))
+            {
+                body["question"] = request.Question;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseSchema))
+            {
+                body["responseSchema"] = request.ResponseSchema;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ReflectEntityPortrait",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait/reflect",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ReflectEntityPortraitResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs inference based on an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ReflectEntityPortraitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReflectEntityPortraitResponse
+        /// </returns>
+        public async Task<ReflectEntityPortraitResponse> ReflectEntityPortraitWithOptionsAsync(string workspace, string entityType, string entityId, ReflectEntityPortraitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dimension))
+            {
+                body["dimension"] = request.Dimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxTokens))
+            {
+                body["maxTokens"] = request.MaxTokens;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Question))
+            {
+                body["question"] = request.Question;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseSchema))
+            {
+                body["responseSchema"] = request.ResponseSchema;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ReflectEntityPortrait",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait/reflect",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ReflectEntityPortraitResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs inference based on an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ReflectEntityPortraitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReflectEntityPortraitResponse
+        /// </returns>
+        public ReflectEntityPortraitResponse ReflectEntityPortrait(string workspace, string entityType, string entityId, ReflectEntityPortraitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ReflectEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs inference based on an entity portrait.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ReflectEntityPortraitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReflectEntityPortraitResponse
+        /// </returns>
+        public async Task<ReflectEntityPortraitResponse> ReflectEntityPortraitAsync(string workspace, string entityType, string entityId, ReflectEntityPortraitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ReflectEntityPortraitWithOptionsAsync(workspace, entityType, entityId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -33875,6 +34839,212 @@ namespace AlibabaCloud.SDK.Cms20240330
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await ViewOncallScheduleWithOptionsAsync(oncallScheduleId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Writes entity profile materials.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// WriteEntityPortraitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// WriteEntityPortraitResponse
+        /// </returns>
+        public WriteEntityPortraitResponse WriteEntityPortraitWithOptions(string workspace, string entityType, string entityId, WriteEntityPortraitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
+            {
+                body["content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dimension))
+            {
+                body["dimension"] = request.Dimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DocSlug))
+            {
+                body["docSlug"] = request.DocSlug;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Kind))
+            {
+                body["kind"] = request.Kind;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OccurredAt))
+            {
+                body["occurredAt"] = request.OccurredAt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                body["source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncIngest))
+            {
+                body["syncIngest"] = request.SyncIngest;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "WriteEntityPortrait",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<WriteEntityPortraitResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Writes entity profile materials.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// WriteEntityPortraitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// WriteEntityPortraitResponse
+        /// </returns>
+        public async Task<WriteEntityPortraitResponse> WriteEntityPortraitWithOptionsAsync(string workspace, string entityType, string entityId, WriteEntityPortraitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
+            {
+                body["content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dimension))
+            {
+                body["dimension"] = request.Dimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DocSlug))
+            {
+                body["docSlug"] = request.DocSlug;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Kind))
+            {
+                body["kind"] = request.Kind;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OccurredAt))
+            {
+                body["occurredAt"] = request.OccurredAt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                body["source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncIngest))
+            {
+                body["syncIngest"] = request.SyncIngest;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "WriteEntityPortrait",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/v1/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/entities/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityType) + "/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(entityId) + "/portrait",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<WriteEntityPortraitResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Writes entity profile materials.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// WriteEntityPortraitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// WriteEntityPortraitResponse
+        /// </returns>
+        public WriteEntityPortraitResponse WriteEntityPortrait(string workspace, string entityType, string entityId, WriteEntityPortraitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return WriteEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Writes entity profile materials.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// WriteEntityPortraitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// WriteEntityPortraitResponse
+        /// </returns>
+        public async Task<WriteEntityPortraitResponse> WriteEntityPortraitAsync(string workspace, string entityType, string entityId, WriteEntityPortraitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await WriteEntityPortraitWithOptionsAsync(workspace, entityType, entityId, request, headers, runtime);
         }
 
     }
