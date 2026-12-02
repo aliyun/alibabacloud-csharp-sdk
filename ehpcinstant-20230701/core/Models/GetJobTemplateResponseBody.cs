@@ -44,11 +44,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public string AllocationSpec { get; set; }
 
                 /// <summary>
-                /// <para>The computing power level. This parameter is valid only when the resource type is economy. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>General: general-purpose.</description></item>
-                /// <item><description>Performance: compute-optimized.</description></item>
-                /// </list>
+                /// <para>The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: high-performance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>General</para>
@@ -65,7 +61,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork Network { get; set; }
                 public class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to create a public IP address for the job. Default value: false.</para>
+                    /// <para>Specifies whether to assign a public IP address to the job. Default value: false.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -73,6 +69,16 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     [NameInMap("EnableExternalIpAddress")]
                     [Validation(Required=false)]
                     public bool? EnableExternalIpAddress { get; set; }
+
+                    /// <summary>
+                    /// <para>The network connectivity ID.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>vc-xxx</para>
+                    /// </summary>
+                    [NameInMap("VpcConnectionId")]
+                    [Validation(Required=false)]
+                    public string VpcConnectionId { get; set; }
 
                     /// <summary>
                     /// <para>The vSwitches.</para>
@@ -175,6 +181,22 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             public GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy SecurityPolicy { get; set; }
             public class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy : TeaModel {
                 /// <summary>
+                /// <para>The firewall policy.</para>
+                /// </summary>
+                [NameInMap("FireWallPolicy")]
+                [Validation(Required=false)]
+                public GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy FireWallPolicy { get; set; }
+                public class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy : TeaModel {
+                    /// <summary>
+                    /// <para>The firewall policy IDs.</para>
+                    /// </summary>
+                    [NameInMap("FirewallPolicyIds")]
+                    [Validation(Required=false)]
+                    public List<string> FirewallPolicyIds { get; set; }
+
+                }
+
+                /// <summary>
                 /// <para>The security group.</para>
                 /// </summary>
                 [NameInMap("SecurityGroup")]
@@ -203,7 +225,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             public List<GetJobTemplateResponseBodyJobTemplateConfigTasks> Tasks { get; set; }
             public class GetJobTemplateResponseBodyJobTemplateConfigTasks : TeaModel {
                 /// <summary>
-                /// <para>The execution policy of the task.</para>
+                /// <para>The execution policy for the task.</para>
                 /// </summary>
                 [NameInMap("ExecutorPolicy")]
                 [Validation(Required=false)]
@@ -324,7 +346,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         }
 
                         /// <summary>
-                        /// <para>Indicates whether hyper-threading is enabled in the runtime environment.</para>
+                        /// <para>Specifies whether hyper-threading is enabled in the runtime environment.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -380,7 +402,11 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public List<GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeActions> ExitCodeActions { get; set; }
                         public class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeActions : TeaModel {
                             /// <summary>
-                            /// <para>The next action of the task. Valid values: Retry: retries the task. Exit: exits the task.</para>
+                            /// <para>The next action for the task. Valid values:</para>
+                            /// <list type="bullet">
+                            /// <item><description>Retry: Retries the task.</description></item>
+                            /// <item><description>Exit: Exits the task.</description></item>
+                            /// </list>
                             /// 
                             /// <b>Example:</b>
                             /// <para>Retry</para>
@@ -390,7 +416,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             public string Action { get; set; }
 
                             /// <summary>
-                            /// <para>The exit code of the task. It is used together with the Action parameter to form the job retry rule. Valid values: 0 to 255.</para>
+                            /// <para>The exit code of the task. This code is used together with the Action parameter to form a job retry rule. Valid values: 0 to 255.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -428,7 +454,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContainer Container { get; set; }
                         public class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContainer : TeaModel {
                             /// <summary>
-                            /// <para>The application ID of the container.</para>
+                            /// <para>The container application ID.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>ci-vm-32k6LXAi3cOG</para>
@@ -448,7 +474,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             public List<string> Arg { get; set; }
 
                             /// <summary>
-                            /// <para>The startup commands of the container.</para>
+                            /// <para>The container startup commands.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>sleep</para>
@@ -475,7 +501,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                                 public string Name { get; set; }
 
                                 /// <summary>
-                                /// <para>The value of the environment variable.</para>
+                                /// <para>The environment variable value.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>/usr/local/bin</para>
@@ -507,7 +533,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             public string Image { get; set; }
 
                             /// <summary>
-                            /// <para>The mount parameters for the self-managed image registry. The parameters are in key-value pairs and passed in JSON format.</para>
+                            /// <para>The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>{}</para>
@@ -546,7 +572,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorVM VM { get; set; }
                         public class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorVM : TeaModel {
                             /// <summary>
-                            /// <para>The VM application ID.</para>
+                            /// <para>The virtual machine application ID.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>ci-vm-9jc58Pm5Leky</para>
@@ -566,7 +592,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             public string Image { get; set; }
 
                             /// <summary>
-                            /// <para>The logon password for the VM environment.</para>
+                            /// <para>The logon password for the virtual machine environment.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>EHPC@1234</para>
@@ -576,7 +602,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             public string Password { get; set; }
 
                             /// <summary>
-                            /// <para>The prolog script. It must be Base64-encoded.</para>
+                            /// <para>The prolog script. The script must be Base64-encoded.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>ZWNobyBoZWxsbyBlY3Mh</para>
@@ -586,7 +612,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             public string PrologScript { get; set; }
 
                             /// <summary>
-                            /// <para>The job script. It must be Base64-encoded.</para>
+                            /// <para>The job execution script. The script must be Base64-encoded.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>ZWNobyBoZWxsbyBlY3Mh</para>
@@ -607,7 +633,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     public List<GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecVolumeMount> VolumeMount { get; set; }
                     public class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecVolumeMount : TeaModel {
                         /// <summary>
-                        /// <para>The list of mount options for the data volume. The options are passed in JSON format as key-value pairs.</para>
+                        /// <para>The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>{&quot;server&quot;:&quot;xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com&quot;,&quot;vers&quot;:&quot;3&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;options&quot;:&quot;nolock,tcp,noresvport&quot;}</para>
@@ -617,7 +643,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public string MountOptions { get; set; }
 
                         /// <summary>
-                        /// <para>The mount path of the data volume for the task.</para>
+                        /// <para>The directory where the data volume is mounted to the task.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>/mnt</para>
@@ -627,7 +653,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public string MountPath { get; set; }
 
                         /// <summary>
-                        /// <para>Indicates whether the data volume is read-only.</para>
+                        /// <para>Specifies whether the data volume is read-only.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -637,7 +663,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public bool? ReadOnly { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the data volume.</para>
+                        /// <para>The supported data volume type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>alicloud/nas</para>
@@ -651,7 +677,12 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 }
 
                 /// <summary>
-                /// <para>Indicates whether the job is a long-running job. Valid values: true: The job is a background service job. false: The job is a batch job. Default value: false.</para>
+                /// <para>Specifies whether the job is a long-running job. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>true: The job is a background service job.</description></item>
+                /// <item><description>false: The job is a batch job.
+                /// Default value: false.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -675,7 +706,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string JobTemplateDescription { get; set; }
 
         /// <summary>
-        /// <para>The job template ID.</para>
+        /// <para>The ID of the job template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>jt-xxxx</para>

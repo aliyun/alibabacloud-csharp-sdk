@@ -39,8 +39,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public List<DeleteJobsRequestJobSpec> JobSpec { get; set; }
         public class DeleteJobsRequestJobSpec : TeaModel {
             /// <summary>
-            /// <para>The ID of the job to be deleted.\
-            /// You can call the ListJobs operation to query job IDs.</para>
+            /// <para>The ID of the job to be deleted.<br>You can call the ListJobs operation to query job IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>job-xxxx</para>

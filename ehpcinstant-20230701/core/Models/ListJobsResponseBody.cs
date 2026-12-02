@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             /// <para>The additional information about the application.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;xxx\&quot;: \&quot;xxxxx\&quot;}</para>
+            /// <para>{&quot;xxx&quot;: &quot;xxxxx&quot;}</para>
             /// </summary>
             [NameInMap("AppExtraInfo")]
             [Validation(Required=false)]

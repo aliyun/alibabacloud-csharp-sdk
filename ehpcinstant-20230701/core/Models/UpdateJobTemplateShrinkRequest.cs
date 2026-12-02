@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
 {
     public class UpdateJobTemplateShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The template configuration.</para>
+        /// <para>The configuration of the template.</para>
         /// </summary>
         [NameInMap("JobTemplateConfig")]
         [Validation(Required=false)]
         public string JobTemplateConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>The template description.</para>
+        /// <para>The description of the template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Demo</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string JobTemplateDescription { get; set; }
 
         /// <summary>
-        /// <para>The job template ID.</para>
+        /// <para>The ID of the job template.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string JobTemplateId { get; set; }
 
         /// <summary>
-        /// <para>The template name.</para>
+        /// <para>The name of the template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-template</para>

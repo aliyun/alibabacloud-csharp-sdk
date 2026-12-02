@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 /// <list type="bullet">
                 /// <item><description>AfterSucceeded: All child jobs of the dependent job or array job run successfully (the exit code is 0).</description></item>
                 /// <item><description>AfterFailed: Any child job of the dependent job or array job fails (the exit code is not 0).</description></item>
-                /// <item><description>AfterAny: The dependent job finishes running, regardless of success or failure.</description></item>
+                /// <item><description>AfterAny: The dependent job finishes running (succeeds or fails).</description></item>
                 /// <item><description>AfterCorresponding: The corresponding child job of the dependent array job runs successfully (the exit code is 0).</description></item>
                 /// </list>
                 /// <para>Default value: AfterSucceeded.</para>
@@ -65,9 +65,9 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             /// <summary>
             /// <para>The resource type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Standard: standard.</description></item>
-            /// <item><description>Dedicated: dedicated. You must be added to the whitelist to use this type.</description></item>
-            /// <item><description>Economic: economic. You must be added to the whitelist to use this type.</description></item>
+            /// <item><description>Standard: Standard.</description></item>
+            /// <item><description>Dedicated: Dedicated. You must be added to the whitelist to use this type.</description></item>
+            /// <item><description>Economic: Economic. You must be added to the whitelist to use this type.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -80,8 +80,8 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             /// <summary>
             /// <para>The computing power level. This parameter is valid only when the resource type is economy. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>General: general-purpose.</description></item>
-            /// <item><description>Performance: compute-optimized.</description></item>
+            /// <item><description>General: General-purpose.</description></item>
+            /// <item><description>Performance: Performance.</description></item>
             /// </list>
             /// <para>Default value: General.</para>
             /// 
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             public CreateJobRequestDeploymentPolicyNetwork Network { get; set; }
             public class CreateJobRequestDeploymentPolicyNetwork : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether resource scheduling is restricted to the specified vSwitch. Default value: false.</para>
+                /// <para>Specifies whether resource scheduling is restricted to the specified vSwitches. Default value: false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -110,10 +110,10 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public bool? EnableENIMapping { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to create a public IP address for the job. Valid values:</para>
+                /// <para>Specifies whether to assign a public IP address to the job. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: A public IP address is created.</description></item>
-                /// <item><description>false: No public IP address is created.</description></item>
+                /// <item><description>true: Assigns a public IP address.</description></item>
+                /// <item><description>false: Does not assign a public IP address.</description></item>
                 /// </list>
                 /// <para>Default value: false.</para>
                 /// 
@@ -123,6 +123,16 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 [NameInMap("EnableExternalIpAddress")]
                 [Validation(Required=false)]
                 public bool? EnableExternalIpAddress { get; set; }
+
+                /// <summary>
+                /// <para>The VPC connection ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>vc-xxx</para>
+                /// </summary>
+                [NameInMap("VpcConnectionId")]
+                [Validation(Required=false)]
+                public string VpcConnectionId { get; set; }
 
                 /// <summary>
                 /// <para>The vSwitch array.</para>
@@ -161,7 +171,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             public List<CreateJobRequestDeploymentPolicyTag> Tag { get; set; }
             public class CreateJobRequestDeploymentPolicyTag : TeaModel {
                 /// <summary>
-                /// <para>The tag key. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.</para>
+                /// <para>The tag key of the job. If you specify this parameter, it cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -172,7 +182,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The tag value. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.</para>
+                /// <para>The tag value of the job. If you specify this parameter, it can be an empty string. It can be up to 128 characters in length and cannot contain http:// or https://.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TestValue</para>
@@ -186,7 +196,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         }
 
         /// <summary>
-        /// <para>The job description.</para>
+        /// <para>The description of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Demo</para>
@@ -196,7 +206,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string JobDescription { get; set; }
 
         /// <summary>
-        /// <para>The job name. The name must be 2 to 64 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).</para>
+        /// <para>The name of the job. The name must be 2 to 64 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -228,6 +238,22 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public CreateJobRequestSecurityPolicy SecurityPolicy { get; set; }
         public class CreateJobRequestSecurityPolicy : TeaModel {
             /// <summary>
+            /// <para>The firewall policy.</para>
+            /// </summary>
+            [NameInMap("FireWallPolicy")]
+            [Validation(Required=false)]
+            public CreateJobRequestSecurityPolicyFireWallPolicy FireWallPolicy { get; set; }
+            public class CreateJobRequestSecurityPolicyFireWallPolicy : TeaModel {
+                /// <summary>
+                /// <para>The firewall policy array.</para>
+                /// </summary>
+                [NameInMap("FirewallPolicyIds")]
+                [Validation(Required=false)]
+                public List<string> FirewallPolicyIds { get; set; }
+
+            }
+
+            /// <summary>
             /// <para>The security group.</para>
             /// </summary>
             [NameInMap("SecurityGroup")]
@@ -254,24 +280,24 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public List<CreateJobRequestTasks> Tasks { get; set; }
         public class CreateJobRequestTasks : TeaModel {
             /// <summary>
-            /// <para>The task execution policy.</para>
+            /// <para>The execution policy of the task.</para>
             /// </summary>
             [NameInMap("ExecutorPolicy")]
             [Validation(Required=false)]
             public CreateJobRequestTasksExecutorPolicy ExecutorPolicy { get; set; }
             public class CreateJobRequestTasksExecutorPolicy : TeaModel {
                 /// <summary>
-                /// <para>The array job details. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:</para>
+                /// <para>The details of the array job. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:</para>
                 /// <list type="bullet">
-                /// <item><description>EHPC_JOB_NAME: the job name, which corresponds to the JobName parameter.</description></item>
-                /// <item><description>EHPC_JOB_ID: the job ID.</description></item>
-                /// <item><description>EHPC_TASK_NAME: the task name, which corresponds to the TaskName parameter.</description></item>
-                /// <item><description>EHPC_EXECUTOR_ID: the executor ID.</description></item>
-                /// <item><description>EHPC_ARRAY_TASK_ID: the index value of the sub-job.</description></item>
-                /// <item><description>EHPC_ARRAY_TASK_COUNT: the total number of sub-jobs.</description></item>
-                /// <item><description>EHPC_ARRAY_TASK_MAX: the maximum index value of the sub-job, which corresponds to the IndexStart parameter.</description></item>
-                /// <item><description>EHPC_ARRAY_TASK_MIN: the minimum index value of the sub-job, which corresponds to the IndexEnd parameter.</description></item>
-                /// <item><description>EHPC_ARRAY_TASK_STEP: the index step of the sub-job, which corresponds to the IndexStep parameter.</description></item>
+                /// <item><description>EHPC_JOB_NAME: The name of the job, corresponding to the JobName parameter.</description></item>
+                /// <item><description>EHPC_JOB_ID: The ID of the job.</description></item>
+                /// <item><description>EHPC_TASK_NAME: The name of the task, corresponding to the TaskName parameter.</description></item>
+                /// <item><description>EHPC_EXECUTOR_ID: The ID of the execution unit.</description></item>
+                /// <item><description>EHPC_ARRAY_TASK_ID: The index value of the sub-job.</description></item>
+                /// <item><description>EHPC_ARRAY_TASK_COUNT: The total number of sub-jobs.</description></item>
+                /// <item><description>EHPC_ARRAY_TASK_MAX: The maximum index value of the sub-job, corresponding to the IndexStart parameter.</description></item>
+                /// <item><description>EHPC_ARRAY_TASK_MIN: The minimum index value of the sub-job, corresponding to the IndexEnd parameter.</description></item>
+                /// <item><description>EHPC_ARRAY_TASK_STEP: The index step of the sub-job, corresponding to the IndexStep parameter.</description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("ArraySpec")]
@@ -316,7 +342,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 /// <summary>
                 /// <para>The maximum number of nodes for the job execution.</para>
                 /// <remarks>
-                /// <para>The value must follow the formula: <c>MaxCount = (IndexEnd - IndexStart) / IndexStep + 1</c>.</para>
+                /// <para>The value must follow the formula: MaxCount = (IndexEnd - IndexStart) / IndexStep + 1.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -329,7 +355,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             }
 
             /// <summary>
-            /// <para>The task name. The name must be 2 to 32 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).</para>
+            /// <para>The name of the task. The name must be 2 to 32 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).</para>
             /// 
             /// <b>Example:</b>
             /// <para>task0</para>
@@ -339,7 +365,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             public string TaskName { get; set; }
 
             /// <summary>
-            /// <para>The task specification details.</para>
+            /// <para>The details of the task specifications.</para>
             /// </summary>
             [NameInMap("TaskSpec")]
             [Validation(Required=false)]
@@ -380,7 +406,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public int? Size { get; set; }
 
                         /// <summary>
-                        /// <para>The cloud disk type. Only System is supported, which indicates a system cloud disk.</para>
+                        /// <para>The type of the cloud disk. Only System is supported, which indicates a system cloud disk.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>System</para>
@@ -404,9 +430,9 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     /// <summary>
                     /// <para>The hostname prefix of the runtime environment. Limits:</para>
                     /// <list type="bullet">
-                    /// <item><description>The prefix cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).</description></item>
-                    /// <item><description>Windows environment: The prefix can be up to 10 characters in length and cannot contain periods (.). It cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</description></item>
-                    /// <item><description>Linux environment: The prefix can be up to 32 characters in length and can contain multiple periods (.). The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</description></item>
+                    /// <item><description>Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.</description></item>
+                    /// <item><description>Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the prefix cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</description></item>
+                    /// <item><description>Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string is divided into segments by periods, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -436,7 +462,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 }
 
                 /// <summary>
-                /// <para>The task retry policy.</para>
+                /// <para>The retry policy of the task.</para>
                 /// </summary>
                 [NameInMap("RetryPolicy")]
                 [Validation(Required=false)]
@@ -467,7 +493,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public string Action { get; set; }
 
                         /// <summary>
-                        /// <para>The task exit code, which is used together with Action to form the job retry rule. Valid values: 0 to 255.</para>
+                        /// <para>The exit code of the task. It is used together with Action to form the job retry rule. Valid values: 0 to 255.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -492,7 +518,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 }
 
                 /// <summary>
-                /// <para>The task execution configuration.</para>
+                /// <para>The execution configuration of the task.</para>
                 /// <para>This parameter is required.</para>
                 /// </summary>
                 [NameInMap("TaskExecutor")]
@@ -524,7 +550,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public List<string> Arg { get; set; }
 
                         /// <summary>
-                        /// <para>The list of container startup commands. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.    </para>
+                        /// <para>The list of startup commands for the container. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.    </para>
                         /// <remarks>
                         /// <ol>
                         /// <item><description>If a startup command contains spaces (for example, <c>sleep 60s</c>), pass the parameter in JSON format as <c>[&quot;sleep&quot;, &quot;60s&quot;]</c>.</description></item>
@@ -587,7 +613,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public string Image { get; set; }
 
                         /// <summary>
-                        /// <para>The list of mount parameters for the self-managed image registry. The parameters are passed in JSON format as key-value pairs.</para>
+                        /// <para>The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.</para>
                         /// <list type="bullet">
                         /// <item><description>Sample format: {&quot;ImageRegistryType&quot;:&quot;https&quot;,&quot;ImageRegistryServer&quot;:&quot;xxx&quot;,&quot;ImageRegistryUserName&quot;:&quot;xxx&quot;,&quot;ImageRegistryPassword&quot;:&quot;xxx&quot;}</description></item>
                         /// </list>
@@ -622,14 +648,14 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     }
 
                     /// <summary>
-                    /// <para>The virtual machine environment.</para>
+                    /// <para>The virtual machine (VM) environment.</para>
                     /// </summary>
                     [NameInMap("VM")]
                     [Validation(Required=false)]
                     public CreateJobRequestTasksTaskSpecTaskExecutorVM VM { get; set; }
                     public class CreateJobRequestTasksTaskSpecTaskExecutorVM : TeaModel {
                         /// <summary>
-                        /// <para>The ID of the virtual machine application.</para>
+                        /// <para>The ID of the VM application.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>ci-vm-9jc58Pm5Leky</para>
@@ -639,7 +665,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public string AppId { get; set; }
 
                         /// <summary>
-                        /// <para>The environment variables of the virtual machine.</para>
+                        /// <para>The environment variables of the VM.</para>
                         /// </summary>
                         [NameInMap("EnvironmentVars")]
                         [Validation(Required=false)]
@@ -668,7 +694,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         }
 
                         /// <summary>
-                        /// <para>The image ID.</para>
+                        /// <para>The ID of the image.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -679,9 +705,9 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public string Image { get; set; }
 
                         /// <summary>
-                        /// <para>The logon password for the virtual machine environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:</para>
-                        /// <para>()`~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/
-                        /// The password for a Windows environment cannot start with a forward slash (/).</para>
+                        /// <para>The logon password for the VM environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:</para>
+                        /// <para>`~!@#$%^&amp;*-_+=|{}[]:;&quot;&lt;&gt;,.?/
+                        /// In a Windows environment, the password cannot start with a forward slash (/).</para>
                         /// <remarks>
                         /// <para>If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.</para>
                         /// </remarks>
@@ -725,16 +751,16 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public List<CreateJobRequestTasksTaskSpecVolumeMount> VolumeMount { get; set; }
                 public class CreateJobRequestTasksTaskSpecVolumeMount : TeaModel {
                     /// <summary>
-                    /// <para>The list of mount parameters for the data volume. The parameters are passed in JSON format as key-value pairs.</para>
+                    /// <para>The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.</para>
                     /// <list type="bullet">
                     /// <item><description><para>Sample format for mounting a NAS file system: {&quot;server&quot;:&quot;xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com&quot;,&quot;vers&quot;:&quot;3&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;options&quot;:&quot;nolock,tcp,noresvport&quot;}</para>
                     /// <remarks>
-                    /// <para>server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. We recommend that you use v3. options indicates the custom parameters for mounting the NAS file system, in the format of &quot;xxx,xxx,xxx&quot;.</para>
+                    /// <para>server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. v3 is recommended. options indicates the custom parameters used when mounting the NAS file system, in the format of &quot;xxx,xxx,xxx&quot;.</para>
                     /// </remarks>
                     /// </description></item>
                     /// <item><description><para>Sample format for mounting an OSS bucket: {&quot;bucket&quot;:&quot;xxxxx&quot;, &quot;url&quot;:&quot;oss-cn-heyuan-internal.aliyuncs.com&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;akId&quot;:&quot;xxxxx&quot;,&quot;akSecret&quot;:&quot;xxxxx&quot;}</para>
                     /// <remarks>
-                    /// <para>bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when the volume is mounted. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.</para>
+                    /// <para>bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.</para>
                     /// </remarks>
                     /// </description></item>
                     /// </list>
@@ -747,9 +773,9 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     public string MountOptions { get; set; }
 
                     /// <summary>
-                    /// <para>The directory to which the data volume is mounted.</para>
+                    /// <para>The directory where the data volume is mounted to the task.</para>
                     /// <remarks>
-                    /// <para>The content in the mount directory is directly overwritten by the content of the volume. Proceed with caution.</para>
+                    /// <para>The content in the mount directory is directly overwritten by the content of the volume. Use this parameter with caution.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -772,8 +798,8 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     /// <summary>
                     /// <para>The type of the data volume. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>alicloud/nas: mounts a NAS file system.</description></item>
-                    /// <item><description>alicloud/oss: mounts an OSS bucket.</description></item>
+                    /// <item><description>alicloud/nas: Mounts a NAS file system.</description></item>
+                    /// <item><description>alicloud/oss: Mounts an OSS bucket.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>

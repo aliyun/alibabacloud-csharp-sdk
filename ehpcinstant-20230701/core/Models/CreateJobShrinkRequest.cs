@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string DeploymentPolicyShrink { get; set; }
 
         /// <summary>
-        /// <para>The job description.</para>
+        /// <para>The description of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Demo</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string JobDescription { get; set; }
 
         /// <summary>
-        /// <para>The job name. The name must be 2 to 64 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).</para>
+        /// <para>The name of the job. The name must be 2 to 64 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
