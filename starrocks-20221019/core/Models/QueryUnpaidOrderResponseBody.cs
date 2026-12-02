@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class QueryUnpaidOrderResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The returned order ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>true</para>
+        /// <para>4125345****</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

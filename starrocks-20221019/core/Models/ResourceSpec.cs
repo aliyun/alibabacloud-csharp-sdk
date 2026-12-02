@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public int? DiskNumber { get; set; }
 
         /// <summary>
-        /// <para>Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to \&quot;Local SSD / Large-capacity Storage\&quot;</para>
+        /// <para>Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to &quot;Local SSD / Large-capacity Storage&quot;</para>
         /// 
         /// <b>Example:</b>
         /// <para>local_ssd_4_4xlarge</para>

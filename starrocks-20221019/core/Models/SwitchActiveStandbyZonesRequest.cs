@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the target zone.</para>
+        /// <para>The target zone ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-k</para>

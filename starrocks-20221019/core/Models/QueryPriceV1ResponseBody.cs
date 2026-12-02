@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>Response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QueryPriceV1ResponseBodyData Data { get; set; }
         public class QueryPriceV1ResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Component prices.</para>
+            /// <para>The component prices.</para>
             /// </summary>
             [NameInMap("ComponentPrices")]
             [Validation(Required=false)]
             public List<QueryPriceV1ResponseBodyDataComponentPrices> ComponentPrices { get; set; }
             public class QueryPriceV1ResponseBodyDataComponentPrices : TeaModel {
                 /// <summary>
-                /// <para>Component name.</para>
+                /// <para>The component name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FE</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public string ComponentName { get; set; }
 
                 /// <summary>
-                /// <para>Order discount amount.</para>
+                /// <para>The order discount amount.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public float? DiscountAmount { get; set; }
 
                 /// <summary>
-                /// <para>Original price.</para>
+                /// <para>The original price.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3192</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public float? OriginalAmount { get; set; }
 
                 /// <summary>
-                /// <para>Final price = original price − discount amount.</para>
+                /// <para>The final price, which is the original price minus the discount amount.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3192</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             }
 
             /// <summary>
-            /// <para>Currency.</para>
+            /// <para>The currency.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CNY</para>
@@ -86,14 +86,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string Currency { get; set; }
 
             /// <summary>
-            /// <para>Promotion information.</para>
+            /// <para>The promotion information.</para>
             /// </summary>
             [NameInMap("DepreciateInfo")]
             [Validation(Required=false)]
             public QueryPriceV1ResponseBodyDataDepreciateInfo DepreciateInfo { get; set; }
             public class QueryPriceV1ResponseBodyDataDepreciateInfo : TeaModel {
                 /// <summary>
-                /// <para>Discount rate.</para>
+                /// <para>The price reduction ratio.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public float? CheapRate { get; set; }
 
                 /// <summary>
-                /// <para>Total official price after discount.</para>
+                /// <para>The total official website price after the price reduction.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8094</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public float? CheapStandAmount { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether to display the discount rate.</para>
+                /// <para>Indicates whether the price reduction margin is displayed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public bool? IsShow { get; set; }
 
                 /// <summary>
-                /// <para>Original total official price.</para>
+                /// <para>The original total price on the official website.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8094</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             }
 
             /// <summary>
-            /// <para>Discount amount = original amount − billable amount (including coupon discounts).</para>
+            /// <para>The discount amount, which equals the original price minus the payable amount on the bill, including the amount deducted by coupons.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -145,14 +145,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public float? DiscountAmount { get; set; }
 
             /// <summary>
-            /// <para>Product original price.</para>
+            /// <para>The original price of the product.</para>
             /// </summary>
             [NameInMap("ModuleInstance")]
             [Validation(Required=false)]
             public List<QueryPriceV1ResponseBodyDataModuleInstance> ModuleInstance { get; set; }
             public class QueryPriceV1ResponseBodyDataModuleInstance : TeaModel {
                 /// <summary>
-                /// <para>Pricing module code.</para>
+                /// <para>The pricing module code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cu_num</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public string ModuleCode { get; set; }
 
                 /// <summary>
-                /// <para>Pricing module name.</para>
+                /// <para>The pricing module name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CU</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public string ModuleName { get; set; }
 
                 /// <summary>
-                /// <para>Discounted price.</para>
+                /// <para>The discounted price.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1622</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public string StandPrice { get; set; }
 
                 /// <summary>
-                /// <para>Product original price.</para>
+                /// <para>The original price of the product.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1622</para>
@@ -194,14 +194,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             }
 
             /// <summary>
-            /// <para>Coupon information.</para>
+            /// <para>The coupon information.</para>
             /// </summary>
             [NameInMap("OptionalPromotions")]
             [Validation(Required=false)]
             public List<QueryPriceV1ResponseBodyDataOptionalPromotions> OptionalPromotions { get; set; }
             public class QueryPriceV1ResponseBodyDataOptionalPromotions : TeaModel {
                 /// <summary>
-                /// <para>Coupon description.</para>
+                /// <para>The coupon description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>youhuiquan_desc</para>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public string PromotionDesc { get; set; }
 
                 /// <summary>
-                /// <para>Coupon name.</para>
+                /// <para>The coupon name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>youhuiquan_promotion_option_id_for_blank</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public string PromotionName { get; set; }
 
                 /// <summary>
-                /// <para>Coupon ID.</para>
+                /// <para>The ID of the coupon.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>youhuiquan_12378dfj6</para>
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             }
 
             /// <summary>
-            /// <para>Original amount = list price × usage.</para>
+            /// <para>The original price, which equals the list price multiplied by the billable usage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8094</para>
@@ -243,14 +243,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public float? OriginalAmount { get; set; }
 
             /// <summary>
-            /// <para>Response data structure.</para>
+            /// <para>The returned data structure.</para>
             /// </summary>
             [NameInMap("Rules")]
             [Validation(Required=false)]
             public List<QueryPriceV1ResponseBodyDataRules> Rules { get; set; }
             public class QueryPriceV1ResponseBodyDataRules : TeaModel {
                 /// <summary>
-                /// <para>Quantity.</para>
+                /// <para>The quantity.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public float? Amount { get; set; }
 
                 /// <summary>
-                /// <para>Rule name.</para>
+                /// <para>The rule name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rule_8usi12321sa</para>
@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>Rule ID.</para>
+                /// <para>The rule ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7u22yshaasds</para>
@@ -282,7 +282,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             }
 
             /// <summary>
-            /// <para>Discounted price.</para>
+            /// <para>The discount price.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8094</para>
@@ -292,7 +292,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public float? StandDiscountPrice { get; set; }
 
             /// <summary>
-            /// <para>Official discounted price.</para>
+            /// <para>The discounted price on the official website.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8094</para>
@@ -302,7 +302,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public float? StandPrice { get; set; }
 
             /// <summary>
-            /// <para>Final amount.</para>
+            /// <para>The transaction amount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8094</para>
@@ -314,7 +314,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         }
 
         /// <summary>
-        /// <para>Error code.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParams</para>
@@ -324,7 +324,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>Error message.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Invalid params: [instance not exists].</para>
@@ -334,7 +334,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>HTTP status code.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -344,7 +344,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>32A44F0D-BFF6-5664-999A-218BBDE7****</para>
@@ -354,7 +354,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request succeeded.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

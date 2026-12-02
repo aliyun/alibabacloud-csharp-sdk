@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class ModifyDiskNumberRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to automatically purchase (pay for) all products specified in the Products parameter.</para>
+        /// <para>Specifies whether to automatically pay for all products specified in the Products parameter.</para>
         /// <list type="bullet">
         /// <item><description>true: Automatic payment.</description></item>
         /// <item><description>false: No automatic payment.</description></item>
@@ -27,10 +27,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public bool? AutoPay { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use the fast restart mode. Default value: false.</para>
+        /// <para>The disk role to be adjusted for a dual-disk KV compute group. DATA indicates a data cloud disk, and WAL indicates a write-ahead log disk. Omit this parameter for a single-disk compute group.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>DATA</para>
+        /// </summary>
+        [NameInMap("DiskRole")]
+        [Validation(Required=false)]
+        public string DiskRole { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to restart in fast restart mode. Default value: false.</para>
         /// <list type="bullet">
-        /// <item><description>true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.</description></item>
-        /// <item><description>false: Restarts compute nodes in rolling restart mode.</description></item>
+        /// <item><description>true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches are executed sequentially.</description></item>
+        /// <item><description>false: Restarts the compute nodes in rolling restart mode.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

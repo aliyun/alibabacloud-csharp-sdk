@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string EffectStatuses { get; set; }
 
         /// <summary>
-        /// <para>The end time of the modification history. The time is a UNIX timestamp in milliseconds.</para>
+        /// <para>The end time of the modification history. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1742178604000</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start time of the modification history. The time is a UNIX timestamp in milliseconds.</para>
+        /// <para>The start time of the modification history. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1742178604000</para>

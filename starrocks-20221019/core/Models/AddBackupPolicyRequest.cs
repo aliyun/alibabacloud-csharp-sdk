@@ -52,13 +52,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         /// <summary>
         /// <para>Specifies the execution type of the time rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>DAILY: Repeats daily.</description></item>
-        /// <item><description>WEEKLY: Repeats weekly.</description></item>
-        /// <item><description>MONTHLY: Repeats monthly.</description></item>
+        /// <item><description>Daily: Repeats daily.</description></item>
+        /// <item><description>Weekly: Repeats weekly.</description></item>
+        /// <item><description>Monthly: Repeats monthly.</description></item>
+        /// <item><description>Once: Executes only once.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>MONTHLY</para>
+        /// <para>Monthly</para>
         /// </summary>
         [NameInMap("RecurrenceType")]
         [Validation(Required=false)]

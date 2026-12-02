@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class ModifyNodeNumberRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to automatically purchase (pay for) all products specified in the Products parameter. Valid values:</para>
+        /// <para>Specifies whether automatic payment is enabled for all products specified in the Products parameter.</para>
         /// <list type="bullet">
-        /// <item><description>true: Automatic payment.</description></item>
-        /// <item><description>false: No automatic payment.</description></item>
+        /// <item><description>true: Enables automatic payment.</description></item>
+        /// <item><description>false: Disables automatic payment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>The decommission concurrency for BE scale-in scenarios in compute-storage coupled mode. Default value: 1.</para>
+        /// <para>The number of concurrent decommission tasks during the scale-in of shared-nothing BE nodes. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public int? Target { get; set; }
 
         /// <summary>
-        /// <para>The wait time for running tasks to complete before dropping nodes during CN scale-in scenarios in compute-storage decoupled mode.</para>
+        /// <para>The waiting period for running tasks to complete before dropping nodes during the scale-in of shared-data CN nodes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>

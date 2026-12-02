@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class UnTagResourcesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to remove all tags from the resources. This parameter is valid only when the TagKey parameter is left empty. The default value is false.</para>
+        /// <para>Specifies whether to remove all tags. This parameter takes effect only when no tags are specified. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>A list of resource IDs. The list can contain up to 50 resource IDs.</para>
+        /// <para>The list of resource IDs. You can specify up to 50 resource IDs.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ResourceId")]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>A list of tag keys to remove. The list can contain up to 20 tag keys.</para>
+        /// <para>The list of tag keys to be removed. You can specify up to 20 tag keys.</para>
         /// </summary>
         [NameInMap("TagKey")]
         [Validation(Required=false)]

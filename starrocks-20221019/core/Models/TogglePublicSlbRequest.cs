@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class TogglePublicSlbRequest : TeaModel {
         /// <summary>
-        /// <para>Is Internet-facing SLB enabled?</para>
+        /// <para>Specifies whether to enable the Internet-facing SLB. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Enable: true</para>
+        /// <item><description><para>true: Enabled.</para>
         /// </description></item>
-        /// <item><description><para>Disable: false</para>
+        /// <item><description><para>false: Disabled.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public bool? EnablePublicSlb { get; set; }
 
         /// <summary>
-        /// <para>Private gateway ID.</para>
+        /// <para>The private gateway ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-0002xci9buu68ongixvk</para>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>Instance ID.</para>
+        /// <para>The instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c-b25e21e24388****</para>

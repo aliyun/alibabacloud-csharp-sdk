@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string GatewayName { get; set; }
 
             /// <summary>
-            /// <para>The gateway type. Valid values are \<c>Slb\\</c> and \<c>Privatezone\\</c>.</para>
+            /// <para>The gateway type. Valid values are `Slb` and `Privatezone`.</para>
             /// 
             /// <b>Example:</b>
             /// <para>slb</para>

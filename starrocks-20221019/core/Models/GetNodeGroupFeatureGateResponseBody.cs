@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>Returned data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetNodeGroupFeatureGateResponseBodyData Data { get; set; }
         public class GetNodeGroupFeatureGateResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Node restart required after modifying disk size.</para>
+            /// <para>Indicates whether nodes must be restarted after the disk size is modified.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? NeedRestartAfterModifyDiskSize { get; set; }
 
             /// <summary>
-            /// <para>Supports modifying resources with fast restart.</para>
+            /// <para>Indicates whether resources can be modified by using fast restart.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportFastModeModifyResource { get; set; }
 
             /// <summary>
-            /// <para>Supports fast restart.</para>
+            /// <para>Indicates whether fast restart is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportFastRestart { get; set; }
 
             /// <summary>
-            /// <para>Supports modifying specification type.</para>
+            /// <para>Indicates whether the specification type can be modified.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         }
 
         /// <summary>
-        /// <para>Error code.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParams</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>Error message.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Invalid params: [instance not exists].</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>HTTP status code.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>32A44F0D-BFF6-5664-999A-218BBDE7****</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Is the request successful?</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>Total number of instances.</para>
+        /// <para>The total number of instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>

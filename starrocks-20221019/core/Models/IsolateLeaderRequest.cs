@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.</para>
+        /// <para>Specifies whether to enable read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

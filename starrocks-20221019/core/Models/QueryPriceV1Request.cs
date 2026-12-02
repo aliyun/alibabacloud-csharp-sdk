@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class QueryPriceV1Request : TeaModel {
         /// <summary>
-        /// <para>Agent compute group.</para>
+        /// <para>The agent compute group.</para>
         /// </summary>
         [NameInMap("AgentNodeGroup")]
         [Validation(Required=false)]
         public QueryPriceV1RequestAgentNodeGroup AgentNodeGroup { get; set; }
         public class QueryPriceV1RequestAgentNodeGroup : TeaModel {
             /// <summary>
-            /// <para>Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.</para>
+            /// <para>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -29,14 +29,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         }
 
         /// <summary>
-        /// <para>BE or CN compute group information.</para>
+        /// <para>The backend (BE) or compute node (CN) compute groups.</para>
         /// </summary>
         [NameInMap("BackendNodeGroups")]
         [Validation(Required=false)]
         public List<QueryPriceV1RequestBackendNodeGroups> BackendNodeGroups { get; set; }
         public class QueryPriceV1RequestBackendNodeGroups : TeaModel {
             /// <summary>
-            /// <para>Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory. For ramEnhanced instances, one CU equals one vCPU plus 8 GiB of memory.</para>
+            /// <para>The number of CUs. A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string Cu { get; set; }
 
             /// <summary>
-            /// <para>Number of disks.</para>
+            /// <para>The number of disks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -56,7 +56,17 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public int? DiskNumber { get; set; }
 
             /// <summary>
-            /// <para>Local SSD instance type for the node group. This field applies only to ECS-based instances with specType set to localSSD or bigData.</para>
+            /// <para>The disk type of the compute group. Set this parameter to essd for dual-disk KV compute groups.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>essd</para>
+            /// </summary>
+            [NameInMap("diskType")]
+            [Validation(Required=false)]
+            public string DiskType { get; set; }
+
+            /// <summary>
+            /// <para>The instance type of the local SSD for the node group. This parameter is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.</para>
             /// 
             /// <b>Example:</b>
             /// <para>local_ssd_4_4xlarge</para>
@@ -66,7 +76,17 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string LocalStorageInstanceType { get; set; }
 
             /// <summary>
-            /// <para>Number of nodes.</para>
+            /// <para>The name of the compute group. Use default_warehouse for the first compute group, and use unique names for other compute groups.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>analytics</para>
+            /// </summary>
+            [NameInMap("nodeGroupName")]
+            [Validation(Required=false)]
+            public string NodeGroupName { get; set; }
+
+            /// <summary>
+            /// <para>The number of nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -76,18 +96,13 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public int? ResidentNodeNumber { get; set; }
 
             /// <summary>
-            /// <para>Compute group specification type. Supported types include the following:</para>
+            /// <para>The specification type of the compute group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>standard: Standard Edition.</para>
-            /// </description></item>
-            /// <item><description><para>localSSD: Local SSD.</para>
-            /// </description></item>
-            /// <item><description><para>bigData: Large-storage Edition.</para>
-            /// </description></item>
-            /// <item><description><para>ramEnhanced: Memory-enhanced instance family.</para>
-            /// </description></item>
-            /// <item><description><para>networkEnhanced: Network-enhanced instance family.</para>
-            /// </description></item>
+            /// <item><description>standard: Standard Edition.</description></item>
+            /// <item><description>localSSD: local SSD.</description></item>
+            /// <item><description>bigData: large-capacity storage.</description></item>
+            /// <item><description>ramEnhanced: memory-enhanced instance family.</description></item>
+            /// <item><description>networkEnhanced: network-enhanced.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -98,16 +113,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string SpecType { get; set; }
 
             /// <summary>
-            /// <para>Disk performance level. Supported values include the following:</para>
+            /// <para>The performance level (PL) of the cloud disk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>pl0: Maximum random read/write IOPS per disk is 10,000.</para>
-            /// </description></item>
-            /// <item><description><para>pl1: Maximum random read/write IOPS per disk is 50,000.</para>
-            /// </description></item>
-            /// <item><description><para>pl2: Maximum random read/write IOPS per disk is 100,000.</para>
-            /// </description></item>
-            /// <item><description><para>pl3: Maximum random read/write IOPS per disk is 1,000,000.</para>
-            /// </description></item>
+            /// <item><description>pl0: up to 10,000 random read/write IOPS per disk.</description></item>
+            /// <item><description>pl1: up to 50,000 random read/write IOPS per disk.</description></item>
+            /// <item><description>pl2: up to 100,000 random read/write IOPS per disk.</description></item>
+            /// <item><description>pl3: up to 1,000,000 random read/write IOPS per disk.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -118,7 +129,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string StoragePerformanceLevel { get; set; }
 
             /// <summary>
-            /// <para>Storage size in GiB.</para>
+            /// <para>The storage size. Unit: GiB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -127,10 +138,50 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             [Validation(Required=false)]
             public int? StorageSize { get; set; }
 
+            /// <summary>
+            /// <para>The number of write-ahead log (WAL) disks per node in a dual-disk KV compute group. Specify this parameter only when the target version supports dual disks.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1</para>
+            /// </summary>
+            [NameInMap("walDiskNumber")]
+            [Validation(Required=false)]
+            public int? WalDiskNumber { get; set; }
+
+            /// <summary>
+            /// <para>The ESSD performance level of the WAL disks in a dual-disk KV compute group.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>PL1</para>
+            /// </summary>
+            [NameInMap("walStoragePerformanceLevel")]
+            [Validation(Required=false)]
+            public string WalStoragePerformanceLevel { get; set; }
+
+            /// <summary>
+            /// <para>The capacity of a single WAL disk in a dual-disk KV compute group. Unit: GiB.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>50</para>
+            /// </summary>
+            [NameInMap("walStorageSize")]
+            [Validation(Required=false)]
+            public int? WalStorageSize { get; set; }
+
+            /// <summary>
+            /// <para>The type of the new compute group. If this parameter is not specified, the pricing is calculated based on the GENERAL type. KV indicates a row-store compute group.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>KV</para>
+            /// </summary>
+            [NameInMap("warehouseType")]
+            [Validation(Required=false)]
+            public string WarehouseType { get; set; }
+
         }
 
         /// <summary>
-        /// <para>Subscription duration. Valid only when PayType is prePaid.</para>
+        /// <para>The subscription duration. This parameter is valid only when PayType is set to prePaid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -140,14 +191,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public int? Duration { get; set; }
 
         /// <summary>
-        /// <para>FE node group information.</para>
+        /// <para>The frontend (FE) node groups.</para>
         /// </summary>
         [NameInMap("FrontendNodeGroups")]
         [Validation(Required=false)]
         public List<QueryPriceV1RequestFrontendNodeGroups> FrontendNodeGroups { get; set; }
         public class QueryPriceV1RequestFrontendNodeGroups : TeaModel {
             /// <summary>
-            /// <para>Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.</para>
+            /// <para>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -157,7 +208,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string Cu { get; set; }
 
             /// <summary>
-            /// <para>Number of disks.</para>
+            /// <para>The number of disks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -167,7 +218,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public int? DiskNumber { get; set; }
 
             /// <summary>
-            /// <para>Local SSD instance type. Do not set this field for FE compute groups.</para>
+            /// <para>The instance type of the local SSD. You do not need to set this parameter for FE compute groups.</para>
             /// 
             /// <b>Example:</b>
             /// <para>null</para>
@@ -177,7 +228,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string LocalStorageInstanceType { get; set; }
 
             /// <summary>
-            /// <para>Number of nodes.</para>
+            /// <para>The number of nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -187,7 +238,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public int? ResidentNodeNumber { get; set; }
 
             /// <summary>
-            /// <para>Compute group specification type. Only standard is supported.</para>
+            /// <para>The specification type of the compute group. Only the standard type is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>standard</para>
@@ -197,7 +248,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string SpecType { get; set; }
 
             /// <summary>
-            /// <para>Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.</para>
+            /// <para>The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pl1</para>
@@ -207,7 +258,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string StoragePerformanceLevel { get; set; }
 
             /// <summary>
-            /// <para>Storage size in GiB.</para>
+            /// <para>The storage size. Unit: GiB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -219,14 +270,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         }
 
         /// <summary>
-        /// <para>Observer compute group information.</para>
+        /// <para>The Observer compute groups.</para>
         /// </summary>
         [NameInMap("ObserverNodeGroups")]
         [Validation(Required=false)]
         public List<QueryPriceV1RequestObserverNodeGroups> ObserverNodeGroups { get; set; }
         public class QueryPriceV1RequestObserverNodeGroups : TeaModel {
             /// <summary>
-            /// <para>Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.</para>
+            /// <para>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -236,7 +287,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string Cu { get; set; }
 
             /// <summary>
-            /// <para>Number of disks.</para>
+            /// <para>The number of disks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -246,7 +297,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public int? DiskNumber { get; set; }
 
             /// <summary>
-            /// <para>Local SSD instance type. Do not set this field for Observer compute groups.</para>
+            /// <para>The instance type of the local SSD. You do not need to set this parameter for Observer compute groups.</para>
             /// 
             /// <b>Example:</b>
             /// <para>null</para>
@@ -256,7 +307,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string LocalStorageInstanceType { get; set; }
 
             /// <summary>
-            /// <para>Number of nodes.</para>
+            /// <para>The number of nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -266,7 +317,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public int? ResidentNodeNumber { get; set; }
 
             /// <summary>
-            /// <para>Compute group specification type. Only standard is supported.</para>
+            /// <para>The specification type of the compute group. Only the standard type is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>standard</para>
@@ -276,7 +327,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string SpecType { get; set; }
 
             /// <summary>
-            /// <para>Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.</para>
+            /// <para>The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pl1</para>
@@ -286,7 +337,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string StoragePerformanceLevel { get; set; }
 
             /// <summary>
-            /// <para>Storage size in GiB.</para>
+            /// <para>The storage size. Unit: GiB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -298,12 +349,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         }
 
         /// <summary>
-        /// <para>Instance edition:</para>
+        /// <para>The instance edition. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Trial Edition (trial).</para>
-        /// </description></item>
-        /// <item><description><para>Standard Edition (official).</para>
-        /// </description></item>
+        /// <item><description>trial: Trial Edition.</description></item>
+        /// <item><description>official: Standard Edition.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -314,12 +363,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string PackageType { get; set; }
 
         /// <summary>
-        /// <para>Payment type:</para>
+        /// <para>The billing method. Valid values:</para>
         /// <ol>
-        /// <item><description><para>Subscription (prePaid).</para>
-        /// </description></item>
-        /// <item><description><para>Pay-as-you-go (postPaid).</para>
-        /// </description></item>
+        /// <item><description>prePaid: subscription.</description></item>
+        /// <item><description>postPaid: pay-as-you-go.</description></item>
         /// </ol>
         /// 
         /// <b>Example:</b>
@@ -330,14 +377,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string PayType { get; set; }
 
         /// <summary>
-        /// <para>Subscription duration unit:</para>
+        /// <para>The unit of the subscription duration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Month (Month)</para>
-        /// </description></item>
-        /// <item><description><para>Year (Year)</para>
-        /// </description></item>
+        /// <item><description>Month</description></item>
+        /// <item><description>Year</description></item>
         /// </list>
-        /// <para>Valid only when PayType is prePaid.</para>
+        /// This parameter is valid only when PayType is set to prePaid.
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -347,7 +392,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string PricingCycle { get; set; }
 
         /// <summary>
-        /// <para>Coupon ID.</para>
+        /// <para>The ID of the coupon.</para>
         /// 
         /// <b>Example:</b>
         /// <para>youhuiquan_12378dfj6</para>
@@ -357,7 +402,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string PromotionOptionNo { get; set; }
 
         /// <summary>
-        /// <para>Region ID.</para>
+        /// <para>The region ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -367,12 +412,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>Cluster run mode:</para>
+        /// <para>The running mode of the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Shared-nothing (shared_nothing).</para>
-        /// </description></item>
-        /// <item><description><para>Shared-data (shared_data).</para>
-        /// </description></item>
+        /// <item><description>shared_nothing: shared-nothing architecture.</description></item>
+        /// <item><description>shared_data: shared-data architecture.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

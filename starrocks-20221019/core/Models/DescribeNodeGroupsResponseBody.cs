@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class DescribeNodeGroupsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the permission check failure.</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;sr:xxx&quot;   }</para>
@@ -41,11 +41,11 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string AccountStatus { get; set; }
 
             /// <summary>
-            /// <para>The compute group architecture. Valid values:</para>
+            /// <para>The architecture of the compute group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>onEci: Deployed on ECI.</description></item>
-            /// <item><description>onECS: Deployed on ECS.</description></item>
-            /// <item><description>onBareMetal: Deployed on a bare metal resource pool.</description></item>
+            /// <item><description>onEci: Deployed based on Elastic Container Instance (ECI).</description></item>
+            /// <item><description>onECS: Deployed based on Elastic Compute Service (ECS).</description></item>
+            /// <item><description>onBareMetal: Deployed based on a bare metal resource pool.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string Architecture { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the compute group. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the compute group was created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1742179008000</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public long? BeginTime { get; set; }
 
             /// <summary>
-            /// <para>The instance ID corresponding to the bill. For the default compute groups (the FE compute group and the default BE compute group), the value of this field is the instance ID. Otherwise, the value is the compute group ID.</para>
+            /// <para>The ID of the instance associated with the bill. For the default compute groups (the FE compute group and the default BE compute group), the value is the instance ID. Otherwise, the value is the compute group ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c-96f3bc7f04b2****</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string ComponentType { get; set; }
 
             /// <summary>
-            /// <para>The number of CUs. A CU (Compute Unit) is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.</para>
+            /// <para>The number of compute units (CUs). A CU is the basic metering unit of the service. One CU consists of one CPU core and 4 GiB of memory. When SpecType is set to memory-enhanced instance family, one CU consists of one CPU core and 8 GiB of memory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? DefaultGroup { get; set; }
 
             /// <summary>
-            /// <para>The compute group description.</para>
+            /// <para>The description of the compute group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ETL compute group</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? EnablePublicNetwork { get; set; }
 
             /// <summary>
-            /// <para>The compute group endpoint.</para>
+            /// <para>The endpoint of the compute group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>be-c-79b0bb9f58ef****-internal.starrocks.aliyuncs.com</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string Endpoint { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the compute group. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the compute group expires. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1742179008000</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The local SSD instance specification of the node group. This value is valid only when the instance is based on ECS and SpecType is localSSD or bigData.</para>
+            /// <para>The local SSD instance type of the node group. This value is valid only when the compute group is deployed based on ECS instances and SpecType is set to localSSD or bigData.</para>
             /// 
             /// <b>Example:</b>
             /// <para>local_ssd_4_4xlarge</para>
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string LocalStorageInstanceType { get; set; }
 
             /// <summary>
-            /// <para>The ratio of memory size to the number of CUs. The value is 8 when SpecType is the memory-enhanced instance family, and 4 for other specification types.</para>
+            /// <para>The ratio of memory size to the number of CUs. The value is 8 when SpecType is set to memory-enhanced instance family, and 4 for other specification types.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string NodeGroupName { get; set; }
 
             /// <summary>
-            /// <para>The information about the nodes contained in the compute group.</para>
+            /// <para>The information about the nodes in the compute group.</para>
             /// </summary>
             [NameInMap("NodeInfo")]
             [Validation(Required=false)]
@@ -264,8 +264,8 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             /// <summary>
             /// <para>The billing method. Valid values:</para>
             /// <ol>
-            /// <item><description>Subscription (prePaid).</description></item>
-            /// <item><description>Pay-as-you-go (postPaid).</description></item>
+            /// <item><description>prePaid: subscription.</description></item>
+            /// <item><description>postPaid: pay-as-you-go.</description></item>
             /// </ol>
             /// 
             /// <b>Example:</b>
@@ -316,7 +316,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public long? RunningTime { get; set; }
 
             /// <summary>
-            /// <para>The compute group specification type. Valid values:</para>
+            /// <para>The specification type of the compute group. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>standard: Standard Edition.</description></item>
             /// <item><description>localSSD: Local SSD.</description></item>
@@ -352,7 +352,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             /// <item><description>UPGRADING: Upgrading.</description></item>
             /// <item><description>ENABLE_PUBLIC_NETWORK: Enabling public network access.</description></item>
             /// <item><description>DISABLE_PUBLIC_NETWORK: Disabling public network access.</description></item>
-            /// <item><description>SWITCH_AZ: Switching the zone.</description></item>
+            /// <item><description>SWITCH_AZ: Switching zones.</description></item>
             /// <item><description>DISABLE: Disabled.</description></item>
             /// <item><description>DELETING: Deleting.</description></item>
             /// <item><description>DELETED: Deleted.</description></item>
@@ -368,10 +368,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             /// <summary>
             /// <para>The performance level (PL) of the cloud disk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>pl0: Up to 10,000 random read/write IOPS per disk.</description></item>
-            /// <item><description>pl1: Up to 50,000 random read/write IOPS per disk.</description></item>
-            /// <item><description>pl2: Up to 100,000 random read/write IOPS per disk.</description></item>
-            /// <item><description>pl3: Up to 1,000,000 random read/write IOPS per disk.</description></item>
+            /// <item><description>pl0: A single disk delivers up to 10,000 random read/write IOPS.</description></item>
+            /// <item><description>pl1: A single disk delivers up to 50,000 random read/write IOPS.</description></item>
+            /// <item><description>pl2: A single disk delivers up to 100,000 random read/write IOPS.</description></item>
+            /// <item><description>pl3: A single disk delivers up to 1,000,000 random read/write IOPS.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -431,6 +431,36 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public int? TargetElasticNodeNumber { get; set; }
 
             /// <summary>
+            /// <para>The number of WAL disks per node in a dual-disk KV compute group.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1</para>
+            /// </summary>
+            [NameInMap("WalDiskNumber")]
+            [Validation(Required=false)]
+            public int? WalDiskNumber { get; set; }
+
+            /// <summary>
+            /// <para>The ESSD performance level of the WAL disks in a dual-disk KV compute group.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>PL1</para>
+            /// </summary>
+            [NameInMap("WalStoragePerformanceLevel")]
+            [Validation(Required=false)]
+            public string WalStoragePerformanceLevel { get; set; }
+
+            /// <summary>
+            /// <para>The capacity of a single WAL disk in a dual-disk KV compute group. Unit: GiB.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>50</para>
+            /// </summary>
+            [NameInMap("WalStorageSize")]
+            [Validation(Required=false)]
+            public int? WalStorageSize { get; set; }
+
+            /// <summary>
             /// <para>The zone ID.</para>
             /// 
             /// <b>Example:</b>
@@ -439,6 +469,101 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             [NameInMap("ZoneId")]
             [Validation(Required=false)]
             public string ZoneId { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the data storage volume bound to the current KV compute group. This parameter is returned when you query a specific KV compute group and the request includes the storage volume ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>00000000-0000-0000-0000-000000000001</para>
+            /// </summary>
+            [NameInMap("dataStorageVolumeId")]
+            [Validation(Required=false)]
+            public string DataStorageVolumeId { get; set; }
+
+            /// <summary>
+            /// <para>Indicates whether the compute group is associated with a managed KV storage volume.</para>
+            /// </summary>
+            [NameInMap("managedKvStorage")]
+            [Validation(Required=false)]
+            public bool? ManagedKvStorage { get; set; }
+
+            /// <summary>
+            /// <para>The preferred zone and vSwitch for scaling out the compute group.</para>
+            /// </summary>
+            [NameInMap("preferredScaleOutZone")]
+            [Validation(Required=false)]
+            public DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone PreferredScaleOutZone { get; set; }
+            public class DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone : TeaModel {
+                /// <summary>
+                /// <para>The vSwitch ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>vsw-example-k</para>
+                /// </summary>
+                [NameInMap("vswId")]
+                [Validation(Required=false)]
+                public string VswId { get; set; }
+
+                /// <summary>
+                /// <para>The zone ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cn-hangzhou-k</para>
+                /// </summary>
+                [NameInMap("zoneId")]
+                [Validation(Required=false)]
+                public string ZoneId { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The list of zones and vSwitches available for scaling out the compute group.</para>
+            /// </summary>
+            [NameInMap("scaleOutZones")]
+            [Validation(Required=false)]
+            public List<DescribeNodeGroupsResponseBodyDataScaleOutZones> ScaleOutZones { get; set; }
+            public class DescribeNodeGroupsResponseBodyDataScaleOutZones : TeaModel {
+                /// <summary>
+                /// <para>The vSwitch ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>vsw-example-k</para>
+                /// </summary>
+                [NameInMap("vswId")]
+                [Validation(Required=false)]
+                public string VswId { get; set; }
+
+                /// <summary>
+                /// <para>The zone ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cn-hangzhou-k</para>
+                /// </summary>
+                [NameInMap("zoneId")]
+                [Validation(Required=false)]
+                public string ZoneId { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The ID of the WAL storage volume bound to the current KV compute group. This parameter is returned when you query a specific KV compute group and the request includes the storage volume ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>00000000-0000-0000-0000-000000000002</para>
+            /// </summary>
+            [NameInMap("walStorageVolumeId")]
+            [Validation(Required=false)]
+            public string WalStorageVolumeId { get; set; }
+
+            /// <summary>
+            /// <para>The type of the compute group. Valid values: GENERAL, KV, OLAP_INTERNAL, OLAP_LAKE, MULTIMODAL_INTERNAL, and MULTIMODAL_LAKE.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>GENERAL</para>
+            /// </summary>
+            [NameInMap("warehouseType")]
+            [Validation(Required=false)]
+            public string WarehouseType { get; set; }
 
         }
 
@@ -463,7 +588,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The HTTP status code of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -493,7 +618,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of returned entries.</para>
+        /// <para>The total number of query results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

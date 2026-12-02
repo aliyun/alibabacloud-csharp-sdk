@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the destination resource group.</para>
+        /// <para>The ID of the target resource group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string NewResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the cluster resides.</para>
+        /// <para>The ID of the region where the cluster is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource type. Only instance is supported.</para>
+        /// <para>The resource type. Currently, only instance is supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

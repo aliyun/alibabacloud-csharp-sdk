@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class QueryModifyChargeTypePriceRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable auto-renewal. This parameter is valid only when \<c>payType\\</c> is set to \<c>PrePaid\\</c>. The default value is false.</para>
+        /// <para>Specifies whether to enable auto-renewal. This parameter is valid only when `payType` is set to `PrePaid`. The default value is false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string BillingInstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The subscription duration. This parameter is valid only when \<c>payType\\</c> is set to \<c>PrePaid\\</c>.</para>
+        /// <para>The subscription duration. This parameter is valid only when `payType` is set to `PrePaid`.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         /// <item><description><para>Year</para>
         /// </description></item>
         /// </list>
-        /// <para>This parameter is valid only when \<c>payType\\</c> is set to \<c>PrePaid\\</c>.</para>
+        /// <para>This parameter is valid only when `payType` is set to `PrePaid`.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>

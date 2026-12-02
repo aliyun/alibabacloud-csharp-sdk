@@ -51,6 +51,8 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string ActivityStatus { get; set; }
 
             /// <summary>
+            /// <para>The number of times the user manually retried the activity in the console.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>0</para>
             /// </summary>
@@ -69,8 +71,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public long? EndTime { get; set; }
 
             /// <summary>
+            /// <para>The error message of the activity.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>Operation ****** retry</para>
+            /// <para>The operation timed out. Please try again</para>
             /// </summary>
             [NameInMap("ErrMessage")]
             [Validation(Required=false)]

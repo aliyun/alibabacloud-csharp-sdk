@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class QueryModifyDiskNumberPriceRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The disk role for which you want to query the price in a dual-disk KV compute group. DATA indicates a data disk, and WAL indicates a write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>DATA</para>
+        /// </summary>
+        [NameInMap("DiskRole")]
+        [Validation(Required=false)]
+        public string DiskRole { get; set; }
+
+        /// <summary>
+        /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +31,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the compute group.</para>
+        /// <para>The compute group ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +42,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the coupon.</para>
+        /// <para>The coupon ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>youhuiquan_12378dfj6</para>
@@ -46,7 +56,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>500</para>
+        /// <para>16</para>
         /// </summary>
         [NameInMap("Target")]
         [Validation(Required=false)]

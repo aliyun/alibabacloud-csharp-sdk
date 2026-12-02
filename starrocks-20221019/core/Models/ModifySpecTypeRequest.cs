@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         /// <summary>
         /// <para>Specifies whether to restart in fast restart mode. Default value: false.</para>
         /// <list type="bullet">
-        /// <item><description>true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.</description></item>
+        /// <item><description>true: Restarts compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.</description></item>
         /// <item><description>false: Restarts compute nodes in rolling restart mode.</description></item>
         /// </list>
         /// 

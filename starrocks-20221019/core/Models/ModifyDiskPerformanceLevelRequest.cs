@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class ModifyDiskPerformanceLevelRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:</para>
+        /// <para>Specifies whether to automatically pay for all products specified in the Products parameter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: automatic payment.</description></item>
-        /// <item><description>false: no automatic payment.</description></item>
+        /// <item><description>true: enables automatic payment.</description></item>
+        /// <item><description>false: disables automatic payment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string PromotionOptionNo { get; set; }
 
         /// <summary>
-        /// <para>The target disk performance level (PL).</para>
+        /// <para>The target cloud disk performance level.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

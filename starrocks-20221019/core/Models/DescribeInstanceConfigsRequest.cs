@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string ConfigType { get; set; }
 
         /// <summary>
-        /// <para>The description of the configuration item\&quot;s feature.</para>
+        /// <para>The description of the configuration item&quot;s feature.</para>
         /// 
         /// <b>Example:</b>
         /// <para>是否开启 UDF。</para>

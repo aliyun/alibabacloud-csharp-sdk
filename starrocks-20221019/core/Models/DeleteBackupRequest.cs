@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class DeleteBackupRequest : TeaModel {
         /// <summary>
-        /// <para>The backup task ID.</para>
+        /// <para>The ID of the backup task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

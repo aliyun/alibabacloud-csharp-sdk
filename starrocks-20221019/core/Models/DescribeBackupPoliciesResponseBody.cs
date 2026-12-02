@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public List<int?> RecurrenceValues { get; set; }
 
             /// <summary>
-            /// <para>The timeout period of the backup task, in seconds.</para>
+            /// <para>The timeout period for the backup task, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3600</para>

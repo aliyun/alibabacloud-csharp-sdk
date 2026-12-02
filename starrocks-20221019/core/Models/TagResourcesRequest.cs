@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>A list of resource IDs. The list can contain up to 50 IDs.</para>
+        /// <para>The list of resource IDs. Up to 50 items are supported.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ResourceId")]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>A list of tags to add. The list can contain up to 20 tags.</para>
+        /// <para>The list of tags to add. Up to 20 items are supported.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Tag")]

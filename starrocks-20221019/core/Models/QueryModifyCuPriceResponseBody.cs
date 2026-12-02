@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public float? DiscountAmount { get; set; }
 
                 /// <summary>
-                /// <para>The original price.</para>
+                /// <para>The original amount.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7986</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public float? OriginalAmount { get; set; }
 
                 /// <summary>
-                /// <para>The final price, which is the original price minus the discount.</para>
+                /// <para>The final price, which is the original amount minus the discount amount.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7986</para>
@@ -87,9 +87,6 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 
             /// <summary>
             /// <para>The price reduction ratio.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>0</para>
             /// </summary>
             [NameInMap("DepreciateInfo")]
             [Validation(Required=false)]
@@ -106,7 +103,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public float? CheapRate { get; set; }
 
                 /// <summary>
-                /// <para>The total official website price after the price reduction.</para>
+                /// <para>The total official price after the price reduction.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7986</para>
@@ -126,7 +123,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public bool? IsShow { get; set; }
 
                 /// <summary>
-                /// <para>The original total official website price.</para>
+                /// <para>The original total official price.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7986</para>
@@ -187,7 +184,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             }
 
             /// <summary>
-            /// <para>The original price, which is calculated by multiplying the list price by the billable usage.</para>
+            /// <para>The original amount, which is calculated by multiplying the list price by the billable usage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7986</para>
@@ -204,7 +201,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public List<QueryModifyCuPriceResponseBodyDataRules> Rules { get; set; }
             public class QueryModifyCuPriceResponseBodyDataRules : TeaModel {
                 /// <summary>
-                /// <para>Queries the price for bulk purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.</para>
+                /// <para>The price for batch purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.</para>
                 /// <para>Default value: 1.</para>
                 /// 
                 /// <b>Example:</b>
@@ -237,7 +234,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             }
 
             /// <summary>
-            /// <para>The discount price based on the official website discount.</para>
+            /// <para>The discounted price based on the official discount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7986</para>
@@ -247,7 +244,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public float? StandDiscountPrice { get; set; }
 
             /// <summary>
-            /// <para>The official website discount price.</para>
+            /// <para>The official discount price.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7986</para>
@@ -309,7 +306,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful.</para>
+        /// <para>Indicates whether the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>

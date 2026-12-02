@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string Statuses { get; set; }
 
         /// <summary>
-        /// <para>The end time of the backup task query. The time is a UNIX timestamp in seconds.</para>
+        /// <para>The end time of the backup task query. The time is a UNIX timestamp measured in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1747728000</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public long? TimePeriodEndTime { get; set; }
 
         /// <summary>
-        /// <para>The start time of the backup task query. The time is a UNIX timestamp in seconds.</para>
+        /// <para>The start time of the backup task query. The time is a UNIX timestamp measured in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1747708000</para>

@@ -20,19 +20,17 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Information about compute group nodes to restart.</para>
+        /// <para>The compute group nodes to restart.</para>
         /// </summary>
         [NameInMap("RestartNodeGroups")]
         [Validation(Required=false)]
         public List<RestartNodesRequestRestartNodeGroups> RestartNodeGroups { get; set; }
         public class RestartNodesRequestRestartNodeGroups : TeaModel {
             /// <summary>
-            /// <para>Whether to use fast restart mode. Default is false.</para>
+            /// <para>Specifies whether to restart the nodes in fast restart mode. Default value: false.</para>
             /// <list type="bullet">
-            /// <item><description><para>true: Restart compute nodes in fast mode. Nodes restart in multiple batches. Within each batch, nodes restart in parallel. Batches execute sequentially.</para>
-            /// </description></item>
-            /// <item><description><para>false: Restart compute nodes using rolling restart.</para>
-            /// </description></item>
+            /// <item><description>true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.</description></item>
+            /// <item><description>false: Restarts compute nodes in rolling restart mode.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -53,7 +51,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string NodeGroupId { get; set; }
 
             /// <summary>
-            /// <para>List of node IDs.</para>
+            /// <para>The list of node IDs.</para>
             /// </summary>
             [NameInMap("NodeIds")]
             [Validation(Required=false)]

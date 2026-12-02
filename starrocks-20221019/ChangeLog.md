@@ -1,3 +1,41 @@
+2026-12-02 Version: 1.6.7
+- Update API CreateInstanceV1: add request parameters body.BackendNodeGroups.$.nodeGroupName.
+- Update API CreateInstanceV1: add request parameters body.BackendNodeGroups.$.walDiskNumber.
+- Update API CreateInstanceV1: add request parameters body.BackendNodeGroups.$.walStoragePerformanceLevel.
+- Update API CreateInstanceV1: add request parameters body.BackendNodeGroups.$.walStorageSize.
+- Update API CreateInstanceV1: add request parameters body.BackendNodeGroups.$.warehouseType.
+- Update API DescribeInstances: add response parameters Body.Data.$.StorageVolumes.
+- Update API DescribeNodeGroups: add request parameters IncludeStorageVolumeIds.
+- Update API DescribeNodeGroups: add response parameters Body.Data.$.WalDiskNumber.
+- Update API DescribeNodeGroups: add response parameters Body.Data.$.WalStoragePerformanceLevel.
+- Update API DescribeNodeGroups: add response parameters Body.Data.$.WalStorageSize.
+- Update API DescribeNodeGroups: add response parameters Body.Data.$.dataStorageVolumeId.
+- Update API DescribeNodeGroups: add response parameters Body.Data.$.managedKvStorage.
+- Update API DescribeNodeGroups: add response parameters Body.Data.$.preferredScaleOutZone.
+- Update API DescribeNodeGroups: add response parameters Body.Data.$.scaleOutZones.
+- Update API DescribeNodeGroups: add response parameters Body.Data.$.walStorageVolumeId.
+- Update API DescribeNodeGroups: add response parameters Body.Data.$.warehouseType.
+- Update API GetInstanceFeatureGate: add response parameters Body.Data.kvComputeGroupUnavailableReason.
+- Update API GetInstanceFeatureGate: add response parameters Body.Data.managedKvVolumeSets.
+- Update API GetInstanceFeatureGate: add response parameters Body.Data.multimodalComputeGroupUnavailableReason.
+- Update API GetInstanceFeatureGate: add response parameters Body.Data.supportKvComputeGroup.
+- Update API GetInstanceFeatureGate: add response parameters Body.Data.supportMultimodalComputeGroup.
+- Update API GetInstanceFeatureGate: add response parameters Body.Data.supportSplitKvDisks.
+- Update API GetInstanceFeatureGate: add response parameters Body.Data.supportedWarehouseTypes.
+- Update API ModifyDiskNumber: add request parameters DiskRole.
+- Update API ModifyDiskSize: add request parameters DiskRole.
+- Update API ModifyDiskSize: add request parameters WalTarget.
+- Update API QueryModifyDiskNumberPrice: add request parameters DiskRole.
+- Update API QueryModifyDiskSizePrice: add request parameters DiskRole.
+- Update API QueryModifyDiskSizePrice: add request parameters WalTarget.
+- Update API QueryPriceV1: add request parameters body.BackendNodeGroups.$.diskType.
+- Update API QueryPriceV1: add request parameters body.BackendNodeGroups.$.nodeGroupName.
+- Update API QueryPriceV1: add request parameters body.BackendNodeGroups.$.walDiskNumber.
+- Update API QueryPriceV1: add request parameters body.BackendNodeGroups.$.walStoragePerformanceLevel.
+- Update API QueryPriceV1: add request parameters body.BackendNodeGroups.$.walStorageSize.
+- Update API QueryPriceV1: add request parameters body.BackendNodeGroups.$.warehouseType.
+
+
 2026-10-27 Version: 1.6.6
 - Update API DescribeInstances: add response parameters Body.Data.$.ComputeFree.
 - Update API GetInstanceFeatureGate: add response parameters Body.Data.SupportConvertComputeFreeToPostPaid.

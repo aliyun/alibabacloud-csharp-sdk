@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class QueryModifySpecTypePriceResponseBody : TeaModel {
         /// <summary>
-        /// <para>Details about access denial.</para>
+        /// <para>AccessDeniedDetail</para>
         /// 
         /// <b>Example:</b>
         /// <para>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;sr:xxx&quot;   }</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public float? OriginalAmount { get; set; }
 
                 /// <summary>
-                /// <para>The final price. The final price is the original price minus the discount.</para>
+                /// <para>The final price, which is the original price minus the discount.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5612</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string Currency { get; set; }
 
             /// <summary>
-            /// <para>The name of the campaign.</para>
+            /// <para>The promotion name.</para>
             /// </summary>
             [NameInMap("DepreciateInfo")]
             [Validation(Required=false)]
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public float? CheapStandAmount { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether to display the price reduction.</para>
+                /// <para>Indicates whether to display the price reduction margin.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             }
 
             /// <summary>
-            /// <para>The discount amount. Formula: Original amount - Payable amount on the bill. The payable amount includes the amount deducted by coupons.</para>
+            /// <para>The discount amount, which equals the original price minus the payable amount on the bill (including the coupon deduction amount).</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             }
 
             /// <summary>
-            /// <para>The original price. Formula: List price × Billed usage.</para>
+            /// <para>The original price, which equals the list price multiplied by the billable usage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5612</para>
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             }
 
             /// <summary>
-            /// <para>The discounted price that is based on the official website discount.</para>
+            /// <para>The discounted price based on the official website discount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5612</para>
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public float? StandPrice { get; set; }
 
             /// <summary>
-            /// <para>The amount.</para>
+            /// <para>The transaction amount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5612</para>
@@ -305,7 +305,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public DescribeAvailableZonesResponseBodyData Data { get; set; }
         public class DescribeAvailableZonesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The official version.</para>
+            /// <para>The official edition.</para>
             /// </summary>
             [NameInMap("OfficialAvailableZones")]
             [Validation(Required=false)]
             public List<string> OfficialAvailableZones { get; set; }
 
             /// <summary>
-            /// <para>The trial version.</para>
+            /// <para>The trial edition.</para>
             /// </summary>
             [NameInMap("TrialAvailableZones")]
             [Validation(Required=false)]
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP request status code.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

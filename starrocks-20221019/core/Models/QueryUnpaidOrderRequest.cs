@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class QueryUnpaidOrderRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance that is associated with the bill. For the default compute group, which includes the FE compute group and the default BE compute group, this parameter is the instance ID. For other compute groups, this parameter is the compute group ID.</para>
+        /// <para>The ID of the instance associated with the bill. For the default compute groups, including the frontend (FE) compute group and the default backend (BE) compute group, the value of this parameter is the instance ID. Otherwise, the value is the compute group ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Order type</para>
+        /// <para>The order type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BUY</para>

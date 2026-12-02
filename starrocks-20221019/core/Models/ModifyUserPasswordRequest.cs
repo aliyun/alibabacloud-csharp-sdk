@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The client\&quot;s new password.</para>
+        /// <para>The new password for the client.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>12****</para>
         /// </summary>
         [NameInMap("Password")]
         [Validation(Required=false)]

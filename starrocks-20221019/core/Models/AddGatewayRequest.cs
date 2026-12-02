@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public int? FeNodeNumber { get; set; }
 
         /// <summary>
-        /// <para>The alias for the private gateway.</para>
+        /// <para>The alias of the private gateway.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eas_automation_test</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string GatewayName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c-b25e21e24388****</para>

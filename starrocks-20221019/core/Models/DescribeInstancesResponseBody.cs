@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public List<DescribeInstancesResponseBodyData> Data { get; set; }
         public class DescribeInstancesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The network access control list (ACL) ID.</para>
+            /// <para>The network ACL ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>acl-bp1xc6b9vs013jjtp****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string AclId { get; set; }
 
             /// <summary>
-            /// <para>The AI dedicated cluster ID. The ID has an af- prefix. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.</para>
+            /// <para>The ID of the AI dedicated cluster. The ID is prefixed with af-. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>af-498ae4af</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string AiFunctionClusterId { get; set; }
 
             /// <summary>
-            /// <para>The internal network endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.</para>
+            /// <para>The internal network connection endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fe-af-498ae4af-internal.starrocks.aliyuncs.com</para>
@@ -59,9 +59,9 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             /// <summary>
             /// <para>The instance architecture. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>onEci: Deployed based on Elastic Container Instance (ECI).</description></item>
-            /// <item><description>onECS: Deployed based on Elastic Compute Service (ECS).</description></item>
-            /// <item><description>onBareMetal: Deployed based on bare metal resource pools.</description></item>
+            /// <item><description>onEci: Deployed on ECI.</description></item>
+            /// <item><description>onECS: Deployed on ECS.</description></item>
+            /// <item><description>onBareMetal: Deployed on bare metal resource pools.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string Architecture { get; set; }
 
             /// <summary>
-            /// <para>The time when the cluster was created.</para>
+            /// <para>The time when the cluster was created. The value is a UNIX/POSIX timestamp in milliseconds (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1733292921000</para>
@@ -81,6 +81,9 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             [Validation(Required=false)]
             public long? BeginTime { get; set; }
 
+            /// <summary>
+            /// <para>Indicates whether the instance is free of charge for compute resources. A value of true indicates a free instance. A value of false indicates a regular paid instance.</para>
+            /// </summary>
             [NameInMap("ComputeFree")]
             [Validation(Required=false)]
             public bool? ComputeFree { get; set; }
@@ -140,17 +143,17 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? Encrypted { get; set; }
 
             /// <summary>
-            /// <para>The end-of-support date for the cluster version.</para>
+            /// <para>The expiration date of the cluster version support. The date format is YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2026-07</para>
+            /// <para>2026-07-30</para>
             /// </summary>
             [NameInMap("EosDate")]
             [Validation(Required=false)]
             public string EosDate { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the cluster.</para>
+            /// <para>The time when the cluster expires. The value is a UNIX/POSIX timestamp in milliseconds (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>4889001600000</para>
@@ -183,16 +186,16 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             /// <para>The instance status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>not_init: Not initialized.</description></item>
-            /// <item><description>unpaid: Unpaid.</description></item>
+            /// <item><description>unpaid: Pending payment.</description></item>
             /// <item><description>paid: Paid.</description></item>
             /// <item><description>creating: Creating.</description></item>
             /// <item><description>creating_failed: Creation failed.</description></item>
             /// <item><description>created: Created.</description></item>
             /// <item><description>running: Running.</description></item>
-            /// <item><description>updating: Upgrading.</description></item>
+            /// <item><description>updating: Updating.</description></item>
             /// <item><description>agent_creating: Creating the agent.</description></item>
             /// <item><description>agent_scaling_up: Scaling up the agent.</description></item>
-            /// <item><description>modifying_config: Updating configurations.</description></item>
+            /// <item><description>modifying_config: Updating the configuration.</description></item>
             /// <item><description>scaling_out: Scaling out.</description></item>
             /// <item><description>restarting: Restarting.</description></item>
             /// <item><description>scaling_in: Scaling in.</description></item>
@@ -204,8 +207,8 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             /// <item><description>convert_from_trial_to_official: Converting the edition.</description></item>
             /// <item><description>migration_cluster_to_serverless: Migrating the cluster.</description></item>
             /// <item><description>modifying_timezone: Modifying the time zone.</description></item>
-            /// <item><description>switch_az: Switching the primary and secondary zones.</description></item>
-            /// <item><description>enabling: Recovering.</description></item>
+            /// <item><description>switch_az: Switching between primary and secondary zones.</description></item>
+            /// <item><description>enabling: Resuming.</description></item>
             /// <item><description>disable: Unavailable.</description></item>
             /// <item><description>actively_disabled: Unavailable.</description></item>
             /// <item><description>deleting: Deleting.</description></item>
@@ -222,7 +225,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string InstanceStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether read/write splitting is enabled. If enabled, the leader FE node processes write requests and other nodes process read requests.</para>
+            /// <para>Indicates whether read/write splitting is enabled. If enabled, the Leader FE node processes write requests and other nodes process read requests.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -366,7 +369,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string RunMode { get; set; }
 
             /// <summary>
-            /// <para>The running time of the cluster. Unit: seconds.</para>
+            /// <para>The duration for which the cluster has been running. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3645445</para>
@@ -376,7 +379,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public long? RunningTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the managed security group is used.</para>
+            /// <para>Indicates whether it is a managed security group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -394,6 +397,25 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             [NameInMap("SgId")]
             [Validation(Required=false)]
             public string SgId { get; set; }
+
+            /// <summary>
+            /// <para>The list of storage volumes.</para>
+            /// </summary>
+            [NameInMap("StorageVolumes")]
+            [Validation(Required=false)]
+            public List<DescribeInstancesResponseBodyDataStorageVolumes> StorageVolumes { get; set; }
+            public class DescribeInstancesResponseBodyDataStorageVolumes : TeaModel {
+                /// <summary>
+                /// <para>The name of the storage volume.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>builtin_storage_volume</para>
+                /// </summary>
+                [NameInMap("Name")]
+                [Validation(Required=false)]
+                public string Name { get; set; }
+
+            }
 
             /// <summary>
             /// <para>The tags bound to the instance.</para>
@@ -425,7 +447,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             }
 
             /// <summary>
-            /// <para>The vSwitches.</para>
+            /// <para>The list of vSwitches.</para>
             /// </summary>
             [NameInMap("VSwitches")]
             [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class EnableMultiAzRequest : TeaModel {
         /// <summary>
-        /// <para>Instance ID.</para>
+        /// <para>The instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c-238sjh237s12***</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Multi-zone information.</para>
+        /// <para>The multi-zone information.</para>
         /// </summary>
         [NameInMap("observers")]
         [Validation(Required=false)]
         public List<EnableMultiAzRequestObservers> Observers { get; set; }
         public class EnableMultiAzRequestObservers : TeaModel {
             /// <summary>
-            /// <para>vSwitch ID.</para>
+            /// <para>The vSwitch ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vsw-x1232js012</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string VswId { get; set; }
 
             /// <summary>
-            /// <para>Zone ID.</para>
+            /// <para>The zone ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-h</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         }
 
         /// <summary>
-        /// <para>Coupon.</para>
+        /// <para>The coupon.</para>
         /// 
         /// <b>Example:</b>
         /// <para>youhuiquan_12378dfj6</para>

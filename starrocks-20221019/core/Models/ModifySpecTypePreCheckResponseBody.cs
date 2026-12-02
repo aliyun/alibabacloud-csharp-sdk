@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public ModifySpecTypePreCheckResponseBodyData Data { get; set; }
         public class ModifySpecTypePreCheckResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the number of CUs can be modified.</para>
+            /// <para>Indicates whether the number of compute units (CUs) can be modified.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>

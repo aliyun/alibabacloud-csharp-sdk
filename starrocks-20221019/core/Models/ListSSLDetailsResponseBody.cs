@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? IsValid { get; set; }
 
             /// <summary>
-            /// <para>The Distinguished Name (DN) of the certificate\&quot;s issuer. For a system-generated certificate, this value matches the <c>SubjectDN</c>. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.</para>
+            /// <para>The Distinguished Name (DN) of the certificate&quot;s issuer. For a system-generated certificate, this value matches the <c>SubjectDN</c>. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CN=fe-sr-cn-xxx123-internal.starrocks.aliyuncs.com, OU=Aliyun Big Data Platform EMR StarRocks, O=Aliyun, L=BJ, ST=CN, C=CN</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string IssuerDN { get; set; }
 
             /// <summary>
-            /// <para>The end time of the certificate\&quot;s validity period.</para>
+            /// <para>The end time of the certificate&quot;s validity period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1751010702000</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public long? NotAfter { get; set; }
 
             /// <summary>
-            /// <para>The start time of the certificate\&quot;s validity period.</para>
+            /// <para>The start time of the certificate&quot;s validity period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1751000702000</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The subject\&quot;s Distinguished Name (DN), which includes the following information:</para>
+            /// <para>The subject&quot;s Distinguished Name (DN), which includes the following information:</para>
             /// <list type="bullet">
             /// <item><description><para><b>C</b>: The country code where the organization is located.</para>
             /// </description></item>

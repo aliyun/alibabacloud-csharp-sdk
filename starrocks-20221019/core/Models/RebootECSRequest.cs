@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The reboot time for the instance.</para>
+        /// <para>The restart time of the instance, specified as a UNIX timestamp in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1772076782</para>

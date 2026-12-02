@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public bool? AutoRenew { get; set; }
 
         /// <summary>
-        /// <para>The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, one CU equals one vCPU and 8 GiB of memory.</para>
+        /// <para>The number of compute units (CUs). A CU is the basic billing unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,18 +52,28 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The billing method. Valid values:<ol><item><description>prePaid: subscription.</description></item><item><description>postPaid: pay-as-you-go.</description></item></ol></para>
+        /// <para>The billing method. Valid values:</para>
+        /// <ol>
+        /// <item><description>prePaid: subscription.</description></item>
+        /// <item><description>postPaid: pay-as-you-go.</description></item>
+        /// </ol>
+        /// 
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>prePay</para>
+        /// <para>prePaid</para>
         /// </summary>
         [NameInMap("PayType")]
         [Validation(Required=false)]
         public string PayType { get; set; }
 
         /// <summary>
-        /// <para>The unit of the subscription duration. Valid values:<list type="bullet"><item><description>Month</description></item><item><description>Year</description></item></list>This parameter is valid only when PayType is set to prePaid.</para>
+        /// <para>The unit of the subscription duration. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Month</description></item>
+        /// <item><description>Year</description></item>
+        /// </list>
+        /// This parameter is valid only when PayType is set to prePaid.
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>

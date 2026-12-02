@@ -21,12 +21,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query the minor versions that you can upgrade to. Default value: true. Valid values:</para>
+        /// <para>Specifies whether to query the list of upgradable minor versions. Default value: true. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The minor versions that you can upgrade to.</para>
-        /// </description></item>
-        /// <item><description><para>false: The major versions that you can upgrade to.</para>
-        /// </description></item>
+        /// <item><description>true: Queries the list of upgradable minor versions.</description></item>
+        /// <item><description>false: Queries the list of upgradable major versions.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

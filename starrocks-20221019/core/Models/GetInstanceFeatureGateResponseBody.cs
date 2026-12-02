@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public GetInstanceFeatureGateResponseBodyData Data { get; set; }
         public class GetInstanceFeatureGateResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the restart process can be controlled from the console.</para>
+            /// <para>Specifies whether controlling the restart process from the console is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? ConsoleControlRestart { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether materialized view management is supported.</para>
+            /// <para>Specifies whether managing materialized views is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? EnableManageMv { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether fully managed security groups are supported.</para>
+            /// <para>Specifies whether fully managed security groups are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? FullManagedSecurityGroup { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether mounting DLF meta tokens is supported.</para>
+            /// <para>Specifies whether mounting DLF meta tokens is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -87,12 +87,15 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             [Validation(Required=false)]
             public bool? SupportBackup { get; set; }
 
+            /// <summary>
+            /// <para>Specifies whether instances with free compute resources can be converted to pay-as-you-go instances. A value of true indicates that the conversion is supported. A value of false indicates that the conversion is not supported.</para>
+            /// </summary>
             [NameInMap("SupportConvertComputeFreeToPostPaid")]
             [Validation(Required=false)]
             public bool? SupportConvertComputeFreeToPostPaid { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether agent creation is supported.</para>
+            /// <para>Specifies whether creating agents is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -102,7 +105,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportCreateAgent { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether compute groups of non-standard specifications can be created.</para>
+            /// <para>Specifies whether creating compute groups of instance types other than standard is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -112,7 +115,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportCreateNonStandardNodeGroup { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether elastic ephemeral disks are supported.</para>
+            /// <para>Specifies whether elastic ephemeral disks are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -122,7 +125,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportEed { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether AI functions are supported.</para>
+            /// <para>Specifies whether AI functions are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -132,7 +135,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportEnableAi { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether SSL can be enabled.</para>
+            /// <para>Specifies whether enabling SSL is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -142,7 +145,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportEnableSSL { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether fast restart is supported during configuration changes.</para>
+            /// <para>Specifies whether fast restart is supported during configuration changes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -152,7 +155,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportFastModeModifyConfig { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether resources can be modified by using fast restart.</para>
+            /// <para>Specifies whether modifying resources by using fast restart is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -162,7 +165,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportFastModeModifyResource { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether fast restart is supported.</para>
+            /// <para>Specifies whether fast restart is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -172,7 +175,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportFastRestart { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether FE gateways are supported.</para>
+            /// <para>Specifies whether FE gateways are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -182,7 +185,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportFeGateway { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether custom domain names are supported.</para>
+            /// <para>Specifies whether custom domain names are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -192,7 +195,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportHostAlias { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the time zone can be modified.</para>
+            /// <para>Specifies whether modifying the time zone is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -202,7 +205,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportModifyTimezone { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether multi-zone deployment of Observers is supported.</para>
+            /// <para>Specifies whether deploying Observers across multiple zones is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -212,7 +215,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportMultiAZ { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether compute nodes are used.</para>
+            /// <para>Specifies whether using compute nodes is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -222,14 +225,83 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? UseComputeNode { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the compaction service is supported.</para>
+            /// <para>The reason code for why KV compute groups cannot be created. This parameter is empty if KV compute groups are supported.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>UNSUPPORTED_VERSION</para>
+            /// </summary>
+            [NameInMap("kvComputeGroupUnavailableReason")]
+            [Validation(Required=false)]
+            public string KvComputeGroupUnavailableReason { get; set; }
+
+            /// <summary>
+            /// <para>The list of reserved managed KV volume sets. This list is not returned in the current version.</para>
+            /// </summary>
+            [NameInMap("managedKvVolumeSets")]
+            [Validation(Required=false)]
+            public List<GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets> ManagedKvVolumeSets { get; set; }
+            public class GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets : TeaModel {
+                /// <summary>
+                /// <para>The name of the data storage volume in the volume set.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>example_data_volume</para>
+                /// </summary>
+                [NameInMap("dataVolume")]
+                [Validation(Required=false)]
+                public string DataVolume { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the reserved volume set.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>example-volume-set</para>
+                /// </summary>
+                [NameInMap("setId")]
+                [Validation(Required=false)]
+                public string SetId { get; set; }
+
+                /// <summary>
+                /// <para>The name of the write-ahead log storage volume in the volume set.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>example_wal_volume</para>
+                /// </summary>
+                [NameInMap("walVolume")]
+                [Validation(Required=false)]
+                public string WalVolume { get; set; }
+
+                /// <summary>
+                /// <para>The name of the compute group associated with the volume set.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>analytics</para>
+                /// </summary>
+                [NameInMap("warehouseName")]
+                [Validation(Required=false)]
+                public string WarehouseName { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The reason code for why multimodal compute groups cannot be created. This parameter is empty if multimodal compute groups are supported.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>UNSUPPORTED_VERSION</para>
+            /// </summary>
+            [NameInMap("multimodalComputeGroupUnavailableReason")]
+            [Validation(Required=false)]
+            public string MultimodalComputeGroupUnavailableReason { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether Compaction Service is supported.</para>
             /// </summary>
             [NameInMap("supportCompactionService")]
             [Validation(Required=false)]
             public bool? SupportCompactionService { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the compaction service whitelist feature is supported.</para>
+            /// <para>Specifies whether the Compaction Service whitelist feature is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -239,11 +311,48 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public bool? SupportCompactionServiceWhiteList { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether load-based auto scaling rules can be created. This is determined based on the featureEnabled field, the canary release status of the resource owner UID, and the mode, version, architecture, and plan. It does not indicate whether existing rules continue to be executed.</para>
+            /// <para>Specifies whether the current instance supports creating KV compute groups.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>false</para>
+            /// </summary>
+            [NameInMap("supportKvComputeGroup")]
+            [Validation(Required=false)]
+            public bool? SupportKvComputeGroup { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether load-based auto scaling rules are supported.</para>
             /// </summary>
             [NameInMap("supportLoadBasedAutoScaling")]
             [Validation(Required=false)]
             public bool? SupportLoadBasedAutoScaling { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether the current instance supports creating multimodal compute groups.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>false</para>
+            /// </summary>
+            [NameInMap("supportMultimodalComputeGroup")]
+            [Validation(Required=false)]
+            public bool? SupportMultimodalComputeGroup { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether the software version of the current instance supports configuring separate data disks and write-ahead log disks for KV compute groups.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("supportSplitKvDisks")]
+            [Validation(Required=false)]
+            public bool? SupportSplitKvDisks { get; set; }
+
+            /// <summary>
+            /// <para>The types of compute groups that can be created in the current DPI engine version.</para>
+            /// </summary>
+            [NameInMap("supportedWarehouseTypes")]
+            [Validation(Required=false)]
+            public List<string> SupportedWarehouseTypes { get; set; }
 
         }
 

@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "starrocks";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("starrocks", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -222,7 +225,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The AddGateway operation requires software stack version 1.7.6 or later and at least three front-end (FE) nodes.</para>
+        /// <para>Creating a gateway requires a software stack version of 1.7.6 or later and at least three FE nodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -281,7 +284,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The AddGateway operation requires software stack version 1.7.6 or later and at least three front-end (FE) nodes.</para>
+        /// <para>Creating a gateway requires a software stack version of 1.7.6 or later and at least three FE nodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -340,7 +343,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The AddGateway operation requires software stack version 1.7.6 or later and at least three front-end (FE) nodes.</para>
+        /// <para>Creating a gateway requires a software stack version of 1.7.6 or later and at least three FE nodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -364,7 +367,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The AddGateway operation requires software stack version 1.7.6 or later and at least three front-end (FE) nodes.</para>
+        /// <para>Creating a gateway requires a software stack version of 1.7.6 or later and at least three FE nodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -383,7 +386,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation changes the resource group of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the resource group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -441,7 +444,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation changes the resource group of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the resource group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -499,7 +502,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation changes the resource group of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the resource group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -518,7 +521,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation changes the resource group of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the resource group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -537,7 +540,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Check the inventory of resources.</para>
+        /// <para>Validates the resource inventory.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -587,7 +590,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Check the inventory of resources.</para>
+        /// <para>Validates the resource inventory.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -637,7 +640,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Check the inventory of resources.</para>
+        /// <para>Validates the resource inventory.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -656,7 +659,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Check the inventory of resources.</para>
+        /// <para>Validates the resource inventory.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1267,20 +1270,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an elastic rule.</para>
+        /// <para>Creates an elastic scaling rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// Take note of the following items when you call this operation:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+        /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is standard support increasing the number of disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with the standard compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the number of remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1339,20 +1342,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an elastic rule.</para>
+        /// <para>Creates an elastic scaling rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// Take note of the following items when you call this operation:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+        /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is standard support increasing the number of disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with the standard compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the number of remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1411,20 +1414,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an elastic rule.</para>
+        /// <para>Creates an elastic scaling rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// Take note of the following items when you call this operation:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+        /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is standard support increasing the number of disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with the standard compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the number of remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1444,20 +1447,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an elastic rule.</para>
+        /// <para>Creates an elastic scaling rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// Take note of the following items when you call this operation:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+        /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is standard support increasing the number of disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with the standard compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the number of remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1477,7 +1480,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation creates the AliyunServiceRoleForEMRStarRocks role.</para>
+        /// <para>Creates the AliyunServiceRoleForEMRStarRocks role.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -1513,7 +1516,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation creates the AliyunServiceRoleForEMRStarRocks role.</para>
+        /// <para>Creates the AliyunServiceRoleForEMRStarRocks role.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -1549,7 +1552,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation creates the AliyunServiceRoleForEMRStarRocks role.</para>
+        /// <para>Creates the AliyunServiceRoleForEMRStarRocks role.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -1564,7 +1567,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation creates the AliyunServiceRoleForEMRStarRocks role.</para>
+        /// <para>Creates the AliyunServiceRoleForEMRStarRocks role.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -1903,12 +1906,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deleting a gateway</para>
+        /// <para>Deletes a gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a gateway group. After the gateway group is deleted, its FE nodes are automatically assigned to the default gateway group.</para>
+        /// <para>Deletes a gateway group. After the gateway group is deleted, the FE nodes under the gateway are automatically assigned to the default gateway group.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1958,12 +1961,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deleting a gateway</para>
+        /// <para>Deletes a gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a gateway group. After the gateway group is deleted, its FE nodes are automatically assigned to the default gateway group.</para>
+        /// <para>Deletes a gateway group. After the gateway group is deleted, the FE nodes under the gateway are automatically assigned to the default gateway group.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2013,12 +2016,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deleting a gateway</para>
+        /// <para>Deletes a gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a gateway group. After the gateway group is deleted, its FE nodes are automatically assigned to the default gateway group.</para>
+        /// <para>Deletes a gateway group. After the gateway group is deleted, the FE nodes under the gateway are automatically assigned to the default gateway group.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2037,12 +2040,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deleting a gateway</para>
+        /// <para>Deletes a gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a gateway group. After the gateway group is deleted, its FE nodes are automatically assigned to the default gateway group.</para>
+        /// <para>Deletes a gateway group. After the gateway group is deleted, the FE nodes under the gateway are automatically assigned to the default gateway group.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2205,14 +2208,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
-        /// Note the following when you call this operation:</para>
+        /// Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of CUs for a node group. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances whose node group specification type is Standard Edition (standard) support adding disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2277,14 +2280,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
-        /// Note the following when you call this operation:</para>
+        /// Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of CUs for a node group. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances whose node group specification type is Standard Edition (standard) support adding disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2349,14 +2352,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
-        /// Note the following when you call this operation:</para>
+        /// Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of CUs for a node group. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances whose node group specification type is Standard Edition (standard) support adding disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2382,14 +2385,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
-        /// Note the following when you call this operation:</para>
+        /// Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of CUs for a node group. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances whose node group specification type is Standard Edition (standard) support adding disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2409,7 +2412,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available zones in a region.</para>
+        /// <para>Queries the list of regions and zones.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2455,7 +2458,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available zones in a region.</para>
+        /// <para>Queries the list of regions and zones.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2501,7 +2504,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available zones in a region.</para>
+        /// <para>Queries the list of regions and zones.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2520,7 +2523,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available zones in a region.</para>
+        /// <para>Queries the list of regions and zones.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2705,12 +2708,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a backup.</para>
+        /// <para>Retrieves backup details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</para>
+        /// <para>This operation is asynchronous. The restart of the instance is not completed immediately. After a successful call, the instance enters the restarting state. When the returned state is running, the restart is successful.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2784,12 +2787,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a backup.</para>
+        /// <para>Retrieves backup details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</para>
+        /// <para>This operation is asynchronous. The restart of the instance is not completed immediately. After a successful call, the instance enters the restarting state. When the returned state is running, the restart is successful.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2863,12 +2866,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a backup.</para>
+        /// <para>Retrieves backup details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</para>
+        /// <para>This operation is asynchronous. The restart of the instance is not completed immediately. After a successful call, the instance enters the restarting state. When the returned state is running, the restart is successful.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2887,12 +2890,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a backup.</para>
+        /// <para>Retrieves backup details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</para>
+        /// <para>This operation is asynchronous. The restart of the instance is not completed immediately. After a successful call, the instance enters the restarting state. When the returned state is running, the restart is successful.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2916,7 +2919,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2991,7 +2994,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3066,7 +3069,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3090,7 +3093,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3109,7 +3112,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the cluster event name.</para>
+        /// <para>Retrieves the names of cluster events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3155,7 +3158,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the cluster event name.</para>
+        /// <para>Retrieves the names of cluster events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3201,7 +3204,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the cluster event name.</para>
+        /// <para>Retrieves the names of cluster events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3220,7 +3223,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the cluster event name.</para>
+        /// <para>Retrieves the names of cluster events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3239,7 +3242,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the whitelist groups for a private network.</para>
+        /// <para>Queries the internal network whitelist groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3285,7 +3288,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the whitelist groups for a private network.</para>
+        /// <para>Queries the internal network whitelist groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3331,7 +3334,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the whitelist groups for a private network.</para>
+        /// <para>Queries the internal network whitelist groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3350,7 +3353,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the whitelist groups for a private network.</para>
+        /// <para>Queries the internal network whitelist groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3733,7 +3736,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the meta token for a StarRocks instance.</para>
+        /// <para>Retrieves the meta token of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3779,7 +3782,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the meta token for a StarRocks instance.</para>
+        /// <para>Retrieves the meta token of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3825,7 +3828,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the meta token for a StarRocks instance.</para>
+        /// <para>Retrieves the meta token of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3844,7 +3847,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the meta token for a StarRocks instance.</para>
+        /// <para>Retrieves the meta token of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3863,7 +3866,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Serverless StarRocks instances and supports filtering by instance name or tags.</para>
+        /// <para>Queries Serverless StarRocks instances. You can filter the results by instance name or tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3950,7 +3953,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Serverless StarRocks instances and supports filtering by instance name or tags.</para>
+        /// <para>Queries Serverless StarRocks instances. You can filter the results by instance name or tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4037,7 +4040,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Serverless StarRocks instances and supports filtering by instance name or tags.</para>
+        /// <para>Queries Serverless StarRocks instances. You can filter the results by instance name or tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4063,7 +4066,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Serverless StarRocks instances and supports filtering by instance name or tags.</para>
+        /// <para>Queries Serverless StarRocks instances. You can filter the results by instance name or tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4112,6 +4115,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
             {
                 query["ClusterId"] = request.ClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeStorageVolumeIds))
+            {
+                query["IncludeStorageVolumeIds"] = request.IncludeStorageVolumeIds;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
             {
@@ -4192,6 +4199,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
             {
                 query["ClusterId"] = request.ClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeStorageVolumeIds))
+            {
+                query["IncludeStorageVolumeIds"] = request.IncludeStorageVolumeIds;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
             {
@@ -4555,7 +4566,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the system time zone of a StarRocks instance</para>
+        /// <para>Retrieves the system time zone of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4601,7 +4612,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the system time zone of a StarRocks instance</para>
+        /// <para>Retrieves the system time zone of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4647,7 +4658,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the system time zone of a StarRocks instance</para>
+        /// <para>Retrieves the system time zone of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4666,7 +4677,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the system time zone of a StarRocks instance</para>
+        /// <para>Retrieves the system time zone of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4815,7 +4826,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables SSL for a StarRocks connection.</para>
+        /// <para>Disables SSL for StarRocks connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4861,7 +4872,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables SSL for a StarRocks connection.</para>
+        /// <para>Disables SSL for StarRocks connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4907,7 +4918,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables SSL for a StarRocks connection.</para>
+        /// <para>Disables SSL for StarRocks connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4926,7 +4937,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables SSL for a StarRocks connection.</para>
+        /// <para>Disables SSL for StarRocks connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4945,7 +4956,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the internal Server Load Balancer (SLB) for the default gateway of an EMR Serverless StarRocks instance.</para>
+        /// <para>Enables internal SLB for the default gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4996,7 +5007,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the internal Server Load Balancer (SLB) for the default gateway of an EMR Serverless StarRocks instance.</para>
+        /// <para>Enables internal SLB for the default gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5047,7 +5058,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the internal Server Load Balancer (SLB) for the default gateway of an EMR Serverless StarRocks instance.</para>
+        /// <para>Enables internal SLB for the default gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5071,7 +5082,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the internal Server Load Balancer (SLB) for the default gateway of an EMR Serverless StarRocks instance.</para>
+        /// <para>Enables internal SLB for the default gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5095,7 +5106,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables Multi-AZ deployment.</para>
+        /// <para>Enables multi-zone deployment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5149,7 +5160,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables Multi-AZ deployment.</para>
+        /// <para>Enables multi-zone deployment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5203,7 +5214,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables Multi-AZ deployment.</para>
+        /// <para>Enables multi-zone deployment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5222,7 +5233,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables Multi-AZ deployment.</para>
+        /// <para>Enables multi-zone deployment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5431,7 +5442,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the feature switches of a StarRocks cluster instance.</para>
+        /// <para>Retrieves the feature toggles of a StarRocks cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5482,7 +5493,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the feature switches of a StarRocks cluster instance.</para>
+        /// <para>Retrieves the feature toggles of a StarRocks cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5533,7 +5544,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the feature switches of a StarRocks cluster instance.</para>
+        /// <para>Retrieves the feature toggles of a StarRocks cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5557,7 +5568,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the feature switches of a StarRocks cluster instance.</para>
+        /// <para>Retrieves the feature toggles of a StarRocks cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5581,7 +5592,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the feature gate for a StarRocks compute group instance.</para>
+        /// <para>Retrieves the feature switches of a StarRocks compute group instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5631,7 +5642,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the feature gate for a StarRocks compute group instance.</para>
+        /// <para>Retrieves the feature switches of a StarRocks compute group instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5681,7 +5692,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the feature gate for a StarRocks compute group instance.</para>
+        /// <para>Retrieves the feature switches of a StarRocks compute group instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5700,7 +5711,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the feature gate for a StarRocks compute group instance.</para>
+        /// <para>Retrieves the feature switches of a StarRocks compute group instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5719,12 +5730,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.</para>
+        /// <para>Enables or disables read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be in the running state when you call this operation.</para>
+        /// <para>The instance must be in the Running state when you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5774,12 +5785,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.</para>
+        /// <para>Enables or disables read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be in the running state when you call this operation.</para>
+        /// <para>The instance must be in the Running state when you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5829,12 +5840,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.</para>
+        /// <para>Enables or disables read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be in the running state when you call this operation.</para>
+        /// <para>The instance must be in the Running state when you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5853,12 +5864,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.</para>
+        /// <para>Enables or disables read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be in the running state when you call this operation.</para>
+        /// <para>The instance must be in the Running state when you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6165,7 +6176,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation history of a cluster.</para>
+        /// <para>Retrieves the operation history of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6239,7 +6250,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation history of a cluster.</para>
+        /// <para>Retrieves the operation history of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6313,7 +6324,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation history of a cluster.</para>
+        /// <para>Retrieves the operation history of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6332,7 +6343,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation history of a cluster.</para>
+        /// <para>Retrieves the operation history of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6732,11 +6743,11 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
+        /// Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of CUs for compute groups. Starter Standard instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
@@ -6812,11 +6823,11 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
+        /// Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of CUs for compute groups. Starter Standard instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
@@ -6892,11 +6903,11 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
+        /// Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of CUs for compute groups. Starter Standard instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
@@ -6925,11 +6936,11 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
+        /// Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of CUs for compute groups. Starter Standard instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
@@ -6953,7 +6964,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the number of compute units (CUs) for nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance can be scaled up or down.</para>
+        /// <para>Performs a pre-check for modifying the number of compute units (CUs) of nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance to determine whether the CU scale-up or scale-down operation can be performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7007,7 +7018,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the number of compute units (CUs) for nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance can be scaled up or down.</para>
+        /// <para>Performs a pre-check for modifying the number of compute units (CUs) of nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance to determine whether the CU scale-up or scale-down operation can be performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7061,7 +7072,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the number of compute units (CUs) for nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance can be scaled up or down.</para>
+        /// <para>Performs a pre-check for modifying the number of compute units (CUs) of nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance to determine whether the CU scale-up or scale-down operation can be performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7080,7 +7091,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the number of compute units (CUs) for nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance can be scaled up or down.</para>
+        /// <para>Performs a pre-check for modifying the number of compute units (CUs) of nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance to determine whether the CU scale-up or scale-down operation can be performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7099,20 +7110,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Increases the number of disk blocks for a compute group node in a Serverless StarRocks instance.</para>
+        /// <para>Increases the number of node disk blocks in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support increasing the disk count. Entry-level instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</description></item>
+        /// <item><description>Only Standard Standard instances support increasing the number of disks. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you increase the disk count, billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new disk type.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// After the number of disks is increased, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: Billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7136,6 +7146,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoPay))
             {
                 query["AutoPay"] = request.AutoPay;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskRole))
+            {
+                query["DiskRole"] = request.DiskRole;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FastMode))
             {
@@ -7179,20 +7193,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Increases the number of disk blocks for a compute group node in a Serverless StarRocks instance.</para>
+        /// <para>Increases the number of node disk blocks in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support increasing the disk count. Entry-level instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</description></item>
+        /// <item><description>Only Standard Standard instances support increasing the number of disks. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you increase the disk count, billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new disk type.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// After the number of disks is increased, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: Billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7216,6 +7229,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoPay))
             {
                 query["AutoPay"] = request.AutoPay;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskRole))
+            {
+                query["DiskRole"] = request.DiskRole;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FastMode))
             {
@@ -7259,20 +7276,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Increases the number of disk blocks for a compute group node in a Serverless StarRocks instance.</para>
+        /// <para>Increases the number of node disk blocks in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support increasing the disk count. Entry-level instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</description></item>
+        /// <item><description>Only Standard Standard instances support increasing the number of disks. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you increase the disk count, billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new disk type.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// After the number of disks is increased, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: Billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7292,20 +7308,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Increases the number of disk blocks for a compute group node in a Serverless StarRocks instance.</para>
+        /// <para>Increases the number of node disk blocks in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support increasing the disk count. Entry-level instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</description></item>
+        /// <item><description>Only Standard Standard instances support increasing the number of disks. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you increase the disk count, billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new disk type.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// After the number of disks is increased, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: Billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7325,20 +7340,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the disk performance level (PL) of nodes in a compute group of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the cloud disk performance level of nodes in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support disk specification changes. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk specification changes.</description></item>
+        /// <item><description>Only Standard Standard instances support disk specification changes, whereas Starter Standard instances do not.</description></item>
+        /// <item><description>Only instances with a compute group specification type of Standard (standard) support disk specification changes.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>Downgrading a disk to PL0 is not supported.</description></item>
-        /// <item><description>The performance level (PL) of a standard SSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+        /// <item><description>Downgrading the disk performance level to PL0 is not supported.</description></item>
+        /// <item><description>The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
         /// After the disk specification is changed, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: The disk is billed based on the new disk type.</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
         /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old specifications and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
@@ -7402,20 +7417,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the disk performance level (PL) of nodes in a compute group of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the cloud disk performance level of nodes in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support disk specification changes. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk specification changes.</description></item>
+        /// <item><description>Only Standard Standard instances support disk specification changes, whereas Starter Standard instances do not.</description></item>
+        /// <item><description>Only instances with a compute group specification type of Standard (standard) support disk specification changes.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>Downgrading a disk to PL0 is not supported.</description></item>
-        /// <item><description>The performance level (PL) of a standard SSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+        /// <item><description>Downgrading the disk performance level to PL0 is not supported.</description></item>
+        /// <item><description>The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
         /// After the disk specification is changed, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: The disk is billed based on the new disk type.</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
         /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old specifications and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
@@ -7479,20 +7494,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the disk performance level (PL) of nodes in a compute group of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the cloud disk performance level of nodes in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support disk specification changes. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk specification changes.</description></item>
+        /// <item><description>Only Standard Standard instances support disk specification changes, whereas Starter Standard instances do not.</description></item>
+        /// <item><description>Only instances with a compute group specification type of Standard (standard) support disk specification changes.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>Downgrading a disk to PL0 is not supported.</description></item>
-        /// <item><description>The performance level (PL) of a standard SSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+        /// <item><description>Downgrading the disk performance level to PL0 is not supported.</description></item>
+        /// <item><description>The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
         /// After the disk specification is changed, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: The disk is billed based on the new disk type.</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
         /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old specifications and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
@@ -7513,20 +7528,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the disk performance level (PL) of nodes in a compute group of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the cloud disk performance level of nodes in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support disk specification changes. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk specification changes.</description></item>
+        /// <item><description>Only Standard Standard instances support disk specification changes, whereas Starter Standard instances do not.</description></item>
+        /// <item><description>Only instances with a compute group specification type of Standard (standard) support disk specification changes.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>Downgrading a disk to PL0 is not supported.</description></item>
-        /// <item><description>The performance level (PL) of a standard SSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+        /// <item><description>Downgrading the disk performance level to PL0 is not supported.</description></item>
+        /// <item><description>The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
         /// After the disk specification is changed, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: The disk is billed based on the new disk type.</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
         /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old specifications and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
@@ -7547,20 +7562,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales up the disk capacity of compute group nodes in a Serverless StarRocks instance.</para>
+        /// <para>Expands the disk capacity of compute group nodes in a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-up. Entry-level instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk scale-up.</description></item>
+        /// <item><description>Disk expansion is supported only for Standard Standard instances, not for Starter Standard instances.</description></item>
+        /// <item><description>Disk expansion is supported only for instances with the standard compute group specification type.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After the disk is scaled up, billing changes are as follows:</description></item>
+        /// After the disk is expanded, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7585,6 +7599,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             {
                 query["AutoPay"] = request.AutoPay;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskRole))
+            {
+                query["DiskRole"] = request.DiskRole;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FastMode))
             {
                 query["FastMode"] = request.FastMode;
@@ -7604,6 +7622,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Target))
             {
                 query["Target"] = request.Target;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WalTarget))
+            {
+                query["WalTarget"] = request.WalTarget;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -7627,20 +7649,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales up the disk capacity of compute group nodes in a Serverless StarRocks instance.</para>
+        /// <para>Expands the disk capacity of compute group nodes in a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-up. Entry-level instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk scale-up.</description></item>
+        /// <item><description>Disk expansion is supported only for Standard Standard instances, not for Starter Standard instances.</description></item>
+        /// <item><description>Disk expansion is supported only for instances with the standard compute group specification type.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After the disk is scaled up, billing changes are as follows:</description></item>
+        /// After the disk is expanded, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7665,6 +7686,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             {
                 query["AutoPay"] = request.AutoPay;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskRole))
+            {
+                query["DiskRole"] = request.DiskRole;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FastMode))
             {
                 query["FastMode"] = request.FastMode;
@@ -7684,6 +7709,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Target))
             {
                 query["Target"] = request.Target;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WalTarget))
+            {
+                query["WalTarget"] = request.WalTarget;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -7707,20 +7736,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales up the disk capacity of compute group nodes in a Serverless StarRocks instance.</para>
+        /// <para>Expands the disk capacity of compute group nodes in a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-up. Entry-level instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk scale-up.</description></item>
+        /// <item><description>Disk expansion is supported only for Standard Standard instances, not for Starter Standard instances.</description></item>
+        /// <item><description>Disk expansion is supported only for instances with the standard compute group specification type.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After the disk is scaled up, billing changes are as follows:</description></item>
+        /// After the disk is expanded, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7740,20 +7768,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales up the disk capacity of compute group nodes in a Serverless StarRocks instance.</para>
+        /// <para>Expands the disk capacity of compute group nodes in a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this operation, take note of the following items:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-up. Entry-level instances do not support this operation.</description></item>
-        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk scale-up.</description></item>
+        /// <item><description>Disk expansion is supported only for Standard Standard instances, not for Starter Standard instances.</description></item>
+        /// <item><description>Disk expansion is supported only for instances with the standard compute group specification type.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After the disk is scaled up, billing changes are as follows:</description></item>
+        /// After the disk is expanded, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8137,7 +8164,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API modifies the configuration of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the configurations of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8221,7 +8248,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API modifies the configuration of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the configurations of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8305,7 +8332,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API modifies the configuration of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the configurations of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8324,7 +8351,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API modifies the configuration of a Serverless StarRocks instance.</para>
+        /// <para>Modifies the configurations of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8343,7 +8370,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation pre-checks modifications to the instance configuration of a Serverless StarRocks instance.</para>
+        /// <para>Performs a dry run for modifying the configuration of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8403,7 +8430,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation pre-checks modifications to the instance configuration of a Serverless StarRocks instance.</para>
+        /// <para>Performs a dry run for modifying the configuration of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8463,7 +8490,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation pre-checks modifications to the instance configuration of a Serverless StarRocks instance.</para>
+        /// <para>Performs a dry run for modifying the configuration of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8482,7 +8509,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation pre-checks modifications to the instance configuration of a Serverless StarRocks instance.</para>
+        /// <para>Performs a dry run for modifying the configuration of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8501,7 +8528,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the maintenance window for a StarRocks instance.</para>
+        /// <para>Modifies the maintenance window of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8551,7 +8578,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the maintenance window for a StarRocks instance.</para>
+        /// <para>Modifies the maintenance window of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8601,7 +8628,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the maintenance window for a StarRocks instance.</para>
+        /// <para>Modifies the maintenance window of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8620,7 +8647,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the maintenance window for a StarRocks instance.</para>
+        /// <para>Modifies the maintenance window of a StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8644,15 +8671,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When calling this operation, note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Entry Standard instances do not support this operation.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this operation.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>The number of FE nodes cannot be an even number, and FE nodes do not support scale-in.
-        /// After modifying the node count, billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: Billed based on the new node count.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// <item><description>The number of FE nodes cannot be an even number, and you cannot scale in FE nodes.
+        /// After you modify the number of nodes, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of nodes.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8728,15 +8754,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When calling this operation, note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Entry Standard instances do not support this operation.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this operation.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>The number of FE nodes cannot be an even number, and FE nodes do not support scale-in.
-        /// After modifying the node count, billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: Billed based on the new node count.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// <item><description>The number of FE nodes cannot be an even number, and you cannot scale in FE nodes.
+        /// After you modify the number of nodes, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of nodes.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8812,15 +8837,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When calling this operation, note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Entry Standard instances do not support this operation.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this operation.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>The number of FE nodes cannot be an even number, and FE nodes do not support scale-in.
-        /// After modifying the node count, billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: Billed based on the new node count.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// <item><description>The number of FE nodes cannot be an even number, and you cannot scale in FE nodes.
+        /// After you modify the number of nodes, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of nodes.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8845,15 +8869,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When calling this operation, note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Entry Standard instances do not support this operation.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this operation.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>The number of FE nodes cannot be an even number, and FE nodes do not support scale-in.
-        /// After modifying the node count, billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: Billed based on the new node count.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</description></item>
+        /// <item><description>The number of FE nodes cannot be an even number, and you cannot scale in FE nodes.
+        /// After you modify the number of nodes, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of nodes.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8873,7 +8896,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a precheck before you modify the number of nodes in a warehouse of an E-MapReduce (EMR) Serverless StarRocks instance.</para>
+        /// <para>Performs a precheck for modifying the number of nodes in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8927,7 +8950,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a precheck before you modify the number of nodes in a warehouse of an E-MapReduce (EMR) Serverless StarRocks instance.</para>
+        /// <para>Performs a precheck for modifying the number of nodes in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8981,7 +9004,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a precheck before you modify the number of nodes in a warehouse of an E-MapReduce (EMR) Serverless StarRocks instance.</para>
+        /// <para>Performs a precheck for modifying the number of nodes in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9000,7 +9023,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a precheck before you modify the number of nodes in a warehouse of an E-MapReduce (EMR) Serverless StarRocks instance.</para>
+        /// <para>Performs a precheck for modifying the number of nodes in a compute group of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9561,7 +9584,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password for a StarRocks user.</para>
+        /// <para>Modifies the password of a StarRocks user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9611,7 +9634,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password for a StarRocks user.</para>
+        /// <para>Modifies the password of a StarRocks user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9661,7 +9684,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password for a StarRocks user.</para>
+        /// <para>Modifies the password of a StarRocks user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9680,7 +9703,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password for a StarRocks user.</para>
+        /// <para>Modifies the password of a StarRocks user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9845,7 +9868,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the latest minor version for the current major version.</para>
+        /// <para>Queries the latest minor version number corresponding to the current major version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9895,7 +9918,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the latest minor version for the current major version.</para>
+        /// <para>Queries the latest minor version number corresponding to the current major version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9945,7 +9968,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the latest minor version for the current major version.</para>
+        /// <para>Queries the latest minor version number corresponding to the current major version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9964,7 +9987,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the latest minor version for the current major version.</para>
+        /// <para>Queries the latest minor version number corresponding to the current major version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10209,19 +10232,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the compute units (CUs) of a compute group node.</para>
+        /// <para>Queries the price for modifying the compute units (CUs) of nodes in a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
-        /// When you call this operation, note the following:</para>
+        /// <para>Before calling this operation, ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+        /// Note the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the CU count of a compute group. Starter Standard instances do not support this operation.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this operation.</description></item>
         /// <item><description>Only instances with the standard compute group specification type support adding disks.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you modify the CU count, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are billed based on the new CU count.</description></item>
+        /// After you modify the number of CUs, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
         /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
@@ -10281,19 +10304,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the compute units (CUs) of a compute group node.</para>
+        /// <para>Queries the price for modifying the compute units (CUs) of nodes in a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
-        /// When you call this operation, note the following:</para>
+        /// <para>Before calling this operation, ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+        /// Note the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the CU count of a compute group. Starter Standard instances do not support this operation.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this operation.</description></item>
         /// <item><description>Only instances with the standard compute group specification type support adding disks.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you modify the CU count, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are billed based on the new CU count.</description></item>
+        /// After you modify the number of CUs, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
         /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
@@ -10353,19 +10376,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the compute units (CUs) of a compute group node.</para>
+        /// <para>Queries the price for modifying the compute units (CUs) of nodes in a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
-        /// When you call this operation, note the following:</para>
+        /// <para>Before calling this operation, ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+        /// Note the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the CU count of a compute group. Starter Standard instances do not support this operation.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this operation.</description></item>
         /// <item><description>Only instances with the standard compute group specification type support adding disks.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you modify the CU count, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are billed based on the new CU count.</description></item>
+        /// After you modify the number of CUs, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
         /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
@@ -10386,19 +10409,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the compute units (CUs) of a compute group node.</para>
+        /// <para>Queries the price for modifying the compute units (CUs) of nodes in a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
-        /// When you call this operation, note the following:</para>
+        /// <para>Before calling this operation, ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+        /// Note the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only Standard Standard instances support modifying the CU count of a compute group. Starter Standard instances do not support this operation.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this operation.</description></item>
         /// <item><description>Only instances with the standard compute group specification type support adding disks.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you modify the CU count, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are billed based on the new CU count.</description></item>
+        /// After you modify the number of CUs, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
         /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
@@ -10419,19 +10442,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the price for changing the number of disks in a compute group node</para>
+        /// <para>Queries the price for modifying the disk count of compute group nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, review the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can increase the disk count only for Standard Edition instances. You cannot increase the disk count for Starter Edition instances.</description></item>
-        /// <item><description>You can increase the disk count only for instances with a compute group specification type of Standard Edition (standard).</description></item>
+        /// <item><description>Only Standard Standard instances support increasing the disk count. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you increase the disk count, billing changes as follows:</description></item>
-        /// <item><description>Pay-as-you-go: Billing is based on the new disk type.</description></item>
-        /// <item><description>Subscription: During the billing cycle, the additional fee is calculated based on the price difference between the new and original configurations and the remaining days—from 00:00 the next day to the end of the validity period.</description></item>
+        /// After you increase the disk count, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10452,6 +10475,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskRole))
+            {
+                query["DiskRole"] = request.DiskRole;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
@@ -10490,19 +10517,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the price for changing the number of disks in a compute group node</para>
+        /// <para>Queries the price for modifying the disk count of compute group nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, review the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can increase the disk count only for Standard Edition instances. You cannot increase the disk count for Starter Edition instances.</description></item>
-        /// <item><description>You can increase the disk count only for instances with a compute group specification type of Standard Edition (standard).</description></item>
+        /// <item><description>Only Standard Standard instances support increasing the disk count. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you increase the disk count, billing changes as follows:</description></item>
-        /// <item><description>Pay-as-you-go: Billing is based on the new disk type.</description></item>
-        /// <item><description>Subscription: During the billing cycle, the additional fee is calculated based on the price difference between the new and original configurations and the remaining days—from 00:00 the next day to the end of the validity period.</description></item>
+        /// After you increase the disk count, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10523,6 +10550,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskRole))
+            {
+                query["DiskRole"] = request.DiskRole;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
@@ -10561,19 +10592,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the price for changing the number of disks in a compute group node</para>
+        /// <para>Queries the price for modifying the disk count of compute group nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, review the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can increase the disk count only for Standard Edition instances. You cannot increase the disk count for Starter Edition instances.</description></item>
-        /// <item><description>You can increase the disk count only for instances with a compute group specification type of Standard Edition (standard).</description></item>
+        /// <item><description>Only Standard Standard instances support increasing the disk count. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you increase the disk count, billing changes as follows:</description></item>
-        /// <item><description>Pay-as-you-go: Billing is based on the new disk type.</description></item>
-        /// <item><description>Subscription: During the billing cycle, the additional fee is calculated based on the price difference between the new and original configurations and the remaining days—from 00:00 the next day to the end of the validity period.</description></item>
+        /// After you increase the disk count, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10593,19 +10624,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the price for changing the number of disks in a compute group node</para>
+        /// <para>Queries the price for modifying the disk count of compute group nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, review the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can increase the disk count only for Standard Edition instances. You cannot increase the disk count for Starter Edition instances.</description></item>
-        /// <item><description>You can increase the disk count only for instances with a compute group specification type of Standard Edition (standard).</description></item>
+        /// <item><description>Only Standard Standard instances support increasing the disk count. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you increase the disk count, billing changes as follows:</description></item>
-        /// <item><description>Pay-as-you-go: Billing is based on the new disk type.</description></item>
-        /// <item><description>Subscription: During the billing cycle, the additional fee is calculated based on the price difference between the new and original configurations and the remaining days—from 00:00 the next day to the end of the validity period.</description></item>
+        /// After you increase the disk count, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10625,22 +10656,21 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of changing the disk performance level for a compute group node.</para>
+        /// <para>Queries the price for modifying the disk performance level of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks.
-        /// Note the following when you call this operation:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk upgrade or downgrade. Entry-level instances do not.</description></item>
-        /// <item><description>Only instances with a standard compute group specification support disk upgrade or downgrade.</description></item>
-        /// <item><description>The instance must be in the running state.</description></item>
-        /// <item><description>You cannot downgrade the disk to performance level (PL) 0.</description></item>
-        /// <item><description>The performance level of an Enhanced SSD (ESSD) is limited by its capacity. If you cannot upgrade the performance level, scale out the disk and try again. For more information, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSDs</a>.
-        /// After you upgrade or downgrade a disk, the billing changes as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new disk type.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days in the subscription period, starting from 00:00 on the following day.</description></item>
+        /// <item><description>Only Standard Standard instances support disk specification changes. Starter Standard instances do not.</description></item>
+        /// <item><description>Only instances with the standard compute group specification type support disk specification changes.</description></item>
+        /// <item><description>The instance must be in the Running state.</description></item>
+        /// <item><description>Downgrading a disk to PL0 is not supported.</description></item>
+        /// <item><description>The performance level (PL) of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+        /// After you change the disk specifications, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10699,22 +10729,21 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of changing the disk performance level for a compute group node.</para>
+        /// <para>Queries the price for modifying the disk performance level of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks.
-        /// Note the following when you call this operation:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk upgrade or downgrade. Entry-level instances do not.</description></item>
-        /// <item><description>Only instances with a standard compute group specification support disk upgrade or downgrade.</description></item>
-        /// <item><description>The instance must be in the running state.</description></item>
-        /// <item><description>You cannot downgrade the disk to performance level (PL) 0.</description></item>
-        /// <item><description>The performance level of an Enhanced SSD (ESSD) is limited by its capacity. If you cannot upgrade the performance level, scale out the disk and try again. For more information, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSDs</a>.
-        /// After you upgrade or downgrade a disk, the billing changes as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new disk type.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days in the subscription period, starting from 00:00 on the following day.</description></item>
+        /// <item><description>Only Standard Standard instances support disk specification changes. Starter Standard instances do not.</description></item>
+        /// <item><description>Only instances with the standard compute group specification type support disk specification changes.</description></item>
+        /// <item><description>The instance must be in the Running state.</description></item>
+        /// <item><description>Downgrading a disk to PL0 is not supported.</description></item>
+        /// <item><description>The performance level (PL) of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+        /// After you change the disk specifications, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10773,22 +10802,21 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of changing the disk performance level for a compute group node.</para>
+        /// <para>Queries the price for modifying the disk performance level of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks.
-        /// Note the following when you call this operation:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk upgrade or downgrade. Entry-level instances do not.</description></item>
-        /// <item><description>Only instances with a standard compute group specification support disk upgrade or downgrade.</description></item>
-        /// <item><description>The instance must be in the running state.</description></item>
-        /// <item><description>You cannot downgrade the disk to performance level (PL) 0.</description></item>
-        /// <item><description>The performance level of an Enhanced SSD (ESSD) is limited by its capacity. If you cannot upgrade the performance level, scale out the disk and try again. For more information, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSDs</a>.
-        /// After you upgrade or downgrade a disk, the billing changes as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new disk type.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days in the subscription period, starting from 00:00 on the following day.</description></item>
+        /// <item><description>Only Standard Standard instances support disk specification changes. Starter Standard instances do not.</description></item>
+        /// <item><description>Only instances with the standard compute group specification type support disk specification changes.</description></item>
+        /// <item><description>The instance must be in the Running state.</description></item>
+        /// <item><description>Downgrading a disk to PL0 is not supported.</description></item>
+        /// <item><description>The performance level (PL) of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+        /// After you change the disk specifications, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10808,22 +10836,21 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of changing the disk performance level for a compute group node.</para>
+        /// <para>Queries the price for modifying the disk performance level of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks.
-        /// Note the following when you call this operation:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk upgrade or downgrade. Entry-level instances do not.</description></item>
-        /// <item><description>Only instances with a standard compute group specification support disk upgrade or downgrade.</description></item>
-        /// <item><description>The instance must be in the running state.</description></item>
-        /// <item><description>You cannot downgrade the disk to performance level (PL) 0.</description></item>
-        /// <item><description>The performance level of an Enhanced SSD (ESSD) is limited by its capacity. If you cannot upgrade the performance level, scale out the disk and try again. For more information, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSDs</a>.
-        /// After you upgrade or downgrade a disk, the billing changes as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new disk type.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days in the subscription period, starting from 00:00 on the following day.</description></item>
+        /// <item><description>Only Standard Standard instances support disk specification changes. Starter Standard instances do not.</description></item>
+        /// <item><description>Only instances with the standard compute group specification type support disk specification changes.</description></item>
+        /// <item><description>The instance must be in the Running state.</description></item>
+        /// <item><description>Downgrading a disk to PL0 is not supported.</description></item>
+        /// <item><description>The performance level (PL) of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+        /// After you change the disk specifications, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk type.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10843,19 +10870,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the disk size of a single node in a compute group.</para>
+        /// <para>Queries the price for modifying the single-disk storage size of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. When you call this operation, note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Disk scale-out is supported only for standard instances. It is not supported for entry-level instances.</description></item>
-        /// <item><description>Disk scale-out is supported only for instances that use the standard compute group specification.</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk expansion.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you scale out the disk, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are billed for the new disk size.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the remaining days in your subscription. The remaining days are calculated from 00:00 on the next day until the subscription expires.</description></item>
+        /// After disk expansion, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10876,6 +10903,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskRole))
+            {
+                query["DiskRole"] = request.DiskRole;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
@@ -10891,6 +10922,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Target))
             {
                 query["Target"] = request.Target;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WalTarget))
+            {
+                query["WalTarget"] = request.WalTarget;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -10914,19 +10949,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the disk size of a single node in a compute group.</para>
+        /// <para>Queries the price for modifying the single-disk storage size of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. When you call this operation, note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Disk scale-out is supported only for standard instances. It is not supported for entry-level instances.</description></item>
-        /// <item><description>Disk scale-out is supported only for instances that use the standard compute group specification.</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk expansion.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you scale out the disk, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are billed for the new disk size.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the remaining days in your subscription. The remaining days are calculated from 00:00 on the next day until the subscription expires.</description></item>
+        /// After disk expansion, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10947,6 +10982,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskRole))
+            {
+                query["DiskRole"] = request.DiskRole;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
@@ -10962,6 +11001,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Target))
             {
                 query["Target"] = request.Target;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WalTarget))
+            {
+                query["WalTarget"] = request.WalTarget;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -10985,19 +11028,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the disk size of a single node in a compute group.</para>
+        /// <para>Queries the price for modifying the single-disk storage size of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. When you call this operation, note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Disk scale-out is supported only for standard instances. It is not supported for entry-level instances.</description></item>
-        /// <item><description>Disk scale-out is supported only for instances that use the standard compute group specification.</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk expansion.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you scale out the disk, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are billed for the new disk size.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the remaining days in your subscription. The remaining days are calculated from 00:00 on the next day until the subscription expires.</description></item>
+        /// After disk expansion, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11017,19 +11060,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the disk size of a single node in a compute group.</para>
+        /// <para>Queries the price for modifying the single-disk storage size of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. When you call this operation, note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Disk scale-out is supported only for standard instances. It is not supported for entry-level instances.</description></item>
-        /// <item><description>Disk scale-out is supported only for instances that use the standard compute group specification.</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support this feature.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk expansion.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After you scale out the disk, the billing changes are as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are billed for the new disk size.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the remaining days in your subscription. The remaining days are calculated from 00:00 on the next day until the subscription expires.</description></item>
+        /// After disk expansion, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11049,19 +11092,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the disk type of nodes in a compute group.</para>
+        /// <para>Queries the price for modifying the disk type of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of the Serverless StarRocks product. Take note of the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-out. Entry-level instances do not.</description></item>
-        /// <item><description>Only instances that have a compute group of the Standard Edition (standard) specification type support disk scale-out.</description></item>
-        /// <item><description>Instances must be in the running (Running) state.
-        /// After a disk scale-out, the billing changes as follows:</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk expansion.</description></item>
+        /// <item><description>The instance must be in the Running state.
+        /// After disk expansion, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: A supplemental fee is calculated based on the price difference between the new and old configurations for the remaining duration of the subscription. The remaining duration is calculated from 00:00 on the next day until the subscription expires.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11124,19 +11167,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the disk type of nodes in a compute group.</para>
+        /// <para>Queries the price for modifying the disk type of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of the Serverless StarRocks product. Take note of the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-out. Entry-level instances do not.</description></item>
-        /// <item><description>Only instances that have a compute group of the Standard Edition (standard) specification type support disk scale-out.</description></item>
-        /// <item><description>Instances must be in the running (Running) state.
-        /// After a disk scale-out, the billing changes as follows:</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk expansion.</description></item>
+        /// <item><description>The instance must be in the Running state.
+        /// After disk expansion, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: A supplemental fee is calculated based on the price difference between the new and old configurations for the remaining duration of the subscription. The remaining duration is calculated from 00:00 on the next day until the subscription expires.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11199,19 +11242,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the disk type of nodes in a compute group.</para>
+        /// <para>Queries the price for modifying the disk type of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of the Serverless StarRocks product. Take note of the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-out. Entry-level instances do not.</description></item>
-        /// <item><description>Only instances that have a compute group of the Standard Edition (standard) specification type support disk scale-out.</description></item>
-        /// <item><description>Instances must be in the running (Running) state.
-        /// After a disk scale-out, the billing changes as follows:</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk expansion.</description></item>
+        /// <item><description>The instance must be in the Running state.
+        /// After disk expansion, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: A supplemental fee is calculated based on the price difference between the new and old configurations for the remaining duration of the subscription. The remaining duration is calculated from 00:00 on the next day until the subscription expires.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11231,19 +11274,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for modifying the disk type of nodes in a compute group.</para>
+        /// <para>Queries the price for modifying the disk type of a compute group node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of the Serverless StarRocks product. Take note of the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-out. Entry-level instances do not.</description></item>
-        /// <item><description>Only instances that have a compute group of the Standard Edition (standard) specification type support disk scale-out.</description></item>
-        /// <item><description>Instances must be in the running (Running) state.
-        /// After a disk scale-out, the billing changes as follows:</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support disk expansion.</description></item>
+        /// <item><description>The instance must be in the Running state.
+        /// After disk expansion, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: A supplemental fee is calculated based on the price difference between the new and old configurations for the remaining duration of the subscription. The remaining duration is calculated from 00:00 on the next day until the subscription expires.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11263,20 +11306,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for changing the number of nodes in a compute group.</para>
+        /// <para>Queries the price for modifying the number of nodes in a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this API, note the following:</para>
+        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks before calling this operation. Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>You can change the number of nodes in a compute group only for standard instances. This operation is not supported for entry-level instances.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this feature.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>The number of frontend (FE) nodes cannot be an even number. You cannot scale in FE nodes.
-        /// After you change the number of nodes, billing is affected as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new number of nodes.</description></item>
-        /// <item><description>Subscription: A supplemental fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period. The remaining period is calculated from 00:00 of the next day until the subscription expires.</description></item>
+        /// <item><description>The number of frontend (FE) nodes cannot be an even number, and FE nodes cannot be scaled in.
+        /// After the number of nodes is modified, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of nodes.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11335,20 +11377,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for changing the number of nodes in a compute group.</para>
+        /// <para>Queries the price for modifying the number of nodes in a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this API, note the following:</para>
+        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks before calling this operation. Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>You can change the number of nodes in a compute group only for standard instances. This operation is not supported for entry-level instances.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this feature.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>The number of frontend (FE) nodes cannot be an even number. You cannot scale in FE nodes.
-        /// After you change the number of nodes, billing is affected as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new number of nodes.</description></item>
-        /// <item><description>Subscription: A supplemental fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period. The remaining period is calculated from 00:00 of the next day until the subscription expires.</description></item>
+        /// <item><description>The number of frontend (FE) nodes cannot be an even number, and FE nodes cannot be scaled in.
+        /// After the number of nodes is modified, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of nodes.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11407,20 +11448,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for changing the number of nodes in a compute group.</para>
+        /// <para>Queries the price for modifying the number of nodes in a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this API, note the following:</para>
+        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks before calling this operation. Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>You can change the number of nodes in a compute group only for standard instances. This operation is not supported for entry-level instances.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this feature.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>The number of frontend (FE) nodes cannot be an even number. You cannot scale in FE nodes.
-        /// After you change the number of nodes, billing is affected as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new number of nodes.</description></item>
-        /// <item><description>Subscription: A supplemental fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period. The remaining period is calculated from 00:00 of the next day until the subscription expires.</description></item>
+        /// <item><description>The number of frontend (FE) nodes cannot be an even number, and FE nodes cannot be scaled in.
+        /// After the number of nodes is modified, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of nodes.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11440,20 +11480,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price for changing the number of nodes in a compute group.</para>
+        /// <para>Queries the price for modifying the number of nodes in a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-        /// When you call this API, note the following:</para>
+        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks before calling this operation. Note the following when calling this operation:</para>
         /// <list type="bullet">
-        /// <item><description>You can change the number of nodes in a compute group only for standard instances. This operation is not supported for entry-level instances.</description></item>
+        /// <item><description>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this feature.</description></item>
         /// <item><description>The instance must be in the Running state.</description></item>
-        /// <item><description>The number of frontend (FE) nodes cannot be an even number. You cannot scale in FE nodes.
-        /// After you change the number of nodes, billing is affected as follows:</description></item>
-        /// <item><description>Pay-as-you-go: You are charged based on the new number of nodes.</description></item>
-        /// <item><description>Subscription: A supplemental fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period. The remaining period is calculated from 00:00 of the next day until the subscription expires.</description></item>
+        /// <item><description>The number of frontend (FE) nodes cannot be an even number, and FE nodes cannot be scaled in.
+        /// After the number of nodes is modified, the billing changes are as follows:</description></item>
+        /// <item><description>Pay-as-you-go: You are billed based on the new number of nodes.</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11473,19 +11512,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price to change the specification type of a compute group.</para>
+        /// <para>Queries the price for modifying the specification type of a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-out. Basic instances do not.</description></item>
-        /// <item><description>Only instances with the Standard (standard) compute group specification type support disk scale-out.</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</description></item>
+        /// <item><description>Only instances whose compute group specification type is standard support disk expansion.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After a disk scale-out, the billing changes are as follows:</description></item>
+        /// After disk expansion, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period (from 00:00 on the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11544,19 +11583,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price to change the specification type of a compute group.</para>
+        /// <para>Queries the price for modifying the specification type of a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-out. Basic instances do not.</description></item>
-        /// <item><description>Only instances with the Standard (standard) compute group specification type support disk scale-out.</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</description></item>
+        /// <item><description>Only instances whose compute group specification type is standard support disk expansion.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After a disk scale-out, the billing changes are as follows:</description></item>
+        /// After disk expansion, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period (from 00:00 on the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11615,19 +11654,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price to change the specification type of a compute group.</para>
+        /// <para>Queries the price for modifying the specification type of a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-out. Basic instances do not.</description></item>
-        /// <item><description>Only instances with the Standard (standard) compute group specification type support disk scale-out.</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</description></item>
+        /// <item><description>Only instances whose compute group specification type is standard support disk expansion.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After a disk scale-out, the billing changes are as follows:</description></item>
+        /// After disk expansion, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period (from 00:00 on the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11647,19 +11686,19 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price to change the specification type of a compute group.</para>
+        /// <para>Queries the price for modifying the specification type of a compute group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Note the following:</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Only standard instances support disk scale-out. Basic instances do not.</description></item>
-        /// <item><description>Only instances with the Standard (standard) compute group specification type support disk scale-out.</description></item>
+        /// <item><description>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</description></item>
+        /// <item><description>Only instances whose compute group specification type is standard support disk expansion.</description></item>
         /// <item><description>The instance must be in the Running state.
-        /// After a disk scale-out, the billing changes are as follows:</description></item>
+        /// After disk expansion, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new disk size.</description></item>
-        /// <item><description>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period (from 00:00 on the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11679,12 +11718,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An API for querying the price of new StarRocks purchases.</para>
+        /// <para>Queries the pricing for a new Serverless StarRocks purchase.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, review the billing model and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11770,12 +11809,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An API for querying the price of new StarRocks purchases.</para>
+        /// <para>Queries the pricing for a new Serverless StarRocks purchase.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, review the billing model and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11861,12 +11900,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An API for querying the price of new StarRocks purchases.</para>
+        /// <para>Queries the pricing for a new Serverless StarRocks purchase.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, review the billing model and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11885,12 +11924,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An API for querying the price of new StarRocks purchases.</para>
+        /// <para>Queries the pricing for a new Serverless StarRocks purchase.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, review the billing model and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11909,14 +11948,13 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pricing information for unsubscribing from StarRocks subscription instances</para>
+        /// <para>Queries the refund price for unsubscribing from subscription StarRocks instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Danger: 
-        /// After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</para>
+        /// <para>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -11967,14 +12005,13 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pricing information for unsubscribing from StarRocks subscription instances</para>
+        /// <para>Queries the refund price for unsubscribing from subscription StarRocks instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Danger: 
-        /// After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</para>
+        /// <para>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -12025,14 +12062,13 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pricing information for unsubscribing from StarRocks subscription instances</para>
+        /// <para>Queries the refund price for unsubscribing from subscription StarRocks instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Danger: 
-        /// After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</para>
+        /// <para>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -12052,14 +12088,13 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pricing information for unsubscribing from StarRocks subscription instances</para>
+        /// <para>Queries the refund price for unsubscribing from subscription StarRocks instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Danger: 
-        /// After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</para>
+        /// <para>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -12079,7 +12114,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the renewal price for a StarRocks billing instance.</para>
+        /// <para>Queries the renewal prices of StarRocks billing instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12141,7 +12176,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the renewal price for a StarRocks billing instance.</para>
+        /// <para>Queries the renewal prices of StarRocks billing instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12203,7 +12238,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the renewal price for a StarRocks billing instance.</para>
+        /// <para>Queries the renewal prices of StarRocks billing instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12222,7 +12257,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the renewal price for a StarRocks billing instance.</para>
+        /// <para>Queries the renewal prices of StarRocks billing instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12407,7 +12442,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available upgrade versions for an EMR Serverless StarRocks instance. StarRocks instances have two version layers: a major version and a minor version. You can view both versions in the Version Information section on the Instance Details page in the EMR console. Use the Minor parameter to specify whether to query upgradable minor versions or major versions.</para>
+        /// <para>Queries the list of upgradable versions for a Serverless StarRocks instance. Serverless StarRocks defines versions at two levels: the major version displayed as Version on the cluster details page, and the minor version displayed as Minor Version on the cluster details page. This operation queries both upgradable minor versions and upgradable major versions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12457,7 +12492,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available upgrade versions for an EMR Serverless StarRocks instance. StarRocks instances have two version layers: a major version and a minor version. You can view both versions in the Version Information section on the Instance Details page in the EMR console. Use the Minor parameter to specify whether to query upgradable minor versions or major versions.</para>
+        /// <para>Queries the list of upgradable versions for a Serverless StarRocks instance. Serverless StarRocks defines versions at two levels: the major version displayed as Version on the cluster details page, and the minor version displayed as Minor Version on the cluster details page. This operation queries both upgradable minor versions and upgradable major versions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12507,7 +12542,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available upgrade versions for an EMR Serverless StarRocks instance. StarRocks instances have two version layers: a major version and a minor version. You can view both versions in the Version Information section on the Instance Details page in the EMR console. Use the Minor parameter to specify whether to query upgradable minor versions or major versions.</para>
+        /// <para>Queries the list of upgradable versions for a Serverless StarRocks instance. Serverless StarRocks defines versions at two levels: the major version displayed as Version on the cluster details page, and the minor version displayed as Minor Version on the cluster details page. This operation queries both upgradable minor versions and upgradable major versions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12526,7 +12561,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available upgrade versions for an EMR Serverless StarRocks instance. StarRocks instances have two version layers: a major version and a minor version. You can view both versions in the Version Information section on the Instance Details page in the EMR console. Use the Minor parameter to specify whether to query upgradable minor versions or major versions.</para>
+        /// <para>Queries the list of upgradable versions for a Serverless StarRocks instance. Serverless StarRocks defines versions at two levels: the major version displayed as Version on the cluster details page, and the minor version displayed as Minor Version on the cluster details page. This operation queries both upgradable minor versions and upgradable major versions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12545,12 +12580,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reboot ECS instances in a cluster.</para>
+        /// <para>Restarts an ECS instance in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance does not reboot immediately. After a successful call, the instance enters the Rebooting state. The reboot is complete when the instance status changes to Running.</para>
+        /// <para>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12604,12 +12639,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reboot ECS instances in a cluster.</para>
+        /// <para>Restarts an ECS instance in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance does not reboot immediately. After a successful call, the instance enters the Rebooting state. The reboot is complete when the instance status changes to Running.</para>
+        /// <para>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12663,12 +12698,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reboot ECS instances in a cluster.</para>
+        /// <para>Restarts an ECS instance in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance does not reboot immediately. After a successful call, the instance enters the Rebooting state. The reboot is complete when the instance status changes to Running.</para>
+        /// <para>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12687,12 +12722,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reboot ECS instances in a cluster.</para>
+        /// <para>Restarts an ECS instance in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance does not reboot immediately. After a successful call, the instance enters the Rebooting state. The reboot is complete when the instance status changes to Running.</para>
+        /// <para>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12711,14 +12746,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a pay-as-you-go E-MapReduce (EMR) Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscribe page of the Expenses and Costs console.</para>
+        /// <para>Releases a pay-as-you-go Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscription Management page in the User Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Warning:</b> After an instance is released, all physical resources used by the instance are recycled. Relevant data is erased and cannot be restored.</description></item>
-        /// </list>
+        /// <remarks>
+        /// <para>Danger: After the instance is released, the physical resources used by the instance are reclaimed. All related data is lost and cannot be recovered.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -12764,14 +12799,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a pay-as-you-go E-MapReduce (EMR) Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscribe page of the Expenses and Costs console.</para>
+        /// <para>Releases a pay-as-you-go Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscription Management page in the User Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Warning:</b> After an instance is released, all physical resources used by the instance are recycled. Relevant data is erased and cannot be restored.</description></item>
-        /// </list>
+        /// <remarks>
+        /// <para>Danger: After the instance is released, the physical resources used by the instance are reclaimed. All related data is lost and cannot be recovered.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -12817,14 +12852,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a pay-as-you-go E-MapReduce (EMR) Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscribe page of the Expenses and Costs console.</para>
+        /// <para>Releases a pay-as-you-go Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscription Management page in the User Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Warning:</b> After an instance is released, all physical resources used by the instance are recycled. Relevant data is erased and cannot be restored.</description></item>
-        /// </list>
+        /// <remarks>
+        /// <para>Danger: After the instance is released, the physical resources used by the instance are reclaimed. All related data is lost and cannot be recovered.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -12843,14 +12878,14 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a pay-as-you-go E-MapReduce (EMR) Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscribe page of the Expenses and Costs console.</para>
+        /// <para>Releases a pay-as-you-go Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscription Management page in the User Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Warning:</b> After an instance is released, all physical resources used by the instance are recycled. Relevant data is erased and cannot be restored.</description></item>
-        /// </list>
+        /// <remarks>
+        /// <para>Danger: After the instance is released, the physical resources used by the instance are reclaimed. All related data is lost and cannot be recovered.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -13218,7 +13253,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance does not restart immediately. After you call the operation successfully, the instance enters the restarting state. When the instance status changes to running, the restart is complete.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13277,7 +13312,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance does not restart immediately. After you call the operation successfully, the instance enters the restarting state. When the instance status changes to running, the restart is complete.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13336,7 +13371,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance does not restart immediately. After you call the operation successfully, the instance enters the restarting state. When the instance status changes to running, the restart is complete.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13360,7 +13395,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is asynchronous. The instance does not restart immediately. After you call the operation successfully, the instance enters the restarting state. When the instance status changes to running, the restart is complete.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13379,12 +13414,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restart nodes in a cluster.</para>
+        /// <para>Restarts nodes in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is asynchronous. The instance restart is not immediate. After a successful call, the instance enters the restarting state. The restart is complete when the returned status is running.</para>
+        /// <para>This operation is asynchronous. The instance is not restarted immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13436,12 +13471,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restart nodes in a cluster.</para>
+        /// <para>Restarts nodes in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is asynchronous. The instance restart is not immediate. After a successful call, the instance enters the restarting state. The restart is complete when the returned status is running.</para>
+        /// <para>This operation is asynchronous. The instance is not restarted immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13493,12 +13528,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restart nodes in a cluster.</para>
+        /// <para>Restarts nodes in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is asynchronous. The instance restart is not immediate. After a successful call, the instance enters the restarting state. The restart is complete when the returned status is running.</para>
+        /// <para>This operation is asynchronous. The instance is not restarted immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13517,12 +13552,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restart nodes in a cluster.</para>
+        /// <para>Restarts nodes in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is asynchronous. The instance restart is not immediate. After a successful call, the instance enters the restarting state. The restart is complete when the returned status is running.</para>
+        /// <para>This operation is asynchronous. The instance is not restarted immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13541,12 +13576,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restore an instance from a backup</para>
+        /// <para>Restores an instance from a backup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous API. The instance does not restart immediately. After you call this API successfully, the instance enters the restarting state. When the instance status changes to running, the restore is complete.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13636,12 +13671,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restore an instance from a backup</para>
+        /// <para>Restores an instance from a backup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous API. The instance does not restart immediately. After you call this API successfully, the instance enters the restarting state. When the instance status changes to running, the restore is complete.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13731,12 +13766,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restore an instance from a backup</para>
+        /// <para>Restores an instance from a backup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous API. The instance does not restart immediately. After you call this API successfully, the instance enters the restarting state. When the instance status changes to running, the restore is complete.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13755,12 +13790,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restore an instance from a backup</para>
+        /// <para>Restores an instance from a backup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous API. The instance does not restart immediately. After you call this API successfully, the instance enters the restarting state. When the instance status changes to running, the restore is complete.</para>
+        /// <para>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state changes to running.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13779,14 +13814,13 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes an instance automatically stopped by openlake.</para>
+        /// <para>Resumes an instance that was automatically stopped by OpenLake.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Danger: 
-        /// When you release an instance, its physical resources are reclaimed. All data on the instance is lost and cannot be recovered.</para>
+        /// <para>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -13833,14 +13867,13 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes an instance automatically stopped by openlake.</para>
+        /// <para>Resumes an instance that was automatically stopped by OpenLake.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Danger: 
-        /// When you release an instance, its physical resources are reclaimed. All data on the instance is lost and cannot be recovered.</para>
+        /// <para>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -13887,14 +13920,13 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes an instance automatically stopped by openlake.</para>
+        /// <para>Resumes an instance that was automatically stopped by OpenLake.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Danger: 
-        /// When you release an instance, its physical resources are reclaimed. All data on the instance is lost and cannot be recovered.</para>
+        /// <para>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -13914,14 +13946,13 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes an instance automatically stopped by openlake.</para>
+        /// <para>Resumes an instance that was automatically stopped by OpenLake.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Danger: 
-        /// When you release an instance, its physical resources are reclaimed. All data on the instance is lost and cannot be recovered.</para>
+        /// <para>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -13941,7 +13972,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back a configuration modification that is currently in progress.</para>
+        /// <para>Rolls back ongoing configuration changes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13995,7 +14026,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back a configuration modification that is currently in progress.</para>
+        /// <para>Rolls back ongoing configuration changes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14049,7 +14080,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back a configuration modification that is currently in progress.</para>
+        /// <para>Rolls back ongoing configuration changes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14068,7 +14099,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back a configuration modification that is currently in progress.</para>
+        /// <para>Rolls back ongoing configuration changes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14087,12 +14118,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches the active and standby zones.</para>
+        /// <para>Switches the primary and secondary zones.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Switches the active and standby zones.</para>
+        /// <para>Switches the primary and secondary zones.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14142,12 +14173,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches the active and standby zones.</para>
+        /// <para>Switches the primary and secondary zones.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Switches the active and standby zones.</para>
+        /// <para>Switches the primary and secondary zones.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14197,12 +14228,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches the active and standby zones.</para>
+        /// <para>Switches the primary and secondary zones.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Switches the active and standby zones.</para>
+        /// <para>Switches the primary and secondary zones.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14221,12 +14252,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches the active and standby zones.</para>
+        /// <para>Switches the primary and secondary zones.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Switches the active and standby zones.</para>
+        /// <para>Switches the primary and secondary zones.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14537,15 +14568,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches an Internet-facing SLB instance on or off.</para>
+        /// <para>Enables or disables the Internet-facing SLB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Danger: 
-        /// After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</para>
-        /// </remarks>
+        /// <para><danger>After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</danger></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14599,15 +14627,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches an Internet-facing SLB instance on or off.</para>
+        /// <para>Enables or disables the Internet-facing SLB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Danger: 
-        /// After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</para>
-        /// </remarks>
+        /// <para><danger>After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</danger></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14661,15 +14686,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches an Internet-facing SLB instance on or off.</para>
+        /// <para>Enables or disables the Internet-facing SLB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Danger: 
-        /// After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</para>
-        /// </remarks>
+        /// <para><danger>After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</danger></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14688,15 +14710,12 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches an Internet-facing SLB instance on or off.</para>
+        /// <para>Enables or disables the Internet-facing SLB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Danger: 
-        /// After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</para>
-        /// </remarks>
+        /// <para><danger>After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</danger></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14715,7 +14734,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches tags from multiple resources.</para>
+        /// <para>Removes tags from a specified list of resources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -14787,7 +14806,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches tags from multiple resources.</para>
+        /// <para>Removes tags from a specified list of resources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -14859,7 +14878,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches tags from multiple resources.</para>
+        /// <para>Removes tags from a specified list of resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14878,7 +14897,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches tags from multiple resources.</para>
+        /// <para>Removes tags from a specified list of resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14897,7 +14916,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the description of a backup job.</para>
+        /// <para>Updates the description of a backup task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14953,7 +14972,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the description of a backup job.</para>
+        /// <para>Updates the description of a backup task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15009,7 +15028,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the description of a backup job.</para>
+        /// <para>Updates the description of a backup task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15028,7 +15047,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the description of a backup job.</para>
+        /// <para>Updates the description of a backup task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15545,7 +15564,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of an E-MapReduce (EMR) Serverless StarRocks instance.</para>
+        /// <para>Modifies the name of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15595,7 +15614,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of an E-MapReduce (EMR) Serverless StarRocks instance.</para>
+        /// <para>Modifies the name of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15645,7 +15664,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of an E-MapReduce (EMR) Serverless StarRocks instance.</para>
+        /// <para>Modifies the name of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15664,7 +15683,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of an E-MapReduce (EMR) Serverless StarRocks instance.</para>
+        /// <para>Modifies the name of a Serverless StarRocks instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15829,7 +15848,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or performs shutdown of the Internet-facing SLB for FE and BE nodes.</para>
+        /// <para>Enables or initiates a shutdown of the Internet-facing SLB for FE and BE nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15887,7 +15906,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or performs shutdown of the Internet-facing SLB for FE and BE nodes.</para>
+        /// <para>Enables or initiates a shutdown of the Internet-facing SLB for FE and BE nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15945,7 +15964,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or performs shutdown of the Internet-facing SLB for FE and BE nodes.</para>
+        /// <para>Enables or initiates a shutdown of the Internet-facing SLB for FE and BE nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15964,7 +15983,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or performs shutdown of the Internet-facing SLB for FE and BE nodes.</para>
+        /// <para>Enables or initiates a shutdown of the Internet-facing SLB for FE and BE nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15983,7 +16002,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks has two levels of version definition: the major version displayed in the &quot;Version&quot; field on the cluster details page, and the minor version displayed in the &quot;Minor Version&quot; field on the cluster details page. This operation can be used to upgrade either the minor version or the major version. You can call the QueryUpgradableVersions operation to query the versions to which a cluster can be upgraded.</para>
+        /// <para>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks uses a two-tier versioning system: the major version displayed as &quot;Version&quot; and the minor version displayed as &quot;Minor Version&quot; on the cluster details page. This operation upgrades either the major or minor version. Call the QueryUpgradableVersions operation to query the available upgrades for the cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16046,7 +16065,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks has two levels of version definition: the major version displayed in the &quot;Version&quot; field on the cluster details page, and the minor version displayed in the &quot;Minor Version&quot; field on the cluster details page. This operation can be used to upgrade either the minor version or the major version. You can call the QueryUpgradableVersions operation to query the versions to which a cluster can be upgraded.</para>
+        /// <para>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks uses a two-tier versioning system: the major version displayed as &quot;Version&quot; and the minor version displayed as &quot;Minor Version&quot; on the cluster details page. This operation upgrades either the major or minor version. Call the QueryUpgradableVersions operation to query the available upgrades for the cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16109,7 +16128,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks has two levels of version definition: the major version displayed in the &quot;Version&quot; field on the cluster details page, and the minor version displayed in the &quot;Minor Version&quot; field on the cluster details page. This operation can be used to upgrade either the minor version or the major version. You can call the QueryUpgradableVersions operation to query the versions to which a cluster can be upgraded.</para>
+        /// <para>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks uses a two-tier versioning system: the major version displayed as &quot;Version&quot; and the minor version displayed as &quot;Minor Version&quot; on the cluster details page. This operation upgrades either the major or minor version. Call the QueryUpgradableVersions operation to query the available upgrades for the cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16133,7 +16152,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks has two levels of version definition: the major version displayed in the &quot;Version&quot; field on the cluster details page, and the minor version displayed in the &quot;Minor Version&quot; field on the cluster details page. This operation can be used to upgrade either the minor version or the major version. You can call the QueryUpgradableVersions operation to query the versions to which a cluster can be upgraded.</para>
+        /// <para>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks uses a two-tier versioning system: the major version displayed as &quot;Version&quot; and the minor version displayed as &quot;Minor Version&quot; on the cluster details page. This operation upgrades either the major or minor version. Call the QueryUpgradableVersions operation to query the available upgrades for the cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>

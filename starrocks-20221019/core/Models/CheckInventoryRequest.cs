@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class CheckInventoryRequest : TeaModel {
         /// <summary>
-        /// <para>Cluster information.</para>
+        /// <para>The cluster information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string ClusterInfo { get; set; }
 
         /// <summary>
-        /// <para>Zone.</para>
+        /// <para>The zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-h</para>

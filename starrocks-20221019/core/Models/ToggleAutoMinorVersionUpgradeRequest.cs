@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic minor version upgrades. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Enables automatic upgrades.</para>
-        /// </description></item>
-        /// <item><description><para>false: Disables automatic upgrades.</para>
-        /// </description></item>
+        /// <item><description>true: Enabled.</description></item>
+        /// <item><description>false: Disabled.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

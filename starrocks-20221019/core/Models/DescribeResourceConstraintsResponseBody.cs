@@ -714,6 +714,9 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 
             /// <summary>
             /// <para>The EED types supported by the zone.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;cn-beijing-h&quot;:[&quot;eed_standard&quot;]}</para>
             /// </summary>
             [NameInMap("ZoneSupportedEedTypes")]
             [Validation(Required=false)]
@@ -721,6 +724,9 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 
             /// <summary>
             /// <para>The types supported by the zone.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;cn-beijing-g&quot;:[&quot;standard&quot;]}</para>
             /// </summary>
             [NameInMap("ZoneSupportedSpecTypes")]
             [Validation(Required=false)]
@@ -777,6 +783,9 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 
             /// <summary>
             /// <para>The compaction service configurations supported by each zone.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;cn-zhangjiakou&quot;:[{&quot;zoneId&quot;:&quot;cn-zhangjiakou-b&quot;,&quot;resourceLevel&quot;:&quot;MEDIUM&quot;,&quot;recommended&quot;:true}]}</para>
             /// </summary>
             [NameInMap("zoneSupportCompactionService")]
             [Validation(Required=false)]

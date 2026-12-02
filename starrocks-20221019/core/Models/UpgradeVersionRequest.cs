@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public bool? FastMode { get; set; }
 
         /// <summary>
-        /// <para>The instance ID.</para>
+        /// <para>The ID of the instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -28,11 +28,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether this upgrade is a minor version upgrade. Default value: true.</para>
-        /// <para>Valid values:</para>
+        /// <para>Specifies whether the upgrade is a minor version upgrade. Default value: true. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: minor version upgrade.</description></item>
-        /// <item><description>false: major engine version upgrade.</description></item>
+        /// <item><description>true: minor version upgrade</description></item>
+        /// <item><description>false: major engine version upgrade</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

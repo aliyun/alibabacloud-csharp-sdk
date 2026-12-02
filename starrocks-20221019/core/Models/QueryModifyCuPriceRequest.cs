@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string PromotionOptionNo { get; set; }
 
         /// <summary>
-        /// <para>The target CU count.</para>
+        /// <para>The target number of CUs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

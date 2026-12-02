@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class RollbackConfigModificationRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the configuration modification history.</para>
+        /// <para>The ID of the configuration change history record.</para>
         /// 
         /// <b>Example:</b>
         /// <para>187291</para>
@@ -30,12 +30,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to restart the instance after the configuration is changed. Valid values:</para>
+        /// <para>Specifies whether to restart the instance after changing configuration items. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Restart the instance.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Do not restart the instance.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Restarts the instance.</description></item>
+        /// <item><description><b>false</b>: Does not restart the instance.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

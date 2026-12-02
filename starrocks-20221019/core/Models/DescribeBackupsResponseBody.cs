@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public List<DescribeBackupsResponseBodyData> Data { get; set; }
         public class DescribeBackupsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The end time of the current backup. The time is a UNIX timestamp in milliseconds.</para>
+            /// <para>The end time of the current backup. The time is a UNIX timestamp measured in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1742179028000</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public long? BackupFinishedTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the current backup. The time is a UNIX timestamp in milliseconds.</para>
+            /// <para>The start time of the current backup. The time is a UNIX timestamp measured in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1742179018000</para>
@@ -49,8 +49,8 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             /// <summary>
             /// <para>The backup type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: quick backup</description></item>
-            /// <item><description><b>1</b>: consistent backup</description></item>
+            /// <item><description><b>0</b>: quick backup.</description></item>
+            /// <item><description><b>1</b>: consistent backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the backup data. The time is a UNIX timestamp in milliseconds.</para>
+            /// <para>The expiration time of the backup data. The time is a UNIX timestamp measured in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1742189008000</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public List<DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups> NodeGroups { get; set; }
                 public class DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups : TeaModel {
                     /// <summary>
-                    /// <para>The compute group type. Valid values:</para>
+                    /// <para>The type of the compute group. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>FE</description></item>
                     /// <item><description>BE</description></item>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                     public string ComponentType { get; set; }
 
                     /// <summary>
-                    /// <para>The number of CUs. A CU (compute unit) is the basic billing unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. Only when SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.</para>
+                    /// <para>The number of CUs. A CU (compute unit) is the basic metering unit of the service. 1 CU equals 1 CPU core and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 CPU core and 8 GiB of memory.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>4</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                     public string DiskNumber { get; set; }
 
                     /// <summary>
-                    /// <para>The local SSD instance specification of the node group. This value is valid only when the instance is based on ECS and SpecType is set to local SSD or large-capacity storage.</para>
+                    /// <para>The instance specification of the local SSD for the node group. This value is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>null</para>
@@ -184,11 +184,11 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                     /// <summary>
                     /// <para>The specification type of the compute group. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>standard: standard edition</description></item>
-                    /// <item><description>localSSD: local SSD</description></item>
-                    /// <item><description>bigData: large-capacity storage</description></item>
-                    /// <item><description>ramEnhanced: memory-enhanced instance family</description></item>
-                    /// <item><description>networkEnhanced: network-enhanced</description></item>
+                    /// <item><description>standard: Standard Edition.</description></item>
+                    /// <item><description>localSSD: local SSD.</description></item>
+                    /// <item><description>bigData: large-capacity storage.</description></item>
+                    /// <item><description>ramEnhanced: memory-enhanced instance family.</description></item>
+                    /// <item><description>networkEnhanced: network-enhanced.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -249,8 +249,8 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 /// <summary>
                 /// <para>The running mode of the cluster. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>shared_nothing: integrated storage and computing</description></item>
-                /// <item><description>shared_data: disaggregated storage and computing</description></item>
+                /// <item><description>shared_nothing: integrated storage and computing.</description></item>
+                /// <item><description>shared_data: decoupled storage and computing.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -263,11 +263,11 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 /// <summary>
                 /// <para>The specification type of the compute group. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>standard: standard edition</description></item>
-                /// <item><description>localSSD: local SSD</description></item>
-                /// <item><description>bigData: large-capacity storage</description></item>
-                /// <item><description>ramEnhanced: memory-enhanced instance family</description></item>
-                /// <item><description>networkEnhanced: network-enhanced</description></item>
+                /// <item><description>standard: Standard Edition.</description></item>
+                /// <item><description>localSSD: local SSD.</description></item>
+                /// <item><description>bigData: large-capacity storage.</description></item>
+                /// <item><description>ramEnhanced: memory-enhanced instance family.</description></item>
+                /// <item><description>networkEnhanced: network-enhanced.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The cloud disk size. Unit: GiB.</para>
+            /// <para>The size of the cloud disk, in GiB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -349,7 +349,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
             public long? Size { get; set; }
 
             /// <summary>
-            /// <para>The backup task status.</para>
+            /// <para>The status of the backup task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RUNNING</para>
@@ -386,7 +386,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public string Detail { get; set; }
 
                 /// <summary>
-                /// <para>The task end time. The time is a UNIX timestamp in seconds.</para>
+                /// <para>The end time of the task. The time is a UNIX timestamp measured in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1747718190</para>
@@ -416,7 +416,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public string SnapshotName { get; set; }
 
                 /// <summary>
-                /// <para>The task start time. The time is a UNIX timestamp in seconds.</para>
+                /// <para>The start time of the task. The time is a UNIX timestamp measured in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1747708190</para>
@@ -426,7 +426,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
                 public long? StartTime { get; set; }
 
                 /// <summary>
-                /// <para>The backup task status.</para>
+                /// <para>The status of the backup task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>success</para>
@@ -500,7 +500,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of query results.</para>
+        /// <para>The total number of entries returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

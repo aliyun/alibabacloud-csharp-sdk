@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class RestartNodeGroupRequest : TeaModel {
         /// <summary>
-        /// <para>Whether to restart in fast mode. Default value: false.</para>
+        /// <para>Specifies whether to restart in fast restart mode. Default value: false. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Restart compute nodes in fast mode. Nodes restart in batches. Within each batch, nodes restart in parallel. Between batches, restarts run sequentially.</para>
-        /// </description></item>
-        /// <item><description><para>false: Restart compute nodes using rolling restart.</para>
-        /// </description></item>
+        /// <item><description>true: Restarts compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.</description></item>
+        /// <item><description>false: Restarts compute nodes in rolling restart mode.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public bool? FastMode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c-b25e21e24388****</para>
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the compute group.</para>
+        /// <para>The node group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ng-3d5ce6454354****</para>

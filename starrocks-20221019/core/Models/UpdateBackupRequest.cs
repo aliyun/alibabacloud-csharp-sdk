@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
 {
     public class UpdateBackupRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the region where the cluster is located.</para>
+        /// <para>The region ID of the cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the backup job.</para>
+        /// <para>The ID of the backup task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>bk-t1232839</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string BackupTaskId { get; set; }
 
         /// <summary>
-        /// <para>The description of the backup.</para>
+        /// <para>The backup description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>backupTask-desc1</para>

@@ -20,7 +20,17 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The page number for a paged query. Default value: 1.</para>
+        /// <para>Specifies whether to query the IDs of storage volumes bound to a specified KV compute group. This parameter takes effect only when a single KV compute group is specified in NodeGroupIds.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("IncludeStorageVolumeIds")]
+        [Validation(Required=false)]
+        public bool? IncludeStorageVolumeIds { get; set; }
+
+        /// <summary>
+        /// <para>The page number for paging. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +40,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for a paged query. Default value: 10.</para>
+        /// <para>The number of entries per page for paging. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -103,7 +113,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019.Models
         /// <item><description>UPGRADING: Upgrading.</description></item>
         /// <item><description>ENABLE_PUBLIC_NETWORK: Enabling public network access.</description></item>
         /// <item><description>DISABLE_PUBLIC_NETWORK: Disabling public network access.</description></item>
-        /// <item><description>SWITCH_AZ: Switching the zone.</description></item>
+        /// <item><description>SWITCH_AZ: Switching zones.</description></item>
         /// <item><description>DISABLE: Disabled.</description></item>
         /// <item><description>DELETING: Deleting.</description></item>
         /// <item><description>DELETED: Deleted.</description></item>
