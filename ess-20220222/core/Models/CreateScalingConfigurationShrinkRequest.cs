@@ -1347,7 +1347,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 
         /// <summary>
         /// <para>The password of the ECS instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:</para>
-        /// <para>\<c>()</c> ~!@#$%^&amp;*-_+=\|{}[]:;\&quot;&lt;&gt;,.?/`</para>
+        /// <para>`()<c> ~!@#$%^&amp;*-_+=\|{}[]:;\&quot;&lt;&gt;,.?/</c></para>
         /// <para>For Windows instances, the password cannot start with a forward slash (/).</para>
         /// <remarks>
         /// <para>If you specify the Password parameter, send requests over HTTPS to prevent password leaks.</para>

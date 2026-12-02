@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>Item type for diagnostics. Possible values:</para>
             /// <list type="bullet">
-            /// <item><description>AccountArrearage: Checks if the user\&quot;s account is in arrears.</description></item>
+            /// <item><description>AccountArrearage: Checks if the user&quot;s account is in arrears.</description></item>
             /// <item><description>AccountNotEnoughBalance: Checks the account balance.</description></item>
             /// <item><description>ElasticStrength: Checks the inventory health of instance types corresponding to the scaling group configuration.</description></item>
             /// <item><description>VSwitch: Checks if the switch is available, for example, whether it has been deleted.</description></item>

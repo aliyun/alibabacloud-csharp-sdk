@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <para>The details of the scaling activity. The result of a scaling activity is either successful or failed. If the scaling activity is rejected, no scaling activity details are returned.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>new ECS instances \&quot;i-bp16t2cgmiiymeqv****\&quot; are created.</para>
+        /// <para>new ECS instances &quot;i-bp16t2cgmiiymeqv****&quot; are created.</para>
         /// </summary>
         [NameInMap("Detail")]
         [Validation(Required=false)]

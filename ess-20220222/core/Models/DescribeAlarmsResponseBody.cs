@@ -479,7 +479,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <para>The PromQL query statement for Hybrid Cloud Monitoring.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>(avg(last_over_time(AliyunMnsnew_ActiveMessages{region=\&quot;cn-hangzhou\&quot;,userId=\&quot;123456****\&quot;,queue=\&quot;testQueue\&quot;}[900s])) by (userId))/(avg(last_over_time(AliyunEss_RunningInstanceCount{instanceId=\&quot;asg-bp1****\&quot;}[900s])) by (userId) != 0)</para>
+            /// <para>(avg(last_over_time(AliyunMnsnew_ActiveMessages{region=&quot;cn-hangzhou&quot;,userId=&quot;123456****&quot;,queue=&quot;testQueue&quot;}[900s])) by (userId))/(avg(last_over_time(AliyunEss_RunningInstanceCount{instanceId=&quot;asg-bp1****&quot;}[900s])) by (userId) != 0)</para>
             /// </summary>
             [NameInMap("PromQL")]
             [Validation(Required=false)]

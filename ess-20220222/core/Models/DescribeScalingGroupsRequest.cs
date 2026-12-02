@@ -67,9 +67,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the scaling groups to query belong.</para>
+        /// <para>The ID of the resource group to which the scaling groups belong.</para>
         /// <remarks>
-        /// <para>If no scaling group belongs to the specified resource group, an empty result is returned and no error is returned.</para>
+        /// <para>If no scaling group belongs to the specified resource group, an empty result is returned and no error is reported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -88,8 +88,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the scaling groups to query.</para>
-        /// <para>Invalid scaling group IDs are ignored in the response and no error is returned.</para>
+        /// <para>The IDs of the scaling groups to be queried.</para>
+        /// <para>Invalid scaling group IDs are ignored and no error is returned.</para>
         /// </summary>
         [NameInMap("ScalingGroupIds")]
         [Validation(Required=false)]
@@ -106,15 +106,15 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string ScalingGroupName { get; set; }
 
         /// <summary>
-        /// <para>The names of the scaling groups to query.</para>
-        /// <para>Invalid scaling group names are ignored in the response and no error is returned.</para>
+        /// <para>The names of the scaling groups to be queried.</para>
+        /// <para>Invalid scaling group names are ignored and no error is returned.</para>
         /// </summary>
         [NameInMap("ScalingGroupNames")]
         [Validation(Required=false)]
         public List<string> ScalingGroupNames { get; set; }
 
         /// <summary>
-        /// <para>The tags of the scaling group.</para>
+        /// <para>The tags of the scaling groups.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]

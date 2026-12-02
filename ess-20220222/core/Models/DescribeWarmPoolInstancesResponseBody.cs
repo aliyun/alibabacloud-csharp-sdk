@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 {
     public class DescribeWarmPoolInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token for the next query. An empty NextToken value indicates that no more results are available.</para>
+        /// <para>The token for the next query. An empty NextToken indicates that no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAcSz4VTb1Nq****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public List<DescribeWarmPoolInstancesResponseBodyWarmPoolInstances> WarmPoolInstances { get; set; }
         public class DescribeWarmPoolInstancesResponseBodyWarmPoolInstances : TeaModel {
             /// <summary>
-            /// <para>The time when the ECS instance was added to the warm pool, accurate to the second. The time is in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
+            /// <para>The time when the ECS instance was added to the warm pool, accurate to seconds. The time is in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-05-18T03:11:39Z</para>
@@ -89,17 +89,17 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>The lifecycle state of the ECS instance in the warm pool. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Pending: The ECS instance is being added to the warm pool.</para>
+            /// <item><description><para>Pending: Joining. The ECS instance is being added to the warm pool.</para>
             /// </description></item>
-            /// <item><description><para>Pending:Wait: The addition of the ECS instance is suspended. If a lifecycle hook that applies to scale-out activities for the warm pool is created in the scaling group, the ECS instance is suspended when it is added to the warm pool and waits for the lifecycle hook to time out.</para>
+            /// <item><description><para>Pending:Wait: Joining suspended. If a lifecycle hook applicable to warm pool scale-out activities is created in the scaling group, the ECS instance is suspended when added to the warm pool and waits for the hook timeout period to end.</para>
             /// </description></item>
-            /// <item><description><para>Removing: The ECS instance is being removed from the warm pool.</para>
+            /// <item><description><para>Removing: Removing. The ECS instance is being removed from the warm pool during a scale-in.</para>
             /// </description></item>
-            /// <item><description><para>Removing:Wait: The removal of the ECS instance is suspended. If a lifecycle hook that applies to scale-in activities for the warm pool is created in the scaling group, the ECS instance is suspended when it is removed from the warm pool and waits for the lifecycle hook to time out.</para>
+            /// <item><description><para>Removing:Wait: Removing suspended. If a lifecycle hook applicable to warm pool scale-in activities is created in the scaling group, the ECS instance is suspended when removed from the warm pool and waits for the hook timeout period to end.</para>
             /// </description></item>
-            /// <item><description><para>Running: The ECS instance is successfully added to the warm pool and is in the running state.</para>
+            /// <item><description><para>Running: Running. The ECS instance is successfully added to the warm pool and is in the running state.</para>
             /// </description></item>
-            /// <item><description><para>Stopped: The ECS instance is successfully added to the warm pool and is in the economical mode.</para>
+            /// <item><description><para>Stopped: Economical mode. The ECS instance is successfully added to the warm pool and is in the stopped state.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string ScalingGroupId { get; set; }
 
             /// <summary>
-            /// <para>The instance identity in the scaling group, which corresponds one-to-one with the ID of the ECS instance.</para>
+            /// <para>The instance identity in the scaling group, which has a one-to-one correspondence with the ECS instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>asi-j6cj1gcte640ekhb****</para>

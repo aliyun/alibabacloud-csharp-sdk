@@ -1,3 +1,9 @@
+2026-12-02 Version: 1.14.1
+- Update API CreateScalingGroup: add request parameters InstanceStartFailurePolicy.
+- Update API DescribeScalingGroups: add response parameters Body.ScalingGroups.$.InstanceStartFailurePolicy.
+- Update API ModifyScalingGroup: add request parameters InstanceStartFailurePolicy.
+
+
 2026-11-24 Version: 1.14.0
 - Support API CancelScalingGroupZoneShift.
 - Support API DeleteWarmPool.

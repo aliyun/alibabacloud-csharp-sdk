@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <para>The metadata of the scaling activity.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;goatscaler.io/managed\&quot;:\&quot;true\&quot;}</para>
+            /// <para>{&quot;goatscaler.io/managed&quot;:&quot;true&quot;}</para>
             /// </summary>
             [NameInMap("ActivityMetadata")]
             [Validation(Required=false)]
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <para>The cause that triggered the scaling activity.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>A user requests to execute scaling rule \&quot;asr-bp12tcnol686y1ik****\&quot;, changing the Total Capacity from \&quot;1\&quot; to \&quot;2\&quot;.</para>
+            /// <para>A user requests to execute scaling rule &quot;asr-bp12tcnol686y1ik****&quot;, changing the Total Capacity from &quot;1&quot; to &quot;2&quot;.</para>
             /// </summary>
             [NameInMap("Cause")]
             [Validation(Required=false)]
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <para>The description of the scaling activity.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Add \&quot;1\&quot; ECS instance</para>
+            /// <para>Add &quot;1&quot; ECS instance</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -349,7 +349,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <para>The status message of the scaling activity.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>\&quot;1\&quot; ECS instances are added</para>
+            /// <para>&quot;1&quot; ECS instances are added</para>
             /// </summary>
             [NameInMap("StatusMessage")]
             [Validation(Required=false)]

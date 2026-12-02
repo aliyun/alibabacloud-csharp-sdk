@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public PutWarmPoolRequestCapacityOptions CapacityOptions { get; set; }
         public class PutWarmPoolRequestCapacityOptions : TeaModel {
             /// <summary>
-            /// <para>The expected number of instances to be warmed. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value. Instances that exceed the current number of instances in the scaling group are scaled out into the warm pool in advance. When traffic peaks occur, instances can be quickly added from the warm pool, avoiding the wait time caused by creating instances on demand.</para>
+            /// <para>The expected number of instances covered by the warm pool. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value. The portion that exceeds the current number of instances in the scaling group is scaled out into the warm pool in advance. This allows quick scale-out from the warm pool when traffic peaks arrive, avoiding the wait time caused by creating instances on the fly.</para>
             /// <para>Default value: the maximum number of instances in the scaling group, which is specified by <c>MaxSize</c>.</para>
             /// <remarks>
             /// <para>The value of <c>DesiredGroupPreparedCapacity</c> must be less than or equal to the maximum number of instances in the scaling group, which is specified by <c>MaxSize</c>.</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public int? DesiredGroupPreparedCapacity { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of instances in the warm pool. The system always keeps at least this number of warmed instances in the warm pool to ensure that instances can be quickly added from the warm pool during scale-out.</para>
+            /// <para>The minimum number of instances in the warm pool. The system always keeps at least this number of prepared instances in the warm pool to ensure that instances can be quickly added from the warm pool during scale-out.</para>
             /// <para>Default value: 0.</para>
             /// <remarks>
             /// <para>The value of <c>MinCapacity</c> must be less than or equal to the value of <c>DesiredGroupPreparedCapacity</c>.</para>
@@ -50,8 +50,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests.</para>
-        /// <para>The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25965.html">How to ensure idempotence</a>.</para>
+        /// <para>Ensures the idempotence of the request. You can generate the parameter value on your client to ensure that the value is unique across different requests.</para>
+        /// <para>The value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25965.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-42665544****</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <para>The state of instances in the warm pool. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Running: The instances are in the running state. This state allows faster scale-out, but you are charged for the full cost of the instances.</description></item>
-        /// <item><description>Stopped: The instances are in the economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail during scale-out due to insufficient inventory.</description></item>
+        /// <item><description>Stopped: The instances are in the stopped state (economical mode). You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots. However, instance startup may fail during scale-out due to insufficient inventory.</description></item>
         /// </list>
         /// <para>Default value: Stopped.</para>
         /// 

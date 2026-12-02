@@ -1023,7 +1023,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <para>The hostname.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;hehe.com\&quot;, \&quot;haha.com\&quot;]</para>
+            /// <para>[&quot;hehe.com&quot;, &quot;haha.com&quot;]</para>
             /// </summary>
             [NameInMap("HostName")]
             [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 {
     public class CreateScalingGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The collection of information about the ALB server groups.</para>
+        /// <para>The collection of ALB server group information.</para>
         /// </summary>
         [NameInMap("AlbServerGroups")]
         [Validation(Required=false)]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public class CreateScalingGroupRequestAlbServerGroups : TeaModel {
             /// <summary>
             /// <para>The ID of the ALB server group.</para>
-            /// <para>A scaling group supports a limited number of associated ALB server groups. To view or manually apply for a quota increase, go to the <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a>.</para>
+            /// <para>The number of ALB server groups that can be associated with a scaling group is limited. To view or manually apply for a quota increase, go to the <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sgp-ddwb0y0g6y9bjm****</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public int? Port { get; set; }
 
             /// <summary>
-            /// <para>The weight of the instance as a backend server after Auto Scaling adds the instance to the ALB server group. A higher weight specifies that more requests are distributed to the instance. If the weight is 0, the instance does not receive requests. Valid values: 0 to 100.</para>
+            /// <para>The weight of the instance as a backend server after Auto Scaling adds the instance to the ALB server group. A higher weight indicates that more requests are distributed to the instance. If the weight is 0, the instance does not receive requests. Valid values: 0 to 100.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -50,10 +50,12 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         }
 
         /// <summary>
-        /// <para>The capacity allocation policy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution policy applies to both pay-as-you-go and spot capacities. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:</para>
+        /// <para>The capacity allocation policy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution policy applies to both pay-as-you-go and spot capacities. This parameter takes effect only when the <c>MultiAZPolicy</c> parameter is set to <c>COMPOSABLE</c>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>priority: Creates instances based on the order of the configured instance types.</description></item>
-        /// <item><description>lowestPrice: Creates instances based on the unit price per vCPU of the instance types in ascending order.</description></item>
+        /// <item><description><para>priority: creates instances based on the order of the configured instance types.</para>
+        /// </description></item>
+        /// <item><description><para>lowestPrice: creates instances based on the unit price per vCPU of the instance types in ascending order.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: priority.</para>
         /// 
@@ -67,8 +69,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic balancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for the zone-balanced scaling group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>false: Does not enable automatic balancing for the scaling group.</description></item>
-        /// <item><description>true: Enables automatic balancing for the scaling group. The scaling group automatically detects the capacity across zones. When the capacity is unbalanced across zones, the scaling group proactively scales out or in to rebalance the capacity across zones.</description></item>
+        /// <item><description>false: disables automatic balancing for the scaling group.</description></item>
+        /// <item><description>true: enables automatic balancing for the scaling group. The scaling group automatically detects the capacity across zones. If the capacity is unbalanced, the scaling group proactively scales out or in to rebalance the capacity across zones.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -80,13 +82,15 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public bool? AutoRebalance { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:</para>
+        /// <para>Specifies whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the <c>MultiAZPolicy</c> parameter is set to <c>COMPOSABLE</c>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The capacity of the scaling group is evenly distributed across multiple zones.</description></item>
-        /// <item><description>false: The capacity of the scaling group is not evenly distributed across multiple zones.</description></item>
+        /// <item><description><para>true: The capacity of the scaling group is evenly distributed across multiple zones.</para>
+        /// </description></item>
+        /// <item><description><para>false: The capacity of the scaling group is not evenly distributed across multiple zones.</para>
+        /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>If the MultiAZPolicy parameter is set to COMPOSABLE and the AzBalance parameter is set to true, the effect is the same as when the MultiAZPolicy parameter is set to BALANCE.</para>
+        /// <para>If the <c>MultiAZPolicy</c> parameter is set to <c>COMPOSABLE</c> and the <c>AzBalance</c> parameter is set to <c>true</c>, the effect is the same as setting the <c>MultiAZPolicy</c> parameter to <c>BALANCE</c>.</para>
         /// </remarks>
         /// <para>Default value: false.</para>
         /// 
@@ -98,11 +102,11 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public bool? AzBalance { get; set; }
 
         /// <summary>
-        /// <para>The zone balancing mode. This parameter takes effect only when the zone balancing mode is enabled. Valid values:</para>
+        /// <para>The zone balance mode. This parameter takes effect only when the zone balance mode is enabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>BalancedBestEffort: When resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.</para>
+        /// <item><description><para>BalancedBestEffort: If resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.</para>
         /// </description></item>
-        /// <item><description><para>BalancedOnly: When resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.</para>
+        /// <item><description><para>BalancedOnly: If resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across zones.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: BalancedBestEffort.</para>
@@ -122,10 +126,10 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public CreateScalingGroupRequestCapacityOptions CapacityOptions { get; set; }
         public class CreateScalingGroupRequestCapacityOptions : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to allow the system to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:</para>
+            /// <para>Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the <c>MultiAZPolicy</c> parameter is set to <c>COST_OPTIMIZED</c> and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Allowed.</description></item>
-            /// <item><description>false: Not allowed.</description></item>
+            /// <item><description>true: allowed.</description></item>
+            /// <item><description>false: not allowed.</description></item>
             /// </list>
             /// <para>Default value: true.</para>
             /// 
@@ -138,7 +142,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 
             /// <summary>
             /// <para>The minimum number of pay-as-you-go instances required in the scaling group. When the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.</para>
-            /// <para>When the MultiAZPolicy parameter is set to COMPOSABLE, the default value is 0.</para>
+            /// <para>Default value: 0 when the <c>MultiAZPolicy</c> parameter is set to <c>COMPOSABLE</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -148,8 +152,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public int? OnDemandBaseCapacity { get; set; }
 
             /// <summary>
-            /// <para>The percentage of pay-as-you-go instances in the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.</para>
-            /// <para>When the MultiAZPolicy parameter is set to COMPOSABLE, the default value is 100.</para>
+            /// <para>The percentage of pay-as-you-go instances among the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by <c>OnDemandBaseCapacity</c>. Valid values: 0 to 100.</para>
+            /// <para>Default value: 100 when the <c>MultiAZPolicy</c> parameter is set to <c>COMPOSABLE</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -161,10 +165,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>The price comparison mode for the cost optimization policy of the scaling group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>PricePerUnit: Compares prices based on the price per unit of capacity.</para>
-            /// <para>The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies a capacity of 1.</para>
+            /// <item><description><para>PricePerUnit: compares prices based on the price per unit of capacity. The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies one unit of capacity.</para>
             /// </description></item>
-            /// <item><description><para>PricePerVCpu: Compares prices based on the price per vCPU.</para>
+            /// <item><description><para>PricePerVCpu: compares prices based on the price per vCPU.</para>
             /// </description></item>
             /// </list>
             /// <para>Default value: PricePerUnit.</para>
@@ -177,10 +180,10 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string PriceComparisonMode { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to attempt to use spot instances to replace pay-as-you-go capacity when CompensateWithOnDemand is enabled and the proportion of pay-as-you-go instances exceeds the OnDemandPercentageAboveBaseCapacity value. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this parameter attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term existence of pay-as-you-go instances. Valid values:</para>
+            /// <para>Specifies whether to use spot instances to replace pay-as-you-go capacity when <c>CompensateWithOnDemand</c> is enabled and the proportion of pay-as-you-go instances exceeds the <c>OnDemandPercentageAboveBaseCapacity</c> value. In common scenarios where <c>CompensateWithOnDemand</c> downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to replace the excess pay-as-you-go capacity with spot instances to avoid long-term retention of pay-as-you-go instances. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Allowed.</description></item>
-            /// <item><description>false: Not allowed.</description></item>
+            /// <item><description>true: allowed.</description></item>
+            /// <item><description>false: not allowed.</description></item>
             /// </list>
             /// <para>Default value: false.</para>
             /// 
@@ -195,7 +198,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25965.html">Ensure idempotence</a>.</para>
+        /// <para>You can generate the value from your client. Make sure that the value is unique across different requests. The value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25965.html">Ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-42665544****</para>
@@ -205,10 +208,10 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:</para>
+        /// <para>Specifies whether to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price, inventory, or other reasons. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: allows the creation.</description></item>
-        /// <item><description>false: does not allow the creation.</description></item>
+        /// <item><description>true: yes.</description></item>
+        /// <item><description>false: no.</description></item>
         /// </list>
         /// <para>Default value: true.</para>
         /// 
@@ -220,7 +223,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public bool? CompensateWithOnDemand { get; set; }
 
         /// <summary>
-        /// <para>The ECI instance ID, which is the container group ID.</para>
+        /// <para>The instance ID of the ECI, which is the container group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eci-uf6fonnghi50u374****</para>
@@ -230,7 +233,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string ContainerGroupId { get; set; }
 
         /// <summary>
-        /// <para>The ARN of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy configured in RemovalPolicies is CustomPolicy.</para>
+        /// <para>The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy configured in RemovalPolicies is CustomPolicy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:fc:cn-zhangjiakou:16145688****:services/ess_custom_terminate_policy.LATEST/functions/ess_custom_terminate_policy_name</para>
@@ -241,9 +244,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 
         /// <summary>
         /// <para>The IDs of the ApsaraDB RDS instances. The value can be a JSON array that contains multiple ApsaraDB RDS instance IDs. Separate multiple IDs with commas (,). </para>
-        /// <para>&lt;props=&quot;china&quot;&gt;The maximum number of ApsaraDB RDS instances that can be associated with a scaling group depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to check the quota for the <b>maximum number of ApsaraDB RDS instances that can be associated with a scaling group</b>.</para>
-        /// <para>&lt;props=&quot;intl&quot;&gt;The maximum number of ApsaraDB RDS instances that can be associated with a scaling group depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to check the quota for the <b>maximum number of ApsaraDB RDS instances that can be associated with a scaling group</b>.</para>
-        /// <para>&lt;props=&quot;partner&quot;&gt;The maximum number of ApsaraDB RDS instances that can be associated with a scaling group depends on your Auto Scaling usage. Go to Quota Center to check the quota for the <b>maximum number of ApsaraDB RDS instances that can be associated with a scaling group</b>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;The maximum number of ApsaraDB RDS instances that can be associated with a single scaling group depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to view the quota for the <b>maximum number of ApsaraDB RDS instances that can be associated with a single scaling group</b>.</para>
+        /// <para>&lt;props=&quot;intl&quot;&gt;The maximum number of ApsaraDB RDS instances that can be associated with a single scaling group depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to view the quota for the <b>maximum number of ApsaraDB RDS instances that can be associated with a single scaling group</b>.</para>
+        /// <para>&lt;props=&quot;partner&quot;&gt;The maximum number of ApsaraDB RDS instances that can be associated with a single scaling group depends on your Auto Scaling usage. Go to Quota Center to view the quota for the <b>maximum number of ApsaraDB RDS instances that can be associated with a single scaling group</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;rm-bp142f86de0t7****&quot;, &quot;rm-bp18l1z42ar4o****&quot;, &quot;rm-bp1lqr97h4aqk****&quot;]</para>
@@ -262,8 +265,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>The association mode between the scaling group and the database. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>SecurityIp: Modifies the IP whitelist mode by automatically adding scaled-out instances to the IP whitelist of the database. Only ApsaraDB RDS databases are supported.</description></item>
-            /// <item><description>SecurityGroup: Uses the security group mode by adding the security group of the scaling configuration to the security group whitelist of the database to allow instances in the security group to access the database.</description></item>
+            /// <item><description>SecurityIp: the IP whitelist mode. Automatically adds scaled-out instances to the IP whitelist of the database. Only ApsaraDB RDS databases support this mode.</description></item>
+            /// <item><description>SecurityGroup: the security group mode. Adds the security group of the scaling configuration to the security group whitelist of the database to allow instances in the security group to access the database.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -286,9 +289,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>The type of the database. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>RDS</description></item>
-            /// <item><description>Redis</description></item>
-            /// <item><description>MongoDB</description></item>
+            /// <item><description>RDS.</description></item>
+            /// <item><description>Redis.</description></item>
+            /// <item><description>MongoDB.</description></item>
             /// </list>
             /// <para>Default value: RDS.</para>
             /// 
@@ -302,8 +305,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         }
 
         /// <summary>
-        /// <para>The cooldown time after a scaling activity (adding or removing instances) is completed. Valid values: 0 to 86400. Unit: seconds.</para>
-        /// <para>During the cooldown time, the scaling group does not execute other scaling activities. This parameter takes effect only for scaling activities triggered by CloudMonitor event-triggered tasks.  </para>
+        /// <para>The cooldown time after a scaling activity, such as adding or removing instances, is completed. Valid values: 0 to 86400. Unit: seconds.</para>
+        /// <para>During the cooldown time, the scaling group does not execute other scaling activities. This parameter applies only to scaling activities triggered by CloudMonitor event-triggered tasks.  </para>
         /// <para>Default value: 300.</para>
         /// 
         /// <b>Example:</b>
@@ -314,7 +317,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public int? DefaultCooldown { get; set; }
 
         /// <summary>
-        /// <para>The expected number of instances in the scaling group. The scaling group automatically maintains the number of instances at the expected number. The value cannot be greater than MaxSize or less than MinSize.</para>
+        /// <para>The expected number of instances in the scaling group. The scaling group automatically maintains the number of instances at the expected number. The value cannot be greater than the value of MaxSize or less than the value of MinSize.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -356,15 +359,15 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string GroupType { get; set; }
 
         /// <summary>
-        /// <para>The health check type of the scaling group. Valid values:</para>
+        /// <para>The health check mode of the scaling group. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>NONE: disables health checks.</description></item>
         /// <item><description>ECS: performs health checks on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.</description></item>
-        /// <item><description>LOAD_BALANCER: determines the health status of instances based on the health check results of the load balancer. CLB is not supported.</description></item>
+        /// <item><description>LOAD_BALANCER: determines the health status of instances based on the health check results of the load balancer. CLB load balancers are not supported.</description></item>
         /// </list>
         /// <para>Default value: ECS.</para>
         /// <remarks>
-        /// <para>If you want to enable both instance health checks and load balancer health checks, use the <c>HealthCheckTypes</c> parameter.</para>
+        /// <para>If you need to enable both instance health checks and load balancer health checks, use the HealthCheckTypes parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -377,7 +380,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <summary>
         /// <para>The health check modes of the scaling group.</para>
         /// <remarks>
-        /// <para>You can set multiple values for this parameter to enable multiple health check options. If the HealthCheckType parameter is specified, this parameter is ignored.</para>
+        /// <para>You can specify multiple values for this parameter to enable multiple health check options. If the <c>HealthCheckType</c> parameter is specified, this parameter is ignored.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("HealthCheckTypes")]
@@ -385,7 +388,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public List<string> HealthCheckTypes { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance. When you create a scaling group, Auto Scaling obtains the required configuration information from the specified instance and automatically creates a scaling configuration.</para>
+        /// <para>The instance ID. When you create a scaling group, Auto Scaling obtains the required configuration information from the specified instance and performs automatic creation of a scaling configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-28wt4****</para>
@@ -395,7 +398,22 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the launch template. This parameter is used to specify the launch template from which the scaling group obtains launch configurations.</para>
+        /// <para>The handling method for an instance that fails to be started during a scale-out activity of the scaling group. Valid values:</para>
+        /// <ol>
+        /// <item><description>release (default): releases the instance that fails to be started.</description></item>
+        /// <item><description>retain: retains the instance that fails to be started in the scaling group in the stopped state. The system will continue to attempt to start the instance during the next scale-out activity. Note: Stopped instances are counted towards the MaxSize of the scaling group. If the capacity of stopped instances reaches MaxSize, the scale-out activity will not create new instances and will only start instances from the stopped state, which may cause continuous scale-out failures.</description></item>
+        /// </ol>
+        /// <para>This parameter takes effect when ScalingPolicy is set to recycle or forcerecycle.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>release</para>
+        /// </summary>
+        [NameInMap("InstanceStartFailurePolicy")]
+        [Validation(Required=false)]
+        public string InstanceStartFailurePolicy { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the instance launch template. This parameter is used to specify the launch template from which the scaling group obtains launch configuration information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lt-m5e3ofjr1zn1aw7****</para>
@@ -405,17 +423,17 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string LaunchTemplateId { get; set; }
 
         /// <summary>
-        /// <para>The extended instance type information of the launch template.</para>
+        /// <para>The instance type information that extends the launch template.</para>
         /// </summary>
         [NameInMap("LaunchTemplateOverrides")]
         [Validation(Required=false)]
         public List<CreateScalingGroupRequestLaunchTemplateOverrides> LaunchTemplateOverrides { get; set; }
         public class CreateScalingGroupRequestLaunchTemplateOverrides : TeaModel {
             /// <summary>
-            /// <para>If you want the scaling group to scale based on the capacity of the instance type, specify both this parameter and LaunchTemplateOverrides.WeightedCapacity.</para>
-            /// <para>This parameter is used to specify the instance type and overrides the instance type in the launch template.</para>
+            /// <para>If you need the scaling group to scale based on the capacity of the instance type, specify both this parameter and LaunchTemplateOverrides.WeightedCapacity.</para>
+            /// <para>This parameter is used to specify the instance type, which overrides the instance type in the launch template.</para>
             /// <remarks>
-            /// <para>This parameter takes effect only when the LaunchTemplateId parameter is specified.</para>
+            /// <para>This parameter takes effect only when the LaunchTemplateId parameter specifies a launch template.</para>
             /// </remarks>
             /// <para>Valid values of InstanceType: available ECS instance types.</para>
             /// 
@@ -427,9 +445,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>This parameter is used to specify the maximum price for the overridden instance type (namely, <c>LaunchTemplateOverride.InstanceType</c>) in the launch template.</para>
+            /// <para>This parameter is used to specify the maximum bid price for the instance type that overrides the launch template, which is LaunchTemplateOverride.InstanceType.</para>
             /// <remarks>
-            /// <para>This parameter takes effect only when the <c>LaunchTemplateId</c> parameter is specified.</para>
+            /// <para>This parameter takes effect only when the LaunchTemplateId parameter specifies a launch template.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -440,7 +458,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public float? SpotPriceLimit { get; set; }
 
             /// <summary>
-            /// <para>If you want the scaling group to scale based on the capacity of the instance type, specify this parameter after you specify LaunchTemplateOverrides.InstanceType.</para>
+            /// <para>If you need the scaling group to scale based on the capacity of the instance type, specify this parameter after you specify LaunchTemplateOverrides.InstanceType.</para>
             /// <para>This parameter is used to specify the weight of the instance type, which indicates the capacity represented by a single instance of the instance type in the scaling group. A larger weight indicates that fewer instances of this instance type are required to meet the expected capacity.</para>
             /// <para>Because performance metrics such as the number of vCPUs and memory size vary among instance types, you can configure different weights for different instance types based on your needs.</para>
             /// <para>Example:</para>
@@ -452,9 +470,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <item><description><para>Capacity of the ecs.c5.xlarge instance type: 4.</para>
             /// </description></item>
             /// </list>
-            /// <para>To meet the expected capacity, the scaling group scales out two ecs.c5.xlarge instances for you.</para>
+            /// <para>To meet the expected capacity, the scaling group scales out by adding two ecs.c5.xlarge instances.</para>
             /// <remarks>
-            /// <para>During scale-out, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance type.</para>
+            /// <para>During a scale-out activity, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance type.</para>
             /// </remarks>
             /// <para>Valid values of WeightedCapacity: 1 to 500.</para>
             /// 
@@ -468,13 +486,13 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         }
 
         /// <summary>
-        /// <para>The version of the launch template. Valid values:</para>
+        /// <para>The version of the instance launch template. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>A specific version number.</para>
+        /// <item><description><para>A specific template version number.</para>
         /// </description></item>
-        /// <item><description><para>Default: always uses the default version of the launch template.</para>
+        /// <item><description><para>Default: always uses the default version of the template.</para>
         /// </description></item>
-        /// <item><description><para>Latest: always uses the latest version of the launch template.</para>
+        /// <item><description><para>Latest: always uses the latest version of the template.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -493,14 +511,14 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public List<CreateScalingGroupRequestLifecycleHooks> LifecycleHooks { get; set; }
         public class CreateScalingGroupRequestLifecycleHooks : TeaModel {
             /// <summary>
-            /// <para>The action to be performed after the wait state ends. Valid values:</para>
+            /// <para>The next action to perform after the wait state ends. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>CONTINUE: continues the response to the scale-out activity or continues the response to the scale-down activity.</para>
+            /// <item><description><para>CONTINUE: continues the response to the scale-out activity or the scale-down activity.</para>
             /// </description></item>
-            /// <item><description><para>ABANDON: directly releases the instances created by the scale-out activity or directly removes the instances in the scale-down activity from the scaling group.</para>
+            /// <item><description><para>ABANDON: directly releases the instances created by the scale-out activity or directly removes the instances from the scaling group during the scale-down activity.</para>
             /// </description></item>
             /// </list>
-            /// <para>When a scale-down activity (SCALE_IN) occurs in the scaling group and triggers multiple lifecycle hooks, if the wait state triggered by a lifecycle hook whose DefaultResult is ABANDON ends, the other corresponding wait states end in advance. In other cases, the next action is subject to the next action of the last wait state that ends.</para>
+            /// <para>When a scale-down activity (SCALE_IN) occurs in the scaling group and multiple lifecycle hooks are triggered, if the wait state triggered by a lifecycle hook whose DefaultResult is set to ABANDON ends, the other corresponding wait states end in advance. In other cases, the next action is subject to the next action of the last wait state that ends.</para>
             /// <para>Default value: CONTINUE.</para>
             /// 
             /// <b>Example:</b>
@@ -511,8 +529,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string DefaultResult { get; set; }
 
             /// <summary>
-            /// <para>The wait time set by the lifecycle hook for the scaling group activity. After the wait state times out, the next action is performed. Valid values: 30 to 21600. Unit: seconds.</para>
-            /// <para>After you create a lifecycle hook, you can call RecordLifecycleActionHeartbeat to extend the wait time of the instance, or call CompleteLifecycleAction to end the wait state of the scaling activity in advance.</para>
+            /// <para>The wait time configured by the lifecycle hook for the scaling group activity. After the wait state times out, the next action is performed. Valid values: 30 to 21600. Unit: seconds.</para>
+            /// <para>After you create a lifecycle hook, you can call the RecordLifecycleActionHeartbeat operation to extend the wait time of the instance, or call the CompleteLifecycleAction operation to end the wait state of the scaling activity in advance.</para>
             /// <para>Default value: 600.</para>
             /// 
             /// <b>Example:</b>
@@ -541,7 +559,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// </description></item>
             /// </list>
             /// <remarks>
-            /// <para>If you specify a lifecycle hook for the scaling group, this parameter is required, and other related parameters are optional.</para>
+            /// <para>If you specify a lifecycle hook for the scaling group, this parameter is required. Other related parameters are optional.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -561,9 +579,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// </list>
             /// <para>Examples:</para>
             /// <list type="bullet">
-            /// <item><description><para>Simple Message Queue (formerly MNS) queue: acs:ess:{region}:{account-id}:queue/{queuename}.</para>
+            /// <item><description><para>MNS queue: acs:ess:{region}:{account-id}:queue/{queuename}.</para>
             /// </description></item>
-            /// <item><description><para>Simple Message Queue (formerly MNS) topic: acs:ess:{region}:{account-id}:topic/{topicname}.</para>
+            /// <item><description><para>MNS topic: acs:ess:{region}:{account-id}:topic/{topicname}.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -575,7 +593,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string NotificationArn { get; set; }
 
             /// <summary>
-            /// <para>The fixed string information for the wait state of the scaling activity. The value cannot exceed 4,096 characters in length. Each time Auto Scaling pushes a message to the notification recipient, it also sends the predefined value of the NotificationMetadata parameter to help you manage and mark different types of notification information. The NotificationMetadata parameter takes effect only when you also specify the NotificationArn parameter.</para>
+            /// <para>The fixed string information for the wait state of the scaling activity. The value can be up to 4,096 characters in length. Each time Auto Scaling pushes a message to the notification recipient, it also sends the predefined value of the NotificationMetadata parameter to help you manage and tag different types of notification messages. The NotificationMetadata parameter takes effect only when you also specify the NotificationArn parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test</para>
@@ -594,7 +612,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public List<CreateScalingGroupRequestLoadBalancerConfigs> LoadBalancerConfigs { get; set; }
         public class CreateScalingGroupRequestLoadBalancerConfigs : TeaModel {
             /// <summary>
-            /// <para>The ID of the CLB instance.</para>
+            /// <para>The instance ID of the load balancing CLB (formerly SLB).</para>
             /// 
             /// <b>Example:</b>
             /// <para>lb-2zen1olhfg9yw3f4q****</para>
@@ -604,7 +622,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string LoadBalancerId { get; set; }
 
             /// <summary>
-            /// <para>The weight of the instance as a backend server after Auto Scaling adds the instance to the CLB server group. A higher weight specifies that more requests are distributed to the instance. If the weight is 0, the instance does not receive requests. Valid values: 0 to 100.</para>
+            /// <para>The weight of the instance as a backend server after Auto Scaling adds the instance to the CLB server group. A higher weight indicates that more requests are distributed to the instance. If the weight is 0, the instance does not receive requests. Valid values: 0 to 100.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -616,10 +634,10 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         }
 
         /// <summary>
-        /// <para>The IDs of the Classic Load Balancer (CLB) instances. The value can be a JSON array that contains multiple CLB instance IDs. Separate multiple IDs with commas (,).</para>
-        /// <para>&lt;props=&quot;china&quot;&gt;The maximum number of CLB instances that can be associated with a scaling group depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to check the quota for the <b>maximum number of load balancing instances that can be associated with a scaling group</b>.</para>
-        /// <para>&lt;props=&quot;intl&quot;&gt;The maximum number of CLB instances that can be associated with a scaling group depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to check the quota for the <b>maximum number of load balancing instances that can be associated with a scaling group</b>.</para>
-        /// <para>&lt;props=&quot;partner&quot;&gt;The maximum number of CLB instances that can be associated with a scaling group depends on your Auto Scaling usage. Go to Quota Center to check the quota for the <b>maximum number of load balancing instances that can be associated with a scaling group</b>.</para>
+        /// <para>The IDs of the Classic Load Balancing (CLB) instances. The value can be a JSON array that contains multiple CLB instance IDs. Separate multiple IDs with commas (,).</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;The maximum number of CLB instances that can be associated with a single scaling group depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to view the quota for the <b>maximum number of load balancing instances that can be associated with a single scaling group</b>.</para>
+        /// <para>&lt;props=&quot;intl&quot;&gt;The maximum number of CLB instances that can be associated with a single scaling group depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to view the quota for the <b>maximum number of load balancing instances that can be associated with a single scaling group</b>.</para>
+        /// <para>&lt;props=&quot;partner&quot;&gt;The maximum number of CLB instances that can be associated with a single scaling group depends on your Auto Scaling usage. Go to Quota Center to view the quota for the <b>maximum number of load balancing instances that can be associated with a single scaling group</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;lb-bp1u7etiogg38yvwz****&quot;, &quot;lb-bp168cqrux9ai9l7f****&quot;, &quot;lb-bp1jv3m9zvj22ufxp****&quot;]</para>
@@ -630,7 +648,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 
         /// <summary>
         /// <para>The maximum lifetime of an instance in the scaling group. Unit: seconds.</para>
-        /// <para>Valid values: [86400, Integer.maxValue].</para>
+        /// <para>Valid values: 86400 to the maximum value of an integer.</para>
         /// <para>Default value: null.</para>
         /// 
         /// <b>Example:</b>
@@ -642,10 +660,10 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 
         /// <summary>
         /// <para>The maximum number of instances in the scaling group. If the number of instances in the scaling group is greater than the value of MaxSize, Auto Scaling automatically removes instances. </para>
-        /// <para>&lt;props=&quot;china&quot;&gt;The value range of MaxSize depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to check the quota for the <b>maximum number of instances in a scaling group</b>.</para>
-        /// <para>&lt;props=&quot;intl&quot;&gt;The value range of MaxSize depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to check the quota for the <b>maximum number of instances in a scaling group</b>.</para>
-        /// <para>&lt;props=&quot;partner&quot;&gt;The value range of MaxSize depends on your Auto Scaling usage. Go to Quota Center to check the quota for the <b>maximum number of instances in a scaling group</b>.</para>
-        /// <para>If the quota for the <b>maximum number of instances in a scaling group</b> is 2000, the value range of MaxSize is 0 to 2000.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;The value range of MaxSize depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to view the quota for the <b>maximum number of instances that can be configured in a single scaling group</b>.</para>
+        /// <para>&lt;props=&quot;intl&quot;&gt;The value range of MaxSize depends on your Auto Scaling usage. Go to <a href="https://quotas.console.aliyun.com/products/ess/quotas">Quota Center</a> to view the quota for the <b>maximum number of instances that can be configured in a single scaling group</b>.</para>
+        /// <para>&lt;props=&quot;partner&quot;&gt;The value range of MaxSize depends on your Auto Scaling usage. Go to Quota Center to view the quota for the <b>maximum number of instances that can be configured in a single scaling group</b>.</para>
+        /// <para>For example, if the quota for the <b>maximum number of instances that can be configured in a single scaling group</b> is 2000, the value range of MaxSize is 0 to 2000.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -656,7 +674,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public int? MaxSize { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of instances in the scaling group. If the number of instances in the scaling group is less than the value of MinSize, Auto Scaling automatically creates instances. </para>
+        /// <para>The minimum number of instances in the scaling group. If the number of instances in the scaling group is less than the value of MinSize, Auto Scaling performs automatic creation of instances. </para>
         /// <remarks>
         /// <para>The value of MinSize must be less than or equal to the value of MaxSize.</para>
         /// </remarks>
@@ -670,18 +688,18 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public int? MinSize { get; set; }
 
         /// <summary>
-        /// <para>The multi-zone scaling policy for ECS instances in the scaling group. Valid values: </para>
+        /// <para>The scaling policy for ECS instances in a multi-zone scaling group. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para>PRIORITY: the vSwitches specified by VSwitchIds are prioritized. Auto Scaling preferentially attempts to scale ECS instances in the zone where the highest-priority vSwitch resides. If the scaling fails, Auto Scaling automatically attempts to scale instances in the zone of the next highest-priority vSwitch.  </para>
+        /// <item><description><para>PRIORITY: the vSwitches specified by VSwitchIds are prioritized in the order they are specified. Auto Scaling preferentially attempts to scale instances in the zone where the highest-priority vSwitch resides. If the scaling fails, Auto Scaling automatically attempts to scale instances in the zone of the next highest-priority vSwitch.  </para>
         /// </description></item>
-        /// <item><description><para>COST_OPTIMIZED: during scale-out, Auto Scaling attempts to create ECS instances in ascending order of vCPU unit price. During scale-in, Auto Scaling attempts to remove ECS instances in descending order of vCPU unit price. If the scaling configuration settings specify multiple instance types that use the preemptible billing method, spot instances are preferentially created. You can use the CompensateWithOnDemand parameter to specify whether to automatically attempt to create pay-as-you-go instances when spot instances cannot be created due to insufficient inventory or other reasons. </para>
+        /// <item><description><para>COST_OPTIMIZED: during a scale-out activity, Auto Scaling attempts to create ECS instances in ascending order of vCPU unit price. During a scale-in activity, Auto Scaling attempts to remove ECS instances in descending order of vCPU unit price. If the scaling configuration specifies multiple instance types that use the spot billing method, Auto Scaling preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically attempt to create pay-as-you-go instances when spot instances cannot be created due to insufficient inventory or other reasons. </para>
         /// <remarks>
-        /// <para>COST_OPTIMIZED takes effect only when the scaling configuration settings specify multiple instance types or use spot instances. </para>
+        /// <para>The COST_OPTIMIZED value takes effect only when the scaling configuration specifies multiple instance types or uses spot instances. </para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>BALANCE: evenly distributes ECS instances across the zones specified for the scaling group. If the instances are unevenly allocated across zones due to insufficient inventory or other reasons, you can invoke the <a href="https://help.aliyun.com/document_detail/71516.html">RebalanceInstance</a> operation to balance the resources.</para>
+        /// <item><description><para>BALANCE: evenly allocate ECS instances across the multiple zones specified for the scaling group. If the distribution becomes unbalanced across zones due to insufficient inventory or other reasons, you can invoke the <a href="https://help.aliyun.com/document_detail/71516.html">RebalanceInstance</a> operation to rebalance the resources.</para>
         /// <remarks>
-        /// <para>If the <c>MultiAZPolicy</c> parameter is set to <c>BALANCE</c>, the effect is the same as when the <c>MultiAZPolicy</c> parameter is set to <c>COMPOSABLE</c> and the <c>AzBalance</c> parameter is set to <c>true</c>. </para>
+        /// <para>If the MultiAZPolicy parameter is set to BALANCE, the effect is the same as when the MultiAZPolicy parameter is set to COMPOSABLE and the AzBalance parameter is set to true. </para>
         /// </remarks>
         /// </description></item>
         /// <item><description><para>COMPOSABLE: a combined policy that allows you to combine the preceding multi-zone scaling policies for ECS instances based on your needs. You can also specify additional parameters to control the capacity of the scaling group in a more fine-grained manner.</para>
@@ -697,7 +715,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string MultiAZPolicy { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of pay-as-you-go instances required in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than this value, pay-as-you-go instances are preferentially created.</para>
+        /// <para>The minimum number of pay-as-you-go instances required in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than this value, Auto Scaling preferentially creates pay-as-you-go instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -707,7 +725,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public int? OnDemandBaseCapacity { get; set; }
 
         /// <summary>
-        /// <para>The percentage of pay-as-you-go instances in the excess instances after the scaling group meets the minimum number of pay-as-you-go instances (OnDemandBaseCapacity). Valid values: 0 to 100.</para>
+        /// <para>The percentage of pay-as-you-go instances among the instances that exceed the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -736,16 +754,16 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The filtering policy for the instance removal policy. Valid values:</para>
+        /// <para>The filtering policy for the instance scale-in policy. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>OldestInstance: removes the ECS instances that were added to the scaling group at the earliest point in time.</description></item>
         /// <item><description>NewestInstance: removes the ECS instances that were added to the scaling group at the latest point in time.</description></item>
-        /// <item><description>OldestScalingConfiguration: removes the ECS instances that were created based on the earliest scaling configuration.</description></item>
-        /// <item><description>CustomPolicy: removes ECS instances based on a custom scale-in policy function.</description></item>
+        /// <item><description>OldestScalingConfiguration: removes the ECS instances that were created by using the earliest scaling configuration.</description></item>
+        /// <item><description>CustomPolicy: removes ECS instances based on a custom scale-in policy Function.</description></item>
         /// </list>
         /// <para>The scaling configuration mentioned in OldestScalingConfiguration refers to the instance configuration source in the scaling group, including scaling configurations and launch templates. CustomPolicy can only be set as the first removal policy. If you specify CustomPolicy, you must also specify the CustomPolicyARN parameter.</para>
         /// <remarks>
-        /// <para>The removal of ECS instances from a scaling group is also affected by the multi-zone scaling policy (MultiAZPolicy) of the scaling group. For more information, see <a href="https://help.aliyun.com/document_detail/254822.html">Configure a combined policy for removing instances</a>.</para>
+        /// <para>The removal of ECS instances from a scaling group is also affected by the multi-zone scaling policy (MultiAZPolicy) of the scaling group. For more information, see <a href="https://help.aliyun.com/document_detail/254822.html">Settings for combined policy of removing instances</a>.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("RemovalPolicies")]
@@ -771,8 +789,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 
         /// <summary>
         /// <para>The name of the scaling group. The name must be unique within a region.</para>
-        /// <para>It must be 2 to 64 characters in length. It must start with a digit, a letter, or a Chinese character, and can contain digits, underscores (_), hyphens (-), and periods (.).</para>
-        /// <para>Default value: the value of ScalingGroupId.</para>
+        /// <para>The name must be 2 to 64 characters in length, and can contain digits, underscores (_), hyphens (-), and periods (.). It must start with a digit, a letter, or a Chinese character.</para>
+        /// <para>Default value: the value of the ScalingGroupId parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>scalinggroup****</para>
@@ -784,18 +802,18 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <summary>
         /// <para>The reclaim mode of the scaling group. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>recycle: sets the reclaim mode of the scaling group to shutdown and reclaim mode.  </description></item>
-        /// <item><description>release: sets the reclaim mode of the scaling group to release mode.</description></item>
-        /// <item><description>forcerelease: sets the reclaim mode of the scaling group to force release mode.<remarks>
-        /// <para>If you select forcerelease, the system forcibly releases instances in the <c>Running</c> state during scale-down activities. Forcibly releasing an instance is equivalent to a power-off operation, which erases temporary data in the memory and storage of the instance. The data cannot be recovered. Proceed with caution.</para>
+        /// <item><description>recycle: sets the reclaim mode of the scaling group to the shutdown and reclaim mode.  </description></item>
+        /// <item><description>release: sets the reclaim mode of the scaling group to the release mode.</description></item>
+        /// <item><description>forcerelease: sets the reclaim mode of the scaling group to the force release mode.<remarks>
+        /// <para>If you select forcerelease, the system forcibly releases instances in the Running state during a scale-down activity. Forcibly releasing an instance is equivalent to a power-off operation, which erases temporary data in the memory and storage of the instance. The data cannot be recovered. Proceed with caution.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description>forcerecycle: sets the reclaim mode of the scaling group to force shutdown and reclaim mode.<remarks>
-        /// <para>If you select forcerecycle, the system forcibly shuts down instances in the <c>Running</c> state during scale-down activities. Forcibly shutting down an instance is equivalent to a power-off operation, which erases temporary data in the memory and storage of the instance. The data cannot be recovered. Proceed with caution.</para>
+        /// <item><description>forcerecycle: sets the reclaim mode of the scaling group to the force shutdown and reclaim mode.<remarks>
+        /// <para>If you select forcerecycle, the system forcibly shuts down instances in the Running state during a scale-down activity. Forcibly shutting down an instance is equivalent to a power-off operation, which erases temporary data in the memory and storage of the instance. The data cannot be recovered. Proceed with caution.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
-        /// <para>The ScalingPolicy parameter specifies the reclaim mode of the scaling group, but the specific action taken when an instance is removed from the scaling group is determined by the RemovePolicy parameter of RemoveInstances. For more information, see <a href="https://help.aliyun.com/document_detail/25955.html">RemoveInstances</a>.</para>
+        /// <para>The ScalingPolicy parameter specifies the reclaim mode of the scaling group, but the specific action performed when an instance is removed from the scaling group is determined by the RemovePolicy parameter of the RemoveInstances operation. For more information, see <a href="https://help.aliyun.com/document_detail/25955.html">RemoveInstances</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>recycle</para>
@@ -805,9 +823,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string ScalingPolicy { get; set; }
 
         /// <summary>
-        /// <para>The collection of information about the server groups.</para>
+        /// <para>The collection of load balancing server group information.</para>
         /// <remarks>
-        /// <para>You cannot configure the same server group settings in both AlbServerGroups and ServerGroups at the same time.</para>
+        /// <para>You cannot specify the same server group settings in both AlbServerGroups and ServerGroups.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("ServerGroups")]
@@ -851,9 +869,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 
             /// <summary>
             /// <para>The weight of the instance as a backend server after Auto Scaling adds the instance to the server group. Valid values: 0 to 100.</para>
-            /// <para>A higher weight specifies that more access requests are allocated to the instance. If the weight is 0, the instance does not receive access requests.</para>
+            /// <para>A higher weight indicates that more access requests are allocated to the instance. If the weight is 0, the instance does not receive access requests.</para>
             /// <remarks>
-            /// <para>This parameter is required for ALB and NLB. You cannot configure this parameter for GWLB.</para>
+            /// <para>This parameter is required for ALB and NLB load balancing. You cannot configure the settings for GWLB load balancing.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -866,10 +884,12 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         }
 
         /// <summary>
-        /// <para>The spot capacity distribution policy. You can use this parameter to separately specify the distribution policy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:</para>
+        /// <para>The spot capacity distribution policy. You can use this parameter to separately specify the distribution policy for spot capacity. This parameter takes effect only when the <c>MultiAZPolicy</c> parameter is set to <c>COMPOSABLE</c>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>priority: Creates instances based on the order of the configured instance types.</description></item>
-        /// <item><description>lowestPrice: Creates instances based on the unit price per vCPU of the instance types in ascending order.</description></item>
+        /// <item><description><para>priority: creates instances based on the order of the configured instance types.</para>
+        /// </description></item>
+        /// <item><description><para>lowestPrice: creates instances based on the unit price per vCPU of the instance types in ascending order.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: priority.</para>
         /// 
@@ -891,7 +911,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public int? SpotInstancePools { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the Auto Scaling policy to supplement spot instances. After this feature is enabled, when a system message indicating that a spot instance is to be reclaimed is received, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.</para>
+        /// <para>Specifies whether to enable the auto-provisioning policy to supplement spot instances. After this feature is enabled, when Auto Scaling group receives a system message indicating that a spot instance is to be reclaimed, Auto Scaling group attempts to create a new instance to replace the spot instance to be reclaimed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -905,7 +925,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// Valid values: 30 to 240.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter takes effect only in the scale-in process when ScalingPolicy is set to release.  </description></item>
+        /// <item><description>This parameter takes effect only during the scale-in process when the ScalingPolicy parameter is set to release.  </description></item>
         /// <item><description>If this parameter is specified, the system waits for a maximum of the StopInstanceTimeout period for the instance to be stopped. After the timeout period elapses, the scale-in process continues regardless of whether the instance is stopped.  </description></item>
         /// <item><description>If this parameter is not specified, the system waits for a long time for the instance to be stopped. The scale-in process continues only after the instance is stopped. If the instance fails to be stopped, the scale-in process is rolled back and the scale-in fails.</description></item>
         /// </list>
@@ -948,9 +968,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the tag is a propagatable tag. Valid values:</para>
+            /// <para>Specifies whether the tag is a propagating tag. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: tags on the scaling group are propagated only to newly created instances, not to existing instances in the scaling group.</description></item>
+            /// <item><description>true: tags on the scaling group are propagated only to newly created instances, not to existing instances running in the scaling group.</description></item>
             /// <item><description>false: tags on the scaling group are not propagated to instances.</description></item>
             /// </list>
             /// <para>Default value: false.</para>
@@ -982,7 +1002,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public List<CreateScalingGroupRequestVServerGroups> VServerGroups { get; set; }
         public class CreateScalingGroupRequestVServerGroups : TeaModel {
             /// <summary>
-            /// <para>The ID of the Classic Load Balancer (CLB) instance to which the virtual server group belongs.</para>
+            /// <para>The ID of the Classic Load Balancing (CLB) instance to which the virtual server group belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>lb-bp1u7etiogg38yvwz****</para>
@@ -1019,7 +1039,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
                 public string VServerGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The weight of the instance as a backend server after Auto Scaling adds the instance to the virtual server group. A higher weight indicates that more access requests are allocated to the instance. If the weight is 0, the instance does not receive access requests. Valid values: 0 to 100.</para>
+                /// <para>The weight of the instance as a backend server after Auto Scaling adds the instance to the virtual server group. A higher weight indicates that more access requests will be allocated to the instance. If the weight is 0, the instance does not receive access requests. Valid values: 0 to 100.</para>
                 /// <para>Default value: 50.</para>
                 /// 
                 /// <b>Example:</b>
@@ -1034,9 +1054,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         }
 
         /// <summary>
-        /// <para>The ID of the vSwitch. After this parameter is specified, the network type of the scaling group is VPC.</para>
+        /// <para>The ID of the vSwitch. After you specify this parameter, the network type of the scaling group is VPC.</para>
         /// <remarks>
-        /// <para>If neither VSwitchId nor VSwitchIds is specified for the scaling group, the network type of the scaling group is classic network by default.</para>
+        /// <para>If you do not specify the VSwitchId or VSwitchIds parameter for the scaling group, the network type of the scaling group is classic network by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -1047,18 +1067,18 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string VSwitchId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of one or more vSwitches. If you use the VSwitchIds parameter, the VSwitchId parameter is ignored. After this parameter is specified, the network type of the scaling group is VPC.</para>
+        /// <para>The IDs of one or more vSwitches. If you specify the VSwitchIds parameter, the VSwitchId parameter is ignored. After you specify this parameter, the network type of the scaling group is VPC.</para>
         /// <para>When you specify multiple vSwitches:</para>
         /// <list type="bullet">
         /// <item><description><para>The vSwitches must belong to the same VPC.</para>
         /// </description></item>
-        /// <item><description><para>The vSwitches can belong to different zones.</para>
+        /// <item><description><para>The vSwitches can reside in different zones.</para>
         /// </description></item>
-        /// <item><description><para>The vSwitches are prioritized in ascending order of numbers. 1 indicates the highest priority. If instances cannot be created in the zone of a higher-priority vSwitch, the system automatically selects the next highest-priority vSwitch to create instances.</para>
+        /// <item><description><para>The vSwitches are prioritized in ascending order of their numeric values. 1 indicates the highest priority. If instances cannot be created in the zone of a higher-priority vSwitch, Auto Scaling automatically selects the next highest-priority vSwitch to create instances.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>If neither VSwitchId nor VSwitchIds is specified for the scaling group, the network type of the scaling group is classic network by default.</para>
+        /// <para>If you do not specify the VSwitchId or VSwitchIds parameter for the scaling group, the network type of the scaling group is classic network by default.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("VSwitchIds")]
@@ -1075,8 +1095,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>The health check behavior in impaired zones. Valid values: </para>
             /// <list type="bullet">
-            /// <item><description>ReplaceUnhealthy: Replaces unhealthy instances in all zones normally. </description></item>
-            /// <item><description>IgnoreUnhealthy: Does not replace unhealthy instances in impaired zones. Healthy zones are not affected.</description></item>
+            /// <item><description>ReplaceUnhealthy: replaces unhealthy instances in all zones as usual. </description></item>
+            /// <item><description>IgnoreUnhealthy: does not replace unhealthy instances in impaired zones. Healthy zones are not affected.</description></item>
             /// </list>
             /// <para>Default value: ReplaceUnhealthy.</para>
             /// 
@@ -1088,26 +1108,23 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string ImpairedZoneHealthCheckBehavior { get; set; }
 
             /// <summary>
-            /// <para>Blocks scale-in triggered by specified types of scaling rules. The blocking scope applies to all zones under the scaling group, not just the impaired zones. This prevents false scale-in caused by fake improvements in monitoring metrics due to unreachable instances in impaired zones. Valid values: </para>
+            /// <para>Blocks scale-in activities triggered by specified types of scaling rules. The blocking scope applies to all zones under the scaling group, not just the impaired zones. This prevents false scale-in activities caused by seemingly improved monitoring metrics due to unreachable instances in impaired zones. Valid values: </para>
             /// <list type="bullet">
-            /// <item><description>StepScalingRule: Blocks scale-in triggered by step scaling rules. </description></item>
-            /// <item><description>TargetTrackingScalingRule: Blocks scale-in triggered by target tracking scaling rules. </description></item>
-            /// <item><description>None: Does not block.</description></item>
+            /// <item><description>StepScalingRule: blocks scale-in activities triggered by step scaling rules. </description></item>
+            /// <item><description>TargetTrackingScalingRule: blocks scale-in activities triggered by target tracking scaling rules. </description></item>
+            /// <item><description>None: does not block any scale-in activities.</description></item>
             /// </list>
             /// <para>Default value: None.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>StepScalingRule</para>
             /// </summary>
             [NameInMap("ScaleInBlockedRuleTypes")]
             [Validation(Required=false)]
             public List<string> ScaleInBlockedRuleTypes { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether scale-out creates instances only in healthy zones during zone shift. Valid values: </para>
+            /// <para>Specifies whether to create instances only in healthy zones during scale-out when zone shift is in effect. Valid values: </para>
             /// <list type="bullet">
-            /// <item><description>true: Scale-out creates instances only in healthy zones and skips impaired zones. </description></item>
-            /// <item><description>false: Scale-out is not restricted by zone and can create instances in any zone of the scaling group.</description></item>
+            /// <item><description>true: creates instances only in healthy zones during scale-out and skips impaired zones. </description></item>
+            /// <item><description>false: does not restrict zones. Instances can be created in any zone under the scaling group during scale-out.</description></item>
             /// </list>
             /// <para>Default value: false.</para>
             /// 
