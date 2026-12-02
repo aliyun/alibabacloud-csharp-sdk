@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
 {
     public class WebFetchRequest : TeaModel {
         /// <summary>
-        /// <para>The agent name.</para>
+        /// <para>The name of the agent.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>codex</para>
         /// </summary>
         [NameInMap("AgentName")]
         [Validation(Required=false)]
@@ -46,7 +49,17 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The URL of the target web page to crawl.</para>
+        /// <para>Reserved for system use. You do not need to specify this parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{}</para>
+        /// </summary>
+        [NameInMap("Reserved")]
+        [Validation(Required=false)]
+        public Dictionary<string, object> Reserved { get; set; }
+
+        /// <summary>
+        /// <para>The URL of the target web page to fetch.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

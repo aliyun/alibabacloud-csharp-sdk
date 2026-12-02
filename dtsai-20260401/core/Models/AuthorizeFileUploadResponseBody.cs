@@ -19,18 +19,39 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         [Validation(Required=false)]
         public string AccessKeyId { get; set; }
 
+        /// <summary>
+        /// <para>The list of OSS PostObject direct upload authorizations returned in batch.</para>
+        /// </summary>
         [NameInMap("Authorizations")]
         [Validation(Required=false)]
         public List<AuthorizeFileUploadResponseBodyAuthorizations> Authorizations { get; set; }
         public class AuthorizeFileUploadResponseBodyAuthorizations : TeaModel {
+            /// <summary>
+            /// <para>The Base64-encoded PostObject policy, which includes the object key and file size limit.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>eyJleHBpcmF0aW9uIjo...</para>
+            /// </summary>
             [NameInMap("EncodedPolicy")]
             [Validation(Required=false)]
             public string EncodedPolicy { get; set; }
 
+            /// <summary>
+            /// <para>The object key that must be used as-is for the upload.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0a1b_123456_0123456789abcdef0123456789abcdef</para>
+            /// </summary>
             [NameInMap("ObjectKey")]
             [Validation(Required=false)]
             public string ObjectKey { get; set; }
 
+            /// <summary>
+            /// <para>The policy signature.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>masked-signature</para>
+            /// </summary>
             [NameInMap("Signature")]
             [Validation(Required=false)]
             public string Signature { get; set; }
@@ -48,7 +69,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public string Bucket { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded PostObject policy, which includes the ObjectKey and file size limits.</para>
+        /// <para>The Base64-encoded PostObject policy, which includes the object key and file size limit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJleHBpcmF0aW9uIjo...</para>
@@ -87,12 +108,18 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         [Validation(Required=false)]
         public string ErrorMessage { get; set; }
 
+        /// <summary>
+        /// <para>The expiration time of the OSS PostObject direct upload authorization.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>0</para>
+        /// </summary>
         [NameInMap("ExpireTime")]
         [Validation(Required=false)]
         public long? ExpireTime { get; set; }
 
         /// <summary>
-        /// <para>The business-level HTTP status code.</para>
+        /// <para>The business semantic status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -122,7 +149,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The Security Token Service (STS) temporary security token.</para>
+        /// <para>The temporary Security Token Service (STS) token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CAISxxx</para>
@@ -142,7 +169,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public string Signature { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

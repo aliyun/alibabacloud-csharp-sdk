@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The document parsing task ID.</para>
+        /// <para>The ID of the document parsing task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>job_abc123</para>
@@ -61,6 +61,9 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
 
         /// <summary>
         /// <para>The result data.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <h1>Document Title</h1>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -68,13 +71,19 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
 
         /// <summary>
         /// <para>The result type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>content</para>
         /// </summary>
         [NameInMap("ResultType")]
         [Validation(Required=false)]
         public string ResultType { get; set; }
 
         /// <summary>
-        /// <para>The result URL.</para>
+        /// <para>The URL of the result.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para><a href="http://shuanglu-prod.oss-cn-shanghai-finance-1-pub.aliyuncs.com/idrs/24/local/remoteresult?Expires=1764472809&OSSAccessKeyId=****&Signature=">http://shuanglu-prod.oss-cn-shanghai-finance-1-pub.aliyuncs.com/idrs/24/local/remoteresult?Expires=1764472809&amp;OSSAccessKeyId=****&amp;Signature=</a>****</para>
         /// </summary>
         [NameInMap("ResultUrl")]
         [Validation(Required=false)]
@@ -82,13 +91,16 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
 
         /// <summary>
         /// <para>The status information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>running</para>
         /// </summary>
         [NameInMap("Status")]
         [Validation(Required=false)]
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

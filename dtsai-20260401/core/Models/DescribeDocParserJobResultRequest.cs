@@ -11,13 +11,16 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
     public class DescribeDocParserJobResultRequest : TeaModel {
         /// <summary>
         /// <para>The agent name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>codex</para>
         /// </summary>
         [NameInMap("AgentName")]
         [Validation(Required=false)]
         public string AgentName { get; set; }
 
         /// <summary>
-        /// <para>The document parsing task ID, obtained by calling CreateDocParserJob.</para>
+        /// <para>The ID of the document parsing task. You can obtain the ID by calling the CreateDocParserJob operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,6 +43,9 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
 
         /// <summary>
         /// <para>The result type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>content</para>
         /// </summary>
         [NameInMap("ResultType")]
         [Validation(Required=false)]

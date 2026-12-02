@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
 {
     public class WebSearchRequest : TeaModel {
         /// <summary>
-        /// <para>The agent name.</para>
+        /// <para>The name of the agent.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>codex</para>
         /// </summary>
         [NameInMap("AgentName")]
         [Validation(Required=false)]
@@ -49,14 +52,30 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The list of domain names.</para>
+        /// <para>This parameter is reserved and does not need to be specified.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{}</para>
+        /// </summary>
+        [NameInMap("Reserved")]
+        [Validation(Required=false)]
+        public Dictionary<string, object> Reserved { get; set; }
+
+        /// <summary>
+        /// <para>A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>spring.io,docs.spring.io</para>
         /// </summary>
         [NameInMap("UrlScopeDomains")]
         [Validation(Required=false)]
         public string UrlScopeDomains { get; set; }
 
         /// <summary>
-        /// <para>The URL scope mode.</para>
+        /// <para>The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>allowOnly</para>
         /// </summary>
         [NameInMap("UrlScopeMode")]
         [Validation(Required=false)]

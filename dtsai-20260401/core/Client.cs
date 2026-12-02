@@ -18,11 +18,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "DtsAI";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
-            this._endpointMap = new Dictionary<string, string>
-            {
-                {"cn-beijing", "dtsai.cn-beijing.aliyuncs.com"},
-            };
             CheckConfig(config);
             this._endpoint = GetEndpoint("dtsai", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -250,7 +249,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a file directly to the Bucket/ObjectKey specified in the response, and then uses the object URL as OssFileUrl to create a parsing task.</para>
+        /// <para>Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -304,7 +303,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a file directly to the Bucket/ObjectKey specified in the response, and then uses the object URL as OssFileUrl to create a parsing task.</para>
+        /// <para>Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -358,7 +357,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a file directly to the Bucket/ObjectKey specified in the response, and then uses the object URL as OssFileUrl to create a parsing task.</para>
+        /// <para>Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -376,7 +375,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a file directly to the Bucket/ObjectKey specified in the response, and then uses the object URL as OssFileUrl to create a parsing task.</para>
+        /// <para>Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -400,12 +399,12 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: The service is free of charge during the public preview period.</description></item>
+        /// <item><description>Region: Only the China (Beijing) region is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateDocParserJobRequest
         /// </param>
         /// <param name="runtime">
@@ -415,9 +414,15 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <returns>
         /// CreateDocParserJobResponse
         /// </returns>
-        public CreateDocParserJobResponse CreateDocParserJobWithOptions(CreateDocParserJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CreateDocParserJobResponse CreateDocParserJobWithOptions(CreateDocParserJobRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateDocParserJobShrinkRequest request = new CreateDocParserJobShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Reserved))
+            {
+                request.ReservedShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Reserved, "Reserved", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentName))
             {
@@ -438,6 +443,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChunkSummary))
             {
                 query["ChunkSummary"] = request.ChunkSummary;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DocumentStructure))
+            {
+                query["DocumentStructure"] = request.DocumentStructure;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileFormat))
             {
@@ -502,6 +511,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReservedShrink))
+            {
+                query["Reserved"] = request.ReservedShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseMode))
             {
@@ -542,12 +555,12 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: The service is free of charge during the public preview period.</description></item>
+        /// <item><description>Region: Only the China (Beijing) region is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateDocParserJobRequest
         /// </param>
         /// <param name="runtime">
@@ -557,9 +570,15 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <returns>
         /// CreateDocParserJobResponse
         /// </returns>
-        public async Task<CreateDocParserJobResponse> CreateDocParserJobWithOptionsAsync(CreateDocParserJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CreateDocParserJobResponse> CreateDocParserJobWithOptionsAsync(CreateDocParserJobRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateDocParserJobShrinkRequest request = new CreateDocParserJobShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Reserved))
+            {
+                request.ReservedShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Reserved, "Reserved", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentName))
             {
@@ -580,6 +599,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChunkSummary))
             {
                 query["ChunkSummary"] = request.ChunkSummary;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DocumentStructure))
+            {
+                query["DocumentStructure"] = request.DocumentStructure;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileFormat))
             {
@@ -645,6 +668,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReservedShrink))
+            {
+                query["Reserved"] = request.ReservedShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseMode))
             {
                 query["ResponseMode"] = request.ResponseMode;
@@ -684,8 +711,8 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: The service is free of charge during the public preview period.</description></item>
+        /// <item><description>Region: Only the China (Beijing) region is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -710,8 +737,8 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: The service is free of charge during the public preview period.</description></item>
+        /// <item><description>Region: Only the China (Beijing) region is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -809,7 +836,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -817,7 +844,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 createDocParserJobReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             CreateDocParserJobResponse createDocParserJobResp = CreateDocParserJobWithOptions(createDocParserJobReq, runtime);
@@ -905,7 +932,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -913,7 +940,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 createDocParserJobReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             CreateDocParserJobResponse createDocParserJobResp = await CreateDocParserJobWithOptionsAsync(createDocParserJobReq, runtime);
@@ -928,9 +955,9 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: Free of charge during the public preview period.</description></item>
-        /// <item><description>Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.</description></item>
+        /// <item><description>Region: Only the China (Beijing) region is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
+        /// <item><description>Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -991,9 +1018,9 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: Free of charge during the public preview period.</description></item>
-        /// <item><description>Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.</description></item>
+        /// <item><description>Region: Only the China (Beijing) region is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
+        /// <item><description>Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1054,9 +1081,9 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: Free of charge during the public preview period.</description></item>
-        /// <item><description>Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.</description></item>
+        /// <item><description>Region: Only the China (Beijing) region is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
+        /// <item><description>Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1081,9 +1108,9 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: Free of charge during the public preview period.</description></item>
-        /// <item><description>Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.</description></item>
+        /// <item><description>Region: Only the China (Beijing) region is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
+        /// <item><description>Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1109,7 +1136,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <description>
         /// <list type="bullet">
         /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: The service is free of charge during the public preview period.</description></item>
+        /// <item><description>Billing: Free of charge during the public preview.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1167,7 +1194,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <description>
         /// <list type="bullet">
         /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: The service is free of charge during the public preview period.</description></item>
+        /// <item><description>Billing: Free of charge during the public preview.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1225,7 +1252,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <description>
         /// <list type="bullet">
         /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: The service is free of charge during the public preview period.</description></item>
+        /// <item><description>Billing: Free of charge during the public preview.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1251,7 +1278,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <description>
         /// <list type="bullet">
         /// <item><description>Region: Only China (Beijing) is supported.</description></item>
-        /// <item><description>Fees: The service is free of charge during the public preview period.</description></item>
+        /// <item><description>Billing: Free of charge during the public preview.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1270,18 +1297,24 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the content of a web page.</para>
+        /// <para>Retrieves web page content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) and Singapore regions are supported.</description></item>
-        /// <item><description>Fees: Free of charge during the public preview period.</description></item>
+        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
+        /// <item><description>Billing: Free during the public preview. No fees are charged.
+        /// General notes:</description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
+        /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// WebFetchRequest
         /// </param>
         /// <param name="runtime">
@@ -1291,9 +1324,15 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <returns>
         /// WebFetchResponse
         /// </returns>
-        public WebFetchResponse WebFetchWithOptions(WebFetchRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public WebFetchResponse WebFetchWithOptions(WebFetchRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            WebFetchShrinkRequest request = new WebFetchShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Reserved))
+            {
+                request.ReservedShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Reserved, "Reserved", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentName))
             {
@@ -1306,6 +1345,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReservedShrink))
+            {
+                query["Reserved"] = request.ReservedShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Url))
             {
@@ -1332,18 +1375,24 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the content of a web page.</para>
+        /// <para>Retrieves web page content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) and Singapore regions are supported.</description></item>
-        /// <item><description>Fees: Free of charge during the public preview period.</description></item>
+        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
+        /// <item><description>Billing: Free during the public preview. No fees are charged.
+        /// General notes:</description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
+        /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// WebFetchRequest
         /// </param>
         /// <param name="runtime">
@@ -1353,9 +1402,15 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <returns>
         /// WebFetchResponse
         /// </returns>
-        public async Task<WebFetchResponse> WebFetchWithOptionsAsync(WebFetchRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<WebFetchResponse> WebFetchWithOptionsAsync(WebFetchRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            WebFetchShrinkRequest request = new WebFetchShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Reserved))
+            {
+                request.ReservedShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Reserved, "Reserved", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentName))
             {
@@ -1368,6 +1423,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReservedShrink))
+            {
+                query["Reserved"] = request.ReservedShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Url))
             {
@@ -1394,14 +1453,20 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the content of a web page.</para>
+        /// <para>Retrieves web page content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) and Singapore regions are supported.</description></item>
-        /// <item><description>Fees: Free of charge during the public preview period.</description></item>
+        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
+        /// <item><description>Billing: Free during the public preview. No fees are charged.
+        /// General notes:</description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
+        /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1420,14 +1485,20 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the content of a web page.</para>
+        /// <para>Retrieves web page content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) and Singapore regions are supported.</description></item>
-        /// <item><description>Fees: Free of charge during the public preview period.</description></item>
+        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
+        /// <item><description>Billing: Free during the public preview. No fees are charged.
+        /// General notes:</description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
+        /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1446,18 +1517,25 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a web search.</para>
+        /// <para>Searches the web.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) and Singapore regions are supported.</description></item>
-        /// <item><description>Fees: Free during the public preview period. No fees are charged.</description></item>
+        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
+        /// <item><description>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+        /// General notes:</description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. </description></item>
+        /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// WebSearchRequest
         /// </param>
         /// <param name="runtime">
@@ -1467,9 +1545,15 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <returns>
         /// WebSearchResponse
         /// </returns>
-        public WebSearchResponse WebSearchWithOptions(WebSearchRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public WebSearchResponse WebSearchWithOptions(WebSearchRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            WebSearchShrinkRequest request = new WebSearchShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Reserved))
+            {
+                request.ReservedShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Reserved, "Reserved", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentName))
             {
@@ -1486,6 +1570,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReservedShrink))
+            {
+                query["Reserved"] = request.ReservedShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UrlScopeDomains))
             {
@@ -1516,18 +1604,25 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a web search.</para>
+        /// <para>Searches the web.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) and Singapore regions are supported.</description></item>
-        /// <item><description>Fees: Free during the public preview period. No fees are charged.</description></item>
+        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
+        /// <item><description>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+        /// General notes:</description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. </description></item>
+        /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// WebSearchRequest
         /// </param>
         /// <param name="runtime">
@@ -1537,9 +1632,15 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <returns>
         /// WebSearchResponse
         /// </returns>
-        public async Task<WebSearchResponse> WebSearchWithOptionsAsync(WebSearchRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<WebSearchResponse> WebSearchWithOptionsAsync(WebSearchRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            WebSearchShrinkRequest request = new WebSearchShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Reserved))
+            {
+                request.ReservedShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Reserved, "Reserved", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentName))
             {
@@ -1556,6 +1657,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReservedShrink))
+            {
+                query["Reserved"] = request.ReservedShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UrlScopeDomains))
             {
@@ -1586,14 +1691,21 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a web search.</para>
+        /// <para>Searches the web.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) and Singapore regions are supported.</description></item>
-        /// <item><description>Fees: Free during the public preview period. No fees are charged.</description></item>
+        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
+        /// <item><description>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+        /// General notes:</description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. </description></item>
+        /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1612,14 +1724,21 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a web search.</para>
+        /// <para>Searches the web.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China (Beijing) and Singapore regions are supported.</description></item>
-        /// <item><description>Fees: Free during the public preview period. No fees are charged.</description></item>
+        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
+        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
+        /// <item><description>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+        /// General notes:</description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. </description></item>
+        /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1634,6 +1753,30 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await WebSearchWithOptionsAsync(request, runtime);
+        }
+
+        public Dictionary<string, object> _uploadOSSObject(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return PostOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return _postOSSObject(bucketName, form, runtime);
+        }
+
+        public async Task<Dictionary<string, object>> _uploadOSSObjectAsync(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return await PostOSSObjectWithURLAsync(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return await _postOSSObjectAsync(bucketName, form, runtime);
         }
 
     }

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
 {
     public class AuthorizeFileUploadRequest : TeaModel {
         /// <summary>
-        /// <para>The Agent or client source that initiates the call, such as codex, cursor, or openapi. Maximum length: 32 characters. Used only for statistics and does not participate in authentication, throttling, quota, or billing.</para>
+        /// <para>The source of the agent or client that initiates the call, such as codex, cursor, or openapi. The maximum length is 32 characters. This parameter is used only for statistics and does not participate in authentication, throttling, quotas, or billing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>codex</para>
@@ -19,6 +19,12 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         [Validation(Required=false)]
         public string AgentName { get; set; }
 
+        /// <summary>
+        /// <para>The number of OSS PostObject direct upload authorizations returned in the current request.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10</para>
+        /// </summary>
         [NameInMap("BatchSize")]
         [Validation(Required=false)]
         public string BatchSize { get; set; }

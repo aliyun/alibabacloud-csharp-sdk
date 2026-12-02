@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -110,12 +110,12 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         /// <summary>
         /// <para>The URL classification result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>static_html</b>: A static HTML page.</description></item>
-        /// <item><description><b>dynamic_js</b>: A single-page application (SPA) page that requires JavaScript rendering.</description></item>
-        /// <item><description><b>audio</b>: An audio file.</description></item>
-        /// <item><description><b>video</b>: A video file.</description></item>
-        /// <item><description><b>document</b>: A document file (PDF, Word, PPT, or Excel).</description></item>
-        /// <item><description><b>unknown</b>: Unrecognizable.</description></item>
+        /// <item><description><b>static_html</b>: Static HTML pages.</description></item>
+        /// <item><description><b>dynamic_js</b>: Single-page application (SPA) pages that require JavaScript rendering.</description></item>
+        /// <item><description><b>audio</b>: Audio files.</description></item>
+        /// <item><description><b>video</b>: Video files.</description></item>
+        /// <item><description><b>document</b>: Document files, such as PDF, Word, PPT, and Excel.</description></item>
+        /// <item><description><b>unknown</b>: Unrecognized.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

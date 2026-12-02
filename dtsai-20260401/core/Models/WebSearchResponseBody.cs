@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public List<WebSearchResponseBodySearchResult> SearchResult { get; set; }
         public class WebSearchResponseBodySearchResult : TeaModel {
             /// <summary>
-            /// <para>The snippet of the web page content.</para>
+            /// <para>The summary of the web page content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Spring Boot makes it easy to create stand-alone, production-grade Spring based Applications.</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of results returned.</para>
+        /// <para>The actual total number of returned results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

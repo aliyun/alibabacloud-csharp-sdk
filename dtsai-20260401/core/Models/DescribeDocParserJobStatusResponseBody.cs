@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The failure reason. This parameter has a value only when Status is failed.</para>
+        /// <para>The cause of the failure. This parameter is returned only when Status is set to failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Failed Message</para>
@@ -62,17 +62,17 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         /// <summary>
         /// <para>The task status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>init</b>: Created and being prepared.</para>
+        /// <item><description><para><b>init</b>: The task is created and being prepared.</para>
         /// </description></item>
-        /// <item><description><para><b>pending</b>: Queued and waiting to be scheduled.</para>
+        /// <item><description><para><b>pending</b>: The task is queued and waiting to be scheduled.</para>
         /// </description></item>
-        /// <item><description><para><b>running</b>: Being processed and parsed.</para>
+        /// <item><description><para><b>running</b>: The task is being processed and parsed.</para>
         /// </description></item>
-        /// <item><description><para><b>success</b>: Completed. You can call DescribeDocParserJobResult to obtain the result.</para>
+        /// <item><description><para><b>success</b>: The task is completed. You can call the DescribeDocParserJobResult operation to obtain the result.</para>
         /// </description></item>
-        /// <item><description><para><b>failed</b>: Failed. The reason is provided in FailureMessage.</para>
+        /// <item><description><para><b>failed</b>: The task failed. The cause is provided in the FailureMessage parameter.</para>
         /// </description></item>
-        /// <item><description><para><b>cancelled</b>: Cancelled.</para>
+        /// <item><description><para><b>cancelled</b>: The task is canceled.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

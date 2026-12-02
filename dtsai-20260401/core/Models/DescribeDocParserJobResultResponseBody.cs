@@ -61,6 +61,9 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
 
         /// <summary>
         /// <para>The result format.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>content</para>
         /// </summary>
         [NameInMap("ResultType")]
         [Validation(Required=false)]
@@ -68,13 +71,16 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
 
         /// <summary>
         /// <para>oss url</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para><a href="http://shuanglu-prod.oss-cn-shanghai-finance-1-pub.aliyuncs.com/idrs/24/local/remoteresult?Expires=1764472809&OSSAccessKeyId=****&Signature=">http://shuanglu-prod.oss-cn-shanghai-finance-1-pub.aliyuncs.com/idrs/24/local/remoteresult?Expires=1764472809&amp;OSSAccessKeyId=****&amp;Signature=</a>****</para>
         /// </summary>
         [NameInMap("ResultUrl")]
         [Validation(Required=false)]
         public string ResultUrl { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
