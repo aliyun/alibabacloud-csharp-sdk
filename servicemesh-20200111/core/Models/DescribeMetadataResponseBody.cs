@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeMetadataResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ASM metadata, including the basic information about ASM.</para>
+        /// <para>The metadata of the ASM instance. This includes basic information about the ASM product.</para>
         /// </summary>
         [NameInMap("MetaData")]
         [Validation(Required=false)]
         public DescribeMetadataResponseBodyMetaData MetaData { get; set; }
         public class DescribeMetadataResponseBodyMetaData : TeaModel {
             /// <summary>
-            /// <para>The Kubernetes versions compatible with ASM.</para>
+            /// <para>A list of ASM and Kubernetes (K8s) version compatibilities.</para>
             /// </summary>
             [NameInMap("CompatibilityInfoList")]
             [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string CurrentVersion { get; set; }
 
             /// <summary>
-            /// <para>The data of the ASM Playground.</para>
+            /// <para>The data for ASM lab scenarios.</para>
             /// </summary>
             [NameInMap("PlaygroundScene")]
             [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public List<string> Observability { get; set; }
 
                 /// <summary>
-                /// <para>Other scenarios.</para>
+                /// <para>Other scenario categories.</para>
                 /// </summary>
                 [NameInMap("other")]
                 [Validation(Required=false)]
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The version information about ASM of a commercial edition.</para>
+            /// <para>The version information of ASM Commercial Edition.</para>
             /// </summary>
             [NameInMap("ProEdition")]
             [Validation(Required=false)]
@@ -88,21 +88,21 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string CurrentVersion { get; set; }
 
                 /// <summary>
-                /// <para>The CRDs of all ASM versions.</para>
+                /// <para>The CRD information for each ASM version.</para>
                 /// </summary>
                 [NameInMap("VersionCrds")]
                 [Validation(Required=false)]
                 public List<Dictionary<string, object>> VersionCrds { get; set; }
 
                 /// <summary>
-                /// <para>The Istio versions corresponding to the ASM versions.</para>
+                /// <para>The Istio version that corresponds to the ASM version.</para>
                 /// </summary>
                 [NameInMap("VersionRegistry")]
                 [Validation(Required=false)]
                 public List<Dictionary<string, object>> VersionRegistry { get; set; }
 
                 /// <summary>
-                /// <para>The list of ASM versions.</para>
+                /// <para>A list of ASM versions.</para>
                 /// </summary>
                 [NameInMap("Versions")]
                 [Validation(Required=false)]
@@ -111,28 +111,28 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The regions where ASM instances can be created.</para>
+            /// <para>A list of regions where ASM is available.</para>
             /// </summary>
             [NameInMap("Regions")]
             [Validation(Required=false)]
             public List<string> Regions { get; set; }
 
             /// <summary>
-            /// <para>The custom resource definitions (CRDs) of all ASM versions.</para>
+            /// <para>The CustomResourceDefinition (CRD) information for each ASM version.</para>
             /// </summary>
             [NameInMap("VersionCrds")]
             [Validation(Required=false)]
             public List<Dictionary<string, object>> VersionCrds { get; set; }
 
             /// <summary>
-            /// <para>The Istio versions corresponding to the ASM versions.</para>
+            /// <para>The Istio version that corresponds to the ASM version.</para>
             /// </summary>
             [NameInMap("VersionRegistry")]
             [Validation(Required=false)]
             public List<Dictionary<string, object>> VersionRegistry { get; set; }
 
             /// <summary>
-            /// <para>The list of ASM versions.</para>
+            /// <para>A list of ASM versions.</para>
             /// </summary>
             [NameInMap("Versions")]
             [Validation(Required=false)]

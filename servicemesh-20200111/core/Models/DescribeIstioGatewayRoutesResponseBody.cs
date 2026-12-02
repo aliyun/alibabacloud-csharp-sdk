@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeIstioGatewayRoutesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The routing rules.</para>
+        /// <para>The list of routes.</para>
         /// </summary>
         [NameInMap("ManagementRoutes")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ASMGatewayName { get; set; }
 
             /// <summary>
-            /// <para>The description of the routing rule.</para>
+            /// <para>The description of the route.</para>
             /// 
             /// <b>Example:</b>
             /// <para>demo route</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Destination hosts list.</para>
+            /// <para>A list of domain names that are matched by the request.</para>
             /// </summary>
             [NameInMap("DestinationHost")]
             [Validation(Required=false)]
             public List<string> DestinationHost { get; set; }
 
             /// <summary>
-            /// <para>Destination subset list.</para>
+            /// <para>A list of destination service subsets.</para>
             /// </summary>
             [NameInMap("DestinationSubSet")]
             [Validation(Required=false)]
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Namespace { get; set; }
 
             /// <summary>
-            /// <para>The priority of the routing rule. The value of this parameter is an integer. A smaller value indicates a higher priority.</para>
+            /// <para>The route priority. The value is an integer. A smaller value indicates a higher priority.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public int? Priority { get; set; }
 
             /// <summary>
-            /// <para>The name of the routing rule.</para>
+            /// <para>The name of the route.</para>
             /// 
             /// <b>Example:</b>
             /// <para>http-route</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string RouteName { get; set; }
 
             /// <summary>
-            /// <para>The path that is used to match request URLs.</para>
+            /// <para>The path of the route.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/reviews/v1</para>
@@ -91,11 +91,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string RoutePath { get; set; }
 
             /// <summary>
-            /// <para>The status of the routing rule. Valid values:</para>
+            /// <para>The status of the gateway route. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>0</c>: The routing rule is valid.</description></item>
-            /// <item><description><c>1</c>: The routing rule is invalid.</description></item>
-            /// <item><description><c>2</c>: An error occurs during the creation or update of the routing rule.</description></item>
+            /// <item><description><para><c>0</c>: The route is online.</para>
+            /// </description></item>
+            /// <item><description><para><c>1</c>: The route is offline.</para>
+            /// </description></item>
+            /// <item><description><para><c>2</c>: A fault occurred when the route was created or updated.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

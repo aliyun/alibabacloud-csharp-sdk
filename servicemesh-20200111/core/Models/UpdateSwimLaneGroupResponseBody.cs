@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class UpdateSwimLaneGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The Request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>yyy</para>

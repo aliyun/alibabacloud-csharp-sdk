@@ -10,11 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class CCMVersionsValue : TeaModel {
         /// <summary>
-        /// <para>The status of the query. Valid values:</para>
+        /// <para>The cause of the query failure. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>time_out</c>: The query times out.</description></item>
-        /// <item><description><c>failed</c>: The query fails.</description></item>
-        /// <item><description><c>Empty string</c>: The query is successful.</description></item>
+        /// <item><description><para><c>time_out</c>: Timeout.</para>
+        /// </description></item>
+        /// <item><description><para><c>failed</c>: Failure.</para>
+        /// </description></item>
+        /// <item><description><para><c>Empty string</c>: Normal.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,7 +38,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Version { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether Classic Load Balancer (CLB) graceful shutdown is supported.</para>
+        /// <para>Indicates whether graceful shutdown of CLB is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -45,7 +48,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? SLBGracefulDrainSupported { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cluster instance on the data plane.</para>
+        /// <para>The data plane cluster instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cfbb81b9b51a44b299349xxxxxxxxxxxx</para>
@@ -55,7 +58,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The additional information that is returned when the query fails. This parameter is empty if the query is successful.</para>
+        /// <para>The additional information when the query fails. This parameter is empty when the query succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>timeout error</para>
@@ -65,6 +68,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Message { get; set; }
 
         /// <term><b>Obsolete</b></term>
+        /// 
+        /// <summary>
+        /// <para>Indicates whether graceful shutdown of CLB is supported.</para>
+        /// </summary>
         [NameInMap("SLBGracefulDrainSupport")]
         [Validation(Required=false)]
         [Obsolete]

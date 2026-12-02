@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class UpdateControlPlaneLogConfigRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to collect control plane logs to Simple Log Service.</para>
+        /// <para>Specifies whether to collect control plane logs and send them to SLS.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The time to live (TTL) period of the collected logs. Unit: day.</para>
+        /// <para>The retention period of the collected logs, in days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? LogTTLInDay { get; set; }
 
         /// <summary>
-        /// <para>The name of the Simple Log Service project to which control plane logs are collected.</para>
+        /// <para>The name of the custom SLS project where control plane logs are stored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aia-asm-deva-sh</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Project { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Service Mesh (ASM) instance.</para>
+        /// <para>The ID of the Service Mesh instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

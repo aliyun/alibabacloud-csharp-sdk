@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeServiceMeshUpgradeStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The fully qualified names of ingress gateways in the ASM instance. Separate multiple names with commas (,).</para>
+        /// <para>The fully qualified names of the ASM gateways. Separate multiple names with commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>istio-system:ingressgateway1,istio-system:ingressgateway2</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string AllIstioGatewayFullNames { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the clusters on the data plane of the ASM instance. Separate multiple clusters with commas (,).</para>
+        /// <para>The IDs of the data plane clusters that are added to the ASM instance. Separate multiple IDs with commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeac85a793c94afbbb0a4bb20320****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string GuestClusterIds { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The ID of the ASM instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

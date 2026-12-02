@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeVSwitchesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries returned.</para>
+        /// <para>The maximum number of entries returned on a single page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.</para>
+        /// <para>The token that indicates the start of the next page of results. If this parameter is empty, all results have been returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of vSwitches that are deployed in the VPC in the region. This parameter is optional and is not returned by default.</para>
+        /// <para>The total number of entries that meet the query conditions. This parameter is optional and may not be returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The available vSwitches.</para>
+        /// <para>The list of available vSwitches.</para>
         /// </summary>
         [NameInMap("VSwitches")]
         [Validation(Required=false)]
@@ -60,8 +60,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             /// <summary>
             /// <para>Indicates whether the vSwitch is the default vSwitch. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c></description></item>
-            /// <item><description><c>false</c></description></item>
+            /// <item><description><para><c>true</c>: The vSwitch is the default vSwitch.</para>
+            /// </description></item>
+            /// <item><description><para><c>false</c>: The vSwitch is not the default vSwitch.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -72,10 +74,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public bool? IsDefault { get; set; }
 
             /// <summary>
-            /// <para>The state of the vSwitch. Valid values:</para>
+            /// <para>The status of the vSwitch. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>Pending</c>: The vSwitch is being configured.</description></item>
-            /// <item><description><c>Available</c>: The vSwitch is available.</description></item>
+            /// <item><description><para><c>Pending</c>: The vSwitch is being configured.</para>
+            /// </description></item>
+            /// <item><description><para><c>Available</c>: The vSwitch is available.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -86,7 +90,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The vSwitch ID.</para>
+            /// <para>The ID of the vSwitch.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vsw-bp1g24p9no0iqir46****</para>
@@ -116,7 +120,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The zone to which the switch belongs.</para>
+            /// <para>The zone to which the vSwitch belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-k</para>

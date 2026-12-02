@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string IstioGatewayName { get; set; }
 
         /// <summary>
-        /// <para>The name of the secret.</para>
+        /// <para>The name of the key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>bookinfo-secret</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string SecretName { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The ID of the Service Mesh (ASM) instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

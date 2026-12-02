@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeServiceMeshAdditionalStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The check mode of the ASM instance. Valid values:</para>
+        /// <para>The check mode of the service mesh. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>normal</c>: checks the Server Load Balancer (SLB) instances created for exposing the API server and Istio Pilot, audit logs, and installation of Logtail for clusters on the data plane.</description></item>
-        /// <item><description><c>full</c>: checks control plane logs, access logs, security groups, and the elastic IP addresses (EIPs) of the API server in addition to the check items in normal mode.</description></item>
+        /// <item><description><para><c>normal</c>: Checks the status of only the API Server load balancing, Pilot load balancing, audit logs, and Logtail installation on the data plane.</para>
+        /// </description></item>
+        /// <item><description><para>full: Checks the items in <c>normal</c> mode and the status of control plane logs, access logs, the service mesh security group, and the API Server EIP.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

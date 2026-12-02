@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeEipResourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The EIPs.</para>
+        /// <para>A list of EIP resources.</para>
         /// </summary>
         [NameInMap("EipList")]
         [Validation(Required=false)]
         public List<DescribeEipResourcesResponseBodyEipList> EipList { get; set; }
         public class DescribeEipResourcesResponseBodyEipList : TeaModel {
             /// <summary>
-            /// <para>The ID of the EIP.</para>
+            /// <para>The ID of the EIP instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eip-2zeerraiwb7ujxscd****</para>
@@ -27,15 +27,20 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string AllocationId { get; set; }
 
             /// <summary>
-            /// <para>The type of the resource that is associated with the EIP. Valid values:</para>
+            /// <para>The type of the EIP. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>EcsInstance</c>: an ECS instance in a VPC</description></item>
-            /// <item><description><c>SlbInstance</c>: a Server Load Balancer (SLB) instance in a VPC</description></item>
-            /// <item><description><c>Nat</c>: a NAT gateway</description></item>
-            /// <item><description><c>HaVip</c>: a high-availability virtual IP address (HAVIP)</description></item>
-            /// <item><description><c>NetworkInterface</c>: a secondary elastic network interface (ENI)</description></item>
+            /// <item><description><para><c>EcsInstance</c>: an ECS instance in a VPC.</para>
+            /// </description></item>
+            /// <item><description><para><c>SlbInstance</c>: an SLB instance in a VPC.</para>
+            /// </description></item>
+            /// <item><description><para><c>Nat</c>: a NAT Gateway.</para>
+            /// </description></item>
+            /// <item><description><para><c>HaVip</c>: a high-availability virtual IP address.</para>
+            /// </description></item>
+            /// <item><description><para><c>NetworkInterface</c>: a secondary elastic network interface (ENI).</para>
+            /// </description></item>
             /// </list>
-            /// <para>Default value: <c>EcsInstance</c>.</para>
+            /// <para>Default: <c>EcsInstance</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SlbInstance</para>
@@ -57,10 +62,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             /// <summary>
             /// <para>The status of the EIP. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>Associating</c>: The EIP is being associated with a resource.</description></item>
-            /// <item><description><c>Unassociating</c>: The EIP is being disassociated from a resource.</description></item>
-            /// <item><description><c>InUse</c>: The EIP is associated with a resource.</description></item>
-            /// <item><description><c>Available</c>: The EIP is available.</description></item>
+            /// <item><description><para><c>Associating</c>: The EIP is being attached.</para>
+            /// </description></item>
+            /// <item><description><para><c>Unassociating</c>: The EIP is being detached.</para>
+            /// </description></item>
+            /// <item><description><para><c>InUse</c>: The EIP is allocated.</para>
+            /// </description></item>
+            /// <item><description><para><c>Available</c>: The EIP is available.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -73,14 +82,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         }
 
         /// <summary>
-        /// <para>The pagination information.</para>
+        /// <para>The paging information.</para>
         /// </summary>
         [NameInMap("PageResult")]
         [Validation(Required=false)]
         public DescribeEipResourcesResponseBodyPageResult PageResult { get; set; }
         public class DescribeEipResourcesResponseBodyPageResult : TeaModel {
             /// <summary>
-            /// <para>The page number of the returned page.</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -90,7 +99,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned per page.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -100,7 +109,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -112,7 +121,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BD65C0AD-D3C6-48D3-8D93-38D2015C****</para>

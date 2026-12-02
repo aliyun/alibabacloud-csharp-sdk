@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The record of creating the secret.</para>
+        /// <para>The record of the creation result.</para>
         /// </summary>
         [NameInMap("SecretCreateRecord")]
         [Validation(Required=false)]

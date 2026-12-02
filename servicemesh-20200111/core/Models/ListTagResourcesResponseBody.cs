@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class ListTagResourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.</para>
+        /// <para>The token that is used to retrieve the next page of results. If this parameter is empty, all results have been returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -30,24 +30,24 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The details of the queried clusters and tags.</para>
+        /// <para>Information about the queried instances and their tags.</para>
         /// </summary>
         [NameInMap("TagResources")]
         [Validation(Required=false)]
         public List<ListTagResourcesResponseBodyTagResources> TagResources { get; set; }
         public class ListTagResourcesResponseBodyTagResources : TeaModel {
             /// <summary>
-            /// <para>The ID of the ASM instance.</para>
+            /// <para>The ID of the Service Mesh instance.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>863c333b-9a8e-4b53-a13f-52a979362431</para>
+            /// <para>863c333b-9a8e-4b53-a13f-52a97936****</para>
             /// </summary>
             [NameInMap("ResourceId")]
             [Validation(Required=false)]
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The resource type. Set the value to <c>servicemesh</c>.</para>
+            /// <para>The resource type. The value is <c>servicemesh</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>servicemesh</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class GetRegisteredServiceEndpointsRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the registered service.</para>
+        /// <para>A list of cluster IDs, separated by commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c8b054ee8c3914d079b5ce9733328****,c58faedb8a78640d3aeb0372e4c02****</para>
@@ -20,11 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ClusterIds { get; set; }
 
         /// <summary>
-        /// <para>The type of the registered service. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><c>ServiceEntry</c>: indicates that the service is registered by creating a service entry.</description></item>
-        /// <item><description><c>Kubernetes</c>: indicates that the service is registered on a Kubernetes cluster on the data plane.</description></item>
-        /// </list>
+        /// <para>The service name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>reviews</para>
@@ -34,7 +30,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The IDs of clusters in the ASM instance. Separate multiple cluster IDs with commas (,).</para>
+        /// <para>The namespace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -44,7 +40,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The name of the namespace.</para>
+        /// <para>The ID of the Service Mesh instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -55,7 +51,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ServiceMeshId { get; set; }
 
         /// <summary>
-        /// <para>The endpoints of the registered service.</para>
+        /// <para>The type of the service. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para><c>ServiceEntry</c>: a service registered in the Service Mesh by a service entry.</para>
+        /// </description></item>
+        /// <item><description><para><c>Kubernetes</c>: a service registered in a Kubernetes cluster on the data plane.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Kubernetes</para>

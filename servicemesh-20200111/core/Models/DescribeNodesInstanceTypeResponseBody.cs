@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeNodesInstanceTypeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The instance types of the nodes.</para>
+        /// <para>A list of node type information.</para>
         /// </summary>
         [NameInMap("InstanceTypes")]
         [Validation(Required=false)]
         public List<DescribeNodesInstanceTypeResponseBodyInstanceTypes> InstanceTypes { get; set; }
         public class DescribeNodesInstanceTypeResponseBodyInstanceTypes : TeaModel {
             /// <summary>
-            /// <para>The label keys of nodes which have MultiBuffer optimization supported. (Enable optimization only if pod being scheduled to node which have a label key specified by this field and its value equals with the value field)</para>
+            /// <para>The key of the node label that supports MultiBuffer optimization. If you specify this parameter, MultiBuffer optimization is enabled only when a pod is scheduled to a node that has this label key and a label value that matches the `Value` parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>feature.node.kubernetes.io/mb-feature-enable</para>
@@ -27,10 +27,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the instance type supports Multi-Buffer acceleration. Valid values:</para>
+            /// <para>Indicates whether the MultiBuffer acceleration feature is supported. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c></description></item>
-            /// <item><description><c>false</c></description></item>
+            /// <item><description><para><c>true</c>: The MultiBuffer acceleration feature is supported.</para>
+            /// </description></item>
+            /// <item><description><para><c>false</c>: The MultiBuffer acceleration feature is not supported.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,7 +53,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string NodeType { get; set; }
 
             /// <summary>
-            /// <para>The label keys of nodes which have MultiBuffer optimization supported. (Enable optimization only if pod being scheduled to node which have a label key specified by the key field and its value equals with this field)</para>
+            /// <para>The value of the node label that supports MultiBuffer optimization. If you specify this parameter, MultiBuffer optimization is enabled only when a pod is scheduled to a node that has the specified `Key` and a label value that matches this parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>

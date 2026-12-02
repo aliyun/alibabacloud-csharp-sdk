@@ -10,30 +10,41 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeCrTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The version of Istio used by the ASM instance.</para>
+        /// <para>The Istio version that the service mesh uses.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>v1.9.7.31-g24cdcb43-aliyun</para>
+        /// <para>v1.18.0.160-gcc1f41cd-aliyun</para>
         /// </summary>
         [NameInMap("IstioVersion")]
         [Validation(Required=false)]
         public string IstioVersion { get; set; }
 
         /// <summary>
-        /// <para>The type of Istio resource whose common YAML templates you want to query. Valid values:</para>
+        /// <para>The type of Istio resource for which you want to obtain common templates. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>AuthorizationPolicy</description></item>
-        /// <item><description>RequestAuthentication</description></item>
-        /// <item><description>PeerAuthentication</description></item>
-        /// <item><description>WorkloadGroup</description></item>
-        /// <item><description>WorkloadEntry</description></item>
-        /// <item><description>Sidecar</description></item>
-        /// <item><description>EnvoyFilter</description></item>
-        /// <item><description>ServiceEntry</description></item>
-        /// <item><description>Gateway</description></item>
-        /// <item><description>DestinationRule</description></item>
-        /// <item><description>VirtualService</description></item>
+        /// <item><description><para>AuthorizationPolicy</para>
+        /// </description></item>
+        /// <item><description><para>RequestAuthentication</para>
+        /// </description></item>
+        /// <item><description><para>PeerAuthentication</para>
+        /// </description></item>
+        /// <item><description><para>WorkloadGroup</para>
+        /// </description></item>
+        /// <item><description><para>WorkloadEntry</para>
+        /// </description></item>
+        /// <item><description><para>Sidecar</para>
+        /// </description></item>
+        /// <item><description><para>EnvoyFilter</para>
+        /// </description></item>
+        /// <item><description><para>ServiceEntry</para>
+        /// </description></item>
+        /// <item><description><para>Gateway</para>
+        /// </description></item>
+        /// <item><description><para>DestinationRule</para>
+        /// </description></item>
+        /// <item><description><para>VirtualService</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

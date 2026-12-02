@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DeleteWaypointRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster on the data plane.</para>
+        /// <para>The ID of the data plane cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>Waypoint name.</para>
+        /// <para>The name of the Waypoint.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The Service Mesh (ASM) instance ID.</para>
+        /// <para>The ID of the Service Mesh instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

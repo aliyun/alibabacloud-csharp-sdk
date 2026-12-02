@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class GetGrafanaDashboardUrlResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the dashboard.</para>
+        /// <para>The dashboard information.</para>
         /// </summary>
         [NameInMap("Dashboards")]
         [Validation(Required=false)]

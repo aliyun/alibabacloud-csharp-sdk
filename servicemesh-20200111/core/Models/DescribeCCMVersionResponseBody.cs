@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeCCMVersionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The versions of the CCM component in all clusters on the data plane.</para>
+        /// <para>The CCM version information for all data plane clusters.</para>
         /// </summary>
         [NameInMap("CCMVersions")]
         [Validation(Required=false)]
         public Dictionary<string, CCMVersionsValue> CCMVersions { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BD65C0AD-D3C6-48D3-8D93-38D2015C****</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class UpdateIstioGatewayRoutesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the routing rule.</para>
+        /// <para>The description of the route.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo route</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The information about the routing rule to be updated for the ASM gateway.</para>
+        /// <para>The information about the gateway route.</para>
         /// </summary>
         [NameInMap("GatewayRoute")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string IstioGatewayName { get; set; }
 
         /// <summary>
-        /// <para>The priority of the routing rule. The value of this parameter is an integer. A smaller value indicates a higher priority.</para>
+        /// <para>The route priority. The value is an integer. A smaller value indicates a higher priority.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The ID of the ASM instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -58,11 +58,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ServiceMeshId { get; set; }
 
         /// <summary>
-        /// <para>The status of the routing rule. Valid values:</para>
+        /// <para>The status of the gateway route. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>0</c>: The routing rule is valid.</description></item>
-        /// <item><description><c>1</c>: The routing rule is invalid.</description></item>
-        /// <item><description><c>2</c>: An error occurs during the creation or update of the routing rule.</description></item>
+        /// <item><description><para><c>0</c>: The gateway route is in service.</para>
+        /// </description></item>
+        /// <item><description><para><c>1</c>: The gateway route is unpublished.</para>
+        /// </description></item>
+        /// <item><description><para><c>2</c>: An error occurred when the gateway route was created or updated.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

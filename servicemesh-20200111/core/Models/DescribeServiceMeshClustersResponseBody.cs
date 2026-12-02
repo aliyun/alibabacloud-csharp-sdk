@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeServiceMeshClustersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried clusters.</para>
+        /// <para>A list of clusters.</para>
         /// </summary>
         [NameInMap("Clusters")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The cluster type.</para>
+            /// <para>The type of the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Ask</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The error message about the cluster.</para>
+            /// <para>The error message returned if the cluster is in an abnormal state.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fail</para>
@@ -67,13 +67,18 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>Indicates that the cluster is available or the reason why the cluster cannot be added to the ASM instance. Valid values:</para>
+            /// <para>The reason why the data plane cluster cannot be added to the ASM instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>0</c>: The cluster can be added to the ASM instance.</description></item>
-            /// <item><description><c>1</c>: The cluster cannot be added to the ASM instance because you do not have administrator permissions on the cluster.</description></item>
-            /// <item><description><c>2</c>: The cluster cannot be added to the ASM instance because the cluster and the ASM instance reside in different VPCs between which no private connections are built.</description></item>
-            /// <item><description><c>3</c>: The CIDR block of the cluster conflicts with that of the ASM instance.</description></item>
-            /// <item><description><c>4</c>: The cluster has a namespace that is named istio-system.</description></item>
+            /// <item><description><para><c>0</c>: The cluster is normal and can be added.</para>
+            /// </description></item>
+            /// <item><description><para><c>1</c>: You do not have the administrative permissions on the cluster.</para>
+            /// </description></item>
+            /// <item><description><para><c>2</c>: The cluster and the service mesh are in different VPCs, and no Cloud Enterprise Network (CEN) instance is used to connect them.</para>
+            /// </description></item>
+            /// <item><description><para><c>3</c>: The CIDR block of the cluster conflicts with that of the service mesh.</para>
+            /// </description></item>
+            /// <item><description><para><c>4</c>: The cluster has a namespace named istio-system.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -84,7 +89,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public long? ForbiddenFlag { get; set; }
 
             /// <summary>
-            /// <para>The reason why the cluster on the data plane cannot be added to the ASM instance. The value is a JSON string in the following format:</para>
+            /// <para>The detailed reason why the data plane cluster cannot be added to the ASM instance. The value is a JSON string in the following format:</para>
             /// <pre><c>[
             ///   {
             ///     &quot;cluster&quot;: &quot;cdd55bd6e054b4c6ca18ec02614******&quot;,
@@ -98,14 +103,19 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             ///   }
             /// ]
             /// </c></pre>
-            /// <para>In the preceding example, the CIDR block <c>172.16.0.0/24</c> of the pod in the <c>cdd55bd6e054b4c6ca18ec02614******</c> cluster conflicts with the CIDR block <c>172.16.0.0/24</c> of the pod in the <c>cfa37fdf7cb1641e1976f8293ac******</c> cluster.</para>
-            /// <para>Valid values of the <c>object</c> parameter:</para>
+            /// <para>The preceding example indicates that the pod CIDR block <c>172.16.0.0/24</c> of the cluster <c>cdd55bd6e054b4c6ca18ec02614******</c> conflicts with the pod CIDR block <c>172.16.0.0/24</c> of the cluster <c>cfa37fdf7cb1641e1976f8293ac******</c>.</para>
+            /// <para>Valid values of <c>object</c>:</para>
             /// <list type="bullet">
-            /// <item><description><c>Pod</c></description></item>
-            /// <item><description><c>Service</c></description></item>
-            /// <item><description><c>VSwitch</c></description></item>
-            /// <item><description><c>VPC</c></description></item>
-            /// <item><description><c>VPC CIDR</c></description></item>
+            /// <item><description><para><c>Pod</c></para>
+            /// </description></item>
+            /// <item><description><para><c>Service</c></para>
+            /// </description></item>
+            /// <item><description><para><c>VSwitch</c></para>
+            /// </description></item>
+            /// <item><description><para><c>VPC</c></para>
+            /// </description></item>
+            /// <item><description><para><c>VPC CIDR</c></para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -126,7 +136,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The ID of the region in which the cluster resides.</para>
+            /// <para>The ID of the region where the cluster resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -136,7 +146,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The ASM instance ID.</para>
+            /// <para>The service mesh ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cb8963379255149cb98c8686f274x****</para>
@@ -146,7 +156,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ServiceMeshId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the security group.</para>
+            /// <para>The security group ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sg-bp197668l6iupljy****</para>
@@ -156,13 +166,18 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string SgId { get; set; }
 
             /// <summary>
-            /// <para>The state of the cluster. Valid values:</para>
+            /// <para>The status of the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>running</c>: The cluster is running.</description></item>
-            /// <item><description><c>starting</c>: The cluster is starting.</description></item>
-            /// <item><description><c>stopping</c>: The cluster is being stopped.</description></item>
-            /// <item><description><c>stopped</c>: The cluster is stopped.</description></item>
-            /// <item><description><c>failed</c>: The cluster fails to be run.</description></item>
+            /// <item><description><para><c>running</c>: The cluster is running.</para>
+            /// </description></item>
+            /// <item><description><para><c>starting </c>: The cluster is being started.</para>
+            /// </description></item>
+            /// <item><description><para><c>stopping </c>: The cluster is being stopped.</para>
+            /// </description></item>
+            /// <item><description><para><c>stopped</c>: The cluster is stopped.</para>
+            /// </description></item>
+            /// <item><description><para><c>failed</c>: The cluster is in the failed state.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -193,7 +208,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Version { get; set; }
 
             /// <summary>
-            /// <para>The ID of the virtual private cloud (VPC).</para>
+            /// <para>The virtual private cloud (VPC) ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-8vbrwmt95b4zf6wf7****</para>
@@ -205,7 +220,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         }
 
         /// <summary>
-        /// <para>The total number of ACK clusters in the current Region.</para>
+        /// <para>The total number of container service clusters in the current region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class ListServiceAccountsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8349374D-0F22-5CAB-9DE3-8CCE8EFA71FF</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of service accounts.</para>
+        /// <para>A list of service accounts.</para>
         /// </summary>
         [NameInMap("ServiceAccounts")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The namespace where the service account resides.</para>
+            /// <para>The namespace of the service account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>

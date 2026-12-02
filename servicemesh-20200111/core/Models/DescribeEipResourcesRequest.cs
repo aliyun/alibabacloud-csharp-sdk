@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeEipResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The number of the page to return. Default value: 1.</para>
+        /// <para>The page number for paged queries. The first page is returned by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

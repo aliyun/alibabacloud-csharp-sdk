@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string IstioGatewayName { get; set; }
 
         /// <summary>
-        /// <para>The name of the routing rule.</para>
+        /// <para>The name of the route.</para>
         /// 
         /// <b>Example:</b>
         /// <para>http-route</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RouteName { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The Service Mesh instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeServiceMeshKubeconfigRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to query the kubeconfig file that is used for Internet access or internal network access.</para>
+        /// <para>Specifies whether to access the instance over an internal network.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? PrivateIpAddress { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ASM instance.</para>
+        /// <para>The ID of the Service Mesh instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

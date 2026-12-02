@@ -10,28 +10,28 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeImportedServicesDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the services.</para>
+        /// <para>A list of service details.</para>
         /// </summary>
         [NameInMap("Details")]
         [Validation(Required=false)]
         public List<DescribeImportedServicesDetailResponseBodyDetails> Details { get; set; }
         public class DescribeImportedServicesDetailResponseBodyDetails : TeaModel {
             /// <summary>
-            /// <para>The clusters on the data plane.</para>
+            /// <para>A list of data plane clusters.</para>
             /// </summary>
             [NameInMap("ClusterIds")]
             [Validation(Required=false)]
             public List<string> ClusterIds { get; set; }
 
             /// <summary>
-            /// <para>The labels of the service.</para>
+            /// <para>A list of labels.</para>
             /// </summary>
             [NameInMap("Labels")]
             [Validation(Required=false)]
             public Dictionary<string, string> Labels { get; set; }
 
             /// <summary>
-            /// <para>The namespace in which the service resides.</para>
+            /// <para>The namespace where the service resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -41,14 +41,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Namespace { get; set; }
 
             /// <summary>
-            /// <para>The ports declared for the service.</para>
+            /// <para>A list of ports that are declared for the service.</para>
             /// </summary>
             [NameInMap("Ports")]
             [Validation(Required=false)]
             public List<DescribeImportedServicesDetailResponseBodyDetailsPorts> Ports { get; set; }
             public class DescribeImportedServicesDetailResponseBodyDetailsPorts : TeaModel {
                 /// <summary>
-                /// <para>The name of a port.</para>
+                /// <para>The name of the port.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>http-0</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The name of a service.</para>
+            /// <para>The name of the service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>productpage</para>

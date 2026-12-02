@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeClusterGrafanaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about Grafana dashboards.</para>
+        /// <para>The information about the Grafana reports.</para>
         /// </summary>
         [NameInMap("Dashboards")]
         [Validation(Required=false)]
         public List<DescribeClusterGrafanaResponseBodyDashboards> Dashboards { get; set; }
         public class DescribeClusterGrafanaResponseBodyDashboards : TeaModel {
             /// <summary>
-            /// <para>The title of the Grafana dashboard.</para>
+            /// <para>The title of the report.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Title { get; set; }
 
             /// <summary>
-            /// <para>The endpoint of the Grafana dashboard.</para>
+            /// <para>The endpoint of the Grafana report.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test.com</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeReusableSlbRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster on the data plane. If you specify this parameter, you cannot specify ServiceMeshId. This parameter and ServiceMeshId cannot be left empty at the same time.</para>
+        /// <para>The ID of the data plane cluster. You must specify either this parameter or ServiceMeshId, but not both.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ca2cfe41fefeb489d9b9dba18a7c5****</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string K8sClusterId { get; set; }
 
         /// <summary>
-        /// <para>Load balancer type, value:</para>
+        /// <para>The type of the load balancer. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><c>clb</c>: Classic Load Balancer</para>
         /// </description></item>
-        /// <item><description><para><c>nlb</c>: Network Load Balancer</para>
+        /// <item><description><para><c>nlb</c>: Network Load Balancer (NLB)</para>
         /// </description></item>
         /// </list>
-        /// <para>default is <c>clb</c>.</para>
+        /// <para>The default value is <c>clb</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>clb</para>
@@ -37,10 +37,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string LbType { get; set; }
 
         /// <summary>
-        /// <para>The network type of the SLB instance. Valid values:</para>
+        /// <para>The network type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>intranet</c></description></item>
-        /// <item><description><c>internet</c></description></item>
+        /// <item><description><para><c>intranet</c>: virtual private cloud (VPC)</para>
+        /// </description></item>
+        /// <item><description><para><c>internet</c>: Internet</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -52,7 +54,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string NetworkType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Service Mesh (ASM) instance. If you specify this parameter, you cannot specify K8sClusterId. This parameter and K8sClusterId cannot be left empty at the same time.</para>
+        /// <para>The ID of the ASM instance. You must specify either this parameter or K8sClusterId, but not both.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cb8963379255149cb98c8686f274x****</para>

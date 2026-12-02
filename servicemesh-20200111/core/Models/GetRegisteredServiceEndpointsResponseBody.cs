@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class GetRegisteredServiceEndpointsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the registered service.</para>
+        /// <para>A list of detailed information about the service endpoints.</para>
         /// </summary>
         [NameInMap("EndPointSlice")]
         [Validation(Required=false)]
         public GetRegisteredServiceEndpointsResponseBodyEndPointSlice EndPointSlice { get; set; }
         public class GetRegisteredServiceEndpointsResponseBodyEndPointSlice : TeaModel {
             /// <summary>
-            /// <para>The name of the pod.</para>
+            /// <para>A list of detailed information about the service endpoints.</para>
             /// </summary>
             [NameInMap("EndpointsDetails")]
             [Validation(Required=false)]
             public List<GetRegisteredServiceEndpointsResponseBodyEndPointSliceEndpointsDetails> EndpointsDetails { get; set; }
             public class GetRegisteredServiceEndpointsResponseBodyEndPointSliceEndpointsDetails : TeaModel {
                 /// <summary>
-                /// <para>The port of the registered service.</para>
+                /// <para>The endpoint of the service.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><c>127.2.**.**</c></para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string Address { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the region in which the registered service resides.</para>
+                /// <para>The endpoint of the service.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://www.demo.com">www.demo.com</a></para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string Hostname { get; set; }
 
                 /// <summary>
-                /// <para>The IP address of the registered service.</para>
+                /// <para>The pod name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>provider-v1-8c86b6898-h***</para>
@@ -54,18 +54,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string PodName { get; set; }
 
                 /// <summary>
-                /// <para>The host name of the registered service.</para>
+                /// <para>A list of ports.</para>
                 /// </summary>
                 [NameInMap("Ports")]
                 [Validation(Required=false)]
                 public List<int?> Ports { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether sidecar proxies are injected. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><c>true</c>: yes</description></item>
-                /// <item><description><c>false</c>: no</description></item>
-                /// </list>
+                /// <para>The region ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -75,7 +71,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string Region { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the request.</para>
+                /// <para>Indicates whether a sidecar proxy is injected. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><para><c>true</c>: A sidecar proxy is injected.</para>
+                /// </description></item>
+                /// <item><description><para><c>false</c>: A sidecar proxy is not injected.</para>
+                /// </description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -87,7 +89,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The details of the endpoint of the registered service.</para>
+            /// <para>The location of the service. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><para><c>MESH_INTERNAL</c>: The service is inside the mesh.</para>
+            /// </description></item>
+            /// <item><description><para><c>MESH_EXTERNAL</c>: The service is outside the mesh.</para>
+            /// </description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>MESH_INTERNAL</para>
@@ -97,11 +105,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Location { get; set; }
 
             /// <summary>
-            /// <para>The location of the registered service. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><c>MESH_INTERNAL</c>: The service is deployed inside the ASM instance.</description></item>
-            /// <item><description><c>MESH_EXTERNAL</c>: The service is deployed outside the ASM instance.</description></item>
-            /// </list>
+            /// <para>The namespace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -111,7 +115,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Namespace { get; set; }
 
             /// <summary>
-            /// <para>The name of the namespace.</para>
+            /// <para>The service name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>reviews</para>
@@ -123,6 +127,8 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         }
 
         /// <summary>
+        /// <para>The request ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>31d3a0f0-07ed-4f6e-9004-1804498c****</para>
         /// </summary>
@@ -131,14 +137,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the registered service.</para>
+        /// <para>A list of service endpoint information.</para>
         /// </summary>
         [NameInMap("ServiceEndpoints")]
         [Validation(Required=false)]
         public List<GetRegisteredServiceEndpointsResponseBodyServiceEndpoints> ServiceEndpoints { get; set; }
         public class GetRegisteredServiceEndpointsResponseBodyServiceEndpoints : TeaModel {
             /// <summary>
-            /// <para>The ID of the cluster on the data plane.</para>
+            /// <para>The endpoint of the service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.25.153</para>
@@ -148,7 +154,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Address { get; set; }
 
             /// <summary>
-            /// <para>The details of the endpoints of the registered service.</para>
+            /// <para>The ID of the cluster on the data plane.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c80f45444b3da447da60a911390c2****</para>

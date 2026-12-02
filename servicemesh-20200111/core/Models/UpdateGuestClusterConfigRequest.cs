@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class UpdateGuestClusterConfigRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the Kubernetes cluster.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>c42186268a27f475c975e5667bb66****</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string GuestClusterId { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to enable SMC-R optimization. This feature improves cross-node communication performance and requires Alibaba Cloud Linux 3 and elastic Remote Direct Memory Access (eRDMA) network devices.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>false</para>
         /// </summary>
@@ -26,6 +30,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? SMCEnabled { get; set; }
 
         /// <summary>
+        /// <para>The ID of the Service Mesh instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

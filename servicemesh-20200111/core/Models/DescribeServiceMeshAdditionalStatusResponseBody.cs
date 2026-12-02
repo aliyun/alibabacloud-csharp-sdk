@@ -10,19 +10,23 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeServiceMeshAdditionalStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The cluster status.</para>
+        /// <para>The status of the cluster.</para>
         /// </summary>
         [NameInMap("ClusterStatus")]
         [Validation(Required=false)]
         public DescribeServiceMeshAdditionalStatusResponseBodyClusterStatus ClusterStatus { get; set; }
         public class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatus : TeaModel {
             /// <summary>
-            /// <para>Indicates whether access logs exist. Valid values:</para>
+            /// <para>The status of the access log project. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>exist</c>: Access logs exist.</description></item>
-            /// <item><description><c>not_exist</c>: Access logs do not exist.</description></item>
-            /// <item><description><c>failed</c>: The check fails.</description></item>
-            /// <item><description><c>time_out</c>: The check times out.</description></item>
+            /// <item><description><para><c>exist</c>: The project exists.</para>
+            /// </description></item>
+            /// <item><description><para><c>not_exist</c>: The project does not exist.</para>
+            /// </description></item>
+            /// <item><description><para><c>failed</c>: The check failed.</para>
+            /// </description></item>
+            /// <item><description><para><c>time_out</c>: The check timed out.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -33,14 +37,20 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string AccessLogProjectStatus { get; set; }
 
             /// <summary>
-            /// <para>The check result of the EIP associated with the API server. Valid values:</para>
+            /// <para>The status of the elastic IP address (EIP) that is attached to the API Server. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>exist</c>: The EIP exists.</description></item>
-            /// <item><description><c>not_exist</c>: The EIP does not exist.</description></item>
-            /// <item><description><c>failed</c>: The check fails.</description></item>
-            /// <item><description><c>time_out</c>: The check times out.</description></item>
-            /// <item><description><c>not_in_use</c>: The EIP is not associated with the API Server.</description></item>
-            /// <item><description><c>locked</c>: The EIP is locked.</description></item>
+            /// <item><description><para><c>exist</c>: The EIP exists.</para>
+            /// </description></item>
+            /// <item><description><para><c>not_exist</c>: The EIP does not exist.</para>
+            /// </description></item>
+            /// <item><description><para><c>failed</c>: The check failed.</para>
+            /// </description></item>
+            /// <item><description><para><c>time_out</c>: The check timed out.</para>
+            /// </description></item>
+            /// <item><description><para><c>not_in_use</c>: The EIP is not attached to the API Server.</para>
+            /// </description></item>
+            /// <item><description><para><c>locked</c>: The EIP is locked.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,17 +61,19 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ApiServerEIPStatus { get; set; }
 
             /// <summary>
-            /// <para>The check results of the CLB instance created for exposing the API server.</para>
+            /// <para>The status of API Server load balancing.</para>
             /// </summary>
             [NameInMap("ApiServerLoadBalancerStatus")]
             [Validation(Required=false)]
             public DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusApiServerLoadBalancerStatus ApiServerLoadBalancerStatus { get; set; }
             public class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusApiServerLoadBalancerStatus : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the CLB instance is locked. Valid values:</para>
+                /// <para>Indicates whether the SLB instance is locked. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>true</c></description></item>
-                /// <item><description><c>false</c></description></item>
+                /// <item><description><para><c>true</c>: The SLB instance is locked.</para>
+                /// </description></item>
+                /// <item><description><para><c>false</c>: The SLB instance is not locked.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -72,10 +84,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public bool? Locked { get; set; }
 
                 /// <summary>
-                /// <para>The billing method of the CLB instance. Valid values:</para>
+                /// <para>The billing method of the SLB instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>PrePay</c>: subscription</description></item>
-                /// <item><description><c>PayOnDemand</c>: pay-as-you-go</description></item>
+                /// <item><description><para><c>PrePay</c>: subscription</para>
+                /// </description></item>
+                /// <item><description><para><c>PayOnDemand</c>: pay-as-you-go</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -86,10 +100,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string PayType { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the CLB instance is reused. Valid values:</para>
+                /// <para>Indicates whether the SLB instance is reused. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>true</c></description></item>
-                /// <item><description><c>false</c></description></item>
+                /// <item><description><para><c>true</c>: The SLB instance is reused.</para>
+                /// </description></item>
+                /// <item><description><para><c>false</c>: The SLB instance is not reused.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -100,11 +116,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public bool? Reused { get; set; }
 
                 /// <summary>
-                /// <para>The check results of the number of backend servers of the CLB instance created for exposing Istio Pilot. Valid values:</para>
+                /// <para>The status of the number of backend servers of the SLB instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>too_much</c>: An excessive number of backend servers are created.</description></item>
-                /// <item><description><c>num_exact</c>: A proper number of backend servers are created.</description></item>
-                /// <item><description><c>too_little</c>: The number of backend servers falls short.</description></item>
+                /// <item><description><para><c>too_much</c>: The number of backend servers is greater than expected.</para>
+                /// </description></item>
+                /// <item><description><para><c>num_exact</c>: The number of backend servers is as expected.</para>
+                /// </description></item>
+                /// <item><description><para><c>too_little</c>: The number of backend servers is less than expected.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -115,13 +134,18 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string SLBBackEndServerNumStatus { get; set; }
 
                 /// <summary>
-                /// <para>The check results of the CLB instance. Valid values:</para>
+                /// <para>The status of the SLB instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>exist</c>: The CLB instance exists.</description></item>
-                /// <item><description><c>not_exist</c>: The CLB instance does not exist.</description></item>
-                /// <item><description><c>conflict</c>: Conflicts are detected.</description></item>
-                /// <item><description><c>failed</c>: The check fails.</description></item>
-                /// <item><description><c>time_out</c>: The check times out.</description></item>
+                /// <item><description><para><c>exist</c>: The SLB instance exists.</para>
+                /// </description></item>
+                /// <item><description><para><c>not_exist</c>: The SLB instance does not exist.</para>
+                /// </description></item>
+                /// <item><description><para><c>conflict</c>: A conflict is detected.</para>
+                /// </description></item>
+                /// <item><description><para><c>failed</c>: The check failed.</para>
+                /// </description></item>
+                /// <item><description><para><c>time_out</c>: The check timed out.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -134,10 +158,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether audit logs exist. Valid values:</para>
+            /// <para>The status of the audit log project. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>exist</c></description></item>
-            /// <item><description><c>not exist</c></description></item>
+            /// <item><description><para><c>exist</c>: The project exists.</para>
+            /// </description></item>
+            /// <item><description><para><c>not exist</c>: The project does not exist.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -147,22 +173,30 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             [Validation(Required=false)]
             public string AuditProjectStatus { get; set; }
 
+            /// <summary>
+            /// <para>The status of the EIP for the canary release version of Pilot.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>exist</para>
+            /// </summary>
             [NameInMap("CanaryPilotEIPStatus")]
             [Validation(Required=false)]
             public string CanaryPilotEIPStatus { get; set; }
 
             /// <summary>
-            /// <para>The check results of the CLB instance that is created for exposing Istio Pilot and used during canary release.</para>
+            /// <para>The status of Pilot load balancing for the canary release version.</para>
             /// </summary>
             [NameInMap("CanaryPilotLoadBalancerStatus")]
             [Validation(Required=false)]
             public DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusCanaryPilotLoadBalancerStatus CanaryPilotLoadBalancerStatus { get; set; }
             public class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusCanaryPilotLoadBalancerStatus : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the CLB instance is locked due to overdue payments. Valid values:</para>
+                /// <para>Indicates whether the SLB instance has a financial lock. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>true</c></description></item>
-                /// <item><description><c>false</c></description></item>
+                /// <item><description><para><c>true</c>: The SLB instance has a financial lock.</para>
+                /// </description></item>
+                /// <item><description><para><c>false</c>: The SLB instance does not have a financial lock.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -173,10 +207,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public bool? Locked { get; set; }
 
                 /// <summary>
-                /// <para>The billing method of the CLB instance. Valid values:</para>
+                /// <para>The billing method of the SLB instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>PrePay</c>: subscription</description></item>
-                /// <item><description><c>PayOnDemand</c> (default): pay-as-you-go</description></item>
+                /// <item><description><para><c>PrePay</c>: subscription</para>
+                /// </description></item>
+                /// <item><description><para><c>PayOnDemand</c> (default): pay-as-you-go</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -187,10 +223,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string PayType { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the CLB instance is reused. Valid values:</para>
+                /// <para>Indicates whether the SLB instance is reused. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>true</c>: The CLB instance is reused. Non-ASM listener configuration is detected in the listener configurations of the CLB instance.</description></item>
-                /// <item><description><c>false</c>: The CLB instance is not reused.</description></item>
+                /// <item><description><para><c>true</c>: The SLB instance is reused. A listener that is not for the service mesh is detected on the SLB instance.</para>
+                /// </description></item>
+                /// <item><description><para><c>false</c>: The SLB instance is not reused.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -201,11 +239,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public bool? Reused { get; set; }
 
                 /// <summary>
-                /// <para>The check result of the number of backend servers of the CLB instance created for exposing Istio Pilot. Valid values:</para>
+                /// <para>The status of the number of backend servers of the SLB instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>num_exact</c>: A proper number of backend servers are created.</description></item>
-                /// <item><description><c>too_much</c>: An excessive number of backend servers are created.</description></item>
-                /// <item><description><c>too_little</c>: The number of backend servers falls short.</description></item>
+                /// <item><description><para><c>num_exact</c>: The number is as expected.</para>
+                /// </description></item>
+                /// <item><description><para><c>too_much</c>: The number of backend servers is too large.</para>
+                /// </description></item>
+                /// <item><description><para><c>too_little</c>: The number of backend servers is too small.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -216,12 +257,16 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string SLBBackEndServerNumStatus { get; set; }
 
                 /// <summary>
-                /// <para>The check result of the CLB instance. Valid values:</para>
+                /// <para>Indicates whether the SLB instance exists. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>exist</c>: The CLB instance exists.</description></item>
-                /// <item><description><c>not_exist</c>: The CLB instance does not exist.</description></item>
-                /// <item><description><c>time_out</c>: The check times out.</description></item>
-                /// <item><description><c>failed</c>: The CLB instance has expired.</description></item>
+                /// <item><description><para><c>exist</c>: The SLB instance exists.</para>
+                /// </description></item>
+                /// <item><description><para><c>not_exist</c>: The SLB instance does not exist.</para>
+                /// </description></item>
+                /// <item><description><para><c>time_out</c>: A timeout occurred when obtaining the status.</para>
+                /// </description></item>
+                /// <item><description><para><c>failed</c>: The instance is invalid.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -234,12 +279,16 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether control plane logs exist. Valid values:</para>
+            /// <para>The status of the control plane log project. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>exist</c>: Control plane logs exist.</description></item>
-            /// <item><description><c>not_exist</c>: Control plane logs do not exist.</description></item>
-            /// <item><description><c>failed</c>: The check fails.</description></item>
-            /// <item><description><c>time_out</c>: The check times out.</description></item>
+            /// <item><description><para><c>exist</c>: The project exists.</para>
+            /// </description></item>
+            /// <item><description><para><c>not_exist</c>: The project does not exist.</para>
+            /// </description></item>
+            /// <item><description><para><c>failed</c>: The check failed.</para>
+            /// </description></item>
+            /// <item><description><para><c>time_out</c>: The check timed out.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -250,21 +299,27 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ControlPlaneProjectStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether Logtail is installed in clusters on the data plane.</para>
+            /// <para>The Logtail installation status of each data plane cluster.</para>
             /// </summary>
             [NameInMap("LogtailStatusRecord")]
             [Validation(Required=false)]
             public Dictionary<string, object> LogtailStatusRecord { get; set; }
 
             /// <summary>
-            /// <para>The check result of whether the EIP is associated with the API server. Valid values:</para>
+            /// <para>The status of the EIP that is attached to Pilot. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>exist</c>: The EIP exists.</description></item>
-            /// <item><description><c>not_exist</c>: The EIP does not exist.</description></item>
-            /// <item><description><c>failed</c>: The check fails.</description></item>
-            /// <item><description><c>time_out</c>: The check is timed out.</description></item>
-            /// <item><description><c>not_in_use</c>: The EIP is not associated with the API server.</description></item>
-            /// <item><description><c>locked</c>: The EIP is locked.</description></item>
+            /// <item><description><para><c>exist</c>: The EIP exists.</para>
+            /// </description></item>
+            /// <item><description><para><c>not_exist</c>: The EIP does not exist.</para>
+            /// </description></item>
+            /// <item><description><para><c>failed</c>: The check failed.</para>
+            /// </description></item>
+            /// <item><description><para><c>time_out</c>: The check timed out.</para>
+            /// </description></item>
+            /// <item><description><para><c>not_in_use</c>: The EIP is not attached to the API Server.</para>
+            /// </description></item>
+            /// <item><description><para><c>locked</c>: The EIP is locked.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -275,17 +330,19 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string PilotEIPStatus { get; set; }
 
             /// <summary>
-            /// <para>The check results of the CLB instance created for exposing Istio Pilot.</para>
+            /// <para>The status of Pilot load balancing.</para>
             /// </summary>
             [NameInMap("PilotLoadBalancerStatus")]
             [Validation(Required=false)]
             public DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusPilotLoadBalancerStatus PilotLoadBalancerStatus { get; set; }
             public class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusPilotLoadBalancerStatus : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the CLB instance is locked. Valid values:</para>
+                /// <para>Indicates whether the SLB instance is locked. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>true</c></description></item>
-                /// <item><description><c>false</c></description></item>
+                /// <item><description><para><c>true</c>: The SLB instance is locked.</para>
+                /// </description></item>
+                /// <item><description><para><c>false</c>: The SLB instance is not locked.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -296,10 +353,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public bool? Locked { get; set; }
 
                 /// <summary>
-                /// <para>The billing method of the CLB instance. Valid values:</para>
+                /// <para>The billing method of the SLB instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>PrePay</c>: subscription</description></item>
-                /// <item><description><c>PayOnDemand</c>: pay-as-you-go</description></item>
+                /// <item><description><para><c>PrePay</c>: subscription</para>
+                /// </description></item>
+                /// <item><description><para><c>PayOnDemand</c>: pay-as-you-go</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -310,10 +369,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string PayType { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the CLB instance is reused. Valid values:</para>
+                /// <para>Indicates whether the SLB instance is reused. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>true</c></description></item>
-                /// <item><description><c>false</c></description></item>
+                /// <item><description><para><c>true</c>: The SLB instance is reused.</para>
+                /// </description></item>
+                /// <item><description><para><c>false</c>: The SLB instance is not reused.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -324,11 +385,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public bool? Reused { get; set; }
 
                 /// <summary>
-                /// <para>The check results of the number of backend servers of the CLB instance created for exposing Istio Pilot. Valid values:</para>
+                /// <para>The status of the number of backend servers of the SLB instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>too_much</c>: An excessive number of backend servers are created.</description></item>
-                /// <item><description><c>num_exact</c>: A proper number of backend servers are created.</description></item>
-                /// <item><description><c>too_little</c>: The number of backend servers falls short.</description></item>
+                /// <item><description><para><c>too_much</c>: The number of backend servers is greater than expected.</para>
+                /// </description></item>
+                /// <item><description><para><c>num_exact</c>: The number of backend servers is as expected.</para>
+                /// </description></item>
+                /// <item><description><para><c>too_little</c>: The number of backend servers is less than expected.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -339,13 +403,18 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string SLBBackEndServerNumStatus { get; set; }
 
                 /// <summary>
-                /// <para>The check results of the CLB instance. Valid values:</para>
+                /// <para>The status of the SLB instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>exist</c>: The CLB instance exists.</description></item>
-                /// <item><description><c>not_exist</c>: The CLB instance does not exist.</description></item>
-                /// <item><description><c>conflict</c>: Conflicts are detected.</description></item>
-                /// <item><description><c>failed</c>: The check fails.</description></item>
-                /// <item><description><c>time_out</c>: The check times out.</description></item>
+                /// <item><description><para><c>exist</c>: The SLB instance exists.</para>
+                /// </description></item>
+                /// <item><description><para><c>not_exist</c>: The SLB instance does not exist.</para>
+                /// </description></item>
+                /// <item><description><para><c>conflict</c>: A conflict is detected.</para>
+                /// </description></item>
+                /// <item><description><para><c>failed</c>: The check failed.</para>
+                /// </description></item>
+                /// <item><description><para><c>time_out</c>: The check timed out.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -358,13 +427,18 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The status of the RAM OAuth application that is integrated with Mesh Topology. Valid values:</para>
+            /// <para>The status of the RAM OAuth application that is integrated with the service mesh topology. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>exist</c>: The RAM OAuth application exists.</description></item>
-            /// <item><description><c>reused</c>: The RAM OAuth application is reused.</description></item>
-            /// <item><description><c>not_exist</c>: The RAM OAuth application does not exist.</description></item>
-            /// <item><description><c>failed</c>: The check fails.</description></item>
-            /// <item><description><c>time_out</c>: The check times out.</description></item>
+            /// <item><description><para><c>exist</c>: The application exists.</para>
+            /// </description></item>
+            /// <item><description><para><c>reused</c>: The application is reused.</para>
+            /// </description></item>
+            /// <item><description><para><c>not_exist</c>: The application does not exist.</para>
+            /// </description></item>
+            /// <item><description><para><c>failed</c>: The check failed.</para>
+            /// </description></item>
+            /// <item><description><para><c>time_out</c>: The check timed out.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -375,12 +449,16 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string RAMApplicationStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the security group is reused. Valid values:</para>
+            /// <para>The reuse status of the service mesh security group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>reused</c>: The security group is reused.</description></item>
-            /// <item><description><c>not_reused</c>: The security group is not reused.</description></item>
-            /// <item><description><c>failed</c>: The check fails.</description></item>
-            /// <item><description><c>time_out</c>: The check times out.</description></item>
+            /// <item><description><para><c>reused</c>: The security group is reused.</para>
+            /// </description></item>
+            /// <item><description><para><c>not_reused</c>: The security group is not reused.</para>
+            /// </description></item>
+            /// <item><description><para><c>failed</c>: The check failed.</para>
+            /// </description></item>
+            /// <item><description><para><c>time_out</c>: The check timed out.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

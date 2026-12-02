@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeClusterPrometheusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The public endpoint of the Prometheus service that is used to monitor a cluster in the ASM instance.</para>
+        /// <para>The public endpoint of Prometheus.</para>
         /// 
         /// <b>Example:</b>
         /// <para>p.com</para>

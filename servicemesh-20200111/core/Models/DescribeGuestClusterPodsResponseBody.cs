@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeGuestClusterPodsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of the names of the queried pods.</para>
+        /// <para>The list of pod names in the Kubernetes cluster.</para>
         /// </summary>
         [NameInMap("PodList")]
         [Validation(Required=false)]

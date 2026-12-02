@@ -11,10 +11,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
     public class DescribeServiceMeshProxyStatusResponseBody : TeaModel {
         /// <summary>
         /// <para>The status code. Valid values:</para>
-        /// <para><c>200</c>: The operation is successful.</para>
+        /// <para>-<c> 200</c>: The status of the Istio proxy was queried.</para>
         /// <list type="bullet">
-        /// <item><description><c>403</c>: You are not authorized to perform this operation.</description></item>
-        /// <item><description><c>503</c>: A backend server error occurs.</description></item>
+        /// <item><description><para><c>403</c>: Permission denied.</para>
+        /// </description></item>
+        /// <item><description><para><c>503</c>: A backend service error occurred.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,7 +27,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -35,19 +37,23 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The information about the status of the proxies on the data plane.</para>
+        /// <para>A list of proxy statuses.</para>
         /// </summary>
         [NameInMap("ProxyStatus")]
         [Validation(Required=false)]
         public List<DescribeServiceMeshProxyStatusResponseBodyProxyStatus> ProxyStatus { get; set; }
         public class DescribeServiceMeshProxyStatusResponseBodyProxyStatus : TeaModel {
             /// <summary>
-            /// <para>The update status of the proxy. Valid values:</para>
+            /// <para>The status of the proxy. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>SYNCED</c>: The status of the proxy is updated.</description></item>
-            /// <item><description><c>NOT SENT</c>: The status of the proxy is not updated.</description></item>
-            /// <item><description><c>STALE (Never Acknowledged)</c>: Istiod has sent multiple requests to the Envoy proxy to update the status of the proxy but receives no response.</description></item>
-            /// <item><description><c>STALE</c>: Istiod has sent a request to the Envoy proxy to update the status of the proxy but receives no response.</description></item>
+            /// <item><description><para><c>SYNCED</c>: The proxy status is synchronized.</para>
+            /// </description></item>
+            /// <item><description><para><c>NOT SENT</c>: The proxy status is not synchronized.</para>
+            /// </description></item>
+            /// <item><description><para><c>STALE (Never Acknowledged)</c>: Istiod sent a proxy status update to Envoy, but an acknowledgment was never received.</para>
+            /// </description></item>
+            /// <item><description><para><c>STALE</c>: Istiod sent a proxy status update to Envoy, but an acknowledgment has not been received.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -58,7 +64,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ClusterSynced { get; set; }
 
             /// <summary>
-            /// <para>The percentage of the updated endpoints.</para>
+            /// <para>The percentage of endpoints.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -68,12 +74,16 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string EndpointPercent { get; set; }
 
             /// <summary>
-            /// <para>The update status of the endpoint. Valid values:</para>
+            /// <para>The synchronization status of the endpoint. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>SYNCED</c>: The status of the endpoint is updated.</description></item>
-            /// <item><description><c>NOT SENT</c>: The status of the endpoint is not updated.</description></item>
-            /// <item><description><c>STALE (Never Acknowledged)</c>: Istiod has sent multiple requests to the Envoy proxy to update the status of the endpoint but receives no response.</description></item>
-            /// <item><description><c>STALE</c>: Istiod has sent a request to the Envoy proxy to update the status of the endpoint but receives no response.</description></item>
+            /// <item><description><para><c>SYNCED</c>: The endpoint status is synchronized.</para>
+            /// </description></item>
+            /// <item><description><para><c>NOT SENT</c>: The endpoint status is not synchronized.</para>
+            /// </description></item>
+            /// <item><description><para><c>STALE (Never Acknowledged)</c>: Istiod sent an endpoint status update to Envoy, but an acknowledgment was never received.</para>
+            /// </description></item>
+            /// <item><description><para><c>STALE</c>: Istiod sent an endpoint status update to Envoy, but an acknowledgment has not been received.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -94,12 +104,16 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string IstioVersion { get; set; }
 
             /// <summary>
-            /// <para>The update status of the listener. Valid values:</para>
+            /// <para>The synchronization status of the listener. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>SYNCED</c>: The status of the listener is updated.</description></item>
-            /// <item><description><c>NOT SENT</c>: The status of the listener is not updated.</description></item>
-            /// <item><description><c>STALE (Never Acknowledged)</c>: Istiod has sent multiple requests to the Envoy proxy to update the status of the listener but receives no response.</description></item>
-            /// <item><description><c>STALE</c>: Istiod has sent a request to the Envoy proxy to update the status of the listener but receives no response.</description></item>
+            /// <item><description><para><c>SYNCED</c>: The listener status is synchronized.</para>
+            /// </description></item>
+            /// <item><description><para><c>NOT SENT</c>: The listener status is not synchronized.</para>
+            /// </description></item>
+            /// <item><description><para><c>STALE (Never Acknowledged)</c>: Istiod sent a listener status update to Envoy, but an acknowledgment was never received.</para>
+            /// </description></item>
+            /// <item><description><para><c>STALE</c>: Istiod sent a listener status update to Envoy, but an acknowledgment has not been received.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -110,7 +124,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ListenerSynced { get; set; }
 
             /// <summary>
-            /// <para>The ID of the proxy on the data plane.</para>
+            /// <para>The ID of the proxy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>119q****</para>
@@ -120,7 +134,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ProxyId { get; set; }
 
             /// <summary>
-            /// <para>The version number of a proxy on the data plane.</para>
+            /// <para>The version of the proxy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.9.7</para>
@@ -130,12 +144,16 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ProxyVersion { get; set; }
 
             /// <summary>
-            /// <para>The update status of the route. Valid values:</para>
+            /// <para>The synchronization status of the route. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>SYNCED</c>: The status of the route is updated.</description></item>
-            /// <item><description><c>NOT SENT</c>: The status of the route is not updated.</description></item>
-            /// <item><description><c>STALE (Never Acknowledged)</c>: Istiod has sent multiple requests to the Envoy proxy to update the status of the route but receives no response.</description></item>
-            /// <item><description><c>STALE</c>: Istiod has sent a request to the Envoy proxy to update the status of the route but receives no response.</description></item>
+            /// <item><description><para><c>SYNCED</c>: The route status is synchronized.</para>
+            /// </description></item>
+            /// <item><description><para><c>NOT SENT</c>: The route status is not synchronized.</para>
+            /// </description></item>
+            /// <item><description><para><c>STALE (Never Acknowledged)</c>: Istiod sent a route status update to Envoy, but an acknowledgment was never received.</para>
+            /// </description></item>
+            /// <item><description><para><c>STALE</c>: Istiod sent a route status update to Envoy, but an acknowledgment has not been received.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -148,7 +166,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>31d3a0f0-07ed-4f6e-9004-1804498c****</para>

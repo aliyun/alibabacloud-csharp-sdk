@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class TagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The region ID of the Service Mesh (ASM) instance.</para>
+        /// <para>The ID of the region where the Service Mesh instance is located.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the ASM instances.</para>
+        /// <para>A list of mesh instance IDs.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ResourceId")]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The resource type. Set the value to <c>servicemesh</c>.</para>
+        /// <para>A required parameter. Set the value to <c>servicemesh</c>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tags.</para>
+        /// <para>The list of tags.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Tag")]
@@ -48,14 +48,19 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public List<TagResourcesRequestTag> Tag { get; set; }
         public class TagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag keys.</para>
-            /// <para>The following limits apply:</para>
+            /// <para>The tag key.</para>
+            /// <para>Constraints:</para>
             /// <list type="bullet">
-            /// <item><description>The key of tag N cannot be an empty string.</description></item>
-            /// <item><description>Valid values of N: 1 to 20.</description></item>
-            /// <item><description>The tag key can be up to 128 characters in length.</description></item>
-            /// <item><description>The tag key cannot start with <c>aliyun</c> or <c>acs:</c>.</description></item>
-            /// <item><description>The tag key cannot contain <c>http://</c> or <c>https://</c>.</description></item>
+            /// <item><description><para>The tag key cannot be an empty string.</para>
+            /// </description></item>
+            /// <item><description><para>The tag key can be up to 128 characters in length.</para>
+            /// </description></item>
+            /// <item><description><para>The tag key cannot start with <c>aliyun</c> or <c>acs:</c>.</para>
+            /// </description></item>
+            /// <item><description><para>The tag key cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// </description></item>
+            /// <item><description><para>Must not contain <c>http://</c> or <c>https://</c>.</para>
+            /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -67,13 +72,17 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag values.</para>
-            /// <para>The following limits apply:</para>
+            /// <para>The tag value.</para>
+            /// <para>Constraints:</para>
             /// <list type="bullet">
-            /// <item><description>The value of tag N cannot be an empty string.</description></item>
-            /// <item><description>Valid values of N: 1 to 20.</description></item>
-            /// <item><description>The tag value can be up to 128 characters in length.</description></item>
-            /// <item><description>The tag value cannot contain <c>http://</c> or <c>https://</c>.</description></item>
+            /// <item><description><para>The tag value cannot be an empty string.</para>
+            /// </description></item>
+            /// <item><description><para>The tag value can be up to 128 characters in length.</para>
+            /// </description></item>
+            /// <item><description><para>The tag value cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// </description></item>
+            /// <item><description><para>Cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 

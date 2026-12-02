@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class ReActivateAuditResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the project that is used to store audit logs.</para>
+        /// <para>The name of the SLS project for the mesh audit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>k8s-log-c0703599f695f4b8fa1c6492a33af****</para>

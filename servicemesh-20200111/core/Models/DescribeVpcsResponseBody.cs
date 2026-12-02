@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeVpcsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries returned on a single page.</para>
+        /// <para>The maximum number of records returned by this request</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that marks the end of the current returned page. If this parameter is empty, it indicates that you have retrieved all the data.</para>
+        /// <para>Indicates the position where the current call returns reading to. Empty indicates that all data has been read</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>Request ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>BD65C0AD-D3C6-48D3-8D93-38D2015C****</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned. By default, this parameter is not returned.</para>
+        /// <para>The total amount of data under the current request conditions. This parameter is optional and can be omitted by default</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -51,17 +51,17 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The list of VPCs that are available in the specified region.</para>
+        /// <para>List of available VPCs in the specified region</para>
         /// </summary>
         [NameInMap("Vpcs")]
         [Validation(Required=false)]
         public List<DescribeVpcsResponseBodyVpcs> Vpcs { get; set; }
         public class DescribeVpcsResponseBodyVpcs : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the VPC is the default VPC in the specified region. Valid values:</para>
+            /// <para>Whether it is the default VPC for the region, values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: yes</description></item>
-            /// <item><description><c>false</c>: no</description></item>
+            /// <item><description><c>true</c>: Default VPC</description></item>
+            /// <item><description><c>false</c>: Not the default VPC</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -72,10 +72,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public bool? IsDefault { get; set; }
 
             /// <summary>
-            /// <para>The status of the VPC. Valid values:</para>
+            /// <para>The status of the VPC, values:</para>
             /// <list type="bullet">
-            /// <item><description><c>Pending</c>: The VPC is being configured.</description></item>
-            /// <item><description><c>Available</c>: The VPC is available for use.</description></item>
+            /// <item><description><c>Pending</c>: Configuring</description></item>
+            /// <item><description><c>Available</c>: Available</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The ID of a VPC.</para>
+            /// <para>The ID of the VPC</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-bp1qkf2o3xmqc2519****</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The name of the VPC.</para>
+            /// <para>VPC name</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-test</para>

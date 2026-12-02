@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class ListWaypointsResponseBody : TeaModel {
         /// <summary>
-        /// <para>Base64 encoded string. If it is empty, it means that all waypoints have been obtained; if it is not empty, this value should be included in the next list, and you can continue to obtain it from the offset that ends this time.</para>
+        /// <para>A Base64-encoded string. If this parameter is empty, all waypoints have been returned. If this parameter is not empty, include it in your next request to retrieve the next page of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6MjY4Njc5Miwic3RhcnQiOiJkZWZhdWx0L2Jvb2tpbmZvLXByb2R1Y3RwYWdlXHUwMDAwIn0</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The configurations of waypoint proxies.</para>
+        /// <para>A list of Waypoint configurations.</para>
         /// </summary>
         [NameInMap("Waypoints")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string HPAEnabled { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of waypoint proxy pods when HPA is enabled.</para>
+            /// <para>The maximum number of replicas for HPA.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string HPAMaxReplicas { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of waypoint proxy pods when HPA is enabled.</para>
+            /// <para>The minimum number of replicas for HPA.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string HPAMinReplicas { get; set; }
 
             /// <summary>
-            /// <para>The expected CPU utilization when HPA is enabled.</para>
+            /// <para>The target CPU utilization for HPA.</para>
             /// 
             /// <b>Example:</b>
             /// <para>93</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string HPATargetCPU { get; set; }
 
             /// <summary>
-            /// <para>The expected memory usage when HPA is enabled.</para>
+            /// <para>The target memory usage for HPA.</para>
             /// 
             /// <b>Example:</b>
             /// <para>91</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string HPATargetMemory { get; set; }
 
             /// <summary>
-            /// <para>The maximum amount of CPU resources that are available to the waypoint proxy pods.</para>
+            /// <para>The CPU resource limit for the Waypoint pod.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000m</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string LimitCPU { get; set; }
 
             /// <summary>
-            /// <para>The maximum amount of memory resources that are available to the waypoint proxy pods.</para>
+            /// <para>The memory resource limit for the Waypoint pod.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1024Mi</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string LimitMemory { get; set; }
 
             /// <summary>
-            /// <para>The name of the gateway resource for the waypoint proxy. If the waypoint proxy applies to a service account, the name is the service account name. If the waypoint proxy applies to the entire namespace, the name is <c>namespace</c>.</para>
+            /// <para>The name of the Gateway resource for the Waypoint. If the Waypoint applies to a service account, this value is the same as the service account name. If the Waypoint applies to a namespace, the name is <c>namespace</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>namespace</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Namespace { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether waypoint proxy pods are preferentially scheduled to elastic container instances.</para>
+            /// <para>Indicates whether the Waypoint is preferentially scheduled to Elastic Container Instance (ECI) nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string PreferECI { get; set; }
 
             /// <summary>
-            /// <para>The number of waypoint proxy pods.</para>
+            /// <para>The number of replicas for the Waypoint pod.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Replicas { get; set; }
 
             /// <summary>
-            /// <para>The amount of CPU resources requested by the waypoint proxy pods.</para>
+            /// <para>The CPU resources requested for the Waypoint pod.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100m</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string RequestCPU { get; set; }
 
             /// <summary>
-            /// <para>The amount of memory resources requested by the waypoint proxy pods.</para>
+            /// <para>The memory resources requested for the Waypoint pod.</para>
             /// 
             /// <b>Example:</b>
             /// <para>128Mi</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string RequestMemory { get; set; }
 
             /// <summary>
-            /// <para>The service account to which the waypoint proxy applies. If no value is returned for this parameter, the waypoint proxy applies to the entire namespace.</para>
+            /// <para>The service account for which the Waypoint is effective. If this parameter is empty, the Waypoint applies to the entire namespace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bookinfo-productpage</para>

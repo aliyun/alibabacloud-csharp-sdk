@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeGuestClusterPodsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Kubernetes cluster that is added to the ASM instance.</para>
+        /// <para>The ID of the Kubernetes cluster that is added to the service mesh.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The service mesh ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

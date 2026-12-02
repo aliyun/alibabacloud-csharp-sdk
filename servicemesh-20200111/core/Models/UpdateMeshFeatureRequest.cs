@@ -12,8 +12,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         /// <summary>
         /// <para>Specifies whether to enable access log collection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables access log collection.</description></item>
-        /// <item><description><c>false</c>: disables access log collection.</description></item>
+        /// <item><description><para><c>true</c>: enables access log collection.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables access log collection.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -25,10 +27,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? AccessLogEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable access logging. Valid values:</para>
+        /// <para>Specifies whether to enable access logs. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>&quot;&quot;</c>: disables access logging.</description></item>
-        /// <item><description><c>/dev/stdout</c>: enables access logging. Access logs are written to /dev/stdout.</description></item>
+        /// <item><description><para><c>&quot;&quot;</c>: disables access logs.</para>
+        /// </description></item>
+        /// <item><description><para><c>/dev/stdout</c>: enables access logs.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -39,7 +43,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string AccessLogFile { get; set; }
 
         /// <summary>
-        /// <para>The custom format of access logs. To set this parameter, make sure that you have enabled access log collection. The value must be a JSON string. The following key names must be contained: authority_for, bytes_received, bytes_sent, downstream_local_address, downstream_remote_address, duration, istio_policy_status, method, path, protocol, requested_server_name, response_code, response_flags, route_name, start_time, trace_id, upstream_cluster, upstream_host, upstream_local_address, upstream_service_time, upstream_transport_failure_reason, user_agent, and x_forwarded_for.</para>
+        /// <para>The custom format of access logs. This parameter is ignored if access log collection is disabled. The value must be a JSON string. The JSON string must contain the following keys: authority_for, bytes_received, bytes_sent, downstream_local_address, downstream_remote_address, duration, istio_policy_status, method, path, protocol, requested_server_name, response_code, response_flags, route_name, start_time, trace_id, upstream_cluster, upstream_host, upstream_local_address, upstream_service_time, upstream_transport_failure_reason, user_agent, and x_forwarded_for.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;authority_for&quot;:&quot;%REQ(:AUTHORITY)%&quot;,&quot;bytes_received&quot;:&quot;%BYTES_RECEIVED%&quot;,&quot;bytes_sent&quot;:&quot;%BYTES_SENT%&quot;,&quot;downstream_local_address&quot;:&quot;%DOWNSTREAM_LOCAL_ADDRESS%&quot;,&quot;downstream_remote_address&quot;:&quot;%DOWNSTREAM_REMOTE_ADDRESS%&quot;,&quot;duration&quot;:&quot;%DURATION%&quot;,&quot;istio_policy_status&quot;:&quot;%DYNAMIC_METADATA(istio.mixer:status)%&quot;,&quot;method&quot;:&quot;%REQ(:METHOD)%&quot;,&quot;path&quot;:&quot;%REQ(X-ENVOY-ORIGINAL-PATH?:PATH)%&quot;,&quot;protocol&quot;:&quot;%PROTOCOL%&quot;,&quot;request_id&quot;:&quot;%REQ(X-REQUEST-ID)%&quot;,&quot;requested_server_name&quot;:&quot;%REQUESTED_SERVER_NAME%&quot;,&quot;response_code&quot;:&quot;%RESPONSE_CODE%&quot;,&quot;response_flags&quot;:&quot;%RESPONSE_FLAGS%&quot;,&quot;route_name&quot;:&quot;%ROUTE_NAME%&quot;,&quot;start_time&quot;:&quot;%START_TIME%&quot;,&quot;trace_id&quot;:&quot;%REQ(X-B3-TRACEID)%&quot;,&quot;upstream_cluster&quot;:&quot;%UPSTREAM_CLUSTER%&quot;,&quot;upstream_host&quot;:&quot;%UPSTREAM_HOST%&quot;,&quot;upstream_local_address&quot;:&quot;%UPSTREAM_LOCAL_ADDRESS%&quot;,&quot;upstream_service_time&quot;:&quot;%RESP(X-ENVOY-UPSTREAM-SERVICE-TIME)%&quot;,&quot;upstream_transport_failure_reason&quot;:&quot;%UPSTREAM_TRANSPORT_FAILURE_REASON%&quot;,&quot;user_agent&quot;:&quot;%REQ(USER-AGENT)%&quot;,&quot;x_forwarded_for&quot;:&quot;%REQ(X-FORWARDED-FOR)%&quot;}</para>
@@ -49,7 +53,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string AccessLogFormat { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the collection of access logs of ASM gateways to Simple Log Service.</para>
+        /// <para>Specifies whether to collect the access logs of the ASM gateway to Simple Log Service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -59,7 +63,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? AccessLogGatewayEnabled { get; set; }
 
         /// <summary>
-        /// <para>The retention period for the access logs of the sidecar proxy. Unit: day. The logs are collected by using Log Service. For example, <c>30</c> indicates 30 days.</para>
+        /// <para>The retention period of the access logs of the ingress gateway that are collected in SLS. Unit: days. For example, <c>30</c> indicates 30 days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -69,7 +73,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? AccessLogGatewayLifecycle { get; set; }
 
         /// <summary>
-        /// <para>The custom project on which the Log Service collects logs.</para>
+        /// <para>The custom SLS project to which access logs are collected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mesh-log-cf245a429b6ff4b6e97f20797758e****</para>
@@ -79,10 +83,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string AccessLogProject { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable gRPC Access Log Service (ALS) for Envoy. Valid values:</para>
+        /// <para>Specifies whether to enable the gRPC Access Log Service (ALS) of Envoy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables gRPC ALS for Envoy.</description></item>
-        /// <item><description><c>false</c>: disables gRPC ALS for Envoy.</description></item>
+        /// <item><description><para><c>true</c>: enables the gRPC ALS of Envoy.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables the gRPC ALS of Envoy.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -94,7 +100,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? AccessLogServiceEnabled { get; set; }
 
         /// <summary>
-        /// <para>The endpoint of gRPC ALS for Envoy.</para>
+        /// <para>The endpoint of the gRPC ALS of Envoy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.0.0.0</para>
@@ -104,7 +110,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string AccessLogServiceHost { get; set; }
 
         /// <summary>
-        /// <para>The port of gRPC ALS for Envoy.</para>
+        /// <para>The port of the gRPC ALS of Envoy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9999</para>
@@ -114,7 +120,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? AccessLogServicePort { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the collection of access logs of sidecar proxies to Simple Log Service.</para>
+        /// <para>Specifies whether to collect the access logs of the sidecar proxy to Simple Log Service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -124,7 +130,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? AccessLogSidecarEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable automatic diagnostics for the ASM instance. If you enable this feature, the ASM instance is automatically diagnosed when you modify Istio resources in the ASM instance.</para>
+        /// <para>The retention period of the access logs of the sidecar proxy that are collected in SLS. Unit: days. For example, <c>30</c> indicates 30 days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -134,8 +140,8 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? AccessLogSidecarLifecycle { get; set; }
 
         /// <summary>
-        /// <para>The name of the Log Service project that is used for mesh audit.</para>
-        /// <para>Default value: <c>mesh-log-{ASM instance ID}</c>.</para>
+        /// <para>The SLS project that is used for mesh audit.</para>
+        /// <para>Default value: <c>mesh-log-{meshId}</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mesh-log-c08ba3fd1e64xxb0f8cc1ad8****</para>
@@ -145,10 +151,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string AuditProject { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable automatic sidecar proxy injection by using pod annotations. Valid values:</para>
+        /// <para>Specifies whether to enable automatic sidecar proxy injection using pod annotations. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables automatic sidecar proxy injection by using pod annotations.</description></item>
-        /// <item><description><c>false</c>: disables automatic sidecar proxy injection by using pod annotations.</description></item>
+        /// <item><description><para><c>true</c>: enables automatic sidecar proxy injection using pod annotations.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables automatic sidecar proxy injection using pod annotations.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -160,7 +168,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? AutoInjectionPolicyEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use the Kubernetes API of clusters on the data plane to access Istio resources. To use this feature, the version of the ASM instance must be V1.9.7.93 or later.</para>
+        /// <para>Specifies whether to enable data plane clusters to access Istio resources using the Kubernetes API. This feature is available only for ASM instances of v1.9.7.93 or later.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -170,20 +178,24 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? CRAggregationEnabled { get; set; }
 
         /// <summary>
-        /// <para>The certificate chain from the CA certificate to the root certificate. At least two certificates are included in the chain.</para>
+        /// <para>The certificate chain from the CA certificate to the root certificate. The certificate chain must contain at least two certificates.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Base64 encoded PEM cert chain.</para>
+        /// <para>Base64-encoded PEM certificate chain.</para>
         /// </summary>
         [NameInMap("CertChain")]
         [Validation(Required=false)]
         public string CertChain { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the feature of controlling the OPA injection scope. Valid values:</para>
+        /// <para>The instance type of the service mesh. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables the feature.</description></item>
-        /// <item><description><c>false</c>: disables the feature.</description></item>
+        /// <item><description><para><c>standard</c>: Standard Edition.</para>
+        /// </description></item>
+        /// <item><description><para><c>enterprise</c>: Enterprise Edition.</para>
+        /// </description></item>
+        /// <item><description><para><c>ultimate</c>: Ultimate Edition.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -194,10 +206,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ClusterSpec { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the Container Network Interface (CNI) plug-in. Valid values:</para>
+        /// <para>Specifies whether to enable Container Network Interface (CNI). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables the CNI plug-in.</description></item>
-        /// <item><description><c>false</c>: disables the CNI plug-in.</description></item>
+        /// <item><description><para><c>true</c>: enables CNI.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables CNI.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -209,7 +223,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? CniEnabled { get; set; }
 
         /// <summary>
-        /// <para>The namespaces to be excluded for the CNI plug-in.</para>
+        /// <para>The namespaces that are excluded from CNI.</para>
         /// 
         /// <b>Example:</b>
         /// <para>kube-system</para>
@@ -219,7 +233,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string CniExcludeNamespaces { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to delay application container startup until the sidecar proxy container is started in a pod.</para>
+        /// <para>The degree of parallelism for the sidecar proxy on the data plane.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -229,10 +243,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? Concurrency { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the external service registry. Valid values:</para>
+        /// <para>Specifies whether to use an external service registry. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables the external service registry.</description></item>
-        /// <item><description><c>false</c>: disables the external service registry.</description></item>
+        /// <item><description><para><c>true</c>: uses an external service registry.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: does not use an external service registry.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -244,7 +260,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? ConfigSourceEnabled { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the Nacos registry.</para>
+        /// <para>The ID of the Nacos instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mse-cn-tl326******</para>
@@ -254,10 +270,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ConfigSourceNacosID { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use a custom Prometheus instance. Valid values:</para>
+        /// <para>Specifies whether to use a self-managed Prometheus instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: uses a custom Prometheus instance.</description></item>
-        /// <item><description><c>false</c>: does not use a custom Prometheus instance.</description></item>
+        /// <item><description><para><c>true</c>: uses a self-managed Prometheus instance.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: does not use a self-managed Prometheus instance.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -269,10 +287,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? CustomizedPrometheus { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use a self-managed Zipkin system to collect tracing data. Valid values:</para>
+        /// <para>Specifies whether to use a self-managed Zipkin system. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: uses a self-managed Zipkin system.</description></item>
-        /// <item><description><c>false</c>: does not use a self-managed Zipkin system.</description></item>
+        /// <item><description><para><c>true</c>: uses a self-managed Zipkin system.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: does not use a self-managed Zipkin system.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -284,10 +304,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? CustomizedZipkin { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable DNS proxy. Valid values:</para>
+        /// <para>Specifies whether to enable DNS proxying. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables the DNS proxy feature.</description></item>
-        /// <item><description><c>false</c>: disables the DNS proxy feature.</description></item>
+        /// <item><description><para><c>true</c>: enables DNS proxying.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables DNS proxying.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -299,15 +321,15 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? DNSProxyingEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies the default scheduling configurations that ASM delivers to components on the data plane. You can configure <c>nodeSelector</c> and <c>tolerations</c> in the JSON format.</para>
+        /// <para>The default scheduling configurations that ASM delivers to the data plane components. You can configure <c>nodeSelector</c> and <c>tolerations</c> in the JSON format.</para>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>Modifying the value of this parameter is a high-risk operation. The modification will cause all components on the data plane of ASM to restart. Exercise caution before modifying the value of this parameter.</para>
+        /// <item><description><para>Modifying this parameter is a high-risk operation. This operation restarts all data plane components in the ASM instance. Proceed with caution.</para>
         /// </description></item>
-        /// <item><description><para>The configurations specified by this parameter do not apply to ASM gateways. You can configure gateway-specific scheduling on ASM gateways.</para>
+        /// <item><description><para>These configurations do not apply to ASM gateways. To configure scheduling for an ASM gateway, specify the scheduling configurations in the gateway settings.</para>
         /// </description></item>
         /// </list>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;tolerations&quot;:[{&quot;key&quot;:&quot;test-taints&quot;, &quot;operator&quot;:&quot;Exists&quot;, &quot;effect&quot;:&quot;NoSchedule&quot;}], &quot;nodeSelector&quot;:{&quot;kubernetes.io/hostname&quot;:&quot;test-nodes&quot;}}</para>
@@ -317,7 +339,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string DefaultComponentsScheduleConfig { get; set; }
 
         /// <summary>
-        /// <para>The label selectors used to specify the namespaces of the clusters on the data plane for selective service discovery.</para>
+        /// <para>The label selectors for the namespaces of the data plane. The selectors are used for selective service discovery.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;matchExpressions&quot;:[{&quot;key&quot;:&quot;asm-discovery&quot;,&quot;operator&quot;:&quot;Exists&quot;}]}]</para>
@@ -327,10 +349,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string DiscoverySelectors { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable Dubbo Filter. Valid values:</para>
+        /// <para>Specifies whether to enable the Dubbo filter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables Dubbo Filter.</description></item>
-        /// <item><description><c>false</c>: disables Dubbo Filter.</description></item>
+        /// <item><description><para><c>true</c>: enables the Dubbo filter.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables the Dubbo filter.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -342,10 +366,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? DubboFilterEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the mesh audit feature. To enable this feature, make sure that you have activated <a href="https://sls.console.aliyun.com/">Log Service</a>. Valid values:</para>
+        /// <para>Specifies whether to enable mesh audit. To enable this feature, you must activate <a href="https://sls.console.aliyun.com/">Simple Log Service</a>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables the mesh audit feature.</description></item>
-        /// <item><description><c>false</c>: disables the mesh audit feature.</description></item>
+        /// <item><description><para><c>true</c>: enables mesh audit.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables mesh audit.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -357,7 +383,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? EnableAudit { get; set; }
 
         /// <summary>
-        /// <para>The ports for which outbound traffic is redirected to the sidecar proxy.</para>
+        /// <para>Specifies whether to enable automatic diagnostics for the service mesh. If you enable this feature, the service mesh is automatically diagnosed when you modify an Istio resource in the service mesh.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -367,7 +393,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? EnableAutoDiagnosis { get; set; }
 
         /// <summary>
-        /// <para>Specifies the authentication token of an ARMS Prometheus instance when the Mesh Topology feature is enabled and ARMS Prometheus is used to collect monitoring metrics. The token is used to allow Mesh Topology to access the ARMS Prometheus instance. The token is in the JSON format. The key in the JSON object is the ID of the cluster on the data plane, and the value is the authentication token of the ARMS Prometheus instance deployed in the cluster.</para>
+        /// <para>Specifies whether to load the bootstrap configurations before the sidecar proxy starts.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -377,7 +403,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? EnableBootstrapXdsAgent { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the rollback feature for Istio resources.</para>
+        /// <para>Specifies whether to enable the history revision management feature for Istio resources in Service Mesh (ASM).</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -389,8 +415,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic sidecar proxy injection for all namespaces. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables automatic sidecar proxy injection for all namespaces.</description></item>
-        /// <item><description><c>false</c>: disables automatic sidecar proxy injection for all namespaces.</description></item>
+        /// <item><description><para><c>true</c>: enables automatic sidecar proxy injection for all namespaces.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables automatic sidecar proxy injection for all namespaces.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -402,10 +430,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? EnableNamespacesByDefault { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable Secret Discovery Service (SDS). Valid values:</para>
+        /// <para>Specifies whether to enable the Secret Discovery Service (SDS). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables SDS.</description></item>
-        /// <item><description><c>false</c>: disables SDS.</description></item>
+        /// <item><description><para><c>true</c>: enables the SDS.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables the SDS.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -417,7 +447,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? EnableSDSServer { get; set; }
 
         /// <summary>
-        /// <para>The IP addresses of external services to which traffic is not intercepted.</para>
+        /// <para>The IP address ranges for which outbound traffic is not intercepted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100.100.XXX.XXX</para>
@@ -427,7 +457,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ExcludeIPRanges { get; set; }
 
         /// <summary>
-        /// <para>The ports for which inbound traffic is not redirected to the sidecar proxy. Separate multiple ports with commas (,).</para>
+        /// <para>A comma-separated list of inbound ports that are excluded from redirection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80,81</para>
@@ -437,7 +467,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ExcludeInboundPorts { get; set; }
 
         /// <summary>
-        /// <para>The ports for which outbound traffic is not redirected to the sidecar proxy. Separate multiple ports with commas (,).</para>
+        /// <para>A comma-separated list of outbound ports that are excluded from redirection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80,81</para>
@@ -447,31 +477,30 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ExcludeOutboundPorts { get; set; }
 
         /// <summary>
-        /// <para>The updated certificate authority (CA) certificate. You can modify this parameter only if you use a custom certificate when you create an ASM instance.</para>
+        /// <para>The new CA certificate. You can modify this parameter only if you used a custom certificate when you created the service mesh.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Base64 encoded PEM certificate.</para>
+        /// <para>Base64-encoded PEM certificate.</para>
         /// </summary>
         [NameInMap("ExistingCaCert")]
         [Validation(Required=false)]
         public string ExistingCaCert { get; set; }
 
         /// <summary>
-        /// <para>The updated CA certificate key. You can modify this parameter only if you use a custom certificate when you create an ASM instance.</para>
+        /// <para>The new CA key. You can modify this parameter only if you used a custom certificate when you created the service mesh.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Base64 encoded PEM
-        ///  private key.</para>
+        /// <para>Base64-encoded PEM private key.</para>
         /// </summary>
         [NameInMap("ExistingCaKey")]
         [Validation(Required=false)]
         public string ExistingCaKey { get; set; }
 
         /// <summary>
-        /// <para>The updated root certificate. You can modify this parameter only if you use a custom certificate when you create a Service Mesh (ASM) instance.</para>
+        /// <para>The new root certificate. You can modify this parameter only if you used a custom certificate when you created the service mesh.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Base64 encoded PEM certificate.</para>
+        /// <para>Base64-encoded PEM certificate.</para>
         /// </summary>
         [NameInMap("ExistingRootCaCert")]
         [Validation(Required=false)]
@@ -480,8 +509,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         /// <summary>
         /// <para>Specifies whether to enable gateway configuration filtering. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables gateway configuration filtering.</description></item>
-        /// <item><description><c>false</c>: disables gateway configuration filtering.</description></item>
+        /// <item><description><para><c>true</c>: enables gateway configuration filtering.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables gateway configuration filtering.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -495,8 +526,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         /// <summary>
         /// <para>Specifies whether to enable Gateway API. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables Gateway API.</description></item>
-        /// <item><description><c>false</c>: disables Gateway API.</description></item>
+        /// <item><description><para><c>true</c>: enables Gateway API.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables Gateway API.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -508,7 +541,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? GatewayAPIEnabled { get; set; }
 
         /// <summary>
-        /// <para>Other metrics of the sidecar proxy on the data plane.</para>
+        /// <para>Specifies whether to wait for the sidecar proxy container to start before the application container starts when a pod is being started.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -518,10 +551,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? HoldApplicationUntilProxyStarts { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to support HTTP 1.0. Valid values:</para>
+        /// <para>Specifies whether to enable support for HTTP 1.0. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: supports HTTP 1.0.</description></item>
-        /// <item><description><c>false</c>: does not support HTTP 1.0.</description></item>
+        /// <item><description><para><c>true</c>: enables support for HTTP 1.0.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables support for HTTP 1.0.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -533,7 +568,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? Http10Enabled { get; set; }
 
         /// <summary>
-        /// <para>The IP addresses of external services to which traffic is intercepted.</para>
+        /// <para>The IP address ranges for which outbound traffic is intercepted.</para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
@@ -545,7 +580,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string IncludeIPRanges { get; set; }
 
         /// <summary>
-        /// <para>The ports for which inbound traffic is redirected to the sidecar proxy.</para>
+        /// <para>The inbound ports for which traffic is redirected to the sidecar proxy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80,81</para>
@@ -555,7 +590,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string IncludeInboundPorts { get; set; }
 
         /// <summary>
-        /// <para>The log level of the sidecar proxy on the data plane. Log levels include <c>none</c>, <c>error</c>, <c>warn</c>, <c>info</c>, and <c>debug</c>. The levels correspond to different amounts of information reported by the logs. For example, none-level logs report the least information, while debug-level logs report the most information.</para>
+        /// <para>The outbound ports for which traffic is redirected to the sidecar proxy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8000,8001</para>
@@ -565,7 +600,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string IncludeOutboundPorts { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to create a Classic Load Balancer (CLB) instance for accessing Mesh Topology of Service Mesh (ASM).</para>
+        /// <para>Specifies whether to create a Classic Load Balancer (CLB) instance for accessing the ASM mesh topology.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -575,7 +610,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? IntegrateKiali { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to load the bootstrap configuration before the sidecar proxy is started.</para>
+        /// <para>The mode of inbound traffic interception by the sidecar proxy. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para><c>REDIRECT</c>: the default interception mode. The sidecar proxy intercepts inbound traffic using redirection.</para>
+        /// </description></item>
+        /// <item><description><para><c>TPROXY</c>: the transparent proxy mode. The sidecar proxy intercepts inbound traffic using a transparent proxy.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>TPROXY</para>
@@ -585,13 +626,8 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string InterceptionMode { get; set; }
 
         /// <summary>
-        /// <para>Specifies the default scheduling configurations that ASM delivers to components on the data plane. You can configure <c>nodeSelector</c> and tolerations in the JSON format.</para>
-        /// <remarks>
-        /// <list type="bullet">
-        /// <item><description>Modifying the value of this parameter is a high-risk operation. The modification will cause all components on the data plane of ASM to restart. Exercise caution before modifying the value of this parameter.</description></item>
-        /// <item><description>The configurations specified by this parameter do not apply to the ASM gateway. You can configure gateway-specific scheduling on the ASM gateway.</description></item>
-        /// </list>
-        /// </remarks>
+        /// <para>If you enable the mesh topology feature and use ARMS Prometheus to collect metrics, and the ARMS Prometheus instance has a token-based authentication configuration, you can use this parameter to specify the authentication token. This authorizes the mesh topology to access the ARMS Prometheus instance.
+        /// The value is a JSON-encoded string. The key in the JSON object is the ID of the data plane cluster, and the value is the authentication token of the ARMS Prometheus instance that is installed in the data plane cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;c31e3b******5634b&quot;:&quot;token_example&quot;}</para>
@@ -601,10 +637,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string KialiArmsAuthTokens { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the Mesh Topology feature. To enable this feature, make sure that you have enabled Prometheus monitoring. If Prometheus monitoring is disabled, the Mesh Topology feature must be disabled. Valid values:````</para>
+        /// <para>Specifies whether to enable the mesh topology feature. To enable this feature, you must first enable Prometheus to collect metrics. If you disable Prometheus to collect metrics, this feature is forcibly disabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables the Mesh Topology feature.</description></item>
-        /// <item><description><c>false</c>: disables the Mesh Topology feature.</description></item>
+        /// <item><description><para><c>true</c>: enables the mesh topology feature.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables the mesh topology feature.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -616,9 +654,9 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? KialiEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies Classic Load Balancer (CLB) instances by using annotations when the Mesh Topology feature is enabled. These CLB instances are used to access the Mesh Topology feature in different clusters.</para>
-        /// <para>This parameter is a JSON-encoded string. The key in the JSON object is the ID of a cluster on the data plane, and the value is the annotation content of the Mesh Topology service in the cluster.</para>
-        /// <para>For more information about how to configure CLB instances by using annotations, see <a href="https://www.alibabacloud.com/help/container-service-for-kubernetes/latest/use-annotations-to-configure-load-balancing-1">Add annotations to the YAML file of a Service to configure CLB instances</a>.</para>
+        /// <para>If you enable the mesh topology feature and create a CLB instance to access the mesh topology, you can use this parameter to configure the CLB instance for the mesh topology service in different clusters using annotations.</para>
+        /// <para>The value is a JSON-encoded string. The key in the JSON object is the ID of the data plane cluster, and the value is the annotation of the mesh topology service in the data plane cluster.</para>
+        /// <para>For more information about how to configure a CLB instance using annotations, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/container-service-for-kubernetes/latest/use-annotations-to-configure-load-balancing-1">Use annotations to configure a Classic Load Balancer (CLB) instance</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;c31e3b******5634b&quot;:{&quot;service.beta.kubernetes.io/alibaba-cloud-loadbalancer-address-type&quot;:&quot;intranet&quot;}}</para>
@@ -628,7 +666,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string KialiServiceAnnotations { get; set; }
 
         /// <summary>
-        /// <para>The labels for isolated workloads.</para>
+        /// <para>The labels of the workloads that are offloaded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>name=xx,region=xx</para>
@@ -638,7 +676,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string LabelsForOffloadedWorkloads { get; set; }
 
         /// <summary>
-        /// <para>The lifecycle of the sidecar proxy.</para>
+        /// <para>The lifecycle of the istio-proxy container.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;postStart&quot;:{&quot;exec&quot;:{&quot;command&quot;:[&quot;pilot-agent&quot;,&quot;wait&quot;]}},&quot;preStop&quot;:{&quot;exec&quot;:{&quot;command&quot;:[&quot;/bin/sh&quot;,&quot;-c&quot;,&quot;sleep 15&quot;]}}}</para>
@@ -648,15 +686,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Lifecycle { get; set; }
 
         /// <summary>
-        /// <para>The configurations of cross-region load balancing. Valid values:</para>
+        /// <para>The configurations of locality-based load balancing. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><c>failover</c>: the configurations of cross-region failover. Example:</description></item>
         /// </list>
-        /// <!---->
-        /// 
-        /// <pre><c>failover: [// Cross-region failover configurations of the struct type. 
+        /// <pre><c>    failover: [//  struct, the configurations of cross-region failover.
         ///         {
-        ///             // If a service fails in the China (Beijing) region, the traffic is redirected to the same service in the China (Hangzhou) region. 
+        ///             // When a service in the China (Beijing) region fails, traffic is transferred to the same service in the China (Hangzhou) region.
         ///             from: &quot;cn-beijing&quot;, 
         ///             to: &quot;cn-hangzhou&quot;,
         ///         }
@@ -665,11 +701,9 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         /// <list type="bullet">
         /// <item><description><c>distribute</c>: the configurations of cross-region traffic distribution. Example:</description></item>
         /// </list>
-        /// <!---->
-        /// 
-        /// <pre><c>distribute: [// Cross-region traffic distribution configurations of the struct type. 
+        /// <pre><c>distribute: [ // struct, the configurations of cross-region traffic distribution.
         ///         {
-        ///             // For traffic that is routed to the China (Beijing) region, 70% of the traffic is allocated to the China (Beijing) region and the rest of the traffic is redirected to the China (Hangzhou) region. 
+        ///             // For traffic that is routed to the China (Beijing) region, 70% of the traffic is allocated to the China (Beijing) region and 30% is allocated to the China (Hangzhou) region.
         ///             &quot;from&quot;: &quot;cn-beijing&quot;,
         ///             &quot;to&quot;: {
         ///                 &quot;cn-beijing&quot;: 70,
@@ -687,10 +721,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string LocalityLBConf { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable cross-region load balancing. Valid values:</para>
+        /// <para>Specifies whether to enable locality-based load balancing. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables cross-region load balancing.</description></item>
-        /// <item><description><c>false</c>: disables cross-region load balancing.</description></item>
+        /// <item><description><para><c>true</c>: enables locality-based load balancing.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables locality-based load balancing.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -702,7 +738,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? LocalityLoadBalancing { get; set; }
 
         /// <summary>
-        /// <para>The number of worker threads used by the sidecar proxy on the data plane.</para>
+        /// <para>The log level of the sidecar proxy on the data plane. The log levels are sorted in ascending order of the log verbosity: <c>none</c>, <c>error</c>, <c>warn</c>, <c>info</c>, and <c>debug</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>info</para>
@@ -716,8 +752,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         /// <summary>
         /// <para>Specifies whether to enable Microservices Engine (MSE). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c></description></item>
-        /// <item><description><c>false</c></description></item>
+        /// <item><description><para><c>true</c>: enables MSE.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables MSE.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -730,7 +768,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? MSEEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable Transport Layer Security (TLS) acceleration based on MultiBuffer.</para>
+        /// <para>Specifies whether to enable the MultiBuffer-based acceleration feature.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -740,7 +778,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? MultiBufferEnabled { get; set; }
 
         /// <summary>
-        /// <para>The pull-request latency. By default, this parameter is left empty.</para>
+        /// <para>The polling delay for the MultiBuffer feature. The default value is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.02s</para>
@@ -750,10 +788,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string MultiBufferPollDelay { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable MySQL Filter. Valid values:</para>
+        /// <para>Specifies whether to enable the MySQL filter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables MySQL Filter.</description></item>
-        /// <item><description><c>false</c>: disables MySQL Filter.</description></item>
+        /// <item><description><para><c>true</c>: enables the MySQL filter.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables the MySQL filter.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -765,8 +805,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? MysqlFilterEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to clear feature labels on nodes when NFD is disabled.</para>
-        /// <para>This parameter is valid only when the <c>NFDEnabled</c> parameter is set to <c>false</c>.</para>
+        /// <para>Specifies whether to enable automatic node feature discovery.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -776,7 +815,8 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? NFDEnabled { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of CPU cores requested by the proxy service that exports Tracing Analysis data. For example, <c>1000m</c> indicates one CPU core.</para>
+        /// <para>Specifies whether to remove the feature labels from nodes when you disable automatic node feature discovery.</para>
+        /// <para>This parameter is required only when you set <c>NFDEnabled</c> to <c>false</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -786,7 +826,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? NFDLabelPruned { get; set; }
 
         /// <summary>
-        /// <para>The maximum size of the memory that is available to the pod that injects OPA proxies into application pods. For example, <c>1024Mi</c> indicates 1024 MB.</para>
+        /// <para>The maximum number of CPU cores that are allowed for the pod responsible for OPA proxy injection. For example, <c>1000m</c> indicates one CPU core.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000m</para>
@@ -796,7 +836,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string OPAInjectorCPULimit { get; set; }
 
         /// <summary>
-        /// <para>The minimum size of the memory requested by the pod that injects OPA proxies into application pods. For example, <c>50 Mi</c> indicates 50 MB.</para>
+        /// <para>The minimum number of CPU cores that are requested by the pod responsible for OPA proxy injection. For example, <c>1000m</c> indicates one CPU core.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80m</para>
@@ -806,7 +846,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string OPAInjectorCPURequirement { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to create a CLB instance for accessing the ASM mesh topology.</para>
+        /// <para>The maximum memory that is allowed for the pod responsible for OPA proxy injection. For example, <c>1024Mi</c> indicates 1024 MB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1024Mi</para>
@@ -816,7 +856,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string OPAInjectorMemoryLimit { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of CPU cores that are available to the pod that injects OPA proxies into application pods. For example, <c>1000m</c> indicates one CPU core.</para>
+        /// <para>The minimum memory that is requested by the pod responsible for OPA proxy injection. For example, <c>50Mi</c> indicates 50 MB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50Mi</para>
@@ -826,7 +866,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string OPAInjectorMemoryRequirement { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of CPU cores that are available to the OPA proxy container.</para>
+        /// <para>The CPU resource limit of the OPA proxy container.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -836,7 +876,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string OPALimitCPU { get; set; }
 
         /// <summary>
-        /// <para>The maximum size of the memory that is available to the OPA proxy container.</para>
+        /// <para>The memory resource limit of the OPA proxy container.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1024Mi</para>
@@ -846,11 +886,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string OPALimitMemory { get; set; }
 
         /// <summary>
-        /// <para>The log level of the OPA proxy container.</para>
+        /// <para>The log level of the OPA proxy container. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>info</c>: outputs all information.</description></item>
-        /// <item><description><c>debug</c>: outputs debugging and error information.</description></item>
-        /// <item><description><c>error</c>: outputs only error information.</description></item>
+        /// <item><description><para><c>info</c>: outputs all information.</para>
+        /// </description></item>
+        /// <item><description><para><c>debug</c>: outputs debugging information and error messages.</para>
+        /// </description></item>
+        /// <item><description><para><c>error</c>: outputs only error messages.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -861,7 +904,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string OPALogLevel { get; set; }
 
         /// <summary>
-        /// <para>The number of CPU cores that are requested by the OPA proxy container.</para>
+        /// <para>The CPU resource request of the OPA proxy container.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -871,7 +914,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string OPARequestCPU { get; set; }
 
         /// <summary>
-        /// <para>The size of the memory that is requested by the OPA proxy container.</para>
+        /// <para>The memory resource request of the OPA proxy container.</para>
         /// 
         /// <b>Example:</b>
         /// <para>512Mi</para>
@@ -881,7 +924,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string OPARequestMemory { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of CPU cores requested by the pod that injects OPA proxies into application pods. For example, <c>1000m</c> indicates one CPU core.</para>
+        /// <para>Specifies whether to enable OPA injection scope control. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para><c>true</c>: enables OPA injection scope control.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables OPA injection scope control.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -891,10 +940,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? OPAScopeInjected { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the OPA plug-in. Valid values:</para>
+        /// <para>Specifies whether to enable OPA. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables the OPA plug-in.</description></item>
-        /// <item><description><c>false</c>: disables the OPA plug-in.</description></item>
+        /// <item><description><para><c>true</c>: enables OPA.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables OPA.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -906,10 +957,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? OpaEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to install the Open Policy Agent (OPA) plug-in. Valid values:</para>
+        /// <para>Specifies whether to integrate with the Open Policy Agent (OPA) plug-in. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: installs the OPA plug-in.</description></item>
-        /// <item><description><c>false</c>: does not install the OPA plug-in.</description></item>
+        /// <item><description><para><c>true</c>: integrates with the OPA plug-in.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: does not integrate with the OPA plug-in.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -923,8 +976,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         /// <summary>
         /// <para>The policy for accessing external services. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>ALLOW_ANY</c>: allows access to all external services.</description></item>
-        /// <item><description><c>REGISTRY_ONLY</c>: allows access to only the external services that are defined in the ServiceEntry of the ASM instance.</description></item>
+        /// <item><description><para><c>ALLOW_ANY</c>: allows access to all external services.</para>
+        /// </description></item>
+        /// <item><description><para><c>REGISTRY_ONLY</c>: allows access to only the services that are registered with the service mesh.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -935,7 +990,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string OutboundTrafficPolicy { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to support HTTP/3.</para>
+        /// <para>Specifies whether to enable HTTP/3 support.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -945,7 +1000,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? PilotEnableQuicListeners { get; set; }
 
         /// <summary>
-        /// <para>The endpoint of Prometheus monitoring. If you use ARMS Prometheus, set this parameter to the endpoint of Prometheus provided by ARMS.</para>
+        /// <para>The endpoint of the Prometheus service. If you do not use a self-managed Prometheus instance, use the endpoint of an ARMS Prometheus instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://prometheus:9090">http://prometheus:9090</a></para>
@@ -955,7 +1010,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string PrometheusUrl { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of CPU cores that are available to the istio-init container.</para>
+        /// <para>The CPU resource limit of the istio-init container.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2000m</para>
@@ -965,7 +1020,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ProxyInitCPUResourceLimit { get; set; }
 
         /// <summary>
-        /// <para>The number of CPU cores that are requested by the istio-init container.</para>
+        /// <para>The CPU resource request of the istio-init container.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10m</para>
@@ -975,7 +1030,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ProxyInitCPUResourceRequest { get; set; }
 
         /// <summary>
-        /// <para>The maximum size of the memory that is available to the istio-init container.</para>
+        /// <para>The memory resource limit of the istio-init container.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1024Mi</para>
@@ -985,7 +1040,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ProxyInitMemoryResourceLimit { get; set; }
 
         /// <summary>
-        /// <para>The size of the memory that is requested by the istio-init container.</para>
+        /// <para>The memory resource request of the istio-init container.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10Mi</para>
@@ -995,7 +1050,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ProxyInitMemoryResourceRequest { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of CPU cores that are available to the sidecar proxy container.</para>
+        /// <para>The CPU resource limit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2000m</para>
@@ -1005,7 +1060,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ProxyLimitCPU { get; set; }
 
         /// <summary>
-        /// <para>The maximum size of the memory that is available to the sidecar proxy container.</para>
+        /// <para>The memory resource limit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1024Mi</para>
@@ -1015,7 +1070,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ProxyLimitMemory { get; set; }
 
         /// <summary>
-        /// <para>The number of CPU cores that are requested by the sidecar proxy container.</para>
+        /// <para>The CPU resources required by the proxy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100m</para>
@@ -1025,7 +1080,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ProxyRequestCPU { get; set; }
 
         /// <summary>
-        /// <para>The size of the memory that is requested by the sidecar proxy container.</para>
+        /// <para>The memory resources required by the proxy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>128Mi</para>
@@ -1035,11 +1090,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ProxyRequestMemory { get; set; }
 
         /// <summary>
-        /// <para>The mode in which the sidecar proxy intercepts inbound traffic. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><c>REDIRECT</c>: The sidecar proxy intercepts inbound traffic in the REDIRECT mode.</description></item>
-        /// <item><description><c>TPROXY</c>: The sidecar proxy intercepts inbound traffic in the TPROXY mode.</description></item>
-        /// </list>
+        /// <para>The additional metrics that are reported by the sidecar proxy on the data plane.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;inclusionRegexps&quot;:&quot;.<em>adaptive_concurrency.</em>&quot;}</para>
@@ -1049,12 +1100,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ProxyStatsMatcher { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable Redis Filter. Valid values:</para>
+        /// <para>Specifies whether to enable the Redis filter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables Redis Filter.</description></item>
-        /// <item><description><c>false</c>: disables Redis Filter.</description></item>
+        /// <item><description><para><c>true</c>: enables the Redis filter.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables the Redis filter.
+        /// Default value: <c>false</c>.</para>
+        /// </description></item>
         /// </list>
-        /// <para>Default value: <c>false</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -1064,7 +1117,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? RedisFilterEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable SMC optimization.</para>
+        /// <para>Specifies whether to install SMC acceleration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -1074,7 +1127,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? SMCEnabled { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ASM instance.</para>
+        /// <para>The ID of the service mesh.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -1085,7 +1138,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ServiceMeshId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of CPU cores that are available to the pod where a sidecar proxy injector resides.</para>
+        /// <para>The CPU resource limit of the sidecar injector pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4000m</para>
@@ -1095,7 +1148,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string SidecarInjectorLimitCPU { get; set; }
 
         /// <summary>
-        /// <para>The maximum size of the memory that is available to the pod where a sidecar proxy injector resides.</para>
+        /// <para>The memory resource limit of the sidecar injector pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2048Mi</para>
@@ -1105,7 +1158,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string SidecarInjectorLimitMemory { get; set; }
 
         /// <summary>
-        /// <para>The number of CPU cores that are requested by the pod where a sidecar proxy injector resides.</para>
+        /// <para>The CPU resource request of the sidecar injector pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000m</para>
@@ -1115,7 +1168,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string SidecarInjectorRequestCPU { get; set; }
 
         /// <summary>
-        /// <para>The size of the memory that is requested by the pod where a sidecar proxy injector resides.</para>
+        /// <para>The memory resource request of the sidecar injector pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>512Mi</para>
@@ -1125,7 +1178,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string SidecarInjectorRequestMemory { get; set; }
 
         /// <summary>
-        /// <para>Other configurations of automatic sidecar proxy injection, in the YAML format.</para>
+        /// <para>Other configurations for automatic sidecar proxy injection. The value must be in the YAML format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;injectedAnnotations&quot;:{&quot;test/istio-init&quot;:&quot;runtime/default2&quot;,&quot;test/istio-proxy&quot;:&quot;runtime/default&quot;},&quot;replicaCount&quot;:2,&quot;nodeSelector&quot;:{&quot;beta.kubernetes.io/os&quot;:&quot;linux&quot;}}</para>
@@ -1135,10 +1188,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string SidecarInjectorWebhookAsYaml { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable Prometheus monitoring. We recommend that you enable <a href="https://arms.console.aliyun.com/">ARMS Prometheus</a>. Valid values:</para>
+        /// <para>Specifies whether to enable Prometheus to collect metrics. We recommend that you use <a href="https://arms.console.aliyun.com/">Managed Service for Prometheus</a>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables Prometheus monitoring.</description></item>
-        /// <item><description><c>false</c>: disables Prometheus monitoring.</description></item>
+        /// <item><description><para><c>true</c>: enables Prometheus to collect metrics.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables Prometheus to collect metrics.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -1150,7 +1205,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? Telemetry { get; set; }
 
         /// <summary>
-        /// <para>The maximum period of time that the sidecar proxy waits for requests to be processed before the proxy is stopped. For example, if you want to specify a period of 5 seconds, set this parameter to 5s.</para>
+        /// <para>The duration for which the istio-proxy container waits for connections to drain before termination. For example, a value of 5s indicates 5 seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5s</para>
@@ -1160,10 +1215,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string TerminationDrainDuration { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable Thrift Filter. Valid values:</para>
+        /// <para>Specifies whether to enable the Thrift filter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables Thrift Filter.</description></item>
-        /// <item><description><c>false</c>: disables Thrift Filter.</description></item>
+        /// <item><description><para><c>true</c>: enables the Thrift filter.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables the Thrift filter.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -1175,24 +1232,24 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? ThriftFilterEnabled { get; set; }
 
         /// <summary>
-        /// <para>The custom tag of Tracing Analysis. Specify this parameter in the JSON format.</para>
+        /// <para>The custom tags for Tracing Analysis. The value must be a JSON string. The structure is as follows:</para>
         /// <pre><c>{
         ///     &quot;name1&quot;: CustomTag,
         ///     &quot;name2&quot;: CustomTag
         /// }
         /// </c></pre>
-        /// <para>Tag key: literal, header, or environment.</para>
+        /// <para>The CustomTag structure can be literal, header, or environment. Select one of them.</para>
         /// <pre><c>{
         ///     &quot;literal&quot;: {
-        ///         &quot;value&quot;: &quot;Fixed value&quot;
+        ///         &quot;value&quot;: &quot;static field&quot;
         ///     }
         ///     &quot;header&quot;: {
-        ///         &quot;name&quot;: &quot;Header name&quot;
-        ///         &quot;defaultValue&quot;: &quot;Default value that is used if the specified header does not exist&quot;
+        ///         &quot;name&quot;: &quot;HEADER name&quot;,
+        ///         &quot;defaultValue&quot;: &quot;The default value to use if the specified header does not exist.&quot;
         ///     }
         ///     &quot;environment&quot;: {
-        ///         &quot;name&quot;: &quot;Environment variable name&quot;
-        ///         &quot;defaultValue&quot;: &quot;Default value that is used if the specified environment variable does not exist&quot;
+        ///         &quot;name&quot;: &quot;Environment variable name&quot;,
+        ///         &quot;defaultValue&quot;: &quot;The default value to use if the specified environment variable does not exist.&quot;
         ///     }
         /// }
         /// </c></pre>
@@ -1205,7 +1262,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string TraceCustomTags { get; set; }
 
         /// <summary>
-        /// <para>The maximum length of the request path contained in the HttpUrl span tag. Default value: <c>256</c>.</para>
+        /// <para>The maximum length of the URI of the request that is contained in the `HttpUrl` span tag. Default value: <c>256</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>256</para>
@@ -1215,7 +1272,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string TraceMaxPathTagLength { get; set; }
 
         /// <summary>
-        /// <para>The sampling percentage of Tracing Analysis.</para>
+        /// <para>The sampling percentage for Tracing Analysis.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -1225,10 +1282,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public float? TraceSampling { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable Managed Service for OpenTelemetry. (Before you enable <a href="https://tracing-analysis.console.aliyun.com/">Managed Service for OpenTelemetry</a>, make sure that you have activated it.) Valid values:</para>
+        /// <para>Specifies whether to enable Tracing Analysis. To enable this feature, you must activate <a href="https://tracing-analysis.console.aliyun.com/">Managed Service for OpenTelemetry</a>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c></description></item>
-        /// <item><description><c>false</c></description></item>
+        /// <item><description><para><c>true</c>: enables Tracing Analysis.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables Tracing Analysis.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -1240,7 +1299,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? Tracing { get; set; }
 
         /// <summary>
-        /// <para>The maximum size of the memory that is available to the proxy service that exports Tracing Analysis data. For example, <c>1Mi</c> indicates 1 MB.</para>
+        /// <para>The maximum number of CPU cores that are allowed for the proxy service for exporting Tracing Analysis data. For example, <c>1000m</c> indicates one CPU core.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000Mi</para>
@@ -1250,7 +1309,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string TracingOnExtZipkinLimitCPU { get; set; }
 
         /// <summary>
-        /// <para>The retention period for the access logs of the ingress gateway. Unit: day. The logs are collected by using Log Service. For example, <c>30</c> indicates 30 days.</para>
+        /// <para>The maximum memory that is allowed for the proxy service for exporting Tracing Analysis data. For example, <c>1Mi</c> indicates 1 MB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1024Mi</para>
@@ -1260,7 +1319,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string TracingOnExtZipkinLimitMemory { get; set; }
 
         /// <summary>
-        /// <para>The number of replicas that are available to the proxy service that exports Managed Service for OpenTelemetry data.</para>
+        /// <para>The number of replicas for the proxy service that exports Tracing Analysis data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -1270,7 +1329,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string TracingOnExtZipkinReplicaCount { get; set; }
 
         /// <summary>
-        /// <para>The minimum size of the memory requested by the proxy service that exports Tracing Analysis data. For example, <c>1Mi</c> indicates 1 MB.</para>
+        /// <para>The minimum number of CPU cores that are requested by the proxy service for exporting Tracing Analysis data. For example, <c>1000m</c> indicates one CPU core.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200m</para>
@@ -1280,7 +1339,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string TracingOnExtZipkinRequestCPU { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of CPU cores that are available to the proxy service that exports Tracing Analysis data. For example, <c>1000m</c> indicates one CPU core.</para>
+        /// <para>The minimum memory that is requested by the proxy service for exporting Tracing Analysis data. For example, <c>1Mi</c> indicates 1 MB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200Mi</para>
@@ -1290,10 +1349,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string TracingOnExtZipkinRequestMemory { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable WebAssembly Filter. Valid values:</para>
+        /// <para>Specifies whether to enable the WebAssembly filter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables WebAssembly Filter.</description></item>
-        /// <item><description><c>false</c>: disables WebAssembly Filter.</description></item>
+        /// <item><description><para><c>true</c>: enables the WebAssembly filter.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: disables the WebAssembly filter.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 

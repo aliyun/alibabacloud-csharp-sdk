@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class UpgradeMeshVersionRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to perform a precheck. Default value: false. If this parameter is set to true, this call only checks whether the current ASM instance meets the upgrade conditions and does not actually perform an upgrade.</para>
+        /// <para>Specifies whether to perform a precheck. The default value is false. If this parameter is set to true, this operation checks whether the Service Mesh instance can be upgraded but does not perform the upgrade.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? PreCheck { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The ID of the ASM instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of the IDs of the RAM users or RAM roles to which an RBAC role is assigned.</para>
+        /// <para>A list of IDs for the RAM users or RAM roles that currently have RBAC permissions.</para>
         /// </summary>
         [NameInMap("UIDs")]
         [Validation(Required=false)]

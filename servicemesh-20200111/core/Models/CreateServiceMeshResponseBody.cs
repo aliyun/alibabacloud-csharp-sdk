@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ASM instance.</para>
+        /// <para>The Service Mesh instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c08ba3fd1e6484b0f8cc1ad8fe10d****</para>

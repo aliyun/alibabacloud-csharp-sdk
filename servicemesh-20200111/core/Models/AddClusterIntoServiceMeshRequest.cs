@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class AddClusterIntoServiceMeshRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster to be added.</para>
+        /// <para>The ID of the cluster to add.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether to add the cluster to an ASM instance in only service discovery mode.</para>
+        /// <para>Specifies whether to add the cluster for service discovery only.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? DiscoveryOnly { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to check that the cluster you want to add to the ASM instance belongs to the istio-system namespace. This parameter is often used in scenarios where you migrate traffic from self-managed open source Istio to ASM. Valid values: true and false.</para>
+        /// <para>Specifies whether to skip checking for the `istio-system` namespace in the target cluster. This parameter is typically used when you migrate from a self-managed Istio instance to ASM.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

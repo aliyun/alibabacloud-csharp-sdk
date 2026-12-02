@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeIstioGatewayDomainsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The domain names that are exposed by the ASM gateway.</para>
+        /// <para>A list of gateway domain name details.</para>
         /// </summary>
         [NameInMap("GatewaySecretDetails")]
         [Validation(Required=false)]
         public List<DescribeIstioGatewayDomainsResponseBodyGatewaySecretDetails> GatewaySecretDetails { get; set; }
         public class DescribeIstioGatewayDomainsResponseBodyGatewaySecretDetails : TeaModel {
             /// <summary>
-            /// <para>The name of the secret that contains the Transport Layer Security (TLS) certificate and certificate authority (CA) certificate.</para>
+            /// <para>The name of the secret that contains the Transport Layer Security (TLS) certificate and the certificate authority (CA) certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bookinfo-secret</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string CredentialName { get; set; }
 
             /// <summary>
-            /// <para>The details of the domain name in the JSON format.</para>
+            /// <para>The detailed information in JSON format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{   &quot;servers&quot;: [     {       &quot;port&quot;: {         &quot;number&quot;: 27018,         &quot;name&quot;: &quot;mongo&quot;,         &quot;protocol&quot;: &quot;MONGO&quot;       },       &quot;hosts&quot;: [         &quot;*&quot;       ]     }   ] }</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Detail { get; set; }
 
             /// <summary>
-            /// <para>The list of domain names.</para>
+            /// <para>A list of domain names.</para>
             /// </summary>
             [NameInMap("Domains")]
             [Validation(Required=false)]
             public List<string> Domains { get; set; }
 
             /// <summary>
-            /// <para>The name of the Istio gateway.</para>
+            /// <para>The name of the gateway custom resource (CR).</para>
             /// 
             /// <b>Example:</b>
             /// <para>ingressgateway</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string GatewayCRName { get; set; }
 
             /// <summary>
-            /// <para>The namespace in which the ASM gateway resides.</para>
+            /// <para>The namespace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Namespace { get; set; }
 
             /// <summary>
-            /// <para>The port name.</para>
+            /// <para>The name of the port.</para>
             /// 
             /// <b>Example:</b>
             /// <para>https-demo</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string PortName { get; set; }
 
             /// <summary>
-            /// <para>The type of the protocol. Valid values: <c>HTTP</c>, <c>HTTPS</c>, <c>GRPC</c>, <c>HTTP2</c>, <c>MONGO</c>, <c>TCP</c>, and <c>TLS</c>.</para>
+            /// <para>The protocol. Valid values: <c>HTTP</c>, <c>HTTPS</c>, <c>GRPC</c>, <c>HTTP2</c>, <c>MONGO</c>, <c>TCP</c>, and <c>TLS</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HTTPS</para>

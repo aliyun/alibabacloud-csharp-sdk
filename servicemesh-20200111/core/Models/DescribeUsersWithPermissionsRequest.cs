@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeUsersWithPermissionsRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to query the IDs of all RAM users or RAM roles to which an RBAC role is assigned. Valid values:</para>
+        /// <para>Specifies whether to list the IDs of RAM users or RAM roles. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>SubUser</c>: Query the IDs of all RAM users to which an RBAC role is assigned.</description></item>
-        /// <item><description><c>RamRole</c>: Query the IDs of all RAM roles to which an RBAC role is assigned.</description></item>
+        /// <item><description><para><c>SubUser</c>: Lists the IDs of RAM users.</para>
+        /// </description></item>
+        /// <item><description><para><c>RamRole</c>: Lists the IDs of RAM roles.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

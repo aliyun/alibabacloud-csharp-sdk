@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class GetVmMetaRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the namespace. This parameter is valid only after you set the Namespace and the ServiceAccount parameters.</para>
+        /// <para>The namespace. This parameter takes effect only when both the namespace and the service account are specified. Otherwise, it is ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hello</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The service account. This parameter is valid only after you set the Namespace and the ServiceAccount parameters.</para>
+        /// <para>The service account. This parameter takes effect only when both the namespace and the service account are specified. Otherwise, it is ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>http-sa</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ServiceAccount { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The ID of the Service Mesh (ASM) instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ServiceMeshId { get; set; }
 
         /// <summary>
-        /// <para>The trusted domain. Default value: cluster.local. This parameter is valid only after you set the Namespace and the ServiceAccount parameters.</para>
+        /// <para>The trust domain. If both the namespace and the service account are specified, the default value is cluster.local. Otherwise, this parameter is ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cluster.local</para>

@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of SLB instances that can be reused.</para>
+        /// <para>The list of reusable load balancer instances.</para>
         /// </summary>
         [NameInMap("ReusableSlbList")]
         [Validation(Required=false)]
         public List<DescribeReusableSlbResponseBodyReusableSlbList> ReusableSlbList { get; set; }
         public class DescribeReusableSlbResponseBodyReusableSlbList : TeaModel {
             /// <summary>
-            /// <para>The ID of the SLB instance.</para>
+            /// <para>The ID of the load balancer instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>lb-bp17xygzsxth0bwlz****</para>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string LoadBalancerId { get; set; }
 
             /// <summary>
-            /// <para>The name of the SLB instance.</para>
+            /// <para>The name of the load balancer instance.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>ad6044b015ac54484a20c47241175bb3</para>
+            /// <para>ad6044b015ac54484a20c4724117****</para>
             /// </summary>
             [NameInMap("LoadBalancerName")]
             [Validation(Required=false)]

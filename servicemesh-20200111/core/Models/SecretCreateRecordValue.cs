@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class SecretCreateRecordValue : TeaModel {
         /// <summary>
-        /// <para>The result of creating the secret. Valid values:</para>
+        /// <para>The state of the gateway secret creation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>success</c>: The secret was created.</description></item>
-        /// <item><description><c>fail</c>: The secret failed to be created.</description></item>
+        /// <item><description><para><c>success</c>: The creation is successful.</para>
+        /// </description></item>
+        /// <item><description><para><c>fail</c>: The creation failed.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +26,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cluster on the data plane.</para>
+        /// <para>The ID of the data plane cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c08ba3fd1e6484b0f8cc1ad8xe10d****</para>
@@ -34,7 +36,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when exceptions occur. Otherwise, an empty value is returned.</para>
+        /// <para>If an error occurs, an error message is returned. If the operation is successful, this parameter is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>timeout</para>

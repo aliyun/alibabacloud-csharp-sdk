@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeCCMVersionRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Service Mesh (ASM) instance.</para>
+        /// <para>The ASM instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

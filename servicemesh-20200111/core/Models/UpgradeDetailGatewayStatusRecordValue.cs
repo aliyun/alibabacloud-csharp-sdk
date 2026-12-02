@@ -10,14 +10,20 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class UpgradeDetailGatewayStatusRecordValue : TeaModel {
         /// <summary>
-        /// <para>The upgrade status of the ingress gateway. Valid values:</para>
+        /// <para>The upgrade status of the ASM gateway. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>upgrading</c>: The ingress gateway is being upgraded.</description></item>
-        /// <item><description><c>pending</c>: The ingress gateway waits to be upgraded.</description></item>
-        /// <item><description><c>finished</c>: The ingress gateway upgrade is complete.</description></item>
-        /// <item><description><c>notStart</c>: The ingress gateway upgrade does not start.</description></item>
-        /// <item><description><c>failed</c>: The ingress gateway upgrade fails.</description></item>
-        /// <item><description><c>unknown</c>: The upgrade status of the ingress gateway is unknown.</description></item>
+        /// <item><description><para><c>upgrading</c>: The gateway is being upgraded.</para>
+        /// </description></item>
+        /// <item><description><para><c>pending</c>: The upgrade is pending.</para>
+        /// </description></item>
+        /// <item><description><para><c>finished</c>: The upgrade is complete.</para>
+        /// </description></item>
+        /// <item><description><para><c>notStart</c>: The upgrade has not started.</para>
+        /// </description></item>
+        /// <item><description><para><c>failed</c>: The upgrade failed.</para>
+        /// </description></item>
+        /// <item><description><para><c>unknown</c>: The status is unknown.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,7 +34,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Additional status information of the ingress gateway.</para>
+        /// <para>The additional status information about the ASM gateway.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -38,7 +44,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The version of the ingress gateway.</para>
+        /// <para>The version of the ASM gateway.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.9.7</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class CreateIstioGatewayDomainsRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the secret that contains the Transport Layer Security (TLS) certificate and certificate authority (CA) certificate.</para>
+        /// <para>The name of the secret that contains the Transport Layer Security (TLS) certificate and the certificate authority (CA) certificate.</para>
         /// 
         /// <b>Example:</b>
         /// <para>bookinfo-secret</para>
@@ -20,10 +20,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Credential { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to forcibly use TLS to protect connection security.</para>
+        /// <para>Specifies whether to enforce TLS encryption for connections. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: forcibly uses TLS to protect connection security.</description></item>
-        /// <item><description><c>false</c>: does not forcibly use TLS to protect connection security.</description></item>
+        /// <item><description><para><c>true</c>: Enforces TLS encryption for connections.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: Does not enforce TLS encryption for connections.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +36,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? ForceHttps { get; set; }
 
         /// <summary>
-        /// <para>The one or more domain names that are exposed by the ASM gateway. Separate multiple domain names with commas (,).</para>
+        /// <para>One or more hosts exposed by the gateway. Separate multiple hosts with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -56,7 +58,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string IstioGatewayName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of ASM gateways to query.</para>
+        /// <para>The maximum number of gateway resources to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -66,7 +68,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Limit { get; set; }
 
         /// <summary>
-        /// <para>The name of the namespace.</para>
+        /// <para>The namespace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -76,7 +78,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The port that is provided by the ASM gateway.</para>
+        /// <para>The port number provided by the gateway.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -98,7 +100,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string PortName { get; set; }
 
         /// <summary>
-        /// <para>The type of the protocol. Valid values: <c>HTTP</c>, <c>HTTPS</c>, <c>GRPC</c>, <c>HTTP2</c>, <c>MONGO</c>, <c>TCP</c>, and <c>TLS</c>.</para>
+        /// <para>The protocol. Valid values: <c>HTTP</c>, <c>HTTPS</c>, <c>GRPC</c>, <c>HTTP2</c>, <c>MONGO</c>, <c>TCP</c>, and <c>TLS</c>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -109,7 +111,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Protocol { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The ID of the Service Mesh (ASM) instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class UpdateMeshMultiClusterNetworkRequest : TeaModel {
         /// <summary>
-        /// <para>The network configuration descriptions of multiple Kubernetes clusters. The key in the map is the ID of a Kubernetes cluster, and the value is the network configuration of the cluster.</para>
+        /// <para>A map that contains the network partition configurations for multiple Kubernetes clusters. The key is the cluster ID and the value is the network partition configuration.</para>
         /// </summary>
         [NameInMap("MultiClusterNetworks")]
         [Validation(Required=false)]
         public Dictionary<string, MultiClusterNetworksValue> MultiClusterNetworks { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ASM instance.</para>
+        /// <para>The ID of the Service Mesh instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

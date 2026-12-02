@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class GetGrafanaDashboardUrlRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Container Service for Kubernetes (ACK) or ACK Serverless cluster.</para>
+        /// <para>The ID of the ACK or ASK cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string K8sClusterId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Service Mesh (ASM) instance.</para>
+        /// <para>The service mesh ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

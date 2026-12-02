@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The records of deleting the secret in all clusters.</para>
+        /// <para>The record of the deletion result.</para>
         /// </summary>
         [NameInMap("SecretDeleteRecord")]
         [Validation(Required=false)]

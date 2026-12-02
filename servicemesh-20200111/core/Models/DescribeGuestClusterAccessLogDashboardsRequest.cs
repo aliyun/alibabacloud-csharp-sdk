@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeGuestClusterAccessLogDashboardsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster on the data plane.</para>
+        /// <para>The ID of the data plane cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

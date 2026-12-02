@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The metadata that is required to add a non-containerized application to the ASM instance.</para>
+        /// <para>The metadata required for adding a VM to the mesh.</para>
         /// </summary>
         [NameInMap("VmMetaInfo")]
         [Validation(Required=false)]
         public GetVmMetaResponseBodyVmMetaInfo VmMetaInfo { get; set; }
         public class GetVmMetaResponseBodyVmMetaInfo : TeaModel {
             /// <summary>
-            /// <para>The content of the EnvoyEnv file.</para>
+            /// <para>The content of the EnvoyEnv configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>....</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string HostsContent { get; set; }
 
             /// <summary>
-            /// <para>The content of the Token file.</para>
+            /// <para>The content of the token.</para>
             /// 
             /// <b>Example:</b>
             /// <para>....</para>

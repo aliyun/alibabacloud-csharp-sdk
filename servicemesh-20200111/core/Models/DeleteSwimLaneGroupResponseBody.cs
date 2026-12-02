@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DeleteSwimLaneGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>12345678-1234-4abc-8def-1234567890ab</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

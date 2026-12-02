@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeNamespaceScopeSidecarConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The namespace-level sidecar configurations.</para>
+        /// <para>The Sidecar Proxy configurations for the namespace.</para>
         /// </summary>
         [NameInMap("ConfigPatches")]
         [Validation(Required=false)]
         public DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches ConfigPatches { get; set; }
         public class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches : TeaModel {
             /// <summary>
-            /// <para>The number of worker threads to run in the istio-proxy container.</para>
+            /// <para>The number of worker threads for the istio-proxy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -27,10 +27,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public int? Concurrency { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the core dump feature is enabled for the sidecar proxy containers. Valid values:</para>
+            /// <para>Specifies whether to enable core dump for the sidecar proxy container. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c></description></item>
-            /// <item><description><c>false</c></description></item>
+            /// <item><description><para><c>true</c>: Enables core dump.</para>
+            /// </description></item>
+            /// <item><description><para><c>false</c>: Disables core dump.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +43,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public bool? EnableCoreDump { get; set; }
 
             /// <summary>
-            /// <para>The inbound ports to be excluded from redirection to the sidecar proxy in the ASM instance.</para>
+            /// <para>The inbound traffic ports to exclude from sidecar proxy interception.</para>
             /// 
             /// <b>Example:</b>
             /// <para>82</para>
@@ -51,7 +53,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ExcludeInboundPorts { get; set; }
 
             /// <summary>
-            /// <para>The outbound IP ranges in CIDR form to be excluded from redirection to the sidecar proxy in the ASM instance.</para>
+            /// <para>The outbound traffic IP ranges to exclude from sidecar proxy interception.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.1.3/31</para>
@@ -61,7 +63,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ExcludeOutboundIPRanges { get; set; }
 
             /// <summary>
-            /// <para>The outbound ports to be excluded from redirection to the sidecar proxy in the ASM instance.</para>
+            /// <para>The outbound traffic ports to exclude from sidecar proxy interception.</para>
             /// 
             /// <b>Example:</b>
             /// <para>81</para>
@@ -71,10 +73,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ExcludeOutboundPorts { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether applications can be started only after the istio-proxy container starts. Valid values:</para>
+            /// <para>Specifies whether the application container should wait for the istio-proxy container to be ready before starting. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: Applications can be started only after the istio-proxy container starts.</description></item>
-            /// <item><description><c>false</c>: Applications can be started before the istio-proxy container starts.</description></item>
+            /// <item><description><para><c>true</c>: Wait for the istio-proxy container to be ready.</para>
+            /// </description></item>
+            /// <item><description><para><c>false</c>: Do not wait for the istio-proxy container to be ready.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -85,7 +89,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public bool? HoldApplicationUntilProxyStarts { get; set; }
 
             /// <summary>
-            /// <para>The inbound ports for which traffic is to be redirected to the sidecar proxy in the ASM instance.</para>
+            /// <para>The inbound traffic ports to include in sidecar proxy interception.</para>
             /// 
             /// <b>Example:</b>
             /// <para>83</para>
@@ -95,7 +99,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string IncludeInboundPorts { get; set; }
 
             /// <summary>
-            /// <para>The outbound IP ranges in CIDR form for which traffic is to be redirected to the sidecar proxy in the ASM instance.</para>
+            /// <para>The outbound traffic IP ranges to include in sidecar proxy interception.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.1.4/31</para>
@@ -105,7 +109,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string IncludeOutboundIPRanges { get; set; }
 
             /// <summary>
-            /// <para>The outbound ports for which traffic is to be redirected to the sidecar proxy in the ASM instance.</para>
+            /// <para>The outbound traffic ports to include in sidecar proxy interception.</para>
             /// 
             /// <b>Example:</b>
             /// <para>84</para>
@@ -115,10 +119,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string IncludeOutboundPorts { get; set; }
 
             /// <summary>
-            /// <para>The mode in which the sidecar proxy intercepts inbound traffic. Valid values:</para>
+            /// <para>The traffic interception mode for the sidecar. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>REDIRECT</c> (default): In this mode, source IP addresses are lost during traffic redirection to the sidecar proxy.</description></item>
-            /// <item><description><c>TPROXY</c>: In this mode, both the source and destination IP addresses and ports are preserved.</description></item>
+            /// <item><description><para><c>REDIRECT</c>: The default mode. The sidecar proxy uses iptables redirection to intercept traffic.</para>
+            /// </description></item>
+            /// <item><description><para><c>TPROXY</c>: The transparent proxy mode. The sidecar proxy uses TPROXY to intercept traffic.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -129,10 +135,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string InterceptionMode { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the Domain Name System (DNS) proxy feature is enabled. Valid values:</para>
+            /// <para>Specifies whether to enable the DNS proxy feature. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c></description></item>
-            /// <item><description><c>false</c></description></item>
+            /// <item><description><para><c>true</c>: Enables the DNS proxy feature.</para>
+            /// </description></item>
+            /// <item><description><para><c>false</c>: Disables the DNS proxy feature.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -143,7 +151,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public bool? IstioDNSProxyEnabled { get; set; }
 
             /// <summary>
-            /// <para>The JSON string that describes the lifecycle of the sidecar proxy.</para>
+            /// <para>The lifecycle of the sidecar proxy, defined as a JSON string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;postStart&quot;:{&quot;exec&quot;:{&quot;command&quot;:[&quot;pilot-agent&quot;,&quot;wait&quot;]}},&quot;preStop&quot;:{&quot;exec&quot;:{&quot;command&quot;:[&quot;/bin/sh&quot;,&quot;-c&quot;,&quot;sleep 15&quot;]}}}</para>
@@ -163,10 +171,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string LogLevel { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the privileged mode is enabled in the security context of the sidecar proxy containers. Valid values:</para>
+            /// <para>Specifies whether to run the sidecar proxy container in privileged mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: The privileged mode is enabled, that is, the sidecar proxy containers run in privileged mode.</description></item>
-            /// <item><description><c>false</c>: The privileged mode is not enabled.</description></item>
+            /// <item><description><para><c>true</c>: The sidecar proxy container runs in privileged mode.</para>
+            /// </description></item>
+            /// <item><description><para><c>false</c>: The sidecar proxy container does not run in privileged mode.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -176,33 +186,36 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             [Validation(Required=false)]
             public bool? Privileged { get; set; }
 
+            /// <summary>
+            /// <para>Additional environment variables for the sidecar proxy. The keys are the variable names and the values are their corresponding values.</para>
+            /// </summary>
             [NameInMap("ProxyMetadata")]
             [Validation(Required=false)]
             public Dictionary<string, string> ProxyMetadata { get; set; }
 
             /// <summary>
-            /// <para>The custom Envoy statistics that are reported by the sidecar proxy.</para>
+            /// <para>The metrics for Envoy monitoring.</para>
             /// </summary>
             [NameInMap("ProxyStatsMatcher")]
             [Validation(Required=false)]
             public DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesProxyStatsMatcher ProxyStatsMatcher { get; set; }
             public class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesProxyStatsMatcher : TeaModel {
                 /// <summary>
-                /// <para>The prefixes of the custom Envoy statistics that are reported by the sidecar proxy.</para>
+                /// <para>The prefixes for the metrics to be included in Envoy monitoring.</para>
                 /// </summary>
                 [NameInMap("InclusionPrefixes")]
                 [Validation(Required=false)]
                 public List<string> InclusionPrefixes { get; set; }
 
                 /// <summary>
-                /// <para>The regular expressions for specifying the custom Envoy statistics that are reported by the sidecar proxy.</para>
+                /// <para>The regular expressions for including metrics in Envoy monitoring.</para>
                 /// </summary>
                 [NameInMap("InclusionRegexps")]
                 [Validation(Required=false)]
                 public List<string> InclusionRegexps { get; set; }
 
                 /// <summary>
-                /// <para>The suffixes of the custom Envoy statistics that are reported by the sidecar proxy.</para>
+                /// <para>The suffixes for the metrics to be included in Envoy monitoring.</para>
                 /// </summary>
                 [NameInMap("InclusionSuffixes")]
                 [Validation(Required=false)]
@@ -211,7 +224,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The number of readiness check failures required before marking a sidecar proxy container as not ready.</para>
+            /// <para>The number of consecutive failed readiness probes before the sidecar proxy container is marked as not ready.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -221,7 +234,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public int? ReadinessFailureThreshold { get; set; }
 
             /// <summary>
-            /// <para>The amount of time to wait before the first readiness check of a sidecar proxy container is performed. Unit: seconds.</para>
+            /// <para>The delay in seconds before the first readiness probe is run on the sidecar proxy container.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -231,7 +244,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public int? ReadinessInitialDelaySeconds { get; set; }
 
             /// <summary>
-            /// <para>The interval between two readiness checks of a sidecar proxy container. Unit: seconds.</para>
+            /// <para>The interval in seconds between readiness probes for the sidecar proxy container.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -241,21 +254,21 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public int? ReadinessPeriodSeconds { get; set; }
 
             /// <summary>
-            /// <para>Indicates the runtime parameters of Envoy proxy processes in the sidecar proxy container.</para>
+            /// <para>The runtime parameters for the Envoy proxy.</para>
             /// </summary>
             [NameInMap("RuntimeValues")]
             [Validation(Required=false)]
             public Dictionary<string, string> RuntimeValues { get; set; }
 
             /// <summary>
-            /// <para>The configurations of the Shared Memory Communications over Remote Direct Memory Access (SMC-R) optimization feature.</para>
+            /// <para>The configurations for SMC-R optimization.</para>
             /// </summary>
             [NameInMap("SMCConfiguration")]
             [Validation(Required=false)]
             public DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSMCConfiguration SMCConfiguration { get; set; }
             public class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSMCConfiguration : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the SMC-R optimization feature is enabled. The SMC-R optimization feature uses Alibaba Cloud Linux 3 and elastic remote direct memory access (eRDMA) network devices, which optimizes cross-node communication.</para>
+                /// <para>Enables or disables SMC-R optimization. SMC-R improves cross-node communication performance and requires Alibaba Cloud Linux 3 and an elastic Remote Direct Memory Access (eRDMA) network device on the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -266,18 +279,39 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 
             }
 
+            /// <summary>
+            /// <para>The settings for dynamically scaling sidecar resources based on a specified percentage.</para>
+            /// </summary>
             [NameInMap("ScaledSidecarResource")]
             [Validation(Required=false)]
             public DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesScaledSidecarResource ScaledSidecarResource { get; set; }
             public class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesScaledSidecarResource : TeaModel {
+                /// <summary>
+                /// <para>The baseline container for calculating sidecar resources.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>app</para>
+                /// </summary>
                 [NameInMap("ContainerRef")]
                 [Validation(Required=false)]
                 public string ContainerRef { get; set; }
 
+                /// <summary>
+                /// <para>The calculation strategy for sidecar resources.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>PercentageRef</para>
+                /// </summary>
                 [NameInMap("ResourceCalculationStrategy")]
                 [Validation(Required=false)]
                 public string ResourceCalculationStrategy { get; set; }
 
+                /// <summary>
+                /// <para>The resource percentage for the sidecar.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>10</para>
+                /// </summary>
                 [NameInMap("ResourcePercentage")]
                 [Validation(Required=false)]
                 public int? ResourcePercentage { get; set; }
@@ -285,17 +319,19 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The maximum size of reclaimed ACK resources that are available to the sidecar proxy container. This configuration item indicates the maximum size of resources that are available to the sidecar proxy container in a pod labeled with <c>koordinator.sh/qosClass</c>.</para>
+            /// <para>The resource settings for the sidecar proxy container, specified as ACK dynamic overcommitment resources. These settings are used when the pod has the ACK dynamic overcommitment label <c>labelkoordinator.sh/qosClass</c>.</para>
             /// </summary>
             [NameInMap("SidecarProxyAckSloResource")]
             [Validation(Required=false)]
             public DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyAckSloResource SidecarProxyAckSloResource { get; set; }
             public class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyAckSloResource : TeaModel {
                 /// <summary>
-                /// <para>The maximum size of reclaimed ACK resources that are available to the sidecar proxy container. This configuration item indicates the maximum size of resources that are available to the sidecar proxy container in a pod labeled with <c>koordinator.sh/qosClass</c>. The object can contain the following two types of keys, which indicate two types of resources:</para>
+                /// <para>The resource limits for the sidecar proxy container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label <c>labelkoordinator.sh/qosClass</c>. The object can contain keys for the following resource types:</para>
                 /// <list type="bullet">
-                /// <item><description><c>kubernetes.io/batch-cpu</c>: CPU resources that can be dynamically overcommitted. Unit: millicore.</description></item>
-                /// <item><description><c>kubernetes.io/batch-memory</c>: memory resources that can be dynamically overcommitted.</description></item>
+                /// <item><description><para><c>kubernetes.io/batch-cpu</c>: The CPU resources of the ACK overcommitment type. Unit: millicores.</para>
+                /// </description></item>
+                /// <item><description><para><c>kubernetes.io/batch-memory</c>: The memory resources of the ACK overcommitment type.</para>
+                /// </description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("Limits")]
@@ -303,10 +339,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public Dictionary<string, string> Limits { get; set; }
 
                 /// <summary>
-                /// <para>The minimum size of reclaimed ACK resources that the sidecar proxy container needs to use at runtime. This configuration item indicates the minimum size of reclaimed ACK resources for the sidecar proxy container in a pod labeled with <c>koordinator.sh/qosClass</c>. The object can contain the following two types of keys, which indicate two types of resources:</para>
+                /// <para>The resource requests for the sidecar proxy container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label <c>labelkoordinator.sh/qosClass</c>. The object can contain keys for the following resource types:</para>
                 /// <list type="bullet">
-                /// <item><description><c>kubernetes.io/batch-cpu</c>: CPU resources that can be dynamically overcommitted. Unit: millicore.</description></item>
-                /// <item><description><c>kubernetes.io/batch-memory</c>: memory resources that can be dynamically overcommitted.</description></item>
+                /// <item><description><para><c>kubernetes.io/batch-cpu</c>: The CPU resources of the ACK overcommitment type. Unit: millicores.</para>
+                /// </description></item>
+                /// <item><description><para><c>kubernetes.io/batch-memory</c>: The memory resources of the ACK overcommitment type.</para>
+                /// </description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("Requests")]
@@ -316,17 +354,19 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The reclaimed Container Service for Kubernetes (ACK) resources for the istio-init container. This configuration item indicates the resources of the istio-init container in a pod labeled with <c>koordinator.sh/qosClass</c>. Reclaimed ACK resources are resources that can be dynamically overcommitted.</para>
+            /// <para>The resource limit and resource request for the sidecar proxy init container, specified as ACK (Alibaba Cloud Container Service for Kubernetes) dynamic overcommitment resources. These settings apply if the pod has the ACK dynamic overcommitment label <c>labelkoordinator.sh/qosClass</c>.</para>
             /// </summary>
             [NameInMap("SidecarProxyInitAckSloResource")]
             [Validation(Required=false)]
             public DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitAckSloResource SidecarProxyInitAckSloResource { get; set; }
             public class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitAckSloResource : TeaModel {
                 /// <summary>
-                /// <para>The maximum size of reclaimed ACK resources that are available to the istio-init container. This configuration item indicates the maximum size of resources that are available to the istio-init container in a pod labeled with <c>koordinator.sh/qosClass</c>. The object can contain the following two types of keys, which indicate two types of resources:</para>
+                /// <para>The resource limits for the sidecar proxy init container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label <c>labelkoordinator.sh/qosClass</c>. The object can contain keys for the following resource types:</para>
                 /// <list type="bullet">
-                /// <item><description><c>kubernetes.io/batch-cpu</c>: CPU resources that can be dynamically overcommitted. Unit: millicore.</description></item>
-                /// <item><description><c>kubernetes.io/batch-memory</c>: memory resources that can be dynamically overcommitted.</description></item>
+                /// <item><description><para><c>kubernetes.io/batch-cpu</c>: The CPU resources of the ACK overcommitment type. Unit: millicores.</para>
+                /// </description></item>
+                /// <item><description><para><c>kubernetes.io/batch-memory</c>: The memory resources of the ACK overcommitment type.</para>
+                /// </description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("Limits")]
@@ -334,10 +374,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public Dictionary<string, string> Limits { get; set; }
 
                 /// <summary>
-                /// <para>The minimum size of reclaimed ACK resources that the istio-init container needs to use at runtime. This configuration item indicates the minimum size of reclaimed ACK resources for the istio-init container in a pod labeled with <c>koordinator.sh/qosClass</c>. The object can contain the following two types of keys, which indicate two types of resources:</para>
+                /// <para>The resource requests for the sidecar proxy init container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label <c>labelkoordinator.sh/qosClass</c>. The object can contain keys for the following resource types:</para>
                 /// <list type="bullet">
-                /// <item><description><c>kubernetes.io/batch-cpu</c>: CPU resources that can be dynamically overcommitted. Unit: millicore.</description></item>
-                /// <item><description><c>kubernetes.io/batch-memory</c>: memory resources that can be dynamically overcommitted.</description></item>
+                /// <item><description><para><c>kubernetes.io/batch-cpu</c>: The CPU resources of the ACK overcommitment type. Unit: millicores.</para>
+                /// </description></item>
+                /// <item><description><para><c>kubernetes.io/batch-memory</c>: The memory resources of the ACK overcommitment type.</para>
+                /// </description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("Requests")]
@@ -347,14 +389,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The maximum size of resources that are available to the istio-init container in the pod into which the sidecar proxy is injected. The istio-init container is used in this topic.</para>
+            /// <para>The resource limits for the sidecar proxy init container.</para>
             /// </summary>
             [NameInMap("SidecarProxyInitResourceLimit")]
             [Validation(Required=false)]
             public DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitResourceLimit SidecarProxyInitResourceLimit { get; set; }
             public class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitResourceLimit : TeaModel {
                 /// <summary>
-                /// <para>The maximum number of CPU cores.</para>
+                /// <para>The CPU resource limit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2000 m</para>
@@ -364,7 +406,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string ResourceCPULimit { get; set; }
 
                 /// <summary>
-                /// <para>The maximum size of the memory.</para>
+                /// <para>The memory resource limit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>50 Mi</para>
@@ -376,14 +418,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The minimum size of resources that are required by the istio-init container.</para>
+            /// <para>The resource requests for the sidecar proxy init container.</para>
             /// </summary>
             [NameInMap("SidecarProxyInitResourceRequest")]
             [Validation(Required=false)]
             public DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitResourceRequest SidecarProxyInitResourceRequest { get; set; }
             public class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitResourceRequest : TeaModel {
                 /// <summary>
-                /// <para>The minimum number of CPU cores.</para>
+                /// <para>The CPU resource request.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60 m</para>
@@ -393,7 +435,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string ResourceCPURequest { get; set; }
 
                 /// <summary>
-                /// <para>The minimum size of the memory.</para>
+                /// <para>The memory resource request.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>30 Mi</para>
@@ -405,14 +447,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The maximum size of resources that are available to the sidecar proxy container.</para>
+            /// <para>The resource limits for the sidecar proxy container.</para>
             /// </summary>
             [NameInMap("SidecarProxyResourceLimit")]
             [Validation(Required=false)]
             public DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyResourceLimit SidecarProxyResourceLimit { get; set; }
             public class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyResourceLimit : TeaModel {
                 /// <summary>
-                /// <para>The maximum number of CPU cores.</para>
+                /// <para>The CPU resource limit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2000 m</para>
@@ -422,7 +464,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string ResourceCPULimit { get; set; }
 
                 /// <summary>
-                /// <para>The maximum size of the memory.</para>
+                /// <para>The memory resource limit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>50 Mi</para>
@@ -434,14 +476,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The minimum size of resources that are required by the sidecar proxy container.</para>
+            /// <para>The resource requests for the sidecar proxy container.</para>
             /// </summary>
             [NameInMap("SidecarProxyResourceRequest")]
             [Validation(Required=false)]
             public DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyResourceRequest SidecarProxyResourceRequest { get; set; }
             public class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyResourceRequest : TeaModel {
                 /// <summary>
-                /// <para>The minimum number of CPU cores.</para>
+                /// <para>The CPU resource request.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60 m</para>
@@ -451,7 +493,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string ResourceCPURequest { get; set; }
 
                 /// <summary>
-                /// <para>The minimum size of the memory.</para>
+                /// <para>The Memory Resource Request.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>30 Mi</para>
@@ -463,7 +505,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The maximum period of time allowed for connections to complete on sidecar proxy shutdown.</para>
+            /// <para>The termination drain duration for the sidecar proxy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6s</para>
@@ -473,18 +515,21 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string TerminationDrainDuration { get; set; }
 
             /// <summary>
-            /// <para>The custom configurations of Tracing Analysis.</para>
+            /// <para>The custom tracing configurations.</para>
             /// </summary>
             [NameInMap("Tracing")]
             [Validation(Required=false)]
             public DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesTracing Tracing { get; set; }
             public class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesTracing : TeaModel {
                 /// <summary>
-                /// <para>The custom tags added to reported spans. The key of a tag is of the string type. The value of a tag is in the JSON format. A custom tag can belong to one of the following types:</para>
+                /// <para>The custom tags to add to reported traces. The key is the custom tag name. The value is a JSON object that defines how to obtain the tag&quot;s value. You can source the value in one of the following ways:</para>
                 /// <list type="bullet">
-                /// <item><description><c>literal</c>: The tag value is a fixed value in the JSON format. This tag must contain the <c>value</c> field that specifies a literal. Example: <c>{&quot;value&quot;:&quot;test&quot;}</c>.</description></item>
-                /// <item><description><c>header</c>: The tag value is a request header in the JSON format. This tag must contain the <c>name</c> field and the <c>defaultValue</c> field. The name field indicates the name of the request header. The defaultValue field indicates the default value that is used when no request header is available. Example: <c>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</c>.</description></item>
-                /// <item><description><c>environment</c>: The tag value is an environment variable in the JSON format. This tag must contain the <c>name</c> field and the <c>defaultValue</c> field. The name field indicates the name of the environment variable. The defaultValue field indicates the environment variable that is used when no environment variable is available. Example: <c>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</c>.</description></item>
+                /// <item><description><para><c>literal</c>: The tag has a static value. The JSON object must contain a <c>value</c> field to specify the literal value. For example: <c>{&quot;value&quot;:&quot;test&quot;}</c>.</para>
+                /// </description></item>
+                /// <item><description><para><c>header</c>: The tag takes its value from a request header. The JSON object must contain <c>name</c> and <c>defaultValue</c> fields. The <c>name</c> field specifies the name of the request header, and the <c>defaultValue</c> field provides a fallback value. For example: <c>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</c>.</para>
+                /// </description></item>
+                /// <item><description><para><c>environment</c>: The tag takes its value from an environment variable. The JSON object must contain <c>name</c> and <c>defaultValue</c> fields. The <c>name</c> field specifies the name of the environment variable, and the <c>defaultValue</c> field provides a fallback value. For example: <c>{&quot;name&quot;:&quot;test&quot;,&quot;defaultValue&quot;:&quot;test&quot;}</c>.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -495,7 +540,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public Dictionary<string, object> CustomTags { get; set; }
 
                 /// <summary>
-                /// <para>The maximum tag length.</para>
+                /// <para>The maximum length of the tracing tag.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -505,7 +550,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public int? MaxPathTagLength { get; set; }
 
                 /// <summary>
-                /// <para>The sampling rate.</para>
+                /// <para>The sampling rate for tracing.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>99.8</para>

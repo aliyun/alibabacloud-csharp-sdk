@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeASMGatewayImportedServicesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of the imported services.</para>
+        /// <para>A list of imported services.</para>
         /// </summary>
         [NameInMap("ImportedServices")]
         [Validation(Required=false)]
         public List<DescribeASMGatewayImportedServicesResponseBodyImportedServices> ImportedServices { get; set; }
         public class DescribeASMGatewayImportedServicesResponseBodyImportedServices : TeaModel {
             /// <summary>
-            /// <para>The name of a service.</para>
+            /// <para>The service name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>productpage</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ServiceName { get; set; }
 
             /// <summary>
-            /// <para>The namespace in which the service resides.</para>
+            /// <para>The namespace where the service resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>

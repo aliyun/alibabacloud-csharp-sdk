@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class GetRegisteredServiceNamespacesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The names of the queried namespaces.</para>
+        /// <para>The list of namespaces.</para>
         /// </summary>
         [NameInMap("Namespaces")]
         [Validation(Required=false)]

@@ -20,18 +20,21 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The information about the ASM instance.</para>
+        /// <para>The details of the service meshes.</para>
         /// </summary>
         [NameInMap("ServiceMeshes")]
         [Validation(Required=false)]
         public List<DescribeServiceMeshesResponseBodyServiceMeshes> ServiceMeshes { get; set; }
         public class DescribeServiceMeshesResponseBodyServiceMeshes : TeaModel {
             /// <summary>
-            /// <para>The edition of the ASM instance. Valid values:</para>
+            /// <para>The instance type of the Service Mesh instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>standard</c>: Standard Edition</description></item>
-            /// <item><description><c>enterprise</c>: Enterprise Edition</description></item>
-            /// <item><description><c>ultimate</c>: Ultimate Edition</description></item>
+            /// <item><description><para><c>standard</c>: Standard Edition.</para>
+            /// </description></item>
+            /// <item><description><para><c>enterprise</c>: Enterprise Edition.</para>
+            /// </description></item>
+            /// <item><description><para><c>ultimate</c>: Ultimate Edition.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -42,21 +45,21 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ClusterSpec { get; set; }
 
             /// <summary>
-            /// <para>The clusters.</para>
+            /// <para>The list of clusters.</para>
             /// </summary>
             [NameInMap("Clusters")]
             [Validation(Required=false)]
             public List<string> Clusters { get; set; }
 
             /// <summary>
-            /// <para>The information about all endpoints of the ASM instance.</para>
+            /// <para>The endpoint details.</para>
             /// </summary>
             [NameInMap("Endpoints")]
             [Validation(Required=false)]
             public DescribeServiceMeshesResponseBodyServiceMeshesEndpoints Endpoints { get; set; }
             public class DescribeServiceMeshesResponseBodyServiceMeshesEndpoints : TeaModel {
                 /// <summary>
-                /// <para>The endpoint that is used to access the API server over the internal network.</para>
+                /// <para>The internal endpoint of the API server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://192.168.xx.xx:6443">https://192.168.xx.xx:6443</a></para>
@@ -66,7 +69,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string IntranetApiServerEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The endpoint that is used to access Istio Pilot from the internal network.</para>
+                /// <para>The internal endpoint of Istio Pilot.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>192.168.xx.xx:15011</para>
@@ -76,7 +79,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string IntranetPilotEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The endpoint that is used to access the API server over the Internet.</para>
+                /// <para>The public endpoint of the API server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://123.56.xx.xx:6443">https://123.56.xx.xx:6443</a></para>
@@ -86,7 +89,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string PublicApiServerEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The public endpoint of the Pilot of the ASM instance.</para>
+                /// <para>The public endpoint of the Istio Pilot for the mesh instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>xx.xx.xx.xx</para>
@@ -96,7 +99,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string PublicPilotEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The endpoint of the reverse tunnel (Deprecated).</para>
+                /// <para>The endpoint of the reverse tunnel. This parameter is deprecated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>none</para>
@@ -108,7 +111,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud service instance for which the ASM instance is created.</para>
+            /// <para>The ID of the cloud service instance that created the mesh.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cc3e96f249d124eb38b72718ec5*****</para>
@@ -118,10 +121,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string OwnerId { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud service for which the ASM instance is created. Valid values:</para>
+            /// <para>The type of the cloud service that created the mesh. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>ackone</c>: The ASM instance is created for Alibaba Cloud Distributed Cloud Container Platform (ACK One).</description></item>
-            /// <item><description>An empty value indicates that the ASM instance is created by the user.</description></item>
+            /// <item><description><para><c>ackone</c>: The mesh is created by ACK One.</para>
+            /// </description></item>
+            /// <item><description><para>If this parameter is empty, the mesh is created by a user.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -132,14 +137,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string OwnerType { get; set; }
 
             /// <summary>
-            /// <para>The basic information about the ASM instances.</para>
+            /// <para>The basic information about the service mesh.</para>
             /// </summary>
             [NameInMap("ServiceMeshInfo")]
             [Validation(Required=false)]
             public DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo ServiceMeshInfo { get; set; }
             public class DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo : TeaModel {
                 /// <summary>
-                /// <para>The time when the ASM instance was created.</para>
+                /// <para>The time when the service mesh was created.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-04-21T09:42:20+08:00</para>
@@ -149,7 +154,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string CreationTime { get; set; }
 
                 /// <summary>
-                /// <para>The returned error message.</para>
+                /// <para>The error message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>error</para>
@@ -159,7 +164,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The name of the ASM instance.</para>
+                /// <para>The name of the service mesh.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -169,10 +174,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The edition of the ASM instance before ASM is available for commercial use. Valid values:</para>
+                /// <para>The edition of the service mesh instance before commercialization. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>Pro</c>: Professional Edition</description></item>
-                /// <item><description><c>Default</c>: Standard Edition</description></item>
+                /// <item><description><para><c>Pro</c>: Professional Edition.</para>
+                /// </description></item>
+                /// <item><description><para><c>Default</c>: Standard Edition.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -183,7 +190,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string Profile { get; set; }
 
                 /// <summary>
-                /// <para>The region ID of the ASM instance.</para>
+                /// <para>The ID of the region where the service mesh resides.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-beijing</para>
@@ -193,7 +200,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the ASM instance.</para>
+                /// <para>The service mesh ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cb8963379255149cb98c8686f274x****</para>
@@ -203,7 +210,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string ServiceMeshId { get; set; }
 
                 /// <summary>
-                /// <para>The state of the ASM instance.</para>
+                /// <para>The status of the service mesh.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>success</para>
@@ -213,7 +220,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string State { get; set; }
 
                 /// <summary>
-                /// <para>The time when the ASM instance was last modified.</para>
+                /// <para>The time when the service mesh was last modified.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-04-21T09:42:20+08:00</para>
@@ -223,7 +230,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 public string UpdateTime { get; set; }
 
                 /// <summary>
-                /// <para>The version number of the ASM instance.</para>
+                /// <para>The version of the service mesh.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -235,21 +242,21 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The specifications of the ASM instance.</para>
+            /// <para>The specifications.</para>
             /// </summary>
             [NameInMap("Spec")]
             [Validation(Required=false)]
             public DescribeServiceMeshesResponseBodyServiceMeshesSpec Spec { get; set; }
             public class DescribeServiceMeshesResponseBodyServiceMeshesSpec : TeaModel {
                 /// <summary>
-                /// <para>The information about load balancing.</para>
+                /// <para>The Server Load Balancer information.</para>
                 /// </summary>
                 [NameInMap("LoadBalancer")]
                 [Validation(Required=false)]
                 public DescribeServiceMeshesResponseBodyServiceMeshesSpecLoadBalancer LoadBalancer { get; set; }
                 public class DescribeServiceMeshesResponseBodyServiceMeshesSpecLoadBalancer : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the CLB instance that is used when the API server is exposed to the Internet.</para>
+                    /// <para>The ID of the Server Load Balancer instance that is used to expose the API server.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>lb-2zekaak10uxds44vx****</para>
@@ -259,10 +266,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public string ApiServerLoadbalancerId { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the API server is exposed to the Internet. Valid values:</para>
+                    /// <para>Indicates whether to expose the API server to the internet. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><c>true</c></description></item>
-                    /// <item><description><c>false</c></description></item>
+                    /// <item><description><para><c>true</c>: The API server is exposed to the internet.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>false</c>: The API server is not exposed to the internet.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -273,10 +282,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public bool? ApiServerPublicEip { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether Istio Pilot is exposed to the Internet. Valid values:</para>
+                    /// <para>Indicates whether to expose Istio Pilot to the internet. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><c>true</c></description></item>
-                    /// <item><description><c>false</c></description></item>
+                    /// <item><description><para><c>true</c>: Istio Pilot is exposed to the internet.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>false</c>: Istio Pilot is not exposed to the internet.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -287,7 +298,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public bool? PilotPublicEip { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the Classic Load Balancer (CLB) instance that is used when Istio Pilot is exposed to the Internet.</para>
+                    /// <para>The ID of the Server Load Balancer instance that is used to expose Istio Pilot.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>lb-2zesa8qs8kbkj9jkl****</para>
@@ -299,28 +310,28 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 }
 
                 /// <summary>
-                /// <para>The configurations of the ASM instance.</para>
+                /// <para>The configurations of the service mesh.</para>
                 /// </summary>
                 [NameInMap("MeshConfig")]
                 [Validation(Required=false)]
                 public DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfig MeshConfig { get; set; }
                 public class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfig : TeaModel {
                     /// <summary>
-                    /// <para>The extended configurations of the ASM instance.</para>
+                    /// <para>The extended configurations of the Service Mesh instance.</para>
                     /// </summary>
                     [NameInMap("ExtraConfiguration")]
                     [Validation(Required=false)]
                     public DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigExtraConfiguration ExtraConfiguration { get; set; }
                     public class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigExtraConfiguration : TeaModel {
                         /// <summary>
-                        /// <para>The configurations of the ASM Playground (valid only for ASM Playground instances).</para>
+                        /// <para>The configurations of the ASM lab. This parameter is valid only for ASM lab instances.</para>
                         /// </summary>
                         [NameInMap("Playground")]
                         [Validation(Required=false)]
                         public DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigExtraConfigurationPlayground Playground { get; set; }
                         public class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigExtraConfigurationPlayground : TeaModel {
                             /// <summary>
-                            /// <para>The ID of the ASM Playground scenario.</para>
+                            /// <para>The ID of the ASM lab scenario.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>ewmaLb</para>
@@ -334,10 +345,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     }
 
                     /// <summary>
-                    /// <para>Indicates whether nearby access is enabled. Valid values:</para>
+                    /// <para>Indicates whether to enable locality load balancing. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><c>true</c></description></item>
-                    /// <item><description><c>false</c></description></item>
+                    /// <item><description><para><c>true</c>: Locality load balancing is enabled.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>false</c>: Locality load balancing is not enabled.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -350,8 +363,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     /// <summary>
                     /// <para>The outbound traffic policy. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><c>ALLOW_ANY</c>: Outbound traffic to an external service is allowed.</description></item>
-                    /// <item><description><c>REGISTRY_ONLY</c>: Outbound traffic is allowed to only external services that are defined in the service registry of the ASM instance.</description></item>
+                    /// <item><description><para><c>ALLOW_ANY</c>: allows access to services outside the mesh.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>REGISTRY_ONLY</c>: allows access to only services that are registered in the mesh.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -362,17 +377,19 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public string OutboundTrafficPolicy { get; set; }
 
                     /// <summary>
-                    /// <para>The configurations of the control plane.</para>
+                    /// <para>The control plane configurations.</para>
                     /// </summary>
                     [NameInMap("Pilot")]
                     [Validation(Required=false)]
                     public DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigPilot Pilot { get; set; }
                     public class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigPilot : TeaModel {
                         /// <summary>
-                        /// <para>Indicates whether the support for HTTP 1.0 is enabled. Valid values:</para>
+                        /// <para>Indicates whether to enable HTTP 1.0. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><c>true</c></description></item>
-                        /// <item><description><c>false</c></description></item>
+                        /// <item><description><para><c>true</c>: HTTP 1.0 is supported.</para>
+                        /// </description></item>
+                        /// <item><description><para><c>false</c>: HTTP 1.0 is not supported.</para>
+                        /// </description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -383,7 +400,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                         public bool? Http10Enabled { get; set; }
 
                         /// <summary>
-                        /// <para>The sampling rate when Managed Service for OpenTelemetry is enabled.</para>
+                        /// <para>The sample rate for Tracing Analysis.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0.2</para>
@@ -395,14 +412,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     }
 
                     /// <summary>
-                    /// <para>The configurations of sidecar proxy injection.</para>
+                    /// <para>The configurations of the sidecar injector.</para>
                     /// </summary>
                     [NameInMap("SidecarInjector")]
                     [Validation(Required=false)]
                     public DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecarInjector SidecarInjector { get; set; }
                     public class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecarInjector : TeaModel {
                         /// <summary>
-                        /// <para>Indicates whether automatic sidecar proxy injection is enabled by using annotations.</para>
+                        /// <para>Indicates whether to enable automatic sidecar injection using pod annotations.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -412,10 +429,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                         public bool? AutoInjectionPolicyEnabled { get; set; }
 
                         /// <summary>
-                        /// <para>Indicates whether automatic sidecar proxy injection is enabled for all namespaces. Valid values:</para>
+                        /// <para>Indicates whether to enable automatic sidecar injection for all namespaces.</para>
                         /// <list type="bullet">
-                        /// <item><description><c>true</c></description></item>
-                        /// <item><description><c>false</c></description></item>
+                        /// <item><description><para><c>true</c>: Automatic sidecar injection is enabled for all namespaces.</para>
+                        /// </description></item>
+                        /// <item><description><para><c>false</c>: Automatic sidecar injection is not enabled for all namespaces.</para>
+                        /// </description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -426,17 +445,19 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                         public bool? EnableNamespacesByDefault { get; set; }
 
                         /// <summary>
-                        /// <para>The initial configurations of Container Network Interface (CNI).</para>
+                        /// <para>The configurations of Container Network Interface (CNI) initialization.</para>
                         /// </summary>
                         [NameInMap("InitCNIConfiguration")]
                         [Validation(Required=false)]
                         public DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecarInjectorInitCNIConfiguration InitCNIConfiguration { get; set; }
                         public class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecarInjectorInitCNIConfiguration : TeaModel {
                             /// <summary>
-                            /// <para>Indicates whether elevated privileges are required for the istio-init container when you perform traffic redirection for the istio-proxy container. Valid values:</para>
+                            /// <para>Indicates whether the istio-init container has privileged permissions for traffic redirection to istio-proxy. Valid values:</para>
                             /// <list type="bullet">
-                            /// <item><description><c>true</c></description></item>
-                            /// <item><description><c>false</c></description></item>
+                            /// <item><description><para><c>true</c>: The istio-init container does not have privileged permissions.</para>
+                            /// </description></item>
+                            /// <item><description><para><c>false</c>: The istio-init container has privileged permissions.</para>
+                            /// </description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -447,7 +468,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                             public bool? Enabled { get; set; }
 
                             /// <summary>
-                            /// <para>The namespaces in which the CNI plug-in does not check the pods.</para>
+                            /// <para>The namespaces that are excluded from the Istio pod check.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>default,foo</para>
@@ -461,7 +482,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     }
 
                     /// <summary>
-                    /// <para>Indicates whether mutual Transport Layer Security (mTLS) is strictly enforced.</para>
+                    /// <para>The mode.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -471,10 +492,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public bool? StrictMtls { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether Prometheus monitoring is enabled. We recommend that you use Managed Service for Prometheus. Valid values:</para>
+                    /// <para>Indicates whether to enable Prometheus to collect metrics. (Managed Service for Prometheus is recommended.) Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><c>true</c></description></item>
-                    /// <item><description><c>false</c></description></item>
+                    /// <item><description><para><c>true</c>: Prometheus is enabled to collect metrics.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>false</c>: Prometheus is not enabled to collect metrics.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -485,10 +508,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public bool? Telemetry { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the tracing feature is enabled. This feature can be enabled only after Managed Service for OpenTelemetry is activated. Valid values:</para>
+                    /// <para>Indicates whether to enable Tracing Analysis. To enable this feature, activate Managed Service for OpenTelemetry. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><c>true</c></description></item>
-                    /// <item><description><c>false</c></description></item>
+                    /// <item><description><para><c>true</c>: Tracing Analysis is enabled.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>false</c>: Tracing Analysis is not enabled.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -501,14 +526,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 }
 
                 /// <summary>
-                /// <para>The network configurations of the ASM instance.</para>
+                /// <para>The network configurations of the service mesh.</para>
                 /// </summary>
                 [NameInMap("Network")]
                 [Validation(Required=false)]
                 public DescribeServiceMeshesResponseBodyServiceMeshesSpecNetwork Network { get; set; }
                 public class DescribeServiceMeshesResponseBodyServiceMeshesSpecNetwork : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the security group.</para>
+                    /// <para>The security group ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>sg-2ze384sxttxbctnj****</para>
@@ -518,14 +543,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public string SecurityGroupId { get; set; }
 
                     /// <summary>
-                    /// <para>The IDs of the vSwitches.</para>
+                    /// <para>The list of virtual switch IDs.</para>
                     /// </summary>
                     [NameInMap("VSwitches")]
                     [Validation(Required=false)]
                     public List<string> VSwitches { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the virtual private cloud (VPC).</para>
+                    /// <para>The virtual private cloud (VPC) ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vpc-2zew0rajjkmxy2369****</para>
@@ -539,7 +564,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The details about the tags.</para>
+            /// <para>The collection of tags.</para>
             /// </summary>
             [NameInMap("Tag")]
             [Validation(Required=false)]
@@ -568,7 +593,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the ASM instance can be upgraded.</para>
+            /// <para>Indicates whether the mesh can be upgraded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>

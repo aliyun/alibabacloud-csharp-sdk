@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeGuestClusterNamespacesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The labels of the namespaces. Labels are returned only when <c>ShowNsLabels</c> is set to <c>true</c>.</para>
+        /// <para>The labels of the namespaces. This parameter is returned only when <c>ShowNsLabels</c> is set to <c>true</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;default&quot;:{&quot;istio-injection&quot;:&quot;enabled&quot;}}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public Dictionary<string, object> NsLabels { get; set; }
 
         /// <summary>
-        /// <para>The names of the namespaces.</para>
+        /// <para>A list of namespaces.</para>
         /// </summary>
         [NameInMap("NsList")]
         [Validation(Required=false)]

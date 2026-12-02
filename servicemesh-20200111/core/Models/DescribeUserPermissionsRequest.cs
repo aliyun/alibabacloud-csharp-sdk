@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeUserPermissionsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of a RAM user or RAM role.</para>
+        /// <para>The ID of the RAM user or RAM role.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

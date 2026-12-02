@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DeleteSwimLaneGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the lane group.</para>
+        /// <para>The name of the swim lane group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Service Mesh (ASM) instance.</para>
+        /// <para>The ID of the Service Mesh instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>c1234567890abcdef1234567890abcdef</para>
         /// </summary>
         [NameInMap("ServiceMeshId")]
         [Validation(Required=false)]

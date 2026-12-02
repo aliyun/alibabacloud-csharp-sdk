@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class SecretDeleteRecordValue : TeaModel {
         /// <summary>
-        /// <para>The result of deleting the secret. Valid values:</para>
+        /// <para>The status of the key deletion. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>success</c>: The secret was deleted.</description></item>
-        /// <item><description><c>fail</c>: The secret failed to be deleted.</description></item>
+        /// <item><description><para><c>success</c>: The key was deleted.</para>
+        /// </description></item>
+        /// <item><description><para><c>fail</c>: The deletion failed.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +26,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cluster.</para>
+        /// <para>The cluster ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BD65C0AD-D3C6-48D3-8D93-38D2015C****</para>
@@ -34,7 +36,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when exceptions occur. Otherwise, an empty value is returned.</para>
+        /// <para>The error message that is returned if an error occurs. This parameter is empty if the operation is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>timeout</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class ListTagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.</para>
+        /// <para>The token that is used to retrieve the next page of results. If this parameter is empty, all results have been returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the ASM instance.</para>
+        /// <para>The ID of the region where the Service Mesh (ASM) instance is located.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,14 +31,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the ASM instances.</para>
+        /// <para>A list of Service Mesh instance IDs.</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The resource type. Set the value to <c>servicemesh</c>.</para>
+        /// <para>A required parameter. The value must be <c>servicemesh</c>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tags. A maximum of 20 tags are supported.</para>
+        /// <para>A list of tags. It can contain up to 20 items.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public class ListTagResourcesRequestTag : TeaModel {
             /// <summary>
             /// <para>The tag key.</para>
-            /// <para>A tag key can be up to 128 characters in length. The tag key cannot contain <c>http://</c> or <c>https://</c> and cannot start with <c>aliyun</c> or <c>acs:</c>.</para>
+            /// <para>The key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -67,9 +67,9 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the resource.</para>
-            /// <para>The tag value can be left empty or a string of up to 128 characters. The tag value cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
-            /// <para>Each tag key must have a unique tag value. You can specify at most 20 tag values in each call.</para>
+            /// <para>The tag value.</para>
+            /// <para>The value can be an empty string or a string of up to 128 characters. It cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
+            /// <para>Each tag key must have a corresponding tag value. You can specify up to 20 tag key-value pairs at a time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>yahaha</para>

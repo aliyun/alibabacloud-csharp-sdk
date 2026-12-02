@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DeleteIstioGatewayDomainsRequest : TeaModel {
         /// <summary>
-        /// <para>The domain names of the one or more hosts that are exposed by the ASM gateway. Separate multiple domain names with commas (,).</para>
+        /// <para>One or more hosts exposed by the gateway. Separate multiple hosts with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com,demo.com</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string IstioGatewayName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of Istio gateways to query.</para>
+        /// <para>The maximum number of gateway resources to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Limit { get; set; }
 
         /// <summary>
-        /// <para>The name of the namespace.</para>
+        /// <para>The namespace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string PortName { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The ID of the Service Mesh instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

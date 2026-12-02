@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class RemoveClusterFromServiceMeshRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster that you want to delete.</para>
+        /// <para>The ID of the cluster to delete.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to reserve the istio-system namespace when you delete the cluster. Valid values: true and false.</para>
+        /// <para>Specifies whether to retain the istio-system namespace when the cluster is removed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? ReserveNamespace { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Service Mesh (ASM) instance.</para>
+        /// <para>The service mesh ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

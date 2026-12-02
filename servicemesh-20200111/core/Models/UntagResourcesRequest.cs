@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class UntagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to delete all tags. This parameter takes effect only when the TagKey.N parameter is not specified. Valid values:</para>
+        /// <para>Specifies whether to remove all tags. This parameter is valid only when you leave TagKey.N empty. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true</description></item>
-        /// <item><description>false</description></item>
+        /// <item><description><para>true: Remove all tags.</para>
+        /// </description></item>
+        /// <item><description><para>false: Do not remove all tags.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -25,7 +27,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? All { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the ASM instance.</para>
+        /// <para>The ID of the region where the Service Mesh instance is located.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,7 +38,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the ASM instances.</para>
+        /// <para>The IDs of the Service Mesh instances.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ResourceId")]
@@ -44,7 +46,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The resource type. Set the value to <c>servicemesh</c>.</para>
+        /// <para>A required parameter. The value must be <c>servicemesh</c>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

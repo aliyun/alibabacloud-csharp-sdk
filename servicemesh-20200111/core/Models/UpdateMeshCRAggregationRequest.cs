@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class UpdateMeshCRAggregationRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of CPU cores that are available for the components installed in the ACK cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes.</para>
+        /// <para>When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the CPU resource limit for the component. Use the standard Kubernetes format for CPU resources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string CPULimit { get; set; }
 
         /// <summary>
-        /// <para>The number of CPU cores that are requested by the components installed in the Container Service for Kubernetes (ACK) cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes.</para>
+        /// <para>When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the CPU resource request for the component. Use the standard Kubernetes format for CPU resources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,10 +30,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string CPURequirement { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the Kubernetes API on the data plane to access Istio resources in the ASM instance. Valid values:</para>
+        /// <para>Specifies whether the data plane can access Istio resources in ASM using the KubeAPI. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables the Kubernetes API to access Istio resources in the ASM instance.</description></item>
-        /// <item><description><c>false</c>: disables the Kubernetes API to access Istio resources in the ASM instance.</description></item>
+        /// <item><description><para><c>true</c>: Enable the feature.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: Disable the feature.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +46,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The maximum size of the memory that is available for the components installed in the ACK cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes. 1 Mi equals 1,024 KB.</para>
+        /// <para>When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the memory resource limit for the component. Use the standard Kubernetes format for memory resources. 1 Mi is equivalent to 1024 KiB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>500Mi</para>
@@ -54,7 +56,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string MemoryLimit { get; set; }
 
         /// <summary>
-        /// <para>The size of the memory that is requested by the components installed in the ACK cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes. 1 Mi equals 1,024 KB.</para>
+        /// <para>When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the memory resource request for the component. Use the standard Kubernetes format for memory resources. 1 Mi is equivalent to 1024 KiB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>500Mi</para>
@@ -64,7 +66,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string MemoryRequirement { get; set; }
 
         /// <summary>
-        /// <para>The Service Mesh (ASM) instance ID.</para>
+        /// <para>The ID of the ASM instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,12 +77,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ServiceMeshId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the Kubernetes API on the data plane uses the public endpoint of the API server to access Istio resources in the ASM instance. Valid values:</para>
+        /// <para>Specifies whether the data plane uses the public endpoint of the ASM API server to access Istio resources. This parameter applies only when KubeAPI-based access is enabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: The Kubernetes API on the data plane uses the public endpoint of the API server to access Istio resources in the ASM instance.</description></item>
-        /// <item><description><c>false</c>: The Kubernetes API on the data plane uses the private endpoint of the API server to access Istio resources in the ASM instance.</description></item>
+        /// <item><description><para><c>true</c>: The data plane uses the public endpoint of the ASM API server to access Istio resources.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: The data plane uses the private endpoint of the ASM API server to access Istio resources.</para>
+        /// </description></item>
         /// </list>
-        /// <para>Default value: <c>false</c>.</para>
+        /// <para>The default value is <c>false</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>12345678-1234-4abc-8def-1234567890ab</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

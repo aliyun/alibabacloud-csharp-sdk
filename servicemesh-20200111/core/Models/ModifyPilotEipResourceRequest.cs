@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class ModifyPilotEipResourceRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the Elastic IP Address (EIP) instance.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>eip-hp36jpqq5eged********</para>
         /// </summary>
@@ -18,10 +20,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string EipId { get; set; }
 
         /// <summary>
-        /// <para>The type of the Istio Pilot with which you want to associate the EIPs. Valid values:</para>
+        /// <para>The type of pilot to which the EIP is attached. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: Bind an EIP to the Istio Pilot during canary release (only valid during the canary release).</description></item>
-        /// <item><description><c>false</c>: Bind an EIP to the Istio Pilot in stable state.</description></item>
+        /// <item><description><para><c>true</c>: The EIP is attached to a canary pilot. This value is valid only during a canary release.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: The EIP is attached to a stable pilot.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -32,10 +36,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? IsCanary { get; set; }
 
         /// <summary>
-        /// <para>The type of the operation that you want to perform. Valid values:</para>
+        /// <para>The operation to perform. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>UnBindEip</c>: unbinds an elastic IP address (EIP) from the Istio Pilot.</description></item>
-        /// <item><description><c>BindEip</c>: binds an EIP to the Istio Pilot.</description></item>
+        /// <item><description><para><c>UnBindEip</c>: Detach an EIP.</para>
+        /// </description></item>
+        /// <item><description><para><c>BindEip</c>: Attach an EIP.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,6 +52,8 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Operation { get; set; }
 
         /// <summary>
+        /// <para>The Service Mesh instance ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>c1f5a67154bec40629c2698ec********</para>
         /// </summary>

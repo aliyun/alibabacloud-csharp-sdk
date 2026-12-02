@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class ListServiceAccountsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster on the data plane.</para>
+        /// <para>The ID of the data plane cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Service Mesh (ASM) instance.</para>
+        /// <para>The ID of the service mesh.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

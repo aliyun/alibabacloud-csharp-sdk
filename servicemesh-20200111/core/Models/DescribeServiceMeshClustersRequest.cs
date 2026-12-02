@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeServiceMeshClustersRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries per page.</para>
+        /// <para>The maximum number of clusters to return.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public long? Limit { get; set; }
 
         /// <summary>
-        /// <para>The position where the query starts.</para>
+        /// <para>The start position of the query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public long? Offset { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The service mesh ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cb8963379255149cb98c8686f274x****</para>

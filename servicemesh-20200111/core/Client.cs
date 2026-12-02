@@ -18,7 +18,15 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "servicemesh";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "central";
+            this._endpointMap = new Dictionary<string, string>
+            {
+                {"us-west-1", "servicemesh.us-west-1.aliyuncs.com"},
+                {"us-east-1", "servicemesh.us-east-1.aliyuncs.com"},
+            };
             CheckConfig(config);
             this._endpoint = GetEndpoint("servicemesh", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -39,7 +47,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a cluster to an ASM instance.</para>
+        /// <para>Adds a cluster to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97,7 +105,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a cluster to an ASM instance.</para>
+        /// <para>Adds a cluster to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -155,7 +163,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a cluster to an ASM instance.</para>
+        /// <para>Adds a cluster to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -173,7 +181,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a cluster to an ASM instance.</para>
+        /// <para>Adds a cluster to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -195,7 +203,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a virtual machine (VM) to a Service Mesh (ASM) instance.</para>
+        /// <para>Call AddVMIntoServiceMesh to add a virtual machine to the service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -247,7 +255,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a virtual machine (VM) to a Service Mesh (ASM) instance.</para>
+        /// <para>Call AddVMIntoServiceMesh to add a virtual machine to the service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -299,7 +307,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a virtual machine (VM) to a Service Mesh (ASM) instance.</para>
+        /// <para>Call AddVMIntoServiceMesh to add a virtual machine to the service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -323,7 +331,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a virtual machine (VM) to a Service Mesh (ASM) instance.</para>
+        /// <para>Call AddVMIntoServiceMesh to add a virtual machine to the service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -343,7 +351,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -393,7 +401,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -443,7 +451,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -461,7 +469,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -479,7 +487,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a secret for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates a gateway secret.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -537,7 +545,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a secret for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates a gateway secret.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -595,7 +603,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a secret for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates a gateway secret.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -613,7 +621,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a secret for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates a gateway secret.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -631,7 +639,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds domain names for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates a domain name certificate for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -709,7 +717,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds domain names for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates a domain name certificate for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -787,7 +795,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds domain names for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates a domain name certificate for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -805,7 +813,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds domain names for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates a domain name certificate for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -823,7 +831,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates routes for an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -891,7 +899,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates routes for an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -959,7 +967,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates routes for an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -977,7 +985,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Creates routes for an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -995,7 +1003,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Service Mesh (ASM) instance.</para>
+        /// <para>Creates a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1347,7 +1355,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Service Mesh (ASM) instance.</para>
+        /// <para>Creates a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1699,7 +1707,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Service Mesh (ASM) instance.</para>
+        /// <para>Creates a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1717,7 +1725,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Service Mesh (ASM) instance.</para>
+        /// <para>Creates a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1735,7 +1743,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lane.</para>
+        /// <para>Creates a swimlane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1797,7 +1805,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lane.</para>
+        /// <para>Creates a swimlane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1859,7 +1867,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lane.</para>
+        /// <para>Creates a swimlane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1877,7 +1885,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lane.</para>
+        /// <para>Creates a swimlane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1895,7 +1903,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lane group.</para>
+        /// <para>Creates a traffic lane group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1969,7 +1977,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lane group.</para>
+        /// <para>Creates a traffic lane group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2043,7 +2051,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lane group.</para>
+        /// <para>Creates a traffic lane group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2061,7 +2069,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lane group.</para>
+        /// <para>Creates a traffic lane group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2079,7 +2087,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建Waypoint</para>
+        /// <para>Creates a waypoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2177,7 +2185,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建Waypoint</para>
+        /// <para>Creates a waypoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2275,7 +2283,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建Waypoint</para>
+        /// <para>Creates a waypoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2293,7 +2301,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建Waypoint</para>
+        /// <para>Creates a waypoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2311,7 +2319,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes a gateway route.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2361,7 +2369,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes a gateway route.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2411,7 +2419,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes a gateway route.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2429,7 +2437,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes a gateway route.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2447,7 +2455,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a secret for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes a gateway key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2497,7 +2505,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a secret for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes a gateway key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2547,7 +2555,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a secret for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes a gateway key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2565,7 +2573,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a secret for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes a gateway key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2583,7 +2591,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more domain names for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes domains from an Istio gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2645,7 +2653,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more domain names for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes domains from an Istio gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2707,7 +2715,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more domain names for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes domains from an Istio gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2725,7 +2733,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more domain names for a Service Mesh (ASM) gateway.</para>
+        /// <para>Deletes domains from an Istio gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2743,7 +2751,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2793,7 +2801,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2843,7 +2851,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2861,7 +2869,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2879,7 +2887,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a lane.</para>
+        /// <para>Deletes a specified swim lane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2929,7 +2937,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a lane.</para>
+        /// <para>Deletes a specified swim lane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2979,7 +2987,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a lane.</para>
+        /// <para>Deletes a specified swim lane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2997,7 +3005,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a lane.</para>
+        /// <para>Deletes a specified swim lane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3015,7 +3023,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a lane group. If a lane group is deleted, the lanes in the group and the traffic routing rules attached to the lanes are deleted.</para>
+        /// <para>Deletes a specific swim lane group. This operation also deletes the swim lanes and traffic routing rules within that group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3061,7 +3069,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a lane group. If a lane group is deleted, the lanes in the group and the traffic routing rules attached to the lanes are deleted.</para>
+        /// <para>Deletes a specific swim lane group. This operation also deletes the swim lanes and traffic routing rules within that group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3107,7 +3115,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a lane group. If a lane group is deleted, the lanes in the group and the traffic routing rules attached to the lanes are deleted.</para>
+        /// <para>Deletes a specific swim lane group. This operation also deletes the swim lanes and traffic routing rules within that group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3125,7 +3133,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a lane group. If a lane group is deleted, the lanes in the group and the traffic routing rules attached to the lanes are deleted.</para>
+        /// <para>Deletes a specific swim lane group. This operation also deletes the swim lanes and traffic routing rules within that group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3143,7 +3151,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除Waypoint资源</para>
+        /// <para>Deletes a Waypoint resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3197,7 +3205,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除Waypoint资源</para>
+        /// <para>Deletes a Waypoint resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3251,7 +3259,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除Waypoint资源</para>
+        /// <para>Deletes a Waypoint resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3269,7 +3277,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除Waypoint资源</para>
+        /// <para>Deletes a Waypoint resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3287,7 +3295,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about imported services on a Service Mesh (ASM) gateway.</para>
+        /// <para>Retrieves information about services imported into an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3337,7 +3345,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about imported services on a Service Mesh (ASM) gateway.</para>
+        /// <para>Retrieves information about services imported into an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3387,7 +3395,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about imported services on a Service Mesh (ASM) gateway.</para>
+        /// <para>Retrieves information about services imported into an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3405,7 +3413,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about imported services on a Service Mesh (ASM) gateway.</para>
+        /// <para>Retrieves information about services imported into an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3423,7 +3431,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the versions of the Cloud Controller Manager (CCM) component.</para>
+        /// <para>Queries the CCM component version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3465,7 +3473,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the versions of the Cloud Controller Manager (CCM) component.</para>
+        /// <para>Queries the CCM component version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3507,7 +3515,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the versions of the Cloud Controller Manager (CCM) component.</para>
+        /// <para>Queries the CCM component version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3525,7 +3533,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the versions of the Cloud Controller Manager (CCM) component.</para>
+        /// <para>Queries the CCM component version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3543,7 +3551,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the network connectivity between clusters that are deployed across virtual private clouds (VPCs) in a Service Mesh (ASM) instance.</para>
+        /// <para>DescribeCens retrieves the results of a network connectivity test for multiple clusters across different VPCs in the same service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3585,7 +3593,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the network connectivity between clusters that are deployed across virtual private clouds (VPCs) in a Service Mesh (ASM) instance.</para>
+        /// <para>DescribeCens retrieves the results of a network connectivity test for multiple clusters across different VPCs in the same service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3627,7 +3635,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the network connectivity between clusters that are deployed across virtual private clouds (VPCs) in a Service Mesh (ASM) instance.</para>
+        /// <para>DescribeCens retrieves the results of a network connectivity test for multiple clusters across different VPCs in the same service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3645,7 +3653,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the network connectivity between clusters that are deployed across virtual private clouds (VPCs) in a Service Mesh (ASM) instance.</para>
+        /// <para>DescribeCens retrieves the results of a network connectivity test for multiple clusters across different VPCs in the same service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3663,7 +3671,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about Grafana dashboards of a cluster in a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves information about Grafana reports for a cluster in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3713,7 +3721,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about Grafana dashboards of a cluster in a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves information about Grafana reports for a cluster in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3763,7 +3771,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about Grafana dashboards of a cluster in a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves information about Grafana reports for a cluster in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3781,7 +3789,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about Grafana dashboards of a cluster in a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves information about Grafana reports for a cluster in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3799,7 +3807,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the public endpoint of the Prometheus service that is used to monitor a cluster in an Alibaba Cloud Service Mesh (ASM) instance.</para>
+        /// <para>You can call the DescribeClusterPrometheus operation to retrieve the public endpoint of Prometheus for a cluster in a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3849,7 +3857,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the public endpoint of the Prometheus service that is used to monitor a cluster in an Alibaba Cloud Service Mesh (ASM) instance.</para>
+        /// <para>You can call the DescribeClusterPrometheus operation to retrieve the public endpoint of Prometheus for a cluster in a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3899,7 +3907,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the public endpoint of the Prometheus service that is used to monitor a cluster in an Alibaba Cloud Service Mesh (ASM) instance.</para>
+        /// <para>You can call the DescribeClusterPrometheus operation to retrieve the public endpoint of Prometheus for a cluster in a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3917,7 +3925,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the public endpoint of the Prometheus service that is used to monitor a cluster in an Alibaba Cloud Service Mesh (ASM) instance.</para>
+        /// <para>You can call the DescribeClusterPrometheus operation to retrieve the public endpoint of Prometheus for a cluster in a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3935,7 +3943,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about clusters in a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the list of clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3977,7 +3985,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about clusters in a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the list of clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4019,7 +4027,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about clusters in a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the list of clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4037,7 +4045,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about clusters in a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the list of clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4055,7 +4063,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the common YAML templates of Istio resources used by Service Mesh (ASM) instances.</para>
+        /// <para>Call the DescribeCrTemplates operation to query YAML templates for Istio resources that are used in common scenarios in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4101,7 +4109,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the common YAML templates of Istio resources used by Service Mesh (ASM) instances.</para>
+        /// <para>Call the DescribeCrTemplates operation to query YAML templates for Istio resources that are used in common scenarios in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4147,7 +4155,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the common YAML templates of Istio resources used by Service Mesh (ASM) instances.</para>
+        /// <para>Call the DescribeCrTemplates operation to query YAML templates for Istio resources that are used in common scenarios in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4165,7 +4173,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the common YAML templates of Istio resources used by Service Mesh (ASM) instances.</para>
+        /// <para>Call the DescribeCrTemplates operation to query YAML templates for Istio resources that are used in common scenarios in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4183,7 +4191,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>DescribeEipResources</para>
+        /// <para>Queries a list of Elastic IP Address (EIP) resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4233,7 +4241,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>DescribeEipResources</para>
+        /// <para>Queries a list of Elastic IP Address (EIP) resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4283,7 +4291,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>DescribeEipResources</para>
+        /// <para>Queries a list of Elastic IP Address (EIP) resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4301,7 +4309,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>DescribeEipResources</para>
+        /// <para>Queries a list of Elastic IP Address (EIP) resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4319,7 +4327,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about a secret of a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of the certificate and key for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4365,7 +4373,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about a secret of a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of the certificate and key for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4411,7 +4419,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about a secret of a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of the certificate and key for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4429,7 +4437,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about a secret of a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of the certificate and key for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4447,7 +4455,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access log dashboards of a cluster on the data plane.</para>
+        /// <para>Retrieves the access log reports of a data plane cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4489,7 +4497,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access log dashboards of a cluster on the data plane.</para>
+        /// <para>Retrieves the access log reports of a data plane cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4531,7 +4539,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access log dashboards of a cluster on the data plane.</para>
+        /// <para>Retrieves the access log reports of a data plane cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4549,7 +4557,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access log dashboards of a cluster on the data plane.</para>
+        /// <para>Retrieves the access log reports of a data plane cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4567,7 +4575,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeGuestClusterNamespaces to retrieve a list of namespaces from a Kubernetes cluster that is added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4617,7 +4625,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeGuestClusterNamespaces to retrieve a list of namespaces from a Kubernetes cluster that is added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4667,7 +4675,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeGuestClusterNamespaces to retrieve a list of namespaces from a Kubernetes cluster that is added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4685,7 +4693,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeGuestClusterNamespaces to retrieve a list of namespaces from a Kubernetes cluster that is added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4703,7 +4711,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the pods in a specified namespace of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the pods in a specified namespace of a Kubernetes cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4753,7 +4761,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the pods in a specified namespace of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the pods in a specified namespace of a Kubernetes cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4803,7 +4811,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the pods in a specified namespace of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the pods in a specified namespace of a Kubernetes cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4821,7 +4829,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the pods in a specified namespace of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the pods in a specified namespace of a Kubernetes cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4839,7 +4847,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the imported services on a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of services imported into an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4889,7 +4897,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the imported services on a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of services imported into an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4939,7 +4947,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the imported services on a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of services imported into an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4957,7 +4965,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the imported services on a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of services imported into an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4975,7 +4983,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the domain names that are exposed by a Service Mesh (ASM) gateway.</para>
+        /// <para>Returns a list of gateway domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5029,7 +5037,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the domain names that are exposed by a Service Mesh (ASM) gateway.</para>
+        /// <para>Returns a list of gateway domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5083,7 +5091,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the domain names that are exposed by a Service Mesh (ASM) gateway.</para>
+        /// <para>Returns a list of gateway domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5101,7 +5109,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of the domain names that are exposed by a Service Mesh (ASM) gateway.</para>
+        /// <para>Returns a list of gateway domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5119,7 +5127,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about a routing rule of an Alibaba Cloud Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of a gateway routing rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5169,7 +5177,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about a routing rule of an Alibaba Cloud Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of a gateway routing rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5219,7 +5227,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about a routing rule of an Alibaba Cloud Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of a gateway routing rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5237,7 +5245,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about a routing rule of an Alibaba Cloud Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the details of a gateway routing rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5255,7 +5263,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the routing rules for a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the routes of a gateway in a Service Mesh (ASM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5301,7 +5309,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the routing rules for a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the routes of a gateway in a Service Mesh (ASM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5347,7 +5355,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the routing rules for a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the routes of a gateway in a Service Mesh (ASM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5365,7 +5373,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the routing rules for a Service Mesh (ASM) gateway.</para>
+        /// <para>Queries the routes of a gateway in a Service Mesh (ASM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5383,7 +5391,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取ASM网格网络分区设置</para>
+        /// <para>Describes the network partition configurations for multiple Kubernetes clusters in a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5425,7 +5433,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取ASM网格网络分区设置</para>
+        /// <para>Describes the network partition configurations for multiple Kubernetes clusters in a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5467,7 +5475,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取ASM网格网络分区设置</para>
+        /// <para>Describes the network partition configurations for multiple Kubernetes clusters in a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5485,7 +5493,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取ASM网格网络分区设置</para>
+        /// <para>Describes the network partition configurations for multiple Kubernetes clusters in a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5503,12 +5511,9 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the basic information about a Service Mesh (ASM) instance.</para>
         /// </summary>
         /// 
-        /// <param name="request">
-        /// DescribeMetadataRequest
-        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -5536,12 +5541,9 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the basic information about a Service Mesh (ASM) instance.</para>
         /// </summary>
         /// 
-        /// <param name="request">
-        /// DescribeMetadataRequest
-        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -5569,7 +5571,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the basic information about a Service Mesh (ASM) instance.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -5583,7 +5585,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the basic information about a Service Mesh (ASM) instance.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -5597,8 +5599,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of sidecar proxies at the namespace level.</para>
+        /// <para>Call <c>DescribeNamespaceScopeSidecarConfig</c> to query the namespace-level sidecar configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Use DescribeASMSidecarExpectedVersion to query the expected version of a sidecar in the Service Mesh (ASM) data plane. For example, say a Pod has a v1.11 sidecar. You then upgrade the Service Mesh (ASM) instance to v1.12 but do not restart the Pod. Although the sidecar continues to run its actual version (v1.11), the DescribeASMSidecarExpectedVersion API returns the expected version: v1.12.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeNamespaceScopeSidecarConfigRequest
@@ -5643,8 +5650,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of sidecar proxies at the namespace level.</para>
+        /// <para>Call <c>DescribeNamespaceScopeSidecarConfig</c> to query the namespace-level sidecar configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Use DescribeASMSidecarExpectedVersion to query the expected version of a sidecar in the Service Mesh (ASM) data plane. For example, say a Pod has a v1.11 sidecar. You then upgrade the Service Mesh (ASM) instance to v1.12 but do not restart the Pod. Although the sidecar continues to run its actual version (v1.11), the DescribeASMSidecarExpectedVersion API returns the expected version: v1.12.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeNamespaceScopeSidecarConfigRequest
@@ -5689,8 +5701,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of sidecar proxies at the namespace level.</para>
+        /// <para>Call <c>DescribeNamespaceScopeSidecarConfig</c> to query the namespace-level sidecar configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Use DescribeASMSidecarExpectedVersion to query the expected version of a sidecar in the Service Mesh (ASM) data plane. For example, say a Pod has a v1.11 sidecar. You then upgrade the Service Mesh (ASM) instance to v1.12 but do not restart the Pod. Although the sidecar continues to run its actual version (v1.11), the DescribeASMSidecarExpectedVersion API returns the expected version: v1.12.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeNamespaceScopeSidecarConfigRequest
@@ -5707,8 +5724,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of sidecar proxies at the namespace level.</para>
+        /// <para>Call <c>DescribeNamespaceScopeSidecarConfig</c> to query the namespace-level sidecar configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Use DescribeASMSidecarExpectedVersion to query the expected version of a sidecar in the Service Mesh (ASM) data plane. For example, say a Pod has a v1.11 sidecar. You then upgrade the Service Mesh (ASM) instance to v1.12 but do not restart the Pod. Although the sidecar continues to run its actual version (v1.11), the DescribeASMSidecarExpectedVersion API returns the expected version: v1.12.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeNamespaceScopeSidecarConfigRequest
@@ -5725,7 +5747,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instance types of nodes on the data plane and whether the instance types support Multi-Buffer acceleration.</para>
+        /// <para>You can call the DescribeNodesInstanceType operation to query the types of data plane nodes and determine whether MultiBuffer performance acceleration is supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5767,7 +5789,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instance types of nodes on the data plane and whether the instance types support Multi-Buffer acceleration.</para>
+        /// <para>You can call the DescribeNodesInstanceType operation to query the types of data plane nodes and determine whether MultiBuffer performance acceleration is supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5809,7 +5831,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instance types of nodes on the data plane and whether the instance types support Multi-Buffer acceleration.</para>
+        /// <para>You can call the DescribeNodesInstanceType operation to query the types of data plane nodes and determine whether MultiBuffer performance acceleration is supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5827,7 +5849,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instance types of nodes on the data plane and whether the instance types support Multi-Buffer acceleration.</para>
+        /// <para>You can call the DescribeNodesInstanceType operation to query the types of data plane nodes and determine whether MultiBuffer performance acceleration is supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5845,7 +5867,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Server Load Balancer (SLB) instances that can be reused.</para>
+        /// <para>Retrieves reusable Classic Load Balancer (CLB) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5899,7 +5921,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Server Load Balancer (SLB) instances that can be reused.</para>
+        /// <para>Retrieves reusable Classic Load Balancer (CLB) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5953,7 +5975,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Server Load Balancer (SLB) instances that can be reused.</para>
+        /// <para>Retrieves reusable Classic Load Balancer (CLB) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5971,7 +5993,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Server Load Balancer (SLB) instances that can be reused.</para>
+        /// <para>Retrieves reusable Classic Load Balancer (CLB) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5989,7 +6011,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the check results of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeServiceMeshAdditionalStatus to query information about additional checks for an ASM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6035,7 +6057,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the check results of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeServiceMeshAdditionalStatus to query information about additional checks for an ASM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6081,7 +6103,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the check results of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeServiceMeshAdditionalStatus to query information about additional checks for an ASM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6099,7 +6121,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the check results of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeServiceMeshAdditionalStatus to query information about additional checks for an ASM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6117,7 +6139,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the clusters that can be added to a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the available clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6169,7 +6191,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the clusters that can be added to a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the available clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6221,7 +6243,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the clusters that can be added to a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the available clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6239,7 +6261,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the clusters that can be added to a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the available clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6257,7 +6279,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeServiceMeshDetail to retrieve the details of a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6299,7 +6321,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeServiceMeshDetail to retrieve the details of a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6341,7 +6363,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeServiceMeshDetail to retrieve the details of a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6359,7 +6381,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeServiceMeshDetail to retrieve the details of a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6377,7 +6399,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the content of the kubeconfig file of a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the KubeConfig configuration for a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6423,7 +6445,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the content of the kubeconfig file of a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the KubeConfig configuration for a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6469,7 +6491,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the content of the kubeconfig file of a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the KubeConfig configuration for a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6487,7 +6509,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the content of the kubeconfig file of a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the KubeConfig configuration for a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6505,7 +6527,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the logs of a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves service mesh logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6547,7 +6569,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the logs of a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves service mesh logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6589,7 +6611,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the logs of a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves service mesh logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6607,7 +6629,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the logs of a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves service mesh logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6625,7 +6647,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of proxies on the data plane of a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the status of an Istio proxy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6667,7 +6689,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of proxies on the data plane of a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the status of an Istio proxy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6709,7 +6731,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of proxies on the data plane of a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the status of an Istio proxy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6727,7 +6749,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of proxies on the data plane of a Service Mesh (ASM) instance.</para>
+        /// <para>Queries the status of an Istio proxy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6745,7 +6767,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the upgrade details of a Service Mesh (ASM) instance and its ingress gateways.</para>
+        /// <para>Queries the upgrade status of an ASM instance and its ASM gateways.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6797,7 +6819,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the upgrade details of a Service Mesh (ASM) instance and its ingress gateways.</para>
+        /// <para>Queries the upgrade status of an ASM instance and its ASM gateways.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6849,7 +6871,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the upgrade details of a Service Mesh (ASM) instance and its ingress gateways.</para>
+        /// <para>Queries the upgrade status of an ASM instance and its ASM gateways.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6867,7 +6889,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the upgrade details of a Service Mesh (ASM) instance and its ingress gateways.</para>
+        /// <para>Queries the upgrade status of an ASM instance and its ASM gateways.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6889,7 +6911,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Elastic Compute Service (ECS) instances that reside in the same virtual private cloud (VPC) as a Service Mesh (ASM) instance.</para>
+        /// <para>Calls DescribeServiceMeshVMs to obtain the ECS instances that reside in the same VPC as the Service Mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6937,7 +6959,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Elastic Compute Service (ECS) instances that reside in the same virtual private cloud (VPC) as a Service Mesh (ASM) instance.</para>
+        /// <para>Calls DescribeServiceMeshVMs to obtain the ECS instances that reside in the same VPC as the Service Mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6985,7 +7007,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Elastic Compute Service (ECS) instances that reside in the same virtual private cloud (VPC) as a Service Mesh (ASM) instance.</para>
+        /// <para>Calls DescribeServiceMeshVMs to obtain the ECS instances that reside in the same VPC as the Service Mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7009,7 +7031,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Elastic Compute Service (ECS) instances that reside in the same virtual private cloud (VPC) as a Service Mesh (ASM) instance.</para>
+        /// <para>Calls DescribeServiceMeshVMs to obtain the ECS instances that reside in the same VPC as the Service Mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7029,7 +7051,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ASM instances.</para>
+        /// <para>Queries a list of service meshes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7067,7 +7089,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ASM instances.</para>
+        /// <para>Queries a list of service meshes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7105,7 +7127,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ASM instances.</para>
+        /// <para>Queries a list of service meshes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7123,7 +7145,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ASM instances.</para>
+        /// <para>Queries a list of service meshes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7141,7 +7163,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the update status of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeUpgradeVersion to retrieve the available upgrade versions for a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7183,7 +7205,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the update status of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeUpgradeVersion to retrieve the available upgrade versions for a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7225,7 +7247,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the update status of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeUpgradeVersion to retrieve the available upgrade versions for a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7243,7 +7265,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the update status of a Service Mesh (ASM) instance.</para>
+        /// <para>Call DescribeUpgradeVersion to retrieve the available upgrade versions for a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7261,7 +7283,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains role-based access control (RBAC) permissions.</para>
+        /// <para>Obtains the authorizations for a RAM user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7303,7 +7325,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains role-based access control (RBAC) permissions.</para>
+        /// <para>Obtains the authorizations for a RAM user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7345,7 +7367,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains role-based access control (RBAC) permissions.</para>
+        /// <para>Obtains the authorizations for a RAM user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7363,7 +7385,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains role-based access control (RBAC) permissions.</para>
+        /// <para>Obtains the authorizations for a RAM user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7381,7 +7403,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs of all RAM users or RAM roles to which a Role-based Access Control (RBAC) role is assigned.</para>
+        /// <para>Call DescribeUsersWithPermissions to retrieve the IDs of all Resource Access Management (RAM) users or RAM roles that have Role-Based Access Control (RBAC) permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7423,7 +7445,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs of all RAM users or RAM roles to which a Role-based Access Control (RBAC) role is assigned.</para>
+        /// <para>Call DescribeUsersWithPermissions to retrieve the IDs of all Resource Access Management (RAM) users or RAM roles that have Role-Based Access Control (RBAC) permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7465,7 +7487,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs of all RAM users or RAM roles to which a Role-based Access Control (RBAC) role is assigned.</para>
+        /// <para>Call DescribeUsersWithPermissions to retrieve the IDs of all Resource Access Management (RAM) users or RAM roles that have Role-Based Access Control (RBAC) permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7483,7 +7505,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs of all RAM users or RAM roles to which a Role-based Access Control (RBAC) role is assigned.</para>
+        /// <para>Call DescribeUsersWithPermissions to retrieve the IDs of all Resource Access Management (RAM) users or RAM roles that have Role-Based Access Control (RBAC) permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7505,7 +7527,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the virtual machines (VMs) that are added to a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the virtual machines that have been added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7553,7 +7575,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the virtual machines (VMs) that are added to a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the virtual machines that have been added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7601,7 +7623,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the virtual machines (VMs) that are added to a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the virtual machines that have been added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7625,7 +7647,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the virtual machines (VMs) that are added to a Service Mesh (ASM) instance.</para>
+        /// <para>Retrieves the virtual machines that have been added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7645,7 +7667,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of vSwitches that are deployed in a specified virtual private cloud (VPC) in a region.</para>
+        /// <para>Retrieves a list of vSwitches in a specified region and VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7691,7 +7713,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of vSwitches that are deployed in a specified virtual private cloud (VPC) in a region.</para>
+        /// <para>Retrieves a list of vSwitches in a specified region and VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7737,7 +7759,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of vSwitches that are deployed in a specified virtual private cloud (VPC) in a region.</para>
+        /// <para>Retrieves a list of vSwitches in a specified region and VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7755,7 +7777,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of vSwitches that are deployed in a specified virtual private cloud (VPC) in a region.</para>
+        /// <para>Retrieves a list of vSwitches in a specified region and VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7773,12 +7795,9 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available Service Mesh (ASM) versions when you create an ASM instance.</para>
+        /// <para>Call DescribeVersions to retrieve the available ASM versions for creating a service mesh.</para>
         /// </summary>
         /// 
-        /// <param name="request">
-        /// DescribeVersionsRequest
-        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -7806,12 +7825,9 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available Service Mesh (ASM) versions when you create an ASM instance.</para>
+        /// <para>Call DescribeVersions to retrieve the available ASM versions for creating a service mesh.</para>
         /// </summary>
         /// 
-        /// <param name="request">
-        /// DescribeVersionsRequest
-        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -7839,7 +7855,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available Service Mesh (ASM) versions when you create an ASM instance.</para>
+        /// <para>Call DescribeVersions to retrieve the available ASM versions for creating a service mesh.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -7853,7 +7869,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available Service Mesh (ASM) versions when you create an ASM instance.</para>
+        /// <para>Call DescribeVersions to retrieve the available ASM versions for creating a service mesh.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -7867,7 +7883,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the virtual private clouds (VPCs) that are available in a specified region.</para>
+        /// <para>Call DescribeVpcs to retrieve available VPCs in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7909,7 +7925,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the virtual private clouds (VPCs) that are available in a specified region.</para>
+        /// <para>Call DescribeVpcs to retrieve available VPCs in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7951,7 +7967,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the virtual private clouds (VPCs) that are available in a specified region.</para>
+        /// <para>Call DescribeVpcs to retrieve available VPCs in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7969,7 +7985,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the virtual private clouds (VPCs) that are available in a specified region.</para>
+        /// <para>Call DescribeVpcs to retrieve available VPCs in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7987,7 +8003,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a certificate issued by a certificate authority (CA).</para>
+        /// <para>Obtains the CA certificate.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8029,7 +8045,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a certificate issued by a certificate authority (CA).</para>
+        /// <para>Obtains the CA certificate.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8071,7 +8087,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a certificate issued by a certificate authority (CA).</para>
+        /// <para>Obtains the CA certificate.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8089,7 +8105,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a certificate issued by a certificate authority (CA).</para>
+        /// <para>Obtains the CA certificate.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8107,7 +8123,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of workloads specified by a label selector.</para>
+        /// <para>Retrieves a list of workloads that are specified by a selector.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -8175,7 +8191,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of workloads specified by a label selector.</para>
+        /// <para>Retrieves a list of workloads that are specified by a selector.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -8243,7 +8259,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of workloads specified by a label selector.</para>
+        /// <para>Retrieves a list of workloads that are specified by a selector.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8261,7 +8277,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of workloads specified by a label selector.</para>
+        /// <para>Retrieves a list of workloads that are specified by a selector.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8279,7 +8295,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Grafana dashboard URL from Application Real-Time Monitoring Service (ARMS).</para>
+        /// <para>Retrieves a Grafana dashboard URL from ARMS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8329,7 +8345,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Grafana dashboard URL from Application Real-Time Monitoring Service (ARMS).</para>
+        /// <para>Retrieves a Grafana dashboard URL from ARMS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8379,7 +8395,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Grafana dashboard URL from Application Real-Time Monitoring Service (ARMS).</para>
+        /// <para>Retrieves a Grafana dashboard URL from ARMS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8397,7 +8413,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Grafana dashboard URL from Application Real-Time Monitoring Service (ARMS).</para>
+        /// <para>Retrieves a Grafana dashboard URL from ARMS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8415,7 +8431,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>描述ServiceEndpoints信息</para>
+        /// <para>You can call GetRegisteredServiceEndpoints to retrieve information about registered service endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8473,7 +8489,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>描述ServiceEndpoints信息</para>
+        /// <para>You can call GetRegisteredServiceEndpoints to retrieve information about registered service endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8531,7 +8547,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>描述ServiceEndpoints信息</para>
+        /// <para>You can call GetRegisteredServiceEndpoints to retrieve information about registered service endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8549,7 +8565,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>描述ServiceEndpoints信息</para>
+        /// <para>You can call GetRegisteredServiceEndpoints to retrieve information about registered service endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8565,6 +8581,11 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
             return await GetRegisteredServiceEndpointsWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call GetRegisteredServiceNamespaces to retrieve a list of namespaces for registered services.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// GetRegisteredServiceNamespacesRequest
         /// </param>
@@ -8602,6 +8623,11 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
             return TeaModel.ToObject<GetRegisteredServiceNamespacesResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call GetRegisteredServiceNamespaces to retrieve a list of namespaces for registered services.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// GetRegisteredServiceNamespacesRequest
         /// </param>
@@ -8639,6 +8665,11 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
             return TeaModel.ToObject<GetRegisteredServiceNamespacesResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call GetRegisteredServiceNamespaces to retrieve a list of namespaces for registered services.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// GetRegisteredServiceNamespacesRequest
         /// </param>
@@ -8652,6 +8683,11 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
             return GetRegisteredServiceNamespacesWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call GetRegisteredServiceNamespaces to retrieve a list of namespaces for registered services.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// GetRegisteredServiceNamespacesRequest
         /// </param>
@@ -8667,7 +8703,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries detailed information about a lane.</para>
+        /// <para>You can call GetSwimLaneDetail to retrieve the details of a specific swimlane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8717,7 +8753,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries detailed information about a lane.</para>
+        /// <para>You can call GetSwimLaneDetail to retrieve the details of a specific swimlane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8767,7 +8803,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries detailed information about a lane.</para>
+        /// <para>You can call GetSwimLaneDetail to retrieve the details of a specific swimlane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8785,7 +8821,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries detailed information about a lane.</para>
+        /// <para>You can call GetSwimLaneDetail to retrieve the details of a specific swimlane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8803,8 +8839,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of all lane groups in an Alibaba Cloud Service Mesh (ASM) instance.</para>
+        /// <para>Lists all traffic lane groups in a Service Mesh (ASM) instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call the <b>DescribeASMSidecarExpectedVersion</b> API to query the <b>expected version</b> of sidecars in the ASM <b>data plane</b>. For example, if a sidecar is injected with version v1.11 prior to an ASM upgrade, and the ASM instance is then upgraded to v1.12, the <b>actual version</b> of the sidecar will remain v1.11 as long as the Pod is not restarted. However, invoking this API will return v1.12 as the expected version.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetSwimLaneGroupListRequest
@@ -8845,8 +8886,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of all lane groups in an Alibaba Cloud Service Mesh (ASM) instance.</para>
+        /// <para>Lists all traffic lane groups in a Service Mesh (ASM) instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call the <b>DescribeASMSidecarExpectedVersion</b> API to query the <b>expected version</b> of sidecars in the ASM <b>data plane</b>. For example, if a sidecar is injected with version v1.11 prior to an ASM upgrade, and the ASM instance is then upgraded to v1.12, the <b>actual version</b> of the sidecar will remain v1.11 as long as the Pod is not restarted. However, invoking this API will return v1.12 as the expected version.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetSwimLaneGroupListRequest
@@ -8887,8 +8933,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of all lane groups in an Alibaba Cloud Service Mesh (ASM) instance.</para>
+        /// <para>Lists all traffic lane groups in a Service Mesh (ASM) instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call the <b>DescribeASMSidecarExpectedVersion</b> API to query the <b>expected version</b> of sidecars in the ASM <b>data plane</b>. For example, if a sidecar is injected with version v1.11 prior to an ASM upgrade, and the ASM instance is then upgraded to v1.12, the <b>actual version</b> of the sidecar will remain v1.11 as long as the Pod is not restarted. However, invoking this API will return v1.12 as the expected version.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetSwimLaneGroupListRequest
@@ -8905,8 +8956,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of all lane groups in an Alibaba Cloud Service Mesh (ASM) instance.</para>
+        /// <para>Lists all traffic lane groups in a Service Mesh (ASM) instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call the <b>DescribeASMSidecarExpectedVersion</b> API to query the <b>expected version</b> of sidecars in the ASM <b>data plane</b>. For example, if a sidecar is injected with version v1.11 prior to an ASM upgrade, and the ASM instance is then upgraded to v1.12, the <b>actual version</b> of the sidecar will remain v1.11 as long as the Pod is not restarted. However, invoking this API will return v1.12 as the expected version.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetSwimLaneGroupListRequest
@@ -8923,7 +8979,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of all the lanes in a lane group.</para>
+        /// <para>Call GetSwimLaneList to retrieve a list of all swimlanes in a swimlane group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8969,7 +9025,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of all the lanes in a lane group.</para>
+        /// <para>Call GetSwimLaneList to retrieve a list of all swimlanes in a swimlane group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9015,7 +9071,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of all the lanes in a lane group.</para>
+        /// <para>Call GetSwimLaneList to retrieve a list of all swimlanes in a swimlane group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9033,7 +9089,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of all the lanes in a lane group.</para>
+        /// <para>Call GetSwimLaneList to retrieve a list of all swimlanes in a swimlane group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9055,7 +9111,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about VMs that are added to a Service Mesh (ASM) instance.</para>
+        /// <para>Call GetVmAppMeshInfo to retrieve a list of mesh information for VMs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9099,7 +9155,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about VMs that are added to a Service Mesh (ASM) instance.</para>
+        /// <para>Call GetVmAppMeshInfo to retrieve a list of mesh information for VMs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9143,7 +9199,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about VMs that are added to a Service Mesh (ASM) instance.</para>
+        /// <para>Call GetVmAppMeshInfo to retrieve a list of mesh information for VMs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9167,7 +9223,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about VMs that are added to a Service Mesh (ASM) instance.</para>
+        /// <para>Call GetVmAppMeshInfo to retrieve a list of mesh information for VMs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9191,7 +9247,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metadata that is required to add a non-containerized application to a Service Mesh (ASM) instance.</para>
+        /// <para>Calls the GetVmMeta operation to obtain the metadata required for adding a VM to the mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9235,7 +9291,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metadata that is required to add a non-containerized application to a Service Mesh (ASM) instance.</para>
+        /// <para>Calls the GetVmMeta operation to obtain the metadata required for adding a VM to the mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9279,7 +9335,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metadata that is required to add a non-containerized application to a Service Mesh (ASM) instance.</para>
+        /// <para>Calls the GetVmMeta operation to obtain the metadata required for adding a VM to the mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9303,7 +9359,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metadata that is required to add a non-containerized application to a Service Mesh (ASM) instance.</para>
+        /// <para>Calls the GetVmMeta operation to obtain the metadata required for adding a VM to the mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9323,7 +9379,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants permissions to a Resource Access Management (RAM) user.</para>
+        /// <para>Updates the permissions of a RAM user.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -9379,7 +9435,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants permissions to a Resource Access Management (RAM) user.</para>
+        /// <para>Updates the permissions of a RAM user.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -9435,7 +9491,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants permissions to a Resource Access Management (RAM) user.</para>
+        /// <para>Updates the permissions of a RAM user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9453,7 +9509,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants permissions to a Resource Access Management (RAM) user.</para>
+        /// <para>Updates the permissions of a RAM user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9471,7 +9527,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>列举所有服务账号</para>
+        /// <para>This operation retrieves a list of all service accounts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9521,7 +9577,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>列举所有服务账号</para>
+        /// <para>This operation retrieves a list of all service accounts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9571,7 +9627,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>列举所有服务账号</para>
+        /// <para>This operation retrieves a list of all service accounts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9589,7 +9645,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>列举所有服务账号</para>
+        /// <para>This operation retrieves a list of all service accounts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9607,7 +9663,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries user tags on a Service Mesh (ASM) instance.</para>
+        /// <para>Queries user tags for one or more instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9665,7 +9721,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries user tags on a Service Mesh (ASM) instance.</para>
+        /// <para>Queries user tags for one or more instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9723,7 +9779,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries user tags on a Service Mesh (ASM) instance.</para>
+        /// <para>Queries user tags for one or more instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9741,7 +9797,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries user tags on a Service Mesh (ASM) instance.</para>
+        /// <para>Queries user tags for one or more instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9759,7 +9815,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of all waypoint proxies in a namespace of a cluster on the data plane.</para>
+        /// <para>Retrieves all Waypoint configurations in a namespace of a data plane cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9821,7 +9877,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of all waypoint proxies in a namespace of a cluster on the data plane.</para>
+        /// <para>Retrieves all Waypoint configurations in a namespace of a data plane cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9883,7 +9939,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of all waypoint proxies in a namespace of a cluster on the data plane.</para>
+        /// <para>Retrieves all Waypoint configurations in a namespace of a data plane cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9901,7 +9957,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of all waypoint proxies in a namespace of a cluster on the data plane.</para>
+        /// <para>Retrieves all Waypoint configurations in a namespace of a data plane cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9919,7 +9975,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>ModifyApiServerEipResource</para>
+        /// <para>Attach or detach an EIP from an API server.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9969,7 +10025,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>ModifyApiServerEipResource</para>
+        /// <para>Attach or detach an EIP from an API server.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10019,7 +10075,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>ModifyApiServerEipResource</para>
+        /// <para>Attach or detach an EIP from an API server.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10037,7 +10093,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>ModifyApiServerEipResource</para>
+        /// <para>Attach or detach an EIP from an API server.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10055,7 +10111,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>ModifyPilotEipResource</para>
+        /// <para>Modifies the elastic IP address (EIP) of a pilot instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10109,7 +10165,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>ModifyPilotEipResource</para>
+        /// <para>Modifies the elastic IP address (EIP) of a pilot instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10163,7 +10219,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>ModifyPilotEipResource</para>
+        /// <para>Modifies the elastic IP address (EIP) of a pilot instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10181,7 +10237,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>ModifyPilotEipResource</para>
+        /// <para>Modifies the elastic IP address (EIP) of a pilot instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10199,7 +10255,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a Service Mesh (ASM) instance.</para>
+        /// <para>Changes the name of a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10245,7 +10301,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a Service Mesh (ASM) instance.</para>
+        /// <para>Changes the name of a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10291,7 +10347,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a Service Mesh (ASM) instance.</para>
+        /// <para>Changes the name of a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10309,7 +10365,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a Service Mesh (ASM) instance.</para>
+        /// <para>Changes the name of a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10327,12 +10383,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recreates a project that is used to store audit logs. After mesh audit is enabled, if you delete the log project that stores audit logs by mistake, you can recreate a project for storing audit logs.</para>
+        /// <para>Recreates a mesh audit log. If you accidentally delete the SLS project that stores audit logs after enabling mesh audit, you can call this operation to recreate an empty mesh audit log.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods of Simple Log Service. For more information, visit the <a href="https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1%5C&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl">pricing page</a>.</para>
+        /// <para>Before you call this operation, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=5176.10695662.1119587.4.194c6a67rcPWQH#/sls/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1%5C&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl">pricing</a> of SLS.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10378,12 +10434,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recreates a project that is used to store audit logs. After mesh audit is enabled, if you delete the log project that stores audit logs by mistake, you can recreate a project for storing audit logs.</para>
+        /// <para>Recreates a mesh audit log. If you accidentally delete the SLS project that stores audit logs after enabling mesh audit, you can call this operation to recreate an empty mesh audit log.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods of Simple Log Service. For more information, visit the <a href="https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1%5C&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl">pricing page</a>.</para>
+        /// <para>Before you call this operation, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=5176.10695662.1119587.4.194c6a67rcPWQH#/sls/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1%5C&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl">pricing</a> of SLS.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10429,12 +10485,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recreates a project that is used to store audit logs. After mesh audit is enabled, if you delete the log project that stores audit logs by mistake, you can recreate a project for storing audit logs.</para>
+        /// <para>Recreates a mesh audit log. If you accidentally delete the SLS project that stores audit logs after enabling mesh audit, you can call this operation to recreate an empty mesh audit log.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods of Simple Log Service. For more information, visit the <a href="https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1%5C&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl">pricing page</a>.</para>
+        /// <para>Before you call this operation, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=5176.10695662.1119587.4.194c6a67rcPWQH#/sls/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1%5C&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl">pricing</a> of SLS.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10452,12 +10508,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recreates a project that is used to store audit logs. After mesh audit is enabled, if you delete the log project that stores audit logs by mistake, you can recreate a project for storing audit logs.</para>
+        /// <para>Recreates a mesh audit log. If you accidentally delete the SLS project that stores audit logs after enabling mesh audit, you can call this operation to recreate an empty mesh audit log.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods of Simple Log Service. For more information, visit the <a href="https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1%5C&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl">pricing page</a>.</para>
+        /// <para>Before you call this operation, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=5176.10695662.1119587.4.194c6a67rcPWQH#/sls/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1%5C&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl">pricing</a> of SLS.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10475,7 +10531,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a cluster from a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes a cluster from a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10525,7 +10581,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a cluster from a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes a cluster from a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10575,7 +10631,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a cluster from a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes a cluster from a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10593,7 +10649,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a cluster from a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes a cluster from a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10615,7 +10671,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a virtual machine (VM) from a Service Mesh (ASM) instance.</para>
+        /// <para>Calls RemoveVMFromServiceMesh to remove a virtual machine from a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10667,7 +10723,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a virtual machine (VM) from a Service Mesh (ASM) instance.</para>
+        /// <para>Calls RemoveVMFromServiceMesh to remove a virtual machine from a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10719,7 +10775,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a virtual machine (VM) from a Service Mesh (ASM) instance.</para>
+        /// <para>Calls RemoveVMFromServiceMesh to remove a virtual machine from a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10743,7 +10799,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a virtual machine (VM) from a Service Mesh (ASM) instance.</para>
+        /// <para>Calls RemoveVMFromServiceMesh to remove a virtual machine from a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10763,7 +10819,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the kubeconfig file of a Service Mesh (ASM) instance and generates a new kubeconfig file.</para>
+        /// <para>Revokes the Kubeconfig for an ASM instance and generates a new Kubeconfig.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10809,7 +10865,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the kubeconfig file of a Service Mesh (ASM) instance and generates a new kubeconfig file.</para>
+        /// <para>Revokes the Kubeconfig for an ASM instance and generates a new Kubeconfig.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10855,7 +10911,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the kubeconfig file of a Service Mesh (ASM) instance and generates a new kubeconfig file.</para>
+        /// <para>Revokes the Kubeconfig for an ASM instance and generates a new Kubeconfig.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10873,7 +10929,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the kubeconfig file of a Service Mesh (ASM) instance and generates a new kubeconfig file.</para>
+        /// <para>Revokes the Kubeconfig for an ASM instance and generates a new Kubeconfig.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10891,7 +10947,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or modifies user tags on a resource.</para>
+        /// <para>Adds or modifies tags for one or more resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10945,7 +11001,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or modifies user tags on a resource.</para>
+        /// <para>Adds or modifies tags for one or more resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10999,7 +11055,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or modifies user tags on a resource.</para>
+        /// <para>Adds or modifies tags for one or more resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11017,7 +11073,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or modifies user tags on a resource.</para>
+        /// <para>Adds or modifies tags for one or more resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11035,7 +11091,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes user tags on a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes user tags from an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11093,7 +11149,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes user tags on a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes user tags from an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11151,7 +11207,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes user tags on a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes user tags from an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11169,7 +11225,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes user tags on a Service Mesh (ASM) instance.</para>
+        /// <para>Deletes user tags from an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11187,7 +11243,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a Service Mesh (ASM) gateway.</para>
+        /// <para>Updates an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11237,7 +11293,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a Service Mesh (ASM) gateway.</para>
+        /// <para>Updates an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11287,7 +11343,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a Service Mesh (ASM) gateway.</para>
+        /// <para>Updates an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11305,7 +11361,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a Service Mesh (ASM) gateway.</para>
+        /// <para>Updates an ASM gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11323,7 +11379,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates imported services on a Service Mesh (ASM) gateway to import or delete upstream services associated with the gateway.</para>
+        /// <para>Call UpdateASMGatewayImportedServices to update the services imported into an ASM gateway. You can import or delete upstream services that are associated with the gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11377,7 +11433,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates imported services on a Service Mesh (ASM) gateway to import or delete upstream services associated with the gateway.</para>
+        /// <para>Call UpdateASMGatewayImportedServices to update the services imported into an ASM gateway. You can import or delete upstream services that are associated with the gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11431,7 +11487,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates imported services on a Service Mesh (ASM) gateway to import or delete upstream services associated with the gateway.</para>
+        /// <para>Call UpdateASMGatewayImportedServices to update the services imported into an ASM gateway. You can import or delete upstream services that are associated with the gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11449,7 +11505,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates imported services on a Service Mesh (ASM) gateway to import or delete upstream services associated with the gateway.</para>
+        /// <para>Call UpdateASMGatewayImportedServices to update the services imported into an ASM gateway. You can import or delete upstream services that are associated with the gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11467,7 +11523,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronizes namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Synchronizes namespace information from a Kubernetes cluster that is added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11513,7 +11569,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronizes namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Synchronizes namespace information from a Kubernetes cluster that is added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11559,7 +11615,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronizes namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Synchronizes namespace information from a Kubernetes cluster that is added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11577,7 +11633,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronizes namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.</para>
+        /// <para>Synchronizes namespace information from a Kubernetes cluster that is added to a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11595,7 +11651,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration for collecting control plane logs.</para>
+        /// <para>Updates the log collection configuration for the control plane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11649,7 +11705,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration for collecting control plane logs.</para>
+        /// <para>Updates the log collection configuration for the control plane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11703,7 +11759,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration for collecting control plane logs.</para>
+        /// <para>Updates the log collection configuration for the control plane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11721,7 +11777,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration for collecting control plane logs.</para>
+        /// <para>Updates the log collection configuration for the control plane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11739,7 +11795,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新Guest Cluster配置</para>
+        /// <para>Updates the configuration of a guest cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11789,7 +11845,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新Guest Cluster配置</para>
+        /// <para>Updates the configuration of a guest cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11839,7 +11895,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新Guest Cluster配置</para>
+        /// <para>Updates the configuration of a guest cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11857,7 +11913,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新Guest Cluster配置</para>
+        /// <para>Updates the configuration of a guest cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11875,7 +11931,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>The UpdateIstioGatewayRoutes operation updates a gateway route.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11943,7 +11999,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>The UpdateIstioGatewayRoutes operation updates a gateway route.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -12011,7 +12067,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>The UpdateIstioGatewayRoutes operation updates a gateway route.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12029,7 +12085,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>The UpdateIstioGatewayRoutes operation updates a gateway route.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12045,6 +12101,11 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
             return await UpdateIstioGatewayRoutesWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the injection settings for a service mesh.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIstioInjectionConfigRequest
         /// </param>
@@ -12102,6 +12163,11 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
             return TeaModel.ToObject<UpdateIstioInjectionConfigResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the injection settings for a service mesh.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIstioInjectionConfigRequest
         /// </param>
@@ -12159,6 +12225,11 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
             return TeaModel.ToObject<UpdateIstioInjectionConfigResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the injection settings for a service mesh.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIstioInjectionConfigRequest
         /// </param>
@@ -12172,6 +12243,11 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
             return UpdateIstioInjectionConfigWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the injection settings for a service mesh.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateIstioInjectionConfigRequest
         /// </param>
@@ -12187,7 +12263,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Updates the additional information for a route.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12251,7 +12327,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Updates the additional information for a route.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12315,7 +12391,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Updates the additional information for a route.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12333,7 +12409,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a routing rule for a Service Mesh (ASM) gateway.</para>
+        /// <para>Updates the additional information for a route.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12351,7 +12427,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the settings of whether to enable the Kubernetes API on the data plane to access Istio resources.</para>
+        /// <para>Updates the status of the feature that allows the data plane to access Istio resources using the KubeAPI.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12417,7 +12493,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the settings of whether to enable the Kubernetes API on the data plane to access Istio resources.</para>
+        /// <para>Updates the status of the feature that allows the data plane to access Istio resources using the KubeAPI.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12483,7 +12559,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the settings of whether to enable the Kubernetes API on the data plane to access Istio resources.</para>
+        /// <para>Updates the status of the feature that allows the data plane to access Istio resources using the KubeAPI.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12501,7 +12577,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the settings of whether to enable the Kubernetes API on the data plane to access Istio resources.</para>
+        /// <para>Updates the status of the feature that allows the data plane to access Istio resources using the KubeAPI.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12519,7 +12595,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a Service Mesh (ASM) instance.</para>
+        /// <para>Updates the features of a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12987,7 +13063,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a Service Mesh (ASM) instance.</para>
+        /// <para>Updates the features of a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13455,7 +13531,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a Service Mesh (ASM) instance.</para>
+        /// <para>Updates the features of a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13473,7 +13549,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a Service Mesh (ASM) instance.</para>
+        /// <para>Updates the features of a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13491,7 +13567,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the network configurations of multiple Kubernetes clusters in a Service Mesh (ASM) instance.</para>
+        /// <para>Updates the network partition configuration for multiple Kubernetes clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -13543,7 +13619,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the network configurations of multiple Kubernetes clusters in a Service Mesh (ASM) instance.</para>
+        /// <para>Updates the network partition configuration for multiple Kubernetes clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -13595,7 +13671,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the network configurations of multiple Kubernetes clusters in a Service Mesh (ASM) instance.</para>
+        /// <para>Updates the network partition configuration for multiple Kubernetes clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13613,7 +13689,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the network configurations of multiple Kubernetes clusters in a Service Mesh (ASM) instance.</para>
+        /// <para>Updates the network partition configuration for multiple Kubernetes clusters in a service mesh.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13631,7 +13707,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of sidecar proxies at the namespace level.</para>
+        /// <para>Updates the namespace-scoped sidecar configuration.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -13851,7 +13927,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of sidecar proxies at the namespace level.</para>
+        /// <para>Updates the namespace-scoped sidecar configuration.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -14071,7 +14147,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of sidecar proxies at the namespace level.</para>
+        /// <para>Updates the namespace-scoped sidecar configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14089,7 +14165,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of sidecar proxies at the namespace level.</para>
+        /// <para>Updates the namespace-scoped sidecar configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14107,7 +14183,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a lane.</para>
+        /// <para>Updates the information for a specified swim lane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14169,7 +14245,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a lane.</para>
+        /// <para>Updates the information for a specified swim lane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14231,7 +14307,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a lane.</para>
+        /// <para>Updates the information for a specified swim lane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14249,7 +14325,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a lane.</para>
+        /// <para>Updates the information for a specified swim lane.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14267,8 +14343,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information of a lane group.</para>
+        /// <para>Updates a swim lane group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call the DescribeASMSidecarExpectedVersion API to query the expected version of a sidecar proxy on the Service Mesh (ASM) data plane. For example, after an ASM instance is upgraded to v1.12, the actual version of a v1.11 sidecar proxy remains v1.11 until its pod is restarted. However, a call to the DescribeASMSidecarExpectedVersion API returns the new expected version, v1.12.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSwimLaneGroupRequest
@@ -14333,8 +14414,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information of a lane group.</para>
+        /// <para>Updates a swim lane group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call the DescribeASMSidecarExpectedVersion API to query the expected version of a sidecar proxy on the Service Mesh (ASM) data plane. For example, after an ASM instance is upgraded to v1.12, the actual version of a v1.11 sidecar proxy remains v1.11 until its pod is restarted. However, a call to the DescribeASMSidecarExpectedVersion API returns the new expected version, v1.12.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSwimLaneGroupRequest
@@ -14399,8 +14485,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information of a lane group.</para>
+        /// <para>Updates a swim lane group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call the DescribeASMSidecarExpectedVersion API to query the expected version of a sidecar proxy on the Service Mesh (ASM) data plane. For example, after an ASM instance is upgraded to v1.12, the actual version of a v1.11 sidecar proxy remains v1.11 until its pod is restarted. However, a call to the DescribeASMSidecarExpectedVersion API returns the new expected version, v1.12.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSwimLaneGroupRequest
@@ -14417,8 +14508,13 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information of a lane group.</para>
+        /// <para>Updates a swim lane group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call the DescribeASMSidecarExpectedVersion API to query the expected version of a sidecar proxy on the Service Mesh (ASM) data plane. For example, after an ASM instance is upgraded to v1.12, the actual version of a v1.11 sidecar proxy remains v1.11 until its pod is restarted. However, a call to the DescribeASMSidecarExpectedVersion API returns the new expected version, v1.12.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSwimLaneGroupRequest
@@ -14435,7 +14531,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新Waypoint</para>
+        /// <para>Updates a specified waypoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14533,7 +14629,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新Waypoint</para>
+        /// <para>Updates a specified waypoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14631,7 +14727,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新Waypoint</para>
+        /// <para>Updates a specified waypoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14649,7 +14745,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新Waypoint</para>
+        /// <para>Updates a specified waypoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14667,7 +14763,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a Service Mesh (ASM) instance to Professional Edition that is commercially released.</para>
+        /// <para>Upgrade an ASM instance or switch it to the Professional Edition.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14729,7 +14825,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a Service Mesh (ASM) instance to Professional Edition that is commercially released.</para>
+        /// <para>Upgrade an ASM instance or switch it to the Professional Edition.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14791,7 +14887,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a Service Mesh (ASM) instance to Professional Edition that is commercially released.</para>
+        /// <para>Upgrade an ASM instance or switch it to the Professional Edition.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14809,7 +14905,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a Service Mesh (ASM) instance to Professional Edition that is commercially released.</para>
+        /// <para>Upgrade an ASM instance or switch it to the Professional Edition.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14827,7 +14923,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the version of a Service Mesh (ASM) instance.</para>
+        /// <para>Upgrades a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14873,7 +14969,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the version of a Service Mesh (ASM) instance.</para>
+        /// <para>Upgrades a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14919,7 +15015,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the version of a Service Mesh (ASM) instance.</para>
+        /// <para>Upgrades a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14937,7 +15033,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the version of a Service Mesh (ASM) instance.</para>
+        /// <para>Upgrades a Service Mesh instance.</para>
         /// </summary>
         /// 
         /// <param name="request">

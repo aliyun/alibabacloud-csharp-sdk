@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeGuestClusterAccessLogDashboardsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access log dashboards of the cluster on the data plane.</para>
+        /// <para>The access log reports of the data plane cluster.</para>
         /// </summary>
         [NameInMap("Dashboards")]
         [Validation(Required=false)]
         public List<DescribeGuestClusterAccessLogDashboardsResponseBodyDashboards> Dashboards { get; set; }
         public class DescribeGuestClusterAccessLogDashboardsResponseBodyDashboards : TeaModel {
             /// <summary>
-            /// <para>The title of the dashboard.</para>
+            /// <para>The title of the report.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Title { get; set; }
 
             /// <summary>
-            /// <para>The URL of a dashboard.</para>
+            /// <para>The URL of the report.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test.com</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         }
 
         /// <summary>
-        /// <para>The ID of the cluster on the data plane.</para>
+        /// <para>The ID of the data plane cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ce3c25e247da24f3aab9b7edfae83****</para>

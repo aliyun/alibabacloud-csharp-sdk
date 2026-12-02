@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeGatewaySecretDetailsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed information about the secret of the ASM gateway.</para>
+        /// <para>A list of the details of gateway certificates and keys.</para>
         /// </summary>
         [NameInMap("GatewaySecretDetails")]
         [Validation(Required=false)]
@@ -48,8 +48,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 
             /// <summary>
             /// <list type="bullet">
-            /// <item><description>An error message is returned if the status of the gateway is abnormal. Examples: <c>tls.crt not exist</c>, <c>tls.key not exist</c>, and <c>secret type must be kubernetes.io/tls</c>.</description></item>
-            /// <item><description>An empty value is returned if the status of the gateway is normal.</description></item>
+            /// <item><description><para>If the gateway is abnormal, this parameter provides the cause of the error, such as <c>tls.crt not exist</c>, <c>tls.key not exist</c>, or <c>secret type must be kubernetes.io/tls</c>.</para>
+            /// </description></item>
+            /// <item><description><para>If the gateway is Normal, this parameter is empty.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -60,7 +62,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The Server Name Indication (SNI) value.</para>
+            /// <para>The Server Name Indication (SNI).</para>
             /// 
             /// <b>Example:</b>
             /// <para>demo.com</para>
@@ -82,8 +84,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             /// <summary>
             /// <para>The status of the certificate. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>normal</c></description></item>
-            /// <item><description><c>abnormal</c></description></item>
+            /// <item><description><para><c>normal</c>: The gateway is Normal.</para>
+            /// </description></item>
+            /// <item><description><para><c>abnormal</c>: The gateway is abnormal.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

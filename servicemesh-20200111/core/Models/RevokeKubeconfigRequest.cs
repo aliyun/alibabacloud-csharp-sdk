@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class RevokeKubeconfigRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to return the kubeconfig file for private access.</para>
+        /// <para>Specifies whether to return a Kubeconfig for internal access. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: returns the kubeconfig file for private access.</description></item>
-        /// <item><description><c>false</c>: returns the kubeconfig file for public access.</description></item>
+        /// <item><description><para><c>true</c>: Returns the Kubeconfig for internal access.</para>
+        /// </description></item>
+        /// <item><description><para><c>false</c>: Returns the Kubeconfig for Internet access.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +26,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? PrivateIpAddress { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ASM instance for which you want to revoke its kubeconfig file.</para>
+        /// <para>The ID of the Service Mesh instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

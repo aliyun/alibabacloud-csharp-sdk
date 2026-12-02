@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeClusterGrafanaRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster on the data plane.</para>
+        /// <para>The ID of the data plane cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string K8sClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to integrate Managed Service for Prometheus for the cluster on the data plane.</para>
+        /// <para>Specifies whether to reintegrate Prometheus for the data plane cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ReAddPrometheusIntegration { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The ID of the Service Mesh (SM) instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

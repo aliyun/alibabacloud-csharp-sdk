@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeUserPermissionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The permissions that are granted to an entity.</para>
+        /// <para>The list of permissions.</para>
         /// </summary>
         [NameInMap("Permissions")]
         [Validation(Required=false)]
         public List<DescribeUserPermissionsResponseBodyPermissions> Permissions { get; set; }
         public class DescribeUserPermissionsResponseBodyPermissions : TeaModel {
             /// <summary>
-            /// <para>The entity to which the permissions are granted. A value of <c>true</c> indicates that the permissions are granted to a RAM user. A value of <c>false</c> indicates that the permissions are granted to a RAM role.</para>
+            /// <para>The entity to which the permissions are granted. The value is <c>true</c> if the entity is a RAM role. Otherwise, the value is <c>false</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string IsRamRole { get; set; }
 
             /// <summary>
-            /// <para>The value is fixed as <c>0</c>.</para>
+            /// <para>A required parameter. The value is fixed to <c>0</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ParentId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the ASM instance.</para>
+            /// <para>The ID of the grid instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c57b848115458460583a4260cb713****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The value is fixed as <c>cluster</c>.</para>
+            /// <para>A required parameter. The value is fixed to <c>cluster</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cluster</para>
@@ -57,11 +57,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ResourceType { get; set; }
 
             /// <summary>
-            /// <para>The name of the permissions. Valid values:</para>
+            /// <para>The name of the permission. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>istio-admin</c>: the permissions of ASM administrators.</description></item>
-            /// <item><description><c>istio-ops</c>: the permissions of ASM restricted users.</description></item>
-            /// <item><description><c>istio-readonly</c>: the read-only permissions.</description></item>
+            /// <item><description><para><c>istio-admin</c>: administrator.</para>
+            /// </description></item>
+            /// <item><description><para><c>istio-ops</c>: grid resource administrator.</para>
+            /// </description></item>
+            /// <item><description><para><c>istio-readonly</c>: read-only permission.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -72,7 +75,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string RoleName { get; set; }
 
             /// <summary>
-            /// <para>The value is fixed as <c>custom</c>.</para>
+            /// <para>A required parameter. The value is fixed to <c>custom</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>custom</para>

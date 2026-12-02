@@ -10,12 +10,16 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class GrantUserPermissionsRequest : TeaModel {
         /// <summary>
-        /// <para>The permissions that are granted to an entity. The content is a string that consists of JSON arrays. You must specify all permissions that you want to grant to an entity. You can add or remove permissions by modifying the content. Field definition of the sample code:</para>
+        /// <para>The list of permissions. The value is a JSON array string. You must pass all permissions. To add a permission, add an item to the list. To delete a permission, remove the item from the list. The following list describes the fields in the example value:</para>
         /// <list type="bullet">
-        /// <item><description><c>IsCustom</c>: a parameter that is required by the system. Set the value to <c>true</c>.</description></item>
-        /// <item><description><c>Cluster</c>: the ID of the Service Mesh (ASM) instance.</description></item>
-        /// <item><description><c>RoleName</c>: the name of the permissions. Valid values: <c>istio-admin</c>, <c>istio-ops</c>, and <c>istio-readonly</c>. A value of istio-admin indicates the permissions of ASM administrators. A value of istio-ops indicates the permissions of ASM restricted users. A value of istio-readonly indicates the read-only permissions.</description></item>
-        /// <item><description><c>IsRamRole</c>: the entity to which you want to grant the permissions. To grant the permissions to a RAM role, set the value to <c>true</c>. Otherwise, set the value to <c>false</c>.</description></item>
+        /// <item><description><para><c>IsCustom</c>: A required parameter. The value is fixed to <c>true</c>.</para>
+        /// </description></item>
+        /// <item><description><para><c>Cluster</c>: The ID of the service mesh instance.</para>
+        /// </description></item>
+        /// <item><description><para><c>RoleName</c>: The name of the permission. Valid values: <c>istio-admin</c>, <c>istio-ops</c>, and <c>istio-readonly</c>. These values correspond to the administrator, mesh resource administrator, and read-only permissions, respectively.</para>
+        /// </description></item>
+        /// <item><description><para><c>IsRamRole</c>: The entity to which the permissions are granted. Set the value to <c>true</c> if the entity is a RAM role. Otherwise, set the value to <c>false</c>.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,7 +40,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string SubAccountUserId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of RAM users or RAM roles. You can grant permissions to multiple users at a time.</para>
+        /// <para>A list of RAM user or RAM role IDs. You can grant permissions to multiple users at a time.</para>
         /// </summary>
         [NameInMap("SubAccountUserIds")]
         [Validation(Required=false)]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The available ASM versions.</para>
+        /// <para>The information about the available ASM versions.</para>
         /// </summary>
         [NameInMap("VersionInfo")]
         [Validation(Required=false)]
@@ -29,8 +29,10 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             /// <summary>
             /// <para>The edition of the ASM instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>Default</c>: Standard Edition</description></item>
-            /// <item><description><c>Pro</c>: Professional Edition that is commercially released</description></item>
+            /// <item><description><para><c>Default</c>: ASM Standard Edition</para>
+            /// </description></item>
+            /// <item><description><para><c>Pro</c>: ASM Professional Edition</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +43,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Edition { get; set; }
 
             /// <summary>
-            /// <para>The list of ASM versions available for the ASM instance of the current edition.</para>
+            /// <para>A list of available ASM versions for the specified edition.</para>
             /// </summary>
             [NameInMap("Versions")]
             [Validation(Required=false)]

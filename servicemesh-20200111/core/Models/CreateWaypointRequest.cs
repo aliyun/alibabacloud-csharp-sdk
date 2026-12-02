@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class CreateWaypointRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster on the data plane.</para>
+        /// <para>The ID of the data plane cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? HPAEnabled { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of waypoint proxy pods when HPA is enabled.</para>
+        /// <para>The maximum number of replicas for HPA.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? HPAMaxReplicas { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of waypoint proxy pods when HPA is enabled.</para>
+        /// <para>The minimum number of replicas for HPA.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? HPAMinReplicas { get; set; }
 
         /// <summary>
-        /// <para>The expected CPU utilization when HPA is enabled.</para>
+        /// <para>The target CPU utilization for HPA.</para>
         /// 
         /// <b>Example:</b>
         /// <para>93</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? HPATargetCPU { get; set; }
 
         /// <summary>
-        /// <para>The expected memory usage when HPA is enabled.</para>
+        /// <para>The target memory usage for HPA.</para>
         /// 
         /// <b>Example:</b>
         /// <para>91</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? HPATargetMemory { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of CPU cores that are available to the waypoint proxy pods.</para>
+        /// <para>The CPU limit for the waypoint pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2000m</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string LimitCPU { get; set; }
 
         /// <summary>
-        /// <para>The maximum size of the memory that is available to the waypoint proxy pods.</para>
+        /// <para>The memory limit for the waypoint pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1024Mi</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to deploy waypoint proxy pods based on Elastic Container Instance (ECI).</para>
+        /// <para>Specifies whether to preferentially schedule the waypoint to Elastic Container Instance (ECI) nodes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public bool? PreferECI { get; set; }
 
         /// <summary>
-        /// <para>The number of waypoint proxy pods.</para>
+        /// <para>The number of replicas for the waypoint pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? Replicas { get; set; }
 
         /// <summary>
-        /// <para>The number of CPU cores requested by the waypoint proxy pods.</para>
+        /// <para>The CPU resources requested for the waypoint pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100m</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestCPU { get; set; }
 
         /// <summary>
-        /// <para>The size of the memory requested by the waypoint proxy pods.</para>
+        /// <para>The memory resources requested for the waypoint pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>128Mi</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestMemory { get; set; }
 
         /// <summary>
-        /// <para>The service account on which the waypoint proxy takes effect. If you do not specify this parameter, the waypoint proxy takes effect for the entire namespace.</para>
+        /// <para>The service account for the waypoint. If this parameter is empty, the waypoint applies to the entire namespace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>bookinfo-productpage</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ServiceAccount { get; set; }
 
         /// <summary>
-        /// <para>The Service Mesh (ASM) instance ID.</para>
+        /// <para>The ID of the Service Mesh (ASM) instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

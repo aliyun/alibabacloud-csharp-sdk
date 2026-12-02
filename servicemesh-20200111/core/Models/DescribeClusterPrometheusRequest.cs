@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class DescribeClusterPrometheusRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster on the data plane.</para>
+        /// <para>The ID of the data plane cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ce3c25e247da24f3aab9b7edfae83****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string K8sClusterId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the cluster on the data plane resides.</para>
+        /// <para>The region ID of the data plane cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string K8sClusterRegionId { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The ID of the Service Mesh instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cb8963379255149cb98c8686f274x****</para>

@@ -1,3 +1,6 @@
+2026-12-02 Version: 3.4.1
+- Generated csharp 2020-01-11 for servicemesh.
+
 2025-11-24 Version: 3.4.0
 - Support API DescribeMeshMultiClusterNetwork.
 - Support API ModifyPilotEipResource.

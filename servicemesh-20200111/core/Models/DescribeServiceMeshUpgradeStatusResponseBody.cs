@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The upgrade results.</para>
+        /// <para>The details of the upgrade status.</para>
         /// </summary>
         [NameInMap("UpgradeDetail")]
         [Validation(Required=false)]
         public DescribeServiceMeshUpgradeStatusResponseBodyUpgradeDetail UpgradeDetail { get; set; }
         public class DescribeServiceMeshUpgradeStatusResponseBodyUpgradeDetail : TeaModel {
             /// <summary>
-            /// <para>The number of ingress gateways that are upgraded.</para>
+            /// <para>The number of gateways that are upgraded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public long? FinishedGatewaysNum { get; set; }
 
             /// <summary>
-            /// <para>The information about the status of the ingress gateways.</para>
+            /// <para>The status records of the ASM gateways.</para>
             /// </summary>
             [NameInMap("GatewayStatusRecord")]
             [Validation(Required=false)]
@@ -46,9 +46,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             /// <summary>
             /// <para>The status of the ASM instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>running: The instance is running.</description></item>
-            /// <item><description><c>upgrading</c>: The instance is being upgraded.</description></item>
-            /// <item><description><c>upgrading_failed</c>: The upgrade of the instance fails.</description></item>
+            /// <item><description><para>running: The instance is running.</para>
+            /// </description></item>
+            /// <item><description><para><c>upgrading</c>: The instance is being upgraded.</para>
+            /// </description></item>
+            /// <item><description><para><c>upgrading_failed</c>: The upgrade failed.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -59,7 +62,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string MeshStatus { get; set; }
 
             /// <summary>
-            /// <para>The total number of ingress gateways in the ASM instance.</para>
+            /// <para>The total number of gateways.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>

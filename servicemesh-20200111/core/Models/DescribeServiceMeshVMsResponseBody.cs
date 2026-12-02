@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ECS instances that reside in the same VPC as the ASM instance.</para>
+        /// <para>The list of VMs that reside in the same VPC as the Service Mesh.</para>
         /// </summary>
         [NameInMap("VMs")]
         [Validation(Required=false)]
         public List<DescribeServiceMeshVMsResponseBodyVMs> VMs { get; set; }
         public class DescribeServiceMeshVMsResponseBodyVMs : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the ECS instance has labels.</para>
+            /// <para>Indicates whether the VM has been tagged.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public bool? HasTag { get; set; }
 
             /// <summary>
-            /// <para>The host name.</para>
+            /// <para>The hostname.</para>
             /// 
             /// <b>Example:</b>
             /// <para>iZ2ze45cgxkx4q12eh****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string HostName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the ECS instance.</para>
+            /// <para>The ID of the VM.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-2ze0kub9scdguom****</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the ECS instance.</para>
+            /// <para>The IP address of the VM.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.2.241</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The security group to which the ECS instance belongs.</para>
+            /// <para>The security group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sg-2zeaqy08amco9osl****</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string SecurityGroupIds { get; set; }
 
             /// <summary>
-            /// <para>The ASM instance ID.</para>
+            /// <para>The Service Mesh ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ccb37ff104caf419fbf48fb38e6f3****</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string ServiceMeshId { get; set; }
 
             /// <summary>
-            /// <para>The state of the ECS instance.</para>
+            /// <para>The status of the VM.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Running</para>

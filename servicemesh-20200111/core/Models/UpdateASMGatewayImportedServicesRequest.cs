@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ASMGatewayName { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The ID of the Service Mesh instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ServiceMeshId { get; set; }
 
         /// <summary>
-        /// <para>The names of the services. Separate multiple service names with commas (,). Example: reviews,sleep.</para>
+        /// <para>A list of service names. Separate multiple names with commas (,). For example: reviews,sleep</para>
         /// 
         /// <b>Example:</b>
         /// <para>reviews,sleep</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ServiceNames { get; set; }
 
         /// <summary>
-        /// <para>The namespace in which the service resides.</para>
+        /// <para>The namespace where the services reside.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>

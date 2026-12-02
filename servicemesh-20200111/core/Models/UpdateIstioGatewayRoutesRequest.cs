@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
 {
     public class UpdateIstioGatewayRoutesRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the routing rule.</para>
+        /// <para>The description of the route.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo route</para>
@@ -20,35 +20,35 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The information about the routing rule to be updated for the ASM gateway.</para>
+        /// <para>The information about the gateway route.</para>
         /// </summary>
         [NameInMap("GatewayRoute")]
         [Validation(Required=false)]
         public UpdateIstioGatewayRoutesRequestGatewayRoute GatewayRoute { get; set; }
         public class UpdateIstioGatewayRoutesRequestGatewayRoute : TeaModel {
             /// <summary>
-            /// <para>The list of requested domain names.</para>
+            /// <para>The list of domain names for the request.</para>
             /// </summary>
             [NameInMap("Domains")]
             [Validation(Required=false)]
             public List<string> Domains { get; set; }
 
             /// <summary>
-            /// <para>The advanced settings for routing HTTP traffic.</para>
+            /// <para>The advanced settings for HTTP routing.</para>
             /// </summary>
             [NameInMap("HTTPAdvancedOptions")]
             [Validation(Required=false)]
             public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptions HTTPAdvancedOptions { get; set; }
             public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptions : TeaModel {
                 /// <summary>
-                /// <para>The virtual service that defines traffic routing.</para>
+                /// <para>The delegate virtual service.</para>
                 /// </summary>
                 [NameInMap("Delegate")]
                 [Validation(Required=false)]
                 public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsDelegate Delegate { get; set; }
                 public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsDelegate : TeaModel {
                     /// <summary>
-                    /// <para>The name of the virtual service.</para>
+                    /// <para>The name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>reviews</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The namespace to which the virtual service belongs.</para>
+                    /// <para>The namespace.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>default</para>
@@ -70,14 +70,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 }
 
                 /// <summary>
-                /// <para>The configurations of fault injection.</para>
+                /// <para>The fault injection settings.</para>
                 /// </summary>
                 [NameInMap("Fault")]
                 [Validation(Required=false)]
                 public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFault Fault { get; set; }
                 public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFault : TeaModel {
                     /// <summary>
-                    /// <para>The configurations for aborting requests with specified error codes.</para>
+                    /// <para>Aborts a request with a specified error code in advance.</para>
                     /// </summary>
                     [NameInMap("Abort")]
                     [Validation(Required=false)]
@@ -94,14 +94,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                         public int? HttpStatus { get; set; }
 
                         /// <summary>
-                        /// <para>The percentage of requests that are aborted with the specified error code.</para>
+                        /// <para>The percentage of requests to be aborted with the specified error code.</para>
                         /// </summary>
                         [NameInMap("Percentage")]
                         [Validation(Required=false)]
                         public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultAbortPercentage Percentage { get; set; }
                         public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultAbortPercentage : TeaModel {
                             /// <summary>
-                            /// <para>The percentage of requests that are aborted with the specified error code, which is expressed as a decimal.</para>
+                            /// <para>The percentage of requests to be aborted with the specified error code. The value is a decimal.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>0.1</para>
@@ -115,14 +115,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     }
 
                     /// <summary>
-                    /// <para>The duration to delay a request.</para>
+                    /// <para>The delay settings.</para>
                     /// </summary>
                     [NameInMap("Delay")]
                     [Validation(Required=false)]
                     public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultDelay Delay { get; set; }
                     public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultDelay : TeaModel {
                         /// <summary>
-                        /// <para>The fixed duration for request delay.</para>
+                        /// <para>The fixed delay time.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>5s</para>
@@ -132,14 +132,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                         public string FixedDelay { get; set; }
 
                         /// <summary>
-                        /// <para>The percentage of requests to which the delay fault is injected.</para>
+                        /// <para>The percentage of requests to which the delay is injected.</para>
                         /// </summary>
                         [NameInMap("Percentage")]
                         [Validation(Required=false)]
                         public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultDelayPercentage Percentage { get; set; }
                         public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultDelayPercentage : TeaModel {
                             /// <summary>
-                            /// <para>The percentage of requests to which the delay fault is injected, which is expressed as a decimal.</para>
+                            /// <para>The percentage of requests to which the delay is injected. The value is a decimal.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>0.1</para>
@@ -155,14 +155,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 }
 
                 /// <summary>
-                /// <para>The HTTP redirection rule.</para>
+                /// <para>The HTTP redirection.</para>
                 /// </summary>
                 [NameInMap("HTTPRedirect")]
                 [Validation(Required=false)]
                 public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsHTTPRedirect HTTPRedirect { get; set; }
                 public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsHTTPRedirect : TeaModel {
                     /// <summary>
-                    /// <para>The value to be used to overwrite the value of the Authority or Host header during redirection.</para>
+                    /// <para>The value to be used to overwrite the authority or host of the URL during redirection.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>newratings.default.svc.cluster.local</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public string Authority { get; set; }
 
                     /// <summary>
-                    /// <para>The HTTP status code to be used to indicate URL redirection. Default value: 301.</para>
+                    /// <para>The HTTP status code to be used in the redirection response. The default status code is 301.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>301</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public int? RedirectCode { get; set; }
 
                     /// <summary>
-                    /// <para>The value to be used to overwrite the URL path during redirection.</para>
+                    /// <para>The value to be used to overwrite the path of the URL during redirection.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>/v1/getProductRatings</para>
@@ -194,14 +194,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 }
 
                 /// <summary>
-                /// <para>The configurations for mirroring HTTP traffic to another destination in addition to forwarding requests to the specified destination.</para>
+                /// <para>Mirrors HTTP traffic to another destination in addition to forwarding the requests to the intended destination.</para>
                 /// </summary>
                 [NameInMap("Mirror")]
                 [Validation(Required=false)]
                 public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsMirror Mirror { get; set; }
                 public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsMirror : TeaModel {
                     /// <summary>
-                    /// <para>The name of the service defined in the service registry.</para>
+                    /// <para>The name of the service in the registry.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>reviews.default.svc.cluster.local</para>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public string Host { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the service subset.</para>
+                    /// <para>The name of the subset of the service.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>v1</para>
@@ -223,14 +223,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 }
 
                 /// <summary>
-                /// <para>The percentage of requests that are mirrored to another destination except for the original destination.</para>
+                /// <para>The percentage of traffic to be mirrored.</para>
                 /// </summary>
                 [NameInMap("MirrorPercentage")]
                 [Validation(Required=false)]
                 public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsMirrorPercentage MirrorPercentage { get; set; }
                 public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsMirrorPercentage : TeaModel {
                     /// <summary>
-                    /// <para>The percentage of requests that are mirrored to another destination except for the original destination, which is expressed as a decimal.</para>
+                    /// <para>The percentage of traffic to be mirrored. The value is a decimal.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.2</para>
@@ -242,14 +242,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 }
 
                 /// <summary>
-                /// <para>The configurations of retries for failed requests.</para>
+                /// <para>The configurations for request retries.</para>
                 /// </summary>
                 [NameInMap("Retries")]
                 [Validation(Required=false)]
                 public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetries Retries { get; set; }
                 public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetries : TeaModel {
                     /// <summary>
-                    /// <para>The number of retries that are allowed for a request.</para>
+                    /// <para>The number of retries allowed for a given request.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3</para>
@@ -269,7 +269,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public string PerTryTimeout { get; set; }
 
                     /// <summary>
-                    /// <para>The condition for retries. Example: <c>connect-failure,refused-stream,503</c>.</para>
+                    /// <para>The flag that specifies whether to retry the request to other locations. Example: <c>connect-failure,refused-stream,503</c>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>connect-failure,refused-stream,503</para>
@@ -279,17 +279,19 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public string RetryOn { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to allow retries to other localities.</para>
+                    /// <para>The flag that specifies whether to retry the request to other locations.</para>
                     /// </summary>
                     [NameInMap("RetryRemoteLocalities")]
                     [Validation(Required=false)]
                     public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetriesRetryRemoteLocalities RetryRemoteLocalities { get; set; }
                     public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetriesRetryRemoteLocalities : TeaModel {
                         /// <summary>
-                        /// <para>Specifies whether to allow retries to other localities. Valid values:</para>
+                        /// <para>The flag that specifies whether to retry the request to other locations. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><c>true</c></description></item>
-                        /// <item><description><c>false</c></description></item>
+                        /// <item><description><para><c>true</c>: Retries the request to other locations.</para>
+                        /// </description></item>
+                        /// <item><description><para><c>false</c>: Does not retry the request to other locations.</para>
+                        /// </description></item>
                         /// </list>
                         /// <para>Default value: <c>false</c>.</para>
                         /// 
@@ -305,14 +307,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 }
 
                 /// <summary>
-                /// <para>The configurations for rewriting the virtual service.</para>
+                /// <para>The virtual service to be rewritten.</para>
                 /// </summary>
                 [NameInMap("Rewrite")]
                 [Validation(Required=false)]
                 public UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRewrite Rewrite { get; set; }
                 public class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRewrite : TeaModel {
                     /// <summary>
-                    /// <para>The value to be used to overwrite the value of the Authority or Host header.</para>
+                    /// <para>The value to be used to overwrite the authority or host header.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>newratings.default.svc.cluster.local</para>
@@ -334,7 +336,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 }
 
                 /// <summary>
-                /// <para>The timeout period for requests.</para>
+                /// <para>The timeout period.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5s</para>
@@ -346,21 +348,21 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The matching rules for traffic routing.</para>
+            /// <para>The route matching rules.</para>
             /// </summary>
             [NameInMap("MatchRequest")]
             [Validation(Required=false)]
             public UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequest MatchRequest { get; set; }
             public class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequest : TeaModel {
                 /// <summary>
-                /// <para>The request headers to be matched.</para>
+                /// <para>The list of request headers to match.</para>
                 /// </summary>
                 [NameInMap("Headers")]
                 [Validation(Required=false)]
                 public List<UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestHeaders> Headers { get; set; }
                 public class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestHeaders : TeaModel {
                     /// <summary>
-                    /// <para>The header value to be matched.</para>
+                    /// <para>The content to match in the header.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>v1</para>
@@ -372,9 +374,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     /// <summary>
                     /// <para>The matching mode for the header value. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><c>exact</c>: exact match</description></item>
-                    /// <item><description><c>prefix</c>: match by prefix</description></item>
-                    /// <item><description><c>regex</c>: match by regular expression</description></item>
+                    /// <item><description><para><c>exact</c>: exact match.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>prefix</c>: prefix match.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>regex</c>: regular expression match.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -385,7 +390,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     public string MatchingMode { get; set; }
 
                     /// <summary>
-                    /// <para>The header key to be matched.</para>
+                    /// <para>The key of the header to match.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>x-request-id</para>
@@ -397,21 +402,21 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 }
 
                 /// <summary>
-                /// <para>The ports.</para>
+                /// <para>The list of ports.</para>
                 /// </summary>
                 [NameInMap("Ports")]
                 [Validation(Required=false)]
                 public List<int?> Ports { get; set; }
 
                 /// <summary>
-                /// <para>The matching rule for Transport Layer Security (TLS) traffic.</para>
+                /// <para>The list of Transport Layer Security (TLS) connection matching attributes.</para>
                 /// </summary>
                 [NameInMap("TLSMatchAttributes")]
                 [Validation(Required=false)]
                 public List<UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestTLSMatchAttributes> TLSMatchAttributes { get; set; }
                 public class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestTLSMatchAttributes : TeaModel {
                     /// <summary>
-                    /// <para>The Server Name Indication (SNI) values to be matched.</para>
+                    /// <para>The list of Server Name Indication (SNI) values.</para>
                     /// </summary>
                     [NameInMap("SNIHosts")]
                     [Validation(Required=false)]
@@ -430,14 +435,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                 }
 
                 /// <summary>
-                /// <para>The matching rule for URIs.</para>
+                /// <para>The URI matching rules.</para>
                 /// </summary>
                 [NameInMap("URI")]
                 [Validation(Required=false)]
                 public UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestURI URI { get; set; }
                 public class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestURI : TeaModel {
                     /// <summary>
-                    /// <para>The content to be matched.</para>
+                    /// <para>The content to match.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>/ratings/v2/</para>
@@ -449,9 +454,12 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     /// <summary>
                     /// <para>The matching mode for the routing rule. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><c>exact</c>: exact match</description></item>
-                    /// <item><description><c>prefix</c>: match by prefix</description></item>
-                    /// <item><description><c>regex</c>: match by regular expression</description></item>
+                    /// <item><description><para><c>exact</c>: exact match.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>prefix</c>: prefix match.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>regex</c>: regular expression match.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -476,7 +484,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string Namespace { get; set; }
 
             /// <summary>
-            /// <para>The original YAML file of the virtual service that is serialized in a JSON string.</para>
+            /// <para>The raw YAML of the virtual service, which is serialized into a JSON string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -486,21 +494,21 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public object RawVSRoute { get; set; }
 
             /// <summary>
-            /// <para>The endpoints of destination services for Layer 4 weighted routing.</para>
+            /// <para>The list of weighted destinations for the Layer 4 routing rule.</para>
             /// </summary>
             [NameInMap("RouteDestinations")]
             [Validation(Required=false)]
             public List<UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinations> RouteDestinations { get; set; }
             public class UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinations : TeaModel {
                 /// <summary>
-                /// <para>The unique endpoint of the destination service to which the specified requests are sent.</para>
+                /// <para>The destination that uniquely identifies the service instance to which requests or connections are forwarded.</para>
                 /// </summary>
                 [NameInMap("Destination")]
                 [Validation(Required=false)]
                 public UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinationsDestination Destination { get; set; }
                 public class UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinationsDestination : TeaModel {
                     /// <summary>
-                    /// <para>The name of the service defined in the service registry.</para>
+                    /// <para>The name of the service in the registry.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>reviews</para>
@@ -512,7 +520,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     /// <summary>
                     /// <para>The port of the destination service.</para>
                     /// <remarks>
-                    /// <para> If the destination service of the route has only one port, this field can be left empty. If the destination service has multiple ports, you must specify the port number.</para>
+                    /// <para>You do not need to specify this parameter if the destination service has only one port. If the destination service has multiple ports, you must specify a port number.</para>
                     /// </remarks>
                     /// </summary>
                     [NameInMap("Port")]
@@ -532,7 +540,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
                     }
 
                     /// <summary>
-                    /// <para>The name of the service subset.</para>
+                    /// <para>The name of the subset of the service.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>v1</para>
@@ -556,7 +564,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             }
 
             /// <summary>
-            /// <para>The name of the routing rule.</para>
+            /// <para>The name of the route.</para>
             /// 
             /// <b>Example:</b>
             /// <para>reviews-v2-routes</para>
@@ -566,7 +574,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
             public string RouteName { get; set; }
 
             /// <summary>
-            /// <para>The type of the traffic to be routed. Valid values: <c>HTTP</c>, <c>TLS</c>, and <c>TCP</c>.</para>
+            /// <para>The route type. Valid values: <c>HTTP</c>, <c>TLS</c>, and <c>TCP</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HTTP</para>
@@ -588,7 +596,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string IstioGatewayName { get; set; }
 
         /// <summary>
-        /// <para>The priority of the routing rule. The value of this parameter is an integer. A smaller value indicates a higher priority.</para>
+        /// <para>The route priority. The value is an integer. A smaller value indicates a higher priority.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -598,7 +606,7 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The ASM instance ID.</para>
+        /// <para>The ID of the ASM instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -609,11 +617,14 @@ namespace AlibabaCloud.SDK.Servicemesh20200111.Models
         public string ServiceMeshId { get; set; }
 
         /// <summary>
-        /// <para>The status of the routing rule. Valid values:</para>
+        /// <para>The status of the gateway route. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>0</c>: The routing rule is valid.</description></item>
-        /// <item><description><c>1</c>: The routing rule is invalid.</description></item>
-        /// <item><description><c>2</c>: An error occurs during the creation or update of the routing rule.</description></item>
+        /// <item><description><para><c>0</c>: The gateway route is in service.</para>
+        /// </description></item>
+        /// <item><description><para><c>1</c>: The gateway route is unpublished.</para>
+        /// </description></item>
+        /// <item><description><para><c>2</c>: An error occurred when the gateway route was created or updated.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
