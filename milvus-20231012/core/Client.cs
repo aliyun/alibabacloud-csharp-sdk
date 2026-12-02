@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "milvus";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("milvus", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -39,7 +42,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group of a resource.</para>
+        /// <para>Transfers a resource to another resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101,7 +104,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group of a resource.</para>
+        /// <para>Transfers a resource to another resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -163,7 +166,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group of a resource.</para>
+        /// <para>Transfers a resource to another resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -182,7 +185,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group of a resource.</para>
+        /// <para>Transfers a resource to another resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -201,7 +204,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ACL group.</para>
+        /// <para>Creates an access control list (ACL) group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -259,7 +262,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ACL group.</para>
+        /// <para>Creates an access control list (ACL) group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -317,7 +320,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ACL group.</para>
+        /// <para>Creates an access control list (ACL) group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -336,7 +339,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ACL group.</para>
+        /// <para>Creates an access control list (ACL) group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -355,7 +358,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates the service role required by Milvus to access other cloud products.</para>
+        /// <para>Creates the service role required for Milvus to access other Alibaba Cloud services.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -391,7 +394,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates the service role required by Milvus to access other cloud products.</para>
+        /// <para>Creates the service role required for Milvus to access other Alibaba Cloud services.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -427,7 +430,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates the service role required by Milvus to access other cloud products.</para>
+        /// <para>Creates the service role required for Milvus to access other Alibaba Cloud services.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -442,7 +445,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates the service role required by Milvus to access other cloud products.</para>
+        /// <para>Creates the service role required for Milvus to access other Alibaba Cloud services.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -477,6 +480,10 @@ namespace AlibabaCloud.SDK.Milvus20231012
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
@@ -633,6 +640,10 @@ namespace AlibabaCloud.SDK.Milvus20231012
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
@@ -945,7 +956,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the public IP address whitelist of a Milvus instance.</para>
+        /// <para>Retrieves the public network access IP whitelist for a Milvus instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -991,7 +1002,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the public IP address whitelist of a Milvus instance.</para>
+        /// <para>Retrieves the public network access IP whitelist for a Milvus instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1037,7 +1048,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the public IP address whitelist of a Milvus instance.</para>
+        /// <para>Retrieves the public network access IP whitelist for a Milvus instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1056,7 +1067,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the public IP address whitelist of a Milvus instance.</para>
+        /// <para>Retrieves the public network access IP whitelist for a Milvus instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1611,7 +1622,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of Milvus instances under the current account.</para>
+        /// <para>Queries the Milvus instances under the current account.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1665,6 +1676,14 @@ namespace AlibabaCloud.SDK.Milvus20231012
             {
                 query["Tag"] = request.TagShrink;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbVersion))
+            {
+                query["dbVersion"] = request.DbVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeDbVersion))
+            {
+                query["excludeDbVersion"] = request.ExcludeDbVersion;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1687,7 +1706,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of Milvus instances under the current account.</para>
+        /// <para>Queries the Milvus instances under the current account.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1741,6 +1760,14 @@ namespace AlibabaCloud.SDK.Milvus20231012
             {
                 query["Tag"] = request.TagShrink;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbVersion))
+            {
+                query["dbVersion"] = request.DbVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeDbVersion))
+            {
+                query["excludeDbVersion"] = request.ExcludeDbVersion;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1763,7 +1790,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of Milvus instances under the current account.</para>
+        /// <para>Queries the Milvus instances under the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1782,7 +1809,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of Milvus instances under the current account.</para>
+        /// <para>Queries the Milvus instances under the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1801,7 +1828,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for clusters by cluster ID or name.</para>
+        /// <para>Queries clusters by cluster ID or name.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1885,7 +1912,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for clusters by cluster ID or name.</para>
+        /// <para>Queries clusters by cluster ID or name.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1969,7 +1996,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for clusters by cluster ID or name.</para>
+        /// <para>Queries clusters by cluster ID or name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1988,7 +2015,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for clusters by cluster ID or name.</para>
+        /// <para>Queries clusters by cluster ID or name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2177,7 +2204,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Tags specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2235,7 +2262,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Tags specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2293,7 +2320,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Tags specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2312,7 +2339,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Tags specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2331,7 +2358,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Remove resource tags.</para>
+        /// <para>Deletes tags.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2403,7 +2430,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Remove resource tags.</para>
+        /// <para>Deletes tags.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2475,7 +2502,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Remove resource tags.</para>
+        /// <para>Deletes tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2494,7 +2521,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Remove resource tags.</para>
+        /// <para>Deletes tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2513,7 +2540,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the IP address whitelist for public access to a Milvus instance.</para>
+        /// <para>Configures the IP address whitelist for public network access to Milvus.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2567,7 +2594,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the IP address whitelist for public access to a Milvus instance.</para>
+        /// <para>Configures the IP address whitelist for public network access to Milvus.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2621,7 +2648,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the IP address whitelist for public access to a Milvus instance.</para>
+        /// <para>Configures the IP address whitelist for public network access to Milvus.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2640,7 +2667,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the IP address whitelist for public access to a Milvus instance.</para>
+        /// <para>Configures the IP address whitelist for public network access to Milvus.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2659,7 +2686,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the CIDR blocks in a specified allow list group.</para>
+        /// <para>Modifies the whitelist in a group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2713,7 +2740,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the CIDR blocks in a specified allow list group.</para>
+        /// <para>Modifies the whitelist in a group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2767,7 +2794,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the CIDR blocks in a specified allow list group.</para>
+        /// <para>Modifies the whitelist in a group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2786,7 +2813,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the CIDR blocks in a specified allow list group.</para>
+        /// <para>Modifies the whitelist in a group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3003,7 +3030,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the name of an instance.</para>
+        /// <para>Modifies the name of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3053,7 +3080,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the name of an instance.</para>
+        /// <para>Modifies the name of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3103,7 +3130,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the name of an instance.</para>
+        /// <para>Modifies the name of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3122,7 +3149,7 @@ namespace AlibabaCloud.SDK.Milvus20231012
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the name of an instance.</para>
+        /// <para>Modifies the name of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">

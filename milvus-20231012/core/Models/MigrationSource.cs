@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public class MigrationSourceAuthInfo : TeaModel {
             /// <summary>
             /// <para>The authentication type.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>TOKEN</para>
             /// </summary>
             [NameInMap("authType")]
             [Validation(Required=false)]
@@ -25,6 +28,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The password used for authentication.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>YourPassword123</para>
             /// </summary>
             [NameInMap("password")]
             [Validation(Required=false)]
@@ -32,6 +38,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The token used for authentication.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>root:YourPassword123</para>
             /// </summary>
             [NameInMap("token")]
             [Validation(Required=false)]
@@ -39,6 +48,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The username used for authentication.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>root</para>
             /// </summary>
             [NameInMap("username")]
             [Validation(Required=false)]
@@ -48,6 +60,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The name of the database to be migrated.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>test_db</para>
         /// </summary>
         [NameInMap("database")]
         [Validation(Required=false)]
@@ -62,6 +77,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public class MigrationSourceEndpoint : TeaModel {
             /// <summary>
             /// <para>The endpoint of the migration source.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>c-example-internal.milvus.aliyuncs.com</para>
             /// </summary>
             [NameInMap("endpoint")]
             [Validation(Required=false)]
@@ -69,6 +87,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The port number of the migration source.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>19530</para>
             /// </summary>
             [NameInMap("port")]
             [Validation(Required=false)]

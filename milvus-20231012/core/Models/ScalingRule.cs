@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public class ScalingRuleAdjustInfos : TeaModel {
             /// <summary>
             /// <para>index  query data proxy streaming mix_coordinator</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>query</para>
             /// </summary>
             [NameInMap("componentType")]
             [Validation(Required=false)]
@@ -36,7 +39,10 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         }
 
         /// <summary>
-        /// <para>The scheduled execution expression of the rule.</para>
+        /// <para>The cron expression that defines when the rule runs.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>0 0 8 * * ?</para>
         /// </summary>
         [NameInMap("cronStr")]
         [Validation(Required=false)]
@@ -51,6 +57,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The end time of the effective period for the rule.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1794268800000</para>
         /// </summary>
         [NameInMap("endTime")]
         [Validation(Required=false)]
@@ -58,6 +67,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The ID of the elastic scaling rule.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>asr-7f3a2c186c474eb7a6bb8432a394a620</para>
         /// </summary>
         [NameInMap("ruleId")]
         [Validation(Required=false)]
@@ -65,6 +77,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The name of the elastic scaling rule.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rule1</para>
         /// </summary>
         [NameInMap("scalingRuleName")]
         [Validation(Required=false)]
@@ -72,13 +87,16 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The start time of the effective period for the rule.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1794182400000</para>
         /// </summary>
         [NameInMap("startTime")]
         [Validation(Required=false)]
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The time zone used for the execution time of the rule.</para>
+        /// <para>The time zone used to schedule the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Asia/Shanghai</para>

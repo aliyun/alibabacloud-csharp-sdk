@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class UpdateAccessControlListRequest : TeaModel {
         /// <summary>
-        /// <para>The public access control ID.</para>
+        /// <para>The public network access control ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acl-123xxx</para>
@@ -21,9 +21,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The CIDR block.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para><c>192.168.**.**</c>/24,<c>172.1.**.**</c>/16</para>
         /// </summary>
         [NameInMap("Cidr")]
         [Validation(Required=false)]

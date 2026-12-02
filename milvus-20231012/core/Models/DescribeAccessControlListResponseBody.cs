@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class DescribeAccessControlListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed information about the failed permission verification.</para>
+        /// <para>The access denial details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;SubUser&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;milvus:xxxx&quot; }</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeAccessControlListResponseBodyData Data { get; set; }
         public class DescribeAccessControlListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>AclId for public network access control.</para>
+            /// <para>The ACL ID for public network access control.</para>
             /// 
             /// <b>Example:</b>
             /// <para>acl-xxxx</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public string AclId { get; set; }
 
             /// <summary>
-            /// <para>The CIDR blocks.</para>
+            /// <para>The CIDR block.</para>
             /// </summary>
             [NameInMap("Cidr")]
             [Validation(Required=false)]
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Instance.NotFound</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The HTTP request status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ABCD-1234-5678-EFGH</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class GetInstanceDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access denied details.</para>
+        /// <para>The access denial details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;SubUser&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;milvus:xxxx&quot; }</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public GetInstanceDetailResponseBodyData Data { get; set; }
         public class GetInstanceDetailResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the public network access control list (ACL).</para>
+            /// <para>The ACL ID for public network access control.</para>
             /// 
             /// <b>Example:</b>
             /// <para>acl-123xxx</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public string AclId { get; set; }
 
             /// <summary>
-            /// <para>The start time. It is a UNIX timestamp in milliseconds.</para>
+            /// <para>The start time, which is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1716863508000</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                     public string ComponentType { get; set; }
 
                     /// <summary>
-                    /// <para>The number of compute units (CUs).</para>
+                    /// <para>The number of CUs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>8</para>
@@ -194,6 +194,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
                     /// <summary>
                     /// <para>The billing method of the component.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>postPaid</para>
                     /// </summary>
                     [NameInMap("PayType")]
                     [Validation(Required=false)]
@@ -211,13 +214,16 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
                     /// <summary>
                     /// <para>The ID of the zone where the component is deployed.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>cn-shanghai-f</para>
                     /// </summary>
                     [NameInMap("ZoneId")]
                     [Validation(Required=false)]
                     public string ZoneId { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the data cloud disk is enabled.</para>
+                    /// <para>Specifies whether the data cloud disk is enabled.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -227,7 +233,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                     public bool? DataDiskEnabled { get; set; }
 
                     /// <summary>
-                    /// <para>The capacity of the data cloud disk. Unit: GiB.</para>
+                    /// <para>The capacity of the data cloud disk, in GiB.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -255,6 +261,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                     public class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoListPodsList : TeaModel {
                         /// <summary>
                         /// <para>The pod ID.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>milvus-milvus-standalone-123abc456-7defg</para>
                         /// </summary>
                         [NameInMap("podId")]
                         [Validation(Required=false)]
@@ -262,12 +271,22 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
                         /// <summary>
                         /// <para>The name of the pod.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>milvus-milvus-standalone-123abc456-7defg</para>
                         /// </summary>
                         [NameInMap("podName")]
                         [Validation(Required=false)]
                         public string PodName { get; set; }
 
                     }
+
+                    /// <summary>
+                    /// <para>Specifies whether the DN/SN uses a local disk. If this parameter is not returned, the legacy storage policy is used.</para>
+                    /// </summary>
+                    [NameInMap("serviceLocalDisk")]
+                    [Validation(Required=false)]
+                    public bool? ServiceLocalDisk { get; set; }
 
                 }
 
@@ -282,7 +301,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public string OssStorageSize { get; set; }
 
                 /// <summary>
-                /// <para>The time when the OSS storage metric is collected.</para>
+                /// <para>The timestamp for OSS storage metrics.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1718604000000</para>
@@ -292,7 +311,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public long? OssStorageTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>The port of the proxy.</para>
+                /// <para>The proxy port.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>19530</para>
@@ -342,7 +361,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public int? TotalCuNum { get; set; }
 
                 /// <summary>
-                /// <para>The total disk size.</para>
+                /// <para>The total number of disks.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>500</para>
@@ -375,13 +394,16 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The encryption information of the instance.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
             /// </summary>
             [NameInMap("Encrypted")]
             [Validation(Required=false)]
             public string Encrypted { get; set; }
 
             /// <summary>
-            /// <para>The expiration time. It is a UNIX timestamp in milliseconds.</para>
+            /// <para>The expiration time, which is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1721664000000</para>
@@ -391,7 +413,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public long? ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The high availability configuration information of the instance.</para>
+            /// <para>The high-availability configuration information of the instance.</para>
             /// </summary>
             [NameInMap("HighAvailability")]
             [Validation(Required=false)]
@@ -399,27 +421,39 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public class GetInstanceDetailResponseBodyDataHighAvailability : TeaModel {
                 /// <summary>
                 /// <para>The current active zone.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>primary</para>
                 /// </summary>
                 [NameInMap("CurrentActiveAZ")]
                 [Validation(Required=false)]
                 public string CurrentActiveAZ { get; set; }
 
                 /// <summary>
-                /// <para>The high availability pattern.</para>
+                /// <para>The high-availability mode.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>single</para>
                 /// </summary>
                 [NameInMap("Mode")]
                 [Validation(Required=false)]
                 public string Mode { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the primary zone in the high availability deployment.</para>
+                /// <para>The primary zone ID in the high-availability deployment.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cn-shanghai-f</para>
                 /// </summary>
                 [NameInMap("PrimaryZoneId")]
                 [Validation(Required=false)]
                 public string PrimaryZoneId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the secondary zone in the high availability deployment.</para>
+                /// <para>The secondary zone ID in the high-availability deployment.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cn-shenzhen-e</para>
                 /// </summary>
                 [NameInMap("SecondaryZoneId")]
                 [Validation(Required=false)]
@@ -442,7 +476,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             /// <list type="bullet">
             /// <item><description>creating: The instance is being created.</description></item>
             /// <item><description>running: The instance is running.</description></item>
-            /// <item><description>updating: The instance is being updated. This includes specification changes, configuration changes, and enabling or disabling public network access.</description></item>
+            /// <item><description>updating: The instance is being upgraded. This includes cluster specification upgrades and downgrades, configuration changes, and enabling or disabling public network access.</description></item>
             /// <item><description>disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.</description></item>
             /// <item><description>deleting: The instance is being deleted.</description></item>
             /// <item><description>deleted: The instance is deleted.</description></item>
@@ -457,6 +491,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The KMS key ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>key-xxx</para>
             /// </summary>
             [NameInMap("KmsKeyId")]
             [Validation(Required=false)]
@@ -464,6 +501,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The maintenance window of the instance.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>00:00-02:00</para>
             /// </summary>
             [NameInMap("MaintainablePeriod")]
             [Validation(Required=false)]
@@ -477,7 +517,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public GetInstanceDetailResponseBodyDataMeasureConfig MeasureConfig { get; set; }
             public class GetInstanceDetailResponseBodyDataMeasureConfig : TeaModel {
                 /// <summary>
-                /// <para>The number of compute units (CUs) for data nodes.</para>
+                /// <para>The number of CUs for data nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
@@ -497,7 +537,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public int? DataNodeReplica { get; set; }
 
                 /// <summary>
-                /// <para>The number of compute units (CUs) for index nodes.</para>
+                /// <para>The number of CUs for index nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
@@ -517,7 +557,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public int? IndexNodeReplica { get; set; }
 
                 /// <summary>
-                /// <para>The number of compute units (CUs) for MixCoordinator nodes.</para>
+                /// <para>The number of CUs for mix coordinator nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
@@ -527,7 +567,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public int? MixCoodinatorNodeCuNum { get; set; }
 
                 /// <summary>
-                /// <para>The number of replicas for MixCoordinator nodes.</para>
+                /// <para>The number of replicas for mix coordinator nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -537,7 +577,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public int? MixCoodinatorNodeReplica { get; set; }
 
                 /// <summary>
-                /// <para>The number of compute units (CUs) for proxy nodes.</para>
+                /// <para>The number of CUs for proxy nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
@@ -557,7 +597,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public int? ProxyNodeReplica { get; set; }
 
                 /// <summary>
-                /// <para>The number of compute units (CUs) for query nodes.</para>
+                /// <para>The number of CUs for query nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
@@ -580,6 +620,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The zone deployment mode of the instance.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Single</para>
             /// </summary>
             [NameInMap("MultiZoneMode")]
             [Validation(Required=false)]
@@ -588,8 +631,8 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             /// <summary>
             /// <para>The node type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>perf: compute-optimized</description></item>
-            /// <item><description>cap: storage-optimized</description></item>
+            /// <item><description>perf: Compute-optimized instance.</description></item>
+            /// <item><description>cap: Storage-optimized.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -612,8 +655,8 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             /// <summary>
             /// <para>The edition details. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>trial: starter edition</description></item>
-            /// <item><description>standard: standard edition</description></item>
+            /// <item><description>trial: Starter Edition.</description></item>
+            /// <item><description>standard: Standard Edition.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -626,8 +669,8 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             /// <summary>
             /// <para>The billing method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: pay-as-you-go</description></item>
-            /// <item><description>1: subscription</description></item>
+            /// <item><description>0: Pay-as-you-go.</description></item>
+            /// <item><description>1: Subscription.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -745,6 +788,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public class GetInstanceDetailResponseBodyDataVSwitches : TeaModel {
                 /// <summary>
                 /// <para>The vSwitch ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>vsw-123xxx</para>
                 /// </summary>
                 [NameInMap("VswId")]
                 [Validation(Required=false)]
@@ -752,6 +798,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
                 /// <summary>
                 /// <para>The zone ID of the vSwitch.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cn-beijing-g</para>
                 /// </summary>
                 [NameInMap("ZoneId")]
                 [Validation(Required=false)]
@@ -799,9 +848,25 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             [Validation(Required=false)]
             public string ZoneId { get; set; }
 
+            /// <summary>
+            /// <para>The time zone used for the instance maintenance time window.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Asia/Shanghai</para>
+            /// </summary>
             [NameInMap("maintainablePeriodTimeZone")]
             [Validation(Required=false)]
             public string MaintainablePeriodTimeZone { get; set; }
+
+            /// <summary>
+            /// <para>The Alibaba Cloud account ID of the resource owner.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1234567890123456</para>
+            /// </summary>
+            [NameInMap("resourceOwnerId")]
+            [Validation(Required=false)]
+            public long? ResourceOwnerId { get; set; }
 
         }
 

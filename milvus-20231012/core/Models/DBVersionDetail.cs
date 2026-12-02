@@ -25,6 +25,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public class DBVersionDetailSpecsComponentSpecs : TeaModel {
                 /// <summary>
                 /// <para>The default number of replicas for the component.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2</para>
                 /// </summary>
                 [NameInMap("defaultReplicas")]
                 [Validation(Required=false)]
@@ -32,6 +35,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
                 /// <summary>
                 /// <para>The maximum number of replicas allowed for the component.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>50</para>
                 /// </summary>
                 [NameInMap("maxReplicas")]
                 [Validation(Required=false)]
@@ -39,6 +45,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
                 /// <summary>
                 /// <para>The minimum number of replicas allowed for the component.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
                 /// </summary>
                 [NameInMap("minReplicas")]
                 [Validation(Required=false)]
@@ -46,6 +55,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
                 /// <summary>
                 /// <para>The name of the component.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>query</para>
                 /// </summary>
                 [NameInMap("name")]
                 [Validation(Required=false)]
@@ -59,7 +71,10 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public List<string> Specs { get; set; }
 
                 /// <summary>
-                /// <para>The step size for adjusting the number of replicas for the component.</para>
+                /// <para>The step size for adjusting the number of component replicas.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
                 /// </summary>
                 [NameInMap("step")]
                 [Validation(Required=false)]
@@ -67,6 +82,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
                 /// <summary>
                 /// <para>The type of the component.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>perf</para>
                 /// </summary>
                 [NameInMap("type")]
                 [Validation(Required=false)]
@@ -97,6 +115,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The zone deployment mode supported by the specification.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>single</para>
             /// </summary>
             [NameInMap("zoneMode")]
             [Validation(Required=false)]
@@ -106,6 +127,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The status of the database version.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>normal</para>
         /// </summary>
         [NameInMap("status")]
         [Validation(Required=false)]
@@ -113,6 +137,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The database version.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2.4</para>
         /// </summary>
         [NameInMap("version")]
         [Validation(Required=false)]

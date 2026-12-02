@@ -19,6 +19,14 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <b>Example:</b>
+        /// <para>9007199254740993</para>
+        /// </summary>
+        [NameInMap("snapshotIdString")]
+        [Validation(Required=false)]
+        public string SnapshotIdString { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
         /// <para>milvus-auto-20260101</para>
         /// </summary>
         [NameInMap("tagName")]

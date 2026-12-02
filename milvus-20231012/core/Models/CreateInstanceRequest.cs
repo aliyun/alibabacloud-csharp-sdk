@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class CreateInstanceRequest : TeaModel {
         /// <summary>
+        /// <para>Specifies whether to only validate the creation request. If you set this parameter to true, only the creation parameters and purchasing conditions are validated. If the validation succeeds, the system returns HTTP 200 and success is set to true. No instance or order is created, and the ClientToken is not consumed. If you set this parameter to false or do not specify this parameter, the instance is created normally.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("DryRun")]
+        [Validation(Required=false)]
+        public bool? DryRun { get; set; }
+
+        /// <summary>
         /// <para>The region ID.</para>
         /// 
         /// <b>Example:</b>
@@ -39,8 +49,8 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic payment. Default value: true. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Enables automatic payment.</description></item>
-        /// <item><description>false: Generates an order without payment.</description></item>
+        /// <item><description>true: Automatic payment.</description></item>
+        /// <item><description>false: Only generates an order without payment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,7 +61,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public bool? AutoPay { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable auto-renewal. This parameter takes effect only when the billing method of the instance is Subscription.</para>
+        /// <para>Specifies whether to enable auto-renewal. This parameter takes effect only when the billing method of the instance is set to Subscription.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -81,14 +91,14 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             /// <para>The backup name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Backup1</para>
+            /// <para>Backup 1</para>
             /// </summary>
             [NameInMap("backupName")]
             [Validation(Required=false)]
             public string BackupName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the source cluster.</para>
+            /// <para>The source cluster ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c-xxxxxxx</para>
@@ -101,6 +111,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The component information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[{&quot;type&quot;:&quot;standalone_pro&quot;,&quot;replica&quot;:1,&quot;cuNum&quot;:8,&quot;cuType&quot;:&quot;general&quot;}]</para>
         /// </summary>
         [NameInMap("components")]
         [Validation(Required=false)]
@@ -128,14 +141,14 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public string CuType { get; set; }
 
             /// <summary>
-            /// <para>The data cloud disk configuration for QueryNode. This parameter is supported only when type is set to query.</para>
+            /// <para>The QueryNode data cloud disk configuration. This parameter is supported only when type is set to query.</para>
             /// </summary>
             [NameInMap("dataDisk")]
             [Validation(Required=false)]
             public CreateInstanceRequestComponentsDataDisk DataDisk { get; set; }
             public class CreateInstanceRequestComponentsDataDisk : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable the data cloud disk for QueryNode.</para>
+                /// <para>Specifies whether to enable the QueryNode data cloud disk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -145,7 +158,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public bool? Enabled { get; set; }
 
                 /// <summary>
-                /// <para>The performance level of the ESSD. Valid values: PL0, PL1, PL2, and PL3. If StorageClass is not specified, this field is used.</para>
+                /// <para>The performance level (PL) of the ESSD. Valid values: PL0, PL1, PL2, and PL3. If StorageClass is not specified, this field is parsed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PL1</para>
@@ -155,7 +168,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public string PerformanceLevel { get; set; }
 
                 /// <summary>
-                /// <para>The capacity of the data cloud disk, in GiB.</para>
+                /// <para>The size of the data cloud disk. Unit: GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -177,7 +190,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             }
 
             /// <summary>
-            /// <para>The disk size type of the Query node. Set to Large for storage-optimized configurations and Normal for other configurations.</para>
+            /// <para>The QueryNode configuration. Set to Large for storage-optimized configurations and Normal for other configurations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Normal</para>
@@ -211,7 +224,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         }
 
         /// <summary>
-        /// <para>The configuration items.</para>
+        /// <para>The configuration item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rootCoord:
@@ -254,7 +267,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public bool? Encrypted { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable high availability (HA).</para>
+        /// <para>Specifies whether to enable high availability.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -311,7 +324,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string MultiZoneMode { get; set; }
 
         /// <summary>
-        /// <para>The node type. Valid values for standalone instances: perf, enhanced, and cap. Default value: perf.</para>
+        /// <para>The QueryNode type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>perf</para>
@@ -331,7 +344,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public int? PaymentDuration { get; set; }
 
         /// <summary>
-        /// <para>The unit of the subscription duration.</para>
+        /// <para>The billing unit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>month</para>
@@ -411,7 +424,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public List<CreateInstanceRequestVSwitchIds> VSwitchIds { get; set; }
         public class CreateInstanceRequestVSwitchIds : TeaModel {
             /// <summary>
-            /// <para>The vSwitch ID configuration in a zone.</para>
+            /// <para>The ID of the vSwitch in the zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vsw-xxx</para>
@@ -455,10 +468,10 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string ZoneId { get; set; }
 
         /// <summary>
-        /// <para>Ensures the idempotence of the request. The value is generated by the client and must be unique across requests. The value can be up to 64 ASCII characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. The client generates the token and ensures that it is unique across different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>7f3a2c18-6c47-4eb7-a6bb-8432a394a620</para>
         /// </summary>
         [NameInMap("clientToken")]
         [Validation(Required=false)]

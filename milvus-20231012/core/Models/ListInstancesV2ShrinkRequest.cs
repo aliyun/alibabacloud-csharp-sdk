@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to retrieve in a single request.</para>
+        /// <para>The maximum number of records to return in a single request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next request (not currently enabled).</para>
+        /// <para>The pagination token for the next request. This parameter is currently not enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>

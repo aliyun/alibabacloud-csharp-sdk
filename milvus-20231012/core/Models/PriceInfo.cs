@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class PriceInfo : TeaModel {
         /// <summary>
-        /// <para>The pricing currency.</para>
+        /// <para>The currency of the price.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>CNY</para>
         /// </summary>
         [NameInMap("currency")]
         [Validation(Required=false)]
@@ -18,6 +21,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The discount amount.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>20.0000</para>
         /// </summary>
         [NameInMap("discountAmount")]
         [Validation(Required=false)]
@@ -32,6 +38,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The original amount.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>100.0000</para>
         /// </summary>
         [NameInMap("originalAmount")]
         [Validation(Required=false)]
@@ -46,6 +55,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public class PriceInfoPriceModules : TeaModel {
             /// <summary>
             /// <para>The original amount of the module.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>100.0000</para>
             /// </summary>
             [NameInMap("originalAmount")]
             [Validation(Required=false)]
@@ -53,6 +65,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The type of the pricing module.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>worker</para>
             /// </summary>
             [NameInMap("type")]
             [Validation(Required=false)]
@@ -68,7 +83,10 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public List<PriceInfoRules> Rules { get; set; }
         public class PriceInfoRules : TeaModel {
             /// <summary>
-            /// <para>The discount amount of the rule.</para>
+            /// <para>The discount amount for the rule.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>20.0000</para>
             /// </summary>
             [NameInMap("amount")]
             [Validation(Required=false)]
@@ -76,6 +94,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The name of the discount rule.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Sample discount rule</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
@@ -83,6 +104,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The ID of the discount rule.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>100001</para>
             /// </summary>
             [NameInMap("ruleId")]
             [Validation(Required=false)]
@@ -92,6 +116,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The tax amount.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>0.0000</para>
         /// </summary>
         [NameInMap("taxAmount")]
         [Validation(Required=false)]
@@ -99,6 +126,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The final transaction amount.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>80.0000</para>
         /// </summary>
         [NameInMap("tradeAmount")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class ListInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access denial details.</para>
+        /// <para>The access denied details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;SubUser&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;milvus:xxxx&quot; }</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public ListInstancesResponseBodyDataClusterInfo ClusterInfo { get; set; }
             public class ListInstancesResponseBodyDataClusterInfo : TeaModel {
                 /// <summary>
-                /// <para>The port of the Attu component.</para>
+                /// <para>The Attu component port.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3000</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public int? AttuPort { get; set; }
 
                 /// <summary>
-                /// <para>The public endpoint.</para>
+                /// <para>The public network address.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>c-123xxx.milvus.aliyuncs.com</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public string InternetUrl { get; set; }
 
                 /// <summary>
-                /// <para>The internal endpoint.</para>
+                /// <para>The internal network address.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>c-123xxx-internal.milvus.aliyuncs.com</para>
@@ -227,8 +227,8 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             /// <list type="bullet">
             /// <item><description>creating: The instance is being created.</description></item>
             /// <item><description>running: The instance is running.</description></item>
-            /// <item><description>updating: The instance is being upgraded, such as cluster specification changes, configuration modifications, and public endpoint toggling.</description></item>
-            /// <item><description>disable: The instance is unavailable because the cluster has expired and requires renewal.</description></item>
+            /// <item><description>updating: The instance is being upgraded, such as cluster scaling, configuration changes, and enabling or disabling public network access.</description></item>
+            /// <item><description>disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.</description></item>
             /// <item><description>deleting: The instance is being deleted.</description></item>
             /// <item><description>deleted: The instance is deleted.</description></item>
             /// </list>
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public string NodeType { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the public endpoint is enabled.</para>
+            /// <para>Indicates whether public network access is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -263,8 +263,8 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             /// <summary>
             /// <para>The edition details. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>trial: trial edition</description></item>
-            /// <item><description>standard: standard edition</description></item>
+            /// <item><description>trial: Starter Edition.</description></item>
+            /// <item><description>standard: Standard Edition.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -277,8 +277,8 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             /// <summary>
             /// <para>The billing method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: pay-as-you-go</description></item>
-            /// <item><description>1: subscription</description></item>
+            /// <item><description>0: Pay-as-you-go.</description></item>
+            /// <item><description>1: Subscription.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -329,7 +329,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public string ResourceOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The running duration of the instance, in seconds.</para>
+            /// <para>The runtime of the instance, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>536611</para>
@@ -379,6 +379,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The software stack version.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2.4.1-1.0-0.0.1</para>
             /// </summary>
             [NameInMap("TemplateVersion")]
             [Validation(Required=false)]
@@ -386,6 +389,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
             /// <summary>
             /// <para>The Milvus version.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2.4</para>
             /// </summary>
             [NameInMap("Version")]
             [Validation(Required=false)]
@@ -412,7 +418,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public string VswId { get; set; }
 
             /// <summary>
-            /// <para>The zone.</para>
+            /// <para>The zone ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing-g</para>

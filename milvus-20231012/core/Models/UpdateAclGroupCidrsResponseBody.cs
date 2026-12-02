@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class UpdateAclGroupCidrsResponseBody : TeaModel {
         /// <summary>
-        /// <para>Details about why access was denied. Returned only when RAM denies access due to insufficient permissions.</para>
+        /// <para>The details of the access denial. This parameter is returned only when access is denied due to insufficient RAM permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>A value of <c>true</c> indicates that the operation was successful.</para>
+        /// <para>The operation result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

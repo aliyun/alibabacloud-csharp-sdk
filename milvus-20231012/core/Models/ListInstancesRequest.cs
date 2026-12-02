@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The page size.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -97,6 +97,26 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public string Value { get; set; }
 
         }
+
+        /// <summary>
+        /// <para>The Milvus version.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>3.0</para>
+        /// </summary>
+        [NameInMap("dbVersion")]
+        [Validation(Required=false)]
+        public string DbVersion { get; set; }
+
+        /// <summary>
+        /// <para>The Milvus versions to exclude.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>3.0</para>
+        /// </summary>
+        [NameInMap("excludeDbVersion")]
+        [Validation(Required=false)]
+        public string ExcludeDbVersion { get; set; }
 
     }
 

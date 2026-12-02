@@ -1,3 +1,6 @@
+2026-12-02 Version: 1.3.6
+- Generated csharp 2023-10-12 for milvus.
+
 2026-10-15 Version: 1.3.5
 - Update API ModifyInstanceConfig: add request parameters body.
 

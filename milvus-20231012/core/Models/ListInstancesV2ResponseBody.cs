@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public List<InstanceDetail> Instances { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to retrieve in a single request.</para>
+        /// <para>The maximum number of records to return in a single request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token (not currently enabled).</para>
+        /// <para>The pagination token. This parameter is currently not enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15</para>

@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
     public class UpdatePublicNetworkStatusRequest : TeaModel {
         /// <summary>
         /// <para>The CIDR block.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para><c>192.168.**.**</c>/24,<c>172.1.**.**</c>/16</para>
         /// </summary>
         [NameInMap("Cidr")]
         [Validation(Required=false)]

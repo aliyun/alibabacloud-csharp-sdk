@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class CreateAclGroupRequest : TeaModel {
         /// <summary>
-        /// <para>Specify one or more CIDR blocks, separated by commas.</para>
+        /// <para>A comma-separated list of CIDR blocks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>140.205.11.0/24,140.205.11.2</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string Cidrs { get; set; }
 
         /// <summary>
-        /// <para>The name of the ACL group.</para>
+        /// <para>The ACL group name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

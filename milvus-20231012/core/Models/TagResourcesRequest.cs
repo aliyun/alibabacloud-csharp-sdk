@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tags to add to the resources. You can add up to 20 tags.</para>
+        /// <para>The list of tags to add. You can specify up to 20 tags.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Tag")]

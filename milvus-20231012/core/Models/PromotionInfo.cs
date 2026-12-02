@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
     public class PromotionInfo : TeaModel {
         /// <summary>
         /// <para>The available discount amount.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>20.0000</para>
         /// </summary>
         [NameInMap("canPromFee")]
         [Validation(Required=false)]
@@ -25,6 +28,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The promotion description.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Sample coupon deduction of 20 CNY</para>
         /// </summary>
         [NameInMap("promotionDesc")]
         [Validation(Required=false)]
@@ -32,6 +38,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The promotion name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Sample coupon</para>
         /// </summary>
         [NameInMap("promotionName")]
         [Validation(Required=false)]
@@ -39,6 +48,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The promotion option code.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>youhui_quan</para>
         /// </summary>
         [NameInMap("promotionOptionCode")]
         [Validation(Required=false)]
@@ -46,6 +58,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The promotion option number.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>83600000001</para>
         /// </summary>
         [NameInMap("promotionOptionNo")]
         [Validation(Required=false)]

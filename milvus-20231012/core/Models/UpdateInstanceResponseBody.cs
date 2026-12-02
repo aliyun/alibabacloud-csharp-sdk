@@ -31,6 +31,9 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 
         /// <summary>
         /// <para>The order ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2001234567890123</para>
         /// </summary>
         [NameInMap("orderId")]
         [Validation(Required=false)]

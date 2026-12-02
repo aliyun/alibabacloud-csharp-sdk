@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class UnTagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to remove all tags from the resources. This parameter takes effect only when the TagKey parameter is left empty. Valid values: true, false, True, and False. Default: false.</para>
+        /// <para>Specifies whether to delete all tags. This parameter takes effect only when the tags parameter is empty. Valid values: true, false, True, and False. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource IDs. A maximum of 50 resource IDs are supported.</para>
+        /// <para>The resource IDs. You can specify up to 50 resource IDs.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ResourceId")]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tag keys to remove. A maximum of 20 tag keys are supported.</para>
+        /// <para>The tag keys. You can specify up to 20 tag keys.</para>
         /// </summary>
         [NameInMap("TagKey")]
         [Validation(Required=false)]
