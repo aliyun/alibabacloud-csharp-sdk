@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class CreateProtectionGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.</para>
+        /// <para>The return code. The value is 200 if the call succeeds. If the call fails, the value is the numeric string of the error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message. The value is successful if the call is successful, or an error description if the call fails.</para>
+        /// <para>The return message. The value is successful if the call succeeds. If the call fails, the value is the error description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string ProtectionGroupId { get; set; }
 
         /// <summary>
-        /// <para>The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.</para>
+        /// <para>The request ID. The ID is generated and forwarded by the POP gateway for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A20C92-85F8-8883-9741-74FFCEA51C9B</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</para>
+        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message fields to an API error.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

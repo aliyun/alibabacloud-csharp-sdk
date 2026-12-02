@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class UpdateDrSitePairRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the primary site.</para>
+        /// <para>The primary site name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string PrimarySiteName { get; set; }
 
         /// <summary>
-        /// <para>The name of the secondary site.</para>
+        /// <para>The secondary site name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

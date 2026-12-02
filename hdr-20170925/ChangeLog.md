@@ -1,3 +1,9 @@
+2026-12-02 Version: 1.2.0
+- Support API AddProtectionEntitiesIntoGroup.
+- Support API DescribeProtectionEntities.
+- Support API RemoveProtectionEntitiesFromGroup.
+
+
 2026-12-01 Version: 1.1.0
 - Support API CreateDrSitePair.
 - Support API CreateNetworkMapping.

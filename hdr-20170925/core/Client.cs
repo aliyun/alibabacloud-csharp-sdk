@@ -42,6 +42,166 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Adds instances to a protection group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddProtectionEntitiesIntoGroupRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddProtectionEntitiesIntoGroupResponse
+        /// </returns>
+        public AddProtectionEntitiesIntoGroupResponse AddProtectionEntitiesIntoGroupWithOptions(AddProtectionEntitiesIntoGroupRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentPort))
+            {
+                body["AgentPort"] = request.AgentPort;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeletionProtection))
+            {
+                body["DeletionProtection"] = request.DeletionProtection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceIds))
+            {
+                body["InstanceIds"] = request.InstanceIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageSetId))
+            {
+                body["StorageSetId"] = request.StorageSetId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageSetPartitionNumber))
+            {
+                body["StorageSetPartitionNumber"] = request.StorageSetPartitionNumber;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddProtectionEntitiesIntoGroup",
+                Version = "2017-09-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddProtectionEntitiesIntoGroupResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds instances to a protection group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddProtectionEntitiesIntoGroupRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddProtectionEntitiesIntoGroupResponse
+        /// </returns>
+        public async Task<AddProtectionEntitiesIntoGroupResponse> AddProtectionEntitiesIntoGroupWithOptionsAsync(AddProtectionEntitiesIntoGroupRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentPort))
+            {
+                body["AgentPort"] = request.AgentPort;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeletionProtection))
+            {
+                body["DeletionProtection"] = request.DeletionProtection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceIds))
+            {
+                body["InstanceIds"] = request.InstanceIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageSetId))
+            {
+                body["StorageSetId"] = request.StorageSetId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageSetPartitionNumber))
+            {
+                body["StorageSetPartitionNumber"] = request.StorageSetPartitionNumber;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddProtectionEntitiesIntoGroup",
+                Version = "2017-09-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddProtectionEntitiesIntoGroupResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds instances to a protection group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddProtectionEntitiesIntoGroupRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddProtectionEntitiesIntoGroupResponse
+        /// </returns>
+        public AddProtectionEntitiesIntoGroupResponse AddProtectionEntitiesIntoGroup(AddProtectionEntitiesIntoGroupRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AddProtectionEntitiesIntoGroupWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds instances to a protection group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddProtectionEntitiesIntoGroupRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddProtectionEntitiesIntoGroupResponse
+        /// </returns>
+        public async Task<AddProtectionEntitiesIntoGroupResponse> AddProtectionEntitiesIntoGroupAsync(AddProtectionEntitiesIntoGroupRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AddProtectionEntitiesIntoGroupWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Replaces the recovery point.</para>
         /// </summary>
         /// 
@@ -429,11 +589,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Creates a site pair.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The disaster recovery site type.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// CreateDrSitePairRequest
         /// </param>
@@ -531,11 +686,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Creates a site pair.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The disaster recovery site type.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// CreateDrSitePairRequest
@@ -635,11 +785,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Creates a site pair.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The disaster recovery site type.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// CreateDrSitePairRequest
         /// </param>
@@ -658,11 +803,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Creates a site pair.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The disaster recovery site type.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// CreateDrSitePairRequest
         /// </param>
@@ -680,11 +820,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Creates a network mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// CreateNetworkMappingRequest
@@ -752,11 +887,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Creates a network mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// CreateNetworkMappingRequest
         /// </param>
@@ -823,11 +953,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Creates a network mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// CreateNetworkMappingRequest
         /// </param>
@@ -846,11 +971,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Creates a network mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// CreateNetworkMappingRequest
         /// </param>
@@ -866,7 +986,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a protection group.</para>
+        /// <para>Create a protection group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -944,7 +1064,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a protection group.</para>
+        /// <para>Create a protection group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1022,7 +1142,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a protection group.</para>
+        /// <para>Create a protection group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1040,7 +1160,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a protection group.</para>
+        /// <para>Create a protection group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1205,17 +1325,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Creates a security group mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: production to disaster recovery</description></item>
-        /// <item><description>DRILL: production to drill</description></item>
-        /// <item><description>PRODUCT: non-cloud to Alibaba Cloud
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
-        /// 
         /// <param name="request">
         /// CreateSecurityGroupMappingRequest
         /// </param>
@@ -1293,17 +1402,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Creates a security group mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: production to disaster recovery</description></item>
-        /// <item><description>DRILL: production to drill</description></item>
-        /// <item><description>PRODUCT: non-cloud to Alibaba Cloud
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// CreateSecurityGroupMappingRequest
@@ -1383,17 +1481,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Creates a security group mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: production to disaster recovery</description></item>
-        /// <item><description>DRILL: production to drill</description></item>
-        /// <item><description>PRODUCT: non-cloud to Alibaba Cloud
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
-        /// 
         /// <param name="request">
         /// CreateSecurityGroupMappingRequest
         /// </param>
@@ -1411,17 +1498,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Creates a security group mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: production to disaster recovery</description></item>
-        /// <item><description>DRILL: production to drill</description></item>
-        /// <item><description>PRODUCT: non-cloud to Alibaba Cloud
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// CreateSecurityGroupMappingRequest
@@ -1649,11 +1725,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Creates a zone mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The zone ID of the production site.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// CreateZoneMappingRequest
         /// </param>
@@ -1703,11 +1774,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Creates a zone mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The zone ID of the production site.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// CreateZoneMappingRequest
@@ -1759,11 +1825,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Creates a zone mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The zone ID of the production site.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// CreateZoneMappingRequest
         /// </param>
@@ -1781,11 +1842,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Creates a zone mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The zone ID of the production site.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// CreateZoneMappingRequest
@@ -1925,11 +1981,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Deletes a network mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// DeleteNetworkMappingRequest
         /// </param>
@@ -1979,11 +2030,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Deletes a network mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DeleteNetworkMappingRequest
@@ -2035,11 +2081,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Deletes a network mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// DeleteNetworkMappingRequest
         /// </param>
@@ -2057,11 +2098,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Deletes a network mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DeleteNetworkMappingRequest
@@ -2321,11 +2357,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Deletes a security group mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// DeleteSecurityGroupMappingRequest
         /// </param>
@@ -2375,11 +2406,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Deletes a security group mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DeleteSecurityGroupMappingRequest
@@ -2431,11 +2457,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Deletes a security group mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// DeleteSecurityGroupMappingRequest
         /// </param>
@@ -2453,11 +2474,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Deletes a security group mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DeleteSecurityGroupMappingRequest
@@ -2946,13 +2962,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the disaster recovery site pairs.</para>
+        /// <para>Queries the list of disaster recovery site pairs.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDrSitePairsRequest
@@ -3009,13 +3020,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the disaster recovery site pairs.</para>
+        /// <para>Queries the list of disaster recovery site pairs.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDrSitePairsRequest
@@ -3072,13 +3078,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the disaster recovery site pairs.</para>
+        /// <para>Queries the list of disaster recovery site pairs.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDrSitePairsRequest
@@ -3095,13 +3096,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the disaster recovery site pairs.</para>
+        /// <para>Queries the list of disaster recovery site pairs.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDrSitePairsRequest
@@ -3265,11 +3261,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Queries network mappings.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// DescribeNetworkMappingsRequest
         /// </param>
@@ -3319,11 +3310,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Queries network mappings.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DescribeNetworkMappingsRequest
@@ -3375,11 +3361,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Queries network mappings.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// DescribeNetworkMappingsRequest
         /// </param>
@@ -3398,11 +3379,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Queries network mappings.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// DescribeNetworkMappingsRequest
         /// </param>
@@ -3416,15 +3392,202 @@ namespace AlibabaCloud.SDK.Hdr20170925
             return await DescribeNetworkMappingsWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.
+        /// 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a list of protected instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeProtectionEntitiesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeProtectionEntitiesResponse
+        /// </returns>
+        [Obsolete("OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.")]
+        // Deprecated
+        public DescribeProtectionEntitiesResponse DescribeProtectionEntitiesWithOptions(DescribeProtectionEntitiesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                body["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceName))
+            {
+                body["InstanceName"] = request.InstanceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtectionInstanceId))
+            {
+                body["ProtectionInstanceId"] = request.ProtectionInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Statuses))
+            {
+                body["Statuses"] = request.Statuses;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeProtectionEntities",
+                Version = "2017-09-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeProtectionEntitiesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.
+        /// 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a list of protected instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeProtectionEntitiesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeProtectionEntitiesResponse
+        /// </returns>
+        [Obsolete("OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.")]
+        // Deprecated
+        public async Task<DescribeProtectionEntitiesResponse> DescribeProtectionEntitiesWithOptionsAsync(DescribeProtectionEntitiesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                body["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceName))
+            {
+                body["InstanceName"] = request.InstanceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtectionInstanceId))
+            {
+                body["ProtectionInstanceId"] = request.ProtectionInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Statuses))
+            {
+                body["Statuses"] = request.Statuses;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeProtectionEntities",
+                Version = "2017-09-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeProtectionEntitiesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.
+        /// 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a list of protected instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeProtectionEntitiesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeProtectionEntitiesResponse
+        /// </returns>
+        [Obsolete("OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.")]
+        // Deprecated
+        public DescribeProtectionEntitiesResponse DescribeProtectionEntities(DescribeProtectionEntitiesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeProtectionEntitiesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.
+        /// 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a list of protected instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeProtectionEntitiesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeProtectionEntitiesResponse
+        /// </returns>
+        [Obsolete("OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.")]
+        // Deprecated
+        public async Task<DescribeProtectionEntitiesResponse> DescribeProtectionEntitiesAsync(DescribeProtectionEntitiesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeProtectionEntitiesWithOptionsAsync(request, runtime);
+        }
+
         /// <term><b>Summary:</b></term>
         /// <summary>
         /// <para>Queries protection groups.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DescribeProtectionGroupsRequest
@@ -3504,11 +3667,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Queries protection groups.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// DescribeProtectionGroupsRequest
         /// </param>
@@ -3587,11 +3745,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Queries protection groups.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// DescribeProtectionGroupsRequest
         /// </param>
@@ -3609,11 +3762,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Queries protection groups.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DescribeProtectionGroupsRequest
@@ -4542,19 +4690,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the security group mappings of a site pair.</para>
+        /// <para>Queries the list of security group mappings for a site pair.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: Production to disaster recovery.</description></item>
-        /// <item><description>DRILL: Production to drill.</description></item>
-        /// <item><description>PRODUCT: Non-cloud to Alibaba Cloud.
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSitePairSecurityGroupMappingsRequest
@@ -4599,19 +4736,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the security group mappings of a site pair.</para>
+        /// <para>Queries the list of security group mappings for a site pair.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: Production to disaster recovery.</description></item>
-        /// <item><description>DRILL: Production to drill.</description></item>
-        /// <item><description>PRODUCT: Non-cloud to Alibaba Cloud.
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSitePairSecurityGroupMappingsRequest
@@ -4656,19 +4782,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the security group mappings of a site pair.</para>
+        /// <para>Queries the list of security group mappings for a site pair.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: Production to disaster recovery.</description></item>
-        /// <item><description>DRILL: Production to drill.</description></item>
-        /// <item><description>PRODUCT: Non-cloud to Alibaba Cloud.
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSitePairSecurityGroupMappingsRequest
@@ -4685,19 +4800,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the security group mappings of a site pair.</para>
+        /// <para>Queries the list of security group mappings for a site pair.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: Production to disaster recovery.</description></item>
-        /// <item><description>DRILL: Production to drill.</description></item>
-        /// <item><description>PRODUCT: Non-cloud to Alibaba Cloud.
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSitePairSecurityGroupMappingsRequest
@@ -5370,7 +5474,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of zone mappings.</para>
+        /// <para>Queries the zone mapping list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5412,7 +5516,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of zone mappings.</para>
+        /// <para>Queries the zone mapping list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5454,7 +5558,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of zone mappings.</para>
+        /// <para>Queries the zone mapping list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5472,7 +5576,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of zone mappings.</para>
+        /// <para>Queries the zone mapping list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6386,6 +6490,142 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Removes protected instances from a protection group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveProtectionEntitiesFromGroupRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveProtectionEntitiesFromGroupResponse
+        /// </returns>
+        public RemoveProtectionEntitiesFromGroupResponse RemoveProtectionEntitiesFromGroupWithOptions(RemoveProtectionEntitiesFromGroupRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeletionProtection))
+            {
+                body["DeletionProtection"] = request.DeletionProtection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EntityIds))
+            {
+                body["EntityIds"] = request.EntityIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveProtectionEntitiesFromGroup",
+                Version = "2017-09-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveProtectionEntitiesFromGroupResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes protected instances from a protection group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveProtectionEntitiesFromGroupRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveProtectionEntitiesFromGroupResponse
+        /// </returns>
+        public async Task<RemoveProtectionEntitiesFromGroupResponse> RemoveProtectionEntitiesFromGroupWithOptionsAsync(RemoveProtectionEntitiesFromGroupRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeletionProtection))
+            {
+                body["DeletionProtection"] = request.DeletionProtection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EntityIds))
+            {
+                body["EntityIds"] = request.EntityIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveProtectionEntitiesFromGroup",
+                Version = "2017-09-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveProtectionEntitiesFromGroupResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes protected instances from a protection group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveProtectionEntitiesFromGroupRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveProtectionEntitiesFromGroupResponse
+        /// </returns>
+        public RemoveProtectionEntitiesFromGroupResponse RemoveProtectionEntitiesFromGroup(RemoveProtectionEntitiesFromGroupRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return RemoveProtectionEntitiesFromGroupWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes protected instances from a protection group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveProtectionEntitiesFromGroupRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveProtectionEntitiesFromGroupResponse
+        /// </returns>
+        public async Task<RemoveProtectionEntitiesFromGroupResponse> RemoveProtectionEntitiesFromGroupAsync(RemoveProtectionEntitiesFromGroupRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await RemoveProtectionEntitiesFromGroupWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Stops reverse replication.</para>
         /// </summary>
         /// 
@@ -6762,7 +7002,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reverse-registers a protected instance.</para>
+        /// <para>Reverses the registration of a protected instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6856,7 +7096,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reverse-registers a protected instance.</para>
+        /// <para>Reverses the registration of a protected instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6950,7 +7190,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reverse-registers a protected instance.</para>
+        /// <para>Reverses the registration of a protected instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6968,7 +7208,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reverse-registers a protected instance.</para>
+        /// <para>Reverses the registration of a protected instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7618,7 +7858,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates site pair information.</para>
+        /// <para>Updates the site pair information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7668,7 +7908,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates site pair information.</para>
+        /// <para>Updates the site pair information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7718,7 +7958,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates site pair information.</para>
+        /// <para>Updates the site pair information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7736,7 +7976,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates site pair information.</para>
+        /// <para>Updates the site pair information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7756,17 +7996,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Updates a network mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: production to disaster recovery</description></item>
-        /// <item><description>DRILL: production to drill</description></item>
-        /// <item><description>PRODUCT: non-cloud to Alibaba Cloud
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// UpdateNetworkMappingRequest
@@ -7834,17 +8063,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Updates a network mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: production to disaster recovery</description></item>
-        /// <item><description>DRILL: production to drill</description></item>
-        /// <item><description>PRODUCT: non-cloud to Alibaba Cloud
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
-        /// 
         /// <param name="request">
         /// UpdateNetworkMappingRequest
         /// </param>
@@ -7911,17 +8129,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <para>Updates a network mapping.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: production to disaster recovery</description></item>
-        /// <item><description>DRILL: production to drill</description></item>
-        /// <item><description>PRODUCT: non-cloud to Alibaba Cloud
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
-        /// 
         /// <param name="request">
         /// UpdateNetworkMappingRequest
         /// </param>
@@ -7939,17 +8146,6 @@ namespace AlibabaCloud.SDK.Hdr20170925
         /// <summary>
         /// <para>Updates a network mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: production to disaster recovery</description></item>
-        /// <item><description>DRILL: production to drill</description></item>
-        /// <item><description>PRODUCT: non-cloud to Alibaba Cloud
-        /// Default value: DR.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// UpdateNetworkMappingRequest
@@ -8262,13 +8458,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a security group mapping.</para>
+        /// <para>Updates the security group mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSecurityGroupMappingRequest
@@ -8345,13 +8536,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a security group mapping.</para>
+        /// <para>Updates the security group mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSecurityGroupMappingRequest
@@ -8428,13 +8614,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a security group mapping.</para>
+        /// <para>Updates the security group mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSecurityGroupMappingRequest
@@ -8451,13 +8632,8 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a security group mapping.</para>
+        /// <para>Updates the security group mapping.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSecurityGroupMappingRequest

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DeleteDrSitePairResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</para>
+        /// <para>The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message. The value is successful for a successful call, or the error description for a failed call.</para>
+        /// <para>The return message. The value is successful if the call is successful, or the error description if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</para>
+        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

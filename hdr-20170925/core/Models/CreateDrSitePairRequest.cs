@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public bool? AutoCreateDrVpc { get; set; }
 
         /// <summary>
-        /// <para>The ID of the production cloud.</para>
+        /// <para>The ID of the primary cloud.</para>
         /// 
         /// <b>Example:</b>
         /// <para>uniq</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string PrimarySiteCloudId { get; set; }
 
         /// <summary>
-        /// <para>The name of the production site.</para>
+        /// <para>The name of the primary site.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string PrimarySiteName { get; set; }
 
         /// <summary>
-        /// <para>The region of the production site.</para>
+        /// <para>The region of the primary site.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -48,7 +48,11 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string PrimarySiteRegionId { get; set; }
 
         /// <summary>
-        /// <para>on_premise, cloud</para>
+        /// <para>The type of the primary site. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>cloud: Cloud.</description></item>
+        /// <item><description>on_premise: On-premises data center.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -59,7 +63,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string PrimarySiteType { get; set; }
 
         /// <summary>
-        /// <para>The VPC ID of the production site.</para>
+        /// <para>The VPC ID of the primary site.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-bp1yi846esc2y08m6ws</para>
@@ -69,7 +73,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string PrimarySiteVpcId { get; set; }
 
         /// <summary>
-        /// <para>The zone ID of the production site.</para>
+        /// <para>The zone ID of the primary site.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-h</para>
@@ -79,7 +83,11 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string PrimarySiteZoneId { get; set; }
 
         /// <summary>
-        /// <para>hdr_cdp: CDP with agent, hdr_ebs: base on ebs block replication</para>
+        /// <para>The replication technology type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>hdr_ebs: Cloud disk asynchronous replication disaster recovery.</description></item>
+        /// <item><description>hdr_cdp: Continuous replication disaster recovery.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -90,7 +98,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string ReplicationType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the disaster recovery cloud.</para>
+        /// <para>The ID of the secondary cloud.</para>
         /// 
         /// <b>Example:</b>
         /// <para>uniq</para>
@@ -100,7 +108,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SecondarySiteCloudId { get; set; }
 
         /// <summary>
-        /// <para>The name of the disaster recovery site.</para>
+        /// <para>The name of the secondary site.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -111,7 +119,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SecondarySiteName { get; set; }
 
         /// <summary>
-        /// <para>The region of the disaster recovery site.</para>
+        /// <para>The region of the secondary site.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -122,7 +130,11 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SecondarySiteRegionId { get; set; }
 
         /// <summary>
-        /// <para>on_premise, cloud</para>
+        /// <para>The type of the secondary site. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>cloud: Cloud.</description></item>
+        /// <item><description>on_premise: On-premises data center.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>cloud</para>
@@ -132,7 +144,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SecondarySiteType { get; set; }
 
         /// <summary>
-        /// <para>The VPC ID of the disaster recovery site.</para>
+        /// <para>The VPC ID of the secondary site.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-j6c9tjfhp3nd9bjxh73</para>
@@ -142,7 +154,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SecondarySiteVpcId { get; set; }
 
         /// <summary>
-        /// <para>The zone ID of the disaster recovery site.</para>
+        /// <para>The zone ID of the secondary site.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai-b</para>
@@ -152,7 +164,13 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SecondarySiteZoneId { get; set; }
 
         /// <summary>
-        /// <para>onpremise2cloud: non-cloud to aliyun, cloud2cloud: means region2region actually, but i18n key is already released, just follow., cross2cloud, zone2zone</para>
+        /// <para>The disaster recovery type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>zone2zone: Cross-zone disaster recovery.</description></item>
+        /// <item><description>cloud2cloud: Cross-region disaster recovery.</description></item>
+        /// <item><description>cross2cloud: Cross-cloud disaster recovery.</description></item>
+        /// <item><description>onpremise2cloud: On-premises to Alibaba Cloud disaster recovery.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

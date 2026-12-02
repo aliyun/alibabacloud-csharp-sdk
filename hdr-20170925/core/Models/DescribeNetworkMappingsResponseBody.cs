@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
             public List<DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping> NetworkMapping { get; set; }
             public class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping : TeaModel {
                 /// <summary>
-                /// <para>The error code returned when the mapping is inconsistent. The value is an i18n error code key. This field is not returned by the current query operation.</para>
+                /// <para>The error code for inconsistent mappings, in the form of an i18n error code key. This field is not returned by the current query operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hdr.networkMapping.primaryNetworkNotExist</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The parameters attached to the error code in JSON string format, which are used to fill placeholders in the error message. This field is not returned by the current query operation.</para>
+                /// <para>The parameters associated with the error code, in JSON string format, used to populate placeholders in the error message. This field is not returned by the current query operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;primaryNetworkName&quot;:&quot;vsw-A&quot;}</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string NetworkMappingId { get; set; }
 
                 /// <summary>
-                /// <para>The infrastructure ID of the production site. Used for non-cloud disaster recovery.</para>
+                /// <para>The infrastructure ID of the primary site. Used for non-cloud disaster recovery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>is-000ycsaug4umgcaacgmu</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string PrimaryInfrastructureId { get; set; }
 
                 /// <summary>
-                /// <para>The vSwitch details of the production site.</para>
+                /// <para>The vSwitch details of the primary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;name&quot;:&quot;abc&quot;}</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string PrimaryNetworkDetail { get; set; }
 
                 /// <summary>
-                /// <para>The vSwitch ID of the production site.</para>
+                /// <para>The vSwitch ID of the primary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-bp1fzplnv9tjfhp3nd9</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string PrimaryNetworkId { get; set; }
 
                 /// <summary>
-                /// <para>The vSwitch name of the production site.</para>
+                /// <para>The vSwitch name of the primary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-A</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string PrimaryNetworkName { get; set; }
 
                 /// <summary>
-                /// <para>The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.</para>
+                /// <para>The infrastructure ID of the secondary site. Used for non-cloud disaster recovery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>is-0005jzh1nb1tnjhhjnt1</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecondaryInfrastructureId { get; set; }
 
                 /// <summary>
-                /// <para>The vSwitch details of the disaster recovery site.</para>
+                /// <para>The vSwitch details of the secondary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;name&quot;:&quot;abc&quot;}</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecondaryNetworkDetail { get; set; }
 
                 /// <summary>
-                /// <para>The vSwitch ID of the disaster recovery site.</para>
+                /// <para>The vSwitch ID of the secondary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-j6cqa0wy6k4uqs0eyok</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecondaryNetworkId { get; set; }
 
                 /// <summary>
-                /// <para>The vSwitch name of the disaster recovery site.</para>
+                /// <para>The vSwitch name of the secondary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-B</para>
@@ -164,7 +164,12 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SitePairId { get; set; }
 
                 /// <summary>
-                /// <para>compliant, notcompliant, creating</para>
+                /// <para>The mapping consistency status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>compliant: Consistent.</description></item>
+                /// <item><description>notcompliant: Inconsistent.</description></item>
+                /// <item><description>creating: Creating.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>compliant</para>
@@ -188,7 +193,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message.</para>
+        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

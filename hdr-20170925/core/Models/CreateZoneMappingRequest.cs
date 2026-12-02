@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class CreateZoneMappingRequest : TeaModel {
         /// <summary>
-        /// <para>idc_2_cloud may not have id yet.</para>
+        /// <para>The zone ID of the production site. In non-cloud-to-Alibaba Cloud (onpremise2cloud) scenarios, the production site may not have a zone ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hongkong-d</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SecondaryZoneId { get; set; }
 
         /// <summary>
-        /// <para>The site pair ID.</para>
+        /// <para>The ID of the site pair.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

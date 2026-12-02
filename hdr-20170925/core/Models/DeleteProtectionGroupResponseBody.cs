@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.</para>
+        /// <para>The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A20C92-85F8-8883-9741-74FFCEA51C9B</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</para>
+        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

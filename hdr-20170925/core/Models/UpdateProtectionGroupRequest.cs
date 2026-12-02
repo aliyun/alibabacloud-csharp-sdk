@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class UpdateProtectionGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the production site storage set.</para>
+        /// <para>The ID of the storage set at the production site.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ss-000000000002</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The ID of the production site storage set.</para>
+        /// <para>The ID of the storage set at the production site.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ss-000000000001</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public long? ReplicaBandwidth { get; set; }
 
         /// <summary>
-        /// <para>The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900 for production.</para>
+        /// <para>The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900 for the production site.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

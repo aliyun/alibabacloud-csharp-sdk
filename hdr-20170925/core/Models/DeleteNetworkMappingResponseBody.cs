@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on Code and Message.</para>
+        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

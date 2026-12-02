@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class ReversedRegisterServerRequest : TeaModel {
         /// <summary>
-        /// <para>The client version.</para>
+        /// <para>The agent version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3.7.3</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class CreateSecurityGroupMappingResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. The value is 200 for a successful call, or a numeric string representing the error code for a failed call.</para>
+        /// <para>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message. The value is successful for a successful call, or an error description for a failed call.</para>
+        /// <para>The return message. The value is successful for a successful call, or the error description for a failed call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SecurityGroupMappingId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on Code and Message.</para>
+        /// <para>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

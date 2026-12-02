@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeProtectionGroupsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters by the replication direction of the protection group. Separate multiple values with commas. A JSON array string is also supported. Valid values: FORWARD: forward replication (from production to disaster recovery); REVERSED: reverse replication (from disaster recovery to production).</para>
+        /// <para>Filters by the replication direction of the protection group. Separate multiple values with commas. A JSON array string is also supported. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>FORWARD: forward replication (from production to disaster recovery)</description></item>
+        /// <item><description>REVERSED: reverse replication (from disaster recovery to production)</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>FORWARD,REVERSED</para>
@@ -40,7 +44,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The current page number for paging query. Default value: 1.</para>
+        /// <para>The page number of the current page in a paged query. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,7 +54,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for paging query. Default value: 10.</para>
+        /// <para>The number of entries to return on each page in a paged query. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -70,7 +74,11 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string RemoteCloudId { get; set; }
 
         /// <summary>
-        /// <para>Filters by replication technology type. Separate multiple values with commas. A JSON array string is also supported. Valid values: hdr_ebs: cloud disk asynchronous replication disaster recovery; hdr_cdp: continuous replication disaster recovery.</para>
+        /// <para>Filters by replication technology type. Separate multiple values with commas. A JSON array string is also supported. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>hdr_ebs: cloud disk asynchronous replication disaster recovery</description></item>
+        /// <item><description>hdr_cdp: continuous replication disaster recovery</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>hdr_ebs,hdr_cdp</para>
@@ -90,7 +98,13 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SitePairId { get; set; }
 
         /// <summary>
-        /// <para>Filters by disaster recovery type. Separate multiple values with commas. A JSON array string is also supported. Valid values: zone2zone: cross-zone disaster recovery; cloud2cloud: cross-region disaster recovery; cross2cloud: cross-cloud disaster recovery; onpremise2cloud: on-premises to Alibaba Cloud.</para>
+        /// <para>Filters by disaster recovery type. Separate multiple values with commas. A JSON array string is also supported. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>zone2zone: cross-zone disaster recovery</description></item>
+        /// <item><description>cloud2cloud: cross-region disaster recovery</description></item>
+        /// <item><description>cross2cloud: cross-cloud disaster recovery</description></item>
+        /// <item><description>onpremise2cloud: on-premises to Alibaba Cloud</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>zone2zone,cloud2cloud</para>

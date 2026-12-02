@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class CreateNetworkMappingRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the primary site infrastructure. Used for non-cloud disaster recovery.</para>
+        /// <para>The ID of the production site infrastructure. Used for non-cloud disaster recovery.</para>
         /// 
         /// <b>Example:</b>
         /// <para>is-000ycsaug4umgcaacgmu</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string PrimaryInfrastructureId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the vSwitch at the primary site.</para>
+        /// <para>The ID of the production site vSwitch.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsw-bp1fzplnv9tjfhp3nd9</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string PrimaryNetworkId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the secondary site infrastructure. Used for non-cloud disaster recovery.</para>
+        /// <para>The ID of the disaster recovery site infrastructure. Used for non-cloud disaster recovery.</para>
         /// 
         /// <b>Example:</b>
         /// <para>is-0005jzh1nb1tnjhhjnt1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SecondaryInfrastructureId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the vSwitch at the secondary site.</para>
+        /// <para>The ID of the disaster recovery site vSwitch.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsw-j6cqa0wy6k4uqs0eyok</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SitePairId { get; set; }
 
         /// <summary>
-        /// <para>PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL</para>
+        /// <para>The resource mapping type. Valid values: DR: from production to disaster recovery; DRILL: from production to drill; PRODUCT: from non-cloud to Alibaba Cloud. Default value: DR.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DR</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SiteScopeType { get; set; }
 
         /// <summary>
-        /// <para>VSWITCH and SECURITY_GROUP</para>
+        /// <para>The ID of the zone mapping to which the network mapping belongs. A vSwitch mapping must belong to an existing zone mapping.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zm-000zdtbvh5vnhdbbdhnv</para>

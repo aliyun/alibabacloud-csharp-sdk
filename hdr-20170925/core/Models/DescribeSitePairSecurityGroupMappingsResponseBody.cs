@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeSitePairSecurityGroupMappingsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</para>
+        /// <para>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message. The value is successful for a successful call, or the error description for a failed call.</para>
+        /// <para>The return message. The value is successful if the call is successful, or the error description if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -54,14 +54,14 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
             public List<DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping> SecurityGroupMapping { get; set; }
             public class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to automatically synchronize security group rules. If set to true, changes to rules at the primary site trigger automatic synchronization to the secondary site. Only synchronization from the primary site to the secondary site is supported.</para>
+                /// <para>Specifies whether to automatically synchronize security group rules. If the value is true, changes to the rules at the primary site are automatically synchronized to the secondary site. Only the direction from the primary site to the secondary site is supported.</para>
                 /// </summary>
                 [NameInMap("AutoSyncRule")]
                 [Validation(Required=false)]
                 public bool? AutoSyncRule { get; set; }
 
                 /// <summary>
-                /// <para>The error code returned when the mapping is inconsistent. The value is an i18n error code key. This query operation does not return this field.</para>
+                /// <para>The error code returned when the mapping is inconsistent. The value is an i18n error code key. This field is not returned by the current query operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hdr.securityGroupMapping.primarySecurityGroupNotExist</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This query operation does not return this field.</para>
+                /// <para>The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This field is not returned by the current query operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;primarySecurityGroupName&quot;:&quot;sg-A&quot;}</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string ErrorParams { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the primary site infrastructure. Used for non-cloud disaster recovery.</para>
+                /// <para>The infrastructure ID of the primary site. Used for non-cloud disaster recovery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>is-000ycsaug4umgcaacgmu</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string PrimaryInfrastructureId { get; set; }
 
                 /// <summary>
-                /// <para>The details of the primary site security group.</para>
+                /// <para>The security group details of the primary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;name&quot;:&quot;abc&quot;}</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string PrimarySecurityGroupDetail { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the primary site security group.</para>
+                /// <para>The security group ID of the primary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sg-bp11lb79hvf513bp9z</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string PrimarySecurityGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the primary site security group.</para>
+                /// <para>The security group name of the primary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sg-A</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string PrimarySecurityGroupName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the secondary site infrastructure. Used for non-cloud disaster recovery.</para>
+                /// <para>The infrastructure ID of the secondary site. Used for non-cloud disaster recovery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>is-0005jzh1nb1tnjhhjnt1</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecondaryInfrastructureId { get; set; }
 
                 /// <summary>
-                /// <para>The details of the secondary site security group.</para>
+                /// <para>The security group details of the secondary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;name&quot;:&quot;abc&quot;}</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecondarySecurityGroupDetail { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the secondary site security group.</para>
+                /// <para>The security group ID of the secondary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sg-j6ccwmiks6qgcem0ka</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecondarySecurityGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the secondary site security group.</para>
+                /// <para>The security group name of the secondary site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sg-B</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecondarySecurityGroupName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the security group mapping.</para>
+                /// <para>The security group mapping ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>nm-000s6m4oayoga6446ago</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecurityGroupMappingId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the site pair.</para>
+                /// <para>The site pair ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>s-0007l1j3pd3vpljjlpv3</para>
@@ -181,11 +181,11 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SitePairId { get; set; }
 
                 /// <summary>
-                /// <para>The consistency status of the mapping. Valid values:</para>
+                /// <para>The mapping consistency status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>compliant: Consistent.</description></item>
-                /// <item><description>notcompliant: Inconsistent.</description></item>
-                /// <item><description>creating: Creating.</description></item>
+                /// <item><description>compliant: consistent</description></item>
+                /// <item><description>notcompliant: inconsistent</description></item>
+                /// <item><description>creating: creating</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

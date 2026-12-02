@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string DrInfrastructureId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the network mapping.</para>
+        /// <para>The network mapping ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string NetworkMappingId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the production site vSwitch.</para>
+        /// <para>The vSwitch ID of the production site.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string ProductInfrastructureId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the disaster recovery site vSwitch.</para>
+        /// <para>The vSwitch ID of the disaster recovery site.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SecondaryNetworkId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the site pair.</para>
+        /// <para>The site pair ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,7 +74,13 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SitePairId { get; set; }
 
         /// <summary>
-        /// <para>PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL</para>
+        /// <para>The resource mapping type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>DR: production to disaster recovery</description></item>
+        /// <item><description>DRILL: production to drill</description></item>
+        /// <item><description>PRODUCT: non-cloud to Alibaba Cloud
+        /// Default value: DR.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>DR</para>

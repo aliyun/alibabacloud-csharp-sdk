@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class CreateProtectionGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The storage set ID of the production site.</para>
+        /// <para>The storage set ID of the disaster recovery site.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ss-000000000002</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The infrastructure ID of the production site. This parameter is used for non-cloud disaster recovery.</para>
+        /// <para>The infrastructure ID of the production site. Used for non-cloud disaster recovery.</para>
         /// 
         /// <b>Example:</b>
         /// <para>is-000ycsaug4umgcaacgmu</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public long? ReplicaBandwidth { get; set; }
 
         /// <summary>
-        /// <para>The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900.</para>
+        /// <para>The desired Recovery Point Objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900.</para>
         /// 
         /// <b>Example:</b>
         /// <para>900</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public long? Rpo { get; set; }
 
         /// <summary>
-        /// <para>The infrastructure ID of the disaster recovery site. This parameter is used for non-cloud disaster recovery.</para>
+        /// <para>The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.</para>
         /// 
         /// <b>Example:</b>
         /// <para>is-0005jzh1nb1tnjhhjnt1</para>

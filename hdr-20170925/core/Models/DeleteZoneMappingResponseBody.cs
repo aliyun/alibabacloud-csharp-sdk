@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DeleteZoneMappingResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</para>
+        /// <para>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message. The value is successful if the call is successful, or the error description if the call fails.</para>
+        /// <para>The return message. The value is successful for a successful call, or the error description for a failed call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>

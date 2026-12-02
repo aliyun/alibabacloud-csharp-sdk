@@ -21,7 +21,13 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SitePairId { get; set; }
 
         /// <summary>
-        /// <para>PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL</para>
+        /// <para>The resource mapping type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>DR: Production to disaster recovery.</description></item>
+        /// <item><description>DRILL: Production to drill.</description></item>
+        /// <item><description>PRODUCT: Non-cloud to Alibaba Cloud.
+        /// Default value: DR.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>DR</para>

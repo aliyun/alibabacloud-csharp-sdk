@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 /// <para>The zone name of the production site.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>China (Zhangjiakou) Zone A</para>
+                /// <para>China North 3 Zone A</para>
                 /// </summary>
                 [NameInMap("PrimaryZoneName")]
                 [Validation(Required=false)]
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 /// <para>The zone name of the disaster recovery site.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>China (Hong Kong) Zone B</para>
+                /// <para>Hong Kong Zone B</para>
                 /// </summary>
                 [NameInMap("SecondaryZoneName")]
                 [Validation(Required=false)]

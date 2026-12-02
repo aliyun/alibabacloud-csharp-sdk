@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeProtectionGroupsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. A value of a numeric string corresponding to an error code indicates failure.</para>
+        /// <para>The return code. A value of 200 indicates success. A numeric string indicates the corresponding error code upon failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message. A value of successful indicates success. A value of an error description indicates failure.</para>
+        /// <para>The returned message. A value of successful indicates success. An error description indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The current page number for paging query. Default value: 1.</para>
+        /// <para>The page number of the current page in a paged query. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for paging query. Default value: 10.</para>
+        /// <para>The number of entries to return on each page in a paged query. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -64,14 +64,18 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
             public List<DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup> ProtectionGroup { get; set; }
             public class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup : TeaModel {
                 /// <summary>
-                /// <para>The list of operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair has active zone and secondary zone mappings, vSwitch mappings, and security group mappings at the same time. Otherwise, an empty array is returned.</para>
+                /// <para>The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.</para>
                 /// </summary>
                 [NameInMap("AllowActions")]
                 [Validation(Required=false)]
                 public List<string> AllowActions { get; set; }
 
                 /// <summary>
-                /// <para>The current replication direction. Valid values: FORWARD: forward replication; REVERSED: reverse replication.</para>
+                /// <para>The current replication direction. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>FORWARD: forward replication</description></item>
+                /// <item><description>REVERSED: reverse replication</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FORWARD</para>
@@ -111,7 +115,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string DrillGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The error code returned when an exception occurs in the protection group. The error code is in the format of an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.</para>
+                /// <para>The error code returned when the protection group is abnormal. The error code is an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hdr.replicaGroup.ReplicaGroupInInvalidStatus</para>
@@ -121,7 +125,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The parameters attached to the error code. The parameters are in JSON string format and are used to fill placeholders in the error message.</para>
+                /// <para>The parameters attached to the error code in JSON string format. These parameters are used to fill placeholders in the error message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;replicaGroupId&quot;:&quot;pg-0007l1j3pd3vpljjlpv3&quot;,&quot;status&quot;:&quot;invalid&quot;}</para>
@@ -131,14 +135,14 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string ErrorParams { get; set; }
 
                 /// <summary>
-                /// <para>The list of events for the protection group. The events are stored as JSON strings in the database and are deserialized upon output.</para>
+                /// <para>The list of events for the protection group. The events are stored as JSON strings in the database and deserialized upon output.</para>
                 /// </summary>
                 [NameInMap("Events")]
                 [Validation(Required=false)]
                 public List<DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents> Events { get; set; }
                 public class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents : TeaModel {
                     /// <summary>
-                    /// <para>The return code. A value of 200 indicates success. A value of a numeric string corresponding to an error code indicates failure.</para>
+                    /// <para>The return code. A value of 200 indicates success. A numeric string indicates the corresponding error code upon failure.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>200</para>
@@ -148,7 +152,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public string Code { get; set; }
 
                     /// <summary>
-                    /// <para>ALARM, SET_IMAGE_ID, SET_INSTANCE_TYPE, RECEIVE_META_DATA, SET_USER_AKSK</para>
+                    /// <para>The event type. Valid values: ALARM, SET_IMAGE_ID, SET_INSTANCE_TYPE, RECEIVE_META_DATA, and SET_USER_AKSK.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ALARM</para>
@@ -158,7 +162,12 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public string EventType { get; set; }
 
                     /// <summary>
-                    /// <para>CRITICAL, WARNING, INFO</para>
+                    /// <para>The level of the event. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>CRITICAL: critical</description></item>
+                    /// <item><description>WARNING: warning</description></item>
+                    /// <item><description>INFO: info</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>CRITICAL</para>
@@ -168,7 +177,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public string Level { get; set; }
 
                     /// <summary>
-                    /// <para>The event detail parameters. The parameters are in JSON string format.</para>
+                    /// <para>The detailed parameters of the event in JSON string format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{}</para>
@@ -230,7 +239,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string GroupId { get; set; }
 
                 /// <summary>
-                /// <para>The actual recovery time objective (RTO) of the most recent failover or failback, in seconds.</para>
+                /// <para>The actual recovery time objective (RTO) of the last failover or failback, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>180</para>
@@ -300,7 +309,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string ProductStorageSetName { get; set; }
 
                 /// <summary>
-                /// <para>The actual current RPO of the protection group, in seconds. The minimum value is 5.</para>
+                /// <para>The actual RPO of the protection group, in seconds. The minimum value is 5.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>300</para>
@@ -350,7 +359,40 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SitePairId { get; set; }
 
                 /// <summary>
-                /// <para>The status of the protection group. Valid values: initial: initializing; addingEntities: adding instances; addingEntitiesError: failed to add instances; removingEntities: removing instances; removingEntitiesError: failed to remove instances; enableReplicating: starting replication; enableReplicatingError: failed to start replication; disableReplicating: stopping replication; disableReplicatingError: failed to stop replication; fullReplicating: performing full replication; replicating: performing incremental replication; replicatingError: replication error; failovering: performing failover; failoverError: failover error; failovered: failover completed; committing: confirming failover; commitError: failover confirmation error; committed: failover confirmation completed; reversedRegistering: performing reverse registration (continuous replication only); reversedRegistered: reverse registration completed (continuous replication only); reversedRegisterError: reverse registration error (continuous replication only); reversedFullReplicating: performing reverse full replication; reversedReplicatingError: reverse replication error; reversedReplicating: performing reverse incremental replication; reversedEnableReplicating: starting reverse replication; reversedEnableReplicatingError: failed to start reverse replication; reversedDisableReplicating: stopping reverse replication; reversedDisableReplicatingError: failed to stop reverse replication; failbacking: performing failback; failbacked: failback completed; failbackError: failback failed.</para>
+                /// <para>The status of the protection group. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>initial: initializing</description></item>
+                /// <item><description>addingEntities: adding instances</description></item>
+                /// <item><description>addingEntitiesError: failed to add instances</description></item>
+                /// <item><description>removingEntities: removing instances</description></item>
+                /// <item><description>removingEntitiesError: failed to remove instances</description></item>
+                /// <item><description>enableReplicating: enabling replication</description></item>
+                /// <item><description>enableReplicatingError: failed to enable replication</description></item>
+                /// <item><description>disableReplicating: disabling replication</description></item>
+                /// <item><description>disableReplicatingError: failed to disable replication</description></item>
+                /// <item><description>fullReplicating: performing full replication</description></item>
+                /// <item><description>replicating: performing incremental replication</description></item>
+                /// <item><description>replicatingError: replication error</description></item>
+                /// <item><description>failovering: performing failover</description></item>
+                /// <item><description>failoverError: failover error</description></item>
+                /// <item><description>failovered: failover completed</description></item>
+                /// <item><description>committing: committing failover</description></item>
+                /// <item><description>commitError: failover commit error</description></item>
+                /// <item><description>committed: failover committed</description></item>
+                /// <item><description>reversedRegistering: performing reverse registration (continuous replication only)</description></item>
+                /// <item><description>reversedRegistered: reverse registration completed (continuous replication only)</description></item>
+                /// <item><description>reversedRegisterError: reverse registration error (continuous replication only)</description></item>
+                /// <item><description>reversedFullReplicating: performing reverse full replication</description></item>
+                /// <item><description>reversedReplicatingError: reverse replication error</description></item>
+                /// <item><description>reversedReplicating: performing reverse incremental replication</description></item>
+                /// <item><description>reversedEnableReplicating: enabling reverse replication</description></item>
+                /// <item><description>reversedEnableReplicatingError: failed to enable reverse replication</description></item>
+                /// <item><description>reversedDisableReplicating: disabling reverse replication</description></item>
+                /// <item><description>reversedDisableReplicatingError: failed to disable reverse replication</description></item>
+                /// <item><description>failbacking: performing failback</description></item>
+                /// <item><description>failbacked: failback completed</description></item>
+                /// <item><description>failbackError: failback failed</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>initial</para>
@@ -384,7 +426,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The request ID is generated and passed through by the POP gateway for troubleshooting.</para>
+        /// <para>The ID of the request. The ID is generated and passed through by the POP gateway for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A20C92-85F8-8883-9741-74FFCEA51C9B</para>
@@ -394,14 +436,14 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.</para>
+        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records that meet the query conditions.</para>
+        /// <para>The total number of entries that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21</para>
