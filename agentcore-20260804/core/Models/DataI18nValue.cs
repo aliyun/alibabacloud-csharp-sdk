@@ -23,17 +23,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         /// <para>The name of the MCP marketplace template in the language.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Knowledge base</para>
+        /// <para>Knowledge Base</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The instructions for the MCP marketplace template in the language.</para>
+        /// <para>The usage instructions for the MCP marketplace template in the language.</para>
         /// 
         /// <b>Example:</b>
-        /// <h1>Knowledge base\nKnowledge base query service</h1>
+        /// <h1>Knowledge Base\nKnowledge base query service</h1>
         /// </summary>
         [NameInMap("readme")]
         [Validation(Required=false)]

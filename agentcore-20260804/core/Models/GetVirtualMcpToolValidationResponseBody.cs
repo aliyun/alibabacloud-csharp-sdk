@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FailureCode { get; set; }
 
             /// <summary>
-            /// <para>The security reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When you query a failed task, the API operation itself still succeeds. You need to read data.status and this field.</para>
+            /// <para>The secure reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When querying a failed task, the API operation itself still succeeds. You need to read data.status and this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Failed to validate virtual MCP tools.</para>
@@ -67,14 +67,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FinishedAt { get; set; }
 
             /// <summary>
-            /// <para>The itemized validation report. It does not modify tool selection.</para>
+            /// <para>The itemized validation report. Tool selection is not modified.</para>
             /// </summary>
             [NameInMap("items")]
             [Validation(Required=false)]
             public List<GetVirtualMcpToolValidationResponseBodyDataItems> Items { get; set; }
             public class GetVirtualMcpToolValidationResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The revision number of this check.</para>
+                /// <para>The revision number for this check.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public List<GetVirtualMcpToolValidationResponseBodyDataItemsSourcesTools> Tools { get; set; }
                     public class GetVirtualMcpToolValidationResponseBodyDataItemsSourcesTools : TeaModel {
                         /// <summary>
-                        /// <para>The current definition. This field is not returned if the read operation fails or the tool does not exist.</para>
+                        /// <para>The current definition. This field is not returned if the read fails or the tool does not exist.</para>
                         /// </summary>
                         [NameInMap("currentDefinition")]
                         [Validation(Required=false)]

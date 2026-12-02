@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The management attributes, chunking configuration snapshot, and processing status. Metadata is returned based on the effective view. Patches that affect retrieval return the previous effective values until asynchronous publishing is complete. Acceptance of the request does not indicate that the new result is published. Poll the status by using GetAsset until the status is COMPLETED or FAILED. For the cause of a failure, see lastError.</para>
+        /// <para>Returns the management attributes, chunking configuration snapshot, and processing status. The metadata reflects the effective view, and patches that affect retrieval return the previous effective values until asynchronous publication is complete. Acceptance does not indicate that the new result is published. Poll the status in GetAsset until it reaches COMPLETED or FAILED. For the cause of a failure, see lastError.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public UpdateAssetResponseBodyData Data { get; set; }
         public class UpdateAssetResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The stable ID of the asset. You can specify this ID when you create an asset. If assetId is not specified but clientToken is provided, the platform stably derives the ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. If overwrite=true, a new upload session can be registered for the same asset, and the previously published version continues to be used until the new result is published.</para>
+            /// <para>The stable ID of the asset. You can specify this ID when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives the ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. Setting overwrite=true registers a new upload session for the same asset, and the previously published version continues to be used until the new result is published.</para>
             /// 
             /// <b>Example:</b>
             /// <para>asset-001</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AssetId { get; set; }
 
             /// <summary>
-            /// <para>The effective chunking configuration used for the current asset processing. Explicitly uploaded configurations take precedence over the default values of the knowledge base. Subsequent modifications to the knowledge base configuration do not change this snapshot.</para>
+            /// <para>The effective chunking configuration used for the current asset processing. Explicitly uploaded configurations take precedence over the default knowledge base values. Subsequent modifications to the knowledge base configuration do not change this snapshot.</para>
             /// </summary>
             [NameInMap("chunkConfiguration")]
             [Validation(Required=false)]
             public UpdateAssetResponseBodyDataChunkConfiguration ChunkConfiguration { get; set; }
             public class UpdateAssetResponseBodyDataChunkConfiguration : TeaModel {
                 /// <summary>
-                /// <para>Required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraph or sentence chunking, and documents without headings fall back to intelligent chunking. It is ignored for other strategies and validated by the backend according to the strategy.</para>
+                /// <para>Required for BY_HEADING and ranges from 1 to 6. Headings at or below this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraphs or sentences. Documents without headings degrade to intelligent chunking. Ignored for other strategies and validated by the backend according to the strategy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? HeadingLevel { get; set; }
 
                 /// <summary>
-                /// <para>Ranges from 1 to 6,000 characters. It uses the character length metric of EB and is not the number of tokens. If omitted, the server default value is used.</para>
+                /// <para>Ranges from 1 to 6,000 characters. It follows the character length metric of EB and is not the number of tokens. If omitted, the server default value is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>512</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? MaxChunkSize { get; set; }
 
                 /// <summary>
-                /// <para>Takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize, and the length after overlapping must not exceed the maximum chunk size. It is ignored for other strategies and validated by the backend according to the strategy.</para>
+                /// <para>Takes effect only for BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk size. Ignored for other strategies and validated by the backend according to the strategy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>40</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? OverlapSize { get; set; }
 
                 /// <summary>
-                /// <para>The text preprocessing rules applied before chunking.</para>
+                /// <para>The text preprocessing rules before chunking.</para>
                 /// </summary>
                 [NameInMap("preprocessRules")]
                 [Validation(Required=false)]
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. It is ignored for other strategies.</para>
+                /// <para>Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. Ignored for other strategies.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>\n\n</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Separator { get; set; }
 
                 /// <summary>
-                /// <para>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration in Phase 1, only AUTO and BY_SEPARATOR are accepted.</para>
+                /// <para>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates delimiter-based chunking. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating configurations in the first phase, only AUTO and BY_SEPARATOR are accepted.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The total number of chunks in the currently published result. This value is 0 before the first publishing. During re-chunking or editing, the published result is still counted.</para>
+            /// <para>The total number of chunks in the currently published result. This value is 0 before the first publication. During re-chunking or editing, the count still reflects the published result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the asset is enabled. If the asset is disabled, it is excluded from regular viewing, retrieval, and downloading. Management APIs remain subject to management permissions.</para>
+            /// <para>Indicates whether the asset is enabled. If disabled, the asset is excluded from regular viewing, retrieval, and downloading. Management APIs remain subject to management permissions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches that involve retrieval projection do not overwrite the previous effective values until the new result is published.</para>
+            /// <para>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches that involve retrieval projections do not overwrite the previous effective values until the new result is published.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;key&quot;:&quot;department&quot;,&quot;value&quot;:&quot;engineering&quot;}]</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<UpdateAssetResponseBodyDataMetadata> Metadata { get; set; }
             public class UpdateAssetResponseBodyDataMetadata : TeaModel {
                 /// <summary>
-                /// <para>The name of the field declared in the metadataSchema. It must be unique within the same request. Fixed-value and system variable fields are generated by the server and cannot be overwritten by users.</para>
+                /// <para>The name of the field declared in metadataSchema. It must not be duplicated in the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The string parsed according to the schema type. Omitting the value or providing an empty value during upload indicates that no value is assigned, and the value is populated by the schema. In UpdateAsset, omitting the value, setting it to null, or setting it to an empty string indicates that the key is deleted, and unsubmitted keys remain unchanged. For DATETIME, ISO 8601 format with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.</para>
+                /// <para>The string parsed according to the schema type. If omitted or empty during upload, it indicates no value is assigned and is populated by the schema. In UpdateAsset, if omitted, null, or an empty string, the key is deleted, and unsubmitted keys remain unchanged. DATETIME accepts ISO 8601 with a time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>engineering</para>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The display name of the asset. By default, the uploaded file name is used. You can modify the display name by using UpdateAsset.</para>
+            /// <para>By default, the uploaded file name is used. You can modify the display name by calling UpdateAsset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>guide.pdf</para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string SourceUri { get; set; }
 
             /// <summary>
-            /// <para>The current upload or processing status of the document. Poll the status by using GetAsset for uploads, rebuilds, and chunk content edits. PENDING indicates that the task is waiting to be processed. PROCESSING indicates that the task is being processed. COMPLETED indicates that publishing is complete. FAILED indicates that the task ultimately failed, and lastError is returned. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite uploads, rebuilds, or edits, and after a failure, the published result remains readable if the enabled and deletion statuses allow it.</para>
+            /// <para>The current upload or processing status of the document. Poll GetAsset for the status of uploads, rebuilds, and chunk text edits. PENDING indicates that the task is waiting to be processed. PROCESSING indicates that the task is being processed. COMPLETED indicates that the publication is complete. FAILED indicates a final failure, and lastError is returned. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite uploads, rebuilds, or edits, and after a failure, the published result remains readable if the enabled and deletion statuses allow it.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PROCESSING</para>

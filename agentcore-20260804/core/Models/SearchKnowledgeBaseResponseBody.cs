@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The published results that the caller has permission to access.</para>
+        /// <para>Contains only published results that the caller is authorized to access.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public SearchKnowledgeBaseResponseBodyData Data { get; set; }
         public class SearchKnowledgeBaseResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.</para>
+            /// <para>The final authorized and published candidates, which may be fewer than topK. Backend failures return an error rather than faking success with empty results.</para>
             /// </summary>
             [NameInMap("chunks")]
             [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? ChunkSeq { get; set; }
 
                 /// <summary>
-                /// <para>The opaque token passed back as-is during updates. It is verified against the current published results at the start of the request, and an error is returned if it has expired. It does not follow newly published concurrent results after a simple start-stop operation, and must not be parsed or generated manually.</para>
+                /// <para>An opaque token to be passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is returned if it has expired. It does not track concurrently published new results after pure start-stop operations, and must not be parsed or generated manually.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ChunkToken { get; set; }
 
                 /// <summary>
-                /// <para>The chunk content that has passed the permission, enablement status, and published version verifications.</para>
+                /// <para>The chunk content that has passed permission, enablement status, and published version validations.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Welcome to the product</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string FileName { get; set; }
 
                 /// <summary>
-                /// <para>The ranking score interpreted by scoreType. Normalization is not guaranteed, and scores cannot be directly compared across different modes or queries.</para>
+                /// <para>The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.0325</para>
@@ -104,14 +104,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public double? Score { get; set; }
 
                 /// <summary>
-                /// <para>The detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages that are not involved are not returned.</para>
+                /// <para>Retains the detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages not involved are not returned.</para>
                 /// </summary>
                 [NameInMap("scores")]
                 [Validation(Required=false)]
                 public SearchKnowledgeBaseResponseBodyDataChunksScores Scores { get; set; }
                 public class SearchKnowledgeBaseResponseBodyDataChunksScores : TeaModel {
                     /// <summary>
-                    /// <para>The normalized score for the fusion stage. This field is not returned if the stage is not involved.</para>
+                    /// <para>The normalized score for the fusion stage. It is not returned if this stage is not involved.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.85</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public double? Fusion { get; set; }
 
                     /// <summary>
-                    /// <para>The normalized score for the keyword channel. This field is not returned if the stage is not involved.</para>
+                    /// <para>The normalized score for the keyword channel. It is not returned if this stage is not involved.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.8</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public double? Keyword { get; set; }
 
                     /// <summary>
-                    /// <para>The normalized score for the reranking stage. This field is not returned if the stage is not involved.</para>
+                    /// <para>The normalized score for the reranking stage. It is not returned if this stage is not involved.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.92</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public double? Rerank { get; set; }
 
                     /// <summary>
-                    /// <para>The normalized score for the vector channel. This field is not returned if the stage is not involved.</para>
+                    /// <para>The normalized score for the vector channel. It is not returned if this stage is not involved.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.9</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The source location, such as p.3 for a PDF page, s.2 for a PPT slide, or a worksheet name. This field is not returned if the location cannot be mapped.</para>
+                /// <para>The source location, such as p.3 for PDF pages, s.2 for PPT slides, or a worksheet name. It is not returned if it cannot be mapped.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>p.3</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SourceLocation { get; set; }
 
                 /// <summary>
-                /// <para>The title hierarchy to which the matched chunk belongs. This field is not returned if the hierarchy cannot be located.</para>
+                /// <para>The title hierarchy to which the matched chunk belongs. It is not returned if it cannot be located.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Product Guide &gt; Configuration</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.</para>
+            /// <para>Specifies the actual final ranking stage: keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rrf</para>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ScoreType { get; set; }
 
             /// <summary>
-            /// <para>The server-side processing duration for the current knowledge base retrieval, in milliseconds.</para>
+            /// <para>The server-side processing duration for this knowledge base retrieval, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120</para>

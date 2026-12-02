@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FailureCode { get; set; }
 
             /// <summary>
-            /// <para>The secure reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When querying a failed task, the API operation itself still succeeds. You must read data.status and this field.</para>
+            /// <para>The secure reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When querying a failed task, the API itself still returns a success response. You need to read data.status and this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Failed to validate virtual MCP tools.</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<BatchValidateVirtualMcpToolsResponseBodyDataItems> Items { get; set; }
             public class BatchValidateVirtualMcpToolsResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The revision number for this check.</para>
+                /// <para>The revision number checked in this validation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string McpServerId { get; set; }
 
                     /// <summary>
-                    /// <para>The reason code for an unreadable source. Read failures are not treated as tool deletions.</para>
+                    /// <para>The reason code for an unreadable source. A read failure is not treated as a tool deletion.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>SourceUnavailable</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public BatchValidateVirtualMcpToolsResponseBodyDataItemsSourcesToolsCurrentDefinition CurrentDefinition { get; set; }
                         public class BatchValidateVirtualMcpToolsResponseBodyDataItemsSourcesToolsCurrentDefinition : TeaModel {
                             /// <summary>
-                            /// <para>The JSON Schema for input parameters.</para>
+                            /// <para>The JSON schema for input parameters.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{}}</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public string InputSchema { get; set; }
 
                             /// <summary>
-                            /// <para>The JSON Schema for output results.</para>
+                            /// <para>The JSON schema for output results.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;time&quot;:{&quot;type&quot;:&quot;string&quot;}}}</para>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         }
 
                         /// <summary>
-                        /// <para>The current definition digest.</para>
+                        /// <para>The digest of the current definition.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</para>

@@ -1,0 +1,22 @@
+// This file is auto-generated, don't edit it. Thanks.
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+using Tea;
+
+namespace AlibabaCloud.SDK.AgentCore20260804.Models
+{
+    public class CreateWorkspaceCrossAccountAcrConfigShrinkRequest : TeaModel {
+        /// <summary>
+        /// <para>The ACR Enterprise instance ID and RAM pull role ARN of the account that owns the image, which are shared with the current workspace.</para>
+        /// <para>This parameter is required.</para>
+        /// </summary>
+        [NameInMap("body")]
+        [Validation(Required=false)]
+        public string BodyShrink { get; set; }
+
+    }
+
+}

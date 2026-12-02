@@ -58,6 +58,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 
             /// <summary>
             /// <para>The display metadata of the template.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;featured&quot;:true,&quot;badge&quot;:&quot;Officially Recommended&quot;,&quot;tags&quot;:[&quot;Knowledge Base&quot;,&quot;RAG&quot;]}</para>
             /// </summary>
             [NameInMap("displayMetadata")]
             [Validation(Required=false)]
@@ -141,7 +144,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The usage instructions for the MCP marketplace template.</para>
+            /// <para>The readme of the MCP marketplace template.</para>
             /// 
             /// <b>Example:</b>
             /// <h1>Knowledge\nKnowledge base query service</h1>
@@ -151,7 +154,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Readme { get; set; }
 
             /// <summary>
-            /// <para>The template schema version.</para>
+            /// <para>The schema version of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.0</para>
@@ -161,7 +164,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string SchemaVersion { get; set; }
 
             /// <summary>
-            /// <para>The template input schema, represented as a JSON Schema string.</para>
+            /// <para>The input schema of the template, represented as a JSON Schema string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;addresses&quot;:{&quot;type&quot;:&quot;array&quot;,&quot;items&quot;:{&quot;type&quot;:&quot;string&quot;}}}}</para>
@@ -171,7 +174,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string TemplateInputSchema { get; set; }
 
             /// <summary>
-            /// <para>The MCP marketplace template version.</para>
+            /// <para>The version of the MCP marketplace template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.0.0</para>
@@ -183,7 +186,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records to return for this query.</para>
+        /// <para>The maximum number of records to return in this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -230,7 +233,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records that meet the conditions.</para>
+        /// <para>The total number of records that match the conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>

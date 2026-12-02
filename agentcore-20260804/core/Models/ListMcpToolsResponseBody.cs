@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public List<ListMcpToolsResponseBodyItems> Items { get; set; }
         public class ListMcpToolsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>工具名称、说明和输入输出 Schema 的规范化 SHA-256 摘要。</para>
+            /// <para>The canonical SHA-256 digest of the tool name, description, and input and output schemas.</para>
             /// 
             /// <b>Example:</b>
             /// <para>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page.</para>
+        /// <para>The maximum number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The request is processed successfully</para>
+        /// <para>The request was processed successfully</para>
         /// </summary>
         [NameInMap("message")]
         [Validation(Required=false)]
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful.</para>
+        /// <para>Indicates whether the request was successful.</para>
         /// </summary>
         [NameInMap("success")]
         [Validation(Required=false)]

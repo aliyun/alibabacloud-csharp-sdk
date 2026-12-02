@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CreateCustomAgentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code of the request. The value is SUCCESS if the request succeeds.</para>
+        /// <para>The result code of the request. The value is SUCCESS if the request is successful.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AccessScope { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the custom code or image agent. You can obtain this ID from the response of CreateCustomAgent or ListCustomAgents.</para>
+            /// <para>The unique identifier of the custom code or image agent. You can obtain this value from the response of CreateCustomAgent or ListCustomAgents.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -60,14 +60,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AgentId { get; set; }
 
             /// <summary>
-            /// <para>The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. This represents the latest submitted NAS mounts.</para>
+            /// <para>The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. This represents the latest submitted NAS mounts.</para>
             /// </summary>
             [NameInMap("agenticFsMounts")]
             [Validation(Required=false)]
             public List<CreateCustomAgentResponseBodyDataAgenticFsMounts> AgenticFsMounts { get; set; }
             public class CreateCustomAgentResponseBodyDataAgenticFsMounts : TeaModel {
                 /// <summary>
-                /// <para>The absolute mount path within the container, such as /data/train. Mount targets cannot be duplicated or form parent-child directory overrides, and must avoid platform reserved directories.</para>
+                /// <para>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform reserved directories.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/mnt/agenticfs/data</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the mount is read-only. A value of true indicates a read-only mount, and a value of false indicates a read/write mount.</para>
+                /// <para>Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -109,14 +109,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The latest submitted deployment artifact configuration, including the service listening port and ACR container image. To check whether it has taken effect, refer to latestVersionStatus.</para>
+            /// <para>The latest submitted deployment artifact configuration, which includes the service listening port and the ACR container image. Check latestVersionStatus to determine whether the configuration has taken effect.</para>
             /// </summary>
             [NameInMap("artifact")]
             [Validation(Required=false)]
             public CreateCustomAgentResponseBodyDataArtifact Artifact { get; set; }
             public class CreateCustomAgentResponseBodyDataArtifact : TeaModel {
                 /// <summary>
-                /// <para>The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user, and the platform does not install dependencies or build online.</para>
+                /// <para>The code package deployment configuration. This parameter is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies must be packaged by the user. The platform does not install dependencies or perform online builds.</para>
                 /// </summary>
                 [NameInMap("code")]
                 [Validation(Required=false)]
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Entrypoint { get; set; }
 
                     /// <summary>
-                    /// <para>The code runtime environment identifier of the currently saved configuration. The runtime image uses a saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.</para>
+                    /// <para>The identifier of the code runtime environment for the current saved configuration. The runtime image uses the saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string LanguageRuntime { get; set; }
 
                     /// <summary>
-                    /// <para>The fixed oss:// address of the code package referenced by the currently saved configuration, excluding the signature parameters of the source HTTPS link. This can be used to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.</para>
+                    /// <para>The oss:// address of the platform-fixed code package referenced by the current saved configuration. This address does not include the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -165,6 +165,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateCustomAgentResponseBodyDataArtifactContainer Container { get; set; }
                 public class CreateCustomAgentResponseBodyDataArtifactContainer : TeaModel {
                     /// <summary>
+                    /// <para>The account to which the ACR image belongs. By default, this is processed as current. For cross-account access, use other.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>other</para>
+                    /// </summary>
+                    [NameInMap("accountType")]
+                    [Validation(Required=false)]
+                    public string AccountType { get; set; }
+
+                    /// <summary>
                     /// <para>The custom executable program and startup parameters. If not configured, the default startup method of the image is used.</para>
                     /// 
                     /// <b>Example:</b>
@@ -173,6 +183,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     [NameInMap("entrypoint")]
                     [Validation(Required=false)]
                     public string Entrypoint { get; set; }
+
+                    /// <summary>
+                    /// <para>The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:&lt;64-character lowercase hexadecimal&gt;, omitting the protocol prefix. Both address formats support direct pull and caching.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>registry.example.cn-hangzhou.cr.aliyuncs.com/team/agent:v1</para>
+                    /// </summary>
+                    [NameInMap("image")]
+                    [Validation(Required=false)]
+                    public string Image { get; set; }
 
                     /// <summary>
                     /// <para>The ID of the ACR instance to which the image repository belongs.</para>
@@ -185,6 +205,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string InstanceId { get; set; }
 
                     /// <summary>
+                    /// <para>The instance name in the current workspace mapping. This field is empty if the mapping is missing.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>Production image instance</para>
+                    /// </summary>
+                    [NameInMap("instanceName")]
+                    [Validation(Required=false)]
+                    public string InstanceName { get; set; }
+
+                    /// <summary>
                     /// <para>The namespace to which the ACR image repository belongs.</para>
                     /// 
                     /// <b>Example:</b>
@@ -193,6 +223,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     [NameInMap("namespace")]
                     [Validation(Required=false)]
                     public string Namespace { get; set; }
+
+                    /// <summary>
+                    /// <para>The ARN of the pull role in the current workspace mapping. A new value is returned after the role is changed. This field is empty if the mapping is missing.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>acs:ram::1234567890123456:role/acr-pull</para>
+                    /// </summary>
+                    [NameInMap("pullRoleArn")]
+                    [Validation(Required=false)]
+                    public string PullRoleArn { get; set; }
 
                     /// <summary>
                     /// <para>The name of the image repository in the ACR namespace.</para>
@@ -205,6 +245,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Repo { get; set; }
 
                     /// <summary>
+                    /// <para>The digest of the latest saved agent version. For a tag source, the digest resolved at submission is returned. For a digest source, the digest specified at submission is returned. The actual existence of the image is subject to the actual pull or cache task result. This field is empty if the digest is missing for historical versions.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</para>
+                    /// </summary>
+                    [NameInMap("resolvedDigest")]
+                    [Validation(Required=false)]
+                    public string ResolvedDigest { get; set; }
+
+                    /// <summary>
                     /// <para>The latest submitted image tag.</para>
                     /// 
                     /// <b>Example:</b>
@@ -215,7 +265,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Tag { get; set; }
 
                     /// <summary>
-                    /// <para>The image source type. acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</para>
+                    /// <para>The source type of the image. Valid values: acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -228,7 +278,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The TCP port listened on by the agent service.</para>
+                /// <para>The TCP port that the agent service listens on.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -241,14 +291,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The currently saved code package information.</para>
+            /// <para>The current saved code package information.</para>
             /// </summary>
             [NameInMap("codePackageInfo")]
             [Validation(Required=false)]
             public CreateCustomAgentResponseBodyDataCodePackageInfo CodePackageInfo { get; set; }
             public class CreateCustomAgentResponseBodyDataCodePackageInfo : TeaModel {
                 /// <summary>
-                /// <para>The CRC64 of the code package object.</para>
+                /// <para>The CRC64 checksum of the code package object.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>456</para>
@@ -268,7 +318,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Etag { get; set; }
 
                 /// <summary>
-                /// <para>The original code package file name.</para>
+                /// <para>The original file name of the code package.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>main.zip</para>
@@ -288,7 +338,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public long? FileSize { get; set; }
 
                 /// <summary>
-                /// <para>The code package format.</para>
+                /// <para>The format of the code package.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>zip</para>
@@ -310,7 +360,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreateMode { get; set; }
 
             /// <summary>
-            /// <para>The time when the agent was created. The time is in ISO 8601 format. A trailing Z indicates the UTC time zone. Fractional seconds may be included.</para>
+            /// <para>The creation time of the agent. The time is in ISO 8601 format. The trailing Z indicates the UTC time zone. Fractional seconds may be included.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-10T06:00:00Z</para>
@@ -320,12 +370,22 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The image source snapshot of the current active configuration version. This value is null before the initial configuration takes effect and does not represent the health status.</para>
+            /// <para>The image source snapshot of the current active configuration version. This parameter is null before the initial configuration takes effect and does not represent the health status.</para>
             /// </summary>
             [NameInMap("currentImage")]
             [Validation(Required=false)]
             public CreateCustomAgentResponseBodyDataCurrentImage CurrentImage { get; set; }
             public class CreateCustomAgentResponseBodyDataCurrentImage : TeaModel {
+                /// <summary>
+                /// <para>The digest of the current active image. If the latest submission has not taken effect or has failed, the value of the active version is used. This parameter is empty if no active version exists or the historical digest is unknown.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</para>
+                /// </summary>
+                [NameInMap("digest")]
+                [Validation(Required=false)]
+                public string Digest { get; set; }
+
                 /// <summary>
                 /// <para>The original image address of the custom source.</para>
                 /// 
@@ -337,7 +397,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Image { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID of the ACR source.</para>
+                /// <para>The instance ID for ACR sources.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cri-example</para>
@@ -347,7 +407,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The namespace of the ACR source.</para>
+                /// <para>The namespace for ACR sources.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>team</para>
@@ -357,7 +417,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Namespace { get; set; }
 
                 /// <summary>
-                /// <para>The dedicated pull network of the custom source.</para>
+                /// <para>The dedicated pull network for custom sources.</para>
                 /// </summary>
                 [NameInMap("pullNetwork")]
                 [Validation(Required=false)]
@@ -374,7 +434,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string SecurityGroupId { get; set; }
 
                     /// <summary>
-                    /// <para>The pull network type. This field is required when submitting pullNetwork and is validated by the backend. The default value for new creations is public. It is independent of the agent runtime network.</para>
+                    /// <para>The pull network type. This field is required and verified by the backend when pullNetwork is submitted. The default value for new creations is public network, which is independent of the agent runtime network.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>public</para>
@@ -394,7 +454,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string VSwitchId { get; set; }
 
                     /// <summary>
-                    /// <para>The VPC ID. This field is required when type is vpc. The associated account and region are validated by the backend.</para>
+                    /// <para>The VPC ID. This field is required when type is vpc. The associated account and region are verified by the backend.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vpc-example</para>
@@ -406,7 +466,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The repository name of the ACR source.</para>
+                /// <para>The repository name for ACR sources.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>agent</para>
@@ -416,7 +476,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Repo { get; set; }
 
                 /// <summary>
-                /// <para>The certificate exception option of the custom source.</para>
+                /// <para>The certificate exception option for custom sources.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -436,7 +496,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SourceType { get; set; }
 
                 /// <summary>
-                /// <para>The tag of the ACR source.</para>
+                /// <para>The tag for ACR sources.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>v1</para>
@@ -458,14 +518,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The recently saved source and the verified username for the source. The source may be in preparation or failed. The password is not returned.</para>
+            /// <para>The recently saved source and its verified username. The image may be in preparation or failed. The password is not returned.</para>
             /// </summary>
             [NameInMap("customImage")]
             [Validation(Required=false)]
             public CreateCustomAgentResponseBodyDataCustomImage CustomImage { get; set; }
             public class CreateCustomAgentResponseBodyDataCustomImage : TeaModel {
                 /// <summary>
-                /// <para>The recently saved source address, which may still be in preparation.</para>
+                /// <para>The latest saved source address, which may still be in preparation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>registry.example.com/team/agent:v1</para>
@@ -492,7 +552,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string SecurityGroupId { get; set; }
 
                     /// <summary>
-                    /// <para>The pull network type. This field is required when submitting pullNetwork and is validated by the backend. The default value for new creations is public. It is independent of the agent runtime network.</para>
+                    /// <para>The pull network type. This field is required and verified by the backend when pullNetwork is submitted. The default value for new creations is public network, which is independent of the agent runtime network.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>public</para>
@@ -512,7 +572,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string VSwitchId { get; set; }
 
                     /// <summary>
-                    /// <para>The VPC ID. This field is required when type is vpc. The associated account and region are validated by the backend.</para>
+                    /// <para>The VPC ID. This field is required when type is vpc. The associated account and region are verified by the backend.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vpc-example</para>
@@ -534,7 +594,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? SkipTlsVerify { get; set; }
 
                 /// <summary>
-                /// <para>The verified username for the source.</para>
+                /// <para>The verified source username.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>reader</para>
@@ -556,7 +616,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string DeployType { get; set; }
 
             /// <summary>
-            /// <para>The description of the agent.</para>
+            /// <para>The description of the agent purpose.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Custom agent that provides conversation services</para>
@@ -580,7 +640,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? EffectiveSpecVersion { get; set; }
 
             /// <summary>
-            /// <para>The environment variable configuration of the agent process.</para>
+            /// <para>The environment variable configuration for the agent process.</para>
             /// </summary>
             [NameInMap("environment")]
             [Validation(Required=false)]
@@ -620,7 +680,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The HTTP health check configuration of the agent. Empty if not configured.</para>
+            /// <para>The HTTP health check configuration of the agent. This parameter is empty if not configured.</para>
             /// </summary>
             [NameInMap("healthCheck")]
             [Validation(Required=false)]
@@ -640,7 +700,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? HealthyThreshold { get; set; }
 
                 /// <summary>
-                /// <para>The interval between two health checks, in seconds.</para>
+                /// <para>The interval between two consecutive health checks, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -706,14 +766,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ImageCacheId { get; set; }
 
             /// <summary>
-            /// <para>The summary of the acceptance for the current image cache preparation.</para>
+            /// <para>The cache preparation acceptance summary.</para>
             /// </summary>
             [NameInMap("imageCachePreparation")]
             [Validation(Required=false)]
             public CreateCustomAgentResponseBodyDataImageCachePreparation ImageCachePreparation { get; set; }
             public class CreateCustomAgentResponseBodyDataImageCachePreparation : TeaModel {
                 /// <summary>
-                /// <para>The ID of the cache associated with this request.</para>
+                /// <para>The ID of the associated cache.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -748,14 +808,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The currently associated image preparation task. The phase indicates the acceptance status. Query the preparation API for real-time progress. A standard save operation does not create an image preparation task.</para>
+            /// <para>The currently associated image preparation task. The phase indicates acceptance. Query the preparation API for real-time progress. A regular save operation does not create an image preparation task.</para>
             /// </summary>
             [NameInMap("imagePreparation")]
             [Validation(Required=false)]
             public CreateCustomAgentResponseBodyDataImagePreparation ImagePreparation { get; set; }
             public class CreateCustomAgentResponseBodyDataImagePreparation : TeaModel {
                 /// <summary>
-                /// <para>The phase of the current image preparation. Configuration acceptance does not indicate successful deployment.</para>
+                /// <para>The current image preparation phase. Configuration acceptance does not indicate successful deployment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>QUEUED</para>
@@ -765,7 +825,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Phase { get; set; }
 
                 /// <summary>
-                /// <para>The task ID submitted from the console for this operation, which is not the RM operation ID.</para>
+                /// <para>The task ID submitted from the console. This is not the RM operation ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>agent-example:1</para>
@@ -777,14 +837,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The waiting or execution error of the latest configuration version. This field is returned only when the version is waiting for a retry or fails to execute.</para>
+            /// <para>The waiting or execution error of the latest configuration version. This field is returned only when the version is waiting for retry or fails to execute.</para>
             /// </summary>
             [NameInMap("latestExecutionError")]
             [Validation(Required=false)]
             public CreateCustomAgentResponseBodyDataLatestExecutionError LatestExecutionError { get; set; }
             public class CreateCustomAgentResponseBodyDataLatestExecutionError : TeaModel {
                 /// <summary>
-                /// <para>The reason code for the waiting or execution failure of the latest configuration, which is used to determine the subsequent processing method. The value is ACRDependencyNotReady when waiting for ACR configuration. Specific failures retain publicly available stable reason codes.</para>
+                /// <para>The reason code for the waiting or execution failure of the latest configuration, which is used to determine the subsequent processing method.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -795,7 +855,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Code { get; set; }
 
                 /// <summary>
-                /// <para>The description of the reason why the latest configuration is waiting or has failed to execute. Refer to code and retryable to determine what to do next.</para>
+                /// <para>The description of the reason why the latest configuration is waiting or fails to execute. Refer to code and retryable to determine what to do next.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -806,7 +866,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Message { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether automatic retries are performed. A value of true indicates that you can query again later. A value of false indicates that you must check and fix the configuration based on the reason before resubmitting.</para>
+                /// <para>Indicates whether automatic retry is performed. A value of true indicates that you can query again later. A value of false indicates that you need to check and fix the configuration based on the reason, and then resubmit.</para>
                 /// <para>This parameter is required.</para>
                 /// </summary>
                 [NameInMap("retryable")]
@@ -827,7 +887,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? LatestSpecVersion { get; set; }
 
             /// <summary>
-            /// <para>The execution status corresponding to latestSpecVersion. Valid values: pending, processing, waiting_retry, succeeded, failed, and superseded.</para>
+            /// <para>The execution status corresponding to latestSpecVersion. pending: waiting for execution. processing: executing. waiting_retry: waiting for retry. succeeded: execution succeeded. failed: execution failed. superseded: superseded by a subsequent version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>succeeded</para>
@@ -889,21 +949,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The network access configuration of the agent. The actual access scope is also limited by the workspace network configuration.</para>
+            /// <para>The network access configuration of the agent. The actual access scope is also restricted by the network configuration of the workspace.</para>
             /// </summary>
             [NameInMap("network")]
             [Validation(Required=false)]
             public CreateCustomAgentResponseBodyDataNetwork Network { get; set; }
             public class CreateCustomAgentResponseBodyDataNetwork : TeaModel {
                 /// <summary>
-                /// <para>The Internet access configuration of the agent. If this item is not configured, access is allowed on the agent side, but it is still limited by the workspace.</para>
+                /// <para>The Internet access configuration of the agent. If this parameter is not configured, Internet access is allowed on the agent side but is still restricted by the workspace.</para>
                 /// </summary>
                 [NameInMap("accessInternet")]
                 [Validation(Required=false)]
                 public CreateCustomAgentResponseBodyDataNetworkAccessInternet AccessInternet { get; set; }
                 public class CreateCustomAgentResponseBodyDataNetworkAccessInternet : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether Internet access is allowed on the agent side. The actual access is still limited by the workspace.</para>
+                    /// <para>Specifies whether Internet access is allowed on the agent side. The actual access is still restricted by the workspace.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
@@ -912,14 +972,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The user VPC access configuration of the agent. If this item is not configured, access is allowed on the agent side, but it is still limited by the workspace.</para>
+                /// <para>The user VPC access configuration of the agent. If this parameter is not configured, user VPC access is allowed on the agent side but is still restricted by the workspace.</para>
                 /// </summary>
                 [NameInMap("accessVpc")]
                 [Validation(Required=false)]
                 public CreateCustomAgentResponseBodyDataNetworkAccessVpc AccessVpc { get; set; }
                 public class CreateCustomAgentResponseBodyDataNetworkAccessVpc : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether access to the user VPC configured in the workspace is allowed on the agent side. The actual access is still limited by the workspace.</para>
+                    /// <para>Specifies whether access to the user VPC configured for the workspace is allowed on the agent side. The actual access is still restricted by the workspace.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
@@ -946,7 +1006,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The list of recently submitted OSS directory mounts.</para>
+            /// <para>The latest submitted list of OSS directory mounts.</para>
             /// </summary>
             [NameInMap("ossMounts")]
             [Validation(Required=false)]
@@ -963,7 +1023,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string BucketName { get; set; }
 
                 /// <summary>
-                /// <para>The absolute mount path within the container, such as /data/train. Mount targets cannot be duplicated or form parent-child directory overrides, and must avoid platform reserved directories.</para>
+                /// <para>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform reserved directories.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/mnt/oss/train</para>
@@ -973,7 +1033,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string MountPath { get; set; }
 
                 /// <summary>
-                /// <para>The non-empty relative directory prefix in the currently configured bucket.</para>
+                /// <para>The non-empty relative directory prefix within the currently configured bucket.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>datasets/train</para>
@@ -983,7 +1043,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the mount is read-only. A value of true indicates a read-only mount, and a value of false indicates a read/write mount.</para>
+                /// <para>Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write.</para>
                 /// </summary>
                 [NameInMap("readOnly")]
                 [Validation(Required=false)]
@@ -1006,17 +1066,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public Dictionary<string, string> Headers { get; set; }
 
                 /// <summary>
-                /// <para>The list of API paths for the current protocol.</para>
+                /// <para>The list of API paths corresponding to the current protocol.</para>
                 /// </summary>
                 [NameInMap("paths")]
                 [Validation(Required=false)]
                 public List<CreateCustomAgentResponseBodyDataProtocolPaths> Paths { get; set; }
                 public class CreateCustomAgentResponseBodyDataProtocolPaths : TeaModel {
                     /// <summary>
-                    /// <para>The description of the current API path.</para>
+                    /// <para>The purpose description of the current API path.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>AG-UI chat API</para>
+                    /// <para>AG-UI conversation API</para>
                     /// </summary>
                     [NameInMap("description")]
                     [Validation(Required=false)]
@@ -1036,7 +1096,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The invoke protocol type. Valid values:</para>
+                /// <para>The invocation protocol type. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>agui: AG-UI protocol.</description></item>
                 /// <item><description>openai-chat-completion: OpenAI Chat Completions compatible protocol.</description></item>
@@ -1074,7 +1134,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string RoleArn { get; set; }
 
             /// <summary>
-            /// <para>The latest committed runtime configuration, including compute specifications, session policy, and elastic policy.</para>
+            /// <para>The runtime configuration of the latest commit, including compute specifications, session policy, and elastic policy.</para>
             /// </summary>
             [NameInMap("runtime")]
             [Validation(Required=false)]
@@ -1089,7 +1149,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateCustomAgentResponseBodyDataRuntimeCompute Compute { get; set; }
                 public class CreateCustomAgentResponseBodyDataRuntimeCompute : TeaModel {
                     /// <summary>
-                    /// <para>The compute specification. Valid values:</para>
+                    /// <para>The computing specification. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>INTERACTIVE: 1 vCPU and 2 GiB of memory.</description></item>
                     /// <item><description>STANDARD: 2 vCPUs and 4 GiB of memory.</description></item>
@@ -1107,7 +1167,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The elastic policy configuration of the agent.</para>
+                /// <para>The elastic policy configuration for the agent.</para>
                 /// </summary>
                 [NameInMap("hpa")]
                 [Validation(Required=false)]
@@ -1152,7 +1212,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? MinSandboxCount { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum idle time of a session in the current configuration, in seconds.</para>
+                    /// <para>The maximum idle time for a session in the current configuration, in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>600</para>
@@ -1164,7 +1224,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The session policy configuration of the agent.</para>
+                /// <para>The session policy configuration for the agent.</para>
                 /// <para>This parameter is required.</para>
                 /// </summary>
                 [NameInMap("sessionPolicy")]
@@ -1172,7 +1232,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateCustomAgentResponseBodyDataRuntimeSessionPolicy SessionPolicy { get; set; }
                 public class CreateCustomAgentResponseBodyDataRuntimeSessionPolicy : TeaModel {
                     /// <summary>
-                    /// <para>The name of the HTTP request header used by the session policy, applicable to ISOLATED_HEADER_FIELD.</para>
+                    /// <para>The name of the HTTP request header used by the session policy. This parameter applies to ISOLATED_HEADER_FIELD.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>X-Session-Id</para>
@@ -1182,7 +1242,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string HeaderName { get; set; }
 
                     /// <summary>
-                    /// <para>The session policy type. AFFINITY: session affinity. ISOLATED_HEADER_FIELD: uses the request header specified by headerName to associate sessions. ISOLATED_COOKIE is not recommended. The compatible value DISABLED in the request is returned as AFFINITY.</para>
+                    /// <para>The session policy type. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>AFFINITY: Session affinity.</description></item>
+                    /// <item><description>ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified in headerName.</description></item>
+                    /// <item><description>ISOLATED_COOKIE: Not recommended.
+                    /// The compatible value DISABLED in the request is returned as AFFINITY.</description></item>
+                    /// </list>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -1197,14 +1263,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The count of instances by runtime phase. Valid keys include PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned. Missing keys are treated as 0.</para>
+            /// <para>The number of instances by runtime phase. Keys include PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned. Missing keys are treated as 0.</para>
             /// </summary>
             [NameInMap("sandboxPhaseCounts")]
             [Validation(Required=false)]
             public Dictionary<string, long?> SandboxPhaseCounts { get; set; }
 
             /// <summary>
-            /// <para>The overall status of the agent. Valid values: Creating, Running, Failed, Updating, Deleting, and Deleted. To check the execution progress of the latest configuration, query latestVersionStatus.</para>
+            /// <para>The overall status of the agent. Creating: the agent is being created. Running: the agent is running. Failed: the agent failed. Updating: the agent is being updated. Deleting: the agent is being deleted. Deleted: the agent is deleted. To check the execution progress of the latest configuration, query latestVersionStatus.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -1215,7 +1281,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the agent was last updated. The time is in ISO 8601 format. A trailing Z indicates the UTC time zone. Fractional seconds may be included.</para>
+            /// <para>The latest update time of the agent. The time is in ISO 8601 format. The trailing Z indicates the UTC time zone. Fractional seconds may be included.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-10T06:05:00Z</para>
@@ -1225,7 +1291,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string UpdatedAt { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the image cache is enabled.</para>
+            /// <para>The image cache switch.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -1249,7 +1315,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code of the request. The value is 200 if the request succeeds.</para>
+        /// <para>The HTTP status code of the request. The value is 200 if the request is successful.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -1260,7 +1326,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message that describes the processing result of the request. The value is success if the request succeeds.</para>
+        /// <para>The description of the request processing result. The value is success if the request is successful.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -1271,7 +1337,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, used to locate and troubleshoot issues.</para>
+        /// <para>The unique identifier of the request, which is used to locate and troubleshoot issues.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -1282,7 +1348,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was processed successfully. A value of true indicates that the request was processed successfully. However, a successful creation, update, or deletion does not mean that the backend operation is complete.</para>
+        /// <para>Indicates whether the request is processed successfully. A value of true indicates that the request is processed successfully. However, a successful creation, update, or deletion does not mean that the backend operation is complete.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("success")]

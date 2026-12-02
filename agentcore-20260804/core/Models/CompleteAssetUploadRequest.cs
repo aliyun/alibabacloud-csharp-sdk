@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CompleteAssetUploadRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the upload session returned by BeginAssetUpload to prevent delayed confirmations from affecting subsequent uploads.</para>
+        /// <para>Explicitly specifies the upload session returned by BeginAssetUpload to prevent delayed confirmations from affecting subsequent uploads.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

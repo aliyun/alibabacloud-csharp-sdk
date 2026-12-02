@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListMcpReferencesRequest : TeaModel {
         /// <summary>
-        /// <para>单页数量，1～100，默认 20。</para>
+        /// <para>The maximum number of results per page. Valid values: 1 to 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>上一页返回的分页令牌。</para>
+        /// <para>The pagination token returned from the previous page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>next-token-123</para>

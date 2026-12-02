@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public int? ChunkSeq { get; set; }
 
             /// <summary>
-            /// <para>The number of UTF-16 code units in the chunk content, using the same ChunkSize metric as EB.</para>
+            /// <para>The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.</para>
             /// 
             /// <b>Example:</b>
             /// <para>512</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public int? ChunkSize { get; set; }
 
             /// <summary>
-            /// <para>An opaque token that must be passed back as-is during updates. It is verified against the current published result at the beginning of the request, and an error is reported if it has expired. After a pure enable or disable operation starts, it does not follow new results from concurrent publishing. Do not parse or generate it manually.</para>
+            /// <para>The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if the token has expired. After a pure enable or disable operation starts, the token does not follow new results of concurrent publishing. Do not parse or generate the token manually.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The time in ISO 8601 UTC format.</para>
+            /// <para>The creation time in ISO 8601 UTC format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-27T02:00:00Z</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&amp;M queries.</para>
+            /// <para>Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&amp;M queries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>Uses the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned when manual editing invalidates the mapping.</para>
+            /// <para>The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The previous location is not returned when manual editing invalidates the mapping.</para>
             /// 
             /// <b>Example:</b>
             /// <para>p.3</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string SourceLocation { get; set; }
 
             /// <summary>
-            /// <para>The hierarchical title path where the chunk is located. This field is not returned if the location cannot be determined.</para>
+            /// <para>The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Product Guide &gt; Configuration</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string TitlePath { get; set; }
 
             /// <summary>
-            /// <para>The time in ISO 8601 UTC format.</para>
+            /// <para>The creation time in ISO 8601 UTC format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-27T02:05:00Z</para>

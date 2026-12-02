@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
     public class RedraftSkillVersionShrinkRequest : TeaModel {
         /// <summary>
         /// <para>The request body.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{}</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

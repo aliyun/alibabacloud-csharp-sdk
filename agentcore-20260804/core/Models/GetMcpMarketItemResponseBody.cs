@@ -48,13 +48,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 
             /// <summary>
             /// <para>The display metadata of the template.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;featured&quot;:true,&quot;badge&quot;:&quot;Officially Recommended&quot;,&quot;tags&quot;:[&quot;Knowledge Base&quot;,&quot;RAG&quot;]}</para>
             /// </summary>
             [NameInMap("displayMetadata")]
             [Validation(Required=false)]
             public Dictionary<string, object> DisplayMetadata { get; set; }
 
             /// <summary>
-            /// <para>The multilingual display content, organized by BCP-47 language tags. If a language is not matched, the system falls back to the default fields.</para>
+            /// <para>The multilingual display content organized by BCP-47 language tags. If a language is not matched, the system falls back to the default fields.</para>
             /// </summary>
             [NameInMap("i18n")]
             [Validation(Required=false)]
@@ -71,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string IconUrl { get; set; }
 
             /// <summary>
-            /// <para>The number of times the template has been installed.</para>
+            /// <para>The template installation count.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -131,7 +134,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The instructions for the MCP marketplace template.</para>
+            /// <para>The usage instructions for the MCP marketplace template.</para>
             /// 
             /// <b>Example:</b>
             /// <h1>Knowledge\nKnowledge base query service</h1>
@@ -193,7 +196,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to locate and troubleshoot the request.</para>
+        /// <para>The request ID used to locate and troubleshoot requests.</para>
         /// 
         /// <b>Example:</b>
         /// <para>request-123456</para>

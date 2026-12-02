@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The usage instructions for the MCP marketplace template in the specified language.</para>
+        /// <para>The readme of the MCP marketplace template in the specified language.</para>
         /// 
         /// <b>Example:</b>
         /// <h1>Knowledge Base\nKnowledge base query service</h1>

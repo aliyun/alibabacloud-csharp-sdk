@@ -1,3 +1,6 @@
+2026-12-02 Version: 3.10.0
+- Generated csharp 2026-08-04 for AgentCore.
+
 2026-11-26 Version: 3.9.0
 - Support API BatchValidateVirtualMcpTools.
 - Support API GetVirtualMcpToolValidation.

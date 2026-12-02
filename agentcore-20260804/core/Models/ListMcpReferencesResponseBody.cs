@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListMcpReferencesResponseBody : TeaModel {
         /// <summary>
-        /// <para>业务状态码。</para>
+        /// <para>The business status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>HTTP 状态码。</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>引用列表。</para>
+        /// <para>The list of references.</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
         public List<ListMcpReferencesResponseBodyItems> Items { get; set; }
         public class ListMcpReferencesResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>引用对象名称。</para>
+            /// <para>The name of the referenced object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-virtual-mcp</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>引用对象 ID。</para>
+            /// <para>The ID of the referenced object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mcp-server-virtual-1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>引用状态：ACTIVE、PENDING、REMOVING 或 UNKNOWN。</para>
+            /// <para>The reference status. Valid values: ACTIVE, PENDING, REMOVING, or UNKNOWN.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>引用对象类型：VIRTUAL_MCP 或 AGENT。</para>
+            /// <para>The object type. Valid values: VIRTUAL_MCP or AGENT.</para>
             /// 
             /// <b>Example:</b>
             /// <para>VIRTUAL_MCP</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>单页数量。</para>
+        /// <para>The maximum number of results per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>响应消息。</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>下一页令牌。</para>
+        /// <para>The token for the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>next-token-123</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>请求 ID</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>request-123456</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>请求是否成功。</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>引用总数。</para>
+        /// <para>The total number of references.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

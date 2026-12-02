@@ -560,12 +560,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates in batch whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.</para>
+        /// <para>Validates in batches whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compares the saved tools with the current tools of the source MCPs in batch based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, ListMcps returns the validation status of each MCP, and you can also use validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns 409. You can re-validate immediately after the previous task enters the desired state.</para>
+        /// <para>Compares the saved tools with the current tools of the source MCPs in batches based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, and ListMcps returns the validation status of each MCP. You can also use the validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns a 409 error. You can re-validate immediately after the previous task reaches a terminal state.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -617,12 +617,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates in batch whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.</para>
+        /// <para>Validates in batches whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compares the saved tools with the current tools of the source MCPs in batch based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, ListMcps returns the validation status of each MCP, and you can also use validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns 409. You can re-validate immediately after the previous task enters the desired state.</para>
+        /// <para>Compares the saved tools with the current tools of the source MCPs in batches based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, and ListMcps returns the validation status of each MCP. You can also use the validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns a 409 error. You can re-validate immediately after the previous task reaches a terminal state.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -674,12 +674,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates in batch whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.</para>
+        /// <para>Validates in batches whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compares the saved tools with the current tools of the source MCPs in batch based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, ListMcps returns the validation status of each MCP, and you can also use validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns 409. You can re-validate immediately after the previous task enters the desired state.</para>
+        /// <para>Compares the saved tools with the current tools of the source MCPs in batches based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, and ListMcps returns the validation status of each MCP. You can also use the validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns a 409 error. You can re-validate immediately after the previous task reaches a terminal state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -698,12 +698,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates in batch whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.</para>
+        /// <para>Validates in batches whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compares the saved tools with the current tools of the source MCPs in batch based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, ListMcps returns the validation status of each MCP, and you can also use validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns 409. You can re-validate immediately after the previous task enters the desired state.</para>
+        /// <para>Compares the saved tools with the current tools of the source MCPs in batches based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, and ListMcps returns the validation status of each MCP. You can also use the validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns a 409 error. You can re-validate immediately after the previous task reaches a terminal state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -896,12 +896,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -953,12 +953,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1010,12 +1010,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1034,12 +1034,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1063,7 +1063,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Converts an MCP service installed from a marketplace template to free-edit mode, allowing you to directly modify the service configuration. After the conversion, the original source and tag information are retained, and the editing restrictions of the template are removed. The service will no longer appear on the use case page corresponding to the template.</para>
+        /// <para>Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1114,7 +1114,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Converts an MCP service installed from a marketplace template to free-edit mode, allowing you to directly modify the service configuration. After the conversion, the original source and tag information are retained, and the editing restrictions of the template are removed. The service will no longer appear on the use case page corresponding to the template.</para>
+        /// <para>Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1165,7 +1165,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Converts an MCP service installed from a marketplace template to free-edit mode, allowing you to directly modify the service configuration. After the conversion, the original source and tag information are retained, and the editing restrictions of the template are removed. The service will no longer appear on the use case page corresponding to the template.</para>
+        /// <para>Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1189,7 +1189,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Converts an MCP service installed from a marketplace template to free-edit mode, allowing you to directly modify the service configuration. After the conversion, the original source and tag information are retained, and the editing restrictions of the template are removed. The service will no longer appear on the use case page corresponding to the template.</para>
+        /// <para>Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2110,7 +2110,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
+        /// <para>Creates a custom code or image agent in a specified workspace. Supports deployment through code packages, ACR images, and custom images, and executes the deployment asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2132,7 +2132,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>artifact.port, artifact.container.type=custom, and a complete customImage. The clientToken query parameter is required.</td>
+        /// <td>artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
@@ -2149,9 +2149,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active languageRuntime values.</description></item>
         /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>. Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit sourceUri.</description></item>
         /// <item><description>sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
-        /// <item><description>Read permissions, object existence, and size are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
+        /// <item><description>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
         /// <item><description>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
-        /// Sample request body for a code package (the runtime environment is subject to the query result):</description></item>
+        /// Sample request body for a code package (the runtime environment is subject to the query results):</description></item>
         /// </list>
         /// <pre><code class="language-json">{
         ///   &quot;name&quot;: &quot;code-agent&quot;,
@@ -2175,7 +2175,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>Custom image</h3>
-        /// <para>For customImage.image, specify the complete image address. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
+        /// <para>Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -2184,7 +2184,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Internet</td>
+        /// <td>Public network</td>
         /// <td>type=public. Do not specify VPC fields.</td>
         /// </tr>
         /// <tr>
@@ -2192,11 +2192,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
         /// </tr>
         /// <tr>
-        /// <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
+        /// <td>If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, use false or omit this field.</td>
+        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -2236,17 +2236,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type=ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
+        /// <td>When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>If network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled value.</td>
+        /// <td>When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.</td>
+        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -2256,19 +2256,19 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix within the bucket. The server for an AgenticFS mount is the AccessPoint domain name, without a protocol, port, or path. The path is an existing non-empty relative directory within the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.</td>
+        /// <td>The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Environment variable names must be non-empty and unique in the list. Values are strings and can be empty strings. When configuring healthCheck, you must specify port. Omitting the health check means no health check is configured. When configuring logging.sls, specify both non-empty project and logstore.</td>
+        /// <td>Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query results and retries</h3>
-        /// <para>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-        /// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR image and code package submissions. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+        /// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2326,7 +2326,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
+        /// <para>Creates a custom code or image agent in a specified workspace. Supports deployment through code packages, ACR images, and custom images, and executes the deployment asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2348,7 +2348,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>artifact.port, artifact.container.type=custom, and a complete customImage. The clientToken query parameter is required.</td>
+        /// <td>artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
@@ -2365,9 +2365,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active languageRuntime values.</description></item>
         /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>. Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit sourceUri.</description></item>
         /// <item><description>sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
-        /// <item><description>Read permissions, object existence, and size are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
+        /// <item><description>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
         /// <item><description>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
-        /// Sample request body for a code package (the runtime environment is subject to the query result):</description></item>
+        /// Sample request body for a code package (the runtime environment is subject to the query results):</description></item>
         /// </list>
         /// <pre><code class="language-json">{
         ///   &quot;name&quot;: &quot;code-agent&quot;,
@@ -2391,7 +2391,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>Custom image</h3>
-        /// <para>For customImage.image, specify the complete image address. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
+        /// <para>Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -2400,7 +2400,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Internet</td>
+        /// <td>Public network</td>
         /// <td>type=public. Do not specify VPC fields.</td>
         /// </tr>
         /// <tr>
@@ -2408,11 +2408,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
         /// </tr>
         /// <tr>
-        /// <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
+        /// <td>If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, use false or omit this field.</td>
+        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -2452,17 +2452,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type=ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
+        /// <td>When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>If network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled value.</td>
+        /// <td>When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.</td>
+        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -2472,19 +2472,19 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix within the bucket. The server for an AgenticFS mount is the AccessPoint domain name, without a protocol, port, or path. The path is an existing non-empty relative directory within the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.</td>
+        /// <td>The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Environment variable names must be non-empty and unique in the list. Values are strings and can be empty strings. When configuring healthCheck, you must specify port. Omitting the health check means no health check is configured. When configuring logging.sls, specify both non-empty project and logstore.</td>
+        /// <td>Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query results and retries</h3>
-        /// <para>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-        /// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR image and code package submissions. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+        /// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2542,7 +2542,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
+        /// <para>Creates a custom code or image agent in a specified workspace. Supports deployment through code packages, ACR images, and custom images, and executes the deployment asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2564,7 +2564,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>artifact.port, artifact.container.type=custom, and a complete customImage. The clientToken query parameter is required.</td>
+        /// <td>artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
@@ -2581,9 +2581,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active languageRuntime values.</description></item>
         /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>. Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit sourceUri.</description></item>
         /// <item><description>sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
-        /// <item><description>Read permissions, object existence, and size are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
+        /// <item><description>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
         /// <item><description>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
-        /// Sample request body for a code package (the runtime environment is subject to the query result):</description></item>
+        /// Sample request body for a code package (the runtime environment is subject to the query results):</description></item>
         /// </list>
         /// <pre><code class="language-json">{
         ///   &quot;name&quot;: &quot;code-agent&quot;,
@@ -2607,7 +2607,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>Custom image</h3>
-        /// <para>For customImage.image, specify the complete image address. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
+        /// <para>Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -2616,7 +2616,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Internet</td>
+        /// <td>Public network</td>
         /// <td>type=public. Do not specify VPC fields.</td>
         /// </tr>
         /// <tr>
@@ -2624,11 +2624,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
         /// </tr>
         /// <tr>
-        /// <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
+        /// <td>If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, use false or omit this field.</td>
+        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -2668,17 +2668,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type=ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
+        /// <td>When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>If network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled value.</td>
+        /// <td>When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.</td>
+        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -2688,19 +2688,19 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix within the bucket. The server for an AgenticFS mount is the AccessPoint domain name, without a protocol, port, or path. The path is an existing non-empty relative directory within the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.</td>
+        /// <td>The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Environment variable names must be non-empty and unique in the list. Values are strings and can be empty strings. When configuring healthCheck, you must specify port. Omitting the health check means no health check is configured. When configuring logging.sls, specify both non-empty project and logstore.</td>
+        /// <td>Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query results and retries</h3>
-        /// <para>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-        /// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR image and code package submissions. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+        /// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2719,7 +2719,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
+        /// <para>Creates a custom code or image agent in a specified workspace. Supports deployment through code packages, ACR images, and custom images, and executes the deployment asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2741,7 +2741,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>artifact.port, artifact.container.type=custom, and a complete customImage. The clientToken query parameter is required.</td>
+        /// <td>artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
@@ -2758,9 +2758,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active languageRuntime values.</description></item>
         /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>. Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit sourceUri.</description></item>
         /// <item><description>sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
-        /// <item><description>Read permissions, object existence, and size are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
+        /// <item><description>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
         /// <item><description>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
-        /// Sample request body for a code package (the runtime environment is subject to the query result):</description></item>
+        /// Sample request body for a code package (the runtime environment is subject to the query results):</description></item>
         /// </list>
         /// <pre><code class="language-json">{
         ///   &quot;name&quot;: &quot;code-agent&quot;,
@@ -2784,7 +2784,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>Custom image</h3>
-        /// <para>For customImage.image, specify the complete image address. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
+        /// <para>Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -2793,7 +2793,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Internet</td>
+        /// <td>Public network</td>
         /// <td>type=public. Do not specify VPC fields.</td>
         /// </tr>
         /// <tr>
@@ -2801,11 +2801,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
         /// </tr>
         /// <tr>
-        /// <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
+        /// <td>If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, use false or omit this field.</td>
+        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -2845,17 +2845,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type=ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
+        /// <td>When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>If network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled value.</td>
+        /// <td>When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.</td>
+        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -2865,19 +2865,19 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix within the bucket. The server for an AgenticFS mount is the AccessPoint domain name, without a protocol, port, or path. The path is an existing non-empty relative directory within the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.</td>
+        /// <td>The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Environment variable names must be non-empty and unique in the list. Values are strings and can be empty strings. When configuring healthCheck, you must specify port. Omitting the health check means no health check is configured. When configuring logging.sls, specify both non-empty project and logstore.</td>
+        /// <td>Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query results and retries</h3>
-        /// <para>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-        /// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR image and code package submissions. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+        /// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7234,6 +7234,168 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Configures the ACR Enterprise instance and pull role of the account that owns the image for the current workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the instance name in the workspace region by using the specified role and then creates the configuration. Only one role is allowed for the same workspace and instance. Repeated creation returns a conflict.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public CreateWorkspaceCrossAccountAcrConfigResponse CreateWorkspaceCrossAccountAcrConfigWithOptions(string workspaceId, CreateWorkspaceCrossAccountAcrConfigRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateWorkspaceCrossAccountAcrConfigShrinkRequest request = new CreateWorkspaceCrossAccountAcrConfigShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateWorkspaceCrossAccountAcrConfig",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/cross-account-acr-configs",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateWorkspaceCrossAccountAcrConfigResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Configures the ACR Enterprise instance and pull role of the account that owns the image for the current workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the instance name in the workspace region by using the specified role and then creates the configuration. Only one role is allowed for the same workspace and instance. Repeated creation returns a conflict.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public async Task<CreateWorkspaceCrossAccountAcrConfigResponse> CreateWorkspaceCrossAccountAcrConfigWithOptionsAsync(string workspaceId, CreateWorkspaceCrossAccountAcrConfigRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateWorkspaceCrossAccountAcrConfigShrinkRequest request = new CreateWorkspaceCrossAccountAcrConfigShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateWorkspaceCrossAccountAcrConfig",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/cross-account-acr-configs",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateWorkspaceCrossAccountAcrConfigResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Configures the ACR Enterprise instance and pull role of the account that owns the image for the current workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the instance name in the workspace region by using the specified role and then creates the configuration. Only one role is allowed for the same workspace and instance. Repeated creation returns a conflict.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public CreateWorkspaceCrossAccountAcrConfigResponse CreateWorkspaceCrossAccountAcrConfig(string workspaceId, CreateWorkspaceCrossAccountAcrConfigRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateWorkspaceCrossAccountAcrConfigWithOptions(workspaceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Configures the ACR Enterprise instance and pull role of the account that owns the image for the current workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the instance name in the workspace region by using the specified role and then creates the configuration. Only one role is allowed for the same workspace and instance. Repeated creation returns a conflict.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public async Task<CreateWorkspaceCrossAccountAcrConfigResponse> CreateWorkspaceCrossAccountAcrConfigAsync(string workspaceId, CreateWorkspaceCrossAccountAcrConfigRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateWorkspaceCrossAccountAcrConfigWithOptionsAsync(workspaceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Invokes a specified model through a published model connection to verify whether the model invocation pipeline is available.</para>
         /// </summary>
         /// 
@@ -8114,12 +8276,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
+        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
+        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8159,12 +8321,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
+        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
+        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8204,12 +8366,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
+        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
+        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8228,12 +8390,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
+        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
+        /// <para>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9418,12 +9580,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.</para>
+        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.</para>
+        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9463,12 +9625,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.</para>
+        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.</para>
+        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9508,12 +9670,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.</para>
+        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.</para>
+        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9532,12 +9694,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.</para>
+        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.</para>
+        /// <para>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11608,6 +11770,144 @@ namespace AlibabaCloud.SDK.AgentCore20260804
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await DeleteWorkspaceWithOptionsAsync(workspaceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes the shared pull configuration of the current workspace for a specified ACR instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public DeleteWorkspaceCrossAccountAcrConfigResponse DeleteWorkspaceCrossAccountAcrConfigWithOptions(string workspaceId, string instanceId, DeleteWorkspaceCrossAccountAcrConfigRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteWorkspaceCrossAccountAcrConfig",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/cross-account-acr-configs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteWorkspaceCrossAccountAcrConfigResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes the shared pull configuration of the current workspace for a specified ACR instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public async Task<DeleteWorkspaceCrossAccountAcrConfigResponse> DeleteWorkspaceCrossAccountAcrConfigWithOptionsAsync(string workspaceId, string instanceId, DeleteWorkspaceCrossAccountAcrConfigRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteWorkspaceCrossAccountAcrConfig",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/cross-account-acr-configs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteWorkspaceCrossAccountAcrConfigResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes the shared pull configuration of the current workspace for a specified ACR instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public DeleteWorkspaceCrossAccountAcrConfigResponse DeleteWorkspaceCrossAccountAcrConfig(string workspaceId, string instanceId, DeleteWorkspaceCrossAccountAcrConfigRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DeleteWorkspaceCrossAccountAcrConfigWithOptions(workspaceId, instanceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes the shared pull configuration of the current workspace for a specified ACR instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public async Task<DeleteWorkspaceCrossAccountAcrConfigResponse> DeleteWorkspaceCrossAccountAcrConfigAsync(string workspaceId, string instanceId, DeleteWorkspaceCrossAccountAcrConfigRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DeleteWorkspaceCrossAccountAcrConfigWithOptionsAsync(workspaceId, instanceId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -14280,12 +14580,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
+        /// <para>Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
+        /// <para>Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14325,12 +14625,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
+        /// <para>Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
+        /// <para>Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14370,12 +14670,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
+        /// <para>Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
+        /// <para>Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14394,12 +14694,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
+        /// <para>Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
+        /// <para>Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14418,12 +14718,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
+        /// <para>Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
+        /// <para>Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14463,12 +14763,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
+        /// <para>Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
+        /// <para>Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14508,12 +14808,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
+        /// <para>Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
+        /// <para>Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14532,12 +14832,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
+        /// <para>Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
+        /// <para>Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14865,9 +15165,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.</para>
+        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.</para>
         /// <h3>Query configuration processing results</h3>
-        /// <para>After you create or update an agent, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.</para>
+        /// <para>After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -14876,37 +15176,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>latestSpecVersion</c></td>
+        /// <td>latestSpecVersion</td>
         /// <td>The latest expected configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>effectiveSpecVersion</c></td>
+        /// <td>effectiveSpecVersion</td>
         /// <td>The currently effective configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>latestVersionStatus</c></td>
+        /// <td>latestVersionStatus</td>
         /// <td>The processing status of the latest expected version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled.</td>
+        /// <td>latestExecutionError</td>
+        /// <td>The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>status</c></td>
+        /// <td>status</td>
         /// <td>The overall status of the agent.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>sandboxPhaseCounts</c></td>
+        /// <td>sandboxPhaseCounts</td>
         /// <td>The snapshot of the number of running instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>The <c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> values indicate that processing is continuing. The <c>succeeded</c> value indicates that the configuration is processed successfully. If the value is <c>failed</c>, troubleshoot the issue based on <c>latestExecutionError</c>. Instance status and configuration processing status are queried separately.</td>
+        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration has been processed successfully. If the status is <c>failed</c>, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code packages and images</h3>
-        /// <para>In code package mode, <c>artifact.code.sourceUri</c> is the saved fixed package URL, and <c>codePackageInfo</c> provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
-        /// In image mode, <c>customImage</c> is the most recently saved custom source, and <c>currentImage</c> is the image source of the effective version. These values may differ. You can use <c>imagePreparation.preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the custom image. The <c>imageCachePreparation.statusAtAcceptance</c> parameter only indicates the cache status at the time of acceptance.
+        /// <para>In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
+        /// In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
         /// The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -14952,9 +15252,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.</para>
+        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.</para>
         /// <h3>Query configuration processing results</h3>
-        /// <para>After you create or update an agent, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.</para>
+        /// <para>After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -14963,37 +15263,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>latestSpecVersion</c></td>
+        /// <td>latestSpecVersion</td>
         /// <td>The latest expected configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>effectiveSpecVersion</c></td>
+        /// <td>effectiveSpecVersion</td>
         /// <td>The currently effective configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>latestVersionStatus</c></td>
+        /// <td>latestVersionStatus</td>
         /// <td>The processing status of the latest expected version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled.</td>
+        /// <td>latestExecutionError</td>
+        /// <td>The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>status</c></td>
+        /// <td>status</td>
         /// <td>The overall status of the agent.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>sandboxPhaseCounts</c></td>
+        /// <td>sandboxPhaseCounts</td>
         /// <td>The snapshot of the number of running instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>The <c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> values indicate that processing is continuing. The <c>succeeded</c> value indicates that the configuration is processed successfully. If the value is <c>failed</c>, troubleshoot the issue based on <c>latestExecutionError</c>. Instance status and configuration processing status are queried separately.</td>
+        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration has been processed successfully. If the status is <c>failed</c>, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code packages and images</h3>
-        /// <para>In code package mode, <c>artifact.code.sourceUri</c> is the saved fixed package URL, and <c>codePackageInfo</c> provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
-        /// In image mode, <c>customImage</c> is the most recently saved custom source, and <c>currentImage</c> is the image source of the effective version. These values may differ. You can use <c>imagePreparation.preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the custom image. The <c>imageCachePreparation.statusAtAcceptance</c> parameter only indicates the cache status at the time of acceptance.
+        /// <para>In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
+        /// In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
         /// The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -15039,9 +15339,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.</para>
+        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.</para>
         /// <h3>Query configuration processing results</h3>
-        /// <para>After you create or update an agent, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.</para>
+        /// <para>After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -15050,37 +15350,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>latestSpecVersion</c></td>
+        /// <td>latestSpecVersion</td>
         /// <td>The latest expected configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>effectiveSpecVersion</c></td>
+        /// <td>effectiveSpecVersion</td>
         /// <td>The currently effective configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>latestVersionStatus</c></td>
+        /// <td>latestVersionStatus</td>
         /// <td>The processing status of the latest expected version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled.</td>
+        /// <td>latestExecutionError</td>
+        /// <td>The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>status</c></td>
+        /// <td>status</td>
         /// <td>The overall status of the agent.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>sandboxPhaseCounts</c></td>
+        /// <td>sandboxPhaseCounts</td>
         /// <td>The snapshot of the number of running instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>The <c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> values indicate that processing is continuing. The <c>succeeded</c> value indicates that the configuration is processed successfully. If the value is <c>failed</c>, troubleshoot the issue based on <c>latestExecutionError</c>. Instance status and configuration processing status are queried separately.</td>
+        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration has been processed successfully. If the status is <c>failed</c>, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code packages and images</h3>
-        /// <para>In code package mode, <c>artifact.code.sourceUri</c> is the saved fixed package URL, and <c>codePackageInfo</c> provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
-        /// In image mode, <c>customImage</c> is the most recently saved custom source, and <c>currentImage</c> is the image source of the effective version. These values may differ. You can use <c>imagePreparation.preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the custom image. The <c>imageCachePreparation.statusAtAcceptance</c> parameter only indicates the cache status at the time of acceptance.
+        /// <para>In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
+        /// In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
         /// The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -15105,9 +15405,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.</para>
+        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.</para>
         /// <h3>Query configuration processing results</h3>
-        /// <para>After you create or update an agent, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.</para>
+        /// <para>After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -15116,37 +15416,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>latestSpecVersion</c></td>
+        /// <td>latestSpecVersion</td>
         /// <td>The latest expected configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>effectiveSpecVersion</c></td>
+        /// <td>effectiveSpecVersion</td>
         /// <td>The currently effective configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>latestVersionStatus</c></td>
+        /// <td>latestVersionStatus</td>
         /// <td>The processing status of the latest expected version.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled.</td>
+        /// <td>latestExecutionError</td>
+        /// <td>The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>status</c></td>
+        /// <td>status</td>
         /// <td>The overall status of the agent.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>sandboxPhaseCounts</c></td>
+        /// <td>sandboxPhaseCounts</td>
         /// <td>The snapshot of the number of running instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>The <c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> values indicate that processing is continuing. The <c>succeeded</c> value indicates that the configuration is processed successfully. If the value is <c>failed</c>, troubleshoot the issue based on <c>latestExecutionError</c>. Instance status and configuration processing status are queried separately.</td>
+        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration has been processed successfully. If the status is <c>failed</c>, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code packages and images</h3>
-        /// <para>In code package mode, <c>artifact.code.sourceUri</c> is the saved fixed package URL, and <c>codePackageInfo</c> provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
-        /// In image mode, <c>customImage</c> is the most recently saved custom source, and <c>currentImage</c> is the image source of the effective version. These values may differ. You can use <c>imagePreparation.preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the custom image. The <c>imageCachePreparation.statusAtAcceptance</c> parameter only indicates the cache status at the time of acceptance.
+        /// <para>In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
+        /// In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
         /// The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -17628,12 +17928,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.</para>
+        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.</para>
+        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17673,12 +17973,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.</para>
+        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.</para>
+        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17718,12 +18018,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.</para>
+        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.</para>
+        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17742,12 +18042,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.</para>
+        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.</para>
+        /// <para>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18373,8 +18673,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration.
-        /// Returns the current template version and the installation form schema.</para>
+        /// <para>Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration. Returns the current template version and the installation form schema.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18419,8 +18718,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration.
-        /// Returns the current template version and the installation form schema.</para>
+        /// <para>Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration. Returns the current template version and the installation form schema.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18465,8 +18763,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration.
-        /// Returns the current template version and the installation form schema.</para>
+        /// <para>Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration. Returns the current template version and the installation form schema.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18490,8 +18787,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration.
-        /// Returns the current template version and the installation form schema.</para>
+        /// <para>Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration. Returns the current template version and the installation form schema.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20483,7 +20779,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are desired states. When you query a failed task, the API operation itself still succeeds. You can determine whether the task failed based on data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.</para>
+        /// <para>Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are terminal states. When querying a failed task, the API operation itself still succeeds. You can determine the task failure by checking data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20528,7 +20824,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are desired states. When you query a failed task, the API operation itself still succeeds. You can determine whether the task failed based on data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.</para>
+        /// <para>Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are terminal states. When querying a failed task, the API operation itself still succeeds. You can determine the task failure by checking data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20573,7 +20869,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are desired states. When you query a failed task, the API operation itself still succeeds. You can determine whether the task failed based on data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.</para>
+        /// <para>Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are terminal states. When querying a failed task, the API operation itself still succeeds. You can determine the task failure by checking data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20597,7 +20893,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are desired states. When you query a failed task, the API operation itself still succeeds. You can determine whether the task failed based on data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.</para>
+        /// <para>Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are terminal states. When querying a failed task, the API operation itself still succeeds. You can determine the task failure by checking data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22534,12 +22830,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.</para>
+        /// <para>Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.</para>
+        /// <para>Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22597,12 +22893,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.</para>
+        /// <para>Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.</para>
+        /// <para>Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22660,12 +22956,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.</para>
+        /// <para>Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.</para>
+        /// <para>Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22684,12 +22980,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.</para>
+        /// <para>Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.</para>
+        /// <para>Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22708,12 +23004,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22775,12 +23071,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22842,12 +23138,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22866,12 +23162,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23412,16 +23708,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.</para>
+        /// <para>Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.</para>
-        /// <h3>Paging query</h3>
-        /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20, and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that paging is complete.</para>
+        /// <para>Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.</para>
+        /// <h3>Paging</h3>
+        /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20 and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.</para>
         /// <h3>Response content</h3>
-        /// <para>This operation returns the summary for the current page and does not return the complete deployment configurations or execution errors of the latest configurations. To query code packages, image sources, version execution results, and running instance statuses, use <c>items[].agentId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>.</para>
+        /// <para>This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use <c>items[].agentId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a> to query code packages, image sources, version execution results, and running instance statuses.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23471,16 +23767,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.</para>
+        /// <para>Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.</para>
-        /// <h3>Paging query</h3>
-        /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20, and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that paging is complete.</para>
+        /// <para>Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.</para>
+        /// <h3>Paging</h3>
+        /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20 and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.</para>
         /// <h3>Response content</h3>
-        /// <para>This operation returns the summary for the current page and does not return the complete deployment configurations or execution errors of the latest configurations. To query code packages, image sources, version execution results, and running instance statuses, use <c>items[].agentId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>.</para>
+        /// <para>This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use <c>items[].agentId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a> to query code packages, image sources, version execution results, and running instance statuses.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23530,16 +23826,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.</para>
+        /// <para>Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.</para>
-        /// <h3>Paging query</h3>
-        /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20, and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that paging is complete.</para>
+        /// <para>Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.</para>
+        /// <h3>Paging</h3>
+        /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20 and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.</para>
         /// <h3>Response content</h3>
-        /// <para>This operation returns the summary for the current page and does not return the complete deployment configurations or execution errors of the latest configurations. To query code packages, image sources, version execution results, and running instance statuses, use <c>items[].agentId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>.</para>
+        /// <para>This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use <c>items[].agentId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a> to query code packages, image sources, version execution results, and running instance statuses.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23558,16 +23854,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.</para>
+        /// <para>Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.</para>
-        /// <h3>Paging query</h3>
-        /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20, and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that paging is complete.</para>
+        /// <para>Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.</para>
+        /// <h3>Paging</h3>
+        /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20 and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.</para>
         /// <h3>Response content</h3>
-        /// <para>This operation returns the summary for the current page and does not return the complete deployment configurations or execution errors of the latest configurations. To query code packages, image sources, version execution results, and running instance statuses, use <c>items[].agentId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>.</para>
+        /// <para>This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use <c>items[].agentId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a> to query code packages, image sources, version execution results, and running instance statuses.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24882,12 +25178,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.</para>
+        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.</para>
+        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24937,12 +25233,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.</para>
+        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.</para>
+        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24992,12 +25288,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.</para>
+        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.</para>
+        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25016,12 +25312,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.</para>
+        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.</para>
+        /// <para>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25396,12 +25692,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询 MCP 引用</para>
+        /// <para>Queries the list of virtual MCP or agent resources that reference a specified MCP service in the current workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询 MCP 引用。校验仅返回报告，不修改网关工具配置。</para>
+        /// <para>Queries MCP references. Validation only returns a report and does not modify gateway tool configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25451,12 +25747,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询 MCP 引用</para>
+        /// <para>Queries the list of virtual MCP or agent resources that reference a specified MCP service in the current workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询 MCP 引用。校验仅返回报告，不修改网关工具配置。</para>
+        /// <para>Queries MCP references. Validation only returns a report and does not modify gateway tool configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25506,12 +25802,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询 MCP 引用</para>
+        /// <para>Queries the list of virtual MCP or agent resources that reference a specified MCP service in the current workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询 MCP 引用。校验仅返回报告，不修改网关工具配置。</para>
+        /// <para>Queries MCP references. Validation only returns a report and does not modify gateway tool configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25530,12 +25826,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询 MCP 引用</para>
+        /// <para>Queries the list of virtual MCP or agent resources that reference a specified MCP service in the current workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询 MCP 引用。校验仅返回报告，不修改网关工具配置。</para>
+        /// <para>Queries MCP references. Validation only returns a report and does not modify gateway tool configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25712,12 +26008,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25795,12 +26091,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25878,12 +26174,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25902,12 +26198,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29278,6 +29574,330 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListWorkspaceCrossAccountAcrConfigAgentsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceCrossAccountAcrConfigAgentsResponse
+        /// </returns>
+        public ListWorkspaceCrossAccountAcrConfigAgentsResponse ListWorkspaceCrossAccountAcrConfigAgentsWithOptions(string workspaceId, string instanceId, ListWorkspaceCrossAccountAcrConfigAgentsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListWorkspaceCrossAccountAcrConfigAgents",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/cross-account-acr-configs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/agents",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListWorkspaceCrossAccountAcrConfigAgentsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListWorkspaceCrossAccountAcrConfigAgentsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceCrossAccountAcrConfigAgentsResponse
+        /// </returns>
+        public async Task<ListWorkspaceCrossAccountAcrConfigAgentsResponse> ListWorkspaceCrossAccountAcrConfigAgentsWithOptionsAsync(string workspaceId, string instanceId, ListWorkspaceCrossAccountAcrConfigAgentsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListWorkspaceCrossAccountAcrConfigAgents",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/cross-account-acr-configs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/agents",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListWorkspaceCrossAccountAcrConfigAgentsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListWorkspaceCrossAccountAcrConfigAgentsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceCrossAccountAcrConfigAgentsResponse
+        /// </returns>
+        public ListWorkspaceCrossAccountAcrConfigAgentsResponse ListWorkspaceCrossAccountAcrConfigAgents(string workspaceId, string instanceId, ListWorkspaceCrossAccountAcrConfigAgentsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListWorkspaceCrossAccountAcrConfigAgentsWithOptions(workspaceId, instanceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListWorkspaceCrossAccountAcrConfigAgentsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceCrossAccountAcrConfigAgentsResponse
+        /// </returns>
+        public async Task<ListWorkspaceCrossAccountAcrConfigAgentsResponse> ListWorkspaceCrossAccountAcrConfigAgentsAsync(string workspaceId, string instanceId, ListWorkspaceCrossAccountAcrConfigAgentsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListWorkspaceCrossAccountAcrConfigAgentsWithOptionsAsync(workspaceId, instanceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListWorkspaceCrossAccountAcrConfigsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceCrossAccountAcrConfigsResponse
+        /// </returns>
+        public ListWorkspaceCrossAccountAcrConfigsResponse ListWorkspaceCrossAccountAcrConfigsWithOptions(string workspaceId, ListWorkspaceCrossAccountAcrConfigsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListWorkspaceCrossAccountAcrConfigs",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/cross-account-acr-configs",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListWorkspaceCrossAccountAcrConfigsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListWorkspaceCrossAccountAcrConfigsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceCrossAccountAcrConfigsResponse
+        /// </returns>
+        public async Task<ListWorkspaceCrossAccountAcrConfigsResponse> ListWorkspaceCrossAccountAcrConfigsWithOptionsAsync(string workspaceId, ListWorkspaceCrossAccountAcrConfigsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListWorkspaceCrossAccountAcrConfigs",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/cross-account-acr-configs",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListWorkspaceCrossAccountAcrConfigsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListWorkspaceCrossAccountAcrConfigsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceCrossAccountAcrConfigsResponse
+        /// </returns>
+        public ListWorkspaceCrossAccountAcrConfigsResponse ListWorkspaceCrossAccountAcrConfigs(string workspaceId, ListWorkspaceCrossAccountAcrConfigsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListWorkspaceCrossAccountAcrConfigsWithOptions(workspaceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListWorkspaceCrossAccountAcrConfigsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceCrossAccountAcrConfigsResponse
+        /// </returns>
+        public async Task<ListWorkspaceCrossAccountAcrConfigsResponse> ListWorkspaceCrossAccountAcrConfigsAsync(string workspaceId, ListWorkspaceCrossAccountAcrConfigsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListWorkspaceCrossAccountAcrConfigsWithOptionsAsync(workspaceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</para>
         /// </summary>
         /// 
@@ -31015,12 +31635,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resubmits the creation request for an existing image cache to recreate a cache that has not been successfully created.</para>
+        /// <para>Resubmits the creation request for an existing image cache to recreate caches that have not been successfully created.</para>
         /// <h3>Scope</h3>
-        /// <para>Pass <c>regionId</c>, <c>workspaceId</c>, and <c>clientToken</c> as query parameters, and use <c>imageId</c> to locate the cache. This operation is intended for ACR-sourced caches and re-verifies the source repository authorization before submission.</para>
+        /// <para>Pass <c>regionId</c>, <c>workspaceId</c>, and <c>clientToken</c> as query parameters, and use <c>imageId</c> to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.</para>
         /// <h3>Query retry results</h3>
-        /// <para>A successful response indicates that a retry acceptance snapshot is returned, but it does not mean that the creation is complete. Query the status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>. <c>READY</c> indicates that the cache is ready. If the status is <c>FAILED</c>, check the <c>error</c> field.
-        /// Currently, <c>clientToken</c> is only verified to be non-empty and does not guarantee deduplication or recovery of the original acceptance result based on this token.</para>
+        /// <para>A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>. <c>READY</c> indicates that the cache is ready. If the status is <c>FAILED</c>, check the <c>error</c> field.
+        /// Currently, <c>clientToken</c> is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -31091,12 +31711,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resubmits the creation request for an existing image cache to recreate a cache that has not been successfully created.</para>
+        /// <para>Resubmits the creation request for an existing image cache to recreate caches that have not been successfully created.</para>
         /// <h3>Scope</h3>
-        /// <para>Pass <c>regionId</c>, <c>workspaceId</c>, and <c>clientToken</c> as query parameters, and use <c>imageId</c> to locate the cache. This operation is intended for ACR-sourced caches and re-verifies the source repository authorization before submission.</para>
+        /// <para>Pass <c>regionId</c>, <c>workspaceId</c>, and <c>clientToken</c> as query parameters, and use <c>imageId</c> to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.</para>
         /// <h3>Query retry results</h3>
-        /// <para>A successful response indicates that a retry acceptance snapshot is returned, but it does not mean that the creation is complete. Query the status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>. <c>READY</c> indicates that the cache is ready. If the status is <c>FAILED</c>, check the <c>error</c> field.
-        /// Currently, <c>clientToken</c> is only verified to be non-empty and does not guarantee deduplication or recovery of the original acceptance result based on this token.</para>
+        /// <para>A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>. <c>READY</c> indicates that the cache is ready. If the status is <c>FAILED</c>, check the <c>error</c> field.
+        /// Currently, <c>clientToken</c> is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -31167,12 +31787,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resubmits the creation request for an existing image cache to recreate a cache that has not been successfully created.</para>
+        /// <para>Resubmits the creation request for an existing image cache to recreate caches that have not been successfully created.</para>
         /// <h3>Scope</h3>
-        /// <para>Pass <c>regionId</c>, <c>workspaceId</c>, and <c>clientToken</c> as query parameters, and use <c>imageId</c> to locate the cache. This operation is intended for ACR-sourced caches and re-verifies the source repository authorization before submission.</para>
+        /// <para>Pass <c>regionId</c>, <c>workspaceId</c>, and <c>clientToken</c> as query parameters, and use <c>imageId</c> to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.</para>
         /// <h3>Query retry results</h3>
-        /// <para>A successful response indicates that a retry acceptance snapshot is returned, but it does not mean that the creation is complete. Query the status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>. <c>READY</c> indicates that the cache is ready. If the status is <c>FAILED</c>, check the <c>error</c> field.
-        /// Currently, <c>clientToken</c> is only verified to be non-empty and does not guarantee deduplication or recovery of the original acceptance result based on this token.</para>
+        /// <para>A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>. <c>READY</c> indicates that the cache is ready. If the status is <c>FAILED</c>, check the <c>error</c> field.
+        /// Currently, <c>clientToken</c> is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31196,12 +31816,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resubmits the creation request for an existing image cache to recreate a cache that has not been successfully created.</para>
+        /// <para>Resubmits the creation request for an existing image cache to recreate caches that have not been successfully created.</para>
         /// <h3>Scope</h3>
-        /// <para>Pass <c>regionId</c>, <c>workspaceId</c>, and <c>clientToken</c> as query parameters, and use <c>imageId</c> to locate the cache. This operation is intended for ACR-sourced caches and re-verifies the source repository authorization before submission.</para>
+        /// <para>Pass <c>regionId</c>, <c>workspaceId</c>, and <c>clientToken</c> as query parameters, and use <c>imageId</c> to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.</para>
         /// <h3>Query retry results</h3>
-        /// <para>A successful response indicates that a retry acceptance snapshot is returned, but it does not mean that the creation is complete. Query the status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>. <c>READY</c> indicates that the cache is ready. If the status is <c>FAILED</c>, check the <c>error</c> field.
-        /// Currently, <c>clientToken</c> is only verified to be non-empty and does not guarantee deduplication or recovery of the original acceptance result based on this token.</para>
+        /// <para>A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>. <c>READY</c> indicates that the cache is ready. If the status is <c>FAILED</c>, check the <c>error</c> field.
+        /// Currently, <c>clientToken</c> is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31496,12 +32116,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
+        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
+        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -31553,12 +32173,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
+        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
+        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -31610,12 +32230,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
+        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
+        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31634,12 +32254,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
+        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
+        /// <para>Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -32824,12 +33444,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
+        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
+        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -32881,12 +33501,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
+        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
+        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -32938,12 +33558,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
+        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
+        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -32962,12 +33582,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
+        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
+        /// <para>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -32986,12 +33606,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
+        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
+        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -33049,12 +33669,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
+        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
+        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -33112,12 +33732,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
+        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
+        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -33136,12 +33756,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
+        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
+        /// <para>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -33730,57 +34350,57 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call the GetCustomAgent operation to query the update result.</para>
+        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.</para>
         /// <h3>Update rules</h3>
-        /// <para>Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+        /// <para>Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
         /// The update rules for each configuration are as follows.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Configuration</th>
-        /// <th>Update method and precautions</th>
+        /// <th>Update rules and precautions</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>name</c></td>
-        /// <td>Omitted to retain the original name. It cannot be <c>null</c> or a blank string.</td>
+        /// <td>If omitted, the original name is retained. It cannot be <c>null</c> or a string of whitespace characters.</td>
         /// </tr>
         /// <tr>
         /// <td><c>description</c></td>
-        /// <td>Omitted to retain the original description. Pass <c>null</c> to clear the description.</td>
+        /// <td>If omitted, the original description is retained. Set to <c>null</c> to purge the description.</td>
         /// </tr>
         /// <tr>
         /// <td><c>artifact</c></td>
-        /// <td>When submitting, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
+        /// <td>When committing, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
         /// </tr>
         /// <tr>
         /// <td><c>runtime</c></td>
-        /// <td>When submitting, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, submit the complete <c>hpa</c>.</td>
+        /// <td>When committing, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, commit the complete <c>hpa</c> object.</td>
         /// </tr>
         /// <tr>
         /// <td><c>environment</c></td>
-        /// <td>The environment variable list is replaced as a whole. You must include all variables that need to be retained.</td>
+        /// <td>The environment variable list is replaced in its entirety. You must include all variables that you want to retain.</td>
         /// </tr>
         /// <tr>
         /// <td><c>network</c></td>
-        /// <td>When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
+        /// <td>When committing, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>healthCheck</c></td>
-        /// <td>When submitting, you must specify <c>port</c>. Other unspecified configurations use default values. Pass <c>null</c> to remove the health check.</td>
+        /// <td>When committing, you must specify <c>port</c>. Unspecified fields use default values. Set to <c>null</c> to remove the health check.</td>
         /// </tr>
         /// <tr>
         /// <td><c>logging</c></td>
-        /// <td>When submitting <c>logging.sls</c>, specify non-empty <c>project</c> and <c>logstore</c> at the same time.</td>
+        /// <td>When committing <c>logging.sls</c>, you must specify both <c>project</c> and <c>logstore</c> with non-empty values.</td>
         /// </tr>
         /// <tr>
         /// <td><c>protocol</c>, <c>ossMounts</c>, <c>agenticFsMounts</c></td>
-        /// <td>When submitting, the corresponding list is replaced as a whole. Pass <c>[]</c> to clear the corresponding list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
+        /// <td>When committing, the corresponding list is replaced in its entirety. Pass <c>[]</c> to clear the list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Deployment artifacts</h3>
@@ -33794,15 +34414,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>When updating the image tag, also provide <c>artifact.port</c>, as well as <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
+        /// <td>When updating the image label, also provide <c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>Set <c>artifact.container.type=custom</c>, provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and tag fields in <c>container</c>.</td>
+        /// <td>Settings: <c>artifact.container.type=custom</c>. Provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and label fields in <c>container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>Provide <c>artifact.port</c>, as well as <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not submit <c>container</c> at the same time.</td>
+        /// <td>Provide <c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not commit <c>container</c> at the same time.</td>
         /// </tr>
         /// <tr>
         /// <td><b>Custom images</b></td>
@@ -33810,21 +34430,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <list type="bullet">
-        /// <item><description><c>customImage</c> must include the complete image address <c>image</c> and the independent pull network <c>pullNetwork</c>. The image address does not include a protocol or user information, and supports addresses with tags or digests.</description></item>
-        /// <item><description>For public network pulling, set <c>pullNetwork.type=public</c> and do not include VPC fields. For VPC pulling, set <c>type=vpc</c> and provide <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c> at the same time. The image pull network and the agent runtime network are configured separately.</description></item>
-        /// <item><description>When repository authentication is required, provide non-empty <c>username</c> and <c>password</c> at the same time. For anonymous access, omit both. The response does not return the password.</description></item>
-        /// <item><description>Omitting the entire <c>customImage</c> retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.</description></item>
-        /// <item><description>Custom images and code packages do not support enabling <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. When this field is omitted for a custom image, it is treated as <c>false</c>. When switching to a code package, if the original configuration is <c>true</c>, you must explicitly change it to <c>false</c>. When updating other sources, omitting this field retains the original value.
+        /// <item><description><c>customImage</c> must include the full image address <c>image</c> and the dedicated pull network <c>pullNetwork</c>. The image address must not contain a protocol or user information, and can include a label or summary.</description></item>
+        /// <item><description>To pull over the Internet, set <c>pullNetwork.type=public</c> and do not include VPC fields. To pull over a VPC, set <c>type=vpc</c> and specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>. The image pull network and the agent runtime network are configured separately.</description></item>
+        /// <item><description>If repository authentication is required, specify both <c>username</c> and <c>password</c> with non-empty values. For anonymous access, omit both. The password is not returned in the response.</description></item>
+        /// <item><description>Omitting the entire <c>customImage</c> object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.</description></item>
+        /// <item><description>Custom images and code packages do not support <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. If omitted for custom images, it defaults to <c>false</c>. When switching to a code package, if the original value is <c>true</c>, you must explicitly set it to <c>false</c>. For other sources, omitting this field retains the original value.
         /// <b>Code packages</b></description></item>
-        /// <item><description>Supports ZIP or TAR.GZ. The compressed package size cannot exceed <c>500000000</c> bytes. Dependencies are packaged by the caller. The platform does not perform online building or dependency installation.</description></item>
-        /// <item><description>Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the available <c>languageRuntime</c>.</description></item>
-        /// <item><description><c>sourceUri</c> supports <c>oss://</c> addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.</description></item>
-        /// <item><description>For local code packages, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file according to the response information, and then submit the returned <c>sourceUri</c>.</description></item>
-        /// <item><description>The new source verifies read permissions, objects, and sizes before acceptance, and transfers them to a fixed platform copy. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.</description></item>
+        /// <item><description>Supports ZIP or TAR.GZ formats. The compressed package size must not exceed <c>500000000</c> bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.</description></item>
+        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query active <c>languageRuntime</c> values.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.</description></item>
+        /// <item><description>For local code packages, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file based on the response, and then commit the returned <c>sourceUri</c>.</description></item>
+        /// <item><description>Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.</description></item>
         /// </list>
-        /// <h3>Runtime configuration and elasticity</h3>
-        /// <para>Omitting the entire <c>runtime</c> retains the original runtime configuration. When submitting <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
-        /// If you submit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, submit the complete <c>hpa</c>.</b></para>
+        /// <h3>Runtime configuration and auto-scaling</h3>
+        /// <para>Omitting the entire <c>runtime</c> object retains the original runtime configuration. When committing <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
+        /// If you commit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, commit the complete <c>hpa</c> object.</b></para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -33836,7 +34456,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tbody><tr>
         /// <td><c>enabled</c></td>
         /// <td><c>false</c></td>
-        /// <td>Specifies whether to enable elastic scaling.</td>
+        /// <td>Specifies whether to enable auto-scaling.</td>
         /// </tr>
         /// <tr>
         /// <td><c>minSandboxCount</c></td>
@@ -33846,7 +34466,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>maxSandboxCount</c></td>
         /// <td><c>10</c></td>
-        /// <td>The maximum number of instances, which cannot be less than the minimum number.</td>
+        /// <td>The maximum number of instances, which must not be less than the minimum.</td>
         /// </tr>
         /// <tr>
         /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
@@ -33870,21 +34490,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Network and mounts</h3>
-        /// <para>Omitting the entire <c>network</c> retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
-        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c> at the same time. Do not submit only one of them.
-        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. When updating either list, you must include all mount items that need to be retained in the list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts. You cannot use <c>null</c> to clear them.
-        /// In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <c>mountPath</c> is the absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.</para>
+        /// <para>Omitting the entire <c>network</c> object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
+        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Do not submit only one of them.
+        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts, but you cannot use <c>null</c> to clear them.
+        /// In this operation, ACR images, custom images, and code packages use the same user mount target rules: <c>mountPath</c> is an absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.</para>
         /// <h3>Environment variables</h3>
-        /// <para>Omitting the entire <c>environment</c> retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced as a whole with the current list. You must include all variables that need to be retained.
-        /// The following methods all clear the environment variables configured by the user:</para>
+        /// <para>Omitting the entire <c>environment</c> object retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
+        /// The following methods clear the user-configured environment variables:</para>
         /// <list type="bullet">
         /// <item><description><c>environment.variables=[]</c>.</description></item>
         /// <item><description><c>environment=null</c>.</description></item>
-        /// <item><description>Submit <c>environment</c> but omit <c>variables</c>, such as <c>environment={}</c>.
+        /// <item><description>Submitting <c>environment</c> but omitting <c>variables</c>, such as <c>environment={}</c>.
         /// Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.</description></item>
         /// </list>
         /// <h3>Health checks and logging</h3>
-        /// <para>Omitting the entire <c>healthCheck</c> retains the original configuration. Pass <c>null</c> to remove the health check. When submitting this object, you must specify <c>port</c>. Other unspecified items use the following default values.</para>
+        /// <para>Omitting the entire <c>healthCheck</c> object retains the original configuration. Setting it to <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Unspecified items use the following default values.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -33913,7 +34533,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be provided at the same time and cannot be empty.</td>
+        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be specified at the same time and cannot be empty.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -33940,7 +34560,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry.</td>
+        /// <td>The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
@@ -33951,7 +34571,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>A snapshot of the number of instances counted by phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can continue to query later. <c>succeeded</c> indicates that the configuration is processed successfully. When the value is <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
+        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can query again later. <c>succeeded</c> indicates that the configuration is processed successfully. If <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -34020,57 +34640,57 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call the GetCustomAgent operation to query the update result.</para>
+        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.</para>
         /// <h3>Update rules</h3>
-        /// <para>Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+        /// <para>Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
         /// The update rules for each configuration are as follows.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Configuration</th>
-        /// <th>Update method and precautions</th>
+        /// <th>Update rules and precautions</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>name</c></td>
-        /// <td>Omitted to retain the original name. It cannot be <c>null</c> or a blank string.</td>
+        /// <td>If omitted, the original name is retained. It cannot be <c>null</c> or a string of whitespace characters.</td>
         /// </tr>
         /// <tr>
         /// <td><c>description</c></td>
-        /// <td>Omitted to retain the original description. Pass <c>null</c> to clear the description.</td>
+        /// <td>If omitted, the original description is retained. Set to <c>null</c> to purge the description.</td>
         /// </tr>
         /// <tr>
         /// <td><c>artifact</c></td>
-        /// <td>When submitting, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
+        /// <td>When committing, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
         /// </tr>
         /// <tr>
         /// <td><c>runtime</c></td>
-        /// <td>When submitting, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, submit the complete <c>hpa</c>.</td>
+        /// <td>When committing, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, commit the complete <c>hpa</c> object.</td>
         /// </tr>
         /// <tr>
         /// <td><c>environment</c></td>
-        /// <td>The environment variable list is replaced as a whole. You must include all variables that need to be retained.</td>
+        /// <td>The environment variable list is replaced in its entirety. You must include all variables that you want to retain.</td>
         /// </tr>
         /// <tr>
         /// <td><c>network</c></td>
-        /// <td>When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
+        /// <td>When committing, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>healthCheck</c></td>
-        /// <td>When submitting, you must specify <c>port</c>. Other unspecified configurations use default values. Pass <c>null</c> to remove the health check.</td>
+        /// <td>When committing, you must specify <c>port</c>. Unspecified fields use default values. Set to <c>null</c> to remove the health check.</td>
         /// </tr>
         /// <tr>
         /// <td><c>logging</c></td>
-        /// <td>When submitting <c>logging.sls</c>, specify non-empty <c>project</c> and <c>logstore</c> at the same time.</td>
+        /// <td>When committing <c>logging.sls</c>, you must specify both <c>project</c> and <c>logstore</c> with non-empty values.</td>
         /// </tr>
         /// <tr>
         /// <td><c>protocol</c>, <c>ossMounts</c>, <c>agenticFsMounts</c></td>
-        /// <td>When submitting, the corresponding list is replaced as a whole. Pass <c>[]</c> to clear the corresponding list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
+        /// <td>When committing, the corresponding list is replaced in its entirety. Pass <c>[]</c> to clear the list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Deployment artifacts</h3>
@@ -34084,15 +34704,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>When updating the image tag, also provide <c>artifact.port</c>, as well as <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
+        /// <td>When updating the image label, also provide <c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>Set <c>artifact.container.type=custom</c>, provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and tag fields in <c>container</c>.</td>
+        /// <td>Settings: <c>artifact.container.type=custom</c>. Provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and label fields in <c>container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>Provide <c>artifact.port</c>, as well as <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not submit <c>container</c> at the same time.</td>
+        /// <td>Provide <c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not commit <c>container</c> at the same time.</td>
         /// </tr>
         /// <tr>
         /// <td><b>Custom images</b></td>
@@ -34100,21 +34720,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <list type="bullet">
-        /// <item><description><c>customImage</c> must include the complete image address <c>image</c> and the independent pull network <c>pullNetwork</c>. The image address does not include a protocol or user information, and supports addresses with tags or digests.</description></item>
-        /// <item><description>For public network pulling, set <c>pullNetwork.type=public</c> and do not include VPC fields. For VPC pulling, set <c>type=vpc</c> and provide <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c> at the same time. The image pull network and the agent runtime network are configured separately.</description></item>
-        /// <item><description>When repository authentication is required, provide non-empty <c>username</c> and <c>password</c> at the same time. For anonymous access, omit both. The response does not return the password.</description></item>
-        /// <item><description>Omitting the entire <c>customImage</c> retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.</description></item>
-        /// <item><description>Custom images and code packages do not support enabling <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. When this field is omitted for a custom image, it is treated as <c>false</c>. When switching to a code package, if the original configuration is <c>true</c>, you must explicitly change it to <c>false</c>. When updating other sources, omitting this field retains the original value.
+        /// <item><description><c>customImage</c> must include the full image address <c>image</c> and the dedicated pull network <c>pullNetwork</c>. The image address must not contain a protocol or user information, and can include a label or summary.</description></item>
+        /// <item><description>To pull over the Internet, set <c>pullNetwork.type=public</c> and do not include VPC fields. To pull over a VPC, set <c>type=vpc</c> and specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>. The image pull network and the agent runtime network are configured separately.</description></item>
+        /// <item><description>If repository authentication is required, specify both <c>username</c> and <c>password</c> with non-empty values. For anonymous access, omit both. The password is not returned in the response.</description></item>
+        /// <item><description>Omitting the entire <c>customImage</c> object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.</description></item>
+        /// <item><description>Custom images and code packages do not support <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. If omitted for custom images, it defaults to <c>false</c>. When switching to a code package, if the original value is <c>true</c>, you must explicitly set it to <c>false</c>. For other sources, omitting this field retains the original value.
         /// <b>Code packages</b></description></item>
-        /// <item><description>Supports ZIP or TAR.GZ. The compressed package size cannot exceed <c>500000000</c> bytes. Dependencies are packaged by the caller. The platform does not perform online building or dependency installation.</description></item>
-        /// <item><description>Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the available <c>languageRuntime</c>.</description></item>
-        /// <item><description><c>sourceUri</c> supports <c>oss://</c> addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.</description></item>
-        /// <item><description>For local code packages, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file according to the response information, and then submit the returned <c>sourceUri</c>.</description></item>
-        /// <item><description>The new source verifies read permissions, objects, and sizes before acceptance, and transfers them to a fixed platform copy. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.</description></item>
+        /// <item><description>Supports ZIP or TAR.GZ formats. The compressed package size must not exceed <c>500000000</c> bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.</description></item>
+        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query active <c>languageRuntime</c> values.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.</description></item>
+        /// <item><description>For local code packages, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file based on the response, and then commit the returned <c>sourceUri</c>.</description></item>
+        /// <item><description>Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.</description></item>
         /// </list>
-        /// <h3>Runtime configuration and elasticity</h3>
-        /// <para>Omitting the entire <c>runtime</c> retains the original runtime configuration. When submitting <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
-        /// If you submit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, submit the complete <c>hpa</c>.</b></para>
+        /// <h3>Runtime configuration and auto-scaling</h3>
+        /// <para>Omitting the entire <c>runtime</c> object retains the original runtime configuration. When committing <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
+        /// If you commit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, commit the complete <c>hpa</c> object.</b></para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -34126,7 +34746,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tbody><tr>
         /// <td><c>enabled</c></td>
         /// <td><c>false</c></td>
-        /// <td>Specifies whether to enable elastic scaling.</td>
+        /// <td>Specifies whether to enable auto-scaling.</td>
         /// </tr>
         /// <tr>
         /// <td><c>minSandboxCount</c></td>
@@ -34136,7 +34756,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>maxSandboxCount</c></td>
         /// <td><c>10</c></td>
-        /// <td>The maximum number of instances, which cannot be less than the minimum number.</td>
+        /// <td>The maximum number of instances, which must not be less than the minimum.</td>
         /// </tr>
         /// <tr>
         /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
@@ -34160,21 +34780,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Network and mounts</h3>
-        /// <para>Omitting the entire <c>network</c> retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
-        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c> at the same time. Do not submit only one of them.
-        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. When updating either list, you must include all mount items that need to be retained in the list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts. You cannot use <c>null</c> to clear them.
-        /// In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <c>mountPath</c> is the absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.</para>
+        /// <para>Omitting the entire <c>network</c> object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
+        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Do not submit only one of them.
+        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts, but you cannot use <c>null</c> to clear them.
+        /// In this operation, ACR images, custom images, and code packages use the same user mount target rules: <c>mountPath</c> is an absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.</para>
         /// <h3>Environment variables</h3>
-        /// <para>Omitting the entire <c>environment</c> retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced as a whole with the current list. You must include all variables that need to be retained.
-        /// The following methods all clear the environment variables configured by the user:</para>
+        /// <para>Omitting the entire <c>environment</c> object retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
+        /// The following methods clear the user-configured environment variables:</para>
         /// <list type="bullet">
         /// <item><description><c>environment.variables=[]</c>.</description></item>
         /// <item><description><c>environment=null</c>.</description></item>
-        /// <item><description>Submit <c>environment</c> but omit <c>variables</c>, such as <c>environment={}</c>.
+        /// <item><description>Submitting <c>environment</c> but omitting <c>variables</c>, such as <c>environment={}</c>.
         /// Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.</description></item>
         /// </list>
         /// <h3>Health checks and logging</h3>
-        /// <para>Omitting the entire <c>healthCheck</c> retains the original configuration. Pass <c>null</c> to remove the health check. When submitting this object, you must specify <c>port</c>. Other unspecified items use the following default values.</para>
+        /// <para>Omitting the entire <c>healthCheck</c> object retains the original configuration. Setting it to <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Unspecified items use the following default values.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -34203,7 +34823,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be provided at the same time and cannot be empty.</td>
+        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be specified at the same time and cannot be empty.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -34230,7 +34850,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry.</td>
+        /// <td>The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
@@ -34241,7 +34861,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>A snapshot of the number of instances counted by phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can continue to query later. <c>succeeded</c> indicates that the configuration is processed successfully. When the value is <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
+        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can query again later. <c>succeeded</c> indicates that the configuration is processed successfully. If <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -34310,57 +34930,57 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call the GetCustomAgent operation to query the update result.</para>
+        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.</para>
         /// <h3>Update rules</h3>
-        /// <para>Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+        /// <para>Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
         /// The update rules for each configuration are as follows.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Configuration</th>
-        /// <th>Update method and precautions</th>
+        /// <th>Update rules and precautions</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>name</c></td>
-        /// <td>Omitted to retain the original name. It cannot be <c>null</c> or a blank string.</td>
+        /// <td>If omitted, the original name is retained. It cannot be <c>null</c> or a string of whitespace characters.</td>
         /// </tr>
         /// <tr>
         /// <td><c>description</c></td>
-        /// <td>Omitted to retain the original description. Pass <c>null</c> to clear the description.</td>
+        /// <td>If omitted, the original description is retained. Set to <c>null</c> to purge the description.</td>
         /// </tr>
         /// <tr>
         /// <td><c>artifact</c></td>
-        /// <td>When submitting, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
+        /// <td>When committing, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
         /// </tr>
         /// <tr>
         /// <td><c>runtime</c></td>
-        /// <td>When submitting, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, submit the complete <c>hpa</c>.</td>
+        /// <td>When committing, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, commit the complete <c>hpa</c> object.</td>
         /// </tr>
         /// <tr>
         /// <td><c>environment</c></td>
-        /// <td>The environment variable list is replaced as a whole. You must include all variables that need to be retained.</td>
+        /// <td>The environment variable list is replaced in its entirety. You must include all variables that you want to retain.</td>
         /// </tr>
         /// <tr>
         /// <td><c>network</c></td>
-        /// <td>When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
+        /// <td>When committing, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>healthCheck</c></td>
-        /// <td>When submitting, you must specify <c>port</c>. Other unspecified configurations use default values. Pass <c>null</c> to remove the health check.</td>
+        /// <td>When committing, you must specify <c>port</c>. Unspecified fields use default values. Set to <c>null</c> to remove the health check.</td>
         /// </tr>
         /// <tr>
         /// <td><c>logging</c></td>
-        /// <td>When submitting <c>logging.sls</c>, specify non-empty <c>project</c> and <c>logstore</c> at the same time.</td>
+        /// <td>When committing <c>logging.sls</c>, you must specify both <c>project</c> and <c>logstore</c> with non-empty values.</td>
         /// </tr>
         /// <tr>
         /// <td><c>protocol</c>, <c>ossMounts</c>, <c>agenticFsMounts</c></td>
-        /// <td>When submitting, the corresponding list is replaced as a whole. Pass <c>[]</c> to clear the corresponding list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
+        /// <td>When committing, the corresponding list is replaced in its entirety. Pass <c>[]</c> to clear the list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Deployment artifacts</h3>
@@ -34374,15 +34994,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>When updating the image tag, also provide <c>artifact.port</c>, as well as <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
+        /// <td>When updating the image label, also provide <c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>Set <c>artifact.container.type=custom</c>, provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and tag fields in <c>container</c>.</td>
+        /// <td>Settings: <c>artifact.container.type=custom</c>. Provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and label fields in <c>container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>Provide <c>artifact.port</c>, as well as <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not submit <c>container</c> at the same time.</td>
+        /// <td>Provide <c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not commit <c>container</c> at the same time.</td>
         /// </tr>
         /// <tr>
         /// <td><b>Custom images</b></td>
@@ -34390,21 +35010,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <list type="bullet">
-        /// <item><description><c>customImage</c> must include the complete image address <c>image</c> and the independent pull network <c>pullNetwork</c>. The image address does not include a protocol or user information, and supports addresses with tags or digests.</description></item>
-        /// <item><description>For public network pulling, set <c>pullNetwork.type=public</c> and do not include VPC fields. For VPC pulling, set <c>type=vpc</c> and provide <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c> at the same time. The image pull network and the agent runtime network are configured separately.</description></item>
-        /// <item><description>When repository authentication is required, provide non-empty <c>username</c> and <c>password</c> at the same time. For anonymous access, omit both. The response does not return the password.</description></item>
-        /// <item><description>Omitting the entire <c>customImage</c> retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.</description></item>
-        /// <item><description>Custom images and code packages do not support enabling <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. When this field is omitted for a custom image, it is treated as <c>false</c>. When switching to a code package, if the original configuration is <c>true</c>, you must explicitly change it to <c>false</c>. When updating other sources, omitting this field retains the original value.
+        /// <item><description><c>customImage</c> must include the full image address <c>image</c> and the dedicated pull network <c>pullNetwork</c>. The image address must not contain a protocol or user information, and can include a label or summary.</description></item>
+        /// <item><description>To pull over the Internet, set <c>pullNetwork.type=public</c> and do not include VPC fields. To pull over a VPC, set <c>type=vpc</c> and specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>. The image pull network and the agent runtime network are configured separately.</description></item>
+        /// <item><description>If repository authentication is required, specify both <c>username</c> and <c>password</c> with non-empty values. For anonymous access, omit both. The password is not returned in the response.</description></item>
+        /// <item><description>Omitting the entire <c>customImage</c> object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.</description></item>
+        /// <item><description>Custom images and code packages do not support <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. If omitted for custom images, it defaults to <c>false</c>. When switching to a code package, if the original value is <c>true</c>, you must explicitly set it to <c>false</c>. For other sources, omitting this field retains the original value.
         /// <b>Code packages</b></description></item>
-        /// <item><description>Supports ZIP or TAR.GZ. The compressed package size cannot exceed <c>500000000</c> bytes. Dependencies are packaged by the caller. The platform does not perform online building or dependency installation.</description></item>
-        /// <item><description>Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the available <c>languageRuntime</c>.</description></item>
-        /// <item><description><c>sourceUri</c> supports <c>oss://</c> addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.</description></item>
-        /// <item><description>For local code packages, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file according to the response information, and then submit the returned <c>sourceUri</c>.</description></item>
-        /// <item><description>The new source verifies read permissions, objects, and sizes before acceptance, and transfers them to a fixed platform copy. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.</description></item>
+        /// <item><description>Supports ZIP or TAR.GZ formats. The compressed package size must not exceed <c>500000000</c> bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.</description></item>
+        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query active <c>languageRuntime</c> values.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.</description></item>
+        /// <item><description>For local code packages, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file based on the response, and then commit the returned <c>sourceUri</c>.</description></item>
+        /// <item><description>Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.</description></item>
         /// </list>
-        /// <h3>Runtime configuration and elasticity</h3>
-        /// <para>Omitting the entire <c>runtime</c> retains the original runtime configuration. When submitting <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
-        /// If you submit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, submit the complete <c>hpa</c>.</b></para>
+        /// <h3>Runtime configuration and auto-scaling</h3>
+        /// <para>Omitting the entire <c>runtime</c> object retains the original runtime configuration. When committing <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
+        /// If you commit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, commit the complete <c>hpa</c> object.</b></para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -34416,7 +35036,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tbody><tr>
         /// <td><c>enabled</c></td>
         /// <td><c>false</c></td>
-        /// <td>Specifies whether to enable elastic scaling.</td>
+        /// <td>Specifies whether to enable auto-scaling.</td>
         /// </tr>
         /// <tr>
         /// <td><c>minSandboxCount</c></td>
@@ -34426,7 +35046,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>maxSandboxCount</c></td>
         /// <td><c>10</c></td>
-        /// <td>The maximum number of instances, which cannot be less than the minimum number.</td>
+        /// <td>The maximum number of instances, which must not be less than the minimum.</td>
         /// </tr>
         /// <tr>
         /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
@@ -34450,21 +35070,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Network and mounts</h3>
-        /// <para>Omitting the entire <c>network</c> retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
-        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c> at the same time. Do not submit only one of them.
-        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. When updating either list, you must include all mount items that need to be retained in the list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts. You cannot use <c>null</c> to clear them.
-        /// In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <c>mountPath</c> is the absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.</para>
+        /// <para>Omitting the entire <c>network</c> object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
+        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Do not submit only one of them.
+        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts, but you cannot use <c>null</c> to clear them.
+        /// In this operation, ACR images, custom images, and code packages use the same user mount target rules: <c>mountPath</c> is an absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.</para>
         /// <h3>Environment variables</h3>
-        /// <para>Omitting the entire <c>environment</c> retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced as a whole with the current list. You must include all variables that need to be retained.
-        /// The following methods all clear the environment variables configured by the user:</para>
+        /// <para>Omitting the entire <c>environment</c> object retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
+        /// The following methods clear the user-configured environment variables:</para>
         /// <list type="bullet">
         /// <item><description><c>environment.variables=[]</c>.</description></item>
         /// <item><description><c>environment=null</c>.</description></item>
-        /// <item><description>Submit <c>environment</c> but omit <c>variables</c>, such as <c>environment={}</c>.
+        /// <item><description>Submitting <c>environment</c> but omitting <c>variables</c>, such as <c>environment={}</c>.
         /// Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.</description></item>
         /// </list>
         /// <h3>Health checks and logging</h3>
-        /// <para>Omitting the entire <c>healthCheck</c> retains the original configuration. Pass <c>null</c> to remove the health check. When submitting this object, you must specify <c>port</c>. Other unspecified items use the following default values.</para>
+        /// <para>Omitting the entire <c>healthCheck</c> object retains the original configuration. Setting it to <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Unspecified items use the following default values.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -34493,7 +35113,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be provided at the same time and cannot be empty.</td>
+        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be specified at the same time and cannot be empty.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -34520,7 +35140,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry.</td>
+        /// <td>The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
@@ -34531,7 +35151,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>A snapshot of the number of instances counted by phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can continue to query later. <c>succeeded</c> indicates that the configuration is processed successfully. When the value is <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
+        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can query again later. <c>succeeded</c> indicates that the configuration is processed successfully. If <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -34561,57 +35181,57 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call the GetCustomAgent operation to query the update result.</para>
+        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.</para>
         /// <h3>Update rules</h3>
-        /// <para>Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+        /// <para>Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
         /// The update rules for each configuration are as follows.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Configuration</th>
-        /// <th>Update method and precautions</th>
+        /// <th>Update rules and precautions</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>name</c></td>
-        /// <td>Omitted to retain the original name. It cannot be <c>null</c> or a blank string.</td>
+        /// <td>If omitted, the original name is retained. It cannot be <c>null</c> or a string of whitespace characters.</td>
         /// </tr>
         /// <tr>
         /// <td><c>description</c></td>
-        /// <td>Omitted to retain the original description. Pass <c>null</c> to clear the description.</td>
+        /// <td>If omitted, the original description is retained. Set to <c>null</c> to purge the description.</td>
         /// </tr>
         /// <tr>
         /// <td><c>artifact</c></td>
-        /// <td>When submitting, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
+        /// <td>When committing, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
         /// </tr>
         /// <tr>
         /// <td><c>runtime</c></td>
-        /// <td>When submitting, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, submit the complete <c>hpa</c>.</td>
+        /// <td>When committing, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, commit the complete <c>hpa</c> object.</td>
         /// </tr>
         /// <tr>
         /// <td><c>environment</c></td>
-        /// <td>The environment variable list is replaced as a whole. You must include all variables that need to be retained.</td>
+        /// <td>The environment variable list is replaced in its entirety. You must include all variables that you want to retain.</td>
         /// </tr>
         /// <tr>
         /// <td><c>network</c></td>
-        /// <td>When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
+        /// <td>When committing, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>healthCheck</c></td>
-        /// <td>When submitting, you must specify <c>port</c>. Other unspecified configurations use default values. Pass <c>null</c> to remove the health check.</td>
+        /// <td>When committing, you must specify <c>port</c>. Unspecified fields use default values. Set to <c>null</c> to remove the health check.</td>
         /// </tr>
         /// <tr>
         /// <td><c>logging</c></td>
-        /// <td>When submitting <c>logging.sls</c>, specify non-empty <c>project</c> and <c>logstore</c> at the same time.</td>
+        /// <td>When committing <c>logging.sls</c>, you must specify both <c>project</c> and <c>logstore</c> with non-empty values.</td>
         /// </tr>
         /// <tr>
         /// <td><c>protocol</c>, <c>ossMounts</c>, <c>agenticFsMounts</c></td>
-        /// <td>When submitting, the corresponding list is replaced as a whole. Pass <c>[]</c> to clear the corresponding list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
+        /// <td>When committing, the corresponding list is replaced in its entirety. Pass <c>[]</c> to clear the list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Deployment artifacts</h3>
@@ -34625,15 +35245,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>When updating the image tag, also provide <c>artifact.port</c>, as well as <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
+        /// <td>When updating the image label, also provide <c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>Set <c>artifact.container.type=custom</c>, provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and tag fields in <c>container</c>.</td>
+        /// <td>Settings: <c>artifact.container.type=custom</c>. Provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and label fields in <c>container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>Provide <c>artifact.port</c>, as well as <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not submit <c>container</c> at the same time.</td>
+        /// <td>Provide <c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not commit <c>container</c> at the same time.</td>
         /// </tr>
         /// <tr>
         /// <td><b>Custom images</b></td>
@@ -34641,21 +35261,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <list type="bullet">
-        /// <item><description><c>customImage</c> must include the complete image address <c>image</c> and the independent pull network <c>pullNetwork</c>. The image address does not include a protocol or user information, and supports addresses with tags or digests.</description></item>
-        /// <item><description>For public network pulling, set <c>pullNetwork.type=public</c> and do not include VPC fields. For VPC pulling, set <c>type=vpc</c> and provide <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c> at the same time. The image pull network and the agent runtime network are configured separately.</description></item>
-        /// <item><description>When repository authentication is required, provide non-empty <c>username</c> and <c>password</c> at the same time. For anonymous access, omit both. The response does not return the password.</description></item>
-        /// <item><description>Omitting the entire <c>customImage</c> retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.</description></item>
-        /// <item><description>Custom images and code packages do not support enabling <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. When this field is omitted for a custom image, it is treated as <c>false</c>. When switching to a code package, if the original configuration is <c>true</c>, you must explicitly change it to <c>false</c>. When updating other sources, omitting this field retains the original value.
+        /// <item><description><c>customImage</c> must include the full image address <c>image</c> and the dedicated pull network <c>pullNetwork</c>. The image address must not contain a protocol or user information, and can include a label or summary.</description></item>
+        /// <item><description>To pull over the Internet, set <c>pullNetwork.type=public</c> and do not include VPC fields. To pull over a VPC, set <c>type=vpc</c> and specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>. The image pull network and the agent runtime network are configured separately.</description></item>
+        /// <item><description>If repository authentication is required, specify both <c>username</c> and <c>password</c> with non-empty values. For anonymous access, omit both. The password is not returned in the response.</description></item>
+        /// <item><description>Omitting the entire <c>customImage</c> object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.</description></item>
+        /// <item><description>Custom images and code packages do not support <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. If omitted for custom images, it defaults to <c>false</c>. When switching to a code package, if the original value is <c>true</c>, you must explicitly set it to <c>false</c>. For other sources, omitting this field retains the original value.
         /// <b>Code packages</b></description></item>
-        /// <item><description>Supports ZIP or TAR.GZ. The compressed package size cannot exceed <c>500000000</c> bytes. Dependencies are packaged by the caller. The platform does not perform online building or dependency installation.</description></item>
-        /// <item><description>Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the available <c>languageRuntime</c>.</description></item>
-        /// <item><description><c>sourceUri</c> supports <c>oss://</c> addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.</description></item>
-        /// <item><description>For local code packages, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file according to the response information, and then submit the returned <c>sourceUri</c>.</description></item>
-        /// <item><description>The new source verifies read permissions, objects, and sizes before acceptance, and transfers them to a fixed platform copy. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.</description></item>
+        /// <item><description>Supports ZIP or TAR.GZ formats. The compressed package size must not exceed <c>500000000</c> bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.</description></item>
+        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query active <c>languageRuntime</c> values.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.</description></item>
+        /// <item><description>For local code packages, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file based on the response, and then commit the returned <c>sourceUri</c>.</description></item>
+        /// <item><description>Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.</description></item>
         /// </list>
-        /// <h3>Runtime configuration and elasticity</h3>
-        /// <para>Omitting the entire <c>runtime</c> retains the original runtime configuration. When submitting <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
-        /// If you submit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, submit the complete <c>hpa</c>.</b></para>
+        /// <h3>Runtime configuration and auto-scaling</h3>
+        /// <para>Omitting the entire <c>runtime</c> object retains the original runtime configuration. When committing <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
+        /// If you commit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, commit the complete <c>hpa</c> object.</b></para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -34667,7 +35287,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tbody><tr>
         /// <td><c>enabled</c></td>
         /// <td><c>false</c></td>
-        /// <td>Specifies whether to enable elastic scaling.</td>
+        /// <td>Specifies whether to enable auto-scaling.</td>
         /// </tr>
         /// <tr>
         /// <td><c>minSandboxCount</c></td>
@@ -34677,7 +35297,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>maxSandboxCount</c></td>
         /// <td><c>10</c></td>
-        /// <td>The maximum number of instances, which cannot be less than the minimum number.</td>
+        /// <td>The maximum number of instances, which must not be less than the minimum.</td>
         /// </tr>
         /// <tr>
         /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
@@ -34701,21 +35321,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Network and mounts</h3>
-        /// <para>Omitting the entire <c>network</c> retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
-        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c> at the same time. Do not submit only one of them.
-        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. When updating either list, you must include all mount items that need to be retained in the list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts. You cannot use <c>null</c> to clear them.
-        /// In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <c>mountPath</c> is the absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.</para>
+        /// <para>Omitting the entire <c>network</c> object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
+        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Do not submit only one of them.
+        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts, but you cannot use <c>null</c> to clear them.
+        /// In this operation, ACR images, custom images, and code packages use the same user mount target rules: <c>mountPath</c> is an absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.</para>
         /// <h3>Environment variables</h3>
-        /// <para>Omitting the entire <c>environment</c> retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced as a whole with the current list. You must include all variables that need to be retained.
-        /// The following methods all clear the environment variables configured by the user:</para>
+        /// <para>Omitting the entire <c>environment</c> object retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
+        /// The following methods clear the user-configured environment variables:</para>
         /// <list type="bullet">
         /// <item><description><c>environment.variables=[]</c>.</description></item>
         /// <item><description><c>environment=null</c>.</description></item>
-        /// <item><description>Submit <c>environment</c> but omit <c>variables</c>, such as <c>environment={}</c>.
+        /// <item><description>Submitting <c>environment</c> but omitting <c>variables</c>, such as <c>environment={}</c>.
         /// Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.</description></item>
         /// </list>
         /// <h3>Health checks and logging</h3>
-        /// <para>Omitting the entire <c>healthCheck</c> retains the original configuration. Pass <c>null</c> to remove the health check. When submitting this object, you must specify <c>port</c>. Other unspecified items use the following default values.</para>
+        /// <para>Omitting the entire <c>healthCheck</c> object retains the original configuration. Setting it to <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Unspecified items use the following default values.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -34744,7 +35364,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be provided at the same time and cannot be empty.</td>
+        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be specified at the same time and cannot be empty.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -34771,7 +35391,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry.</td>
+        /// <td>The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
@@ -34782,7 +35402,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>A snapshot of the number of instances counted by phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can continue to query later. <c>succeeded</c> indicates that the configuration is processed successfully. When the value is <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
+        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can query again later. <c>succeeded</c> indicates that the configuration is processed successfully. If <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -35634,12 +36254,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
+        /// <para>Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
+        /// <para>Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -35697,12 +36317,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
+        /// <para>Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
+        /// <para>Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -35760,12 +36380,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
+        /// <para>Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
+        /// <para>Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35784,12 +36404,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
+        /// <para>Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
+        /// <para>Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -38866,6 +39486,168 @@ namespace AlibabaCloud.SDK.AgentCore20260804
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await UpdateWorkspaceWithOptionsAsync(workspaceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdateWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public UpdateWorkspaceCrossAccountAcrConfigResponse UpdateWorkspaceCrossAccountAcrConfigWithOptions(string workspaceId, string instanceId, UpdateWorkspaceCrossAccountAcrConfigRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdateWorkspaceCrossAccountAcrConfigShrinkRequest request = new UpdateWorkspaceCrossAccountAcrConfigShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateWorkspaceCrossAccountAcrConfig",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/cross-account-acr-configs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
+                Method = "PATCH",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateWorkspaceCrossAccountAcrConfigResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdateWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public async Task<UpdateWorkspaceCrossAccountAcrConfigResponse> UpdateWorkspaceCrossAccountAcrConfigWithOptionsAsync(string workspaceId, string instanceId, UpdateWorkspaceCrossAccountAcrConfigRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdateWorkspaceCrossAccountAcrConfigShrinkRequest request = new UpdateWorkspaceCrossAccountAcrConfigShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateWorkspaceCrossAccountAcrConfig",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/cross-account-acr-configs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
+                Method = "PATCH",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateWorkspaceCrossAccountAcrConfigResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public UpdateWorkspaceCrossAccountAcrConfigResponse UpdateWorkspaceCrossAccountAcrConfig(string workspaceId, string instanceId, UpdateWorkspaceCrossAccountAcrConfigRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UpdateWorkspaceCrossAccountAcrConfigWithOptions(workspaceId, instanceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateWorkspaceCrossAccountAcrConfigRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkspaceCrossAccountAcrConfigResponse
+        /// </returns>
+        public async Task<UpdateWorkspaceCrossAccountAcrConfigResponse> UpdateWorkspaceCrossAccountAcrConfigAsync(string workspaceId, string instanceId, UpdateWorkspaceCrossAccountAcrConfigRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UpdateWorkspaceCrossAccountAcrConfigWithOptionsAsync(workspaceId, instanceId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

@@ -11,13 +11,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
     public class RetryImageCacheShrinkRequest : TeaModel {
         /// <summary>
         /// <para>The retry image cache request body.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{}</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]
         public string BodyShrink { get; set; }
 
         /// <summary>
-        /// <para>The non-empty request token passed as a query parameter. The current implementation does not guarantee deduplication or recovery of the original acceptance result based on this token.</para>
+        /// <para>The non-empty request identifier passed as a query parameter. The current implementation does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

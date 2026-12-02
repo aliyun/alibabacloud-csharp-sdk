@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListMcpsRequest : TeaModel {
         /// <summary>
-        /// <para>The custom tags used to filter results. An exact match is required.</para>
+        /// <para>Filters the results by custom tag. The value must exactly match the tag.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Knowledge base</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string CustomTag { get; set; }
 
         /// <summary>
-        /// <para>默认 false，仅返回修订号、状态、源和工具数量。需要完整配置时使用 GetMcp，或显式设置为 true。</para>
+        /// <para>Specifies whether to return the full configuration of the virtual MCP. Default value: false. If this parameter is set to false, only the revision number, status, source, and number of tools are returned. To obtain the full configuration, call GetMcp or explicitly set this parameter to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The official usage tags used to filter results.</para>
+        /// <para>Filters the results by official usage tag.</para>
         /// 
         /// <b>Example:</b>
         /// <para>KNOWLEDGE_BASE</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string SearchType { get; set; }
 
         /// <summary>
-        /// <para>按 MCP 类型筛选，省略时返回全部类型。</para>
+        /// <para>Filters the results by MCP type. If this parameter is not specified, all types are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>VIRTUAL</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the service is still subject to official template usage constraints.</para>
+        /// <para>Specifies whether the service is still subject to the official template usage constraints.</para>
         /// </summary>
         [NameInMap("usageActive")]
         [Validation(Required=false)]
