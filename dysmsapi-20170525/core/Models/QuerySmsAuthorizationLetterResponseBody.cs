@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QuerySmsAuthorizationLetterResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denial. This parameter is returned only when the RAM check fails.</para>
+        /// <para>The detailed information about access denial. This field is returned only when RAM authentication fails.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The status code of the request.</para>
         /// <list type="bullet">
-        /// <item><description>The value OK indicates that the request was successful.</description></item>
-        /// <item><description>For other error codes, see the error code list in this topic or <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</description></item>
+        /// <item><description>If OK is returned, the request is successful.</description></item>
+        /// <item><description>For other error codes, see the error codes in this topic or <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The information of the letters of authorization.</para>
+        /// <para>The authorization letter information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -44,14 +44,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             /// <para>The authorizing party.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>菜鸟网络科技有限公司</para>
+            /// <para>Cainiao Network Technology Co., Ltd</para>
             /// </summary>
             [NameInMap("Authorization")]
             [Validation(Required=false)]
             public string Authorization { get; set; }
 
             /// <summary>
-            /// <para>The validity period of the letter of authorization. Format: YYYY-MM-DD~YYYY-MM-DD.</para>
+            /// <para>The validity period of the authorization letter. Format: YYYY-MM-DD~YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-01-01~2026-01-01</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string AuthorizationLetterExpDate { get; set; }
 
             /// <summary>
-            /// <para>The letter of authorization ID.</para>
+            /// <para>The authorization letter ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10000******</para>
@@ -71,17 +71,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public long? AuthorizationLetterId { get; set; }
 
             /// <summary>
-            /// <para>The name of the letter of authorization.</para>
+            /// <para>The name of the authorization letter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>菜鸟公司授权书</para>
+            /// <para>Cainiao Company Authorization Letter</para>
             /// </summary>
             [NameInMap("AuthorizationLetterName")]
             [Validation(Required=false)]
             public string AuthorizationLetterName { get; set; }
 
             /// <summary>
-            /// <para>The URL of the letter of authorization file.</para>
+            /// <para>The file URL of the authorization letter.</para>
             /// </summary>
             [NameInMap("AuthorizationLetterPic")]
             [Validation(Required=false)]
@@ -98,30 +98,30 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string OrganizationCode { get; set; }
 
             /// <summary>
-            /// <para>The authorized party.</para>
+            /// <para>The authorized proxy.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>支付宝（中国）网络技术有限公司</para>
+            /// <para>Alipay (China) Network Technology Co., Ltd</para>
             /// </summary>
             [NameInMap("ProxyAuthorization")]
             [Validation(Required=false)]
             public string ProxyAuthorization { get; set; }
 
             /// <summary>
-            /// <para>The authorized signature scope. If multiple signatures are included, the signatures are separated by Chinese enumeration commas (、).</para>
+            /// <para>The authorized signature scope. Multiple signatures are separated by enumeration commas (、).</para>
             /// 
             /// <b>Example:</b>
-            /// <para>菜鸟网络、菜鸟驿站、菜鸟裹裹</para>
+            /// <para>Cainiao Network, Cainiao Station, Cainiao Guoguo</para>
             /// </summary>
             [NameInMap("SignScope")]
             [Validation(Required=false)]
             public string SignScope { get; set; }
 
             /// <summary>
-            /// <para>The status of the letter of authorization, which is related to the review status of the signature. Valid values:</para>
+            /// <para>The status of the authorization letter, which is related to the signature review status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INT</b>: Pending review. The letter of authorization has been created. After you submit a signature application, it enters the review process.</description></item>
-            /// <item><description><b>PASSED</b>: Review passed. When a signature in the authorized signature scope of the letter of authorization passes the review, the status of the letter of authorization changes to PASSED.</description></item>
+            /// <item><description><b>INT</b>: Pending review. The authorization letter is created and enters the review process after you submit a signature application.</description></item>
+            /// <item><description><b>PASSED</b>: Approved. When a signature in the authorized signature scope of the authorization letter is approved, the status of the authorization letter changes to PASSED.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -132,10 +132,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The availability status of the letter of authorization, which is related to the validity period of the letter of authorization. Valid values:</para>
+            /// <para>The availability status of the authorization letter, which is related to the validity period of the authorization letter. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>VALID</b>: Available. The letter of authorization is within the validity period.</description></item>
-            /// <item><description><b>INVALID</b>: Unavailable. The letter of authorization has expired.</description></item>
+            /// <item><description><b>VALID</b>: Available. The authorization letter is within its validity period.</description></item>
+            /// <item><description><b>INVALID</b>: Unavailable. The authorization letter has expired.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25D5AFDE-8EBC-132E-8909-1FDC071D</para>
@@ -168,10 +168,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call was successful. Valid values:</para>
+        /// <para>Indicates whether the API call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call was successful.</description></item>
-        /// <item><description><b>false</b>: The call failed.</description></item>
+        /// <item><description><b>true</b>: The call is successful.</description></item>
+        /// <item><description><b>false</b>: The call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

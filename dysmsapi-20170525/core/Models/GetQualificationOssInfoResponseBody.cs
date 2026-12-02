@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>The details about the access denial. This parameter is returned only if the RAM check fails.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]

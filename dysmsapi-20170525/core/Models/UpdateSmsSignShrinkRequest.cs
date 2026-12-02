@@ -10,13 +10,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class UpdateSmsSignShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the app\&quot;s ICP filing entity.</para>
+        /// <para>The ID of the app ICP filing entity.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>This parameter is required if <c>SignSource</c> is set to 2.</para>
-        /// </description></item>
-        /// <item><description><para>You can obtain the filing entity ID by calling the <a href="~~CreateSmsAppIcpRecord~~">Create ICP Filing Entity</a> operation.</para>
-        /// </description></item>
+        /// <item><description>If SignSource is set to 2, you must pass the ICP filing entity ID.</description></item>
+        /// <item><description>You can obtain the ICP filing entity ID by calling the <a href="~~CreateSmsAppIcpRecord~~">CreateSmsAppIcpRecord</a> API operation.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -28,7 +26,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? AppIcpRecordId { get; set; }
 
         /// <summary>
-        /// <para>The app store link. This parameter is required if the signature source (<c>SignSource</c>) is an app (the value is 2). The link must start with <c>http://</c> or <c>https://</c>, and the app must be published in the app store.</para>
+        /// <para>The app store link. If the signature source is &quot;Launched App&quot;, which means the SignSource parameter is set to 2, enter an app store link that starts with http:// or https:// and make sure that the app is launched.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://www.aliyun.com/">http://www.aliyun.com/</a></para>
@@ -38,7 +36,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string ApplySceneContent { get; set; }
 
         /// <summary>
-        /// <para>The authorization letter ID. This parameter is required if the signature is for third-party use (<c>ThirdParty</c> is set to <c>true</c>). The Unified Social Credit Code on the authorization letter must match the code in the selected qualification\&quot;s information.</para>
+        /// <para>The ID of the letter of authorization. If the signature is for third-party use, the ID of the letter of authorization cannot be empty. Otherwise, the signature review fails. The unified social credit code in the letter of authorization must be consistent with the unified social credit code field in the qualification information bound to the signature. Otherwise, the signature creation fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000********1234</para>
@@ -48,7 +46,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? AuthorizationLetterId { get; set; }
 
         /// <summary>
-        /// <para>Additional supporting materials. You can upload supporting business documents or business screenshots to help with the review. For details on what to upload, see <a href="~~108076#section-xup-k46-yi4~~">Signature application materials</a>.</para>
+        /// <para>The additional materials. Upload supplementary business proof documents or business screenshots to help reviewers understand your business details. For more information, see <a href="~~108076#section-xup-k46-yi4~~">Signature application materials</a> and upload the relevant materials.</para>
         /// </summary>
         [NameInMap("MoreData")]
         [Validation(Required=false)]
@@ -62,10 +60,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>The ID of the approved qualification.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>You must <a href="https://help.aliyun.com/zh/sms/user-guide/new-qualification?spm=a2c4g.11186623.0.0.718d187bbkpMRK">apply for a qualification</a> before applying for an SMS signature.</para>
-        /// </description></item>
-        /// <item><description><para>You can find the qualification ID on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">qualification management</a> page.</para>
-        /// </description></item>
+        /// <item><description>Before applying for an SMS signature, <a href="https://www.alibabacloud.com/help/en/sms/user-guide/new-qualification">apply for a qualification</a>.</description></item>
+        /// <item><description>You can view the qualification ID on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">Qualification Management</a> page.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>
@@ -78,23 +74,19 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? QualificationId { get; set; }
 
         /// <summary>
-        /// <para>A description of the SMS signature\&quot;s use case. This information is used during the review and must be 200 characters or less.</para>
+        /// <para>The scenario description of the SMS signature. This is one of the reference information for signature review. The length cannot exceed 200 characters.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>Describe the use case for your live service. Include relevant links, such as a website link or an app store link.</para>
-        /// </description></item>
-        /// <item><description><para>Provide a complete example of an SMS message that reflects your use case.</para>
-        /// </description></item>
-        /// <item><description><para>Provide the values for any variables. Describe the use case in detail and explain why the variables are necessary.</para>
-        /// </description></item>
-        /// <item><description><para>If the signature involves a government agency or public institution, provide its official landline number.</para>
-        /// </description></item>
+        /// <item><description>You can provide the usage scenarios of launched services and provide website links or app store download links for the actual services.</description></item>
+        /// <item><description>You can provide a complete SMS example to reflect your business scenarios.</description></item>
+        /// <item><description>You can provide the parameter passing content of variables to describe the business usage scenarios and the reasons for selecting the variable attributes in detail.</description></item>
+        /// <item><description>If the signature involves government or enterprise institutions, add a remark with the landline phone number of the institution.</description></item>
         /// </list>
         /// </remarks>
-        /// <para>Providing complete and accurate information accelerates the review process. If you do not provide the required information, your signature application may be rejected.</para>
+        /// <para>A complete application description improves the review efficiency of signatures and templates. If the description is not filled out according to the specifications or is left blank, the signature review may be affected.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>登录场景申请验证码</para>
+        /// <para>Apply for a verification code for the logon scenario</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]
@@ -109,11 +101,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The name of the rejected SMS signature. You can find rejected SMS signatures on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Domestic Messages &gt; Signature Management</a> page in the console, or by calling the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation.</para>
+        /// <para>The SMS signature that has not passed the review. You can view the SMS signatures that failed the review on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Domestic Message &gt; Signature Management</a> tab in the console. You can also call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> API operation to view the SMS signatures that failed the review.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云验证码</para>
+        /// <para>Alibaba Cloud Verification Code</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]
@@ -122,14 +114,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The signature source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: The full or abbreviated name of an enterprise or public institution. <b>(Recommended)</b></para>
-        /// </description></item>
-        /// <item><description><para><b>5</b>: The full or abbreviated trademark name.</para>
-        /// </description></item>
-        /// <item><description><para><b>2</b>: The full or abbreviated name of an app. <b>(Not recommended)</b></para>
-        /// </description></item>
+        /// <item><description><b>0</b>: The full name or abbreviation of an enterprise or institution. <b>(Recommended)</b></description></item>
+        /// <item><description><b>5</b>: The full name or abbreviation of a trademark.</description></item>
+        /// <item><description><b>2</b>: The full name or abbreviation of an app. <b>(Not recommended)</b></description></item>
         /// </list>
-        /// <para>For more information, see <a href="~~108076#section-fow-bfu-wo9~~">signature source</a>.</para>
+        /// <para>For detailed descriptions of signature sources, see <a href="~~108076#section-fow-bfu-wo9~~">Signature sources</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -142,12 +131,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The signature type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: verification code.</para>
-        /// </description></item>
-        /// <item><description><para><b>1</b>: general (default).</para>
-        /// </description></item>
+        /// <item><description><b>0</b>: Verification code.</description></item>
+        /// <item><description><b>1</b>: General (default).</description></item>
         /// </list>
-        /// <para>We recommend that you use the default value, <b>general</b>.</para>
+        /// <para>Use the default value: <b>General</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -157,13 +144,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public int? SignType { get; set; }
 
         /// <summary>
-        /// <para>The signature purpose. Valid values:</para>
+        /// <para>The signature usage. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>false: for own use (default). The signature is for a business, website, or product owned by your account\&quot;s verified entity.</para>
+        /// <item><description><para>false: Self-use (default). The signature is the enterprise, website, or product name that has passed the real-name verification of the current account.</para>
         /// </description></item>
-        /// <item><description><para>true: for third-party use. The signature is for a business, website, or product not owned by your account\&quot;s verified entity.</para>
+        /// <item><description><para>true: Third-party use. The signature is an enterprise, website, or product name that has not passed the real-name verification of the current account.</para>
         /// <remarks>
-        /// <para>Notice: Ensure the selected qualification ID matches the signature purpose (for own use or for third-party use).</para>
+        /// <para>Notice: If the signature is for self-use, select a self-use qualification ID. If the signature is for third-party use, select a third-party use qualification ID.</notice></para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -176,13 +163,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public bool? ThirdParty { get; set; }
 
         /// <summary>
-        /// <para>The trademark entity ID.</para>
+        /// <para>The ID of the trademark entity.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>This parameter is required if <c>SignSource</c> is set to 5.</para>
-        /// </description></item>
-        /// <item><description><para>You can obtain the trademark entity ID by calling the <a href="~~CreateSmsTrademark~~">Create Trademark Entity</a> operation.</para>
-        /// </description></item>
+        /// <item><description>If SignSource is set to 5, you must pass the trademark entity ID.</description></item>
+        /// <item><description>You can obtain the trademark entity ID by calling the <a href="~~CreateSmsTrademark~~">CreateSmsTrademark</a> API operation.</description></item>
         /// </list>
         /// </remarks>
         /// 

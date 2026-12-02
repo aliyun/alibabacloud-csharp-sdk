@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class GetSmsSignResponseBody : TeaModel {
         /// <summary>
-        /// <para>APP-ICP备案实体id。</para>
+        /// <para>The ID of the app ICP filing entity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000009***123</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? AppIcpRecordId { get; set; }
 
         /// <summary>
-        /// <para>应用场景内容。</para>
+        /// <para>The common scenarios content.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://www.aliyun.com/">http://www.aliyun.com/</a></para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string ApplyScene { get; set; }
 
         /// <summary>
-        /// <para>审核信息。</para>
+        /// <para>The review information.</para>
         /// </summary>
         [NameInMap("AuditInfo")]
         [Validation(Required=false)]
         public GetSmsSignResponseBodyAuditInfo AuditInfo { get; set; }
         public class GetSmsSignResponseBodyAuditInfo : TeaModel {
             /// <summary>
-            /// <para>审核时间。</para>
+            /// <para>The review time. The format is yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-03 12:02:34</para>
@@ -47,10 +47,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string AuditDate { get; set; }
 
             /// <summary>
-            /// <para>审批未通过的原因。</para>
+            /// <para>The reason for rejection.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>通过资质信息，不能判断是否可以申请此签名。</para>
+            /// <para>The qualification information is insufficient to determine whether this signature can be applied for</para>
             /// </summary>
             [NameInMap("RejectInfo")]
             [Validation(Required=false)]
@@ -59,10 +59,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>委托授权书审核状态。取值：</para>
+        /// <para>The review status of the letter of authorization. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true：审核通过。</description></item>
-        /// <item><description>false：审核未通过（包含审核通过外的其他所有状态）。</description></item>
+        /// <item><description>true: Approved.</description></item>
+        /// <item><description>false: Rejected. This includes all statuses other than approved.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public bool? AuthorizationLetterAuditPass { get; set; }
 
         /// <summary>
-        /// <para>委托授权书ID。</para>
+        /// <para>The ID of the letter of authorization.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000********1234</para>
@@ -83,10 +83,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? AuthorizationLetterId { get; set; }
 
         /// <summary>
-        /// <para>请求状态码。取值：</para>
+        /// <para>The status code of the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>OK：代表请求成功。</description></item>
-        /// <item><description>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">API错误码</a>。</description></item>
+        /// <item><description>OK: The request is successful.</description></item>
+        /// <item><description>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>短信签名的创建日期和时间。</para>
+        /// <para>The date and time when the text message signature was created. The format is yyyy-MM-dd HH:mm:ss.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-06-03 10:02:34</para>
@@ -107,14 +107,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string CreateDate { get; set; }
 
         /// <summary>
-        /// <para>更多资料信息，补充上传业务证明文件或业务截图文件列表。</para>
+        /// <para>The list of supplementary files, such as uploaded business proof files or business screenshot files.</para>
         /// </summary>
         [NameInMap("FileUrlList")]
         [Validation(Required=false)]
         public List<string> FileUrlList { get; set; }
 
         /// <summary>
-        /// <para>状态码的描述。</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -124,8 +124,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>工单号。</para>
-        /// <para>审核人员查询审核时会用到此参数。您需要审核加急时需要提供此工单号。</para>
+        /// <para>The ticket ID.</para>
+        /// <para>Reviewers use this parameter when querying the review. You must provide this ticket ID when you request an expedited review.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20044156924</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string OrderId { get; set; }
 
         /// <summary>
-        /// <para>资质ID。申请签名时关联的资质ID。</para>
+        /// <para>The qualification ID. This is the ID of the qualification associated with the signature application.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2004393****</para>
@@ -145,15 +145,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? QualificationId { get; set; }
 
         /// <summary>
-        /// <para><b>已废弃，请使用<c>SignIspRegisterDetailList</c>查看各运营商实名报备结果。</b></para>
-        /// <para>签名实名制报备结果。取值：</para>
+        /// <para><b>[Deprecated]</b> Use <c>SignIspRegisterDetailList</c> to view the real-name registration results of each carrier.</para>
+        /// <para>The real-name registration result of the signature. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0：报备失败。</description></item>
-        /// <item><description>1：报备成功。</description></item>
-        /// <item><description>2：报备失效。</description></item>
-        /// <item><description>-1：无状态。</description></item>
+        /// <item><description>0: Registration failed.</description></item>
+        /// <item><description>1: Registration successful.</description></item>
+        /// <item><description>2: Registration expired.</description></item>
+        /// <item><description>-1: No status.</description></item>
         /// </list>
-        /// <para>建议您单击查看<a href="https://help.aliyun.com/document_detail/2873145.html">更多签名实名制报备内容及建议操作</a>。</para>
+        /// <para>For more information about the real-name registration of signatures and recommended operations, see <a href="https://help.aliyun.com/document_detail/2873145.html">Real-name registration of signatures and recommended operations</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -163,17 +163,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public int? RegisterResult { get; set; }
 
         /// <summary>
-        /// <para>短信签名场景说明，长度不超过200个字符。</para>
+        /// <para>The scenario description of the text message signature. The description cannot exceed 200 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>登录场景验证码</para>
+        /// <para>Verification code for logon scenarios</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>本次调用请求的ID，是由阿里云为该请求生成的唯一标识符，可用于排查和定位问题。</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F655A8D5-B967-440B-8683-DAD6FF8DE990</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>短信签名Code。</para>
+        /// <para>The code of the text message signature.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SIGN_100000077042023_17174665*****_ZM2kG</para>
@@ -193,18 +193,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string SignCode { get; set; }
 
         /// <summary>
-        /// <para>运营商报备状态列表。获取此参数返回数据需要<a href="https://api.aliyun.com/api-tools/sdk/Dysmsapi?version=2017-05-25&language=java-tea&tab=primer-doc">更新SDK</a>至4.1.2版本或以上。</para>
+        /// <para>The list of carrier registration statuses. To obtain the data returned for this parameter, you must <a href="https://api.aliyun.com/api-tools/sdk/Dysmsapi?version=2017-05-25&language=java-tea&tab=primer-doc">update the SDK</a> to version 4.1.2 or later.</para>
         /// </summary>
         [NameInMap("SignIspRegisterDetailList")]
         [Validation(Required=false)]
         public List<GetSmsSignResponseBodySignIspRegisterDetailList> SignIspRegisterDetailList { get; set; }
         public class GetSmsSignResponseBodySignIspRegisterDetailList : TeaModel {
             /// <summary>
-            /// <para>运营商类型。取值：</para>
+            /// <para>The carrier type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>mobile</b>：中国移动；</description></item>
-            /// <item><description><b>unicom</b>：中国联通；</description></item>
-            /// <item><description><b>telecom</b>：中国电信。</description></item>
+            /// <item><description><b>mobile</b>: China Mobile.</description></item>
+            /// <item><description><b>unicom</b>: China Unicom.</description></item>
+            /// <item><description><b>telecom</b>: China Telecom.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string OperatorCode { get; set; }
 
             /// <summary>
-            /// <para>运营商反馈时间，格式为yyyy-MM-dd HH:mm:ss。</para>
+            /// <para>The time when the carrier provided feedback. The format is yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-06-13 15:55:26</para>
@@ -225,16 +225,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string OperatorCompleteTime { get; set; }
 
             /// <summary>
-            /// <para>报备状态。取值：</para>
+            /// <para>The registration status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>：报备失败，原因可能为资质信息与工信注册信息不一致或运营商侧无法支持等。建议您登录<a href="https://dysms.console.aliyun.com/domestic/text/sign">短信服务控制台</a>查看具体失败原因，并依据提示进行操作；</description></item>
-            /// <item><description><b>1</b>：已报备待验证，当前至少有一个子端口号运营商已返回报备通过，建议您少量多次向不同运营商手机号发送验证码、通知短信进行验证；</description></item>
-            /// <item><description><b>2</b>：报备失效，签名超过 6 个月无发送记录时，报备结果失效。如您需要重新启用该签名，请在<a href="https://dysms.console.aliyun.com/domestic/text/sign">短信服务控制台</a>重新发起报备；</description></item>
-            /// <item><description><b>3</b>：报备成功，当前至少有一个子端口号运营商已返回报备通过，经验证短信发送成功率符合预期，建议您持续关注发送成功率；</description></item>
-            /// <item><description><b>-1</b>：报备中，当前尚未收到运营商反馈的报备结果，建议您等待签名报备状态变更为“已报备待验证”后再批量发送，当前可少量多次尝试使用该签名发送，观察短信发送效果；</description></item>
-            /// <item><description><b>-2</b>：未报备，原因可能为当前签名未关联实名资质或关联资质信息不全，建议您修改当前资质或编辑签名绑定其他资质以重新发起报备。</description></item>
+            /// <item><description><b>0</b>: Registration failed. The reason may be that the qualification information is inconsistent with the MIIT registration information, or the carrier does not support the registration. Log on to the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a> to view the specific reason and perform operations as prompted.</description></item>
+            /// <item><description><b>1</b>: Registered and pending verification. At least one sub-port carrier has returned a successful registration result. Send verification codes or notification messages to mobile phone numbers of different carriers in small batches and multiple times for verification.</description></item>
+            /// <item><description><b>2</b>: Registration expired. The registration result expires if the signature has no sending records for more than 6 months. To reuse the signature, initiate a new registration in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a>.</description></item>
+            /// <item><description><b>3</b>: Registration successful. At least one sub-port carrier has returned a successful registration result, and the verified message delivery success rate meets expectations. Continue to monitor the delivery success rate.</description></item>
+            /// <item><description><b>-1</b>: Registering. No registration result has been received from the carrier. Wait until the signature registration status changes to Registered and pending verification before sending messages in batches. You can try sending messages by using this signature in small batches and multiple times to observe the delivery effect.</description></item>
+            /// <item><description><b>-2</b>: Not registered. The reason may be that the signature is not associated with a real-name qualification or the associated qualification information is incomplete. Modify the current qualification or edit the signature to bind another qualification, and then initiate a new registration.</description></item>
             /// </list>
-            /// <para>建议您单击查看<a href="https://help.aliyun.com/document_detail/2873145.html">更多签名实名制报备内容及建议操作</a>。</para>
+            /// <para>For more information about the real-name registration of signatures and recommended operations, see <a href="https://help.aliyun.com/document_detail/2873145.html">Real-name registration of signatures and recommended operations</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -244,30 +244,30 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public int? RegisterStatus { get; set; }
 
             /// <summary>
-            /// <para>报备状态原因列表。</para>
+            /// <para>The list of reasons for the registration status.</para>
             /// </summary>
             [NameInMap("RegisterStatusReasons")]
             [Validation(Required=false)]
             public List<GetSmsSignResponseBodySignIspRegisterDetailListRegisterStatusReasons> RegisterStatusReasons { get; set; }
             public class GetSmsSignResponseBodySignIspRegisterDetailListRegisterStatusReasons : TeaModel {
                 /// <summary>
-                /// <para>报备状态原因码。取值：</para>
+                /// <para>The reason code for the registration status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>UNBINDING_QUA</b>：签名未关联资质；</description></item>
-                /// <item><description><b>BINDING_INCOMPLETE_QUA</b>：关联资质信息不全；</description></item>
-                /// <item><description><b>NON_REGISTER</b>：未发起报备；</description></item>
-                /// <item><description><b>REGISTERING</b>：签名报备中；</description></item>
-                /// <item><description><b>DETECTING</b>：未发起探测或探测中；</description></item>
-                /// <item><description><b>DETECT_SUCCESS</b>：报备成功；</description></item>
-                /// <item><description><b>QUALIFICATION_ERROR</b>：资质原因；</description></item>
-                /// <item><description><b>SIGNATURE_ERROR</b>：签名原因；</description></item>
-                /// <item><description><b>SIGNATURE_QUALIFICATION_ERROR</b>：签名与资质关系不符；</description></item>
-                /// <item><description><b>ONE_CODE_MULTIPLE_SIGN</b>：扩展码原因；</description></item>
-                /// <item><description><b>OTHERS_ERROR</b>：其他原因；</description></item>
-                /// <item><description><b>REGISTER_TIMEOUT</b>：报备超时；</description></item>
-                /// <item><description><b>NO_SEND_RECORD</b>：签名超过6个月无发送记录；</description></item>
-                /// <item><description><b>EXT_CODE_RECYCLE</b>：扩展码收回。</description></item>
-                /// <item><description><b>SUBPORT_RECYCLE</b>：子端口被运营商治理。</description></item>
+                /// <item><description><b>UNBINDING_QUA</b>: The signature is not associated with a qualification.</description></item>
+                /// <item><description><b>BINDING_INCOMPLETE_QUA</b>: The associated qualification information is incomplete.</description></item>
+                /// <item><description><b>NON_REGISTER</b>: No registration is initiated.</description></item>
+                /// <item><description><b>REGISTERING</b>: The signature is being registered.</description></item>
+                /// <item><description><b>DETECTING</b>: No detection is initiated or detection is in progress.</description></item>
+                /// <item><description><b>DETECT_SUCCESS</b>: Registration successful.</description></item>
+                /// <item><description><b>QUALIFICATION_ERROR</b>: Qualification error.</description></item>
+                /// <item><description><b>SIGNATURE_ERROR</b>: Signature error.</description></item>
+                /// <item><description><b>SIGNATURE_QUALIFICATION_ERROR</b>: The signature does not match the qualification.</description></item>
+                /// <item><description><b>ONE_CODE_MULTIPLE_SIGN</b>: Extension code error.</description></item>
+                /// <item><description><b>OTHERS_ERROR</b>: Other errors.</description></item>
+                /// <item><description><b>REGISTER_TIMEOUT</b>: Registration timed out.</description></item>
+                /// <item><description><b>NO_SEND_RECORD</b>: The signature has no sending records for more than 6 months.</description></item>
+                /// <item><description><b>EXT_CODE_RECYCLE</b>: The extension code is reclaimed.</description></item>
+                /// <item><description><b>SUBPORT_RECYCLE</b>: The sub-port is regulated by the carrier.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string ReasonCode { get; set; }
 
                 /// <summary>
-                /// <para>原因说明列表。可能返回0个或者多个原因说明，返回原因码不一定会返回原因说明。</para>
+                /// <para>The list of reason descriptions. Zero or more reason descriptions may be returned. A reason code does not necessarily have a corresponding reason description.</para>
                 /// </summary>
                 [NameInMap("ReasonDescList")]
                 [Validation(Required=false)]
@@ -289,22 +289,22 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>短信签名名称。</para>
+        /// <para>The name of the text message signature.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>登录验证</para>
+        /// <para>Logon verification</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]
         public string SignName { get; set; }
 
         /// <summary>
-        /// <para>签名审核状态。取值：</para>
+        /// <para>The review status of the signature. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>：审核中。</description></item>
-        /// <item><description><b>1</b>：审核通过。</description></item>
-        /// <item><description><b>2</b>：审核失败，请在返回参数<c>AuditInfo.RejectInfo</c>中查看审核失败原因。</description></item>
-        /// <item><description><b>10</b>：取消审核。</description></item>
+        /// <item><description><b>0</b>: Under review.</description></item>
+        /// <item><description><b>1</b>: Approved.</description></item>
+        /// <item><description><b>2</b>: Rejected. Check the <c>AuditInfo.RejectInfo</c> response parameter for the reason.</description></item>
+        /// <item><description><b>10</b>: Review canceled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -315,12 +315,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? SignStatus { get; set; }
 
         /// <summary>
-        /// <para>签名标识。取值：</para>
+        /// <para>The signature tag. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>2：用户自定义创建签名。</description></item>
-        /// <item><description>3：系统赠送签名。</description></item>
-        /// <item><description>4：测试签名。</description></item>
-        /// <item><description>5：试用签名。</description></item>
+        /// <item><description>2: Custom signature created by the user.</description></item>
+        /// <item><description>3: Signature provided by the system.</description></item>
+        /// <item><description>4: Test signature.</description></item>
+        /// <item><description>5: Trial signature.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -331,21 +331,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string SignTag { get; set; }
 
         /// <summary>
-        /// <para>签名使用场景。</para>
+        /// <para>The scenarios of the signature.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>已注册商标名称。</para>
+        /// <para>Registered trademark name</para>
         /// </summary>
         [NameInMap("SignUsage")]
         [Validation(Required=false)]
         public string SignUsage { get; set; }
 
         /// <summary>
-        /// <para>签名为自用或他用。</para>
+        /// <para>Specifies whether the signature is used by the applicant or a third party.</para>
         /// <list type="bullet">
-        /// <item><description><para>false：自用（默认值）。</para>
+        /// <item><description><para>false: Used by the applicant. This is the default value.</para>
         /// </description></item>
-        /// <item><description><para>true：他用。</para>
+        /// <item><description><para>true: Used by a third party.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -357,7 +357,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public bool? ThirdParty { get; set; }
 
         /// <summary>
-        /// <para>商标实体id。</para>
+        /// <para>The ID of the trademark entity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000009081***</para>

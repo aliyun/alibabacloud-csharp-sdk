@@ -10,10 +10,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QueryRCSTemplateRequest : TeaModel {
         /// <summary>
+        /// <para>The template code. Obtained by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值</para>
+        /// <para>RCS_SMS_10001052</para>
         /// </summary>
         [NameInMap("TemplateCode")]
         [Validation(Required=false)]

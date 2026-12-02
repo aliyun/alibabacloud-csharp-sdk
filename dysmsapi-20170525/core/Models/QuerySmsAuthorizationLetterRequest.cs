@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QuerySmsAuthorizationLetterRequest : TeaModel {
         /// <summary>
-        /// <para>The list of letter of authorization IDs.</para>
+        /// <para>The list of authorization letter IDs.</para>
         /// </summary>
         [NameInMap("AuthorizationLetterIdList")]
         [Validation(Required=false)]
@@ -39,20 +39,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The signature name. If the authorization scope includes multiple signatures when you create the letter of authorization, the letters of authorization that contain the signature are returned.</para>
+        /// <para>The signature name. If the authorization scope includes multiple signatures when you create the authorization letter, the authorization letters that contain this signature are returned.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>菜鸟网络</para>
+        /// <para>Cainiao Network</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]
         public string SignName { get; set; }
 
         /// <summary>
-        /// <para>The review status of the letter of authorization, which is related to the review status of the signature. Valid values:</para>
+        /// <para>The review status of the authorization letter, which is related to the signature review status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>INT</b>: Pending review. The letter of authorization has been created. After you submit a signature application, it enters the review process.</description></item>
-        /// <item><description><b>PASSED</b>: Review passed. When a signature in the authorized signature scope of the letter of authorization passes the review, the status of the letter of authorization changes to PASSED.</description></item>
+        /// <item><description><b>INT</b>: Pending review. The authorization letter is created and enters the review process after you submit a signature application.</description></item>
+        /// <item><description><b>PASSED</b>: Approved. When a signature in the authorized signature scope of the authorization letter is approved, the status of the authorization letter changes to PASSED.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,10 +63,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The availability status of the letter of authorization, which is related to the validity period of the letter of authorization. Valid values:</para>
+        /// <para>The availability status of the authorization letter, which is related to the validity period of the authorization letter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>VALID</b>: Available. The letter of authorization is within the validity period.</description></item>
-        /// <item><description><b>INVALID</b>: Unavailable. The letter of authorization has expired.</description></item>
+        /// <item><description><b>VALID</b>: Available. The authorization letter is within its validity period.</description></item>
+        /// <item><description><b>INVALID</b>: Unavailable. The authorization letter has expired.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

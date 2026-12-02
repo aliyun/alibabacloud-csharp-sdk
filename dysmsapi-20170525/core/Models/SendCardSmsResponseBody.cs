@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class SendCardSmsResponseBody : TeaModel {
         /// <summary>
-        /// <para>请求状态码。</para>
+        /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description>返回OK代表请求成功。</description></item>
-        /// <item><description>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">错误码列表</a>。</description></item>
+        /// <item><description>OK indicates that the request was successful.</description></item>
+        /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>返回数据。</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public SendCardSmsResponseBodyData Data { get; set; }
         public class SendCardSmsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>卡片短信发送ID。</para>
+            /// <para>The sending ID of the card short message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string BizCardId { get; set; }
 
             /// <summary>
-            /// <para>数字短信发送ID。</para>
+            /// <para>The sending ID of the digital short message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>232</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string BizDigitalId { get; set; }
 
             /// <summary>
-            /// <para>文本短信发送ID。</para>
+            /// <para>The sending ID of the text short message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>524</para>
@@ -61,12 +61,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string BizSmsId { get; set; }
 
             /// <summary>
-            /// <para>卡片短信模板审核状态。取值：</para>
+            /// <para>The review status of the card short message template. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>：审核中。</description></item>
-            /// <item><description><b>1</b>：审核通过。</description></item>
-            /// <item><description><b>2</b>：审核不通过。<remarks>
-            /// <para> 审核不通过的短信可通过<b>FallbackType</b>字段设置回落流程。</para>
+            /// <item><description><b>0</b>: Under review.</description></item>
+            /// <item><description><b>1</b>: Approved.</description></item>
+            /// <item><description><b>2</b>: Rejected.<remarks>
+            /// <para> Short messages that fail the review can be configured with a fallback process through the <b>FallbackType</b> field.</para>
             /// </remarks>
             /// </description></item>
             /// </list>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public int? CardTmpState { get; set; }
 
             /// <summary>
-            /// <para>接收卡片短信的手机号。</para>
+            /// <para>The phone numbers that received the card short message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1390000****</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string MediaMobiles { get; set; }
 
             /// <summary>
-            /// <para>回落的手机号。</para>
+            /// <para>The phone numbers that fell back.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1390000****</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>请求ID。</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F655A8D5-B967-440B-8683-DAD6FF8D28D0</para>
@@ -111,11 +111,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>调用接口是否成功。取值：</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>：调用成功。</para>
+        /// <item><description><para><b>true</b>: The call was successful.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>：调用失败。</para>
+        /// <item><description><para><b>false</b>: The call failed.</para>
         /// </description></item>
         /// </list>
         /// 

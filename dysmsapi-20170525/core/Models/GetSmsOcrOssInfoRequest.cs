@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The OCR task type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ICP_DOMAIN: ICP filing screenshot for domain-type links.</description></item>
+        /// <item><description>ICP_DOMAIN: ICP filing screenshot for domain name type links.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

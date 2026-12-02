@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class CreateDigitalSignOrderRequest : TeaModel {
         /// <summary>
-        /// <para>Reserved for future use.</para>
+        /// <para>Optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -20,29 +20,23 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string ExtendMessage { get; set; }
 
         /// <summary>
-        /// <para>The qualification information. This object is required when you create a signature, or when you update a signature\&quot;s qualification information.</para>
+        /// <para>The qualification information. This parameter is required when you create a signature. It is also required when you update a signature and need to change the qualification information.</para>
         /// <list type="bullet">
-        /// <item><description><para>qualificationCompanyName: Company name. The name can be up to 150 characters long. It cannot consist of only digits or contain symbols other than the middle dot (·), Chinese brackets (【】), Chinese parentheses (（）), English parentheses (()), and spaces.</para>
-        /// </description></item>
-        /// <item><description><para><c>qualificationOrganizationCode</c>: The 18-character Unified Social Credit Identifier (USCI). It must be an 18-digit code or a code that consists of 18 uppercase or lowercase letters and digits.</para>
-        /// </description></item>
-        /// <item><description><para><c>qualificationAdminName</c>: The name of the agent or legal representative. The name must be in Chinese.</para>
-        /// </description></item>
-        /// <item><description><para><c>qualificationAdminIDCard</c>: The 18-digit ID card number of the agent. Only PRC ID cards are supported.</para>
-        /// </description></item>
-        /// <item><description><para><c>qualificationLegalPersonName</c>: The name of the legal representative or agent.</para>
-        /// </description></item>
-        /// <item><description><para><c>qualificationLegalPersonIDCard</c>: The 18-digit ID card number of the legal representative. Only PRC ID cards are supported.</para>
-        /// </description></item>
+        /// <item><description>qualificationCompanyName: the enterprise name. Only the middle dot (·), Chinese brackets ([], ()), English parentheses (()), and spaces are supported. Other symbols or pure numbers are not allowed. The length cannot exceed 150 characters.</description></item>
+        /// <item><description>qualificationOrganizationCode: the unified social credit code of the enterprise (18 digits). Only the 18-digit code consisting of numbers and uppercase or lowercase English letters is supported.</description></item>
+        /// <item><description>qualificationAdminName: the name of the handler (in Chinese) or the legal representative.</description></item>
+        /// <item><description>qualificationAdminIDCard: the ID card number of the handler (18 digits). Only ID cards are supported. The data validation format is the ID card format (18 digits consisting of numbers and letters).</description></item>
+        /// <item><description>qualificationLegalPersonName: the name of the legal representative or the handler.</description></item>
+        /// <item><description>qualificationLegalPersonIDCard: the ID card number (18 digits). Only ID cards are supported. The data validation format is the ID card format (18 digits consisting of numbers and letters).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>{
-        ///   &quot;qualificationCompanyName&quot;: &quot;阿里阿巴&quot;,
+        ///   &quot;qualificationCompanyName&quot;: &quot;Alibaba&quot;,
         ///   &quot;qualificationOrganizationCode&quot;: &quot;91330106MA2A0XABCD&quot;,
-        ///   &quot;qualificationLegalPersonName&quot;: &quot;张三&quot;,
+        ///   &quot;qualificationLegalPersonName&quot;: &quot;Zhang San&quot;,
         ///   &quot;qualificationLegalPersonIDCard&quot;: &quot;110105199001011234&quot;,
-        ///   &quot;qualificationAdminName&quot;: &quot;李四&quot;,
+        ///   &quot;qualificationAdminName&quot;: &quot;Li Si&quot;,
         ///   &quot;qualificationAdminIDCard&quot;: &quot;11010519900101****&quot;
         /// }</para>
         /// </summary>
@@ -51,14 +45,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public Dictionary<string, object> OrderContext { get; set; }
 
         /// <summary>
-        /// <para>The operation to perform on the signature. Valid values:</para>
+        /// <para>Required. The request type. Specifies the operation to perform on the signature based on the enumerated values. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>UPDATE_DIGITALSMS_SIGN</c>: Update a signature.</para>
-        /// </description></item>
-        /// <item><description><para><c>DELETE_DIGITALSMS_SIGN</c>: Delete a signature.</para>
-        /// </description></item>
-        /// <item><description><para><c>CREATE_DIGITALSMS_SIGN</c>: Create a signature.</para>
-        /// </description></item>
+        /// <item><description>UPDATE_DIGITALSMS_SIGN: Updates the signature.</description></item>
+        /// <item><description>DELETE_DIGITALSMS_SIGN: Deletes the signature.</description></item>
+        /// <item><description>CREATE_DIGITALSMS_SIGN: Creates the signature.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -73,7 +64,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the qualification.</para>
+        /// <para>Optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>41</para>
@@ -83,7 +74,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? QualificationId { get; set; }
 
         /// <summary>
-        /// <para>The version of the qualification.</para>
+        /// <para>Optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>49</para>
@@ -101,7 +92,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the signature.</para>
+        /// <para>The signature ID, which is the unique identifier of the signature in the system.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80</para>
@@ -111,12 +102,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? SignId { get; set; }
 
         /// <summary>
-        /// <para>The industry type. This parameter is required when you create or update a signature. It is optional when you delete a signature. Valid values:</para>
+        /// <para>The industry type. This parameter is required when you create or update a signature, and is optional when you delete a signature. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>0</c>: General (GENERAL)</para>
-        /// </description></item>
-        /// <item><description><para><c>1</c>: E-commerce and retail (ECOMMERCE)</para>
-        /// </description></item>
+        /// <item><description>0: GENERAL.</description></item>
+        /// <item><description>1: ECOMMERCE.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -127,38 +116,34 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? SignIndustry { get; set; }
 
         /// <summary>
-        /// <para>The signature name. This parameter is required for creating, updating, and deleting signatures.</para>
+        /// <para>The signature name. This parameter is required when you create, update, or delete a signature.</para>
         /// <ol>
-        /// <item><description><para>The name must be 2 to 16 characters in length.</para>
+        /// <item><description><para>Only pure Chinese, Chinese and English, Chinese and numbers, or English and numbers are supported. The length must be 2 to 16 characters.</para>
         /// </description></item>
-        /// <item><description><para>The name can contain Chinese characters, letters, and digits.</para>
+        /// <item><description><para>Input limits:</para>
         /// </description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description><para>Special characters are not allowed, including $, &amp;, %, #, @, !, ^, \*, (, ), _, +, -, =, {, }, [, ], |, ;, :, \&quot;, &quot;, &lt;, &gt;, ,, ., /, ?, \~, and .</para>
-        /// </description></item>
-        /// <item><description><para>The name cannot be only letters.</para>
-        /// </description></item>
-        /// <item><description><para>The name cannot be only digits. Spaces are not allowed.</para>
-        /// </description></item>
-        /// <item><description><para>Emojis are not allowed.</para>
-        /// </description></item>
+        /// <item><description>Special characters are not allowed, including but not limited to &quot;$, &amp;, %, #, @, !, ^, *, (, ), _, +, -, =, {, }, [, ], |, , :, &quot;, &quot;, &lt;, &gt;, ,, ., /, ?, ~, semicolon, and `&quot;.</description></item>
+        /// <item><description>Pure English letters are not supported.</description></item>
+        /// <item><description>Pure numbers are not supported. Spaces are strictly prohibited, whether single or multiple consecutive spaces.</description></item>
+        /// <item><description>Emojis are not allowed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云商城</para>
+        /// <para>Alibaba Cloud Mall</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]
         public string SignName { get; set; }
 
         /// <summary>
-        /// <para>The signature source. This parameter is required when you create or update a signature. It is optional when you delete a signature. Valid values:</para>
+        /// <para>The signature source. This parameter is required when you create or update a signature, and is optional when you delete a signature. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>0</c>: Enterprises and public institutions</para>
-        /// </description></item>
-        /// <item><description><para><c>2</c>: App</para>
-        /// </description></item>
+        /// <item><description>0: enterprise or institution.</description></item>
+        /// <item><description>2: app.</description></item>
+        /// <item><description>4: e-commerce or flagship store.</description></item>
+        /// <item><description>5: trademark name.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -169,7 +154,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? SignSource { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who submits the order.</para>
+        /// <para>Optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>110000001750080</para>

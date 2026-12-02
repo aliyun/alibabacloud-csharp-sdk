@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QuerySendStatisticsRequest : TeaModel {
         /// <summary>
-        /// <para>The end date. The format is yyyyMMdd.</para>
+        /// <para>The end date. Format: yyyyMMdd.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,11 +21,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The destination scope of the messages. Valid values:</para>
+        /// <para>The scope of SMS sending. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>1</b>: domestic messages.</para>
+        /// <item><description><para><b>1</b>: Domestic SMS sending records.</para>
         /// </description></item>
-        /// <item><description><para><b>2</b>: international messages.</para>
+        /// <item><description><para><b>2</b>: International/Hong Kong, Macao, and Taiwan SMS sending records.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public int? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>The page size. Valid values: <b>1 to 50</b>.</para>
+        /// <para>The number of entries to return on each page. Valid values: <b>1</b> to <b>50</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -72,17 +72,24 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The signature.</para>
+        /// <para>The signature name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云平台</para>
+        /// <para>Alibaba Cloud Platform</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]
         public string SignName { get; set; }
 
         /// <summary>
-        /// <para>The start date. The format is yyyyMMdd.</para>
+        /// <para>The specification code of Short Message Service.</para>
+        /// </summary>
+        [NameInMap("SkuCode")]
+        [Validation(Required=false)]
+        public string SkuCode { get; set; }
+
+        /// <summary>
+        /// <para>The start date. Format: yyyyMMdd.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -93,17 +100,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string StartDate { get; set; }
 
         /// <summary>
-        /// <para>The template type. Valid values:</para>
+        /// <para>The templatetype. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: verification code.</para>
+        /// <item><description><para><b>0</b>: Authenticate code.</para>
         /// </description></item>
-        /// <item><description><para><b>1</b>: notification message.</para>
+        /// <item><description><para><b>1</b>: Notification message.</para>
         /// </description></item>
-        /// <item><description><para><b>2</b>: promotional message. (Enterprise customers only)</para>
+        /// <item><description><para><b>2</b>: Promotional message. Supported only for enterprise customers.</para>
         /// </description></item>
-        /// <item><description><para><b>3</b>: international message. (Enterprise customers only)</para>
+        /// <item><description><para><b>3</b>: International/Hong Kong, Macao, and Taiwan message. Supported only for enterprise customers.</para>
         /// </description></item>
-        /// <item><description><para><b>7</b>: digital message.</para>
+        /// <item><description><para><b>7</b>: Digital message.</para>
         /// </description></item>
         /// </list>
         /// 

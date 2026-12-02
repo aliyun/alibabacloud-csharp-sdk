@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class GetOSSInfoForCardTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para>请求状态码。</para>
+        /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description>OK：代表请求成功。</description></item>
-        /// <item><description>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">API错误码</a>。</description></item>
+        /// <item><description>OK: The request is successful.</description></item>
+        /// <item><description>For other error codes, refer to <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>返回数据。</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetOSSInfoForCardTemplateResponseBodyData Data { get; set; }
         public class GetOSSInfoForCardTemplateResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>签名使用的AccessKey ID。</para>
+            /// <para>The AccessKey ID used for signing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>LTAI************</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string AccessKeyId { get; set; }
 
             /// <summary>
-            /// <para>阿里云账号ID。</para>
+            /// <para>The Alibaba Cloud account ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>168**********184</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string AliUid { get; set; }
 
             /// <summary>
-            /// <para>OSS文件保存桶名称。</para>
+            /// <para>The name of the OSS bucket where files are stored.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alicom-cardsms-resources</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string Bucket { get; set; }
 
             /// <summary>
-            /// <para>超时时间戳。单位：秒。</para>
+            /// <para>The expiration timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1634209418</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>访问地址。</para>
+            /// <para>The access address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>http://***.aliyuncs.com</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string Host { get; set; }
 
             /// <summary>
-            /// <para>签名策略。</para>
+            /// <para>The signature policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJleHBpcmF0aW9uIjoiMjAyNS0wMy0yNlQwMzo0NDoyMy4xNTlaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsMTA0ODU3NjAwMF0sWyJzdGFydHMtd2l0aCIsIiRrZXkiLCIxNDIwNjM0******************</para>
@@ -91,17 +91,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string Policy { get; set; }
 
             /// <summary>
-            /// <para>短信签名。</para>
+            /// <para>The text message signature.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>阿里云</para>
+            /// <para>Alibaba Cloud</para>
             /// </summary>
             [NameInMap("Signature")]
             [Validation(Required=false)]
             public string Signature { get; set; }
 
             /// <summary>
-            /// <para>策略路径。</para>
+            /// <para>The start path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>168**********184</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>请求ID。</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A90E4451-FED7-49D2-87C8-00700A8C4D0D</para>
@@ -123,11 +123,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>调用接口是否成功。取值：</para>
+        /// <para>Indicates whether the API operation was called successfully. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>：调用成功。</para>
+        /// <item><description><para><b>true</b>: The call was successful.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>：调用失败。</para>
+        /// <item><description><para><b>false</b>: The call failed.</para>
         /// </description></item>
         /// </list>
         /// 

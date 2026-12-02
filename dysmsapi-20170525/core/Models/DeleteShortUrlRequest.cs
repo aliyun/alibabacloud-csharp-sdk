@@ -22,11 +22,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The source URL. The URL must not exceed 1,000 characters.</para>
+        /// <para>The original URL. The URL can be up to 1,000 characters in length.</para>
         /// <remarks>
-        /// <para>Notice: </para>
+        /// <para>Notice: Short Message Service (SMS) does not currently support this operation.</para>
         /// </remarks>
-        /// <para>Short Message Service does not currently support this API operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

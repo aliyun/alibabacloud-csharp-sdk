@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class GetMediaResourceIdResponseBody : TeaModel {
         /// <summary>
-        /// <para>请求状态码。</para>
+        /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description>返回OK代表请求成功。</description></item>
-        /// <item><description>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">错误码列表</a>。</description></item>
+        /// <item><description>OK indicates that the request was successful.</description></item>
+        /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>返回数据。</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetMediaResourceIdResponseBodyData Data { get; set; }
         public class GetMediaResourceIdResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>资源下载地址。</para>
+            /// <para>The resource download URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://test-example.com/download.jpg">http://test-example.com/download.jpg</a></para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string ResUrlDownload { get; set; }
 
             /// <summary>
-            /// <para>资源ID。</para>
+            /// <para>The resource ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>请求ID。</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F07CF237-F6E3-5F77-B91B-F9B7C5DE84AB</para>
@@ -63,11 +63,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>调用接口是否成功。取值：</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>：调用成功。</para>
+        /// <item><description><para><b>true</b>: The call was successful.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>：调用失败。</para>
+        /// <item><description><para><b>false</b>: The call failed.</para>
         /// </description></item>
         /// </list>
         /// 

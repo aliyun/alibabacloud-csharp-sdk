@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class GetSmsTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para>应用场景内容。</para>
+        /// <para>The Common scenarios content.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://www.aliyun.com/">http://www.aliyun.com/</a></para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string ApplyScene { get; set; }
 
         /// <summary>
-        /// <para>审核信息。</para>
+        /// <para>The review information.</para>
         /// </summary>
         [NameInMap("AuditInfo")]
         [Validation(Required=false)]
         public GetSmsTemplateResponseBodyAuditInfo AuditInfo { get; set; }
         public class GetSmsTemplateResponseBodyAuditInfo : TeaModel {
             /// <summary>
-            /// <para>审核时间。</para>
+            /// <para>The review time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-03 11:20:34</para>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string AuditDate { get; set; }
 
             /// <summary>
-            /// <para>审核未通过的原因。</para>
+            /// <para>The reason for the review rejection.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>模板内容中包含错别字。</para>
+            /// <para>The template content contains typos</para>
             /// </summary>
             [NameInMap("RejectInfo")]
             [Validation(Required=false)]
@@ -49,10 +49,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>请求状态码。取值：</para>
+        /// <para>The status code of the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>OK：代表请求成功。</description></item>
-        /// <item><description>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">API错误码</a>。</description></item>
+        /// <item><description>OK: The request is successful.</description></item>
+        /// <item><description>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>创建短信模板的时间。</para>
+        /// <para>The time when the message template was created. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-06-03 10:02:34</para>
@@ -83,11 +83,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>国际/港澳台模板类型。当<b>TemplateType</b>参数返回值为<b>3</b>时，此参数取值：</para>
+        /// <para>The type of the international or Hong Kong, Macao, and Taiwan template. When the <b>TemplateType</b> parameter is set to <b>3</b>, valid values of this parameter are:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>：短信通知。</description></item>
-        /// <item><description><b>1</b>：推广短信。</description></item>
-        /// <item><description><b>2</b>：验证码。</description></item>
+        /// <item><description><b>0</b>: SMS notification.</description></item>
+        /// <item><description><b>1</b>: Promotional message.</description></item>
+        /// <item><description><b>2</b>: Verification code.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public int? IntlType { get; set; }
 
         /// <summary>
-        /// <para>状态码的描述。</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -118,8 +118,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>工单号。</para>
-        /// <para>审核人员查询审核时会用到此参数。您需要审核加急时需要提供此工单号。</para>
+        /// <para>The ticket ID.</para>
+        /// <para>This parameter is used by reviewers when querying the review. You must provide this ticket ID when requesting an expedited review.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2003019****</para>
@@ -129,27 +129,27 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string OrderId { get; set; }
 
         /// <summary>
-        /// <para>申请模板时，关联的短信签名。</para>
+        /// <para>The associated message signature when the template is applied for.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云</para>
+        /// <para>Alibaba Cloud</para>
         /// </summary>
         [NameInMap("RelatedSignName")]
         [Validation(Required=false)]
         public string RelatedSignName { get; set; }
 
         /// <summary>
-        /// <para>短信模板申请说明，是模板审核的参考信息之一。</para>
+        /// <para>The application description of the message template, which is one of the reference information for template review.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>申请验证码模板</para>
+        /// <para>Apply for a verification code template</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>本次调用请求的ID，是由阿里云为该请求生成的唯一标识符，可用于排查和定位问题。</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F655A8D5-B967-440B-8683-DAD6FF8DE990</para>
@@ -157,6 +157,34 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
+
+        [NameInMap("SignInfoList")]
+        [Validation(Required=false)]
+        public GetSmsTemplateResponseBodySignInfoList SignInfoList { get; set; }
+        public class GetSmsTemplateResponseBodySignInfoList : TeaModel {
+            [NameInMap("SignInfoList")]
+            [Validation(Required=false)]
+            public List<GetSmsTemplateResponseBodySignInfoListSignInfoList> SignInfoList { get; set; }
+            public class GetSmsTemplateResponseBodySignInfoListSignInfoList : TeaModel {
+                [NameInMap("SaleSkuCode")]
+                [Validation(Required=false)]
+                public string SaleSkuCode { get; set; }
+
+                [NameInMap("SignName")]
+                [Validation(Required=false)]
+                public string SignName { get; set; }
+
+                [NameInMap("SkuName")]
+                [Validation(Required=false)]
+                public string SkuName { get; set; }
+
+                [NameInMap("SkuStatus")]
+                [Validation(Required=false)]
+                public int? SkuStatus { get; set; }
+
+            }
+
+        }
 
         [NameInMap("SignList")]
         [Validation(Required=false)]
@@ -169,7 +197,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>短信模板Code。</para>
+        /// <para>The code of the message template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SMS_20375****</para>
@@ -179,32 +207,32 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string TemplateCode { get; set; }
 
         /// <summary>
-        /// <para>短信模板内容。</para>
+        /// <para>The content of the message template.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>您正在申请手机注册，验证码为：${code}，5分钟内有效！</para>
+        /// <para>You are registering with your mobile phone number. The verification code is: ${code}. It is valid for 5 minutes</para>
         /// </summary>
         [NameInMap("TemplateContent")]
         [Validation(Required=false)]
         public string TemplateContent { get; set; }
 
         /// <summary>
-        /// <para>短信模板名称。</para>
+        /// <para>The name of the message template.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>验证码</para>
+        /// <para>Verification code</para>
         /// </summary>
         [NameInMap("TemplateName")]
         [Validation(Required=false)]
         public string TemplateName { get; set; }
 
         /// <summary>
-        /// <para>模板审核状态。返回值：</para>
+        /// <para>The review status of the template. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>：审核中。</description></item>
-        /// <item><description><b>1</b>：通过审核。</description></item>
-        /// <item><description><b>2</b>：未通过审核，会返回审核失败的原因，请参考<a href="https://www.alibabacloud.com/help/en/sms/user-guide/causes-of-application-failures-and-suggestions">短信审核失败的处理建议</a>，调用<a href="https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-updatesmstemplate">UpdateSmsTemplate</a>接口或在<a href="https://dysms.console.aliyun.com/domestic/text/template">模板管理</a>页面修改短信模板。</description></item>
-        /// <item><description><b>10</b>：取消审核。</description></item>
+        /// <item><description><b>0</b>: Under review.</description></item>
+        /// <item><description><b>1</b>: Approved.</description></item>
+        /// <item><description><b>2</b>: Rejected. The reason for the rejection is returned. Refer to <a href="https://www.alibabacloud.com/help/en/sms/user-guide/causes-of-application-failures-and-suggestions">Suggestions for handling SMS review failures</a>, call the <a href="https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-updatesmstemplate">UpdateSmsTemplate</a> operation, or modify the message template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description><b>10</b>: Review canceled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -215,13 +243,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string TemplateStatus { get; set; }
 
         /// <summary>
-        /// <para>模板标识。取值：</para>
+        /// <para>The template tag. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>2：用户自定义创建模板。</para>
+        /// <item><description><para>2: Custom template created by the user.</para>
         /// </description></item>
-        /// <item><description><para>3：系统赠送模板。</para>
+        /// <item><description><para>3: Template provided by the system.</para>
         /// </description></item>
-        /// <item><description><para>4：测试模板。</para>
+        /// <item><description><para>4: Test template.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -233,15 +261,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public int? TemplateTag { get; set; }
 
         /// <summary>
-        /// <para>短信类型。取值：</para>
+        /// <para>The message type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>：验证码。</description></item>
-        /// <item><description><b>1</b>：短信通知。</description></item>
-        /// <item><description><b>2</b>：推广短信。</description></item>
-        /// <item><description><b>3</b>：国际/港澳台消息。</description></item>
+        /// <item><description><b>0</b>: Verification code used to authenticate.</description></item>
+        /// <item><description><b>1</b>: SMS notification.</description></item>
+        /// <item><description><b>2</b>: Promotional message.</description></item>
+        /// <item><description><b>3</b>: International or Hong Kong, Macao, and Taiwan message.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>仅支持企业认证用户申请推广短信和国际/港澳台消息。个人用户与企业用户权益区别详情请参见<a href="https://www.alibabacloud.com/help/en/sms/user-guide/usage-notes">使用须知</a>。</para>
+        /// <para>Only users who verify your identity - Enterprise account can apply for promotional messages and international or Hong Kong, Macao, and Taiwan messages. For details about the differences in privileges between individual and enterprise users, see <a href="https://www.alibabacloud.com/help/en/sms/user-guide/usage-notes">Usage notes</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -252,8 +280,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string TemplateType { get; set; }
 
         /// <summary>
-        /// <para>模板变量规则。</para>
-        /// <para>模板变量规则详情，请参见<a href="https://www.alibabacloud.com/help/en/sms/templaterule-template-variable-parameter-filling-example">示例文档</a>。</para>
+        /// <para>The template variable rules.</para>
+        /// <para>For more information about the template variable rules, see <a href="https://www.alibabacloud.com/help/en/sms/templaterule-template-variable-parameter-filling-example">Sample document</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;code&quot;:&quot;characterWithNumber&quot;}</para>
@@ -263,25 +291,25 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string VariableAttribute { get; set; }
 
         /// <summary>
-        /// <para>各运营商审核状态，仅数字短信会返回该参数。</para>
-        /// <para>key代表运营商。取值：</para>
+        /// <para>The audit status of each carrier. This parameter is returned only for digital messages.</para>
+        /// <para>The key represents the carrier. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>MOBILE_VENDOR：中国移动。</para>
+        /// <item><description><para>MOBILE_VENDOR: China Mobile.</para>
         /// </description></item>
-        /// <item><description><para>TELECOM_VENDOR：中国电信。</para>
+        /// <item><description><para>TELECOM_VENDOR: China Telecom.</para>
         /// </description></item>
-        /// <item><description><para>UNICOM_VENDOR：中国联通。</para>
+        /// <item><description><para>UNICOM_VENDOR: China Unicom.</para>
         /// </description></item>
         /// </list>
-        /// <para> value代表审核状态。取值： </para>
+        /// <para>The value represents the audit status. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para>0：审核中。</para>
+        /// <item><description><para>0: Under review.</para>
         /// </description></item>
-        /// <item><description><para>1：通过。</para>
+        /// <item><description><para>1: Approved.</para>
         /// </description></item>
-        /// <item><description><para>2：不通过。</para>
+        /// <item><description><para>2: Rejected.</para>
         /// </description></item>
-        /// <item><description><para>15：已失效。</para>
+        /// <item><description><para>15: Invalid.</para>
         /// </description></item>
         /// </list>
         /// 

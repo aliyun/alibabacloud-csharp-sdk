@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class SmsConversionIntlResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code. A return value of OK indicates that the request was successful. For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html?spm=a2c4g.101345.0.0.74326ff2J5EZyt">Error Code List</a>.</para>
+        /// <para>The status code. OK indicates that the request was successful. For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html?spm=a2c4g.101345.0.0.74326ff2J5EZyt">Error codes</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>

@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class SmsConversionIntlRequest : TeaModel {
         /// <summary>
-        /// <para>The timestamp at which the message reached the recipient. Must be a Unix timestamp, expressed as a long integer in milliseconds.</para>
+        /// <para>The timestamp when the message reached the target. The value must be a UNIX timestamp in milliseconds (long integer).</para>
         /// <list type="bullet">
-        /// <item><description><para>If this field is not specified: defaults to the current timestamp.</para>
+        /// <item><description><para>If you do not specify this field: The current timestamp is used by default.</para>
         /// </description></item>
-        /// <item><description><para>If this field is specified: the timestamp must be greater than the send time and less than the current timestamp.</para>
+        /// <item><description><para>If you specify this field: The timestamp must be later than the send time and earlier than the current timestamp.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public bool? Delivered { get; set; }
 
         /// <summary>
-        /// <para>Message ID.</para>
+        /// <para>The message ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

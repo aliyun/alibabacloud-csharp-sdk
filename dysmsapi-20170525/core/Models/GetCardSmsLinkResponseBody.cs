@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class GetCardSmsLinkResponseBody : TeaModel {
         /// <summary>
-        /// <para>请求状态码。取值：</para>
+        /// <para>The request status code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>OK：代表请求成功。</description></item>
-        /// <item><description>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">错误码列表</a>。</description></item>
+        /// <item><description>OK: The request is successful.</description></item>
+        /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,51 +24,51 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>返回数据。</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetCardSmsLinkResponseBodyData Data { get; set; }
         public class GetCardSmsLinkResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>支持卡片短信的手机号码。</para>
+            /// <para>The mobile phone numbers that support card messages.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;1390000****\&quot;,\&quot;1370000****\&quot;]</para>
+            /// <para>[&quot;1390000****&quot;,&quot;1370000****&quot;]</para>
             /// </summary>
             [NameInMap("CardPhoneNumbers")]
             [Validation(Required=false)]
             public string CardPhoneNumbers { get; set; }
 
             /// <summary>
-            /// <para>用于申请卡片短信短链的短信签名，在发送时签名、接收号码、卡片短信短链要一一对应。</para>
+            /// <para>The text message signatures used to apply for the short links of the card messages. When sending messages, the signature, recipient mobile phone number, and short link must correspond to each other one by one.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[&quot;阿里云&quot;,&quot;阿里云2&quot;]</para>
+            /// <para>[&quot;Alibaba Cloud&quot;,&quot;Alibaba Cloud 2&quot;]</para>
             /// </summary>
             [NameInMap("CardSignNames")]
             [Validation(Required=false)]
             public string CardSignNames { get; set; }
 
             /// <summary>
-            /// <para>卡片短信短链。</para>
+            /// <para>The short links for the card messages.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;mw2m.cn/LAaGGa\&quot;,\&quot;mw2m.cn/LAAaes\&quot;]</para>
+            /// <para>[&quot;mw2m.cn/LAaGGa&quot;,&quot;mw2m.cn/LAAaes&quot;]</para>
             /// </summary>
             [NameInMap("CardSmsLinks")]
             [Validation(Required=false)]
             public string CardSmsLinks { get; set; }
 
             /// <summary>
-            /// <para>卡片短信模板审核状态。取值：</para>
+            /// <para>The review status of the card message template. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>：审核中。</description></item>
-            /// <item><description><b>1</b>：审核通过。</description></item>
-            /// <item><description><b>2</b>：审核不通过。</description></item>
+            /// <item><description><b>0</b>: Under review.</description></item>
+            /// <item><description><b>1</b>: Approved.</description></item>
+            /// <item><description><b>2</b>: Rejected.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>未审核通过的短信走回落流程。</para>
+            /// <para>Messages that are not approved fall back to standard text messages.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public int? CardTmpState { get; set; }
 
             /// <summary>
-            /// <para>不支持卡片短信的手机号。</para>
+            /// <para>The mobile phone numbers that do not support card messages.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1390000****</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>请求ID。</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CC89A90C-978F-46AC-B80D-54738371E7CA</para>
@@ -101,10 +101,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>接口调用是否成功。取值：</para>
+        /// <para>Indicates whether the API call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>：调用成功。</description></item>
-        /// <item><description><b>false</b>：调用失败。</description></item>
+        /// <item><description><b>true</b>: The call is successful.</description></item>
+        /// <item><description><b>false</b>: The call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

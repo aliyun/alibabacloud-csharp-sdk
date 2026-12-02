@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string ProdCode { get; set; }
 
         /// <summary>
-        /// <para>The region ID. Default value: <b>cn-hangzhou</b>. For more region IDs, see <a href="https://help.aliyun.com/document_detail/419270.html">Endpoints</a>.</para>
+        /// <para>The region ID. Default value: <b>cn-hangzhou</b>. For more region IDs, see <a href="https://help.aliyun.com/document_detail/419270.html">Service registration</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The SMS template codes. The number of codes cannot exceed 20.</para>
+        /// <para>The SMS template code. You can specify up to 20 template codes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SMS_23423423</para>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QuerySmsQualificationRecordRequest : TeaModel {
         /// <summary>
-        /// <para>The company name.</para>
+        /// <para>The enterprise name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云云通信有限公司</para>
+        /// <para>Alibaba Cloud Communication Co., Ltd</para>
         /// </summary>
         [NameInMap("CompanyName")]
         [Validation(Required=false)]
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>The name of the legal representative.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>李华</para>
+        /// <para>Li Hua</para>
         /// </summary>
         [NameInMap("LegalPersonName")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: 1.</para>
+        /// <para>The current page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>The qualification name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云云通信有限公司李华</para>
+        /// <para>Alibaba Cloud Communication Co., Ltd. Li Hua</para>
         /// </summary>
         [NameInMap("QualificationGroupName")]
         [Validation(Required=false)]
@@ -75,9 +75,9 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>The review status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>INIT: Under review.</description></item>
-        /// <item><description>NOT_PASS: Review rejected. </description></item>
-        /// <item><description>PASS: Review approved.</description></item>
-        /// <item><description>NOT_FINISH: Additional information required.</description></item>
+        /// <item><description>NOT_PASS: Review failed. </description></item>
+        /// <item><description>PASS: Review passed.</description></item>
+        /// <item><description>NOT_FINISH: Information to be supplemented.</description></item>
         /// <item><description>CANCEL: Withdrawn.</description></item>
         /// </list>
         /// 
@@ -91,8 +91,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The purpose of the qualification application. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: For self-use.</description></item>
-        /// <item><description><b>false</b>: For use by others.</description></item>
+        /// <item><description><b>true</b>: Self-use.</description></item>
+        /// <item><description><b>false</b>: Use by others.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

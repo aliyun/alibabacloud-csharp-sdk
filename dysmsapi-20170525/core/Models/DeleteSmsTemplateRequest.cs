@@ -22,13 +22,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The SMS template code. You can delete SMS templates that are recalled, rejected, or approved. You cannot delete SMS templates that are being reviewed.</para>
+        /// <para>The code of the SMS template. You can delete templates that are withdrawn, rejected, or approved. Templates that are under review cannot be deleted.</para>
         /// <list type="bullet">
         /// <item><description><para>You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to obtain the SMS template code.</para>
         /// </description></item>
-        /// <item><description><para>You can also obtain the SMS template code on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page of the Short Message Service (SMS) console.</para>
+        /// <item><description><para>You can also obtain the SMS template code on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page in the SMS console.</para>
         /// <remarks>
-        /// <para>Notice: Deleted SMS templates cannot be recovered and cannot be used to send messages. Proceed with caution..</para>
+        /// <para>Notice: Deleted SMS templates cannot be recovered, and the deleted template can no longer be used to send messages. Proceed with caution.</para>
         /// </remarks>
         /// </description></item>
         /// </list>

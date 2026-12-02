@@ -10,20 +10,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QuerySmsQualificationRecordResponseBody : TeaModel {
         /// <summary>
-        /// <para>访问被拒绝详细信息。</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>请求状态码。</para>
+        /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description>返回OK代表请求成功。</description></item>
-        /// <item><description>其他错误码，请参见本章节的错误码列表或产品<a href="https://help.aliyun.com/document_detail/101346.html">API错误码</a>。</description></item>
+        /// <item><description>A return value of OK indicates that the request is successful.</description></item>
+        /// <item><description>For other error codes, see the error code list in this topic or the <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a> of the service.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,31 +34,31 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>资质审核列表</para>
+        /// <para>The qualification verification list.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QuerySmsQualificationRecordResponseBodyData Data { get; set; }
         public class QuerySmsQualificationRecordResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>满足过滤条件的数据列表。</para>
+            /// <para>The list of data that meets the filter conditions.</para>
             /// </summary>
             [NameInMap("List")]
             [Validation(Required=false)]
             public List<QuerySmsQualificationRecordResponseBodyDataList> List { get; set; }
             public class QuerySmsQualificationRecordResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>审核备注。</para>
+                /// <para>The review remark.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>无</para>
+                /// <para>None</para>
                 /// </summary>
                 [NameInMap("AuditRemark")]
                 [Validation(Required=false)]
                 public string AuditRemark { get; set; }
 
                 /// <summary>
-                /// <para>审核时间。</para>
+                /// <para>The review time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-12-26 17:29:04</para>
@@ -68,17 +68,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string AuditTime { get; set; }
 
                 /// <summary>
-                /// <para>企业名称。</para>
+                /// <para>The enterprise name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>阿里云云通信有限公司</para>
+                /// <para>Alibaba Cloud Communication Co., Ltd</para>
                 /// </summary>
                 [NameInMap("CompanyName")]
                 [Validation(Required=false)]
                 public string CompanyName { get; set; }
 
                 /// <summary>
-                /// <para>资质创建时间。</para>
+                /// <para>The time when the qualification was created. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-02-20 11:59:30</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string CreateDate { get; set; }
 
                 /// <summary>
-                /// <para>资质ID。</para>
+                /// <para>The qualification ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10000****</para>
@@ -98,33 +98,33 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public long? GroupId { get; set; }
 
                 /// <summary>
-                /// <para>法人姓名。</para>
+                /// <para>The name of the legal representative.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>李华</para>
+                /// <para>Li Hua</para>
                 /// </summary>
                 [NameInMap("LegalPersonName")]
                 [Validation(Required=false)]
                 public string LegalPersonName { get; set; }
 
                 /// <summary>
-                /// <para>资质名称。</para>
+                /// <para>The qualification name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>阿里云云通信有限公司李华</para>
+                /// <para>Alibaba Cloud Communication Co., Ltd. Li Hua</para>
                 /// </summary>
                 [NameInMap("QualificationGroupName")]
                 [Validation(Required=false)]
                 public string QualificationGroupName { get; set; }
 
                 /// <summary>
-                /// <para>审核状态。取值：</para>
+                /// <para>The review status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>INIT：审核中。</description></item>
-                /// <item><description>NOT_PASS：审核不通过。 </description></item>
-                /// <item><description>PASS：审核通过。</description></item>
-                /// <item><description>NOT_FINISH：资料待补充。</description></item>
-                /// <item><description>CANCEL：已撤回。</description></item>
+                /// <item><description>INIT: Under review.</description></item>
+                /// <item><description>NOT_PASS: Review failed. </description></item>
+                /// <item><description>PASS: Review passed.</description></item>
+                /// <item><description>NOT_FINISH: Information to be supplemented.</description></item>
+                /// <item><description>CANCEL: Withdrawn.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -135,10 +135,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string StateName { get; set; }
 
                 /// <summary>
-                /// <para>资质申请用途，取值：</para>
+                /// <para>The purpose of the qualification application. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>：自用。</description></item>
-                /// <item><description><b>false</b>：他用。</description></item>
+                /// <item><description><b>true</b>: Self-use.</description></item>
+                /// <item><description><b>false</b>: Use by others.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string UseBySelf { get; set; }
 
                 /// <summary>
-                /// <para>审核工单ID。</para>
+                /// <para>The review ticket ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2001****</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             }
 
             /// <summary>
-            /// <para>当前页码。</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public long? PageNo { get; set; }
 
             /// <summary>
-            /// <para>每页数据条数。</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>总条数。</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>25</para>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>状态码的描述。</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>请求ID。</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25D5AFDE-8EBC-132E-8909-1FDC071DA</para>
@@ -213,10 +213,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>调用接口是否成功。取值：</para>
+        /// <para>Indicates whether the operation was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>：调用成功。</description></item>
-        /// <item><description><b>false</b>：调用失败。</description></item>
+        /// <item><description><b>true</b>: The operation was successful.</description></item>
+        /// <item><description><b>false</b>: The operation failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QuerySingleSmsQualificationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details about the access denial. This parameter is returned only when the RAM check fails.</para>
+        /// <para>The details of the access denial. This field is returned only when RAM authentication fails.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The status code of the request.</para>
         /// <list type="bullet">
-        /// <item><description>The value OK indicates that the request was successful.</description></item>
-        /// <item><description>For other error codes, see the error code list in this chapter or the product <a href="https://help.aliyun.com/document_detail/101346.html">error code list</a>.</description></item>
+        /// <item><description>A value of OK indicates that the request is successful.</description></item>
+        /// <item><description>For other error codes, see the error code list in this topic or the product <a href="https://help.aliyun.com/document_detail/101346.html">error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,14 +34,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The details of a single qualification.</para>
+        /// <para>The details of the single qualification.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QuerySingleSmsQualificationResponseBodyData Data { get; set; }
         public class QuerySingleSmsQualificationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The validity period of the administrator\&quot;s certificate. Format: YYYY-MM-DD~YYYY-MM-DD.</para>
+            /// <para>The validity period of the administrator&quot;s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-01-01~2033-01-01</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string AdminIDCardExpDate { get; set; }
 
             /// <summary>
-            /// <para>The full URL of the photo of the front side of the administrator\&quot;s certificate (national emblem side of the ID card).</para>
+            /// <para>The full path URL of the front side (the side with the national emblem) photo of the administrator&quot;s ID card.</para>
             /// 
             /// <b>Example:</b>
             /// <para>https://<b><b><b>.aliyuncs.com/</b></b></b></para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string AdminIDCardFrontFace { get; set; }
 
             /// <summary>
-            /// <para>The certificate number of the administrator.</para>
+            /// <para>The ID card number of the administrator.</para>
             /// 
             /// <b>Example:</b>
             /// <para>511391********5123</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string AdminIDCardNo { get; set; }
 
             /// <summary>
-            /// <para>The full URL of the photo of the back side of the administrator\&quot;s certificate (portrait side of the ID card).</para>
+            /// <para>The full path URL of the back side (the side with the portrait) image of the administrator&quot;s ID card.</para>
             /// 
             /// <b>Example:</b>
             /// <para>https://<b><b><b>.aliyuncs.com/</b></b></b></para>
@@ -81,13 +81,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string AdminIDCardPic { get; set; }
 
             /// <summary>
-            /// <para>The type of the administrator\&quot;s certificate. Valid values:</para>
+            /// <para>The type of the administrator&quot;s ID card. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>identityCard: ID card.</description></item>
             /// <item><description>passport: Passport.</description></item>
-            /// <item><description>homeReturnPermit: Home return permit for Hong Kong and Macao residents.</description></item>
-            /// <item><description>TaiwanCompatriotPermit: Mainland travel permit for Taiwan residents.</description></item>
-            /// <item><description>residencePermit: Residence permit for residents of Hong Kong, Macao, and Taiwan.</description></item>
+            /// <item><description>homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.</description></item>
+            /// <item><description>TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.</description></item>
+            /// <item><description>residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.</description></item>
             /// <item><description>other: Other.</description></item>
             /// </list>
             /// 
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             /// <para>The name of the administrator.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>李华</para>
+            /// <para>Li Hua</para>
             /// </summary>
             [NameInMap("AdminName")]
             [Validation(Required=false)]
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string LicensePic { get; set; }
 
                 /// <summary>
-                /// <para>The full URL of the business license file.</para>
+                /// <para>The full path URL of the business license file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>https://<b><b><b>.aliyuncs.com/</b></b></b></para>
@@ -146,12 +146,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string PicUrl { get; set; }
 
                 /// <summary>
-                /// <para>The type of business license. Valid values:</para>
+                /// <para>The type of the business license. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>socialCreditLicense: Unified social credit code certificate.</description></item>
+                /// <item><description>socialCreditLicense: Social credit code certificate.</description></item>
                 /// <item><description>businessLicense: Business license.</description></item>
-                /// <item><description>signLegalLicense: Legal person certificate of a public institution.</description></item>
-                /// <item><description>otherLicense: Other types of license certificates.</description></item>
+                /// <item><description>signLegalLicense: Legal representative certificate of a public institution.</description></item>
+                /// <item><description>otherLicense: Other types of licenses.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -174,17 +174,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string BusinessType { get; set; }
 
             /// <summary>
-            /// <para>The name of the enterprise.</para>
+            /// <para>The enterprise name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>阿里云云通信有限公司</para>
+            /// <para>Alibaba Cloud Communications Co., Ltd</para>
             /// </summary>
             [NameInMap("CompanyName")]
             [Validation(Required=false)]
             public string CompanyName { get; set; }
 
             /// <summary>
-            /// <para>The type of enterprise. Valid values:</para>
+            /// <para>The enterprise type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>COMPANY: Enterprise.</description></item>
             /// <item><description>NON_PROFIT_ORGANIZATION: Government agency or public institution.</description></item>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string EffTimeStr { get; set; }
 
             /// <summary>
-            /// <para>The certificate number of the legal representative.</para>
+            /// <para>The ID card number of the legal representative.</para>
             /// 
             /// <b>Example:</b>
             /// <para>511391********5123</para>
@@ -218,13 +218,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string LegalPersonIDCardNo { get; set; }
 
             /// <summary>
-            /// <para>The type of the legal representative\&quot;s certificate. Valid values:</para>
+            /// <para>The type of the legal representative&quot;s ID card. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>identityCard: ID card.</description></item>
             /// <item><description>passport: Passport.</description></item>
-            /// <item><description>homeReturnPermit: Home return permit for Hong Kong and Macao residents.</description></item>
-            /// <item><description>TaiwanCompatriotPermit: Mainland travel permit for Taiwan residents.</description></item>
-            /// <item><description>residencePermit: Residence permit for residents of Hong Kong, Macao, and Taiwan.</description></item>
+            /// <item><description>homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.</description></item>
+            /// <item><description>TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.</description></item>
+            /// <item><description>residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.</description></item>
             /// <item><description>other: Other.</description></item>
             /// </list>
             /// 
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string LegalPersonIDCardType { get; set; }
 
             /// <summary>
-            /// <para>The validity period of the legal representative\&quot;s certificate. Format: YYYY-MM-DD~YYYY-MM-DD.</para>
+            /// <para>The validity period of the legal representative&quot;s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-01-01~2033-01-01</para>
@@ -249,7 +249,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             /// <para>The name of the legal representative.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>李华</para>
+            /// <para>Li Hua</para>
             /// </summary>
             [NameInMap("LegalPersonName")]
             [Validation(Required=false)]
@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string OrganizationCode { get; set; }
 
             /// <summary>
-            /// <para>Additional materials.</para>
+            /// <para>The additional materials.</para>
             /// </summary>
             [NameInMap("OtherFiles")]
             [Validation(Required=false)]
@@ -283,7 +283,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string LicensePic { get; set; }
 
                 /// <summary>
-                /// <para>The full URL of the additional materials file.</para>
+                /// <para>The full path URL of the additional materials file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>https://<b><b><b>.aliyuncs.com/</b></b></b></para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             /// <para>The qualification name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>阿里云云通信有限公司资质李华</para>
+            /// <para>Alibaba Cloud Communications Co., Ltd. qualification Li Hua</para>
             /// </summary>
             [NameInMap("QualificationName")]
             [Validation(Required=false)]
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             /// <para>The remarks.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>无</para>
+            /// <para>None</para>
             /// </summary>
             [NameInMap("Remark")]
             [Validation(Required=false)]
@@ -330,11 +330,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             /// <item><description>INT: Under review.</description></item>
             /// <item><description>FAILED: Review failed.</description></item>
             /// <item><description>PASSED: Review passed.</description></item>
-            /// <item><description>NOT_FINISH: Materials to be supplemented.</description></item>
-            /// <item><description>CANCELED: Cancelled.</description></item>
+            /// <item><description>NOT_FINISH: Information to be supplemented.</description></item>
+            /// <item><description>CANCELED: Withdrawn.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>This API does not return review remarks. To query review remarks (<c>AuditRemark</c>), use <a href="~~QuerySmsQualificationRecord~~">QuerySmsQualificationRecord</a>.</para>
+            /// <para>This operation does not return review remarks. To query review remarks (<c>AuditRemark</c>), use <a href="~~QuerySmsQualificationRecord~~">Query qualification list</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -348,7 +348,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             /// <para>The purpose of the qualification application. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: For self-use.</description></item>
-            /// <item><description><b>false</b>: For other use.</description></item>
+            /// <item><description><b>false</b>: For use by others.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -359,9 +359,9 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public bool? UseBySelf { get; set; }
 
             /// <summary>
-            /// <para>Qualification authorization. Indicates whether to allow this qualification to be shared with other cloud communication products (such as Domestic Voice and Domestic Number Privacy Protection). The qualification can be shared and reused only when you apply for a <b>self-use qualification</b> and the qualification information <b>matches the enterprise information authenticated under the current Alibaba Cloud account</b>. Other cases are invalid. Valid values:</para>
+            /// <para>Qualification authorization. Specifies whether you agree to share the qualification with other cloud communication services, such as domestic voice and domestic number privacy protection. The qualification can be shared and reused only when you apply for a <b>self-use qualification</b> and the qualification information <b>matches the certified enterprise information of the current Alibaba Cloud account</b>. It is invalid in other cases. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Agree. Your qualification information can be invoked in the &quot;qualification authentication step&quot; of other cloud communication products, eliminating duplicate authentication steps.</description></item>
+            /// <item><description>true: Agree. Your qualification information can be invoked during the qualification review phase of other cloud communication services, exempting you from repeated review.</description></item>
             /// <item><description>false: Disagree.</description></item>
             /// </list>
             /// 
@@ -395,7 +395,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of this API call request, which is the unique identifier generated by Alibaba Cloud for this request. It can be used to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25D5AFDE-8EBC-132E-8909-1FDC071DA</para>
@@ -405,10 +405,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call was successful. Valid values:</para>
+        /// <para>Indicates whether the operation is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call was successful.</description></item>
-        /// <item><description><b>false</b>: The call failed.</description></item>
+        /// <item><description><b>true</b>: The call is successful.</description></item>
+        /// <item><description><b>false</b>: The call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

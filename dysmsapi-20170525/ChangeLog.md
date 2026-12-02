@@ -1,3 +1,6 @@
+2026-12-02 Version: 5.0.0
+- Generated csharp 2017-05-25 for Dysmsapi.
+
 2026-07-01 Version: 4.4.0
 - Support API AddRcsSignMenu.
 - Support API CreateRCSMobileCapableTask.

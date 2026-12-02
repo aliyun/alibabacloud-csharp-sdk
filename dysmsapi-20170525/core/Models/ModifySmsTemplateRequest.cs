@@ -14,19 +14,19 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The description of the SMS template application. The description cannot exceed 100 characters in length.</para>
-        /// <para>This information helps reviewers understand your business scenarios and improves review efficiency. Guidelines:</para>
+        /// <para>The application description for the SMS template. The description can be up to 100 characters in length.</para>
+        /// <para>This is reference information for template review. A complete application description helps reviewers understand your business scenarios and improves review efficiency. Guidelines:</para>
         /// <list type="bullet">
-        /// <item><description>Provide the use case of your live business.</description></item>
-        /// <item><description>Provide SMS examples for real scenarios to reflect your business scenarios.</description></item>
-        /// <item><description>Provide variable values and describe in detail the business use case and the reason for choosing the variable attributes.</description></item>
-        /// <item><description>Provide the website URL, registered domain name, or application marketplace download link of the actual business.</description></item>
-        /// <item><description>For logon scenarios, provide the test account and password.</description></item>
+        /// <item><description>You can provide the usage scenarios of your launched business.</description></item>
+        /// <item><description>You can provide SMS examples in real scenarios to reflect your business scenarios.</description></item>
+        /// <item><description>You can provide the parameter passing content of variables to describe the business usage scenarios in detail and explain the reasons for choosing the variable attributes.</description></item>
+        /// <item><description>You can provide website links, ICP-filed domain names, or app store download links for your actual business.</description></item>
+        /// <item><description>For logon scenarios, you can provide a test account and password.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>手机注册登录</para>
+        /// <para>Mobile phone registration and logon</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]
@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The code of the SMS template that failed the review.</para>
         /// <list type="bullet">
-        /// <item><description>Call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to obtain the code of the SMS template that failed the review.</description></item>
-        /// <item><description>View the code of the SMS template that failed the review on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Templates</a> page.</description></item>
+        /// <item><description>Call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> API operation to obtain the code of the SMS template that failed the review.</description></item>
+        /// <item><description>View the code of the SMS template that failed the review on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -56,12 +56,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string TemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The template content. The content cannot exceed 500 characters in length.</para>
-        /// <para>The template content and variable content must comply with the <a href="https://help.aliyun.com/document_detail/463161.html">SMS template specifications</a>. Otherwise, the template fails the review. You can view common template examples on the <a href="https://dysms.console.aliyun.com/domestic/text/template/add">Apply for Template</a> page. Using sample templates can improve review efficiency and success rate. For variable specifications, see <a href="https://help.aliyun.com/document_detail/2806243.html">TemplateContent variable specifications</a>.</para>
+        /// <para>The template content. The content can be up to 500 characters in length.</para>
+        /// <para>The template content and variable content must comply with the <a href="https://help.aliyun.com/document_detail/463161.html">SMS template specifications</a>. Otherwise, the template fails the review. You can also view common template examples on the <a href="https://dysms.console.aliyun.com/domestic/text/template/add">Apply for Template</a> page. Using example templates can improve review efficiency and success rate. For variable specifications, see <a href="https://help.aliyun.com/document_detail/2806243.html">Variable specifications for the TemplateContent parameter</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>您正在申请手机注册，验证码为：${code}，5分钟内有效！</para>
+        /// <para>You are applying for mobile phone registration. The verification code is: ${code}. It is valid for 5 minutes!</para>
         /// </summary>
         [NameInMap("TemplateContent")]
         [Validation(Required=false)]
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>验证码模板</para>
+        /// <para>Verification code template</para>
         /// </summary>
         [NameInMap("TemplateName")]
         [Validation(Required=false)]
@@ -81,10 +81,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The SMS type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: verification code.</description></item>
+        /// <item><description><b>0</b>: Verification code.</description></item>
         /// <item><description><b>1</b>: SMS notification.</description></item>
-        /// <item><description><b>2</b>: promotional message.</description></item>
-        /// <item><description><b>3</b>: international or Hong Kong, Macao, and Taiwan message.</description></item>
+        /// <item><description><b>2</b>: Promotional SMS.</description></item>
+        /// <item><description><b>3</b>: International, Hong Kong, Macao, and Taiwan messages.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

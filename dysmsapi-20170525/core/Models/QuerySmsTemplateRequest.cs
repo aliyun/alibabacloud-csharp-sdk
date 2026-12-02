@@ -22,12 +22,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The template code.</para>
+        /// <para>The SMS template code.</para>
         /// <list type="bullet">
-        /// <item><description><para>The template code is returned in the response of the <a href="https://help.aliyun.com/document_detail/121208.html">AddSmsTemplate</a> API.</para>
-        /// </description></item>
-        /// <item><description><para>The template code is available on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</para>
-        /// </description></item>
+        /// <item><description>Obtain the SMS template code from the response parameters of the <a href="https://help.aliyun.com/document_detail/121208.html">AddSmsTemplate</a> API operation.</description></item>
+        /// <item><description>View the SMS template code on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

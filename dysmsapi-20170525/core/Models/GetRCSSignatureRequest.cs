@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class GetRCSSignatureRequest : TeaModel {
         /// <summary>
-        /// <para>签名名称</para>
+        /// <para>The name of the 5G message signature.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值示例值</para>
+        /// <para>Chinese name example</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]

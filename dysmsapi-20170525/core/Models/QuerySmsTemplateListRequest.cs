@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public int? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>The number of templates displayed per page. Valid values: <b>1 to 50</b>. Default value: <b>10</b>.</para>
+        /// <para>The number of templates to return on each page. Valid values: <b>1</b> to <b>50</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,6 +40,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         [NameInMap("ResourceOwnerId")]
         [Validation(Required=false)]
         public long? ResourceOwnerId { get; set; }
+
+        /// <summary>
+        /// <para>The specification code of Short Message Service, which is used to filter templates.</para>
+        /// </summary>
+        [NameInMap("SkuCode")]
+        [Validation(Required=false)]
+        public string SkuCode { get; set; }
 
     }
 

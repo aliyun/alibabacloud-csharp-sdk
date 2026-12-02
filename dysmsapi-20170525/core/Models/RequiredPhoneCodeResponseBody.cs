@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>The details about the access denial.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>N/A.</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>This field is not returned and can be ignored.</para>
+        /// <para>No data is returned. You can ignore this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
@@ -66,11 +66,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation call is successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The call is successful.</para>
+        /// <item><description><para><b>true</b>: The call was successful.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: The call fails.</para>
+        /// <item><description><para><b>false</b>: The call failed.</para>
         /// </description></item>
         /// </list>
         /// 

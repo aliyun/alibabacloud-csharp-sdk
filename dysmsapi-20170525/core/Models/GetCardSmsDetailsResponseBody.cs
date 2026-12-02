@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class GetCardSmsDetailsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access denied details. This parameter is returned only when the RAM check fails.</para>
+        /// <para>The details about the access denial. This field is returned only when a RAM permission verification fails.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public GetCardSmsDetailsResponseBodyCardSendDetailDTO CardSendDetailDTO { get; set; }
         public class GetCardSmsDetailsResponseBodyCardSendDetailDTO : TeaModel {
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public long? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The number of records per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string OutId { get; set; }
 
                 /// <summary>
-                /// <para>The phone number that received the SMS.</para>
+                /// <para>The phone number that received the SMS message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>156****9080</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string PhoneNumber { get; set; }
 
                 /// <summary>
-                /// <para>The receive time.</para>
+                /// <para>The time when the message was received. Format: YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-09-27 11:26:35</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string ReceiveDate { get; set; }
 
                 /// <summary>
-                /// <para>The SMS receive type.</para>
+                /// <para>The type of the received SMS message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CARD_SMS</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string ReceiveType { get; set; }
 
                 /// <summary>
-                /// <para>The render time.</para>
+                /// <para>The rendering time. Format: YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-09-27 12:13:39</para>
@@ -114,11 +114,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string RenderDate { get; set; }
 
                 /// <summary>
-                /// <para>The parsing status. Valid values:</para>
+                /// <para>The rendering status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>0: not parsed.</description></item>
-                /// <item><description>1: parsed successfully.</description></item>
-                /// <item><description>3: not parsed.</description></item>
+                /// <item><description>0: not rendered.</description></item>
+                /// <item><description>1: rendered.</description></item>
+                /// <item><description>3: not rendered.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public long? RenderStatus { get; set; }
 
                 /// <summary>
-                /// <para>The SMS sending time.</para>
+                /// <para>The time when the SMS message was sent. Format: YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-09-27 11:26:32</para>
@@ -141,10 +141,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 /// <summary>
                 /// <para>The sending status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>1: sending.</description></item>
-                /// <item><description>2: sending failed.</description></item>
-                /// <item><description>3: sending succeeded.</description></item>
-                /// <item><description>4: addressing failed.</description></item>
+                /// <item><description>1: Sending.</description></item>
+                /// <item><description>2: Failed.</description></item>
+                /// <item><description>3: Sent.</description></item>
+                /// <item><description>4: Addressing failed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -155,10 +155,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public long? SendStatus { get; set; }
 
                 /// <summary>
-                /// <para>The SMS content. Only text SMS has a value.</para>
+                /// <para>The SMS content. This field has a value only for text SMS messages.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>您收到一条短信消息</para>
+                /// <para>You have received an SMS message</para>
                 /// </summary>
                 [NameInMap("SmsContent")]
                 [Validation(Required=false)]
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             }
 
             /// <summary>
-            /// <para>The total count.</para>
+            /// <para>The total number of records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

@@ -22,10 +22,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The name of the digital SMS signature. The signature must belong to your Alibaba Cloud account.</para>
+        /// <para>Required. The name of the signature. It must be a digital SMS signature that has been applied for under the current account.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云数字商城</para>
+        /// <para>Alibaba Cloud Digital Mall</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]

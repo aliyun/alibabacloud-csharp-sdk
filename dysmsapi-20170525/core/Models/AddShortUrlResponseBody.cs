@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class AddShortUrlResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code of the request.</para>
+        /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description><para>A value of <c>OK</c> indicates that the request was successful.</para>
-        /// </description></item>
-        /// <item><description><para>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error Code List</a>.</para>
-        /// </description></item>
+        /// <item><description>OK indicates that the request was successful.</description></item>
+        /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,16 +24,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The details of the short URL.</para>
+        /// <para>The short URL details.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public AddShortUrlResponseBodyData Data { get; set; }
         public class AddShortUrlResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The expiration time of the short URL.</para>
+            /// <para>The expiration time of the short URL service. Format: YYYY-MM-DD HH:mm:ss.</para>
             /// <remarks>
-            /// <para>The value of <b>ExpireDate</b> is always on the hour.</para>
+            /// <para>The value of <b>ExpireDate</b> is a time frame.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -46,7 +44,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string ExpireDate { get; set; }
 
             /// <summary>
-            /// <para>The generated short URL.</para>
+            /// <para>The generated short URL service address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>http://****.cn/6y8uy7</para>
@@ -56,7 +54,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string ShortUrl { get; set; }
 
             /// <summary>
-            /// <para>The source URL that was shortened.</para>
+            /// <para>The original URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://www.****.com/product/sms">https://www.****.com/product/sms</a></para>
@@ -68,7 +66,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>The message that describes the status.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>

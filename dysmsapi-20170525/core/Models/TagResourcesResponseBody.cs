@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The result of adding the tags. Valid values:</para>
+        /// <para>The execution result of adding tags. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: success.</description></item>
-        /// <item><description><b>false</b>: failure.</description></item>
+        /// <item><description><b>true</b>: Succeeded.</description></item>
+        /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

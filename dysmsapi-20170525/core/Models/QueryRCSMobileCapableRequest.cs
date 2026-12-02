@@ -10,30 +10,33 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QueryRCSMobileCapableRequest : TeaModel {
         /// <summary>
+        /// <para>The list of mobile phone numbers to query. Only 11-digit mobile phone numbers without country codes are supported. Separate multiple mobile phone numbers with commas (,). You can specify up to 100 mobile phone numbers.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值示例值</para>
+        /// <para>18868100001,18868100002,18868100003</para>
         /// </summary>
         [NameInMap("PhoneNumbers")]
         [Validation(Required=false)]
         public string PhoneNumbers { get; set; }
 
         /// <summary>
+        /// <para>The name of the text message signature.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值示例值</para>
+        /// <para>Alibaba Cloud 5G Message</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]
         public string SignName { get; set; }
 
         /// <summary>
+        /// <para>The template code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值示例值</para>
+        /// <para>RCS_SMS_10001052</para>
         /// </summary>
         [NameInMap("TemplateCode")]
         [Validation(Required=false)]

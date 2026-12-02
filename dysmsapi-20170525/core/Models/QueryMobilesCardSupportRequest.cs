@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QueryMobilesCardSupportRequest : TeaModel {
         /// <summary>
-        /// <para>The encryption method for the phone number. Valid values:</para>
+        /// <para>The encryption method for phone numbers. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>SHA1: SHA1 encryption.</description></item>
-        /// <item><description>NORMAL: no encryption. The phone number is transmitted in plaintext.</description></item>
+        /// <item><description>NORMAL: No encryption. Phone numbers are transmitted in plaintext.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,9 +35,9 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public List<Dictionary<string, object>> Mobiles { get; set; }
 
         /// <summary>
-        /// <para>The code of the card SMS template. To view the code, log on to the console and choose <b>Domestic Messages</b> &gt; <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a>.</para>
+        /// <para>The code of the card SMS template. You can view the code on the China Mainland Message &gt; <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page in the console.</para>
         /// <remarks>
-        /// <para>The template must be added and approved.</para>
+        /// <para>The template must be a card SMS template that has been added and approved.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

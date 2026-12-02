@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class ConversionDataIntlResponseBody : TeaModel {
         /// <summary>
-        /// <para>状态码。取值：</para>
+        /// <para>The status code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>OK：代表请求成功。</para>
+        /// <item><description><para>OK: The request was successful.</para>
         /// </description></item>
-        /// <item><description><para>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">错误码列表</a>。</para>
+        /// <item><description><para>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>状态码的描述。</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>请求ID。</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>819BE656-D2E0-4858-8B21-B2E477085AAF</para>

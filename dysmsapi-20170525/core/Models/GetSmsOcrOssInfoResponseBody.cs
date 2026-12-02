@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class GetSmsOcrOssInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>访问被拒绝详细信息，只有 RAM 校验失败才会返回此字段。</para>
+        /// <para>The access denial details. This field is returned only when the RAM authentication fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>请求状态码。</para>
+        /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description><para>返回 OK 代表请求成功。</para>
+        /// <item><description><para>OK indicates that the request was successful.</para>
         /// </description></item>
-        /// <item><description><para>其他错误码，请参见 <a href="https://www.alibabacloud.com/help/en/sms/developer-reference/api-error-codes">API 错误码</a>。</para>
+        /// <item><description><para>For other error codes, see <a href="https://www.alibabacloud.com/help/en/sms/developer-reference/api-error-codes">API error codes</a>.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>状态码的描述。</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -46,14 +46,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>OSS配置信息。</para>
+        /// <para>The OSS configuration information.</para>
         /// </summary>
         [NameInMap("Model")]
         [Validation(Required=false)]
         public GetSmsOcrOssInfoResponseBodyModel Model { get; set; }
         public class GetSmsOcrOssInfoResponseBodyModel : TeaModel {
             /// <summary>
-            /// <para>签名使用的 AccessKey ID。</para>
+            /// <para>The AccessKey ID used for signing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bypFNbG******</para>
@@ -63,17 +63,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string AccessKeyId { get; set; }
 
             /// <summary>
-            /// <para>bucket名称。</para>
+            /// <para>The bucket name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>示例值</para>
+            /// <para>Example value.</para>
             /// </summary>
             [NameInMap("Bucket")]
             [Validation(Required=false)]
             public string Bucket { get; set; }
 
             /// <summary>
-            /// <para>过期时间戳，单位：秒。</para>
+            /// <para>The expiration timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1741521339</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>Host 地址。</para>
+            /// <para>The host address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>http://***.oss-cn-zhangjiakou.aliyuncs.com</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string Host { get; set; }
 
             /// <summary>
-            /// <para>签名策略。</para>
+            /// <para>The signature policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJleHBpcmF0aW9uIjoiMjAyNS0wMy0wOVQxMTo1NTozOS4wMDFaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsMTA0ODU3NjAwMF0seyJidWNrZXQiOiJhbGljb20tZmMtbWVkaWEifSxbImVxIiwiJGtleSIsIjEwMDAwMDM1ODA4MjA2M1wv********</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string Policy { get; set; }
 
             /// <summary>
-            /// <para>根据 AccessKey Secret 和 Policy 计算出的签名信息。调用 OSS API 时，OSS 验证该签名信息，从而确认请求的合法性。</para>
+            /// <para>The signature information calculated based on the AccessKey Secret and Policy. When you call an OSS API operation, OSS verifies this signature to confirm the validity of the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>QvNTGC9DSLTeByP+ZWW******</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string Signature { get; set; }
 
             /// <summary>
-            /// <para>策略路径。</para>
+            /// <para>The policy path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000********001</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>本次调用请求的 ID，是由阿里云为该请求生成的唯一标识符，可用于排查和定位问题。</para>
+        /// <para>The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25D5AFDE-xxxx-132E-8909-1FDC071DA</para>
@@ -135,11 +135,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>调用接口是否成功。取值：</para>
+        /// <para>Indicates whether the API call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true：调用成功。</para>
+        /// <item><description><para>true: The call was successful.</para>
         /// </description></item>
-        /// <item><description><para>false：调用失败。</para>
+        /// <item><description><para>false: The call failed.</para>
         /// </description></item>
         /// </list>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class CheckMobilesCardSupportRequest : TeaModel {
         /// <summary>
-        /// <para>The list of phone numbers to be queried.</para>
+        /// <para>The list of phone numbers to query.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Mobiles")]
@@ -18,8 +18,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public List<Dictionary<string, object>> Mobiles { get; set; }
 
         /// <summary>
-        /// <para>The code of the card SMS template.
-        /// Log on to the SMS Service console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">Domestic Card SMS</a> page. On the <b>Template Management</b> tab, you can view the list of card SMS templates.</para>
+        /// <para>The code of the card message template.
+        /// Log on to the China Short Message Service console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">China Card Messages</a> page. On the <b>Template Management</b> tab, view the list of card message templates.</para>
         /// <remarks>
         /// <para>The template must be added and approved.</para>
         /// </remarks>

@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QuerySendDetailsRequest : TeaModel {
         /// <summary>
-        /// <para>The delivery receipt ID. This is the <c>BizId</c> returned in the response when you call the <a href="https://help.aliyun.com/document_detail/419273.html">SendSms</a> or <a href="https://help.aliyun.com/document_detail/419274.html">SendBatchSms</a> operation.</para>
+        /// <para>The ID of the sending receipt, which is the sending serial number. This is the BizId field in the response when you call the <a href="https://help.aliyun.com/document_detail/419273.html">SendSms</a> or <a href="https://help.aliyun.com/document_detail/419274.html">SendBatchSms</a> operation to send an SMS message.</para>
         /// <remarks>
-        /// <para>You can specify only one <c>BizId</c>.</para>
+        /// <para>You can specify only one BizId value.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string BizId { get; set; }
 
         /// <summary>
-        /// <para>The current page number for paginated results.</para>
+        /// <para>The current page number of the sending records.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The number of delivery records to return on each page.</para>
+        /// <para>The number of SMS records to return on each page.</para>
         /// <para>Valid values: 1 to 50.</para>
         /// <para>This parameter is required.</para>
         /// 
@@ -50,12 +50,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The phone number to query. The format is as follows:</para>
+        /// <para>The phone number to be queried. Format:</para>
         /// <list type="bullet">
-        /// <item><description><para>For messages to the Chinese mainland, use an 11-digit phone number, such as 1390000\<em>\</em>\<em>\</em>.</para>
-        /// </description></item>
-        /// <item><description><para>For international SMS, use the format: country/region code + phone number, such as 8520000\<em>\</em>\<em>\</em>.</para>
-        /// </description></item>
+        /// <item><description>Domestic SMS: an 11-digit phone number, such as 1390000****.</description></item>
+        /// <item><description>International or Hong Kong, Macao, and Taiwan SMS: country code + phone number, such as 8520000****.</description></item>
         /// </list>
         /// <remarks>
         /// <para>You can specify only one phone number.</para>
@@ -78,8 +76,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The date when the SMS message was sent. You can query records from the past 30 days.</para>
-        /// <para>Format: <b>yyyyMMdd</b>, for example, 20250601.</para>
+        /// <para>The date when the SMS message was sent. You can query records from the last 30 days.</para>
+        /// <para>Format: <b>yyyyMMdd</b>, such as 20250601.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

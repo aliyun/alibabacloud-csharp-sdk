@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class CreateSmsAppIcpRecordRequest : TeaModel {
         /// <summary>
-        /// <para>The ICP filing approval date.</para>
+        /// <para>The ICP filing approval date. The format is YYYY-MM-DD.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string AppApprovalDate { get; set; }
 
         /// <summary>
-        /// <para>The ICP record/license number. The number must not exceed 15 characters.</para>
+        /// <para>The ICP filing/license number. The length cannot exceed 15 characters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,31 +32,25 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string AppIcpLicenseNumber { get; set; }
 
         /// <summary>
-        /// <para>The fileKey for the screenshot of your app\&quot;s ICP filing details.</para>
+        /// <para>The fileKey of the APP-ICP filing details screenshot.</para>
         /// <ol>
-        /// <item><description><para>To look up your ICP filing, go to the <a href="https://beian.miit.gov.cn/#/Integrated/recordQuery">MIIT service platform</a>, search for your filing, and open its details page.</para>
+        /// <item><description><para>ICP filing query method:
+        /// Go to the <a href="https://beian.miit.gov.cn/#/Integrated/recordQuery">MIIT Service Platform</a> to query the ICP filing and go to the details page.</para>
         /// </description></item>
-        /// <item><description><para>The ICP filing screenshot must be uploaded to OSS and meet the following requirements:</para>
+        /// <item><description><para>ICP filing file information uploaded to OSS. File upload requirements:</para>
         /// </description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description><para>The filename cannot contain Chinese characters or special characters.</para>
-        /// </description></item>
-        /// <item><description><para>The file must be an image in <c>jpg</c>, <c>png</c>, <c>gif</c>, or <c>jpeg</c> format. The file size cannot exceed 5 MB.</para>
-        /// </description></item>
-        /// <item><description><para>The screenshot must show the full URL.</para>
-        /// </description></item>
-        /// <item><description><para>For <b>Record Type</b>, select &quot;APP&quot;.</para>
-        /// </description></item>
-        /// <item><description><para>The <b>principal unit name</b> must be identical to the company or institution name on the qualification documents associated with the signature.</para>
-        /// </description></item>
-        /// <item><description><para>The screenshot must clearly show the complete ICP record/license number.</para>
-        /// </description></item>
-        /// <item><description><para>The <b>service name</b> must be identical to the <b>signature name</b>.</para>
-        /// </description></item>
+        /// <item><description>The name of the file to be uploaded cannot contain Chinese characters or special characters.</description></item>
+        /// <item><description>Only JPG, PNG, GIF, and JPEG image formats are supported. The image size cannot exceed 5 MB.</description></item>
+        /// <item><description>The screenshot must contain the complete URL.</description></item>
+        /// <item><description>Select APP for the filing type in the search.</description></item>
+        /// <item><description>The name of the sponsoring unit must be exactly the same as the name of the enterprise or institution associated with the signature qualification.</description></item>
+        /// <item><description>The ICP filing/license number must be complete and clear.</description></item>
+        /// <item><description>The service name must be exactly the same as the signature name.</description></item>
         /// </list>
         /// <ol start="3">
-        /// <item><description>To obtain the fileKey, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files through OSS</a>.</description></item>
+        /// <item><description>How to obtain the fileKey: <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files through OSS</a>.</description></item>
         /// </ol>
         /// <para>This parameter is required.</para>
         /// 
@@ -68,58 +62,58 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string AppIcpRecordPic { get; set; }
 
         /// <summary>
-        /// <para>The principal unit name from your ICP filing. The name must not exceed 50 characters.</para>
+        /// <para>ICP filing: the name of the sponsoring unit. The length cannot exceed 50 characters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云计算有限公司</para>
+        /// <para>Alibaba Cloud Computing Ltd</para>
         /// </summary>
         [NameInMap("AppPrincipalUnitName")]
         [Validation(Required=false)]
         public string AppPrincipalUnitName { get; set; }
 
         /// <summary>
-        /// <para>APP实际运行截图osskey</para>
+        /// <para>The OSS key of the APP actual runtime screenshot.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值示例值示例值</para>
+        /// <para>Sample value sample value sample value</para>
         /// </summary>
         [NameInMap("AppRuntimePic")]
         [Validation(Required=false)]
         public string AppRuntimePic { get; set; }
 
         /// <summary>
-        /// <para>The service name from your ICP filing. The name must not exceed 15 characters.</para>
+        /// <para>ICP filing: the service name. The length cannot exceed 15 characters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云</para>
+        /// <para>Alibaba Cloud</para>
         /// </summary>
         [NameInMap("AppServiceName")]
         [Validation(Required=false)]
         public string AppServiceName { get; set; }
 
         /// <summary>
-        /// <para>APP应用商店下载截图osskey</para>
+        /// <para>The OSS key of the APP app store download screenshot.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值示例值示例值</para>
+        /// <para>Sample value sample value sample value</para>
         /// </summary>
         [NameInMap("AppStoreDownloadPic")]
         [Validation(Required=false)]
         public string AppStoreDownloadPic { get; set; }
 
         /// <summary>
-        /// <para>The app store link.</para>
+        /// <para>The APP app store link.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The link must start with <c>http://</c> or <c>https://</c>.</description></item>
+        /// <item><description>The link must start with http:// or https://.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para><a href="https://apps.apple.com/cn/app/%E9%98%BF%E9%87%8C%E4%BA%91/id981011420">https://apps.apple.com/cn/app/阿里云/id981011420</a></para>
+        /// <para><a href="https://apps.apple.com/cn/app/alibaba-cloud/id981011420">https://apps.apple.com/cn/app/alibaba-cloud/id981011420</a></para>
         /// </summary>
         [NameInMap("Domain")]
         [Validation(Required=false)]

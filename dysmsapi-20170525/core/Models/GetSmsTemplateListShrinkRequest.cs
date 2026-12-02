@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class GetSmsTemplateListShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>模板审核状态</para>
+        /// <para>The template audit status.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>53</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("AuditStatus")]
         [Validation(Required=false)]
@@ -24,20 +24,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>页码, 默认1</para>
+        /// <para>The page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>75</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("PageIndex")]
         [Validation(Required=false)]
         public long? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>每页数量，默认10</para>
+        /// <para>The number of entries per page. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>72</para>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("PageSize")]
         [Validation(Required=false)]
@@ -52,57 +52,57 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>签名</para>
+        /// <para>The signature name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值示例值</para>
+        /// <para>SampleSignature</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]
         public string SignName { get; set; }
 
         /// <summary>
-        /// <para>模板code</para>
+        /// <para>The template code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值示例值</para>
+        /// <para>SMS_1688168</para>
         /// </summary>
         [NameInMap("TemplateCode")]
         [Validation(Required=false)]
         public string TemplateCode { get; set; }
 
         /// <summary>
-        /// <para>模板名称</para>
+        /// <para>The template name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值</para>
+        /// <para>TemplateName</para>
         /// </summary>
         [NameInMap("TemplateName")]
         [Validation(Required=false)]
         public string TemplateName { get; set; }
 
         /// <summary>
-        /// <para>模板标签</para>
+        /// <para>The template tag.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值示例值</para>
+        /// <para>[{&quot;TagKey&quot;:&quot;test2&quot;,&quot;TagValue&quot;:&quot;test modification,test22&quot;},{&quot;TagKey&quot;:&quot;book&quot;,&quot;TagValue&quot;:&quot;sanguo&quot;}]</para>
         /// </summary>
         [NameInMap("TemplateTag")]
         [Validation(Required=false)]
         public string TemplateTag { get; set; }
 
         /// <summary>
-        /// <para>模板类型</para>
+        /// <para>The templatetype.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>52</para>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("TemplateType")]
         [Validation(Required=false)]
         public long? TemplateType { get; set; }
 
         /// <summary>
-        /// <para>模板状态</para>
+        /// <para>The template status.</para>
         /// </summary>
         [NameInMap("UsableStateList")]
         [Validation(Required=false)]

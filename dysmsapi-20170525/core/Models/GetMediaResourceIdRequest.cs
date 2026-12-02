@@ -16,7 +16,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;img_rate\&quot;:\&quot;oneToOne\&quot;}</para>
+        /// <para>{&quot;img_rate&quot;:&quot;oneToOne&quot;}</para>
         /// </summary>
         [NameInMap("ExtendInfo")]
         [Validation(Required=false)]
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>The description of the uploaded resource.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>图片信息</para>
+        /// <para>Image information.</para>
         /// </summary>
         [NameInMap("Memo")]
         [Validation(Required=false)]
         public string Memo { get; set; }
 
         /// <summary>
-        /// <para>The address of the resource to retrieve.</para>
+        /// <para>The resource address to retrieve.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,16 +57,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The resource type.</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Text</description></item>
-        /// <item><description><b>2</b>: Image. Small images must not exceed 100 KB. Large images must not exceed 2 MB. Images must be clear. Supported formats: JPG, JPEG, PNG.</description></item>
-        /// <item><description><b>3</b>: Audio</description></item>
-        /// <item><description><b>4</b>: Video. Supported format: MP4.<remarks>
+        /// <item><description><b>1</b>: text.</description></item>
+        /// <item><description><b>2</b>: image. Small images are limited to 100 KB, and large images are limited to 2 MB. Images must be clear. Supported image formats: JPG, JPEG, and PNG.</description></item>
+        /// <item><description><b>3</b>: audio.</description></item>
+        /// <item><description><b>4</b>: video. Supported video format: MP4.<remarks>
         /// <list type="bullet">
-        /// <item><description>If the resource type is image, <b>img_rate</b> is required.</description></item>
+        /// <item><description>When the resource type is image, <b>img_rate</b> is required.</description></item>
         /// <item><description>1:1 ratio: oneToOne</description></item>
         /// <item><description>16:9 ratio: sixteenToNine</description></item>
         /// <item><description>3:1 ratio: threeToOne</description></item>
-        /// <item><description>48:65 ratio: fortyEightToSixtyFiv.</description></item>
+        /// <item><description>48:65 ratio: fortyEightToSixtyFiv</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>

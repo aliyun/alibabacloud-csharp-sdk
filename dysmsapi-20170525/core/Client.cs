@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "Dysmsapi";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "central";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -27,17 +30,6 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
                 {"cn-hongkong", "dysmsapi-xman.cn-hongkong.aliyuncs.com"},
                 {"eu-central-1", "dysmsapi.eu-central-1.aliyuncs.com"},
                 {"us-east-1", "dysmsapi.us-east-1.aliyuncs.com"},
-                {"cn-zhangjiakou", "dysmsapi.aliyuncs.com"},
-                {"cn-shenzhen-finance-1", "dysmsapi.aliyuncs.com"},
-                {"cn-shenzhen", "dysmsapi.aliyuncs.com"},
-                {"cn-shanghai-finance-1", "dysmsapi.aliyuncs.com"},
-                {"cn-qingdao", "dysmsapi.aliyuncs.com"},
-                {"cn-north-2-gov-1", "dysmsapi.aliyuncs.com"},
-                {"cn-huhehaote", "dysmsapi.aliyuncs.com"},
-                {"cn-hangzhou-finance", "dysmsapi.aliyuncs.com"},
-                {"cn-hangzhou", "dysmsapi.aliyuncs.com"},
-                {"cn-chengdu", "dysmsapi.aliyuncs.com"},
-                {"cn-beijing-finance-1", "dysmsapi.aliyuncs.com"},
             };
             CheckConfig(config);
             this._endpoint = GetEndpoint("dysmsapi", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -211,8 +203,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建/编辑5G消息固定菜单</para>
+        /// <para>Creates or modifies a fixed menu for 5G messaging.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G messaging signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>Only one fixed menu is supported under the same signature. Repeated calls overwrite the existing menu content.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddRcsSignMenuRequest
@@ -257,8 +261,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建/编辑5G消息固定菜单</para>
+        /// <para>Creates or modifies a fixed menu for 5G messaging.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G messaging signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>Only one fixed menu is supported under the same signature. Repeated calls overwrite the existing menu content.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddRcsSignMenuRequest
@@ -303,8 +319,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建/编辑5G消息固定菜单</para>
+        /// <para>Creates or modifies a fixed menu for 5G messaging.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G messaging signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>Only one fixed menu is supported under the same signature. Repeated calls overwrite the existing menu content.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddRcsSignMenuRequest
@@ -321,8 +349,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建/编辑5G消息固定菜单</para>
+        /// <para>Creates or modifies a fixed menu for 5G messaging.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G messaging signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>Only one fixed menu is supported under the same signature. Repeated calls overwrite the existing menu content.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddRcsSignMenuRequest
@@ -345,12 +385,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// Short Message Service does not currently support this API operation.</para>
+        /// <para>Notice: Short Message Service (SMS) does not currently support this operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can create up to 3,000 short URLs per calendar day.</description></item>
-        /// <item><description>After a short URL is generated, it must pass a security review, which typically takes 10 minutes to 2 hours. You cannot access the short URL until it passes this review.</description></item>
+        /// <item><description>You can create up to 3,000 short URLs per calendar year day.</description></item>
+        /// <item><description>After a short URL is generated, it must undergo a security review. The review typically takes 10 minutes to 2 hours. The short URL cannot be accessed until the security review is passed.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -421,12 +460,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// Short Message Service does not currently support this API operation.</para>
+        /// <para>Notice: Short Message Service (SMS) does not currently support this operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can create up to 3,000 short URLs per calendar day.</description></item>
-        /// <item><description>After a short URL is generated, it must pass a security review, which typically takes 10 minutes to 2 hours. You cannot access the short URL until it passes this review.</description></item>
+        /// <item><description>You can create up to 3,000 short URLs per calendar year day.</description></item>
+        /// <item><description>After a short URL is generated, it must undergo a security review. The review typically takes 10 minutes to 2 hours. The short URL cannot be accessed until the security review is passed.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -497,12 +535,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// Short Message Service does not currently support this API operation.</para>
+        /// <para>Notice: Short Message Service (SMS) does not currently support this operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can create up to 3,000 short URLs per calendar day.</description></item>
-        /// <item><description>After a short URL is generated, it must pass a security review, which typically takes 10 minutes to 2 hours. You cannot access the short URL until it passes this review.</description></item>
+        /// <item><description>You can create up to 3,000 short URLs per calendar year day.</description></item>
+        /// <item><description>After a short URL is generated, it must undergo a security review. The review typically takes 10 minutes to 2 hours. The short URL cannot be accessed until the security review is passed.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -527,12 +564,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// Short Message Service does not currently support this API operation.</para>
+        /// <para>Notice: Short Message Service (SMS) does not currently support this operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can create up to 3,000 short URLs per calendar day.</description></item>
-        /// <item><description>After a short URL is generated, it must pass a security review, which typically takes 10 minutes to 2 hours. You cannot access the short URL until it passes this review.</description></item>
+        /// <item><description>You can create up to 3,000 short URLs per calendar year day.</description></item>
+        /// <item><description>After a short URL is generated, it must undergo a security review. The review typically takes 10 minutes to 2 hours. The short URL cannot be accessed until the security review is passed.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -551,19 +587,19 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API has been discontinued.</para>
+        /// <para>This operation is deprecated.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has made functional modifications to signature-related APIs. To improve the review efficiency and approval rate of your signatures, use the new API <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign - Apply for an SMS signature</a>.</description></item>
-        /// <item><description>An individual user can apply for one signature per natural day under the same Alibaba Cloud account. Enterprise users have no limit on the number of applications. For details about the differences in rights and interests between individual users and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
-        /// <item><description>The signature information applied for through the API is synchronized to the SMS console. For operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
-        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/419283.html">QuerySmsSign</a> API to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> to obtain signature review status messages.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>, Alibaba Cloud has upgraded the signature-related API feature. To improve the review efficiency and approval rate of your signatures, use the new operation <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a>.</description></item>
+        /// <item><description>Individual users can apply for one signature per calendar day per Alibaba Cloud account. Enterprise users have no limit on the number of applications. For more information about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
+        /// <item><description>Signatures applied for through this operation are synchronized to the Short Message Service console. For information about how to manage signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
+        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/419283.html">QuerySmsSign</a> operation to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and call the <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> operation to obtain the review status of the signature.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The single-user QPS limit for this API is 1 call per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Call this API at a reasonable rate.</para>
+        /// <para>The single-user QPS limit for this operation is 1 call per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -635,19 +671,19 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API has been discontinued.</para>
+        /// <para>This operation is deprecated.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has made functional modifications to signature-related APIs. To improve the review efficiency and approval rate of your signatures, use the new API <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign - Apply for an SMS signature</a>.</description></item>
-        /// <item><description>An individual user can apply for one signature per natural day under the same Alibaba Cloud account. Enterprise users have no limit on the number of applications. For details about the differences in rights and interests between individual users and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
-        /// <item><description>The signature information applied for through the API is synchronized to the SMS console. For operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
-        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/419283.html">QuerySmsSign</a> API to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> to obtain signature review status messages.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>, Alibaba Cloud has upgraded the signature-related API feature. To improve the review efficiency and approval rate of your signatures, use the new operation <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a>.</description></item>
+        /// <item><description>Individual users can apply for one signature per calendar day per Alibaba Cloud account. Enterprise users have no limit on the number of applications. For more information about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
+        /// <item><description>Signatures applied for through this operation are synchronized to the Short Message Service console. For information about how to manage signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
+        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/419283.html">QuerySmsSign</a> operation to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and call the <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> operation to obtain the review status of the signature.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The single-user QPS limit for this API is 1 call per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Call this API at a reasonable rate.</para>
+        /// <para>The single-user QPS limit for this operation is 1 call per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -719,19 +755,19 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API has been discontinued.</para>
+        /// <para>This operation is deprecated.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has made functional modifications to signature-related APIs. To improve the review efficiency and approval rate of your signatures, use the new API <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign - Apply for an SMS signature</a>.</description></item>
-        /// <item><description>An individual user can apply for one signature per natural day under the same Alibaba Cloud account. Enterprise users have no limit on the number of applications. For details about the differences in rights and interests between individual users and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
-        /// <item><description>The signature information applied for through the API is synchronized to the SMS console. For operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
-        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/419283.html">QuerySmsSign</a> API to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> to obtain signature review status messages.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>, Alibaba Cloud has upgraded the signature-related API feature. To improve the review efficiency and approval rate of your signatures, use the new operation <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a>.</description></item>
+        /// <item><description>Individual users can apply for one signature per calendar day per Alibaba Cloud account. Enterprise users have no limit on the number of applications. For more information about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
+        /// <item><description>Signatures applied for through this operation are synchronized to the Short Message Service console. For information about how to manage signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
+        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/419283.html">QuerySmsSign</a> operation to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and call the <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> operation to obtain the review status of the signature.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The single-user QPS limit for this API is 1 call per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Call this API at a reasonable rate.</para>
+        /// <para>The single-user QPS limit for this operation is 1 call per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -749,19 +785,19 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API has been discontinued.</para>
+        /// <para>This operation is deprecated.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has made functional modifications to signature-related APIs. To improve the review efficiency and approval rate of your signatures, use the new API <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign - Apply for an SMS signature</a>.</description></item>
-        /// <item><description>An individual user can apply for one signature per natural day under the same Alibaba Cloud account. Enterprise users have no limit on the number of applications. For details about the differences in rights and interests between individual users and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
-        /// <item><description>The signature information applied for through the API is synchronized to the SMS console. For operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
-        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/419283.html">QuerySmsSign</a> API to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> to obtain signature review status messages.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>, Alibaba Cloud has upgraded the signature-related API feature. To improve the review efficiency and approval rate of your signatures, use the new operation <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a>.</description></item>
+        /// <item><description>Individual users can apply for one signature per calendar day per Alibaba Cloud account. Enterprise users have no limit on the number of applications. For more information about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
+        /// <item><description>Signatures applied for through this operation are synchronized to the Short Message Service console. For information about how to manage signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
+        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/419283.html">QuerySmsSign</a> operation to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and call the <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> operation to obtain the review status of the signature.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The single-user QPS limit for this API is 1 call per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Call this API at a reasonable rate.</para>
+        /// <para>The single-user QPS limit for this operation is 1 call per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -783,21 +819,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An SMS template is the detailed content received by the recipient, including variables and template content. You can apply for verification code, notification, or promotional SMS templates based on your business needs. SMS can only be sent after the template is approved.</para>
+        /// <para>This operation has been discontinued.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and the <a href="https://help.aliyun.com/document_detail/2806975.html">related requirements</a> of carriers, Alibaba Cloud has revamped the functionality of template-related APIs. To improve the review efficiency and approval rate of your templates, please use the new operation <a href="https://help.aliyun.com/document_detail/2807431.html">CreateSmsTemplate - Apply for SMS template</a>.</description></item>
-        /// <item><description>You can submit a maximum of 100 SMS template applications per natural day via the API. It is recommended that each application be submitted at intervals of at least 30 seconds. There is no limit on the number of submissions when applying for SMS templates through the <a href="https://dysms.console.aliyun.com/domestic/text/template">console</a>.</description></item>
-        /// <item><description>Template information applied for through the API is synchronized to the SMS service console. For related template operations in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
-        /// <item><description>After submitting the template application, you can query the template review status and details through the <a href="https://help.aliyun.com/document_detail/419289.html">QuerySmsTemplate</a> operation. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and obtain the template review status messages through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
-        /// <item><description>Domestic SMS templates and international/Hong Kong, Macao, and Taiwan SMS templates are not interchangeable (cannot be mixed). Please apply for templates based on your business usage scenarios.</description></item>
-        /// <item><description>Only enterprise-verified users can apply for promotional SMS and international/Hong Kong, Macao, and Taiwan messages. For details about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>, Alibaba Cloud has upgraded the template-related API features. To improve the review efficiency and approval rate of your templates, use the new operation <a href="https://help.aliyun.com/document_detail/2807431.html">CreateSmsTemplate</a>.</description></item>
+        /// <item><description>You can commit up to 100 SMS template applications per calendar day through the API. Wait at least 30 seconds between submissions. If you apply for SMS templates through the <a href="https://dysms.console.aliyun.com/domestic/text/template">console</a>, there is no limit on the number of submissions.</description></item>
+        /// <item><description>Template information submitted through the API is synchronized with the China Short Message Service (China SMS) console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>After you commit a template application, you can call the <a href="https://help.aliyun.com/document_detail/419289.html">QuerySmsTemplate</a> operation to query the template review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and obtain the template review status through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
+        /// <item><description>China SMS templates and international/Hong Kong, Macao, and Taiwan SMS templates are not interchangeable. Apply for templates based on your business scenarios.</description></item>
+        /// <item><description>Only users who verify your identity - Enterprise account can apply for promotional SMS messages and international/Hong Kong, Macao, and Taiwan messages. For more information about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>The per-user QPS limit for this operation is 1,000 calls per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Please call the operation reasonably.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -869,21 +905,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An SMS template is the detailed content received by the recipient, including variables and template content. You can apply for verification code, notification, or promotional SMS templates based on your business needs. SMS can only be sent after the template is approved.</para>
+        /// <para>This operation has been discontinued.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and the <a href="https://help.aliyun.com/document_detail/2806975.html">related requirements</a> of carriers, Alibaba Cloud has revamped the functionality of template-related APIs. To improve the review efficiency and approval rate of your templates, please use the new operation <a href="https://help.aliyun.com/document_detail/2807431.html">CreateSmsTemplate - Apply for SMS template</a>.</description></item>
-        /// <item><description>You can submit a maximum of 100 SMS template applications per natural day via the API. It is recommended that each application be submitted at intervals of at least 30 seconds. There is no limit on the number of submissions when applying for SMS templates through the <a href="https://dysms.console.aliyun.com/domestic/text/template">console</a>.</description></item>
-        /// <item><description>Template information applied for through the API is synchronized to the SMS service console. For related template operations in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
-        /// <item><description>After submitting the template application, you can query the template review status and details through the <a href="https://help.aliyun.com/document_detail/419289.html">QuerySmsTemplate</a> operation. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and obtain the template review status messages through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
-        /// <item><description>Domestic SMS templates and international/Hong Kong, Macao, and Taiwan SMS templates are not interchangeable (cannot be mixed). Please apply for templates based on your business usage scenarios.</description></item>
-        /// <item><description>Only enterprise-verified users can apply for promotional SMS and international/Hong Kong, Macao, and Taiwan messages. For details about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>, Alibaba Cloud has upgraded the template-related API features. To improve the review efficiency and approval rate of your templates, use the new operation <a href="https://help.aliyun.com/document_detail/2807431.html">CreateSmsTemplate</a>.</description></item>
+        /// <item><description>You can commit up to 100 SMS template applications per calendar day through the API. Wait at least 30 seconds between submissions. If you apply for SMS templates through the <a href="https://dysms.console.aliyun.com/domestic/text/template">console</a>, there is no limit on the number of submissions.</description></item>
+        /// <item><description>Template information submitted through the API is synchronized with the China Short Message Service (China SMS) console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>After you commit a template application, you can call the <a href="https://help.aliyun.com/document_detail/419289.html">QuerySmsTemplate</a> operation to query the template review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and obtain the template review status through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
+        /// <item><description>China SMS templates and international/Hong Kong, Macao, and Taiwan SMS templates are not interchangeable. Apply for templates based on your business scenarios.</description></item>
+        /// <item><description>Only users who verify your identity - Enterprise account can apply for promotional SMS messages and international/Hong Kong, Macao, and Taiwan messages. For more information about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>The per-user QPS limit for this operation is 1,000 calls per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Please call the operation reasonably.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -955,21 +991,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An SMS template is the detailed content received by the recipient, including variables and template content. You can apply for verification code, notification, or promotional SMS templates based on your business needs. SMS can only be sent after the template is approved.</para>
+        /// <para>This operation has been discontinued.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and the <a href="https://help.aliyun.com/document_detail/2806975.html">related requirements</a> of carriers, Alibaba Cloud has revamped the functionality of template-related APIs. To improve the review efficiency and approval rate of your templates, please use the new operation <a href="https://help.aliyun.com/document_detail/2807431.html">CreateSmsTemplate - Apply for SMS template</a>.</description></item>
-        /// <item><description>You can submit a maximum of 100 SMS template applications per natural day via the API. It is recommended that each application be submitted at intervals of at least 30 seconds. There is no limit on the number of submissions when applying for SMS templates through the <a href="https://dysms.console.aliyun.com/domestic/text/template">console</a>.</description></item>
-        /// <item><description>Template information applied for through the API is synchronized to the SMS service console. For related template operations in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
-        /// <item><description>After submitting the template application, you can query the template review status and details through the <a href="https://help.aliyun.com/document_detail/419289.html">QuerySmsTemplate</a> operation. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and obtain the template review status messages through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
-        /// <item><description>Domestic SMS templates and international/Hong Kong, Macao, and Taiwan SMS templates are not interchangeable (cannot be mixed). Please apply for templates based on your business usage scenarios.</description></item>
-        /// <item><description>Only enterprise-verified users can apply for promotional SMS and international/Hong Kong, Macao, and Taiwan messages. For details about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>, Alibaba Cloud has upgraded the template-related API features. To improve the review efficiency and approval rate of your templates, use the new operation <a href="https://help.aliyun.com/document_detail/2807431.html">CreateSmsTemplate</a>.</description></item>
+        /// <item><description>You can commit up to 100 SMS template applications per calendar day through the API. Wait at least 30 seconds between submissions. If you apply for SMS templates through the <a href="https://dysms.console.aliyun.com/domestic/text/template">console</a>, there is no limit on the number of submissions.</description></item>
+        /// <item><description>Template information submitted through the API is synchronized with the China Short Message Service (China SMS) console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>After you commit a template application, you can call the <a href="https://help.aliyun.com/document_detail/419289.html">QuerySmsTemplate</a> operation to query the template review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and obtain the template review status through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
+        /// <item><description>China SMS templates and international/Hong Kong, Macao, and Taiwan SMS templates are not interchangeable. Apply for templates based on your business scenarios.</description></item>
+        /// <item><description>Only users who verify your identity - Enterprise account can apply for promotional SMS messages and international/Hong Kong, Macao, and Taiwan messages. For more information about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>The per-user QPS limit for this operation is 1,000 calls per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Please call the operation reasonably.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -993,21 +1029,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An SMS template is the detailed content received by the recipient, including variables and template content. You can apply for verification code, notification, or promotional SMS templates based on your business needs. SMS can only be sent after the template is approved.</para>
+        /// <para>This operation has been discontinued.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and the <a href="https://help.aliyun.com/document_detail/2806975.html">related requirements</a> of carriers, Alibaba Cloud has revamped the functionality of template-related APIs. To improve the review efficiency and approval rate of your templates, please use the new operation <a href="https://help.aliyun.com/document_detail/2807431.html">CreateSmsTemplate - Apply for SMS template</a>.</description></item>
-        /// <item><description>You can submit a maximum of 100 SMS template applications per natural day via the API. It is recommended that each application be submitted at intervals of at least 30 seconds. There is no limit on the number of submissions when applying for SMS templates through the <a href="https://dysms.console.aliyun.com/domestic/text/template">console</a>.</description></item>
-        /// <item><description>Template information applied for through the API is synchronized to the SMS service console. For related template operations in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
-        /// <item><description>After submitting the template application, you can query the template review status and details through the <a href="https://help.aliyun.com/document_detail/419289.html">QuerySmsTemplate</a> operation. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and obtain the template review status messages through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
-        /// <item><description>Domestic SMS templates and international/Hong Kong, Macao, and Taiwan SMS templates are not interchangeable (cannot be mixed). Please apply for templates based on your business usage scenarios.</description></item>
-        /// <item><description>Only enterprise-verified users can apply for promotional SMS and international/Hong Kong, Macao, and Taiwan messages. For details about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>, Alibaba Cloud has upgraded the template-related API features. To improve the review efficiency and approval rate of your templates, use the new operation <a href="https://help.aliyun.com/document_detail/2807431.html">CreateSmsTemplate</a>.</description></item>
+        /// <item><description>You can commit up to 100 SMS template applications per calendar day through the API. Wait at least 30 seconds between submissions. If you apply for SMS templates through the <a href="https://dysms.console.aliyun.com/domestic/text/template">console</a>, there is no limit on the number of submissions.</description></item>
+        /// <item><description>Template information submitted through the API is synchronized with the China Short Message Service (China SMS) console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>After you commit a template application, you can call the <a href="https://help.aliyun.com/document_detail/419289.html">QuerySmsTemplate</a> operation to query the template review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and obtain the template review status through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
+        /// <item><description>China SMS templates and international/Hong Kong, Macao, and Taiwan SMS templates are not interchangeable. Apply for templates based on your business scenarios.</description></item>
+        /// <item><description>Only users who verify your identity - Enterprise account can apply for promotional SMS messages and international/Hong Kong, Macao, and Taiwan messages. For more information about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>The per-user QPS limit for this operation is 1,000 calls per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Please call the operation reasonably.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1027,7 +1063,135 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the qualification and authorization letter for a signature.</para>
+        /// <para>Associates signatures with a template. When you use this template to send messages, the SMS service specifications corresponding to the template are applied to the associated signatures.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddTemplateSignRelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddTemplateSignRelResponse
+        /// </returns>
+        public AddTemplateSignRelResponse AddTemplateSignRelWithOptions(AddTemplateSignRelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignNames))
+            {
+                query["SignNames"] = request.SignNames;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
+            {
+                query["TemplateCode"] = request.TemplateCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddTemplateSignRel",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddTemplateSignRelResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Associates signatures with a template. When you use this template to send messages, the SMS service specifications corresponding to the template are applied to the associated signatures.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddTemplateSignRelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddTemplateSignRelResponse
+        /// </returns>
+        public async Task<AddTemplateSignRelResponse> AddTemplateSignRelWithOptionsAsync(AddTemplateSignRelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignNames))
+            {
+                query["SignNames"] = request.SignNames;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
+            {
+                query["TemplateCode"] = request.TemplateCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddTemplateSignRel",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddTemplateSignRelResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Associates signatures with a template. When you use this template to send messages, the SMS service specifications corresponding to the template are applied to the associated signatures.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddTemplateSignRelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddTemplateSignRelResponse
+        /// </returns>
+        public AddTemplateSignRelResponse AddTemplateSignRel(AddTemplateSignRelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AddTemplateSignRelWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Associates signatures with a template. When you use this template to send messages, the SMS service specifications corresponding to the template are applied to the associated signatures.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddTemplateSignRelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddTemplateSignRelResponse
+        /// </returns>
+        public async Task<AddTemplateSignRelResponse> AddTemplateSignRelAsync(AddTemplateSignRelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AddTemplateSignRelWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Replaces the qualification and authorization letter for a signature.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1089,7 +1253,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the qualification and authorization letter for a signature.</para>
+        /// <para>Replaces the qualification and authorization letter for a signature.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1151,7 +1315,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the qualification and authorization letter for a signature.</para>
+        /// <para>Replaces the qualification and authorization letter for a signature.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1169,7 +1333,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the qualification and authorization letter for a signature.</para>
+        /// <para>Replaces the qualification and authorization letter for a signature.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1187,18 +1351,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether phone numbers support card SMS.</para>
+        /// <para>Checks whether a phone number supports card messages.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud accounts that have not activated card SMS cannot call this API.</description></item>
-        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales</a>.</description></item>
-        /// <item><description>We recommend that you use the new API <a href="~~QueryMobilesCardSupport~~">QueryMobilesCardSupport</a> to query whether phone numbers support card SMS.</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card message service cannot call this API.</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
+        /// <item><description>Use the new operation <a href="~~QueryMobilesCardSupport~~">QueryMobilesCardSupport</a> to query whether a phone number supports card messages.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this API is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make calls reasonably.</para>
+        /// <para>The single-user QPS limit for this operation is 2,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1244,18 +1408,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether phone numbers support card SMS.</para>
+        /// <para>Checks whether a phone number supports card messages.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud accounts that have not activated card SMS cannot call this API.</description></item>
-        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales</a>.</description></item>
-        /// <item><description>We recommend that you use the new API <a href="~~QueryMobilesCardSupport~~">QueryMobilesCardSupport</a> to query whether phone numbers support card SMS.</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card message service cannot call this API.</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
+        /// <item><description>Use the new operation <a href="~~QueryMobilesCardSupport~~">QueryMobilesCardSupport</a> to query whether a phone number supports card messages.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this API is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make calls reasonably.</para>
+        /// <para>The single-user QPS limit for this operation is 2,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1301,18 +1465,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether phone numbers support card SMS.</para>
+        /// <para>Checks whether a phone number supports card messages.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud accounts that have not activated card SMS cannot call this API.</description></item>
-        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales</a>.</description></item>
-        /// <item><description>We recommend that you use the new API <a href="~~QueryMobilesCardSupport~~">QueryMobilesCardSupport</a> to query whether phone numbers support card SMS.</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card message service cannot call this API.</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
+        /// <item><description>Use the new operation <a href="~~QueryMobilesCardSupport~~">QueryMobilesCardSupport</a> to query whether a phone number supports card messages.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this API is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make calls reasonably.</para>
+        /// <para>The single-user QPS limit for this operation is 2,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1330,18 +1494,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether phone numbers support card SMS.</para>
+        /// <para>Checks whether a phone number supports card messages.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud accounts that have not activated card SMS cannot call this API.</description></item>
-        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales</a>.</description></item>
-        /// <item><description>We recommend that you use the new API <a href="~~QueryMobilesCardSupport~~">QueryMobilesCardSupport</a> to query whether phone numbers support card SMS.</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card message service cannot call this API.</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
+        /// <item><description>Use the new operation <a href="~~QueryMobilesCardSupport~~">QueryMobilesCardSupport</a> to query whether a phone number supports card messages.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this API is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make calls reasonably.</para>
+        /// <para>The single-user QPS limit for this operation is 2,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1364,14 +1528,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>指标说明：转化率=OTP 转化量/OTP 发送量。</para>
+        /// <para>Metric description: Conversion rate = OTP conversions / OTP sends.</para>
         /// <list type="bullet">
-        /// <item><description>OTP发送量：验证码发送量。</description></item>
-        /// <item><description>OTP转化量：验证码转换量。（用户成功获取验证码，并进行回传）<remarks>
-        /// <para>转化率反馈功能会对业务系统有一定的侵入性，为了防止调用转化率 API 的抖动影响业务逻辑，请考虑： </para>
+        /// <item><description>OTP sends: The number of verification codes sent.</description></item>
+        /// <item><description>OTP conversions: The number of verification codes converted (the user successfully obtains the verification code and reports it back).<remarks>
+        /// <para>The conversion rate feedback feature is somewhat intrusive to your business system. To prevent jitter from calling the conversion rate API from affecting your business logic, consider the following: </para>
         /// <list type="bullet">
-        /// <item><description>使用异步模式（例如：队列或事件驱动）调用 API。 </description></item>
-        /// <item><description>添加可降级的方案保护业务逻辑（例如：手动降级开工或者使用断路器自动降级）。</description></item>
+        /// <item><description>Use an asynchronous mode (such as a queue or event-driven approach) to call the API. </description></item>
+        /// <item><description>Add a degradable solution to protect your business logic (such as manual degradation or automatic degradation using a circuit breaker).</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
@@ -1438,14 +1602,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>指标说明：转化率=OTP 转化量/OTP 发送量。</para>
+        /// <para>Metric description: Conversion rate = OTP conversions / OTP sends.</para>
         /// <list type="bullet">
-        /// <item><description>OTP发送量：验证码发送量。</description></item>
-        /// <item><description>OTP转化量：验证码转换量。（用户成功获取验证码，并进行回传）<remarks>
-        /// <para>转化率反馈功能会对业务系统有一定的侵入性，为了防止调用转化率 API 的抖动影响业务逻辑，请考虑： </para>
+        /// <item><description>OTP sends: The number of verification codes sent.</description></item>
+        /// <item><description>OTP conversions: The number of verification codes converted (the user successfully obtains the verification code and reports it back).<remarks>
+        /// <para>The conversion rate feedback feature is somewhat intrusive to your business system. To prevent jitter from calling the conversion rate API from affecting your business logic, consider the following: </para>
         /// <list type="bullet">
-        /// <item><description>使用异步模式（例如：队列或事件驱动）调用 API。 </description></item>
-        /// <item><description>添加可降级的方案保护业务逻辑（例如：手动降级开工或者使用断路器自动降级）。</description></item>
+        /// <item><description>Use an asynchronous mode (such as a queue or event-driven approach) to call the API. </description></item>
+        /// <item><description>Add a degradable solution to protect your business logic (such as manual degradation or automatic degradation using a circuit breaker).</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
@@ -1512,14 +1676,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>指标说明：转化率=OTP 转化量/OTP 发送量。</para>
+        /// <para>Metric description: Conversion rate = OTP conversions / OTP sends.</para>
         /// <list type="bullet">
-        /// <item><description>OTP发送量：验证码发送量。</description></item>
-        /// <item><description>OTP转化量：验证码转换量。（用户成功获取验证码，并进行回传）<remarks>
-        /// <para>转化率反馈功能会对业务系统有一定的侵入性，为了防止调用转化率 API 的抖动影响业务逻辑，请考虑： </para>
+        /// <item><description>OTP sends: The number of verification codes sent.</description></item>
+        /// <item><description>OTP conversions: The number of verification codes converted (the user successfully obtains the verification code and reports it back).<remarks>
+        /// <para>The conversion rate feedback feature is somewhat intrusive to your business system. To prevent jitter from calling the conversion rate API from affecting your business logic, consider the following: </para>
         /// <list type="bullet">
-        /// <item><description>使用异步模式（例如：队列或事件驱动）调用 API。 </description></item>
-        /// <item><description>添加可降级的方案保护业务逻辑（例如：手动降级开工或者使用断路器自动降级）。</description></item>
+        /// <item><description>Use an asynchronous mode (such as a queue or event-driven approach) to call the API. </description></item>
+        /// <item><description>Add a degradable solution to protect your business logic (such as manual degradation or automatic degradation using a circuit breaker).</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
@@ -1546,14 +1710,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>指标说明：转化率=OTP 转化量/OTP 发送量。</para>
+        /// <para>Metric description: Conversion rate = OTP conversions / OTP sends.</para>
         /// <list type="bullet">
-        /// <item><description>OTP发送量：验证码发送量。</description></item>
-        /// <item><description>OTP转化量：验证码转换量。（用户成功获取验证码，并进行回传）<remarks>
-        /// <para>转化率反馈功能会对业务系统有一定的侵入性，为了防止调用转化率 API 的抖动影响业务逻辑，请考虑： </para>
+        /// <item><description>OTP sends: The number of verification codes sent.</description></item>
+        /// <item><description>OTP conversions: The number of verification codes converted (the user successfully obtains the verification code and reports it back).<remarks>
+        /// <para>The conversion rate feedback feature is somewhat intrusive to your business system. To prevent jitter from calling the conversion rate API from affecting your business logic, consider the following: </para>
         /// <list type="bullet">
-        /// <item><description>使用异步模式（例如：队列或事件驱动）调用 API。 </description></item>
-        /// <item><description>添加可降级的方案保护业务逻辑（例如：手动降级开工或者使用断路器自动降级）。</description></item>
+        /// <item><description>Use an asynchronous mode (such as a queue or event-driven approach) to call the API. </description></item>
+        /// <item><description>Add a degradable solution to protect your business logic (such as manual degradation or automatic degradation using a circuit breaker).</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
@@ -1581,13 +1745,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The card SMS feature is currently available by invitation only. To enable this feature, contact your Alibaba Cloud business manager or our <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">pre-sales consultation</a> team.</description></item>
-        /// <item><description>This operation saves a card SMS template, submits it to mobile phone vendors for review, and returns a template code.</description></item>
-        /// <item><description>If a card SMS template contains a type or event that a vendor does not support, the system does not submit the template to that vendor for review. For more information, see <a href="https://help.aliyun.com/document_detail/434611.html">Supported template types by vendor</a>.</description></item>
-        /// <item><description>For more examples of card SMS templates, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</description></item>
+        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation, or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Saves the card SMS template information, submits it to mobile phone manufacturers for review, and returns the template code.</description></item>
+        /// <item><description>When you use CreateCardSmsTemplate to create a card SMS template, if the template contains templatetypes or events that are not supported by a manufacturer, the template is not committed to that manufacturer for review. For more information, see <a href="https://help.aliyun.com/document_detail/434611.html">Template types supported by manufacturers</a>.</description></item>
+        /// <item><description>For more card SMS template examples, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 300. API calls that exceed this limit are throttled, which may impact your business. Plan your calls accordingly.</para>
+        /// <para>The single-user QPS limit for this operation is 300 calls per second. If this limit is exceeded, the API invocations are throttled, which may affect your business. Invoke this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1653,13 +1817,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The card SMS feature is currently available by invitation only. To enable this feature, contact your Alibaba Cloud business manager or our <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">pre-sales consultation</a> team.</description></item>
-        /// <item><description>This operation saves a card SMS template, submits it to mobile phone vendors for review, and returns a template code.</description></item>
-        /// <item><description>If a card SMS template contains a type or event that a vendor does not support, the system does not submit the template to that vendor for review. For more information, see <a href="https://help.aliyun.com/document_detail/434611.html">Supported template types by vendor</a>.</description></item>
-        /// <item><description>For more examples of card SMS templates, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</description></item>
+        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation, or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Saves the card SMS template information, submits it to mobile phone manufacturers for review, and returns the template code.</description></item>
+        /// <item><description>When you use CreateCardSmsTemplate to create a card SMS template, if the template contains templatetypes or events that are not supported by a manufacturer, the template is not committed to that manufacturer for review. For more information, see <a href="https://help.aliyun.com/document_detail/434611.html">Template types supported by manufacturers</a>.</description></item>
+        /// <item><description>For more card SMS template examples, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 300. API calls that exceed this limit are throttled, which may impact your business. Plan your calls accordingly.</para>
+        /// <para>The single-user QPS limit for this operation is 300 calls per second. If this limit is exceeded, the API invocations are throttled, which may affect your business. Invoke this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1725,13 +1889,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The card SMS feature is currently available by invitation only. To enable this feature, contact your Alibaba Cloud business manager or our <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">pre-sales consultation</a> team.</description></item>
-        /// <item><description>This operation saves a card SMS template, submits it to mobile phone vendors for review, and returns a template code.</description></item>
-        /// <item><description>If a card SMS template contains a type or event that a vendor does not support, the system does not submit the template to that vendor for review. For more information, see <a href="https://help.aliyun.com/document_detail/434611.html">Supported template types by vendor</a>.</description></item>
-        /// <item><description>For more examples of card SMS templates, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</description></item>
+        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation, or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Saves the card SMS template information, submits it to mobile phone manufacturers for review, and returns the template code.</description></item>
+        /// <item><description>When you use CreateCardSmsTemplate to create a card SMS template, if the template contains templatetypes or events that are not supported by a manufacturer, the template is not committed to that manufacturer for review. For more information, see <a href="https://help.aliyun.com/document_detail/434611.html">Template types supported by manufacturers</a>.</description></item>
+        /// <item><description>For more card SMS template examples, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 300. API calls that exceed this limit are throttled, which may impact your business. Plan your calls accordingly.</para>
+        /// <para>The single-user QPS limit for this operation is 300 calls per second. If this limit is exceeded, the API invocations are throttled, which may affect your business. Invoke this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1755,13 +1919,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The card SMS feature is currently available by invitation only. To enable this feature, contact your Alibaba Cloud business manager or our <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">pre-sales consultation</a> team.</description></item>
-        /// <item><description>This operation saves a card SMS template, submits it to mobile phone vendors for review, and returns a template code.</description></item>
-        /// <item><description>If a card SMS template contains a type or event that a vendor does not support, the system does not submit the template to that vendor for review. For more information, see <a href="https://help.aliyun.com/document_detail/434611.html">Supported template types by vendor</a>.</description></item>
-        /// <item><description>For more examples of card SMS templates, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</description></item>
+        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation, or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Saves the card SMS template information, submits it to mobile phone manufacturers for review, and returns the template code.</description></item>
+        /// <item><description>When you use CreateCardSmsTemplate to create a card SMS template, if the template contains templatetypes or events that are not supported by a manufacturer, the template is not committed to that manufacturer for review. For more information, see <a href="https://help.aliyun.com/document_detail/434611.html">Template types supported by manufacturers</a>.</description></item>
+        /// <item><description>For more card SMS template examples, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 300. API calls that exceed this limit are throttled, which may impact your business. Plan your calls accordingly.</para>
+        /// <para>The single-user QPS limit for this operation is 300 calls per second. If this limit is exceeded, the API invocations are throttled, which may affect your business. Invoke this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1779,7 +1943,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an order to add, update, or delete a digital message signature.</para>
+        /// <para>Manages operation orders for digital SMS signatures.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1880,7 +2044,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an order to add, update, or delete a digital message signature.</para>
+        /// <para>Manages operation orders for digital SMS signatures.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1981,7 +2145,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an order to add, update, or delete a digital message signature.</para>
+        /// <para>Manages operation orders for digital SMS signatures.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2004,7 +2168,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an order to add, update, or delete a digital message signature.</para>
+        /// <para>Manages operation orders for digital SMS signatures.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2032,7 +2196,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation to create a reusable template for your digital SMS messages.</para>
+        /// <para>Creates a digital SMS template.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2103,7 +2267,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation to create a reusable template for your digital SMS messages.</para>
+        /// <para>Creates a digital SMS template.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2174,7 +2338,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation to create a reusable template for your digital SMS messages.</para>
+        /// <para>Creates a digital SMS template.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2197,7 +2361,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation to create a reusable template for your digital SMS messages.</para>
+        /// <para>Creates a digital SMS template.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2215,8 +2379,295 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建终端5G适配情况查询任务</para>
+        /// <para>Creates a 5G messaging asset.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G messaging signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have obtained the OSS upload information by calling the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation with the BusinessType parameter set to fcMediaSms, and uploaded the file directly to OSS. For more information, see <a href="https://help.aliyun.com/document_detail/2833114.html">How to upload files to OSS</a>.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>After you pass in the OSS key, an asset record is synchronously created and the asset code (assetCode) is returned. The format is ASSET_ followed by a timestamp and a random suffix. The review task is triggered asynchronously.</description></item>
+        /// <item><description>The maximum size of an image is 20 MB. Supported formats include JPG, JPEG, PNG, BMP, and GIF. The maximum size of an audio file is 20 MB. Supported formats include AMR, MP3, M4A, and AAC. The maximum size of a video file is 20 MB. Supported formats include 3GP, MP4, and WEBM. The maximum size of a thumbnail is 10 KB. Supported formats include JPG, JPEG, PNG, and BMP.</description></item>
+        /// <item><description>Thumbnails are optional for images, but required for audio and video files.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>If an asset is not used for more than one month, it expires. Expired assets do not count towards the asset quantity and storage capacity quotas.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the call fails, the Success parameter returns false and the Code parameter returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter verification failed. The Message parameter returns the specific verification error message.</description></item>
+        /// <item><description><b>SIGN_NOT_FOUND</b>: The signature does not exist.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateRCSAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateRCSAssetResponse
+        /// </returns>
+        public CreateRCSAssetResponse CreateRCSAssetWithOptions(CreateRCSAssetRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetFileOssKey))
+            {
+                query["AssetFileOssKey"] = request.AssetFileOssKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetFileType))
+            {
+                query["AssetFileType"] = request.AssetFileType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThumbnailFileOssKey))
+            {
+                query["ThumbnailFileOssKey"] = request.ThumbnailFileOssKey;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateRCSAsset",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateRCSAssetResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a 5G messaging asset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G messaging signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have obtained the OSS upload information by calling the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation with the BusinessType parameter set to fcMediaSms, and uploaded the file directly to OSS. For more information, see <a href="https://help.aliyun.com/document_detail/2833114.html">How to upload files to OSS</a>.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>After you pass in the OSS key, an asset record is synchronously created and the asset code (assetCode) is returned. The format is ASSET_ followed by a timestamp and a random suffix. The review task is triggered asynchronously.</description></item>
+        /// <item><description>The maximum size of an image is 20 MB. Supported formats include JPG, JPEG, PNG, BMP, and GIF. The maximum size of an audio file is 20 MB. Supported formats include AMR, MP3, M4A, and AAC. The maximum size of a video file is 20 MB. Supported formats include 3GP, MP4, and WEBM. The maximum size of a thumbnail is 10 KB. Supported formats include JPG, JPEG, PNG, and BMP.</description></item>
+        /// <item><description>Thumbnails are optional for images, but required for audio and video files.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>If an asset is not used for more than one month, it expires. Expired assets do not count towards the asset quantity and storage capacity quotas.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the call fails, the Success parameter returns false and the Code parameter returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter verification failed. The Message parameter returns the specific verification error message.</description></item>
+        /// <item><description><b>SIGN_NOT_FOUND</b>: The signature does not exist.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateRCSAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateRCSAssetResponse
+        /// </returns>
+        public async Task<CreateRCSAssetResponse> CreateRCSAssetWithOptionsAsync(CreateRCSAssetRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetFileOssKey))
+            {
+                query["AssetFileOssKey"] = request.AssetFileOssKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetFileType))
+            {
+                query["AssetFileType"] = request.AssetFileType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThumbnailFileOssKey))
+            {
+                query["ThumbnailFileOssKey"] = request.ThumbnailFileOssKey;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateRCSAsset",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateRCSAssetResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a 5G messaging asset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G messaging signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have obtained the OSS upload information by calling the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation with the BusinessType parameter set to fcMediaSms, and uploaded the file directly to OSS. For more information, see <a href="https://help.aliyun.com/document_detail/2833114.html">How to upload files to OSS</a>.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>After you pass in the OSS key, an asset record is synchronously created and the asset code (assetCode) is returned. The format is ASSET_ followed by a timestamp and a random suffix. The review task is triggered asynchronously.</description></item>
+        /// <item><description>The maximum size of an image is 20 MB. Supported formats include JPG, JPEG, PNG, BMP, and GIF. The maximum size of an audio file is 20 MB. Supported formats include AMR, MP3, M4A, and AAC. The maximum size of a video file is 20 MB. Supported formats include 3GP, MP4, and WEBM. The maximum size of a thumbnail is 10 KB. Supported formats include JPG, JPEG, PNG, and BMP.</description></item>
+        /// <item><description>Thumbnails are optional for images, but required for audio and video files.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>If an asset is not used for more than one month, it expires. Expired assets do not count towards the asset quantity and storage capacity quotas.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the call fails, the Success parameter returns false and the Code parameter returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter verification failed. The Message parameter returns the specific verification error message.</description></item>
+        /// <item><description><b>SIGN_NOT_FOUND</b>: The signature does not exist.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateRCSAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateRCSAssetResponse
+        /// </returns>
+        public CreateRCSAssetResponse CreateRCSAsset(CreateRCSAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateRCSAssetWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a 5G messaging asset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G messaging signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have obtained the OSS upload information by calling the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation with the BusinessType parameter set to fcMediaSms, and uploaded the file directly to OSS. For more information, see <a href="https://help.aliyun.com/document_detail/2833114.html">How to upload files to OSS</a>.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>After you pass in the OSS key, an asset record is synchronously created and the asset code (assetCode) is returned. The format is ASSET_ followed by a timestamp and a random suffix. The review task is triggered asynchronously.</description></item>
+        /// <item><description>The maximum size of an image is 20 MB. Supported formats include JPG, JPEG, PNG, BMP, and GIF. The maximum size of an audio file is 20 MB. Supported formats include AMR, MP3, M4A, and AAC. The maximum size of a video file is 20 MB. Supported formats include 3GP, MP4, and WEBM. The maximum size of a thumbnail is 10 KB. Supported formats include JPG, JPEG, PNG, and BMP.</description></item>
+        /// <item><description>Thumbnails are optional for images, but required for audio and video files.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>If an asset is not used for more than one month, it expires. Expired assets do not count towards the asset quantity and storage capacity quotas.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the call fails, the Success parameter returns false and the Code parameter returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter verification failed. The Message parameter returns the specific verification error message.</description></item>
+        /// <item><description><b>SIGN_NOT_FOUND</b>: The signature does not exist.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateRCSAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateRCSAssetResponse
+        /// </returns>
+        public async Task<CreateRCSAssetResponse> CreateRCSAssetAsync(CreateRCSAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateRCSAssetWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an asynchronous task to query the 5G compatibility of terminals.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the CreateRCSMobileCapableTask operation to create a task that queries the 5G compatibility of terminals.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>The maximum QPS for the task submission operation is 5, and up to 100,000 mobile phone numbers can be submitted in a single request.</description></item>
+        /// <item><description>After submission, you must asynchronously poll the results by calling the QueryRCSMobileCapableTaskResult operation.</description></item>
+        /// <item><description>The task completes the query within a maximum of 1 hour.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateRCSMobileCapableTaskRequest
@@ -2265,8 +2716,19 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建终端5G适配情况查询任务</para>
+        /// <para>Creates an asynchronous task to query the 5G compatibility of terminals.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the CreateRCSMobileCapableTask operation to create a task that queries the 5G compatibility of terminals.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>The maximum QPS for the task submission operation is 5, and up to 100,000 mobile phone numbers can be submitted in a single request.</description></item>
+        /// <item><description>After submission, you must asynchronously poll the results by calling the QueryRCSMobileCapableTaskResult operation.</description></item>
+        /// <item><description>The task completes the query within a maximum of 1 hour.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateRCSMobileCapableTaskRequest
@@ -2315,8 +2777,19 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建终端5G适配情况查询任务</para>
+        /// <para>Creates an asynchronous task to query the 5G compatibility of terminals.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the CreateRCSMobileCapableTask operation to create a task that queries the 5G compatibility of terminals.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>The maximum QPS for the task submission operation is 5, and up to 100,000 mobile phone numbers can be submitted in a single request.</description></item>
+        /// <item><description>After submission, you must asynchronously poll the results by calling the QueryRCSMobileCapableTaskResult operation.</description></item>
+        /// <item><description>The task completes the query within a maximum of 1 hour.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateRCSMobileCapableTaskRequest
@@ -2333,8 +2806,19 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建终端5G适配情况查询任务</para>
+        /// <para>Creates an asynchronous task to query the 5G compatibility of terminals.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the CreateRCSMobileCapableTask operation to create a task that queries the 5G compatibility of terminals.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>The maximum QPS for the task submission operation is 5, and up to 100,000 mobile phone numbers can be submitted in a single request.</description></item>
+        /// <item><description>After submission, you must asynchronously poll the results by calling the QueryRCSMobileCapableTaskResult operation.</description></item>
+        /// <item><description>The task completes the query within a maximum of 1 hour.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateRCSMobileCapableTaskRequest
@@ -2351,8 +2835,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建5G消息模板</para>
+        /// <para>Creates a 5G message template.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>After a template is created and submitted, it must be reviewed. You can use the template to send messages only after it passes the review. The TemplateCode returned after a successful creation can be used as an input parameter for the <a href="~~SendRCS~~">SendRCS</a> and <a href="~~SendRCSReply~~">SendRCSReply</a> operations to send messages. The template variable rules specified in TemplateRule must correspond one-to-one with the variables in the template content.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateRCSTemplateRequest
@@ -2417,8 +2911,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建5G消息模板</para>
+        /// <para>Creates a 5G message template.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>After a template is created and submitted, it must be reviewed. You can use the template to send messages only after it passes the review. The TemplateCode returned after a successful creation can be used as an input parameter for the <a href="~~SendRCS~~">SendRCS</a> and <a href="~~SendRCSReply~~">SendRCSReply</a> operations to send messages. The template variable rules specified in TemplateRule must correspond one-to-one with the variables in the template content.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateRCSTemplateRequest
@@ -2483,8 +2987,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建5G消息模板</para>
+        /// <para>Creates a 5G message template.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>After a template is created and submitted, it must be reviewed. You can use the template to send messages only after it passes the review. The TemplateCode returned after a successful creation can be used as an input parameter for the <a href="~~SendRCS~~">SendRCS</a> and <a href="~~SendRCSReply~~">SendRCSReply</a> operations to send messages. The template variable rules specified in TemplateRule must correspond one-to-one with the variables in the template content.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateRCSTemplateRequest
@@ -2501,8 +3015,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建5G消息模板</para>
+        /// <para>Creates a 5G message template.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>After a template is created and submitted, it must be reviewed. You can use the template to send messages only after it passes the review. The TemplateCode returned after a successful creation can be used as an input parameter for the <a href="~~SendRCS~~">SendRCS</a> and <a href="~~SendRCSReply~~">SendRCSReply</a> operations to send messages. The template variable rules specified in TemplateRule must correspond one-to-one with the variables in the template content.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateRCSTemplateRequest
@@ -2679,14 +3203,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The process for using a live app as a signature source has changed. If you use an app as the signature source, you must call this operation to create an ICP filing record for it.</para>
+        /// <para>Creates an APP-ICP filing entity. Scenarios: ICP filing information must be uploaded when the signature source is APP. The signature source online APP is no longer supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Notice: To use a <b>live app</b> as a signature source, you must now provide its ICP filing information. This requires you to upload a screenshot of the app\&quot;s ICP filing.</para>
-        /// </remarks>
+        /// <para><notice>The signature source <b>Released APP</b> is no longer supported.</notice>
+        /// If you select Released APP as the signature source, you must upload an ICP filing screenshot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2768,14 +3291,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The process for using a live app as a signature source has changed. If you use an app as the signature source, you must call this operation to create an ICP filing record for it.</para>
+        /// <para>Creates an APP-ICP filing entity. Scenarios: ICP filing information must be uploaded when the signature source is APP. The signature source online APP is no longer supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Notice: To use a <b>live app</b> as a signature source, you must now provide its ICP filing information. This requires you to upload a screenshot of the app\&quot;s ICP filing.</para>
-        /// </remarks>
+        /// <para><notice>The signature source <b>Released APP</b> is no longer supported.</notice>
+        /// If you select Released APP as the signature source, you must upload an ICP filing screenshot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2857,14 +3379,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The process for using a live app as a signature source has changed. If you use an app as the signature source, you must call this operation to create an ICP filing record for it.</para>
+        /// <para>Creates an APP-ICP filing entity. Scenarios: ICP filing information must be uploaded when the signature source is APP. The signature source online APP is no longer supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Notice: To use a <b>live app</b> as a signature source, you must now provide its ICP filing information. This requires you to upload a screenshot of the app\&quot;s ICP filing.</para>
-        /// </remarks>
+        /// <para><notice>The signature source <b>Released APP</b> is no longer supported.</notice>
+        /// If you select Released APP as the signature source, you must upload an ICP filing screenshot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2882,14 +3403,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The process for using a live app as a signature source has changed. If you use an app as the signature source, you must call this operation to create an ICP filing record for it.</para>
+        /// <para>Creates an APP-ICP filing entity. Scenarios: ICP filing information must be uploaded when the signature source is APP. The signature source online APP is no longer supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Notice: To use a <b>live app</b> as a signature source, you must now provide its ICP filing information. This requires you to upload a screenshot of the app\&quot;s ICP filing.</para>
-        /// </remarks>
+        /// <para><notice>The signature source <b>Released APP</b> is no longer supported.</notice>
+        /// If you select Released APP as the signature source, you must upload an ICP filing screenshot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2907,14 +3427,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If the qualification is intended for use by a third party or the requested signature involves third-party rights, you must obtain third-party authorization and create an authorization letter before submitting the application.</para>
+        /// <para>Creates an authorization letter. If the qualification is applied for third-party use or the signature involves third-party rights, you must obtain third-party authorization and create an authorization letter before submitting the application.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before use, please read the <a href="https://help.aliyun.com/document_detail/56741.html">Authorization Letter Specifications</a>. Download the <a href="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/bvpcmo/%E6%8E%88%E6%9D%83%E5%A7%94%E6%89%98%E4%B9%A6%E6%A8%A1%E7%89%88.doc">Authorization Letter Template</a>, fill it out and stamp it according to the specifications, and then upload it.</description></item>
-        /// <item><description>The authorization letter you create can be used when applying for SMS qualifications or SMS signatures. If your qualification or signature is intended for use by a third party, you must create and submit an authorization letter.</description></item>
+        /// <item><description>Before you begin, read the <a href="https://help.aliyun.com/document_detail/56741.html">Authorization letter specifications</a>, download the <a href="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/bvpcmo/%E6%8E%88%E6%9D%83%E5%A7%94%E6%89%98%E4%B9%A6%E6%A8%A1%E7%89%88.doc">authorization letter template</a>, fill in the template according to the specifications, stamp it, and upload it.</description></item>
+        /// <item><description>The authorization letter you create can be used when you apply for SMS qualifications or SMS signatures. If your qualification or signature involves third-party use, you must create and submit an authorization letter.</description></item>
         /// <item><description>After creating an authorization letter, you can call <a href="~~QuerySmsAuthorizationLetter~~">QuerySmsAuthorizationLetter</a> to query the details of the created authorization letter. Authorization letter information created through the API is synchronized to the Short Message Service console.</description></item>
         /// </list>
         /// </description>
@@ -3000,14 +3520,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If the qualification is intended for use by a third party or the requested signature involves third-party rights, you must obtain third-party authorization and create an authorization letter before submitting the application.</para>
+        /// <para>Creates an authorization letter. If the qualification is applied for third-party use or the signature involves third-party rights, you must obtain third-party authorization and create an authorization letter before submitting the application.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before use, please read the <a href="https://help.aliyun.com/document_detail/56741.html">Authorization Letter Specifications</a>. Download the <a href="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/bvpcmo/%E6%8E%88%E6%9D%83%E5%A7%94%E6%89%98%E4%B9%A6%E6%A8%A1%E7%89%88.doc">Authorization Letter Template</a>, fill it out and stamp it according to the specifications, and then upload it.</description></item>
-        /// <item><description>The authorization letter you create can be used when applying for SMS qualifications or SMS signatures. If your qualification or signature is intended for use by a third party, you must create and submit an authorization letter.</description></item>
+        /// <item><description>Before you begin, read the <a href="https://help.aliyun.com/document_detail/56741.html">Authorization letter specifications</a>, download the <a href="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/bvpcmo/%E6%8E%88%E6%9D%83%E5%A7%94%E6%89%98%E4%B9%A6%E6%A8%A1%E7%89%88.doc">authorization letter template</a>, fill in the template according to the specifications, stamp it, and upload it.</description></item>
+        /// <item><description>The authorization letter you create can be used when you apply for SMS qualifications or SMS signatures. If your qualification or signature involves third-party use, you must create and submit an authorization letter.</description></item>
         /// <item><description>After creating an authorization letter, you can call <a href="~~QuerySmsAuthorizationLetter~~">QuerySmsAuthorizationLetter</a> to query the details of the created authorization letter. Authorization letter information created through the API is synchronized to the Short Message Service console.</description></item>
         /// </list>
         /// </description>
@@ -3093,14 +3613,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If the qualification is intended for use by a third party or the requested signature involves third-party rights, you must obtain third-party authorization and create an authorization letter before submitting the application.</para>
+        /// <para>Creates an authorization letter. If the qualification is applied for third-party use or the signature involves third-party rights, you must obtain third-party authorization and create an authorization letter before submitting the application.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before use, please read the <a href="https://help.aliyun.com/document_detail/56741.html">Authorization Letter Specifications</a>. Download the <a href="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/bvpcmo/%E6%8E%88%E6%9D%83%E5%A7%94%E6%89%98%E4%B9%A6%E6%A8%A1%E7%89%88.doc">Authorization Letter Template</a>, fill it out and stamp it according to the specifications, and then upload it.</description></item>
-        /// <item><description>The authorization letter you create can be used when applying for SMS qualifications or SMS signatures. If your qualification or signature is intended for use by a third party, you must create and submit an authorization letter.</description></item>
+        /// <item><description>Before you begin, read the <a href="https://help.aliyun.com/document_detail/56741.html">Authorization letter specifications</a>, download the <a href="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/bvpcmo/%E6%8E%88%E6%9D%83%E5%A7%94%E6%89%98%E4%B9%A6%E6%A8%A1%E7%89%88.doc">authorization letter template</a>, fill in the template according to the specifications, stamp it, and upload it.</description></item>
+        /// <item><description>The authorization letter you create can be used when you apply for SMS qualifications or SMS signatures. If your qualification or signature involves third-party use, you must create and submit an authorization letter.</description></item>
         /// <item><description>After creating an authorization letter, you can call <a href="~~QuerySmsAuthorizationLetter~~">QuerySmsAuthorizationLetter</a> to query the details of the created authorization letter. Authorization letter information created through the API is synchronized to the Short Message Service console.</description></item>
         /// </list>
         /// </description>
@@ -3120,14 +3640,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If the qualification is intended for use by a third party or the requested signature involves third-party rights, you must obtain third-party authorization and create an authorization letter before submitting the application.</para>
+        /// <para>Creates an authorization letter. If the qualification is applied for third-party use or the signature involves third-party rights, you must obtain third-party authorization and create an authorization letter before submitting the application.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before use, please read the <a href="https://help.aliyun.com/document_detail/56741.html">Authorization Letter Specifications</a>. Download the <a href="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/bvpcmo/%E6%8E%88%E6%9D%83%E5%A7%94%E6%89%98%E4%B9%A6%E6%A8%A1%E7%89%88.doc">Authorization Letter Template</a>, fill it out and stamp it according to the specifications, and then upload it.</description></item>
-        /// <item><description>The authorization letter you create can be used when applying for SMS qualifications or SMS signatures. If your qualification or signature is intended for use by a third party, you must create and submit an authorization letter.</description></item>
+        /// <item><description>Before you begin, read the <a href="https://help.aliyun.com/document_detail/56741.html">Authorization letter specifications</a>, download the <a href="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/bvpcmo/%E6%8E%88%E6%9D%83%E5%A7%94%E6%89%98%E4%B9%A6%E6%A8%A1%E7%89%88.doc">authorization letter template</a>, fill in the template according to the specifications, stamp it, and upload it.</description></item>
+        /// <item><description>The authorization letter you create can be used when you apply for SMS qualifications or SMS signatures. If your qualification or signature involves third-party use, you must create and submit an authorization letter.</description></item>
         /// <item><description>After creating an authorization letter, you can call <a href="~~QuerySmsAuthorizationLetter~~">QuerySmsAuthorizationLetter</a> to query the details of the created authorization letter. Authorization letter information created through the API is synchronized to the Short Message Service console.</description></item>
         /// </list>
         /// </description>
@@ -3147,17 +3667,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An SMS signature identifies the sender of an SMS message. Before sending SMS messages, you must apply for a signature and a template. The system prepends the approved SMS signature to the message content and sends them together to the recipient.</para>
+        /// <para>Creates a text message signature. A text message signature identifies the sender of a text message. Before you send text messages, you must apply for a signature and a template. The system adds the approved signature to the beginning of the message content and sends it to the recipient along with the content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
-        /// <item><description>Users who verify your identity - Individual account can apply for one formal signature per calendar day per Alibaba Cloud account. Users who verify your identity - Enterprise account currently have no such limit. For details about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
-        /// <item><description>Read the <a href="https://help.aliyun.com/document_detail/108076.html">Signature specifications</a> to learn about the SMS signature review standards.</description></item>
-        /// <item><description>Signatures applied for through the API are synchronized to the Short Message Service console. For console-related operations, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
-        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign</a> operation to query the signature review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> to obtain the signature review status messages.</description></item>
+        /// <item><description>For details about the changes between the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>Users who verify your identity - Individual account can apply for one formal signature per natural day under the same Alibaba Cloud account. Users who verify your identity - Enterprise account currently have no limits. For details about the differences in benefits between individual and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>Read the <a href="https://help.aliyun.com/document_detail/108076.html">Signature specifications</a> to understand the specific review specifications for text message signatures.</description></item>
+        /// <item><description>Signature information applied through the API operation undergoes synchronization in the Short Message Service console. For console Related operations, see <a href="https://help.aliyun.com/document_detail/108073.html">Text message signatures</a>.</description></item>
+        /// <item><description>After committing a signature application, you can call the <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign</a> API operation to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> to obtain the review status messages of the signature through <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3258,17 +3778,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An SMS signature identifies the sender of an SMS message. Before sending SMS messages, you must apply for a signature and a template. The system prepends the approved SMS signature to the message content and sends them together to the recipient.</para>
+        /// <para>Creates a text message signature. A text message signature identifies the sender of a text message. Before you send text messages, you must apply for a signature and a template. The system adds the approved signature to the beginning of the message content and sends it to the recipient along with the content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
-        /// <item><description>Users who verify your identity - Individual account can apply for one formal signature per calendar day per Alibaba Cloud account. Users who verify your identity - Enterprise account currently have no such limit. For details about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
-        /// <item><description>Read the <a href="https://help.aliyun.com/document_detail/108076.html">Signature specifications</a> to learn about the SMS signature review standards.</description></item>
-        /// <item><description>Signatures applied for through the API are synchronized to the Short Message Service console. For console-related operations, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
-        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign</a> operation to query the signature review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> to obtain the signature review status messages.</description></item>
+        /// <item><description>For details about the changes between the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>Users who verify your identity - Individual account can apply for one formal signature per natural day under the same Alibaba Cloud account. Users who verify your identity - Enterprise account currently have no limits. For details about the differences in benefits between individual and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>Read the <a href="https://help.aliyun.com/document_detail/108076.html">Signature specifications</a> to understand the specific review specifications for text message signatures.</description></item>
+        /// <item><description>Signature information applied through the API operation undergoes synchronization in the Short Message Service console. For console Related operations, see <a href="https://help.aliyun.com/document_detail/108073.html">Text message signatures</a>.</description></item>
+        /// <item><description>After committing a signature application, you can call the <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign</a> API operation to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> to obtain the review status messages of the signature through <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3369,17 +3889,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An SMS signature identifies the sender of an SMS message. Before sending SMS messages, you must apply for a signature and a template. The system prepends the approved SMS signature to the message content and sends them together to the recipient.</para>
+        /// <para>Creates a text message signature. A text message signature identifies the sender of a text message. Before you send text messages, you must apply for a signature and a template. The system adds the approved signature to the beginning of the message content and sends it to the recipient along with the content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
-        /// <item><description>Users who verify your identity - Individual account can apply for one formal signature per calendar day per Alibaba Cloud account. Users who verify your identity - Enterprise account currently have no such limit. For details about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
-        /// <item><description>Read the <a href="https://help.aliyun.com/document_detail/108076.html">Signature specifications</a> to learn about the SMS signature review standards.</description></item>
-        /// <item><description>Signatures applied for through the API are synchronized to the Short Message Service console. For console-related operations, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
-        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign</a> operation to query the signature review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> to obtain the signature review status messages.</description></item>
+        /// <item><description>For details about the changes between the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>Users who verify your identity - Individual account can apply for one formal signature per natural day under the same Alibaba Cloud account. Users who verify your identity - Enterprise account currently have no limits. For details about the differences in benefits between individual and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>Read the <a href="https://help.aliyun.com/document_detail/108076.html">Signature specifications</a> to understand the specific review specifications for text message signatures.</description></item>
+        /// <item><description>Signature information applied through the API operation undergoes synchronization in the Short Message Service console. For console Related operations, see <a href="https://help.aliyun.com/document_detail/108073.html">Text message signatures</a>.</description></item>
+        /// <item><description>After committing a signature application, you can call the <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign</a> API operation to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> to obtain the review status messages of the signature through <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3398,17 +3918,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>An SMS signature identifies the sender of an SMS message. Before sending SMS messages, you must apply for a signature and a template. The system prepends the approved SMS signature to the message content and sends them together to the recipient.</para>
+        /// <para>Creates a text message signature. A text message signature identifies the sender of a text message. Before you send text messages, you must apply for a signature and a template. The system adds the approved signature to the beginning of the message content and sends it to the recipient along with the content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
-        /// <item><description>Users who verify your identity - Individual account can apply for one formal signature per calendar day per Alibaba Cloud account. Users who verify your identity - Enterprise account currently have no such limit. For details about the differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Before you begin</a>.</description></item>
-        /// <item><description>Read the <a href="https://help.aliyun.com/document_detail/108076.html">Signature specifications</a> to learn about the SMS signature review standards.</description></item>
-        /// <item><description>Signatures applied for through the API are synchronized to the Short Message Service console. For console-related operations, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
-        /// <item><description>After you submit a signature application, you can call the <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign</a> operation to query the signature review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a> to obtain the signature review status messages.</description></item>
+        /// <item><description>For details about the changes between the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>Users who verify your identity - Individual account can apply for one formal signature per natural day under the same Alibaba Cloud account. Users who verify your identity - Enterprise account currently have no limits. For details about the differences in benefits between individual and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>Read the <a href="https://help.aliyun.com/document_detail/108076.html">Signature specifications</a> to understand the specific review specifications for text message signatures.</description></item>
+        /// <item><description>Signature information applied through the API operation undergoes synchronization in the Short Message Service console. For console Related operations, see <a href="https://help.aliyun.com/document_detail/108073.html">Text message signatures</a>.</description></item>
+        /// <item><description>After committing a signature application, you can call the <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign</a> API operation to query the review status and details of the signature. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> to obtain the review status messages of the signature through <a href="https://help.aliyun.com/document_detail/120998.html">SignSmsReport</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3427,18 +3947,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>A message template defines the content of an SMS message. This content includes the message text and any variables. You can create templates for various business needs, such as sending verification codes, notifications, or promotional messages. A template must be approved before you can use it to send messages.</para>
+        /// <para>An SMS template defines the content that recipients receive, including variables and template body. You can apply for verification code, notification, or promotional SMS templates based on your business needs. SMS messages can be sent only after the template is approved.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details on the API changes for signatures and templates, see the <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Signature and Template API Updates for Short Message Service</a>.</description></item>
-        /// <item><description>Wait at least 30 seconds between API calls when applying for a message template.</description></item>
-        /// <item><description>Message templates you apply for via the API are synchronized to the Short Message Service console. For details on how to manage message templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">Message templates</a>.</description></item>
-        /// <item><description>After you submit a template for review, you can call the <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate</a> API to query the template\&quot;s review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure status reports</a> to receive the template\&quot;s review status through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
-        /// <item><description>Message templates for Chinese mainland messages and international messages are not interchangeable. Apply for message templates based on your use case.</description></item>
-        /// <item><description>Only enterprise-verified users can apply for message templates for promotional messages and international messages. For details on the permission differences between individual and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
+        /// <item><description>When applying for SMS templates through the API, allow at least 30 seconds between consecutive requests.</description></item>
+        /// <item><description>Templates applied through the API are synchronized to the Short Message Service console in synchronization. For console-based operations on templates, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>After you submit a template application, you can call the <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate</a> operation to query the template review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a> to obtain the template review status.</description></item>
+        /// <item><description>China mainland SMS templates and international/Hong Kong (China), Macao (China), and Taiwan (China) SMS templates are not interchangeable. Apply for templates based on your business scenarios.</description></item>
+        /// <item><description>Only users that have completed verify your identity - Enterprise account can apply for promotional SMS and international/Hong Kong (China), Macao (China), and Taiwan (China) messages. For differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3494,6 +4014,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaleSkuCode))
+            {
+                query["SaleSkuCode"] = request.SaleSkuCode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateContent))
             {
                 query["TemplateContent"] = request.TemplateContent;
@@ -3535,18 +4059,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>A message template defines the content of an SMS message. This content includes the message text and any variables. You can create templates for various business needs, such as sending verification codes, notifications, or promotional messages. A template must be approved before you can use it to send messages.</para>
+        /// <para>An SMS template defines the content that recipients receive, including variables and template body. You can apply for verification code, notification, or promotional SMS templates based on your business needs. SMS messages can be sent only after the template is approved.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details on the API changes for signatures and templates, see the <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Signature and Template API Updates for Short Message Service</a>.</description></item>
-        /// <item><description>Wait at least 30 seconds between API calls when applying for a message template.</description></item>
-        /// <item><description>Message templates you apply for via the API are synchronized to the Short Message Service console. For details on how to manage message templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">Message templates</a>.</description></item>
-        /// <item><description>After you submit a template for review, you can call the <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate</a> API to query the template\&quot;s review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure status reports</a> to receive the template\&quot;s review status through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
-        /// <item><description>Message templates for Chinese mainland messages and international messages are not interchangeable. Apply for message templates based on your use case.</description></item>
-        /// <item><description>Only enterprise-verified users can apply for message templates for promotional messages and international messages. For details on the permission differences between individual and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
+        /// <item><description>When applying for SMS templates through the API, allow at least 30 seconds between consecutive requests.</description></item>
+        /// <item><description>Templates applied through the API are synchronized to the Short Message Service console in synchronization. For console-based operations on templates, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>After you submit a template application, you can call the <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate</a> operation to query the template review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a> to obtain the template review status.</description></item>
+        /// <item><description>China mainland SMS templates and international/Hong Kong (China), Macao (China), and Taiwan (China) SMS templates are not interchangeable. Apply for templates based on your business scenarios.</description></item>
+        /// <item><description>Only users that have completed verify your identity - Enterprise account can apply for promotional SMS and international/Hong Kong (China), Macao (China), and Taiwan (China) messages. For differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3602,6 +4126,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaleSkuCode))
+            {
+                query["SaleSkuCode"] = request.SaleSkuCode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateContent))
             {
                 query["TemplateContent"] = request.TemplateContent;
@@ -3643,18 +4171,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>A message template defines the content of an SMS message. This content includes the message text and any variables. You can create templates for various business needs, such as sending verification codes, notifications, or promotional messages. A template must be approved before you can use it to send messages.</para>
+        /// <para>An SMS template defines the content that recipients receive, including variables and template body. You can apply for verification code, notification, or promotional SMS templates based on your business needs. SMS messages can be sent only after the template is approved.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details on the API changes for signatures and templates, see the <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Signature and Template API Updates for Short Message Service</a>.</description></item>
-        /// <item><description>Wait at least 30 seconds between API calls when applying for a message template.</description></item>
-        /// <item><description>Message templates you apply for via the API are synchronized to the Short Message Service console. For details on how to manage message templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">Message templates</a>.</description></item>
-        /// <item><description>After you submit a template for review, you can call the <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate</a> API to query the template\&quot;s review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure status reports</a> to receive the template\&quot;s review status through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
-        /// <item><description>Message templates for Chinese mainland messages and international messages are not interchangeable. Apply for message templates based on your use case.</description></item>
-        /// <item><description>Only enterprise-verified users can apply for message templates for promotional messages and international messages. For details on the permission differences between individual and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
+        /// <item><description>When applying for SMS templates through the API, allow at least 30 seconds between consecutive requests.</description></item>
+        /// <item><description>Templates applied through the API are synchronized to the Short Message Service console in synchronization. For console-based operations on templates, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>After you submit a template application, you can call the <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate</a> operation to query the template review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a> to obtain the template review status.</description></item>
+        /// <item><description>China mainland SMS templates and international/Hong Kong (China), Macao (China), and Taiwan (China) SMS templates are not interchangeable. Apply for templates based on your business scenarios.</description></item>
+        /// <item><description>Only users that have completed verify your identity - Enterprise account can apply for promotional SMS and international/Hong Kong (China), Macao (China), and Taiwan (China) messages. For differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3673,18 +4201,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>A message template defines the content of an SMS message. This content includes the message text and any variables. You can create templates for various business needs, such as sending verification codes, notifications, or promotional messages. A template must be approved before you can use it to send messages.</para>
+        /// <para>An SMS template defines the content that recipients receive, including variables and template body. You can apply for verification code, notification, or promotional SMS templates based on your business needs. SMS messages can be sent only after the template is approved.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details on the API changes for signatures and templates, see the <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Signature and Template API Updates for Short Message Service</a>.</description></item>
-        /// <item><description>Wait at least 30 seconds between API calls when applying for a message template.</description></item>
-        /// <item><description>Message templates you apply for via the API are synchronized to the Short Message Service console. For details on how to manage message templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">Message templates</a>.</description></item>
-        /// <item><description>After you submit a template for review, you can call the <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate</a> API to query the template\&quot;s review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure status reports</a> to receive the template\&quot;s review status through <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a>.</description></item>
-        /// <item><description>Message templates for Chinese mainland messages and international messages are not interchangeable. Apply for message templates based on your use case.</description></item>
-        /// <item><description>Only enterprise-verified users can apply for message templates for promotional messages and international messages. For details on the permission differences between individual and enterprise users, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
+        /// <item><description>When applying for SMS templates through the API, allow at least 30 seconds between consecutive requests.</description></item>
+        /// <item><description>Templates applied through the API are synchronized to the Short Message Service console in synchronization. For console-based operations on templates, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>After you submit a template application, you can call the <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate</a> operation to query the template review status and details. You can also <a href="https://help.aliyun.com/document_detail/101508.html">configure receipt messages</a> and use <a href="https://help.aliyun.com/document_detail/120999.html">TemplateSmsReport</a> to obtain the template review status.</description></item>
+        /// <item><description>China mainland SMS templates and international/Hong Kong (China), Macao (China), and Taiwan (China) SMS templates are not interchangeable. Apply for templates based on your business scenarios.</description></item>
+        /// <item><description>Only users that have completed verify your identity - Enterprise account can apply for promotional SMS and international/Hong Kong (China), Macao (China), and Taiwan (China) messages. For differences between individual and enterprise user privileges, see <a href="https://help.aliyun.com/document_detail/55324.html">Usage notes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3703,12 +4231,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trademark entity. This operation is used when you need to upload trademark information when the signature source is set to trademark.</para>
+        /// <para>Creates a trademark entity. Scenarios: Upload trademark information when the signature source is set to trademark.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The trademark must be searchable on the China Trademark Network of the Trademark Office of the China National Intellectual Property Administration, and the trademark owner must match the enterprise name.</para>
+        /// <para>The trademark must be searchable on the China Trademark Office website of the National Intellectual Property Administration, and the trademark owner must match the enterprise name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3778,12 +4306,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trademark entity. This operation is used when you need to upload trademark information when the signature source is set to trademark.</para>
+        /// <para>Creates a trademark entity. Scenarios: Upload trademark information when the signature source is set to trademark.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The trademark must be searchable on the China Trademark Network of the Trademark Office of the China National Intellectual Property Administration, and the trademark owner must match the enterprise name.</para>
+        /// <para>The trademark must be searchable on the China Trademark Office website of the National Intellectual Property Administration, and the trademark owner must match the enterprise name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3853,12 +4381,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trademark entity. This operation is used when you need to upload trademark information when the signature source is set to trademark.</para>
+        /// <para>Creates a trademark entity. Scenarios: Upload trademark information when the signature source is set to trademark.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The trademark must be searchable on the China Trademark Network of the Trademark Office of the China National Intellectual Property Administration, and the trademark owner must match the enterprise name.</para>
+        /// <para>The trademark must be searchable on the China Trademark Office website of the National Intellectual Property Administration, and the trademark owner must match the enterprise name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3876,12 +4404,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trademark entity. This operation is used when you need to upload trademark information when the signature source is set to trademark.</para>
+        /// <para>Creates a trademark entity. Scenarios: Upload trademark information when the signature source is set to trademark.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The trademark must be searchable on the China Trademark Network of the Trademark Office of the China National Intellectual Property Administration, and the trademark owner must match the enterprise name.</para>
+        /// <para>The trademark must be searchable on the China Trademark Office website of the National Intellectual Property Administration, and the trademark owner must match the enterprise name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4051,17 +4579,228 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a short URL. After deletion, the short URL is no longer usable and cannot be resolved to the source URL.</para>
+        /// <para>Deletes a 5G message asset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded a 5G message asset by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Synchronously marks the asset as deleted and asynchronously triggers the vendor to clean up files.</description></item>
+        /// <item><description>Deleted assets cannot be recovered. If you attempt to delete an already deleted asset, an error is returned.</description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the call fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter verification failed. The specific error message is returned in Message.</description></item>
+        /// <item><description><b>ASSET_NOT_FOUND</b>: The asset does not exist.</description></item>
+        /// <item><description><b>ASSET_ALREADY_DELETED</b>: The asset is already deleted.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The queries per second (QPS) limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls within the limit.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteRCSAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteRCSAssetResponse
+        /// </returns>
+        public DeleteRCSAssetResponse DeleteRCSAssetWithOptions(DeleteRCSAssetRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetCode))
+            {
+                query["AssetCode"] = request.AssetCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteRCSAsset",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteRCSAssetResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a 5G message asset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded a 5G message asset by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Synchronously marks the asset as deleted and asynchronously triggers the vendor to clean up files.</description></item>
+        /// <item><description>Deleted assets cannot be recovered. If you attempt to delete an already deleted asset, an error is returned.</description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the call fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter verification failed. The specific error message is returned in Message.</description></item>
+        /// <item><description><b>ASSET_NOT_FOUND</b>: The asset does not exist.</description></item>
+        /// <item><description><b>ASSET_ALREADY_DELETED</b>: The asset is already deleted.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The queries per second (QPS) limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls within the limit.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteRCSAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteRCSAssetResponse
+        /// </returns>
+        public async Task<DeleteRCSAssetResponse> DeleteRCSAssetWithOptionsAsync(DeleteRCSAssetRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetCode))
+            {
+                query["AssetCode"] = request.AssetCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteRCSAsset",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteRCSAssetResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a 5G message asset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded a 5G message asset by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Synchronously marks the asset as deleted and asynchronously triggers the vendor to clean up files.</description></item>
+        /// <item><description>Deleted assets cannot be recovered. If you attempt to delete an already deleted asset, an error is returned.</description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the call fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter verification failed. The specific error message is returned in Message.</description></item>
+        /// <item><description><b>ASSET_NOT_FOUND</b>: The asset does not exist.</description></item>
+        /// <item><description><b>ASSET_ALREADY_DELETED</b>: The asset is already deleted.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The queries per second (QPS) limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls within the limit.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteRCSAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteRCSAssetResponse
+        /// </returns>
+        public DeleteRCSAssetResponse DeleteRCSAsset(DeleteRCSAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteRCSAssetWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a 5G message asset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded a 5G message asset by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Synchronously marks the asset as deleted and asynchronously triggers the vendor to clean up files.</description></item>
+        /// <item><description>Deleted assets cannot be recovered. If you attempt to delete an already deleted asset, an error is returned.</description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the call fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter verification failed. The specific error message is returned in Message.</description></item>
+        /// <item><description><b>ASSET_NOT_FOUND</b>: The asset does not exist.</description></item>
+        /// <item><description><b>ASSET_ALREADY_DELETED</b>: The asset is already deleted.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The queries per second (QPS) limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls within the limit.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteRCSAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteRCSAssetResponse
+        /// </returns>
+        public async Task<DeleteRCSAssetResponse> DeleteRCSAssetAsync(DeleteRCSAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteRCSAssetWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a short URL. After deletion, the short URL becomes unusable and cannot be restored to the original URL.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// Short Message Service does not currently support this API operation.</para>
+        /// <para>Notice: Short Message Service (SMS) does not currently support this operation.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 100. Calls that exceed this limit are subject to rate limiting, which may affect your business. To prevent disruptions, call this operation at a reasonable frequency.</para>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4117,17 +4856,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a short URL. After deletion, the short URL is no longer usable and cannot be resolved to the source URL.</para>
+        /// <para>Deletes a short URL. After deletion, the short URL becomes unusable and cannot be restored to the original URL.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// Short Message Service does not currently support this API operation.</para>
+        /// <para>Notice: Short Message Service (SMS) does not currently support this operation.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 100. Calls that exceed this limit are subject to rate limiting, which may affect your business. To prevent disruptions, call this operation at a reasonable frequency.</para>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4183,17 +4921,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a short URL. After deletion, the short URL is no longer usable and cannot be resolved to the source URL.</para>
+        /// <para>Deletes a short URL. After deletion, the short URL becomes unusable and cannot be restored to the original URL.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// Short Message Service does not currently support this API operation.</para>
+        /// <para>Notice: Short Message Service (SMS) does not currently support this operation.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 100. Calls that exceed this limit are subject to rate limiting, which may affect your business. To prevent disruptions, call this operation at a reasonable frequency.</para>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4211,17 +4948,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a short URL. After deletion, the short URL is no longer usable and cannot be resolved to the source URL.</para>
+        /// <para>Deletes a short URL. After deletion, the short URL becomes unusable and cannot be restored to the original URL.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// Short Message Service does not currently support this API operation.</para>
+        /// <para>Notice: Short Message Service (SMS) does not currently support this operation.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 100. Calls that exceed this limit are subject to rate limiting, which may affect your business. To prevent disruptions, call this operation at a reasonable frequency.</para>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4239,18 +4975,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you no longer use an SMS qualification or need to delete it for other reasons, call this API or delete the SMS qualification in the Short Message Service console.</para>
+        /// <para>Deletes an SMS qualification that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: Once a qualification is deleted, it cannot be restored or selected when you apply for signatures later. Proceed with caution.</para>
+        /// <para>Warning: A deleted qualification cannot be recovered and cannot be selected when you apply for signatures later. Proceed with caution.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Qualifications under review cannot be modified or deleted. You can withdraw the application in the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification">console</a> before performing the operation.</description></item>
-        /// <item><description>Approved qualifications that have been bound to signatures cannot be deleted.</description></item>
-        /// <item><description>Rejected qualifications can be directly resubmitted for review after you <a href="~~UpdateSmsQualification~~">modify the qualification information</a>.</description></item>
+        /// <item><description>Qualifications under review cannot be modified or deleted. You can withdraw the application on the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification">console</a> before performing the operation.</description></item>
+        /// <item><description>An approved qualification that is already bound to a signature cannot be deleted.</description></item>
+        /// <item><description>A rejected qualification can be resubmitted for review after you <a href="~~UpdateSmsQualification~~">update the qualification information</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4309,18 +5045,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you no longer use an SMS qualification or need to delete it for other reasons, call this API or delete the SMS qualification in the Short Message Service console.</para>
+        /// <para>Deletes an SMS qualification that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: Once a qualification is deleted, it cannot be restored or selected when you apply for signatures later. Proceed with caution.</para>
+        /// <para>Warning: A deleted qualification cannot be recovered and cannot be selected when you apply for signatures later. Proceed with caution.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Qualifications under review cannot be modified or deleted. You can withdraw the application in the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification">console</a> before performing the operation.</description></item>
-        /// <item><description>Approved qualifications that have been bound to signatures cannot be deleted.</description></item>
-        /// <item><description>Rejected qualifications can be directly resubmitted for review after you <a href="~~UpdateSmsQualification~~">modify the qualification information</a>.</description></item>
+        /// <item><description>Qualifications under review cannot be modified or deleted. You can withdraw the application on the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification">console</a> before performing the operation.</description></item>
+        /// <item><description>An approved qualification that is already bound to a signature cannot be deleted.</description></item>
+        /// <item><description>A rejected qualification can be resubmitted for review after you <a href="~~UpdateSmsQualification~~">update the qualification information</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4379,18 +5115,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you no longer use an SMS qualification or need to delete it for other reasons, call this API or delete the SMS qualification in the Short Message Service console.</para>
+        /// <para>Deletes an SMS qualification that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: Once a qualification is deleted, it cannot be restored or selected when you apply for signatures later. Proceed with caution.</para>
+        /// <para>Warning: A deleted qualification cannot be recovered and cannot be selected when you apply for signatures later. Proceed with caution.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Qualifications under review cannot be modified or deleted. You can withdraw the application in the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification">console</a> before performing the operation.</description></item>
-        /// <item><description>Approved qualifications that have been bound to signatures cannot be deleted.</description></item>
-        /// <item><description>Rejected qualifications can be directly resubmitted for review after you <a href="~~UpdateSmsQualification~~">modify the qualification information</a>.</description></item>
+        /// <item><description>Qualifications under review cannot be modified or deleted. You can withdraw the application on the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification">console</a> before performing the operation.</description></item>
+        /// <item><description>An approved qualification that is already bound to a signature cannot be deleted.</description></item>
+        /// <item><description>A rejected qualification can be resubmitted for review after you <a href="~~UpdateSmsQualification~~">update the qualification information</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4409,18 +5145,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you no longer use an SMS qualification or need to delete it for other reasons, call this API or delete the SMS qualification in the Short Message Service console.</para>
+        /// <para>Deletes an SMS qualification that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: Once a qualification is deleted, it cannot be restored or selected when you apply for signatures later. Proceed with caution.</para>
+        /// <para>Warning: A deleted qualification cannot be recovered and cannot be selected when you apply for signatures later. Proceed with caution.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Qualifications under review cannot be modified or deleted. You can withdraw the application in the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification">console</a> before performing the operation.</description></item>
-        /// <item><description>Approved qualifications that have been bound to signatures cannot be deleted.</description></item>
-        /// <item><description>Rejected qualifications can be directly resubmitted for review after you <a href="~~UpdateSmsQualification~~">modify the qualification information</a>.</description></item>
+        /// <item><description>Qualifications under review cannot be modified or deleted. You can withdraw the application on the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification">console</a> before performing the operation.</description></item>
+        /// <item><description>An approved qualification that is already bound to a signature cannot be deleted.</description></item>
+        /// <item><description>A rejected qualification can be resubmitted for review after you <a href="~~UpdateSmsQualification~~">update the qualification information</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4439,15 +5175,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you no longer use an SMS signature and need to delete it, call this operation or delete the SMS signature in the SMS Service console.</para>
+        /// <para>Deletes an SMS signature that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can delete signatures that are in the Withdrawn, Failed, or Approved state. You cannot delete signatures that are in the Pending Approval state.</description></item>
-        /// <item><description>Deleted SMS signatures cannot be recovered, and the signature can no longer be used to send SMS messages. Proceed with caution.</description></item>
-        /// <item><description>Signature deletion operations performed via the API are synchronized to the SMS Service console. For information about how to manage templates in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
+        /// <item><description>You can delete signatures that have been withdrawn, failed the review, or passed the review. Signatures that are under review cannot be deleted.</description></item>
+        /// <item><description>Deleted SMS signatures cannot be recovered, and the deleted signature can no longer be used to send messages. Proceed with caution.</description></item>
+        /// <item><description>Signature deletions performed through this API are subject to synchronization with the China Short Message Service console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4502,15 +5238,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you no longer use an SMS signature and need to delete it, call this operation or delete the SMS signature in the SMS Service console.</para>
+        /// <para>Deletes an SMS signature that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can delete signatures that are in the Withdrawn, Failed, or Approved state. You cannot delete signatures that are in the Pending Approval state.</description></item>
-        /// <item><description>Deleted SMS signatures cannot be recovered, and the signature can no longer be used to send SMS messages. Proceed with caution.</description></item>
-        /// <item><description>Signature deletion operations performed via the API are synchronized to the SMS Service console. For information about how to manage templates in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
+        /// <item><description>You can delete signatures that have been withdrawn, failed the review, or passed the review. Signatures that are under review cannot be deleted.</description></item>
+        /// <item><description>Deleted SMS signatures cannot be recovered, and the deleted signature can no longer be used to send messages. Proceed with caution.</description></item>
+        /// <item><description>Signature deletions performed through this API are subject to synchronization with the China Short Message Service console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4565,15 +5301,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you no longer use an SMS signature and need to delete it, call this operation or delete the SMS signature in the SMS Service console.</para>
+        /// <para>Deletes an SMS signature that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can delete signatures that are in the Withdrawn, Failed, or Approved state. You cannot delete signatures that are in the Pending Approval state.</description></item>
-        /// <item><description>Deleted SMS signatures cannot be recovered, and the signature can no longer be used to send SMS messages. Proceed with caution.</description></item>
-        /// <item><description>Signature deletion operations performed via the API are synchronized to the SMS Service console. For information about how to manage templates in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
+        /// <item><description>You can delete signatures that have been withdrawn, failed the review, or passed the review. Signatures that are under review cannot be deleted.</description></item>
+        /// <item><description>Deleted SMS signatures cannot be recovered, and the deleted signature can no longer be used to send messages. Proceed with caution.</description></item>
+        /// <item><description>Signature deletions performed through this API are subject to synchronization with the China Short Message Service console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4592,15 +5328,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you no longer use an SMS signature and need to delete it, call this operation or delete the SMS signature in the SMS Service console.</para>
+        /// <para>Deletes an SMS signature that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can delete signatures that are in the Withdrawn, Failed, or Approved state. You cannot delete signatures that are in the Pending Approval state.</description></item>
-        /// <item><description>Deleted SMS signatures cannot be recovered, and the signature can no longer be used to send SMS messages. Proceed with caution.</description></item>
-        /// <item><description>Signature deletion operations performed via the API are synchronized to the SMS Service console. For information about how to manage templates in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
+        /// <item><description>You can delete signatures that have been withdrawn, failed the review, or passed the review. Signatures that are under review cannot be deleted.</description></item>
+        /// <item><description>Deleted SMS signatures cannot be recovered, and the deleted signature can no longer be used to send messages. Proceed with caution.</description></item>
+        /// <item><description>Signature deletions performed through this API are subject to synchronization with the China Short Message Service console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4619,18 +5355,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an SMS template that you no longer need.</para>
+        /// <para>Deletes an SMS template that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>支持删除已撤回、审核失败或审核通过的模板，审核中的短信模板不支持删除。</description></item>
-        /// <item><description>删除短信模板后不可恢复，且后续不可再使用该模板发送短信，请谨慎操作。</description></item>
-        /// <item><description>通过接口删除模板的操作会在短信服务控制台同步，在控制台对模板的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108085.html">短信模板</a>。</description></item>
+        /// <item><description>You can delete templates that are withdrawn, rejected, or approved. Templates that are under review cannot be deleted.</description></item>
+        /// <item><description>Deleted SMS templates cannot be recovered, and the deleted template can no longer be used to send messages. Proceed with caution.</description></item>
+        /// <item><description>Deleting a template through this API operation is synchronized to the Short Message Service (SMS) console. For information about template-related operations in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this API is 1,000 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4684,18 +5420,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an SMS template that you no longer need.</para>
+        /// <para>Deletes an SMS template that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>支持删除已撤回、审核失败或审核通过的模板，审核中的短信模板不支持删除。</description></item>
-        /// <item><description>删除短信模板后不可恢复，且后续不可再使用该模板发送短信，请谨慎操作。</description></item>
-        /// <item><description>通过接口删除模板的操作会在短信服务控制台同步，在控制台对模板的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108085.html">短信模板</a>。</description></item>
+        /// <item><description>You can delete templates that are withdrawn, rejected, or approved. Templates that are under review cannot be deleted.</description></item>
+        /// <item><description>Deleted SMS templates cannot be recovered, and the deleted template can no longer be used to send messages. Proceed with caution.</description></item>
+        /// <item><description>Deleting a template through this API operation is synchronized to the Short Message Service (SMS) console. For information about template-related operations in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this API is 1,000 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4749,18 +5485,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an SMS template that you no longer need.</para>
+        /// <para>Deletes an SMS template that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>支持删除已撤回、审核失败或审核通过的模板，审核中的短信模板不支持删除。</description></item>
-        /// <item><description>删除短信模板后不可恢复，且后续不可再使用该模板发送短信，请谨慎操作。</description></item>
-        /// <item><description>通过接口删除模板的操作会在短信服务控制台同步，在控制台对模板的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108085.html">短信模板</a>。</description></item>
+        /// <item><description>You can delete templates that are withdrawn, rejected, or approved. Templates that are under review cannot be deleted.</description></item>
+        /// <item><description>Deleted SMS templates cannot be recovered, and the deleted template can no longer be used to send messages. Proceed with caution.</description></item>
+        /// <item><description>Deleting a template through this API operation is synchronized to the Short Message Service (SMS) console. For information about template-related operations in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this API is 1,000 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4778,18 +5514,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an SMS template that you no longer need.</para>
+        /// <para>Deletes an SMS template that is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>支持删除已撤回、审核失败或审核通过的模板，审核中的短信模板不支持删除。</description></item>
-        /// <item><description>删除短信模板后不可恢复，且后续不可再使用该模板发送短信，请谨慎操作。</description></item>
-        /// <item><description>通过接口删除模板的操作会在短信服务控制台同步，在控制台对模板的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108085.html">短信模板</a>。</description></item>
+        /// <item><description>You can delete templates that are withdrawn, rejected, or approved. Templates that are under review cannot be deleted.</description></item>
+        /// <item><description>Deleted SMS templates cannot be recovered, and the deleted template can no longer be used to send messages. Proceed with caution.</description></item>
+        /// <item><description>Deleting a template through this API operation is synchronized to the Short Message Service (SMS) console. For information about template-related operations in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this API is 1,000 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4807,7 +5543,135 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the card SMS sending records and sending status of a single phone number.</para>
+        /// <para>Dissociates signatures from a template. After the dissociation, the SMS service specifications associated with the signatures no longer apply when the template is used to send messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTemplateSignRelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTemplateSignRelResponse
+        /// </returns>
+        public DeleteTemplateSignRelResponse DeleteTemplateSignRelWithOptions(DeleteTemplateSignRelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignNames))
+            {
+                query["SignNames"] = request.SignNames;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
+            {
+                query["TemplateCode"] = request.TemplateCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteTemplateSignRel",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteTemplateSignRelResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates signatures from a template. After the dissociation, the SMS service specifications associated with the signatures no longer apply when the template is used to send messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTemplateSignRelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTemplateSignRelResponse
+        /// </returns>
+        public async Task<DeleteTemplateSignRelResponse> DeleteTemplateSignRelWithOptionsAsync(DeleteTemplateSignRelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignNames))
+            {
+                query["SignNames"] = request.SignNames;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
+            {
+                query["TemplateCode"] = request.TemplateCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteTemplateSignRel",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteTemplateSignRelResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates signatures from a template. After the dissociation, the SMS service specifications associated with the signatures no longer apply when the template is used to send messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTemplateSignRelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTemplateSignRelResponse
+        /// </returns>
+        public DeleteTemplateSignRelResponse DeleteTemplateSignRel(DeleteTemplateSignRelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteTemplateSignRelWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates signatures from a template. After the dissociation, the SMS service specifications associated with the signatures no longer apply when the template is used to send messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTemplateSignRelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTemplateSignRelResponse
+        /// </returns>
+        public async Task<DeleteTemplateSignRelResponse> DeleteTemplateSignRelAsync(DeleteTemplateSignRelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteTemplateSignRelWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the sending records and sending status of card SMS messages for a single phone number.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4885,7 +5749,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the card SMS sending records and sending status of a single phone number.</para>
+        /// <para>Queries the sending records and sending status of card SMS messages for a single phone number.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4963,7 +5827,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the card SMS sending records and sending status of a single phone number.</para>
+        /// <para>Queries the sending records and sending status of card SMS messages for a single phone number.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4981,7 +5845,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the card SMS sending records and sending status of a single phone number.</para>
+        /// <para>Queries the sending records and sending status of card SMS messages for a single phone number.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4999,17 +5863,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the short URL for a card message.</para>
+        /// <para>Retrieves the short link for a card message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">阿里云售前咨询</a>。</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</description></item>
+        /// <item><description>The QPS limit for a single user calling this API operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5084,17 +5948,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the short URL for a card message.</para>
+        /// <para>Retrieves the short link for a card message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">阿里云售前咨询</a>。</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</description></item>
+        /// <item><description>The QPS limit for a single user calling this API operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5169,17 +6033,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the short URL for a card message.</para>
+        /// <para>Retrieves the short link for a card message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">阿里云售前咨询</a>。</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</description></item>
+        /// <item><description>The QPS limit for a single user calling this API operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5198,17 +6062,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the short URL for a card message.</para>
+        /// <para>Retrieves the short link for a card message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">阿里云售前咨询</a>。</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213273d4Xe6UEu#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</description></item>
+        /// <item><description>The QPS limit for a single user calling this API operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5227,13 +6091,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Converts images and videos uploaded to OSS storage for card SMS into resource data for unified management, and returns a resource ID. You can manage the returned resource ID as needed.</para>
+        /// <para>Converts images and videos uploaded by users to the card message OSS storage into resource data for unified management, and returns resource IDs that users can manage on their own.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为300次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 300 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5291,13 +6155,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Converts images and videos uploaded to OSS storage for card SMS into resource data for unified management, and returns a resource ID. You can manage the returned resource ID as needed.</para>
+        /// <para>Converts images and videos uploaded by users to the card message OSS storage into resource data for unified management, and returns resource IDs that users can manage on their own.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为300次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 300 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5355,13 +6219,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Converts images and videos uploaded to OSS storage for card SMS into resource data for unified management, and returns a resource ID. You can manage the returned resource ID as needed.</para>
+        /// <para>Converts images and videos uploaded by users to the card message OSS storage into resource data for unified management, and returns resource IDs that users can manage on their own.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为300次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 300 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5379,13 +6243,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Converts images and videos uploaded to OSS storage for card SMS into resource data for unified management, and returns a resource ID. You can manage the returned resource ID as needed.</para>
+        /// <para>Converts images and videos uploaded by users to the card message OSS storage into resource data for unified management, and returns resource IDs that users can manage on their own.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为300次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 300 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5403,17 +6267,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the OSS resource configuration information for card messages. This information is used for subsequent OSS file upload operations.</para>
+        /// <para>Retrieves the Object Storage Service (OSS) resource configuration information for card text messages. This configuration information is used for subsequent OSS file upload operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>您在调用卡片短信相关API接口前，首先需要开通卡片短信功能，目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html">阿里云售前咨询</a>。</description></item>
-        /// <item><description>卡片短信模板中使用的图片、视频等素材资源可上传到OSS文件系统保存。文件上传操作，请参见<a href="https://help.aliyun.com/document_detail/437303.html">OSS文件上传</a>。</description></item>
+        /// <item><description>Before you invoke API operations related to card text messages, you must activate the card text message feature. Currently, the card text message feature is in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Media assets such as images and videos used in card text message templates can be uploaded to the OSS file system for storage. For file upload operations, refer to <a href="https://help.aliyun.com/document_detail/437303.html">OSS file upload</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为300次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The queries per second (QPS) limit for a single user invoking this API operation is 300. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="runtime">
@@ -5443,17 +6307,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the OSS resource configuration information for card messages. This information is used for subsequent OSS file upload operations.</para>
+        /// <para>Retrieves the Object Storage Service (OSS) resource configuration information for card text messages. This configuration information is used for subsequent OSS file upload operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>您在调用卡片短信相关API接口前，首先需要开通卡片短信功能，目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html">阿里云售前咨询</a>。</description></item>
-        /// <item><description>卡片短信模板中使用的图片、视频等素材资源可上传到OSS文件系统保存。文件上传操作，请参见<a href="https://help.aliyun.com/document_detail/437303.html">OSS文件上传</a>。</description></item>
+        /// <item><description>Before you invoke API operations related to card text messages, you must activate the card text message feature. Currently, the card text message feature is in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Media assets such as images and videos used in card text message templates can be uploaded to the OSS file system for storage. For file upload operations, refer to <a href="https://help.aliyun.com/document_detail/437303.html">OSS file upload</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为300次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The queries per second (QPS) limit for a single user invoking this API operation is 300. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="runtime">
@@ -5483,17 +6347,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the OSS resource configuration information for card messages. This information is used for subsequent OSS file upload operations.</para>
+        /// <para>Retrieves the Object Storage Service (OSS) resource configuration information for card text messages. This configuration information is used for subsequent OSS file upload operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>您在调用卡片短信相关API接口前，首先需要开通卡片短信功能，目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html">阿里云售前咨询</a>。</description></item>
-        /// <item><description>卡片短信模板中使用的图片、视频等素材资源可上传到OSS文件系统保存。文件上传操作，请参见<a href="https://help.aliyun.com/document_detail/437303.html">OSS文件上传</a>。</description></item>
+        /// <item><description>Before you invoke API operations related to card text messages, you must activate the card text message feature. Currently, the card text message feature is in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Media assets such as images and videos used in card text message templates can be uploaded to the OSS file system for storage. For file upload operations, refer to <a href="https://help.aliyun.com/document_detail/437303.html">OSS file upload</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为300次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The queries per second (QPS) limit for a single user invoking this API operation is 300. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <returns>
@@ -5507,17 +6371,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the OSS resource configuration information for card messages. This information is used for subsequent OSS file upload operations.</para>
+        /// <para>Retrieves the Object Storage Service (OSS) resource configuration information for card text messages. This configuration information is used for subsequent OSS file upload operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>您在调用卡片短信相关API接口前，首先需要开通卡片短信功能，目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html">阿里云售前咨询</a>。</description></item>
-        /// <item><description>卡片短信模板中使用的图片、视频等素材资源可上传到OSS文件系统保存。文件上传操作，请参见<a href="https://help.aliyun.com/document_detail/437303.html">OSS文件上传</a>。</description></item>
+        /// <item><description>Before you invoke API operations related to card text messages, you must activate the card text message feature. Currently, the card text message feature is in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Media assets such as images and videos used in card text message templates can be uploaded to the OSS file system for storage. For file upload operations, refer to <a href="https://help.aliyun.com/document_detail/437303.html">OSS file upload</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为300次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The queries per second (QPS) limit for a single user invoking this API operation is 300. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <returns>
@@ -5531,14 +6395,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains OSS resource configuration information, which will be used for subsequent OSS file upload operations.</para>
+        /// <para>Retrieves the OSS resource configuration information that is used for subsequent OSS file upload operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you create a signature or template, you can upload materials such as login pages with links, backend page screenshots, software copyrights, and supplementary agreements. These materials help reviewers understand the details of your business. If you have multiple materials, you can combine them into one file. The supported formats are png, jpg, jpeg, doc, docx, and pdf.</description></item>
-        /// <item><description>Additional materials required for creating a signature or template can be uploaded to the OSS file system for storage. For information about file upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files to OSS</a>.</description></item>
+        /// <item><description>When you create a signature or template, you can upload materials such as login page screenshots with links, backend page screenshots, software copyright certificates, and supplementary agreements. These materials help reviewers understand your business details. If you have multiple materials, you can combine them into a single file. Supported formats include png, jpg, jpeg, doc, docx, and pdf.</description></item>
+        /// <item><description>Additional materials required for creating a signature or template can be uploaded to the OSS file system for storage. For file upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files to OSS</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5593,14 +6457,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains OSS resource configuration information, which will be used for subsequent OSS file upload operations.</para>
+        /// <para>Retrieves the OSS resource configuration information that is used for subsequent OSS file upload operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you create a signature or template, you can upload materials such as login pages with links, backend page screenshots, software copyrights, and supplementary agreements. These materials help reviewers understand the details of your business. If you have multiple materials, you can combine them into one file. The supported formats are png, jpg, jpeg, doc, docx, and pdf.</description></item>
-        /// <item><description>Additional materials required for creating a signature or template can be uploaded to the OSS file system for storage. For information about file upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files to OSS</a>.</description></item>
+        /// <item><description>When you create a signature or template, you can upload materials such as login page screenshots with links, backend page screenshots, software copyright certificates, and supplementary agreements. These materials help reviewers understand your business details. If you have multiple materials, you can combine them into a single file. Supported formats include png, jpg, jpeg, doc, docx, and pdf.</description></item>
+        /// <item><description>Additional materials required for creating a signature or template can be uploaded to the OSS file system for storage. For file upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files to OSS</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5655,14 +6519,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains OSS resource configuration information, which will be used for subsequent OSS file upload operations.</para>
+        /// <para>Retrieves the OSS resource configuration information that is used for subsequent OSS file upload operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you create a signature or template, you can upload materials such as login pages with links, backend page screenshots, software copyrights, and supplementary agreements. These materials help reviewers understand the details of your business. If you have multiple materials, you can combine them into one file. The supported formats are png, jpg, jpeg, doc, docx, and pdf.</description></item>
-        /// <item><description>Additional materials required for creating a signature or template can be uploaded to the OSS file system for storage. For information about file upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files to OSS</a>.</description></item>
+        /// <item><description>When you create a signature or template, you can upload materials such as login page screenshots with links, backend page screenshots, software copyright certificates, and supplementary agreements. These materials help reviewers understand your business details. If you have multiple materials, you can combine them into a single file. Supported formats include png, jpg, jpeg, doc, docx, and pdf.</description></item>
+        /// <item><description>Additional materials required for creating a signature or template can be uploaded to the OSS file system for storage. For file upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files to OSS</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5681,14 +6545,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains OSS resource configuration information, which will be used for subsequent OSS file upload operations.</para>
+        /// <para>Retrieves the OSS resource configuration information that is used for subsequent OSS file upload operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you create a signature or template, you can upload materials such as login pages with links, backend page screenshots, software copyrights, and supplementary agreements. These materials help reviewers understand the details of your business. If you have multiple materials, you can combine them into one file. The supported formats are png, jpg, jpeg, doc, docx, and pdf.</description></item>
-        /// <item><description>Additional materials required for creating a signature or template can be uploaded to the OSS file system for storage. For information about file upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files to OSS</a>.</description></item>
+        /// <item><description>When you create a signature or template, you can upload materials such as login page screenshots with links, backend page screenshots, software copyright certificates, and supplementary agreements. These materials help reviewers understand your business details. If you have multiple materials, you can combine them into a single file. Supported formats include png, jpg, jpeg, doc, docx, and pdf.</description></item>
+        /// <item><description>Additional materials required for creating a signature or template can be uploaded to the OSS file system for storage. For file upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files to OSS</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5887,8 +6751,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询5g短信详情</para>
+        /// <para>Queries the details of a 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Queries the complete information of a signature by signature name, including Chatbot information, service information, registration results, and listing results.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetRCSSignatureRequest
@@ -5929,8 +6803,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询5g短信详情</para>
+        /// <para>Queries the details of a 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Queries the complete information of a signature by signature name, including Chatbot information, service information, registration results, and listing results.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetRCSSignatureRequest
@@ -5971,8 +6855,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询5g短信详情</para>
+        /// <para>Queries the details of a 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Queries the complete information of a signature by signature name, including Chatbot information, service information, registration results, and listing results.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetRCSSignatureRequest
@@ -5989,8 +6883,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询5g短信详情</para>
+        /// <para>Queries the details of a 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Queries the complete information of a signature by signature name, including Chatbot information, service information, registration results, and listing results.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetRCSSignatureRequest
@@ -6151,18 +7055,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review details of a signature after you apply for it.</para>
+        /// <para>Queries the review details of a signature after the application is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>仅可查询<b>首次创建</b>的签名资料或者<b>最新审核通过</b>的资料。</description></item>
-        /// <item><description>新接口和原接口变更的公告详情请参见<a href="https://help.aliyun.com/document_detail/2806975.html">关于短信服务更新签名&amp;模板接口的公告</a>。</description></item>
-        /// <item><description>审核时间：一般情况下，签名提交后，阿里云预计在 2 个小时内审核完成（审核工作时间：周一至周日 9:00~21:00，法定节假日顺延）。</description></item>
-        /// <item><description>如果签名未通过审核，会返回审核失败的原因，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用<a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a>接口或在<a href="https://dysms.console.aliyun.com/domestic/text/sign">签名管理</a>页面修改未审核通过的短信签名。</description></item>
-        /// <item><description><a href="~~QuerySmsSignList~~">QuerySmsSignList</a>接口可以查询您账号下的所有签名，包括签名审核状态、签名类型、签名名称等。</description></item>
-        /// <item><description>本接口的单用户QPS限制为150次/秒。超过限制，API调用将会被限流，这可能会影响您的业务，请合理调用。</description></item>
+        /// <item><description>You can query only the information of signatures that are <b>created for the first time</b> or <b>most recently approved</b>.</description></item>
+        /// <item><description>For more information about the changes to the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
+        /// <item><description>You can call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation to query all signatures under your account, including the signature review status, signature type, and signature name.</description></item>
+        /// <item><description>The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6217,18 +7121,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review details of a signature after you apply for it.</para>
+        /// <para>Queries the review details of a signature after the application is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>仅可查询<b>首次创建</b>的签名资料或者<b>最新审核通过</b>的资料。</description></item>
-        /// <item><description>新接口和原接口变更的公告详情请参见<a href="https://help.aliyun.com/document_detail/2806975.html">关于短信服务更新签名&amp;模板接口的公告</a>。</description></item>
-        /// <item><description>审核时间：一般情况下，签名提交后，阿里云预计在 2 个小时内审核完成（审核工作时间：周一至周日 9:00~21:00，法定节假日顺延）。</description></item>
-        /// <item><description>如果签名未通过审核，会返回审核失败的原因，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用<a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a>接口或在<a href="https://dysms.console.aliyun.com/domestic/text/sign">签名管理</a>页面修改未审核通过的短信签名。</description></item>
-        /// <item><description><a href="~~QuerySmsSignList~~">QuerySmsSignList</a>接口可以查询您账号下的所有签名，包括签名审核状态、签名类型、签名名称等。</description></item>
-        /// <item><description>本接口的单用户QPS限制为150次/秒。超过限制，API调用将会被限流，这可能会影响您的业务，请合理调用。</description></item>
+        /// <item><description>You can query only the information of signatures that are <b>created for the first time</b> or <b>most recently approved</b>.</description></item>
+        /// <item><description>For more information about the changes to the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
+        /// <item><description>You can call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation to query all signatures under your account, including the signature review status, signature type, and signature name.</description></item>
+        /// <item><description>The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6283,18 +7187,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review details of a signature after you apply for it.</para>
+        /// <para>Queries the review details of a signature after the application is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>仅可查询<b>首次创建</b>的签名资料或者<b>最新审核通过</b>的资料。</description></item>
-        /// <item><description>新接口和原接口变更的公告详情请参见<a href="https://help.aliyun.com/document_detail/2806975.html">关于短信服务更新签名&amp;模板接口的公告</a>。</description></item>
-        /// <item><description>审核时间：一般情况下，签名提交后，阿里云预计在 2 个小时内审核完成（审核工作时间：周一至周日 9:00~21:00，法定节假日顺延）。</description></item>
-        /// <item><description>如果签名未通过审核，会返回审核失败的原因，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用<a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a>接口或在<a href="https://dysms.console.aliyun.com/domestic/text/sign">签名管理</a>页面修改未审核通过的短信签名。</description></item>
-        /// <item><description><a href="~~QuerySmsSignList~~">QuerySmsSignList</a>接口可以查询您账号下的所有签名，包括签名审核状态、签名类型、签名名称等。</description></item>
-        /// <item><description>本接口的单用户QPS限制为150次/秒。超过限制，API调用将会被限流，这可能会影响您的业务，请合理调用。</description></item>
+        /// <item><description>You can query only the information of signatures that are <b>created for the first time</b> or <b>most recently approved</b>.</description></item>
+        /// <item><description>For more information about the changes to the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
+        /// <item><description>You can call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation to query all signatures under your account, including the signature review status, signature type, and signature name.</description></item>
+        /// <item><description>The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6313,18 +7217,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review details of a signature after you apply for it.</para>
+        /// <para>Queries the review details of a signature after the application is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>仅可查询<b>首次创建</b>的签名资料或者<b>最新审核通过</b>的资料。</description></item>
-        /// <item><description>新接口和原接口变更的公告详情请参见<a href="https://help.aliyun.com/document_detail/2806975.html">关于短信服务更新签名&amp;模板接口的公告</a>。</description></item>
-        /// <item><description>审核时间：一般情况下，签名提交后，阿里云预计在 2 个小时内审核完成（审核工作时间：周一至周日 9:00~21:00，法定节假日顺延）。</description></item>
-        /// <item><description>如果签名未通过审核，会返回审核失败的原因，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用<a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a>接口或在<a href="https://dysms.console.aliyun.com/domestic/text/sign">签名管理</a>页面修改未审核通过的短信签名。</description></item>
-        /// <item><description><a href="~~QuerySmsSignList~~">QuerySmsSignList</a>接口可以查询您账号下的所有签名，包括签名审核状态、签名类型、签名名称等。</description></item>
-        /// <item><description>本接口的单用户QPS限制为150次/秒。超过限制，API调用将会被限流，这可能会影响您的业务，请合理调用。</description></item>
+        /// <item><description>You can query only the information of signatures that are <b>created for the first time</b> or <b>most recently approved</b>.</description></item>
+        /// <item><description>For more information about the changes to the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
+        /// <item><description>You can call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation to query all signatures under your account, including the signature review status, signature type, and signature name.</description></item>
+        /// <item><description>The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6343,16 +7247,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the approval details of a template after you submit a template application. You can view the approval status of the template.</para>
+        /// <para>Queries the review details of a message template to check the review status after the template is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>新接口和原接口变更的公告详情请参见<a href="https://help.aliyun.com/document_detail/2806975.html">关于短信服务更新签名&amp;模板接口的公告</a>。</description></item>
-        /// <item><description>审核时间：一般情况下，模板提交后，阿里云预计在2个小时内审核完成（审核工作时间：周一至周日9:00~21:00，法定节假日顺延）。</description></item>
-        /// <item><description>如果模板未通过审核，会返回审核失败的原因，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用<a href="~~UpdateSmsTemplate~~">UpdateSmsTemplate</a>接口或在<a href="https://dysms.console.aliyun.com/domestic/text/template">模板管理</a>页面修改短信模板。</description></item>
-        /// <item><description>当前接口是通过模板Code查询单个模板的审核详情。<a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a>接口可以查询您当前账号下所有模板的模板详情。</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
+        /// <item><description>Review time: In most cases, Alibaba Cloud completes the review within 2 hours after the template is submitted. The review working hours are 09:00 to 19:00 from Monday to Sunday, and the review time is extended for statutory holidays.</description></item>
+        /// <item><description>If the template fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="~~UpdateSmsTemplate~~">UpdateSmsTemplate</a> operation, or modify the message template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>This operation queries the review details of a single template by template code. You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6407,16 +7311,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the approval details of a template after you submit a template application. You can view the approval status of the template.</para>
+        /// <para>Queries the review details of a message template to check the review status after the template is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>新接口和原接口变更的公告详情请参见<a href="https://help.aliyun.com/document_detail/2806975.html">关于短信服务更新签名&amp;模板接口的公告</a>。</description></item>
-        /// <item><description>审核时间：一般情况下，模板提交后，阿里云预计在2个小时内审核完成（审核工作时间：周一至周日9:00~21:00，法定节假日顺延）。</description></item>
-        /// <item><description>如果模板未通过审核，会返回审核失败的原因，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用<a href="~~UpdateSmsTemplate~~">UpdateSmsTemplate</a>接口或在<a href="https://dysms.console.aliyun.com/domestic/text/template">模板管理</a>页面修改短信模板。</description></item>
-        /// <item><description>当前接口是通过模板Code查询单个模板的审核详情。<a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a>接口可以查询您当前账号下所有模板的模板详情。</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
+        /// <item><description>Review time: In most cases, Alibaba Cloud completes the review within 2 hours after the template is submitted. The review working hours are 09:00 to 19:00 from Monday to Sunday, and the review time is extended for statutory holidays.</description></item>
+        /// <item><description>If the template fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="~~UpdateSmsTemplate~~">UpdateSmsTemplate</a> operation, or modify the message template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>This operation queries the review details of a single template by template code. You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6471,16 +7375,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the approval details of a template after you submit a template application. You can view the approval status of the template.</para>
+        /// <para>Queries the review details of a message template to check the review status after the template is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>新接口和原接口变更的公告详情请参见<a href="https://help.aliyun.com/document_detail/2806975.html">关于短信服务更新签名&amp;模板接口的公告</a>。</description></item>
-        /// <item><description>审核时间：一般情况下，模板提交后，阿里云预计在2个小时内审核完成（审核工作时间：周一至周日9:00~21:00，法定节假日顺延）。</description></item>
-        /// <item><description>如果模板未通过审核，会返回审核失败的原因，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用<a href="~~UpdateSmsTemplate~~">UpdateSmsTemplate</a>接口或在<a href="https://dysms.console.aliyun.com/domestic/text/template">模板管理</a>页面修改短信模板。</description></item>
-        /// <item><description>当前接口是通过模板Code查询单个模板的审核详情。<a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a>接口可以查询您当前账号下所有模板的模板详情。</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
+        /// <item><description>Review time: In most cases, Alibaba Cloud completes the review within 2 hours after the template is submitted. The review working hours are 09:00 to 19:00 from Monday to Sunday, and the review time is extended for statutory holidays.</description></item>
+        /// <item><description>If the template fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="~~UpdateSmsTemplate~~">UpdateSmsTemplate</a> operation, or modify the message template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>This operation queries the review details of a single template by template code. You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6499,16 +7403,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the approval details of a template after you submit a template application. You can view the approval status of the template.</para>
+        /// <para>Queries the review details of a message template to check the review status after the template is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>新接口和原接口变更的公告详情请参见<a href="https://help.aliyun.com/document_detail/2806975.html">关于短信服务更新签名&amp;模板接口的公告</a>。</description></item>
-        /// <item><description>审核时间：一般情况下，模板提交后，阿里云预计在2个小时内审核完成（审核工作时间：周一至周日9:00~21:00，法定节假日顺延）。</description></item>
-        /// <item><description>如果模板未通过审核，会返回审核失败的原因，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用<a href="~~UpdateSmsTemplate~~">UpdateSmsTemplate</a>接口或在<a href="https://dysms.console.aliyun.com/domestic/text/template">模板管理</a>页面修改短信模板。</description></item>
-        /// <item><description>当前接口是通过模板Code查询单个模板的审核详情。<a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a>接口可以查询您当前账号下所有模板的模板详情。</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and template operations for Short Message Service</a>.</description></item>
+        /// <item><description>Review time: In most cases, Alibaba Cloud completes the review within 2 hours after the template is submitted. The review working hours are 09:00 to 19:00 from Monday to Sunday, and the review time is extended for statutory holidays.</description></item>
+        /// <item><description>If the template fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="~~UpdateSmsTemplate~~">UpdateSmsTemplate</a> operation, or modify the message template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>This operation queries the review details of a single template by template code. You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6527,7 +7431,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询模板列表详情（新接口）</para>
+        /// <para>Queries the details of a template list (new operation).</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6619,7 +7523,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询模板列表详情（新接口）</para>
+        /// <para>Queries the details of a template list (new operation).</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6711,7 +7615,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询模板列表详情（新接口）</para>
+        /// <para>Queries the details of a template list (new operation).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6729,7 +7633,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询模板列表详情（新接口）</para>
+        /// <para>Queries the details of a template list (new operation).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6967,15 +7871,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is discontinued.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>根据工信部规定与运营商<a href="https://help.aliyun.com/document_detail/2806975.html">相关要求</a>，阿里云进行了签名相关API的功能改造。为提升您签名的审核效率和审核通过率，请您使用新接口<a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign-修改短信签名</a>。</description></item>
-        /// <item><description>仅支持修改未通过审核的签名，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用此接口修改后自动提交审核，签名进入待审核状态。</description></item>
-        /// <item><description>通过接口修改签名的操作会在短信服务控制台同步，在控制台对签名的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108073.html">短信签名</a>。</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of signature-related API operations. To improve the review efficiency and approval rate of your signatures, use the new <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign - Update SMS signature</a> API operation.</description></item>
+        /// <item><description>You can only modify signatures that have failed the review. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. After you invoke this API operation to modify a signature, an autocommit is triggered to commit the signature for review, and the signature enters the pending review state.</description></item>
+        /// <item><description>Signature modifications made by invoking this API operation undergo synchronization to the Short Message Service console. For related operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7048,15 +7952,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is discontinued.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>根据工信部规定与运营商<a href="https://help.aliyun.com/document_detail/2806975.html">相关要求</a>，阿里云进行了签名相关API的功能改造。为提升您签名的审核效率和审核通过率，请您使用新接口<a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign-修改短信签名</a>。</description></item>
-        /// <item><description>仅支持修改未通过审核的签名，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用此接口修改后自动提交审核，签名进入待审核状态。</description></item>
-        /// <item><description>通过接口修改签名的操作会在短信服务控制台同步，在控制台对签名的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108073.html">短信签名</a>。</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of signature-related API operations. To improve the review efficiency and approval rate of your signatures, use the new <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign - Update SMS signature</a> API operation.</description></item>
+        /// <item><description>You can only modify signatures that have failed the review. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. After you invoke this API operation to modify a signature, an autocommit is triggered to commit the signature for review, and the signature enters the pending review state.</description></item>
+        /// <item><description>Signature modifications made by invoking this API operation undergo synchronization to the Short Message Service console. For related operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7129,15 +8033,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is discontinued.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>根据工信部规定与运营商<a href="https://help.aliyun.com/document_detail/2806975.html">相关要求</a>，阿里云进行了签名相关API的功能改造。为提升您签名的审核效率和审核通过率，请您使用新接口<a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign-修改短信签名</a>。</description></item>
-        /// <item><description>仅支持修改未通过审核的签名，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用此接口修改后自动提交审核，签名进入待审核状态。</description></item>
-        /// <item><description>通过接口修改签名的操作会在短信服务控制台同步，在控制台对签名的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108073.html">短信签名</a>。</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of signature-related API operations. To improve the review efficiency and approval rate of your signatures, use the new <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign - Update SMS signature</a> API operation.</description></item>
+        /// <item><description>You can only modify signatures that have failed the review. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. After you invoke this API operation to modify a signature, an autocommit is triggered to commit the signature for review, and the signature enters the pending review state.</description></item>
+        /// <item><description>Signature modifications made by invoking this API operation undergo synchronization to the Short Message Service console. For related operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7156,15 +8060,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is discontinued.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>根据工信部规定与运营商<a href="https://help.aliyun.com/document_detail/2806975.html">相关要求</a>，阿里云进行了签名相关API的功能改造。为提升您签名的审核效率和审核通过率，请您使用新接口<a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign-修改短信签名</a>。</description></item>
-        /// <item><description>仅支持修改未通过审核的签名，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用此接口修改后自动提交审核，签名进入待审核状态。</description></item>
-        /// <item><description>通过接口修改签名的操作会在短信服务控制台同步，在控制台对签名的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108073.html">短信签名</a>。</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of signature-related API operations. To improve the review efficiency and approval rate of your signatures, use the new <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign - Update SMS signature</a> API operation.</description></item>
+        /// <item><description>You can only modify signatures that have failed the review. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. After you invoke this API operation to modify a signature, an autocommit is triggered to commit the signature for review, and the signature enters the pending review state.</description></item>
+        /// <item><description>Signature modifications made by invoking this API operation undergo synchronization to the Short Message Service console. For related operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7187,18 +8091,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is discontinued.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>根据工信部规定与运营商<a href="https://help.aliyun.com/document_detail/2806975.html">相关要求</a>，阿里云进行了模板相关API的功能改造。为提升您模板的审核效率和审核通过率，请您使用新接口<a href="https://help.aliyun.com/document_detail/2807432.html">UpdateSmsTemplate-修改短信模板</a>。</description></item>
-        /// <item><description>仅支持修改未通过审核的模板，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用此接口修改后重新提交审核。</description></item>
-        /// <item><description>通过接口修改模板的操作会在短信服务控制台同步，在控制台对模板的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108085.html">短信模板</a>。</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of telecom carriers, Alibaba Cloud has upgraded the features of template-related API operations. To improve the review efficiency and approval rate of your templates, use the new <a href="https://help.aliyun.com/document_detail/2807432.html">UpdateSmsTemplate - Modify SMS templates</a> API operation.</description></item>
+        /// <item><description>You can only modify templates that failed the review. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. After modifying the template by calling this API operation, resubmit it for review.</description></item>
+        /// <item><description>Template modifications made through API operations are synchronized to the Short Message Service console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7274,18 +8178,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is discontinued.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>根据工信部规定与运营商<a href="https://help.aliyun.com/document_detail/2806975.html">相关要求</a>，阿里云进行了模板相关API的功能改造。为提升您模板的审核效率和审核通过率，请您使用新接口<a href="https://help.aliyun.com/document_detail/2807432.html">UpdateSmsTemplate-修改短信模板</a>。</description></item>
-        /// <item><description>仅支持修改未通过审核的模板，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用此接口修改后重新提交审核。</description></item>
-        /// <item><description>通过接口修改模板的操作会在短信服务控制台同步，在控制台对模板的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108085.html">短信模板</a>。</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of telecom carriers, Alibaba Cloud has upgraded the features of template-related API operations. To improve the review efficiency and approval rate of your templates, use the new <a href="https://help.aliyun.com/document_detail/2807432.html">UpdateSmsTemplate - Modify SMS templates</a> API operation.</description></item>
+        /// <item><description>You can only modify templates that failed the review. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. After modifying the template by calling this API operation, resubmit it for review.</description></item>
+        /// <item><description>Template modifications made through API operations are synchronized to the Short Message Service console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7361,18 +8265,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is discontinued.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>根据工信部规定与运营商<a href="https://help.aliyun.com/document_detail/2806975.html">相关要求</a>，阿里云进行了模板相关API的功能改造。为提升您模板的审核效率和审核通过率，请您使用新接口<a href="https://help.aliyun.com/document_detail/2807432.html">UpdateSmsTemplate-修改短信模板</a>。</description></item>
-        /// <item><description>仅支持修改未通过审核的模板，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用此接口修改后重新提交审核。</description></item>
-        /// <item><description>通过接口修改模板的操作会在短信服务控制台同步，在控制台对模板的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108085.html">短信模板</a>。</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of telecom carriers, Alibaba Cloud has upgraded the features of template-related API operations. To improve the review efficiency and approval rate of your templates, use the new <a href="https://help.aliyun.com/document_detail/2807432.html">UpdateSmsTemplate - Modify SMS templates</a> API operation.</description></item>
+        /// <item><description>You can only modify templates that failed the review. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. After modifying the template by calling this API operation, resubmit it for review.</description></item>
+        /// <item><description>Template modifications made through API operations are synchronized to the Short Message Service console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7396,18 +8300,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is discontinued.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>根据工信部规定与运营商<a href="https://help.aliyun.com/document_detail/2806975.html">相关要求</a>，阿里云进行了模板相关API的功能改造。为提升您模板的审核效率和审核通过率，请您使用新接口<a href="https://help.aliyun.com/document_detail/2807432.html">UpdateSmsTemplate-修改短信模板</a>。</description></item>
-        /// <item><description>仅支持修改未通过审核的模板，请参考<a href="https://help.aliyun.com/document_detail/65990.html">短信审核失败的处理建议</a>，调用此接口修改后重新提交审核。</description></item>
-        /// <item><description>通过接口修改模板的操作会在短信服务控制台同步，在控制台对模板的相关操作，请参见<a href="https://help.aliyun.com/document_detail/108085.html">短信模板</a>。</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of telecom carriers, Alibaba Cloud has upgraded the features of template-related API operations. To improve the review efficiency and approval rate of your templates, use the new <a href="https://help.aliyun.com/document_detail/2807432.html">UpdateSmsTemplate - Modify SMS templates</a> API operation.</description></item>
+        /// <item><description>You can only modify templates that failed the review. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. After modifying the template by calling this API operation, resubmit it for review.</description></item>
+        /// <item><description>Template modifications made through API operations are synchronized to the Short Message Service console. For related operations on templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7427,18 +8331,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review status of a card SMS template and returns information about the review by mobile phone vendors.</para>
+        /// <para>Queries the review status of a card message template and returns review information from mobile phone manufacturers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud accounts that have not activated the card SMS service cannot call this API.</description></item>
-        /// <item><description>The card SMS service is currently in the internal invitation phase. Contact your Alibaba Cloud business manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consultation</a>.</description></item>
-        /// <item><description>You can also log on to the <a href="https://dysms.console.aliyun.com/domestic/card">Domestic Card SMS</a> page in the console and query the review status of card SMS templates on the Template Management tab.</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card message service cannot call this API.</description></item>
+        /// <item><description>The card message service is currently in an internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
+        /// <item><description>You can also log on to the console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">China Card Messages</a> page to view the review status of card message templates on the Template Management tab.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this operation is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation responsibly.</para>
+        /// <para>The single-user QPS limit for this API is 300 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this API appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7480,18 +8384,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review status of a card SMS template and returns information about the review by mobile phone vendors.</para>
+        /// <para>Queries the review status of a card message template and returns review information from mobile phone manufacturers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud accounts that have not activated the card SMS service cannot call this API.</description></item>
-        /// <item><description>The card SMS service is currently in the internal invitation phase. Contact your Alibaba Cloud business manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consultation</a>.</description></item>
-        /// <item><description>You can also log on to the <a href="https://dysms.console.aliyun.com/domestic/card">Domestic Card SMS</a> page in the console and query the review status of card SMS templates on the Template Management tab.</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card message service cannot call this API.</description></item>
+        /// <item><description>The card message service is currently in an internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
+        /// <item><description>You can also log on to the console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">China Card Messages</a> page to view the review status of card message templates on the Template Management tab.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this operation is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation responsibly.</para>
+        /// <para>The single-user QPS limit for this API is 300 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this API appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7533,18 +8437,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review status of a card SMS template and returns information about the review by mobile phone vendors.</para>
+        /// <para>Queries the review status of a card message template and returns review information from mobile phone manufacturers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud accounts that have not activated the card SMS service cannot call this API.</description></item>
-        /// <item><description>The card SMS service is currently in the internal invitation phase. Contact your Alibaba Cloud business manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consultation</a>.</description></item>
-        /// <item><description>You can also log on to the <a href="https://dysms.console.aliyun.com/domestic/card">Domestic Card SMS</a> page in the console and query the review status of card SMS templates on the Template Management tab.</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card message service cannot call this API.</description></item>
+        /// <item><description>The card message service is currently in an internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
+        /// <item><description>You can also log on to the console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">China Card Messages</a> page to view the review status of card message templates on the Template Management tab.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this operation is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation responsibly.</para>
+        /// <para>The single-user QPS limit for this API is 300 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this API appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7562,18 +8466,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review status of a card SMS template and returns information about the review by mobile phone vendors.</para>
+        /// <para>Queries the review status of a card message template and returns review information from mobile phone manufacturers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud accounts that have not activated the card SMS service cannot call this API.</description></item>
-        /// <item><description>The card SMS service is currently in the internal invitation phase. Contact your Alibaba Cloud business manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consultation</a>.</description></item>
-        /// <item><description>You can also log on to the <a href="https://dysms.console.aliyun.com/domestic/card">Domestic Card SMS</a> page in the console and query the review status of card SMS templates on the Template Management tab.</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card message service cannot call this API.</description></item>
+        /// <item><description>The card message service is currently in an internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
+        /// <item><description>You can also log on to the console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">China Card Messages</a> page to view the review status of card message templates on the Template Management tab.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this operation is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation responsibly.</para>
+        /// <para>The single-user QPS limit for this API is 300 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this API appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7751,12 +8655,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a digital SMS signature by its name.</para>
+        /// <para>Retrieves the name of an approved digital SMS signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query only the digital SMS signatures that belong to your Alibaba Cloud account.</para>
+        /// <para>Query scope: Only digital SMS signatures applied for under the current Alibaba Cloud account can be queried.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7810,12 +8714,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a digital SMS signature by its name.</para>
+        /// <para>Retrieves the name of an approved digital SMS signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query only the digital SMS signatures that belong to your Alibaba Cloud account.</para>
+        /// <para>Query scope: Only digital SMS signatures applied for under the current Alibaba Cloud account can be queried.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7869,12 +8773,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a digital SMS signature by its name.</para>
+        /// <para>Retrieves the name of an approved digital SMS signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query only the digital SMS signatures that belong to your Alibaba Cloud account.</para>
+        /// <para>Query scope: Only digital SMS signatures applied for under the current Alibaba Cloud account can be queried.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7892,12 +8796,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a digital SMS signature by its name.</para>
+        /// <para>Retrieves the name of an approved digital SMS signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query only the digital SMS signatures that belong to your Alibaba Cloud account.</para>
+        /// <para>Query scope: Only digital SMS signatures applied for under the current Alibaba Cloud account can be queried.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8083,14 +8987,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether a phone number supports card SMS messages.</para>
+        /// <para>Queries whether phone numbers support card SMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>未开通卡片短信业务的阿里云账号无法调用此API。</description></item>
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或<a href="https://help.aliyun.com/document_detail/464625.html">联系阿里云售前咨询</a>。</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card SMS service cannot call this API operation.</description></item>
+        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8147,14 +9051,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether a phone number supports card SMS messages.</para>
+        /// <para>Queries whether phone numbers support card SMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>未开通卡片短信业务的阿里云账号无法调用此API。</description></item>
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或<a href="https://help.aliyun.com/document_detail/464625.html">联系阿里云售前咨询</a>。</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card SMS service cannot call this API operation.</description></item>
+        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8211,14 +9115,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether a phone number supports card SMS messages.</para>
+        /// <para>Queries whether phone numbers support card SMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>未开通卡片短信业务的阿里云账号无法调用此API。</description></item>
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或<a href="https://help.aliyun.com/document_detail/464625.html">联系阿里云售前咨询</a>。</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card SMS service cannot call this API operation.</description></item>
+        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8237,14 +9141,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether a phone number supports card SMS messages.</para>
+        /// <para>Queries whether phone numbers support card SMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>未开通卡片短信业务的阿里云账号无法调用此API。</description></item>
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或<a href="https://help.aliyun.com/document_detail/464625.html">联系阿里云售前咨询</a>。</description></item>
+        /// <item><description>Alibaba Cloud accounts that have not activated the card SMS service cannot call this API operation.</description></item>
+        /// <item><description>Card SMS is currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or <a href="https://help.aliyun.com/document_detail/464625.html">contact Alibaba Cloud pre-sales consulting</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8447,8 +9351,541 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询终端5G适配情况</para>
+        /// <para>Queries the details of a single 5G message asset.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded a 5G message asset by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Operation description</h3>
+        /// <list type="bullet">
+        /// <item><description>Returns basic asset information, including the file type, file size, download URL, and expiration status. The file size is in kB.</description></item>
+        /// <item><description>Returns a list of review statuses aggregated by carrier and product type. Review failure information is returned only when the review fails.</description></item>
+        /// <item><description>The download URLs for asset files and thumbnails include signatures and expiration times. Use them promptly.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>If an asset is not used for more than one month, it changes to the expired status. Expired assets do not count toward the asset quantity or storage capacity quota.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the invocation fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter validation failed. The specific validation error message is returned in Message.</description></item>
+        /// <item><description><b>ASSET_NOT_FOUND</b>: The asset does not exist.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryRCSAssetDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSAssetDetailResponse
+        /// </returns>
+        public QueryRCSAssetDetailResponse QueryRCSAssetDetailWithOptions(QueryRCSAssetDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetCode))
+            {
+                query["AssetCode"] = request.AssetCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryRCSAssetDetail",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryRCSAssetDetailResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a single 5G message asset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded a 5G message asset by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Operation description</h3>
+        /// <list type="bullet">
+        /// <item><description>Returns basic asset information, including the file type, file size, download URL, and expiration status. The file size is in kB.</description></item>
+        /// <item><description>Returns a list of review statuses aggregated by carrier and product type. Review failure information is returned only when the review fails.</description></item>
+        /// <item><description>The download URLs for asset files and thumbnails include signatures and expiration times. Use them promptly.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>If an asset is not used for more than one month, it changes to the expired status. Expired assets do not count toward the asset quantity or storage capacity quota.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the invocation fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter validation failed. The specific validation error message is returned in Message.</description></item>
+        /// <item><description><b>ASSET_NOT_FOUND</b>: The asset does not exist.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryRCSAssetDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSAssetDetailResponse
+        /// </returns>
+        public async Task<QueryRCSAssetDetailResponse> QueryRCSAssetDetailWithOptionsAsync(QueryRCSAssetDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetCode))
+            {
+                query["AssetCode"] = request.AssetCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryRCSAssetDetail",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryRCSAssetDetailResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a single 5G message asset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded a 5G message asset by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Operation description</h3>
+        /// <list type="bullet">
+        /// <item><description>Returns basic asset information, including the file type, file size, download URL, and expiration status. The file size is in kB.</description></item>
+        /// <item><description>Returns a list of review statuses aggregated by carrier and product type. Review failure information is returned only when the review fails.</description></item>
+        /// <item><description>The download URLs for asset files and thumbnails include signatures and expiration times. Use them promptly.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>If an asset is not used for more than one month, it changes to the expired status. Expired assets do not count toward the asset quantity or storage capacity quota.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the invocation fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter validation failed. The specific validation error message is returned in Message.</description></item>
+        /// <item><description><b>ASSET_NOT_FOUND</b>: The asset does not exist.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryRCSAssetDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSAssetDetailResponse
+        /// </returns>
+        public QueryRCSAssetDetailResponse QueryRCSAssetDetail(QueryRCSAssetDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return QueryRCSAssetDetailWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a single 5G message asset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded a 5G message asset by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Operation description</h3>
+        /// <list type="bullet">
+        /// <item><description>Returns basic asset information, including the file type, file size, download URL, and expiration status. The file size is in kB.</description></item>
+        /// <item><description>Returns a list of review statuses aggregated by carrier and product type. Review failure information is returned only when the review fails.</description></item>
+        /// <item><description>The download URLs for asset files and thumbnails include signatures and expiration times. Use them promptly.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>If an asset is not used for more than one month, it changes to the expired status. Expired assets do not count toward the asset quantity or storage capacity quota.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the invocation fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter validation failed. The specific validation error message is returned in Message.</description></item>
+        /// <item><description><b>ASSET_NOT_FOUND</b>: The asset does not exist.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system error occurred.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryRCSAssetDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSAssetDetailResponse
+        /// </returns>
+        public async Task<QueryRCSAssetDetailResponse> QueryRCSAssetDetailAsync(QueryRCSAssetDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await QueryRCSAssetDetailWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of 5G message assets in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded 5G message assets by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Operation description</h3>
+        /// <list type="bullet">
+        /// <item><description>This operation performs a paged query of the asset list by signature with paging. It returns the total number of assets, total size, and the review status of each asset with aggregation by carrier and product type. The file size in the list items is in kB.</description></item>
+        /// <item><description>You can filter assets by expiration status. If you do not specify ExpireStatus, all assets are returned.</description></item>
+        /// <item><description>The download URLs for asset files and thumbnails contain signatures and expiration times. Use them promptly.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>An asset that has not been used for more than one month becomes expired. Expired assets do not count toward the asset quantity or storage capacity quota.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the invoke fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter validation failed. The Message field returns the specific validation error message.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system fault occurred.</description></item>
+        /// </list>
+        /// <h3>Rate limit</h3>
+        /// <para>The single-user queries per second (QPS) limit for this operation is 50. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryRCSAssetListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSAssetListResponse
+        /// </returns>
+        public QueryRCSAssetListResponse QueryRCSAssetListWithOptions(QueryRCSAssetListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetCode))
+            {
+                query["AssetCode"] = request.AssetCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireStatus))
+            {
+                query["ExpireStatus"] = request.ExpireStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                query["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryRCSAssetList",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryRCSAssetListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of 5G message assets in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded 5G message assets by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Operation description</h3>
+        /// <list type="bullet">
+        /// <item><description>This operation performs a paged query of the asset list by signature with paging. It returns the total number of assets, total size, and the review status of each asset with aggregation by carrier and product type. The file size in the list items is in kB.</description></item>
+        /// <item><description>You can filter assets by expiration status. If you do not specify ExpireStatus, all assets are returned.</description></item>
+        /// <item><description>The download URLs for asset files and thumbnails contain signatures and expiration times. Use them promptly.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>An asset that has not been used for more than one month becomes expired. Expired assets do not count toward the asset quantity or storage capacity quota.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the invoke fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter validation failed. The Message field returns the specific validation error message.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system fault occurred.</description></item>
+        /// </list>
+        /// <h3>Rate limit</h3>
+        /// <para>The single-user queries per second (QPS) limit for this operation is 50. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryRCSAssetListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSAssetListResponse
+        /// </returns>
+        public async Task<QueryRCSAssetListResponse> QueryRCSAssetListWithOptionsAsync(QueryRCSAssetListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetCode))
+            {
+                query["AssetCode"] = request.AssetCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireStatus))
+            {
+                query["ExpireStatus"] = request.ExpireStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                query["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryRCSAssetList",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryRCSAssetListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of 5G message assets in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded 5G message assets by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Operation description</h3>
+        /// <list type="bullet">
+        /// <item><description>This operation performs a paged query of the asset list by signature with paging. It returns the total number of assets, total size, and the review status of each asset with aggregation by carrier and product type. The file size in the list items is in kB.</description></item>
+        /// <item><description>You can filter assets by expiration status. If you do not specify ExpireStatus, all assets are returned.</description></item>
+        /// <item><description>The download URLs for asset files and thumbnails contain signatures and expiration times. Use them promptly.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>An asset that has not been used for more than one month becomes expired. Expired assets do not count toward the asset quantity or storage capacity quota.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the invoke fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter validation failed. The Message field returns the specific validation error message.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system fault occurred.</description></item>
+        /// </list>
+        /// <h3>Rate limit</h3>
+        /// <para>The single-user queries per second (QPS) limit for this operation is 50. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryRCSAssetListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSAssetListResponse
+        /// </returns>
+        public QueryRCSAssetListResponse QueryRCSAssetList(QueryRCSAssetListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return QueryRCSAssetListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of 5G message assets in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>You have uploaded 5G message assets by calling the <a href="~~CreateRCSAsset~~">CreateRCSAsset</a> operation.</para>
+        /// <h3>Operation description</h3>
+        /// <list type="bullet">
+        /// <item><description>This operation performs a paged query of the asset list by signature with paging. It returns the total number of assets, total size, and the review status of each asset with aggregation by carrier and product type. The file size in the list items is in kB.</description></item>
+        /// <item><description>You can filter assets by expiration status. If you do not specify ExpireStatus, all assets are returned.</description></item>
+        /// <item><description>The download URLs for asset files and thumbnails contain signatures and expiration times. Use them promptly.</description></item>
+        /// </list>
+        /// <h3>Asset validity period and limits</h3>
+        /// <list type="bullet">
+        /// <item><description>An asset that has not been used for more than one month becomes expired. Expired assets do not count toward the asset quantity or storage capacity quota.</description></item>
+        /// <item><description>Assets under a single signature are subject to the following limits:<list type="bullet">
+        /// <item><description>The total number of assets cannot exceed 100.</description></item>
+        /// <item><description>The total size of assets cannot exceed 450 MB.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// <h3>Error codes</h3>
+        /// <para>If the invoke fails, Success returns false and Code returns the corresponding error code:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ILLEGAL_PARAM</b>: Parameter validation failed. The Message field returns the specific validation error message.</description></item>
+        /// <item><description><b>SYSTEM_ERROR</b>: A system fault occurred.</description></item>
+        /// </list>
+        /// <h3>Rate limit</h3>
+        /// <para>The single-user queries per second (QPS) limit for this operation is 50. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryRCSAssetListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSAssetListResponse
+        /// </returns>
+        public async Task<QueryRCSAssetListResponse> QueryRCSAssetListAsync(QueryRCSAssetListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await QueryRCSAssetListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously queries the 5G message compatibility of terminals in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</description></item>
+        /// </list>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>The query results are returned synchronously in the API response.</description></item>
+        /// <item><description>You can query up to 100 mobile phone numbers at a time. Separate multiple mobile phone numbers with commas (,).</description></item>
+        /// <item><description>The response includes four lists of mobile phone numbers: supported, not supported, unknown, and invalid.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user for this API operation is 5. If the limit is exceeded, API calls are throttled. This may affect your business. Call the operation at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSMobileCapableRequest
@@ -8497,8 +9934,25 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询终端5G适配情况</para>
+        /// <para>Synchronously queries the 5G message compatibility of terminals in batches.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</description></item>
+        /// </list>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>The query results are returned synchronously in the API response.</description></item>
+        /// <item><description>You can query up to 100 mobile phone numbers at a time. Separate multiple mobile phone numbers with commas (,).</description></item>
+        /// <item><description>The response includes four lists of mobile phone numbers: supported, not supported, unknown, and invalid.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user for this API operation is 5. If the limit is exceeded, API calls are throttled. This may affect your business. Call the operation at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSMobileCapableRequest
@@ -8547,8 +10001,25 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询终端5G适配情况</para>
+        /// <para>Synchronously queries the 5G message compatibility of terminals in batches.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</description></item>
+        /// </list>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>The query results are returned synchronously in the API response.</description></item>
+        /// <item><description>You can query up to 100 mobile phone numbers at a time. Separate multiple mobile phone numbers with commas (,).</description></item>
+        /// <item><description>The response includes four lists of mobile phone numbers: supported, not supported, unknown, and invalid.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user for this API operation is 5. If the limit is exceeded, API calls are throttled. This may affect your business. Call the operation at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSMobileCapableRequest
@@ -8565,8 +10036,25 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询终端5G适配情况</para>
+        /// <para>Synchronously queries the 5G message compatibility of terminals in batches.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</description></item>
+        /// </list>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>The query results are returned synchronously in the API response.</description></item>
+        /// <item><description>You can query up to 100 mobile phone numbers at a time. Separate multiple mobile phone numbers with commas (,).</description></item>
+        /// <item><description>The response includes four lists of mobile phone numbers: supported, not supported, unknown, and invalid.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user for this API operation is 5. If the limit is exceeded, API calls are throttled. This may affect your business. Call the operation at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSMobileCapableRequest
@@ -8583,8 +10071,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询终端5G适配情况任务结果</para>
+        /// <para>Queries the result of the terminal 5G compatibility check task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call the QueryRCSMobileCapableTaskResult operation to query the execution result of an asynchronous task.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>After you create a task by calling the CreateRCSMobileCapableTask operation, use this operation to poll the result.</description></item>
+        /// <item><description>When Finished is set to true, it indicates that the task is completed, and the result is returned as a Base64-encoded TXT file.</description></item>
+        /// <item><description>The task takes up to 1 hour to complete.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled. Use the API properly.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSMobileCapableTaskResultRequest
@@ -8625,8 +10126,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询终端5G适配情况任务结果</para>
+        /// <para>Queries the result of the terminal 5G compatibility check task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call the QueryRCSMobileCapableTaskResult operation to query the execution result of an asynchronous task.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>After you create a task by calling the CreateRCSMobileCapableTask operation, use this operation to poll the result.</description></item>
+        /// <item><description>When Finished is set to true, it indicates that the task is completed, and the result is returned as a Base64-encoded TXT file.</description></item>
+        /// <item><description>The task takes up to 1 hour to complete.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled. Use the API properly.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSMobileCapableTaskResultRequest
@@ -8667,8 +10181,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询终端5G适配情况任务结果</para>
+        /// <para>Queries the result of the terminal 5G compatibility check task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call the QueryRCSMobileCapableTaskResult operation to query the execution result of an asynchronous task.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>After you create a task by calling the CreateRCSMobileCapableTask operation, use this operation to poll the result.</description></item>
+        /// <item><description>When Finished is set to true, it indicates that the task is completed, and the result is returned as a Base64-encoded TXT file.</description></item>
+        /// <item><description>The task takes up to 1 hour to complete.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled. Use the API properly.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSMobileCapableTaskResultRequest
@@ -8685,8 +10212,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询终端5G适配情况任务结果</para>
+        /// <para>Queries the result of the terminal 5G compatibility check task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call the QueryRCSMobileCapableTaskResult operation to query the execution result of an asynchronous task.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>After you create a task by calling the CreateRCSMobileCapableTask operation, use this operation to poll the result.</description></item>
+        /// <item><description>When Finished is set to true, it indicates that the task is completed, and the result is returned as a Base64-encoded TXT file.</description></item>
+        /// <item><description>The task takes up to 1 hour to complete.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled. Use the API properly.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSMobileCapableTaskResultRequest
@@ -8703,8 +10243,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询5G模板详情</para>
+        /// <para>Queries the details of a 5G message template.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>A 5G message template has been created by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</para>
+        /// <h3>Description</h3>
+        /// <para>You can query the complete information of a template by template code, including the template content, variable rules, floating menu, review status, and validity status.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSTemplateRequest
@@ -8745,8 +10295,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询5G模板详情</para>
+        /// <para>Queries the details of a 5G message template.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>A 5G message template has been created by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</para>
+        /// <h3>Description</h3>
+        /// <para>You can query the complete information of a template by template code, including the template content, variable rules, floating menu, review status, and validity status.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSTemplateRequest
@@ -8787,8 +10347,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询5G模板详情</para>
+        /// <para>Queries the details of a 5G message template.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>A 5G message template has been created by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</para>
+        /// <h3>Description</h3>
+        /// <para>You can query the complete information of a template by template code, including the template content, variable rules, floating menu, review status, and validity status.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSTemplateRequest
@@ -8805,8 +10375,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询5G模板详情</para>
+        /// <para>Queries the details of a 5G message template.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>A 5G message template has been created by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</para>
+        /// <h3>Description</h3>
+        /// <para>You can query the complete information of a template by template code, including the template content, variable rules, floating menu, review status, and validity status.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation as needed.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRCSTemplateRequest
@@ -8823,8 +10403,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>指定版本查看5G消息固定菜单详情</para>
+        /// <para>Queries the details of a 5G message fixed menu for a specified version.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation, and created a fixed menu by calling the <a href="~~AddRcsSignMenu~~">AddRcsSignMenu</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>You can only query the most recently submitted version, as well as versions that are partially or fully effective.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user calling this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRcsSignMenuByVersionRequest
@@ -8869,8 +10459,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>指定版本查看5G消息固定菜单详情</para>
+        /// <para>Queries the details of a 5G message fixed menu for a specified version.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation, and created a fixed menu by calling the <a href="~~AddRcsSignMenu~~">AddRcsSignMenu</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>You can only query the most recently submitted version, as well as versions that are partially or fully effective.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user calling this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRcsSignMenuByVersionRequest
@@ -8915,8 +10515,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>指定版本查看5G消息固定菜单详情</para>
+        /// <para>Queries the details of a 5G message fixed menu for a specified version.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation, and created a fixed menu by calling the <a href="~~AddRcsSignMenu~~">AddRcsSignMenu</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>You can only query the most recently submitted version, as well as versions that are partially or fully effective.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user calling this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRcsSignMenuByVersionRequest
@@ -8933,8 +10543,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>指定版本查看5G消息固定菜单详情</para>
+        /// <para>Queries the details of a 5G message fixed menu for a specified version.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation, and created a fixed menu by calling the <a href="~~AddRcsSignMenu~~">AddRcsSignMenu</a> operation.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>You can only query the most recently submitted version, as well as versions that are partially or fully effective.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user calling this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryRcsSignMenuByVersionRequest
@@ -8951,17 +10571,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the delivery records and status of SMS messages sent to a single phone number.</para>
+        /// <para>Queries the SMS sending records and sending status of a single phone number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation queries the details of SMS messages sent to a specific phone number on a given date. You can also provide the <c>BizId</c> to query a specific delivery record.</description></item>
-        /// <item><description>This operation queries delivery details for a single phone number at a time. To view delivery details in bulk, use the <a href="https://help.aliyun.com/document_detail/419276.html">QuerySendStatistics</a> operation to query delivery statistics, or log in to the <a href="https://dysms.console.aliyun.com/record">Delivery Receipts</a> page in the console.</description></item>
+        /// <item><description>This operation queries the details of SMS messages sent to a specific phone number on a specified date. You can also specify the sending serial number (BizId) to query a specific sending record for the phone number.</description></item>
+        /// <item><description>This operation only supports querying the sending details of a single phone number. To view the sending details of SMS messages in batches, call the <a href="https://help.aliyun.com/document_detail/419276.html">QuerySendStatistics</a> operation to query the statistical details of SMS sending, or log on to the <a href="https://dysms.console.aliyun.com/record">Sending Record Query</a> page in the console.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this operation is 5,000 requests per second per user. Calls that exceed this limit are throttled.</para>
+        /// <para>The QPS limit for a single user is 5,000 requests per second. If the limit is exceeded, API calls are throttled. Use the API properly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9031,17 +10651,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the delivery records and status of SMS messages sent to a single phone number.</para>
+        /// <para>Queries the SMS sending records and sending status of a single phone number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation queries the details of SMS messages sent to a specific phone number on a given date. You can also provide the <c>BizId</c> to query a specific delivery record.</description></item>
-        /// <item><description>This operation queries delivery details for a single phone number at a time. To view delivery details in bulk, use the <a href="https://help.aliyun.com/document_detail/419276.html">QuerySendStatistics</a> operation to query delivery statistics, or log in to the <a href="https://dysms.console.aliyun.com/record">Delivery Receipts</a> page in the console.</description></item>
+        /// <item><description>This operation queries the details of SMS messages sent to a specific phone number on a specified date. You can also specify the sending serial number (BizId) to query a specific sending record for the phone number.</description></item>
+        /// <item><description>This operation only supports querying the sending details of a single phone number. To view the sending details of SMS messages in batches, call the <a href="https://help.aliyun.com/document_detail/419276.html">QuerySendStatistics</a> operation to query the statistical details of SMS sending, or log on to the <a href="https://dysms.console.aliyun.com/record">Sending Record Query</a> page in the console.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this operation is 5,000 requests per second per user. Calls that exceed this limit are throttled.</para>
+        /// <para>The QPS limit for a single user is 5,000 requests per second. If the limit is exceeded, API calls are throttled. Use the API properly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9111,17 +10731,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the delivery records and status of SMS messages sent to a single phone number.</para>
+        /// <para>Queries the SMS sending records and sending status of a single phone number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation queries the details of SMS messages sent to a specific phone number on a given date. You can also provide the <c>BizId</c> to query a specific delivery record.</description></item>
-        /// <item><description>This operation queries delivery details for a single phone number at a time. To view delivery details in bulk, use the <a href="https://help.aliyun.com/document_detail/419276.html">QuerySendStatistics</a> operation to query delivery statistics, or log in to the <a href="https://dysms.console.aliyun.com/record">Delivery Receipts</a> page in the console.</description></item>
+        /// <item><description>This operation queries the details of SMS messages sent to a specific phone number on a specified date. You can also specify the sending serial number (BizId) to query a specific sending record for the phone number.</description></item>
+        /// <item><description>This operation only supports querying the sending details of a single phone number. To view the sending details of SMS messages in batches, call the <a href="https://help.aliyun.com/document_detail/419276.html">QuerySendStatistics</a> operation to query the statistical details of SMS sending, or log on to the <a href="https://dysms.console.aliyun.com/record">Sending Record Query</a> page in the console.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this operation is 5,000 requests per second per user. Calls that exceed this limit are throttled.</para>
+        /// <para>The QPS limit for a single user is 5,000 requests per second. If the limit is exceeded, API calls are throttled. Use the API properly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9139,17 +10759,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the delivery records and status of SMS messages sent to a single phone number.</para>
+        /// <para>Queries the SMS sending records and sending status of a single phone number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation queries the details of SMS messages sent to a specific phone number on a given date. You can also provide the <c>BizId</c> to query a specific delivery record.</description></item>
-        /// <item><description>This operation queries delivery details for a single phone number at a time. To view delivery details in bulk, use the <a href="https://help.aliyun.com/document_detail/419276.html">QuerySendStatistics</a> operation to query delivery statistics, or log in to the <a href="https://dysms.console.aliyun.com/record">Delivery Receipts</a> page in the console.</description></item>
+        /// <item><description>This operation queries the details of SMS messages sent to a specific phone number on a specified date. You can also specify the sending serial number (BizId) to query a specific sending record for the phone number.</description></item>
+        /// <item><description>This operation only supports querying the sending details of a single phone number. To view the sending details of SMS messages in batches, call the <a href="https://help.aliyun.com/document_detail/419276.html">QuerySendStatistics</a> operation to query the statistical details of SMS sending, or log on to the <a href="https://dysms.console.aliyun.com/record">Sending Record Query</a> page in the console.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this operation is 5,000 requests per second per user. Calls that exceed this limit are throttled.</para>
+        /// <para>The QPS limit for a single user is 5,000 requests per second. If the limit is exceeded, API calls are throttled. Use the API properly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9167,14 +10787,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries message delivery statistics, including send dates, the number of successfully sent messages, and the number of received delivery receipts.</para>
+        /// <para>Queries the details of SMS sending statistics, including the sending time, the number of successfully sent messages, and the number of received receipts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you query data over a long time range, the results are paginated. You can specify the page size and page number to navigate through the Delivery Logs.</description></item>
-        /// <item><description>You can also view delivery details by logging in to the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Short Message Service console</a> and navigating to the <b>Business Statistics</b> &gt; <b>Delivery Logs</b> page.</description></item>
+        /// <item><description>If the selected time range is long, you can view the records by page. Specify the number of SMS details to display on each page and the page number to view the sending records by page.</description></item>
+        /// <item><description>You can log on to the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Short Message Service console</a> and choose <b>Business Statistics</b> &gt; <b>Sending Records</b> to query the sending details.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9224,6 +10844,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
             {
                 query["SignName"] = request.SignName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkuCode))
+            {
+                query["SkuCode"] = request.SkuCode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartDate))
             {
                 query["StartDate"] = request.StartDate;
@@ -9253,14 +10877,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries message delivery statistics, including send dates, the number of successfully sent messages, and the number of received delivery receipts.</para>
+        /// <para>Queries the details of SMS sending statistics, including the sending time, the number of successfully sent messages, and the number of received receipts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you query data over a long time range, the results are paginated. You can specify the page size and page number to navigate through the Delivery Logs.</description></item>
-        /// <item><description>You can also view delivery details by logging in to the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Short Message Service console</a> and navigating to the <b>Business Statistics</b> &gt; <b>Delivery Logs</b> page.</description></item>
+        /// <item><description>If the selected time range is long, you can view the records by page. Specify the number of SMS details to display on each page and the page number to view the sending records by page.</description></item>
+        /// <item><description>You can log on to the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Short Message Service console</a> and choose <b>Business Statistics</b> &gt; <b>Sending Records</b> to query the sending details.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9310,6 +10934,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
             {
                 query["SignName"] = request.SignName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkuCode))
+            {
+                query["SkuCode"] = request.SkuCode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartDate))
             {
                 query["StartDate"] = request.StartDate;
@@ -9339,14 +10967,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries message delivery statistics, including send dates, the number of successfully sent messages, and the number of received delivery receipts.</para>
+        /// <para>Queries the details of SMS sending statistics, including the sending time, the number of successfully sent messages, and the number of received receipts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you query data over a long time range, the results are paginated. You can specify the page size and page number to navigate through the Delivery Logs.</description></item>
-        /// <item><description>You can also view delivery details by logging in to the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Short Message Service console</a> and navigating to the <b>Business Statistics</b> &gt; <b>Delivery Logs</b> page.</description></item>
+        /// <item><description>If the selected time range is long, you can view the records by page. Specify the number of SMS details to display on each page and the page number to view the sending records by page.</description></item>
+        /// <item><description>You can log on to the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Short Message Service console</a> and choose <b>Business Statistics</b> &gt; <b>Sending Records</b> to query the sending details.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9365,14 +10993,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries message delivery statistics, including send dates, the number of successfully sent messages, and the number of received delivery receipts.</para>
+        /// <para>Queries the details of SMS sending statistics, including the sending time, the number of successfully sent messages, and the number of received receipts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you query data over a long time range, the results are paginated. You can specify the page size and page number to navigate through the Delivery Logs.</description></item>
-        /// <item><description>You can also view delivery details by logging in to the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Short Message Service console</a> and navigating to the <b>Business Statistics</b> &gt; <b>Delivery Logs</b> page.</description></item>
+        /// <item><description>If the selected time range is long, you can view the records by page. Specify the number of SMS details to display on each page and the page number to view the sending records by page.</description></item>
+        /// <item><description>You can log on to the <a href="https://dysms.console.aliyun.com/dysms.htm#/overview">Short Message Service console</a> and choose <b>Business Statistics</b> &gt; <b>Sending Records</b> to query the sending details.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9391,17 +11019,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the status and availability of a short link.</para>
+        /// <para>Queries the status of a short URL to determine whether the short URL is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This API is not currently supported by Short Message Service.</para>
+        /// <para>Notice: Short Message Service (SMS) does not support this operation.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this API is 20 queries per second per user. API calls that exceed this limit are rate-limited, which can impact your business. Plan your calls accordingly.</para>
+        /// <para>The single-user QPS limit for this operation is 20 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9457,17 +11084,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the status and availability of a short link.</para>
+        /// <para>Queries the status of a short URL to determine whether the short URL is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This API is not currently supported by Short Message Service.</para>
+        /// <para>Notice: Short Message Service (SMS) does not support this operation.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this API is 20 queries per second per user. API calls that exceed this limit are rate-limited, which can impact your business. Plan your calls accordingly.</para>
+        /// <para>The single-user QPS limit for this operation is 20 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9523,17 +11149,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the status and availability of a short link.</para>
+        /// <para>Queries the status of a short URL to determine whether the short URL is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This API is not currently supported by Short Message Service.</para>
+        /// <para>Notice: Short Message Service (SMS) does not support this operation.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this API is 20 queries per second per user. API calls that exceed this limit are rate-limited, which can impact your business. Plan your calls accordingly.</para>
+        /// <para>The single-user QPS limit for this operation is 20 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9551,17 +11176,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the status and availability of a short link.</para>
+        /// <para>Queries the status of a short URL to determine whether the short URL is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This API is not currently supported by Short Message Service.</para>
+        /// <para>Notice: Short Message Service (SMS) does not support this operation.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this API is 20 queries per second per user. API calls that exceed this limit are rate-limited, which can impact your business. Plan your calls accordingly.</para>
+        /// <para>The single-user QPS limit for this operation is 20 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9579,15 +11203,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After you apply for SMS qualifications, you can call this operation to query the details of a single qualification.</para>
+        /// <para>Queries the details of a single SMS qualification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API queries the details of a single qualification (enterprise information, legal representative information, and administrator information).</description></item>
-        /// <item><description>To query all qualification information under your current account, or to query review details, call the <a href="~~QuerySmsQualificationRecord~~">QuerySmsQualificationRecord</a> operation.</description></item>
-        /// <item><description>Affected by the SMS signature real-name registration requirements, the volume of qualification review tickets is growing rapidly, and the review time may be extended. Please be patient. The review is expected to be completed within 2 business days (review hours: Monday to Sunday 9:00-21:00, postponed for legal holidays). In special cases, the review time may be extended. Please be patient.</description></item>
+        /// <item><description>This operation queries the details of a single qualification, including enterprise information, legal representative information, and administrator information.</description></item>
+        /// <item><description>To query all qualifications under your current account or to query review details, call <a href="~~QuerySmsQualificationRecord~~">Query qualification list</a>.</description></item>
+        /// <item><description>Due to the real-name registration requirements for SMS signatures, the volume of qualification review tickets is growing rapidly, and the review time may be extended. Please be patient. The review is expected to be completed within 2 business days (review working hours: Monday to Sunday, 09:00 to 19:00, postponed on statutory holidays). In special cases, the review time may be further extended. Please be patient.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9646,15 +11270,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After you apply for SMS qualifications, you can call this operation to query the details of a single qualification.</para>
+        /// <para>Queries the details of a single SMS qualification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API queries the details of a single qualification (enterprise information, legal representative information, and administrator information).</description></item>
-        /// <item><description>To query all qualification information under your current account, or to query review details, call the <a href="~~QuerySmsQualificationRecord~~">QuerySmsQualificationRecord</a> operation.</description></item>
-        /// <item><description>Affected by the SMS signature real-name registration requirements, the volume of qualification review tickets is growing rapidly, and the review time may be extended. Please be patient. The review is expected to be completed within 2 business days (review hours: Monday to Sunday 9:00-21:00, postponed for legal holidays). In special cases, the review time may be extended. Please be patient.</description></item>
+        /// <item><description>This operation queries the details of a single qualification, including enterprise information, legal representative information, and administrator information.</description></item>
+        /// <item><description>To query all qualifications under your current account or to query review details, call <a href="~~QuerySmsQualificationRecord~~">Query qualification list</a>.</description></item>
+        /// <item><description>Due to the real-name registration requirements for SMS signatures, the volume of qualification review tickets is growing rapidly, and the review time may be extended. Please be patient. The review is expected to be completed within 2 business days (review working hours: Monday to Sunday, 09:00 to 19:00, postponed on statutory holidays). In special cases, the review time may be further extended. Please be patient.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9713,15 +11337,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After you apply for SMS qualifications, you can call this operation to query the details of a single qualification.</para>
+        /// <para>Queries the details of a single SMS qualification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API queries the details of a single qualification (enterprise information, legal representative information, and administrator information).</description></item>
-        /// <item><description>To query all qualification information under your current account, or to query review details, call the <a href="~~QuerySmsQualificationRecord~~">QuerySmsQualificationRecord</a> operation.</description></item>
-        /// <item><description>Affected by the SMS signature real-name registration requirements, the volume of qualification review tickets is growing rapidly, and the review time may be extended. Please be patient. The review is expected to be completed within 2 business days (review hours: Monday to Sunday 9:00-21:00, postponed for legal holidays). In special cases, the review time may be extended. Please be patient.</description></item>
+        /// <item><description>This operation queries the details of a single qualification, including enterprise information, legal representative information, and administrator information.</description></item>
+        /// <item><description>To query all qualifications under your current account or to query review details, call <a href="~~QuerySmsQualificationRecord~~">Query qualification list</a>.</description></item>
+        /// <item><description>Due to the real-name registration requirements for SMS signatures, the volume of qualification review tickets is growing rapidly, and the review time may be extended. Please be patient. The review is expected to be completed within 2 business days (review working hours: Monday to Sunday, 09:00 to 19:00, postponed on statutory holidays). In special cases, the review time may be further extended. Please be patient.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9740,15 +11364,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After you apply for SMS qualifications, you can call this operation to query the details of a single qualification.</para>
+        /// <para>Queries the details of a single SMS qualification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API queries the details of a single qualification (enterprise information, legal representative information, and administrator information).</description></item>
-        /// <item><description>To query all qualification information under your current account, or to query review details, call the <a href="~~QuerySmsQualificationRecord~~">QuerySmsQualificationRecord</a> operation.</description></item>
-        /// <item><description>Affected by the SMS signature real-name registration requirements, the volume of qualification review tickets is growing rapidly, and the review time may be extended. Please be patient. The review is expected to be completed within 2 business days (review hours: Monday to Sunday 9:00-21:00, postponed for legal holidays). In special cases, the review time may be extended. Please be patient.</description></item>
+        /// <item><description>This operation queries the details of a single qualification, including enterprise information, legal representative information, and administrator information.</description></item>
+        /// <item><description>To query all qualifications under your current account or to query review details, call <a href="~~QuerySmsQualificationRecord~~">Query qualification list</a>.</description></item>
+        /// <item><description>Due to the real-name registration requirements for SMS signatures, the volume of qualification review tickets is growing rapidly, and the review time may be extended. Please be patient. The review is expected to be completed within 2 business days (review working hours: Monday to Sunday, 09:00 to 19:00, postponed on statutory holidays). In special cases, the review time may be further extended. Please be patient.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9767,13 +11391,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries icp record details.</para>
+        /// <para>Queries the details of ICP filings.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pass a list of icp record IDs to retrieve their details.
-        /// For example, call the QuerySmsSignList or GetSmsSign API to obtain the required icp record IDs.</para>
+        /// <para>Queries the details of ICP filings based on a list of ICP filing IDs. For example, you can obtain ICP filing IDs by calling signature query operations such as QuerySmsSignList or GetSmsSign, and then use this operation to query the details.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -9833,13 +11456,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries icp record details.</para>
+        /// <para>Queries the details of ICP filings.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pass a list of icp record IDs to retrieve their details.
-        /// For example, call the QuerySmsSignList or GetSmsSign API to obtain the required icp record IDs.</para>
+        /// <para>Queries the details of ICP filings based on a list of ICP filing IDs. For example, you can obtain ICP filing IDs by calling signature query operations such as QuerySmsSignList or GetSmsSign, and then use this operation to query the details.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -9899,13 +11521,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries icp record details.</para>
+        /// <para>Queries the details of ICP filings.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pass a list of icp record IDs to retrieve their details.
-        /// For example, call the QuerySmsSignList or GetSmsSign API to obtain the required icp record IDs.</para>
+        /// <para>Queries the details of ICP filings based on a list of ICP filing IDs. For example, you can obtain ICP filing IDs by calling signature query operations such as QuerySmsSignList or GetSmsSign, and then use this operation to query the details.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9923,13 +11544,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries icp record details.</para>
+        /// <para>Queries the details of ICP filings.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pass a list of icp record IDs to retrieve their details.
-        /// For example, call the QuerySmsSignList or GetSmsSign API to obtain the required icp record IDs.</para>
+        /// <para>Queries the details of ICP filings based on a list of ICP filing IDs. For example, you can obtain ICP filing IDs by calling signature query operations such as QuerySmsSignList or GetSmsSign, and then use this operation to query the details.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9947,18 +11567,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries created letters of authorization. You can view the review status and authorized signature scope of the letters.</para>
+        /// <para>Queries created authorization letters to view the review status and authorized signature scope.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Supports full query or conditional query:<list type="bullet">
-        /// <item><description><b>Full query</b>: Queries the information of all letters of authorization under your current account. No parameters need to be passed. Full query is performed by default.</description></item>
-        /// <item><description><b>Conditional query</b>: Supports queries by letter of authorization ID, signature name, and review status of the letter of authorization. Pass the parameters by which you want to filter.</description></item>
+        /// <item><description><b>Full query</b>: Queries all authorization letters under your current account. No parameters are required. This is the default query mode.</description></item>
+        /// <item><description><b>Conditional query</b>: Supports querying by authorization letter ID, signature name, and authorization letter review status. Specify the parameters that you want to use for filtering.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Review duration: Affected by the real-name registration requirements for SMS signatures, the volume of qualification review tickets is currently increasing rapidly, and the review duration may be extended. Please wait patiently. The review is expected to be completed within 2 working days. SMS signatures and templates are expected to be reviewed within 2 hours after submission. Reviews involving governments and enterprises are generally completed within 2 working days. If verification upgrades, a large number of review tasks, or non-working hours are encountered, the review duration may be extended. Please wait patiently. (Review working hours: Monday to Sunday, 9:00–21:00, postponed for statutory holidays.)</description></item>
+        /// <item><description>Review time: Due to the real-name registration requirements for SMS signatures, the volume of qualification verification tickets is increasing rapidly, which may extend the review time. The review is expected to be completed within two business days. SMS signatures and templates are expected to be reviewed within 2 hours after submission. If government or enterprise entities are involved, the review is generally completed within two business days. In case of upgraded verification, a large number of review tasks, or non-working hours, the review time may be extended (review working hours: Monday to Sunday, 09:00 to 19:00, postponed on statutory holidays).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10035,18 +11655,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries created letters of authorization. You can view the review status and authorized signature scope of the letters.</para>
+        /// <para>Queries created authorization letters to view the review status and authorized signature scope.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Supports full query or conditional query:<list type="bullet">
-        /// <item><description><b>Full query</b>: Queries the information of all letters of authorization under your current account. No parameters need to be passed. Full query is performed by default.</description></item>
-        /// <item><description><b>Conditional query</b>: Supports queries by letter of authorization ID, signature name, and review status of the letter of authorization. Pass the parameters by which you want to filter.</description></item>
+        /// <item><description><b>Full query</b>: Queries all authorization letters under your current account. No parameters are required. This is the default query mode.</description></item>
+        /// <item><description><b>Conditional query</b>: Supports querying by authorization letter ID, signature name, and authorization letter review status. Specify the parameters that you want to use for filtering.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Review duration: Affected by the real-name registration requirements for SMS signatures, the volume of qualification review tickets is currently increasing rapidly, and the review duration may be extended. Please wait patiently. The review is expected to be completed within 2 working days. SMS signatures and templates are expected to be reviewed within 2 hours after submission. Reviews involving governments and enterprises are generally completed within 2 working days. If verification upgrades, a large number of review tasks, or non-working hours are encountered, the review duration may be extended. Please wait patiently. (Review working hours: Monday to Sunday, 9:00–21:00, postponed for statutory holidays.)</description></item>
+        /// <item><description>Review time: Due to the real-name registration requirements for SMS signatures, the volume of qualification verification tickets is increasing rapidly, which may extend the review time. The review is expected to be completed within two business days. SMS signatures and templates are expected to be reviewed within 2 hours after submission. If government or enterprise entities are involved, the review is generally completed within two business days. In case of upgraded verification, a large number of review tasks, or non-working hours, the review time may be extended (review working hours: Monday to Sunday, 09:00 to 19:00, postponed on statutory holidays).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10123,18 +11743,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries created letters of authorization. You can view the review status and authorized signature scope of the letters.</para>
+        /// <para>Queries created authorization letters to view the review status and authorized signature scope.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Supports full query or conditional query:<list type="bullet">
-        /// <item><description><b>Full query</b>: Queries the information of all letters of authorization under your current account. No parameters need to be passed. Full query is performed by default.</description></item>
-        /// <item><description><b>Conditional query</b>: Supports queries by letter of authorization ID, signature name, and review status of the letter of authorization. Pass the parameters by which you want to filter.</description></item>
+        /// <item><description><b>Full query</b>: Queries all authorization letters under your current account. No parameters are required. This is the default query mode.</description></item>
+        /// <item><description><b>Conditional query</b>: Supports querying by authorization letter ID, signature name, and authorization letter review status. Specify the parameters that you want to use for filtering.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Review duration: Affected by the real-name registration requirements for SMS signatures, the volume of qualification review tickets is currently increasing rapidly, and the review duration may be extended. Please wait patiently. The review is expected to be completed within 2 working days. SMS signatures and templates are expected to be reviewed within 2 hours after submission. Reviews involving governments and enterprises are generally completed within 2 working days. If verification upgrades, a large number of review tasks, or non-working hours are encountered, the review duration may be extended. Please wait patiently. (Review working hours: Monday to Sunday, 9:00–21:00, postponed for statutory holidays.)</description></item>
+        /// <item><description>Review time: Due to the real-name registration requirements for SMS signatures, the volume of qualification verification tickets is increasing rapidly, which may extend the review time. The review is expected to be completed within two business days. SMS signatures and templates are expected to be reviewed within 2 hours after submission. If government or enterprise entities are involved, the review is generally completed within two business days. In case of upgraded verification, a large number of review tasks, or non-working hours, the review time may be extended (review working hours: Monday to Sunday, 09:00 to 19:00, postponed on statutory holidays).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10153,18 +11773,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries created letters of authorization. You can view the review status and authorized signature scope of the letters.</para>
+        /// <para>Queries created authorization letters to view the review status and authorized signature scope.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Supports full query or conditional query:<list type="bullet">
-        /// <item><description><b>Full query</b>: Queries the information of all letters of authorization under your current account. No parameters need to be passed. Full query is performed by default.</description></item>
-        /// <item><description><b>Conditional query</b>: Supports queries by letter of authorization ID, signature name, and review status of the letter of authorization. Pass the parameters by which you want to filter.</description></item>
+        /// <item><description><b>Full query</b>: Queries all authorization letters under your current account. No parameters are required. This is the default query mode.</description></item>
+        /// <item><description><b>Conditional query</b>: Supports querying by authorization letter ID, signature name, and authorization letter review status. Specify the parameters that you want to use for filtering.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Review duration: Affected by the real-name registration requirements for SMS signatures, the volume of qualification review tickets is currently increasing rapidly, and the review duration may be extended. Please wait patiently. The review is expected to be completed within 2 working days. SMS signatures and templates are expected to be reviewed within 2 hours after submission. Reviews involving governments and enterprises are generally completed within 2 working days. If verification upgrades, a large number of review tasks, or non-working hours are encountered, the review duration may be extended. Please wait patiently. (Review working hours: Monday to Sunday, 9:00–21:00, postponed for statutory holidays.)</description></item>
+        /// <item><description>Review time: Due to the real-name registration requirements for SMS signatures, the volume of qualification verification tickets is increasing rapidly, which may extend the review time. The review is expected to be completed within two business days. SMS signatures and templates are expected to be reviewed within 2 hours after submission. If government or enterprise entities are involved, the review is generally completed within two business days. In case of upgraded verification, a large number of review tasks, or non-working hours, the review time may be extended (review working hours: Monday to Sunday, 09:00 to 19:00, postponed on statutory holidays).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10183,20 +11803,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of SMS qualifications and their review details after you submit qualification applications. This operation supports filtered query.</para>
+        /// <para>Queries the list of SMS qualifications and their qualification verification details, and supports conditional filtered queries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>支持全量查询或条件查询：<list type="bullet">
-        /// <item><description><b>全量查询</b>：查询您当前帐户下所有短信资质，无需传参。默认全量查询。</description></item>
-        /// <item><description><b>条件查询</b>：支持根据资质名称、企业名称、法人姓名、审核状态、审核工单ID、资质用途进行查询，传入您希望筛选的参数即可。</description></item>
+        /// <item><description>Supports full or conditional queries:<list type="bullet">
+        /// <item><description><b>Full query</b>: Queries all SMS qualifications under your current account. No parameters are required. This is the default query mode.</description></item>
+        /// <item><description><b>Conditional query</b>: Queries SMS qualifications based on the qualification name, enterprise name, legal representative name, review status, review ticket ID, or qualification purpose. Specify the parameters you want to filter by.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>本接口用于查询资质及其审核信息，如果需要查询单个资质的具体信息（企业信息、法人信息、管理员信息），请调用<a href="~~QuerySingleSmsQualification~~">查询单个资质详情</a>接口。</description></item>
-        /// <item><description>受短信签名实名制报备要求影响，当前资质审核工单量增长快速，审核时间可能会延长，请耐心等待，预计2个工作日内完成（审核工作时间：周一至周日 9:00~21:00，法定节假日顺延）。特殊情况可能延长审核时间，请耐心等待。</description></item>
-        /// <item><description>如果资质未通过审核，审核备注<c>AuditRemark</c>会返回审核失败的原因，请参考<a href="~~2384377#a96cc318b94x1~~">审核失败的处理建议</a>，调用<a href="~~UpdateSmsQualification~~">修改短信资质</a>接口或在控制台<a href="https://dysms.console.aliyun.com/domestic/text/qualification">资质管理</a>页面修改资质信息后，重新发起审核。</description></item>
+        /// <item><description>This operation is used to query qualifications and their review information. To query the specific information of a single qualification, such as enterprise information, legal representative information, and administrator information, call the <a href="~~QuerySingleSmsQualification~~">Query the details of a single SMS qualification</a> operation.</description></item>
+        /// <item><description>Due to the real-name registration requirements for SMS signatures, the number of qualification verification tickets is growing rapidly, and the qualification verification time may be extended. Please wait patiently. The qualification verification is expected to be completed within 2 business days (qualification verification business hours: Monday to Sunday, 09:00 to 19:00, extended on statutory holidays). In special cases, the qualification verification time may be further extended. Please wait patiently.</description></item>
+        /// <item><description>If a qualification fails the qualification verification, the qualification verification remark <c>AuditRemark</c> returns the reason for the failure. Refer to <a href="~~2384377#a96cc318b94x1~~">Suggestions for handling qualification verification failures</a>, call the <a href="~~UpdateSmsQualification~~">Update an SMS qualification</a> operation, or modify the qualification information on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">Qualification Management</a> page in the console, and then resubmit the qualification for verification.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10279,20 +11899,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of SMS qualifications and their review details after you submit qualification applications. This operation supports filtered query.</para>
+        /// <para>Queries the list of SMS qualifications and their qualification verification details, and supports conditional filtered queries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>支持全量查询或条件查询：<list type="bullet">
-        /// <item><description><b>全量查询</b>：查询您当前帐户下所有短信资质，无需传参。默认全量查询。</description></item>
-        /// <item><description><b>条件查询</b>：支持根据资质名称、企业名称、法人姓名、审核状态、审核工单ID、资质用途进行查询，传入您希望筛选的参数即可。</description></item>
+        /// <item><description>Supports full or conditional queries:<list type="bullet">
+        /// <item><description><b>Full query</b>: Queries all SMS qualifications under your current account. No parameters are required. This is the default query mode.</description></item>
+        /// <item><description><b>Conditional query</b>: Queries SMS qualifications based on the qualification name, enterprise name, legal representative name, review status, review ticket ID, or qualification purpose. Specify the parameters you want to filter by.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>本接口用于查询资质及其审核信息，如果需要查询单个资质的具体信息（企业信息、法人信息、管理员信息），请调用<a href="~~QuerySingleSmsQualification~~">查询单个资质详情</a>接口。</description></item>
-        /// <item><description>受短信签名实名制报备要求影响，当前资质审核工单量增长快速，审核时间可能会延长，请耐心等待，预计2个工作日内完成（审核工作时间：周一至周日 9:00~21:00，法定节假日顺延）。特殊情况可能延长审核时间，请耐心等待。</description></item>
-        /// <item><description>如果资质未通过审核，审核备注<c>AuditRemark</c>会返回审核失败的原因，请参考<a href="~~2384377#a96cc318b94x1~~">审核失败的处理建议</a>，调用<a href="~~UpdateSmsQualification~~">修改短信资质</a>接口或在控制台<a href="https://dysms.console.aliyun.com/domestic/text/qualification">资质管理</a>页面修改资质信息后，重新发起审核。</description></item>
+        /// <item><description>This operation is used to query qualifications and their review information. To query the specific information of a single qualification, such as enterprise information, legal representative information, and administrator information, call the <a href="~~QuerySingleSmsQualification~~">Query the details of a single SMS qualification</a> operation.</description></item>
+        /// <item><description>Due to the real-name registration requirements for SMS signatures, the number of qualification verification tickets is growing rapidly, and the qualification verification time may be extended. Please wait patiently. The qualification verification is expected to be completed within 2 business days (qualification verification business hours: Monday to Sunday, 09:00 to 19:00, extended on statutory holidays). In special cases, the qualification verification time may be further extended. Please wait patiently.</description></item>
+        /// <item><description>If a qualification fails the qualification verification, the qualification verification remark <c>AuditRemark</c> returns the reason for the failure. Refer to <a href="~~2384377#a96cc318b94x1~~">Suggestions for handling qualification verification failures</a>, call the <a href="~~UpdateSmsQualification~~">Update an SMS qualification</a> operation, or modify the qualification information on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">Qualification Management</a> page in the console, and then resubmit the qualification for verification.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10375,20 +11995,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of SMS qualifications and their review details after you submit qualification applications. This operation supports filtered query.</para>
+        /// <para>Queries the list of SMS qualifications and their qualification verification details, and supports conditional filtered queries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>支持全量查询或条件查询：<list type="bullet">
-        /// <item><description><b>全量查询</b>：查询您当前帐户下所有短信资质，无需传参。默认全量查询。</description></item>
-        /// <item><description><b>条件查询</b>：支持根据资质名称、企业名称、法人姓名、审核状态、审核工单ID、资质用途进行查询，传入您希望筛选的参数即可。</description></item>
+        /// <item><description>Supports full or conditional queries:<list type="bullet">
+        /// <item><description><b>Full query</b>: Queries all SMS qualifications under your current account. No parameters are required. This is the default query mode.</description></item>
+        /// <item><description><b>Conditional query</b>: Queries SMS qualifications based on the qualification name, enterprise name, legal representative name, review status, review ticket ID, or qualification purpose. Specify the parameters you want to filter by.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>本接口用于查询资质及其审核信息，如果需要查询单个资质的具体信息（企业信息、法人信息、管理员信息），请调用<a href="~~QuerySingleSmsQualification~~">查询单个资质详情</a>接口。</description></item>
-        /// <item><description>受短信签名实名制报备要求影响，当前资质审核工单量增长快速，审核时间可能会延长，请耐心等待，预计2个工作日内完成（审核工作时间：周一至周日 9:00~21:00，法定节假日顺延）。特殊情况可能延长审核时间，请耐心等待。</description></item>
-        /// <item><description>如果资质未通过审核，审核备注<c>AuditRemark</c>会返回审核失败的原因，请参考<a href="~~2384377#a96cc318b94x1~~">审核失败的处理建议</a>，调用<a href="~~UpdateSmsQualification~~">修改短信资质</a>接口或在控制台<a href="https://dysms.console.aliyun.com/domestic/text/qualification">资质管理</a>页面修改资质信息后，重新发起审核。</description></item>
+        /// <item><description>This operation is used to query qualifications and their review information. To query the specific information of a single qualification, such as enterprise information, legal representative information, and administrator information, call the <a href="~~QuerySingleSmsQualification~~">Query the details of a single SMS qualification</a> operation.</description></item>
+        /// <item><description>Due to the real-name registration requirements for SMS signatures, the number of qualification verification tickets is growing rapidly, and the qualification verification time may be extended. Please wait patiently. The qualification verification is expected to be completed within 2 business days (qualification verification business hours: Monday to Sunday, 09:00 to 19:00, extended on statutory holidays). In special cases, the qualification verification time may be further extended. Please wait patiently.</description></item>
+        /// <item><description>If a qualification fails the qualification verification, the qualification verification remark <c>AuditRemark</c> returns the reason for the failure. Refer to <a href="~~2384377#a96cc318b94x1~~">Suggestions for handling qualification verification failures</a>, call the <a href="~~UpdateSmsQualification~~">Update an SMS qualification</a> operation, or modify the qualification information on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">Qualification Management</a> page in the console, and then resubmit the qualification for verification.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10407,20 +12027,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of SMS qualifications and their review details after you submit qualification applications. This operation supports filtered query.</para>
+        /// <para>Queries the list of SMS qualifications and their qualification verification details, and supports conditional filtered queries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>支持全量查询或条件查询：<list type="bullet">
-        /// <item><description><b>全量查询</b>：查询您当前帐户下所有短信资质，无需传参。默认全量查询。</description></item>
-        /// <item><description><b>条件查询</b>：支持根据资质名称、企业名称、法人姓名、审核状态、审核工单ID、资质用途进行查询，传入您希望筛选的参数即可。</description></item>
+        /// <item><description>Supports full or conditional queries:<list type="bullet">
+        /// <item><description><b>Full query</b>: Queries all SMS qualifications under your current account. No parameters are required. This is the default query mode.</description></item>
+        /// <item><description><b>Conditional query</b>: Queries SMS qualifications based on the qualification name, enterprise name, legal representative name, review status, review ticket ID, or qualification purpose. Specify the parameters you want to filter by.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>本接口用于查询资质及其审核信息，如果需要查询单个资质的具体信息（企业信息、法人信息、管理员信息），请调用<a href="~~QuerySingleSmsQualification~~">查询单个资质详情</a>接口。</description></item>
-        /// <item><description>受短信签名实名制报备要求影响，当前资质审核工单量增长快速，审核时间可能会延长，请耐心等待，预计2个工作日内完成（审核工作时间：周一至周日 9:00~21:00，法定节假日顺延）。特殊情况可能延长审核时间，请耐心等待。</description></item>
-        /// <item><description>如果资质未通过审核，审核备注<c>AuditRemark</c>会返回审核失败的原因，请参考<a href="~~2384377#a96cc318b94x1~~">审核失败的处理建议</a>，调用<a href="~~UpdateSmsQualification~~">修改短信资质</a>接口或在控制台<a href="https://dysms.console.aliyun.com/domestic/text/qualification">资质管理</a>页面修改资质信息后，重新发起审核。</description></item>
+        /// <item><description>This operation is used to query qualifications and their review information. To query the specific information of a single qualification, such as enterprise information, legal representative information, and administrator information, call the <a href="~~QuerySingleSmsQualification~~">Query the details of a single SMS qualification</a> operation.</description></item>
+        /// <item><description>Due to the real-name registration requirements for SMS signatures, the number of qualification verification tickets is growing rapidly, and the qualification verification time may be extended. Please wait patiently. The qualification verification is expected to be completed within 2 business days (qualification verification business hours: Monday to Sunday, 09:00 to 19:00, extended on statutory holidays). In special cases, the qualification verification time may be further extended. Please wait patiently.</description></item>
+        /// <item><description>If a qualification fails the qualification verification, the qualification verification remark <c>AuditRemark</c> returns the reason for the failure. Refer to <a href="~~2384377#a96cc318b94x1~~">Suggestions for handling qualification verification failures</a>, call the <a href="~~UpdateSmsQualification~~">Update an SMS qualification</a> operation, or modify the qualification information on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">Qualification Management</a> page in the console, and then resubmit the qualification for verification.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10439,16 +12059,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review status of an SMS signature.</para>
+        /// <para>Queries the review status of a signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To comply with regulations from the Ministry of Industry and Information Technology (MIIT) and <a href="https://help.aliyun.com/document_detail/2806975.html">related requirements</a> from carriers, Alibaba Cloud has upgraded its SMS signature management APIs. We recommend using the new <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign - Query Signature Details</a> API, which returns more detailed information about signatures than this API.</description></item>
-        /// <item><description>We typically review signatures within two hours of submission. The review service is available from 9:00 to 21:00, Monday to Sunday. Reviews may be delayed during public holidays. We recommend submitting your application before 18:00 for a timely review.</description></item>
-        /// <item><description>If a signature is rejected, the response includes the review reason. For troubleshooting information, see <a href="https://help.aliyun.com/document_detail/65990.html">Troubleshooting Signature Review Failures</a>. You can then call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API or modify the SMS signature on the <a href="https://dysms.console.aliyun.com/domestic/text">Signature Management</a> page.</description></item>
-        /// <item><description>This API queries the review details for a single signature by name. To query all signatures in your account, call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsSignList</a> API.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of signature-related API operations. Use the new <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign - Query signature details</a> operation. The response parameters of the new operation return more signature details than the original operation.</description></item>
+        /// <item><description>Review time: Generally, Alibaba Cloud completes the review within 2 hours after a signature is submitted. The review working hours are from 09:00 to 19:00 (UTC+8) Monday to Sunday, excluding public holidays. Submit your application before 18:00.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> operation, or modify the SMS signature on the <a href="https://dysms.console.aliyun.com/domestic/text">Signature Management</a> page.</description></item>
+        /// <item><description>This operation queries the review details of a single signature by signature name. You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsSignList</a> operation to query the details of all signatures under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10503,16 +12123,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review status of an SMS signature.</para>
+        /// <para>Queries the review status of a signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To comply with regulations from the Ministry of Industry and Information Technology (MIIT) and <a href="https://help.aliyun.com/document_detail/2806975.html">related requirements</a> from carriers, Alibaba Cloud has upgraded its SMS signature management APIs. We recommend using the new <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign - Query Signature Details</a> API, which returns more detailed information about signatures than this API.</description></item>
-        /// <item><description>We typically review signatures within two hours of submission. The review service is available from 9:00 to 21:00, Monday to Sunday. Reviews may be delayed during public holidays. We recommend submitting your application before 18:00 for a timely review.</description></item>
-        /// <item><description>If a signature is rejected, the response includes the review reason. For troubleshooting information, see <a href="https://help.aliyun.com/document_detail/65990.html">Troubleshooting Signature Review Failures</a>. You can then call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API or modify the SMS signature on the <a href="https://dysms.console.aliyun.com/domestic/text">Signature Management</a> page.</description></item>
-        /// <item><description>This API queries the review details for a single signature by name. To query all signatures in your account, call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsSignList</a> API.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of signature-related API operations. Use the new <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign - Query signature details</a> operation. The response parameters of the new operation return more signature details than the original operation.</description></item>
+        /// <item><description>Review time: Generally, Alibaba Cloud completes the review within 2 hours after a signature is submitted. The review working hours are from 09:00 to 19:00 (UTC+8) Monday to Sunday, excluding public holidays. Submit your application before 18:00.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> operation, or modify the SMS signature on the <a href="https://dysms.console.aliyun.com/domestic/text">Signature Management</a> page.</description></item>
+        /// <item><description>This operation queries the review details of a single signature by signature name. You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsSignList</a> operation to query the details of all signatures under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10567,16 +12187,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review status of an SMS signature.</para>
+        /// <para>Queries the review status of a signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To comply with regulations from the Ministry of Industry and Information Technology (MIIT) and <a href="https://help.aliyun.com/document_detail/2806975.html">related requirements</a> from carriers, Alibaba Cloud has upgraded its SMS signature management APIs. We recommend using the new <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign - Query Signature Details</a> API, which returns more detailed information about signatures than this API.</description></item>
-        /// <item><description>We typically review signatures within two hours of submission. The review service is available from 9:00 to 21:00, Monday to Sunday. Reviews may be delayed during public holidays. We recommend submitting your application before 18:00 for a timely review.</description></item>
-        /// <item><description>If a signature is rejected, the response includes the review reason. For troubleshooting information, see <a href="https://help.aliyun.com/document_detail/65990.html">Troubleshooting Signature Review Failures</a>. You can then call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API or modify the SMS signature on the <a href="https://dysms.console.aliyun.com/domestic/text">Signature Management</a> page.</description></item>
-        /// <item><description>This API queries the review details for a single signature by name. To query all signatures in your account, call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsSignList</a> API.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of signature-related API operations. Use the new <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign - Query signature details</a> operation. The response parameters of the new operation return more signature details than the original operation.</description></item>
+        /// <item><description>Review time: Generally, Alibaba Cloud completes the review within 2 hours after a signature is submitted. The review working hours are from 09:00 to 19:00 (UTC+8) Monday to Sunday, excluding public holidays. Submit your application before 18:00.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> operation, or modify the SMS signature on the <a href="https://dysms.console.aliyun.com/domestic/text">Signature Management</a> page.</description></item>
+        /// <item><description>This operation queries the review details of a single signature by signature name. You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsSignList</a> operation to query the details of all signatures under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10595,16 +12215,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review status of an SMS signature.</para>
+        /// <para>Queries the review status of a signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To comply with regulations from the Ministry of Industry and Information Technology (MIIT) and <a href="https://help.aliyun.com/document_detail/2806975.html">related requirements</a> from carriers, Alibaba Cloud has upgraded its SMS signature management APIs. We recommend using the new <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign - Query Signature Details</a> API, which returns more detailed information about signatures than this API.</description></item>
-        /// <item><description>We typically review signatures within two hours of submission. The review service is available from 9:00 to 21:00, Monday to Sunday. Reviews may be delayed during public holidays. We recommend submitting your application before 18:00 for a timely review.</description></item>
-        /// <item><description>If a signature is rejected, the response includes the review reason. For troubleshooting information, see <a href="https://help.aliyun.com/document_detail/65990.html">Troubleshooting Signature Review Failures</a>. You can then call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API or modify the SMS signature on the <a href="https://dysms.console.aliyun.com/domestic/text">Signature Management</a> page.</description></item>
-        /// <item><description>This API queries the review details for a single signature by name. To query all signatures in your account, call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsSignList</a> API.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of signature-related API operations. Use the new <a href="https://help.aliyun.com/document_detail/2807429.html">GetSmsSign - Query signature details</a> operation. The response parameters of the new operation return more signature details than the original operation.</description></item>
+        /// <item><description>Review time: Generally, Alibaba Cloud completes the review within 2 hours after a signature is submitted. The review working hours are from 09:00 to 19:00 (UTC+8) Monday to Sunday, excluding public holidays. Submit your application before 18:00.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> operation, or modify the SMS signature on the <a href="https://dysms.console.aliyun.com/domestic/text">Signature Management</a> page.</description></item>
+        /// <item><description>This operation queries the review details of a single signature by signature name. You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsSignList</a> operation to query the details of all signatures under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10623,12 +12243,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query all signatures under your account, including signature audit status, signature type, and signature name.</para>
+        /// <para>Queries all signatures under your account, allowing you to view signature details, including the signature approval status, signature type, and signature name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the signature information that was <b>first created</b> or the <b>most recently approved</b> signature details under your current account. If you need to query more information such as application scenario content or files uploaded during application, you can call the <a href="~~GetSmsSign~~">GetSmsSign</a> operation to query the audit details of a single signature by signature name.</para>
+        /// <para>This operation queries the signature details that were <b>initially created</b> or <b>most recently approved</b> under your current account. To query additional information such as common scenarios content or file materials uploaded during the application, invoke the <a href="~~GetSmsSign~~">GetSmsSign</a> operation to query the approval details of a single signature by signature name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10686,12 +12306,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query all signatures under your account, including signature audit status, signature type, and signature name.</para>
+        /// <para>Queries all signatures under your account, allowing you to view signature details, including the signature approval status, signature type, and signature name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the signature information that was <b>first created</b> or the <b>most recently approved</b> signature details under your current account. If you need to query more information such as application scenario content or files uploaded during application, you can call the <a href="~~GetSmsSign~~">GetSmsSign</a> operation to query the audit details of a single signature by signature name.</para>
+        /// <para>This operation queries the signature details that were <b>initially created</b> or <b>most recently approved</b> under your current account. To query additional information such as common scenarios content or file materials uploaded during the application, invoke the <a href="~~GetSmsSign~~">GetSmsSign</a> operation to query the approval details of a single signature by signature name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10749,12 +12369,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query all signatures under your account, including signature audit status, signature type, and signature name.</para>
+        /// <para>Queries all signatures under your account, allowing you to view signature details, including the signature approval status, signature type, and signature name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the signature information that was <b>first created</b> or the <b>most recently approved</b> signature details under your current account. If you need to query more information such as application scenario content or files uploaded during application, you can call the <a href="~~GetSmsSign~~">GetSmsSign</a> operation to query the audit details of a single signature by signature name.</para>
+        /// <para>This operation queries the signature details that were <b>initially created</b> or <b>most recently approved</b> under your current account. To query additional information such as common scenarios content or file materials uploaded during the application, invoke the <a href="~~GetSmsSign~~">GetSmsSign</a> operation to query the approval details of a single signature by signature name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10772,12 +12392,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query all signatures under your account, including signature audit status, signature type, and signature name.</para>
+        /// <para>Queries all signatures under your account, allowing you to view signature details, including the signature approval status, signature type, and signature name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the signature information that was <b>first created</b> or the <b>most recently approved</b> signature details under your current account. If you need to query more information such as application scenario content or files uploaded during application, you can call the <a href="~~GetSmsSign~~">GetSmsSign</a> operation to query the audit details of a single signature by signature name.</para>
+        /// <para>This operation queries the signature details that were <b>initially created</b> or <b>most recently approved</b> under your current account. To query additional information such as common scenarios content or file materials uploaded during the application, invoke the <a href="~~GetSmsSign~~">GetSmsSign</a> operation to query the approval details of a single signature by signature name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10799,16 +12419,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API has been deprecated.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud has updated its template-related APIs to comply with regulatory and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>. We recommend that you use the new <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate - Query template review details</a> API. The new API returns more detailed template information in its response.</description></item>
-        /// <item><description>Review timeline: After you submit a template, Alibaba Cloud typically completes the review within two hours. Review hours are 9:00 to 21:00 (UTC+8) from Monday to Sunday. Reviews are postponed during public holidays. We recommend that you submit your templates before 18:00 (UTC+8).</description></item>
-        /// <item><description>If a template fails review, the response includes the reason for the rejection. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling a failed review</a>. You can then call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API or modify the template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
-        /// <item><description>QuerySmsTemplate queries the review details of a single template by its template code. To query the details of all templates in your account, call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> API.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of template-related API operations. Use the new <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate - Query template review details</a> API operation. The new API operation returns more template details in the response parameters than the original API operation.</description></item>
+        /// <item><description>Review time: In most cases, Alibaba Cloud completes the review within 2 hours after a template is submitted. The review working hours are from 09:00 to 19:00 from Monday to Sunday, and the time is extended for statutory holidays. Submit your application before 18:00.</description></item>
+        /// <item><description>If a template fails the review, the cause of the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API operation, or modify the SMS template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>The QuerySmsTemplate API operation queries the review details of a single template by template code. The <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> API operation queries the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10869,16 +12489,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API has been deprecated.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud has updated its template-related APIs to comply with regulatory and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>. We recommend that you use the new <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate - Query template review details</a> API. The new API returns more detailed template information in its response.</description></item>
-        /// <item><description>Review timeline: After you submit a template, Alibaba Cloud typically completes the review within two hours. Review hours are 9:00 to 21:00 (UTC+8) from Monday to Sunday. Reviews are postponed during public holidays. We recommend that you submit your templates before 18:00 (UTC+8).</description></item>
-        /// <item><description>If a template fails review, the response includes the reason for the rejection. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling a failed review</a>. You can then call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API or modify the template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
-        /// <item><description>QuerySmsTemplate queries the review details of a single template by its template code. To query the details of all templates in your account, call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> API.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of template-related API operations. Use the new <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate - Query template review details</a> API operation. The new API operation returns more template details in the response parameters than the original API operation.</description></item>
+        /// <item><description>Review time: In most cases, Alibaba Cloud completes the review within 2 hours after a template is submitted. The review working hours are from 09:00 to 19:00 from Monday to Sunday, and the time is extended for statutory holidays. Submit your application before 18:00.</description></item>
+        /// <item><description>If a template fails the review, the cause of the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API operation, or modify the SMS template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>The QuerySmsTemplate API operation queries the review details of a single template by template code. The <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> API operation queries the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10939,16 +12559,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API has been deprecated.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud has updated its template-related APIs to comply with regulatory and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>. We recommend that you use the new <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate - Query template review details</a> API. The new API returns more detailed template information in its response.</description></item>
-        /// <item><description>Review timeline: After you submit a template, Alibaba Cloud typically completes the review within two hours. Review hours are 9:00 to 21:00 (UTC+8) from Monday to Sunday. Reviews are postponed during public holidays. We recommend that you submit your templates before 18:00 (UTC+8).</description></item>
-        /// <item><description>If a template fails review, the response includes the reason for the rejection. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling a failed review</a>. You can then call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API or modify the template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
-        /// <item><description>QuerySmsTemplate queries the review details of a single template by its template code. To query the details of all templates in your account, call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> API.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of template-related API operations. Use the new <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate - Query template review details</a> API operation. The new API operation returns more template details in the response parameters than the original API operation.</description></item>
+        /// <item><description>Review time: In most cases, Alibaba Cloud completes the review within 2 hours after a template is submitted. The review working hours are from 09:00 to 19:00 from Monday to Sunday, and the time is extended for statutory holidays. Submit your application before 18:00.</description></item>
+        /// <item><description>If a template fails the review, the cause of the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API operation, or modify the SMS template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>The QuerySmsTemplate API operation queries the review details of a single template by template code. The <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> API operation queries the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10973,16 +12593,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API has been deprecated.</para>
+        /// <para>This API operation is offline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Alibaba Cloud has updated its template-related APIs to comply with regulatory and <a href="https://help.aliyun.com/document_detail/2806975.html">carrier requirements</a>. We recommend that you use the new <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate - Query template review details</a> API. The new API returns more detailed template information in its response.</description></item>
-        /// <item><description>Review timeline: After you submit a template, Alibaba Cloud typically completes the review within two hours. Review hours are 9:00 to 21:00 (UTC+8) from Monday to Sunday. Reviews are postponed during public holidays. We recommend that you submit your templates before 18:00 (UTC+8).</description></item>
-        /// <item><description>If a template fails review, the response includes the reason for the rejection. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling a failed review</a>. You can then call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API or modify the template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
-        /// <item><description>QuerySmsTemplate queries the review details of a single template by its template code. To query the details of all templates in your account, call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> API.</description></item>
+        /// <item><description>In accordance with the regulations of the Ministry of Industry and Information Technology (MIIT) and the <a href="https://help.aliyun.com/document_detail/2806975.html">relevant requirements</a> of carriers, Alibaba Cloud has upgraded the features of template-related API operations. Use the new <a href="https://help.aliyun.com/document_detail/2807433.html">GetSmsTemplate - Query template review details</a> API operation. The new API operation returns more template details in the response parameters than the original API operation.</description></item>
+        /// <item><description>Review time: In most cases, Alibaba Cloud completes the review within 2 hours after a template is submitted. The review working hours are from 09:00 to 19:00 from Monday to Sunday, and the time is extended for statutory holidays. Submit your application before 18:00.</description></item>
+        /// <item><description>If a template fails the review, the cause of the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API operation, or modify the SMS template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>The QuerySmsTemplate API operation queries the review details of a single template by template code. The <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> API operation queries the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11003,14 +12623,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query all templates under your account. This way, you can view template details, including the template approval status, template type, and template content.</para>
+        /// <para>Queries all templates under your account to facilitate viewing template details, including the review status, templatetype, and template content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation queries the template details of all templates under your current account. To query more details such as the template variable content and the file information uploaded during application, you can call the <a href="~~GetSmsTemplate~~">GetSmsTemplate</a> operation to query the approval details of a single template by template code.</description></item>
-        /// <item><description>You can also log on to the Short Message Service (SMS) console and view the template details of all templates under your current account on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>This operation queries the details of all templates under your current account. If you need to query more information such as the template variable content and the file materials uploaded during the application, you can call the <a href="~~GetSmsTemplate~~">GetSmsTemplate</a> operation to query the review details of a single template by template code.</description></item>
+        /// <item><description>You can also log on to the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page in the Short Message Service console to view the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11048,6 +12668,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkuCode))
+            {
+                query["SkuCode"] = request.SkuCode;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -11069,14 +12693,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query all templates under your account. This way, you can view template details, including the template approval status, template type, and template content.</para>
+        /// <para>Queries all templates under your account to facilitate viewing template details, including the review status, templatetype, and template content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation queries the template details of all templates under your current account. To query more details such as the template variable content and the file information uploaded during application, you can call the <a href="~~GetSmsTemplate~~">GetSmsTemplate</a> operation to query the approval details of a single template by template code.</description></item>
-        /// <item><description>You can also log on to the Short Message Service (SMS) console and view the template details of all templates under your current account on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>This operation queries the details of all templates under your current account. If you need to query more information such as the template variable content and the file materials uploaded during the application, you can call the <a href="~~GetSmsTemplate~~">GetSmsTemplate</a> operation to query the review details of a single template by template code.</description></item>
+        /// <item><description>You can also log on to the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page in the Short Message Service console to view the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11114,6 +12738,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkuCode))
+            {
+                query["SkuCode"] = request.SkuCode;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -11135,14 +12763,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query all templates under your account. This way, you can view template details, including the template approval status, template type, and template content.</para>
+        /// <para>Queries all templates under your account to facilitate viewing template details, including the review status, templatetype, and template content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation queries the template details of all templates under your current account. To query more details such as the template variable content and the file information uploaded during application, you can call the <a href="~~GetSmsTemplate~~">GetSmsTemplate</a> operation to query the approval details of a single template by template code.</description></item>
-        /// <item><description>You can also log on to the Short Message Service (SMS) console and view the template details of all templates under your current account on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>This operation queries the details of all templates under your current account. If you need to query more information such as the template variable content and the file materials uploaded during the application, you can call the <a href="~~GetSmsTemplate~~">GetSmsTemplate</a> operation to query the review details of a single template by template code.</description></item>
+        /// <item><description>You can also log on to the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page in the Short Message Service console to view the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11161,14 +12789,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query all templates under your account. This way, you can view template details, including the template approval status, template type, and template content.</para>
+        /// <para>Queries all templates under your account to facilitate viewing template details, including the review status, templatetype, and template content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation queries the template details of all templates under your current account. To query more details such as the template variable content and the file information uploaded during application, you can call the <a href="~~GetSmsTemplate~~">GetSmsTemplate</a> operation to query the approval details of a single template by template code.</description></item>
-        /// <item><description>You can also log on to the Short Message Service (SMS) console and view the template details of all templates under your current account on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description>This operation queries the details of all templates under your current account. If you need to query more information such as the template variable content and the file materials uploaded during the application, you can call the <a href="~~GetSmsTemplate~~">GetSmsTemplate</a> operation to query the review details of a single template by template code.</description></item>
+        /// <item><description>You can also log on to the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page in the Short Message Service console to view the details of all templates under your current account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11187,13 +12815,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of one or more trademarks.</para>
+        /// <para>Queries the details of trademark entities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the details of trademarks by using a list of trademark IDs.
-        /// For example, you can obtain trademark IDs by calling signature query operations such as <c>QuerySmsSignList</c> or <c>GetSmsSign</c>. You can then use this operation to retrieve the details of each trademark.</para>
+        /// <para>Pass in a list of trademark IDs to retrieve trademark details.
+        /// If you call a signature query operation (QuerySmsSignList/GetSmsSign), the response returns trademark IDs. You can then use this operation to query the details.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -11253,13 +12881,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of one or more trademarks.</para>
+        /// <para>Queries the details of trademark entities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the details of trademarks by using a list of trademark IDs.
-        /// For example, you can obtain trademark IDs by calling signature query operations such as <c>QuerySmsSignList</c> or <c>GetSmsSign</c>. You can then use this operation to retrieve the details of each trademark.</para>
+        /// <para>Pass in a list of trademark IDs to retrieve trademark details.
+        /// If you call a signature query operation (QuerySmsSignList/GetSmsSign), the response returns trademark IDs. You can then use this operation to query the details.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -11319,13 +12947,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of one or more trademarks.</para>
+        /// <para>Queries the details of trademark entities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the details of trademarks by using a list of trademark IDs.
-        /// For example, you can obtain trademark IDs by calling signature query operations such as <c>QuerySmsSignList</c> or <c>GetSmsSign</c>. You can then use this operation to retrieve the details of each trademark.</para>
+        /// <para>Pass in a list of trademark IDs to retrieve trademark details.
+        /// If you call a signature query operation (QuerySmsSignList/GetSmsSign), the response returns trademark IDs. You can then use this operation to query the details.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11343,13 +12971,13 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of one or more trademarks.</para>
+        /// <para>Queries the details of trademark entities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the details of trademarks by using a list of trademark IDs.
-        /// For example, you can obtain trademark IDs by calling signature query operations such as <c>QuerySmsSignList</c> or <c>GetSmsSign</c>. You can then use this operation to retrieve the details of each trademark.</para>
+        /// <para>Pass in a list of trademark IDs to retrieve trademark details.
+        /// If you call a signature query operation (QuerySmsSignList/GetSmsSign), the response returns trademark IDs. You can then use this operation to query the details.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11367,15 +12995,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>When applying for SMS qualification, the administrator\&quot;s phone number must be verified. Use this operation to obtain an SMS verification code.</para>
+        /// <para>Obtains an SMS verification code for verifying the administrator phone number when applying for SMS qualifications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After you receive the phone verification code, pass it to the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">SubmitSmsQualification</a> or <a href="~~UpdateSmsQualification~~">UpdateSmsQualification</a> operation.</description></item>
-        /// <item><description>You can call the <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> operation to verify whether the SMS verification code is correct.</description></item>
-        /// <item><description>This operation is subject to <a href="~~44335#section-0wh-xn6-0t7~~">throttling</a>. Do not call it too frequently. For the same phone number, a maximum of 1 message per minute, 5 messages per hour, and 10 messages per day are supported.</description></item>
+        /// <item><description>After receiving the phone verification code, pass it to the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">Apply for SMS qualifications</a> or <a href="~~UpdateSmsQualification~~">Update SMS qualifications</a> operation.</description></item>
+        /// <item><description>You can call the <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> operation to check whether the SMS verification code is correct.</description></item>
+        /// <item><description>This operation has <a href="~~44335#section-0wh-xn6-0t7~~">rate limits</a> for obtaining SMS verification codes. Do not call this operation frequently. A maximum of 1 message per minute, 5 messages per hour, and 10 messages per day can be sent to the same phone number.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11430,15 +13058,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>When applying for SMS qualification, the administrator\&quot;s phone number must be verified. Use this operation to obtain an SMS verification code.</para>
+        /// <para>Obtains an SMS verification code for verifying the administrator phone number when applying for SMS qualifications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After you receive the phone verification code, pass it to the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">SubmitSmsQualification</a> or <a href="~~UpdateSmsQualification~~">UpdateSmsQualification</a> operation.</description></item>
-        /// <item><description>You can call the <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> operation to verify whether the SMS verification code is correct.</description></item>
-        /// <item><description>This operation is subject to <a href="~~44335#section-0wh-xn6-0t7~~">throttling</a>. Do not call it too frequently. For the same phone number, a maximum of 1 message per minute, 5 messages per hour, and 10 messages per day are supported.</description></item>
+        /// <item><description>After receiving the phone verification code, pass it to the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">Apply for SMS qualifications</a> or <a href="~~UpdateSmsQualification~~">Update SMS qualifications</a> operation.</description></item>
+        /// <item><description>You can call the <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> operation to check whether the SMS verification code is correct.</description></item>
+        /// <item><description>This operation has <a href="~~44335#section-0wh-xn6-0t7~~">rate limits</a> for obtaining SMS verification codes. Do not call this operation frequently. A maximum of 1 message per minute, 5 messages per hour, and 10 messages per day can be sent to the same phone number.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11493,15 +13121,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>When applying for SMS qualification, the administrator\&quot;s phone number must be verified. Use this operation to obtain an SMS verification code.</para>
+        /// <para>Obtains an SMS verification code for verifying the administrator phone number when applying for SMS qualifications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After you receive the phone verification code, pass it to the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">SubmitSmsQualification</a> or <a href="~~UpdateSmsQualification~~">UpdateSmsQualification</a> operation.</description></item>
-        /// <item><description>You can call the <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> operation to verify whether the SMS verification code is correct.</description></item>
-        /// <item><description>This operation is subject to <a href="~~44335#section-0wh-xn6-0t7~~">throttling</a>. Do not call it too frequently. For the same phone number, a maximum of 1 message per minute, 5 messages per hour, and 10 messages per day are supported.</description></item>
+        /// <item><description>After receiving the phone verification code, pass it to the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">Apply for SMS qualifications</a> or <a href="~~UpdateSmsQualification~~">Update SMS qualifications</a> operation.</description></item>
+        /// <item><description>You can call the <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> operation to check whether the SMS verification code is correct.</description></item>
+        /// <item><description>This operation has <a href="~~44335#section-0wh-xn6-0t7~~">rate limits</a> for obtaining SMS verification codes. Do not call this operation frequently. A maximum of 1 message per minute, 5 messages per hour, and 10 messages per day can be sent to the same phone number.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11520,15 +13148,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>When applying for SMS qualification, the administrator\&quot;s phone number must be verified. Use this operation to obtain an SMS verification code.</para>
+        /// <para>Obtains an SMS verification code for verifying the administrator phone number when applying for SMS qualifications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After you receive the phone verification code, pass it to the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">SubmitSmsQualification</a> or <a href="~~UpdateSmsQualification~~">UpdateSmsQualification</a> operation.</description></item>
-        /// <item><description>You can call the <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> operation to verify whether the SMS verification code is correct.</description></item>
-        /// <item><description>This operation is subject to <a href="~~44335#section-0wh-xn6-0t7~~">throttling</a>. Do not call it too frequently. For the same phone number, a maximum of 1 message per minute, 5 messages per hour, and 10 messages per day are supported.</description></item>
+        /// <item><description>After receiving the phone verification code, pass it to the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">Apply for SMS qualifications</a> or <a href="~~UpdateSmsQualification~~">Update SMS qualifications</a> operation.</description></item>
+        /// <item><description>You can call the <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> operation to check whether the SMS verification code is correct.</description></item>
+        /// <item><description>This operation has <a href="~~44335#section-0wh-xn6-0t7~~">rate limits</a> for obtaining SMS verification codes. Do not call this operation frequently. A maximum of 1 message per minute, 5 messages per hour, and 10 messages per day can be sent to the same phone number.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11547,21 +13175,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends card SMS messages in batches.</para>
+        /// <para>Sends card messages to multiple recipients in a batch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Sending card SMS messages is a billable operation. You are not charged if a card SMS message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia SMS pricing</a>.</description></item>
-        /// <item><description>The card SMS feature is currently in the internal invitation phase. Contact your Alibaba Cloud business manager to apply for activation, or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consulting</a>.</description></item>
-        /// <item><description>We recommend that you set the timeout period for card SMS messages to a value greater than or equal to 3 seconds. If a timeout failure occurs, we recommend that you check the delivery status before deciding whether to retry. We also recommend that you do not enable SDK retry logic when calling this operation; otherwise, multiple sending attempts may occur. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
-        /// <item><description>Domestic SMS, international SMS, and multimedia SMS do not currently support idempotency. Implement idempotency control to prevent duplicate operations caused by multiple retries.</description></item>
-        /// <item><description>Before you send a card SMS message, you must add and obtain approval for a card SMS template. When this operation is called to send an SMS message, the system checks whether the phone number supports card SMS messages. If the phone number does not support card SMS messages, you can configure whether to accept fallback to digital SMS or text SMS in the operation to improve the delivery rate.</description></item>
-        /// <item><description>When you send card SMS messages in batches, each phone number can use a different signature and a different fallback. In a single request, you can send card SMS messages to a maximum of 100 phone numbers.</description></item>
+        /// <item><description>Sending card messages is a billable operation. You are not charged if the card message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia message pricing</a>.</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Set the timeout period for card messages to 3 seconds or more. If a timeout failure occurs, check the receipt status before deciding whether to retry. Do not enable the SDK retry logic when calling this operation. Otherwise, the message may be sent multiple times. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
+        /// <item><description>Domestic messages, international messages, and multimedia messages do not support idempotence. Implement idempotence control to prevent duplicate operations caused by multiple retries.</description></item>
+        /// <item><description>Before sending card messages, add a card message template and ensure it passes the review. This operation verifies whether the phone number supports card messages. If the phone number does not support card messages, you can configure fallback to digital messages or text messages to improve the delivery rate.</description></item>
+        /// <item><description>When sending card messages in a batch, each phone number can use a different signature and a different fallback. You can send card messages to up to 100 phone numbers in a single request.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit per user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation in a reasonable manner.</para>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11651,21 +13279,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends card SMS messages in batches.</para>
+        /// <para>Sends card messages to multiple recipients in a batch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Sending card SMS messages is a billable operation. You are not charged if a card SMS message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia SMS pricing</a>.</description></item>
-        /// <item><description>The card SMS feature is currently in the internal invitation phase. Contact your Alibaba Cloud business manager to apply for activation, or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consulting</a>.</description></item>
-        /// <item><description>We recommend that you set the timeout period for card SMS messages to a value greater than or equal to 3 seconds. If a timeout failure occurs, we recommend that you check the delivery status before deciding whether to retry. We also recommend that you do not enable SDK retry logic when calling this operation; otherwise, multiple sending attempts may occur. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
-        /// <item><description>Domestic SMS, international SMS, and multimedia SMS do not currently support idempotency. Implement idempotency control to prevent duplicate operations caused by multiple retries.</description></item>
-        /// <item><description>Before you send a card SMS message, you must add and obtain approval for a card SMS template. When this operation is called to send an SMS message, the system checks whether the phone number supports card SMS messages. If the phone number does not support card SMS messages, you can configure whether to accept fallback to digital SMS or text SMS in the operation to improve the delivery rate.</description></item>
-        /// <item><description>When you send card SMS messages in batches, each phone number can use a different signature and a different fallback. In a single request, you can send card SMS messages to a maximum of 100 phone numbers.</description></item>
+        /// <item><description>Sending card messages is a billable operation. You are not charged if the card message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia message pricing</a>.</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Set the timeout period for card messages to 3 seconds or more. If a timeout failure occurs, check the receipt status before deciding whether to retry. Do not enable the SDK retry logic when calling this operation. Otherwise, the message may be sent multiple times. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
+        /// <item><description>Domestic messages, international messages, and multimedia messages do not support idempotence. Implement idempotence control to prevent duplicate operations caused by multiple retries.</description></item>
+        /// <item><description>Before sending card messages, add a card message template and ensure it passes the review. This operation verifies whether the phone number supports card messages. If the phone number does not support card messages, you can configure fallback to digital messages or text messages to improve the delivery rate.</description></item>
+        /// <item><description>When sending card messages in a batch, each phone number can use a different signature and a different fallback. You can send card messages to up to 100 phone numbers in a single request.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit per user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation in a reasonable manner.</para>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11755,21 +13383,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends card SMS messages in batches.</para>
+        /// <para>Sends card messages to multiple recipients in a batch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Sending card SMS messages is a billable operation. You are not charged if a card SMS message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia SMS pricing</a>.</description></item>
-        /// <item><description>The card SMS feature is currently in the internal invitation phase. Contact your Alibaba Cloud business manager to apply for activation, or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consulting</a>.</description></item>
-        /// <item><description>We recommend that you set the timeout period for card SMS messages to a value greater than or equal to 3 seconds. If a timeout failure occurs, we recommend that you check the delivery status before deciding whether to retry. We also recommend that you do not enable SDK retry logic when calling this operation; otherwise, multiple sending attempts may occur. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
-        /// <item><description>Domestic SMS, international SMS, and multimedia SMS do not currently support idempotency. Implement idempotency control to prevent duplicate operations caused by multiple retries.</description></item>
-        /// <item><description>Before you send a card SMS message, you must add and obtain approval for a card SMS template. When this operation is called to send an SMS message, the system checks whether the phone number supports card SMS messages. If the phone number does not support card SMS messages, you can configure whether to accept fallback to digital SMS or text SMS in the operation to improve the delivery rate.</description></item>
-        /// <item><description>When you send card SMS messages in batches, each phone number can use a different signature and a different fallback. In a single request, you can send card SMS messages to a maximum of 100 phone numbers.</description></item>
+        /// <item><description>Sending card messages is a billable operation. You are not charged if the card message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia message pricing</a>.</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Set the timeout period for card messages to 3 seconds or more. If a timeout failure occurs, check the receipt status before deciding whether to retry. Do not enable the SDK retry logic when calling this operation. Otherwise, the message may be sent multiple times. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
+        /// <item><description>Domestic messages, international messages, and multimedia messages do not support idempotence. Implement idempotence control to prevent duplicate operations caused by multiple retries.</description></item>
+        /// <item><description>Before sending card messages, add a card message template and ensure it passes the review. This operation verifies whether the phone number supports card messages. If the phone number does not support card messages, you can configure fallback to digital messages or text messages to improve the delivery rate.</description></item>
+        /// <item><description>When sending card messages in a batch, each phone number can use a different signature and a different fallback. You can send card messages to up to 100 phone numbers in a single request.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit per user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation in a reasonable manner.</para>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11787,21 +13415,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends card SMS messages in batches.</para>
+        /// <para>Sends card messages to multiple recipients in a batch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Sending card SMS messages is a billable operation. You are not charged if a card SMS message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia SMS pricing</a>.</description></item>
-        /// <item><description>The card SMS feature is currently in the internal invitation phase. Contact your Alibaba Cloud business manager to apply for activation, or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consulting</a>.</description></item>
-        /// <item><description>We recommend that you set the timeout period for card SMS messages to a value greater than or equal to 3 seconds. If a timeout failure occurs, we recommend that you check the delivery status before deciding whether to retry. We also recommend that you do not enable SDK retry logic when calling this operation; otherwise, multiple sending attempts may occur. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
-        /// <item><description>Domestic SMS, international SMS, and multimedia SMS do not currently support idempotency. Implement idempotency control to prevent duplicate operations caused by multiple retries.</description></item>
-        /// <item><description>Before you send a card SMS message, you must add and obtain approval for a card SMS template. When this operation is called to send an SMS message, the system checks whether the phone number supports card SMS messages. If the phone number does not support card SMS messages, you can configure whether to accept fallback to digital SMS or text SMS in the operation to improve the delivery rate.</description></item>
-        /// <item><description>When you send card SMS messages in batches, each phone number can use a different signature and a different fallback. In a single request, you can send card SMS messages to a maximum of 100 phone numbers.</description></item>
+        /// <item><description>Sending card messages is a billable operation. You are not charged if the card message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia message pricing</a>.</description></item>
+        /// <item><description>Card messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Set the timeout period for card messages to 3 seconds or more. If a timeout failure occurs, check the receipt status before deciding whether to retry. Do not enable the SDK retry logic when calling this operation. Otherwise, the message may be sent multiple times. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
+        /// <item><description>Domestic messages, international messages, and multimedia messages do not support idempotence. Implement idempotence control to prevent duplicate operations caused by multiple retries.</description></item>
+        /// <item><description>Before sending card messages, add a card message template and ensure it passes the review. This operation verifies whether the phone number supports card messages. If the phone number does not support card messages, you can configure fallback to digital messages or text messages to improve the delivery rate.</description></item>
+        /// <item><description>When sending card messages in a batch, each phone number can use a different signature and a different fallback. You can send card messages to up to 100 phone numbers in a single request.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit per user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation in a reasonable manner.</para>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12115,20 +13743,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a card message.</para>
+        /// <para>Sends a card short message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>发送卡片短信为计费接口，卡片短信发送失败或渲染失败时不计费，详情请参见<a href="https://help.aliyun.com/document_detail/437951.html">多媒体短信定价</a>。</description></item>
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">阿里云售前咨询</a>。</description></item>
-        /// <item><description>卡片短信超时时间建议设置为≥3S；发生超时失败的情况时，建议查看回执状态后再判断是否重试。同时建议您在调用此接口时，不要开启SDK重试逻辑，否则可能会造成多次发送的情况。超时和重试的相关设置，请参见<a href="https://help.aliyun.com/document_detail/262079.html">超时机制</a>、<a href="https://help.aliyun.com/document_detail/262080.html">重试机制</a>。</description></item>
-        /// <item><description>国内短信、国际短信及多媒体短信目前均不支持幂等的能力，请您做好幂等控制，防止因多次重试而导致的重复操作问题。</description></item>
-        /// <item><description>发送卡片短信前需添加卡片短信模板且模板审核通过。本接口在发送短信时，会校验号码是否支持卡片短信。如果该手机号不支持发送卡片短信，可在接口中设置是否接受数字短信和文本短信的回落，提升发送的触达率。</description></item>
+        /// <item><description>Sending card short messages is a billable operation. You are not charged if the card short message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia message pricing</a>.</description></item>
+        /// <item><description>Card short messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Set the timeout period for card short messages to 3 seconds or more. If a timeout failure occurs, check the receipt status before deciding whether to retry. Do not enable the SDK retry logic when calling this operation. Otherwise, the message may be sent multiple times. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
+        /// <item><description>Domestic messages, international messages, and multimedia messages do not support idempotence. Implement idempotence control to prevent duplicate operations caused by multiple retries.</description></item>
+        /// <item><description>Before sending a card short message, add a card short message template and ensure that the template passes the review. This operation verifies whether the phone number supports card short messages. If the phone number does not support card short messages, you can specify whether to fall back to a digital short message or a text short message to improve the delivery rate.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12214,20 +13842,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a card message.</para>
+        /// <para>Sends a card short message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>发送卡片短信为计费接口，卡片短信发送失败或渲染失败时不计费，详情请参见<a href="https://help.aliyun.com/document_detail/437951.html">多媒体短信定价</a>。</description></item>
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">阿里云售前咨询</a>。</description></item>
-        /// <item><description>卡片短信超时时间建议设置为≥3S；发生超时失败的情况时，建议查看回执状态后再判断是否重试。同时建议您在调用此接口时，不要开启SDK重试逻辑，否则可能会造成多次发送的情况。超时和重试的相关设置，请参见<a href="https://help.aliyun.com/document_detail/262079.html">超时机制</a>、<a href="https://help.aliyun.com/document_detail/262080.html">重试机制</a>。</description></item>
-        /// <item><description>国内短信、国际短信及多媒体短信目前均不支持幂等的能力，请您做好幂等控制，防止因多次重试而导致的重复操作问题。</description></item>
-        /// <item><description>发送卡片短信前需添加卡片短信模板且模板审核通过。本接口在发送短信时，会校验号码是否支持卡片短信。如果该手机号不支持发送卡片短信，可在接口中设置是否接受数字短信和文本短信的回落，提升发送的触达率。</description></item>
+        /// <item><description>Sending card short messages is a billable operation. You are not charged if the card short message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia message pricing</a>.</description></item>
+        /// <item><description>Card short messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Set the timeout period for card short messages to 3 seconds or more. If a timeout failure occurs, check the receipt status before deciding whether to retry. Do not enable the SDK retry logic when calling this operation. Otherwise, the message may be sent multiple times. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
+        /// <item><description>Domestic messages, international messages, and multimedia messages do not support idempotence. Implement idempotence control to prevent duplicate operations caused by multiple retries.</description></item>
+        /// <item><description>Before sending a card short message, add a card short message template and ensure that the template passes the review. This operation verifies whether the phone number supports card short messages. If the phone number does not support card short messages, you can specify whether to fall back to a digital short message or a text short message to improve the delivery rate.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12313,20 +13941,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a card message.</para>
+        /// <para>Sends a card short message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>发送卡片短信为计费接口，卡片短信发送失败或渲染失败时不计费，详情请参见<a href="https://help.aliyun.com/document_detail/437951.html">多媒体短信定价</a>。</description></item>
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">阿里云售前咨询</a>。</description></item>
-        /// <item><description>卡片短信超时时间建议设置为≥3S；发生超时失败的情况时，建议查看回执状态后再判断是否重试。同时建议您在调用此接口时，不要开启SDK重试逻辑，否则可能会造成多次发送的情况。超时和重试的相关设置，请参见<a href="https://help.aliyun.com/document_detail/262079.html">超时机制</a>、<a href="https://help.aliyun.com/document_detail/262080.html">重试机制</a>。</description></item>
-        /// <item><description>国内短信、国际短信及多媒体短信目前均不支持幂等的能力，请您做好幂等控制，防止因多次重试而导致的重复操作问题。</description></item>
-        /// <item><description>发送卡片短信前需添加卡片短信模板且模板审核通过。本接口在发送短信时，会校验号码是否支持卡片短信。如果该手机号不支持发送卡片短信，可在接口中设置是否接受数字短信和文本短信的回落，提升发送的触达率。</description></item>
+        /// <item><description>Sending card short messages is a billable operation. You are not charged if the card short message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia message pricing</a>.</description></item>
+        /// <item><description>Card short messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Set the timeout period for card short messages to 3 seconds or more. If a timeout failure occurs, check the receipt status before deciding whether to retry. Do not enable the SDK retry logic when calling this operation. Otherwise, the message may be sent multiple times. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
+        /// <item><description>Domestic messages, international messages, and multimedia messages do not support idempotence. Implement idempotence control to prevent duplicate operations caused by multiple retries.</description></item>
+        /// <item><description>Before sending a card short message, add a card short message template and ensure that the template passes the review. This operation verifies whether the phone number supports card short messages. If the phone number does not support card short messages, you can specify whether to fall back to a digital short message or a text short message to improve the delivery rate.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12344,20 +13972,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a card message.</para>
+        /// <para>Sends a card short message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>发送卡片短信为计费接口，卡片短信发送失败或渲染失败时不计费，详情请参见<a href="https://help.aliyun.com/document_detail/437951.html">多媒体短信定价</a>。</description></item>
-        /// <item><description>目前卡片短信在内部邀约阶段，请联系您的阿里云商务经理申请开通或联系<a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">阿里云售前咨询</a>。</description></item>
-        /// <item><description>卡片短信超时时间建议设置为≥3S；发生超时失败的情况时，建议查看回执状态后再判断是否重试。同时建议您在调用此接口时，不要开启SDK重试逻辑，否则可能会造成多次发送的情况。超时和重试的相关设置，请参见<a href="https://help.aliyun.com/document_detail/262079.html">超时机制</a>、<a href="https://help.aliyun.com/document_detail/262080.html">重试机制</a>。</description></item>
-        /// <item><description>国内短信、国际短信及多媒体短信目前均不支持幂等的能力，请您做好幂等控制，防止因多次重试而导致的重复操作问题。</description></item>
-        /// <item><description>发送卡片短信前需添加卡片短信模板且模板审核通过。本接口在发送短信时，会校验号码是否支持卡片短信。如果该手机号不支持发送卡片短信，可在接口中设置是否接受数字短信和文本短信的回落，提升发送的触达率。</description></item>
+        /// <item><description>Sending card short messages is a billable operation. You are not charged if the card short message fails to be sent or rendered. For more information, see <a href="https://help.aliyun.com/document_detail/437951.html">Multimedia message pricing</a>.</description></item>
+        /// <item><description>Card short messages are currently in the internal invitation phase. Contact your Alibaba Cloud account manager to apply for activation or contact <a href="https://help.aliyun.com/document_detail/464625.html?spm=a2c4g.11186623.0.0.213219fcSn2Ykj#section-81n-72q-ybm">Alibaba Cloud pre-sales consultation</a>.</description></item>
+        /// <item><description>Set the timeout period for card short messages to 3 seconds or more. If a timeout failure occurs, check the receipt status before deciding whether to retry. Do not enable the SDK retry logic when calling this operation. Otherwise, the message may be sent multiple times. For more information about timeout and retry settings, see <a href="https://help.aliyun.com/document_detail/262079.html">Timeout mechanism</a> and <a href="https://help.aliyun.com/document_detail/262080.html">Retry mechanism</a>.</description></item>
+        /// <item><description>Domestic messages, international messages, and multimedia messages do not support idempotence. Implement idempotence control to prevent duplicate operations caused by multiple retries.</description></item>
+        /// <item><description>Before sending a card short message, add a card short message template and ensure that the template passes the review. This operation verifies whether the phone number supports card short messages. If the phone number does not support card short messages, you can specify whether to fall back to a digital short message or a text short message to improve the delivery rate.</description></item>
         /// </list>
-        /// <h3>QPS限制</h3>
-        /// <para>本接口的单用户QPS限制为1000次/秒。超过限制，API调用会被限流，这可能会影响您的业务，请合理调用。</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12567,8 +14195,44 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>5G消息首次下行</para>
+        /// <para>Sends the first downstream 5G message.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation, and the template has been approved.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
+        /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
+        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to an SMS message.</description></item>
+        /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
+        /// </list>
+        /// <h3>Supported scope</h3>
+        /// <list type="bullet">
+        /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
+        /// <item><description>Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:<list type="bullet">
+        /// <item><description>iPhone 11 and later with iOS 18.1 or later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
+        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
+        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.</description></item>
+        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.</description></item>
+        /// <item><description>Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.</description></item>
+        /// </list>
+        /// <h3>QPS limits</h3>
+        /// <list type="bullet">
+        /// <item><description>The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SendRCSRequest
@@ -12625,8 +14289,44 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>5G消息首次下行</para>
+        /// <para>Sends the first downstream 5G message.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation, and the template has been approved.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
+        /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
+        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to an SMS message.</description></item>
+        /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
+        /// </list>
+        /// <h3>Supported scope</h3>
+        /// <list type="bullet">
+        /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
+        /// <item><description>Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:<list type="bullet">
+        /// <item><description>iPhone 11 and later with iOS 18.1 or later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
+        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
+        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.</description></item>
+        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.</description></item>
+        /// <item><description>Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.</description></item>
+        /// </list>
+        /// <h3>QPS limits</h3>
+        /// <list type="bullet">
+        /// <item><description>The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SendRCSRequest
@@ -12683,8 +14383,44 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>5G消息首次下行</para>
+        /// <para>Sends the first downstream 5G message.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation, and the template has been approved.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
+        /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
+        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to an SMS message.</description></item>
+        /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
+        /// </list>
+        /// <h3>Supported scope</h3>
+        /// <list type="bullet">
+        /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
+        /// <item><description>Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:<list type="bullet">
+        /// <item><description>iPhone 11 and later with iOS 18.1 or later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
+        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
+        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.</description></item>
+        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.</description></item>
+        /// <item><description>Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.</description></item>
+        /// </list>
+        /// <h3>QPS limits</h3>
+        /// <list type="bullet">
+        /// <item><description>The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SendRCSRequest
@@ -12701,8 +14437,44 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>5G消息首次下行</para>
+        /// <para>Sends the first downstream 5G message.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation, and the template has been approved.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
+        /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
+        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to an SMS message.</description></item>
+        /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
+        /// </list>
+        /// <h3>Supported scope</h3>
+        /// <list type="bullet">
+        /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
+        /// <item><description>Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:<list type="bullet">
+        /// <item><description>iPhone 11 and later with iOS 18.1 or later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
+        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
+        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.</description></item>
+        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.</description></item>
+        /// <item><description>Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.</description></item>
+        /// </list>
+        /// <h3>QPS limits</h3>
+        /// <list type="bullet">
+        /// <item><description>The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SendRCSRequest
@@ -12719,8 +14491,44 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>5G消息交互下行</para>
+        /// <para>Sends an interactive downstream 5G message to reply to an upstream message from a user.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation, and the template has been approved.</description></item>
+        /// <item><description>You have received the upstream message receipt from the user and obtained the rcs_id from the receipt.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>An interactive downstream message must be associated with the RcsID of the user\&quot;s upstream message.</description></item>
+        /// <item><description>You can only specify the rcs_id of the user\&quot;s upstream message for InReplyToRcsID. Do not specify the ID of a downstream message.</description></item>
+        /// <item><description>The sending result is pushed through a receipt message. The receipt contains BizId and OutId.</description></item>
+        /// </list>
+        /// <h3>Supported scope</h3>
+        /// <list type="bullet">
+        /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
+        /// <item><description>Supported devices: The device operating system or SMS app must support 5G messages, and the corresponding switches must be turned on. Supported operating systems and SMS apps include:<list type="bullet">
+        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
+        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor Magic OS or Magic UI 4.0 or later with Smart SMS plugin 8.0.1.300 or later.</description></item>
+        /// <item><description>vivo devices with Android 7.0 or later, running FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 or later and SMS app 6.0.0 or later.</description></item>
+        /// <item><description>OPPO devices with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App 5.7 or later, and SMS app 5.17 or later.</description></item>
+        /// <item><description>Samsung devices with One UI 4.1 or later and SMS app 13.2.20.13.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>You must also turn on switches for 5G, RCS messages, smart SMS recognition, rich media SMS, smart information services, and information card display on the mobile device based on the device model.</description></item>
+        /// </list>
+        /// <h3>QPS limits</h3>
+        /// <list type="bullet">
+        /// <item><description>The queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SendRCSReplyRequest
@@ -12781,8 +14589,44 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>5G消息交互下行</para>
+        /// <para>Sends an interactive downstream 5G message to reply to an upstream message from a user.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation, and the template has been approved.</description></item>
+        /// <item><description>You have received the upstream message receipt from the user and obtained the rcs_id from the receipt.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>An interactive downstream message must be associated with the RcsID of the user\&quot;s upstream message.</description></item>
+        /// <item><description>You can only specify the rcs_id of the user\&quot;s upstream message for InReplyToRcsID. Do not specify the ID of a downstream message.</description></item>
+        /// <item><description>The sending result is pushed through a receipt message. The receipt contains BizId and OutId.</description></item>
+        /// </list>
+        /// <h3>Supported scope</h3>
+        /// <list type="bullet">
+        /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
+        /// <item><description>Supported devices: The device operating system or SMS app must support 5G messages, and the corresponding switches must be turned on. Supported operating systems and SMS apps include:<list type="bullet">
+        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
+        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor Magic OS or Magic UI 4.0 or later with Smart SMS plugin 8.0.1.300 or later.</description></item>
+        /// <item><description>vivo devices with Android 7.0 or later, running FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 or later and SMS app 6.0.0 or later.</description></item>
+        /// <item><description>OPPO devices with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App 5.7 or later, and SMS app 5.17 or later.</description></item>
+        /// <item><description>Samsung devices with One UI 4.1 or later and SMS app 13.2.20.13.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>You must also turn on switches for 5G, RCS messages, smart SMS recognition, rich media SMS, smart information services, and information card display on the mobile device based on the device model.</description></item>
+        /// </list>
+        /// <h3>QPS limits</h3>
+        /// <list type="bullet">
+        /// <item><description>The queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SendRCSReplyRequest
@@ -12843,8 +14687,44 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>5G消息交互下行</para>
+        /// <para>Sends an interactive downstream 5G message to reply to an upstream message from a user.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation, and the template has been approved.</description></item>
+        /// <item><description>You have received the upstream message receipt from the user and obtained the rcs_id from the receipt.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>An interactive downstream message must be associated with the RcsID of the user\&quot;s upstream message.</description></item>
+        /// <item><description>You can only specify the rcs_id of the user\&quot;s upstream message for InReplyToRcsID. Do not specify the ID of a downstream message.</description></item>
+        /// <item><description>The sending result is pushed through a receipt message. The receipt contains BizId and OutId.</description></item>
+        /// </list>
+        /// <h3>Supported scope</h3>
+        /// <list type="bullet">
+        /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
+        /// <item><description>Supported devices: The device operating system or SMS app must support 5G messages, and the corresponding switches must be turned on. Supported operating systems and SMS apps include:<list type="bullet">
+        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
+        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor Magic OS or Magic UI 4.0 or later with Smart SMS plugin 8.0.1.300 or later.</description></item>
+        /// <item><description>vivo devices with Android 7.0 or later, running FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 or later and SMS app 6.0.0 or later.</description></item>
+        /// <item><description>OPPO devices with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App 5.7 or later, and SMS app 5.17 or later.</description></item>
+        /// <item><description>Samsung devices with One UI 4.1 or later and SMS app 13.2.20.13.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>You must also turn on switches for 5G, RCS messages, smart SMS recognition, rich media SMS, smart information services, and information card display on the mobile device based on the device model.</description></item>
+        /// </list>
+        /// <h3>QPS limits</h3>
+        /// <list type="bullet">
+        /// <item><description>The queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SendRCSReplyRequest
@@ -12861,8 +14741,44 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>5G消息交互下行</para>
+        /// <para>Sends an interactive downstream 5G message to reply to an upstream message from a user.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <list type="bullet">
+        /// <item><description>You have upgraded a text message signature to a 5G message signature by calling the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation.</description></item>
+        /// <item><description>You have created a 5G message template by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation, and the template has been approved.</description></item>
+        /// <item><description>You have received the upstream message receipt from the user and obtained the rcs_id from the receipt.</description></item>
+        /// </list>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>An interactive downstream message must be associated with the RcsID of the user\&quot;s upstream message.</description></item>
+        /// <item><description>You can only specify the rcs_id of the user\&quot;s upstream message for InReplyToRcsID. Do not specify the ID of a downstream message.</description></item>
+        /// <item><description>The sending result is pushed through a receipt message. The receipt contains BizId and OutId.</description></item>
+        /// </list>
+        /// <h3>Supported scope</h3>
+        /// <list type="bullet">
+        /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
+        /// <item><description>Supported devices: The device operating system or SMS app must support 5G messages, and the corresponding switches must be turned on. Supported operating systems and SMS apps include:<list type="bullet">
+        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
+        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor Magic OS or Magic UI 4.0 or later with Smart SMS plugin 8.0.1.300 or later.</description></item>
+        /// <item><description>vivo devices with Android 7.0 or later, running FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 or later and SMS app 6.0.0 or later.</description></item>
+        /// <item><description>OPPO devices with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App 5.7 or later, and SMS app 5.17 or later.</description></item>
+        /// <item><description>Samsung devices with One UI 4.1 or later and SMS app 13.2.20.13.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>You must also turn on switches for 5G, RCS messages, smart SMS recognition, rich media SMS, smart information services, and information card display on the mobile device based on the device model.</description></item>
+        /// </list>
+        /// <h3>QPS limits</h3>
+        /// <list type="bullet">
+        /// <item><description>The queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SendRCSReplyRequest
@@ -13115,17 +15031,137 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Feeds back the SMS delivery status corresponding to each message ID (MessageId) to the Alibaba Cloud International SMS platform.</para>
+        /// <para>Sends a test verification code SMS message.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendTestVerificationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendTestVerificationResponse
+        /// </returns>
+        public SendTestVerificationResponse SendTestVerificationWithOptions(SendTestVerificationRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Phone))
+            {
+                query["Phone"] = request.Phone;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SendTestVerification",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SendTestVerificationResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sends a test verification code SMS message.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendTestVerificationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendTestVerificationResponse
+        /// </returns>
+        public async Task<SendTestVerificationResponse> SendTestVerificationWithOptionsAsync(SendTestVerificationRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Phone))
+            {
+                query["Phone"] = request.Phone;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SendTestVerification",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SendTestVerificationResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sends a test verification code SMS message.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendTestVerificationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendTestVerificationResponse
+        /// </returns>
+        public SendTestVerificationResponse SendTestVerification(SendTestVerificationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SendTestVerificationWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sends a test verification code SMS message.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendTestVerificationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendTestVerificationResponse
+        /// </returns>
+        public async Task<SendTestVerificationResponse> SendTestVerificationAsync(SendTestVerificationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SendTestVerificationWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Reports the delivery status of each message (by MessageId) to the Alibaba Cloud international SMS platform.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Metric definitions:</para>
+        /// <para>Metric description:</para>
         /// <list type="bullet">
-        /// <item><description>OTP send volume: the number of verification codes sent.</description></item>
-        /// <item><description>OTP conversion volume: the number of verification codes converted (the number of times a user successfully obtained a verification code and reported it back).
+        /// <item><description>OTP send volume: The number of verification codes sent.</description></item>
+        /// <item><description>OTP conversion volume: The number of verification codes converted. (The user successfully receives the verification code and reports it back.)
         /// Conversion rate = OTP conversion volume / OTP send volume.<remarks>
-        /// <para>The conversion rate feedback feature has a certain level of intrusiveness on the business system. To prevent jitter in conversion rate API calls from affecting business logic, please consider the following:  - Call the API in asynchronous mode (for example, using a queue or event-driven approach).  - Add a degradable solution to protect business logic (for example, manual degradation, or automatic degradation using a circuit breaker).</para>
+        /// <para>The conversion rate feedback feature is somewhat intrusive to your business system. To prevent jitter in conversion rate API calls from affecting your business logic, consider the following:  - Use an asynchronous mode (such as a queue or event-driven approach) to call the API.  - Add a degradable solution to protect your business logic (such as manual degradation or automatic degradation using a circuit breaker).</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13190,17 +15226,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Feeds back the SMS delivery status corresponding to each message ID (MessageId) to the Alibaba Cloud International SMS platform.</para>
+        /// <para>Reports the delivery status of each message (by MessageId) to the Alibaba Cloud international SMS platform.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Metric definitions:</para>
+        /// <para>Metric description:</para>
         /// <list type="bullet">
-        /// <item><description>OTP send volume: the number of verification codes sent.</description></item>
-        /// <item><description>OTP conversion volume: the number of verification codes converted (the number of times a user successfully obtained a verification code and reported it back).
+        /// <item><description>OTP send volume: The number of verification codes sent.</description></item>
+        /// <item><description>OTP conversion volume: The number of verification codes converted. (The user successfully receives the verification code and reports it back.)
         /// Conversion rate = OTP conversion volume / OTP send volume.<remarks>
-        /// <para>The conversion rate feedback feature has a certain level of intrusiveness on the business system. To prevent jitter in conversion rate API calls from affecting business logic, please consider the following:  - Call the API in asynchronous mode (for example, using a queue or event-driven approach).  - Add a degradable solution to protect business logic (for example, manual degradation, or automatic degradation using a circuit breaker).</para>
+        /// <para>The conversion rate feedback feature is somewhat intrusive to your business system. To prevent jitter in conversion rate API calls from affecting your business logic, consider the following:  - Use an asynchronous mode (such as a queue or event-driven approach) to call the API.  - Add a degradable solution to protect your business logic (such as manual degradation or automatic degradation using a circuit breaker).</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13265,17 +15301,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Feeds back the SMS delivery status corresponding to each message ID (MessageId) to the Alibaba Cloud International SMS platform.</para>
+        /// <para>Reports the delivery status of each message (by MessageId) to the Alibaba Cloud international SMS platform.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Metric definitions:</para>
+        /// <para>Metric description:</para>
         /// <list type="bullet">
-        /// <item><description>OTP send volume: the number of verification codes sent.</description></item>
-        /// <item><description>OTP conversion volume: the number of verification codes converted (the number of times a user successfully obtained a verification code and reported it back).
+        /// <item><description>OTP send volume: The number of verification codes sent.</description></item>
+        /// <item><description>OTP conversion volume: The number of verification codes converted. (The user successfully receives the verification code and reports it back.)
         /// Conversion rate = OTP conversion volume / OTP send volume.<remarks>
-        /// <para>The conversion rate feedback feature has a certain level of intrusiveness on the business system. To prevent jitter in conversion rate API calls from affecting business logic, please consider the following:  - Call the API in asynchronous mode (for example, using a queue or event-driven approach).  - Add a degradable solution to protect business logic (for example, manual degradation, or automatic degradation using a circuit breaker).</para>
+        /// <para>The conversion rate feedback feature is somewhat intrusive to your business system. To prevent jitter in conversion rate API calls from affecting your business logic, consider the following:  - Use an asynchronous mode (such as a queue or event-driven approach) to call the API.  - Add a degradable solution to protect your business logic (such as manual degradation or automatic degradation using a circuit breaker).</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13296,17 +15332,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Feeds back the SMS delivery status corresponding to each message ID (MessageId) to the Alibaba Cloud International SMS platform.</para>
+        /// <para>Reports the delivery status of each message (by MessageId) to the Alibaba Cloud international SMS platform.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Metric definitions:</para>
+        /// <para>Metric description:</para>
         /// <list type="bullet">
-        /// <item><description>OTP send volume: the number of verification codes sent.</description></item>
-        /// <item><description>OTP conversion volume: the number of verification codes converted (the number of times a user successfully obtained a verification code and reported it back).
+        /// <item><description>OTP send volume: The number of verification codes sent.</description></item>
+        /// <item><description>OTP conversion volume: The number of verification codes converted. (The user successfully receives the verification code and reports it back.)
         /// Conversion rate = OTP conversion volume / OTP send volume.<remarks>
-        /// <para>The conversion rate feedback feature has a certain level of intrusiveness on the business system. To prevent jitter in conversion rate API calls from affecting business logic, please consider the following:  - Call the API in asynchronous mode (for example, using a queue or event-driven approach).  - Add a degradable solution to protect business logic (for example, manual degradation, or automatic degradation using a circuit breaker).</para>
+        /// <para>The conversion rate feedback feature is somewhat intrusive to your business system. To prevent jitter in conversion rate API calls from affecting your business logic, consider the following:  - Use an asynchronous mode (such as a queue or event-driven approach) to call the API.  - Add a degradable solution to protect your business logic (such as manual degradation or automatic degradation using a circuit breaker).</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13327,15 +15363,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an SMS qualification application. As required by the Ministry of Industry and Information Technology (MIIT) and carriers for real-name SMS sending, domestic SMS services require qualification credential information of the signature owner. Apply for an SMS qualification first, and then apply for signatures and templates.</para>
+        /// <para>Applies for an SMS qualification. According to the real-name registration requirements of the Ministry of Industry and Information Technology (MIIT) and carriers, qualification certificate information of the signature owner is required for domestic SMS messages. Apply for an SMS qualification before applying for signatures and templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before submitting an application, read <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification material description</a> and prepare the required qualification materials.</description></item>
-        /// <item><description>Currently, only users who have completed <b>verify your identity - Enterprise account</b> can use the API to apply for SMS qualifications. If your Alibaba Cloud account has completed verify your identity - Individual account, apply for qualifications through the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification/add">console</a>, or <a href="https://help.aliyun.com/document_detail/37178.html">upgrade to verify your identity - Enterprise account</a>. <a href="https://myaccount.console.aliyun.com/cert-info">View my account verification type</a></description></item>
-        /// <item><description>Batch qualification applications are not supported. Wait at least 5 seconds between applications.</description></item>
+        /// <item><description>Before submitting an application, read the <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification material instructions</a> and prepare the relevant qualification materials.</description></item>
+        /// <item><description>Currently, only users who have completed <b>verify your identity - Enterprise account</b> can use the API to apply for SMS qualifications. If your current Alibaba Cloud account has completed <b>verify your identity - Individual account</b>, apply for qualifications through the SMS Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification/add">console</a>, or <a href="https://help.aliyun.com/document_detail/37178.html">upgrade to verify your identity - Enterprise account</a>. <a href="https://myaccount.console.aliyun.com/cert-info">View my account verification type</a></description></item>
+        /// <item><description>Batch applications for SMS qualifications are not supported. Leave an interval of at least 5 seconds between applications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13492,15 +15528,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an SMS qualification application. As required by the Ministry of Industry and Information Technology (MIIT) and carriers for real-name SMS sending, domestic SMS services require qualification credential information of the signature owner. Apply for an SMS qualification first, and then apply for signatures and templates.</para>
+        /// <para>Applies for an SMS qualification. According to the real-name registration requirements of the Ministry of Industry and Information Technology (MIIT) and carriers, qualification certificate information of the signature owner is required for domestic SMS messages. Apply for an SMS qualification before applying for signatures and templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before submitting an application, read <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification material description</a> and prepare the required qualification materials.</description></item>
-        /// <item><description>Currently, only users who have completed <b>verify your identity - Enterprise account</b> can use the API to apply for SMS qualifications. If your Alibaba Cloud account has completed verify your identity - Individual account, apply for qualifications through the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification/add">console</a>, or <a href="https://help.aliyun.com/document_detail/37178.html">upgrade to verify your identity - Enterprise account</a>. <a href="https://myaccount.console.aliyun.com/cert-info">View my account verification type</a></description></item>
-        /// <item><description>Batch qualification applications are not supported. Wait at least 5 seconds between applications.</description></item>
+        /// <item><description>Before submitting an application, read the <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification material instructions</a> and prepare the relevant qualification materials.</description></item>
+        /// <item><description>Currently, only users who have completed <b>verify your identity - Enterprise account</b> can use the API to apply for SMS qualifications. If your current Alibaba Cloud account has completed <b>verify your identity - Individual account</b>, apply for qualifications through the SMS Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification/add">console</a>, or <a href="https://help.aliyun.com/document_detail/37178.html">upgrade to verify your identity - Enterprise account</a>. <a href="https://myaccount.console.aliyun.com/cert-info">View my account verification type</a></description></item>
+        /// <item><description>Batch applications for SMS qualifications are not supported. Leave an interval of at least 5 seconds between applications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13657,15 +15693,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an SMS qualification application. As required by the Ministry of Industry and Information Technology (MIIT) and carriers for real-name SMS sending, domestic SMS services require qualification credential information of the signature owner. Apply for an SMS qualification first, and then apply for signatures and templates.</para>
+        /// <para>Applies for an SMS qualification. According to the real-name registration requirements of the Ministry of Industry and Information Technology (MIIT) and carriers, qualification certificate information of the signature owner is required for domestic SMS messages. Apply for an SMS qualification before applying for signatures and templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before submitting an application, read <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification material description</a> and prepare the required qualification materials.</description></item>
-        /// <item><description>Currently, only users who have completed <b>verify your identity - Enterprise account</b> can use the API to apply for SMS qualifications. If your Alibaba Cloud account has completed verify your identity - Individual account, apply for qualifications through the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification/add">console</a>, or <a href="https://help.aliyun.com/document_detail/37178.html">upgrade to verify your identity - Enterprise account</a>. <a href="https://myaccount.console.aliyun.com/cert-info">View my account verification type</a></description></item>
-        /// <item><description>Batch qualification applications are not supported. Wait at least 5 seconds between applications.</description></item>
+        /// <item><description>Before submitting an application, read the <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification material instructions</a> and prepare the relevant qualification materials.</description></item>
+        /// <item><description>Currently, only users who have completed <b>verify your identity - Enterprise account</b> can use the API to apply for SMS qualifications. If your current Alibaba Cloud account has completed <b>verify your identity - Individual account</b>, apply for qualifications through the SMS Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification/add">console</a>, or <a href="https://help.aliyun.com/document_detail/37178.html">upgrade to verify your identity - Enterprise account</a>. <a href="https://myaccount.console.aliyun.com/cert-info">View my account verification type</a></description></item>
+        /// <item><description>Batch applications for SMS qualifications are not supported. Leave an interval of at least 5 seconds between applications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13684,15 +15720,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an SMS qualification application. As required by the Ministry of Industry and Information Technology (MIIT) and carriers for real-name SMS sending, domestic SMS services require qualification credential information of the signature owner. Apply for an SMS qualification first, and then apply for signatures and templates.</para>
+        /// <para>Applies for an SMS qualification. According to the real-name registration requirements of the Ministry of Industry and Information Technology (MIIT) and carriers, qualification certificate information of the signature owner is required for domestic SMS messages. Apply for an SMS qualification before applying for signatures and templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before submitting an application, read <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification material description</a> and prepare the required qualification materials.</description></item>
-        /// <item><description>Currently, only users who have completed <b>verify your identity - Enterprise account</b> can use the API to apply for SMS qualifications. If your Alibaba Cloud account has completed verify your identity - Individual account, apply for qualifications through the Short Message Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification/add">console</a>, or <a href="https://help.aliyun.com/document_detail/37178.html">upgrade to verify your identity - Enterprise account</a>. <a href="https://myaccount.console.aliyun.com/cert-info">View my account verification type</a></description></item>
-        /// <item><description>Batch qualification applications are not supported. Wait at least 5 seconds between applications.</description></item>
+        /// <item><description>Before submitting an application, read the <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification material instructions</a> and prepare the relevant qualification materials.</description></item>
+        /// <item><description>Currently, only users who have completed <b>verify your identity - Enterprise account</b> can use the API to apply for SMS qualifications. If your current Alibaba Cloud account has completed <b>verify your identity - Individual account</b>, apply for qualifications through the SMS Service <a href="https://dysms.console.aliyun.com/domestic/text/qualification/add">console</a>, or <a href="https://help.aliyun.com/document_detail/37178.html">upgrade to verify your identity - Enterprise account</a>. <a href="https://myaccount.console.aliyun.com/cert-info">View my account verification type</a></description></item>
+        /// <item><description>Batch applications for SMS qualifications are not supported. Leave an interval of at least 5 seconds between applications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13711,18 +15747,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tags can mark resources, allowing enterprises or individuals to classify templates of the same type for easier search and resource aggregation. Call this operation to bind tags to SMS templates.</para>
+        /// <para>Tags can mark resources, allowing enterprises or individuals to categorize templates of the same type for easier search and resource aggregation. Calls this operation to attach tags to SMS templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each template can be bound to up to 20 tags.</description></item>
-        /// <item><description>The tag key (Key) must be unique within the same template. If a template has two tags with the same Key but different Values, the new value overwrites the old value.</description></item>
-        /// <item><description>This feature is only available for domestic text messages of Short Message Service on the China site.</description></item>
+        /// <item><description>Each template can have up to 20 tags attached.</description></item>
+        /// <item><description>Tag keys must be unique for the same template. If two tags with the same key but different values are set for a template, the new value overwrites the old value.</description></item>
+        /// <item><description>This feature applies only to China site domestic text messages of Short Message Service.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit of this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13792,18 +15828,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tags can mark resources, allowing enterprises or individuals to classify templates of the same type for easier search and resource aggregation. Call this operation to bind tags to SMS templates.</para>
+        /// <para>Tags can mark resources, allowing enterprises or individuals to categorize templates of the same type for easier search and resource aggregation. Calls this operation to attach tags to SMS templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each template can be bound to up to 20 tags.</description></item>
-        /// <item><description>The tag key (Key) must be unique within the same template. If a template has two tags with the same Key but different Values, the new value overwrites the old value.</description></item>
-        /// <item><description>This feature is only available for domestic text messages of Short Message Service on the China site.</description></item>
+        /// <item><description>Each template can have up to 20 tags attached.</description></item>
+        /// <item><description>Tag keys must be unique for the same template. If two tags with the same key but different values are set for a template, the new value overwrites the old value.</description></item>
+        /// <item><description>This feature applies only to China site domestic text messages of Short Message Service.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit of this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13873,18 +15909,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tags can mark resources, allowing enterprises or individuals to classify templates of the same type for easier search and resource aggregation. Call this operation to bind tags to SMS templates.</para>
+        /// <para>Tags can mark resources, allowing enterprises or individuals to categorize templates of the same type for easier search and resource aggregation. Calls this operation to attach tags to SMS templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each template can be bound to up to 20 tags.</description></item>
-        /// <item><description>The tag key (Key) must be unique within the same template. If a template has two tags with the same Key but different Values, the new value overwrites the old value.</description></item>
-        /// <item><description>This feature is only available for domestic text messages of Short Message Service on the China site.</description></item>
+        /// <item><description>Each template can have up to 20 tags attached.</description></item>
+        /// <item><description>Tag keys must be unique for the same template. If two tags with the same key but different values are set for a template, the new value overwrites the old value.</description></item>
+        /// <item><description>This feature applies only to China site domestic text messages of Short Message Service.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit of this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13902,18 +15938,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tags can mark resources, allowing enterprises or individuals to classify templates of the same type for easier search and resource aggregation. Call this operation to bind tags to SMS templates.</para>
+        /// <para>Tags can mark resources, allowing enterprises or individuals to categorize templates of the same type for easier search and resource aggregation. Calls this operation to attach tags to SMS templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each template can be bound to up to 20 tags.</description></item>
-        /// <item><description>The tag key (Key) must be unique within the same template. If a template has two tags with the same Key but different Values, the new value overwrites the old value.</description></item>
-        /// <item><description>This feature is only available for domestic text messages of Short Message Service on the China site.</description></item>
+        /// <item><description>Each template can have up to 20 tags attached.</description></item>
+        /// <item><description>Tag keys must be unique for the same template. If two tags with the same key but different values are set for a template, the new value overwrites the old value.</description></item>
+        /// <item><description>This feature applies only to China site domestic text messages of Short Message Service.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit of this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
+        /// <para>The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14299,8 +16335,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>编辑5g签名</para>
+        /// <para>Modifies the signature information of an existing 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Use the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation to upgrade a text SMS signature to a 5G message signature.</para>
+        /// <h2>Instructions</h2>
+        /// <list type="bullet">
+        /// <item><description>The edited signature information is resubmitted for review and takes effect after approval.</description></item>
+        /// <item><description>The signature name SignName cannot be modified. It is used only to locate the 5G signature to edit.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for this operation is 50 calls per second per user. Requests that exceed this limit are throttled. Use this operation responsibly.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateRCSSignatureRequest
@@ -14316,14 +16365,6 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackgroundImage))
-            {
-                query["BackgroundImage"] = request.BackgroundImage;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BubbleColor))
-            {
-                query["BubbleColor"] = request.BubbleColor;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Category))
             {
                 query["Category"] = request.Category;
@@ -14389,8 +16430,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>编辑5g签名</para>
+        /// <para>Modifies the signature information of an existing 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Use the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation to upgrade a text SMS signature to a 5G message signature.</para>
+        /// <h2>Instructions</h2>
+        /// <list type="bullet">
+        /// <item><description>The edited signature information is resubmitted for review and takes effect after approval.</description></item>
+        /// <item><description>The signature name SignName cannot be modified. It is used only to locate the 5G signature to edit.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for this operation is 50 calls per second per user. Requests that exceed this limit are throttled. Use this operation responsibly.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateRCSSignatureRequest
@@ -14406,14 +16460,6 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackgroundImage))
-            {
-                query["BackgroundImage"] = request.BackgroundImage;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BubbleColor))
-            {
-                query["BubbleColor"] = request.BubbleColor;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Category))
             {
                 query["Category"] = request.Category;
@@ -14479,8 +16525,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>编辑5g签名</para>
+        /// <para>Modifies the signature information of an existing 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Use the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation to upgrade a text SMS signature to a 5G message signature.</para>
+        /// <h2>Instructions</h2>
+        /// <list type="bullet">
+        /// <item><description>The edited signature information is resubmitted for review and takes effect after approval.</description></item>
+        /// <item><description>The signature name SignName cannot be modified. It is used only to locate the 5G signature to edit.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for this operation is 50 calls per second per user. Requests that exceed this limit are throttled. Use this operation responsibly.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateRCSSignatureRequest
@@ -14497,8 +16556,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>编辑5g签名</para>
+        /// <para>Modifies the signature information of an existing 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Use the <a href="~~UpgradeToRCSSignature~~">UpgradeToRCSSignature</a> operation to upgrade a text SMS signature to a 5G message signature.</para>
+        /// <h2>Instructions</h2>
+        /// <list type="bullet">
+        /// <item><description>The edited signature information is resubmitted for review and takes effect after approval.</description></item>
+        /// <item><description>The signature name SignName cannot be modified. It is used only to locate the 5G signature to edit.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for this operation is 50 calls per second per user. Requests that exceed this limit are throttled. Use this operation responsibly.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateRCSSignatureRequest
@@ -14515,16 +16587,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you need to update SMS qualification information, you can submit a modification request through this API. After submission, it will re-enter the review process.</para>
+        /// <para>Submits a modification request to update SMS qualification information. The qualification re-enters the review process after submission.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Qualifications under review do not support modification. Please wait for the review process to finish, or <a href="https://dysms.console.aliyun.com/domestic/text/qualification">withdraw the application</a> in the SMS Service console before making modifications.</description></item>
-        /// <item><description>The modified SMS qualification <b>must be re-reviewed</b> (including qualifications that have already passed review). Please upload materials that meet the specifications according to the <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification Material Description</a>.</description></item>
-        /// <item><description><b>Modification is not supported</b> for the qualification name, application purpose, or unified social credit code.</description></item>
-        /// <item><description>Batch modification of SMS qualifications is not supported. It is recommended to leave at least 5 seconds between modifications.</description></item>
+        /// <item><description>Qualifications under review cannot be modified. Wait for the review process to finish or <a href="https://dysms.console.aliyun.com/domestic/text/qualification">withdraw the application</a> in the Short Message Service console before making modifications.</description></item>
+        /// <item><description>Modified SMS qualifications <b>must be reviewed again</b> (including approved qualifications). Upload materials that meet the specifications according to the <a href="https://help.aliyun.com/document_detail/2384377.html">qualification material instructions</a>.</description></item>
+        /// <item><description>You <b>cannot modify</b> the qualification name, application purpose, or unified social credit code.</description></item>
+        /// <item><description>Batch modification of SMS qualifications is not supported. Leave an interval of at least 5 seconds between modifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14665,16 +16737,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you need to update SMS qualification information, you can submit a modification request through this API. After submission, it will re-enter the review process.</para>
+        /// <para>Submits a modification request to update SMS qualification information. The qualification re-enters the review process after submission.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Qualifications under review do not support modification. Please wait for the review process to finish, or <a href="https://dysms.console.aliyun.com/domestic/text/qualification">withdraw the application</a> in the SMS Service console before making modifications.</description></item>
-        /// <item><description>The modified SMS qualification <b>must be re-reviewed</b> (including qualifications that have already passed review). Please upload materials that meet the specifications according to the <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification Material Description</a>.</description></item>
-        /// <item><description><b>Modification is not supported</b> for the qualification name, application purpose, or unified social credit code.</description></item>
-        /// <item><description>Batch modification of SMS qualifications is not supported. It is recommended to leave at least 5 seconds between modifications.</description></item>
+        /// <item><description>Qualifications under review cannot be modified. Wait for the review process to finish or <a href="https://dysms.console.aliyun.com/domestic/text/qualification">withdraw the application</a> in the Short Message Service console before making modifications.</description></item>
+        /// <item><description>Modified SMS qualifications <b>must be reviewed again</b> (including approved qualifications). Upload materials that meet the specifications according to the <a href="https://help.aliyun.com/document_detail/2384377.html">qualification material instructions</a>.</description></item>
+        /// <item><description>You <b>cannot modify</b> the qualification name, application purpose, or unified social credit code.</description></item>
+        /// <item><description>Batch modification of SMS qualifications is not supported. Leave an interval of at least 5 seconds between modifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14815,16 +16887,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you need to update SMS qualification information, you can submit a modification request through this API. After submission, it will re-enter the review process.</para>
+        /// <para>Submits a modification request to update SMS qualification information. The qualification re-enters the review process after submission.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Qualifications under review do not support modification. Please wait for the review process to finish, or <a href="https://dysms.console.aliyun.com/domestic/text/qualification">withdraw the application</a> in the SMS Service console before making modifications.</description></item>
-        /// <item><description>The modified SMS qualification <b>must be re-reviewed</b> (including qualifications that have already passed review). Please upload materials that meet the specifications according to the <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification Material Description</a>.</description></item>
-        /// <item><description><b>Modification is not supported</b> for the qualification name, application purpose, or unified social credit code.</description></item>
-        /// <item><description>Batch modification of SMS qualifications is not supported. It is recommended to leave at least 5 seconds between modifications.</description></item>
+        /// <item><description>Qualifications under review cannot be modified. Wait for the review process to finish or <a href="https://dysms.console.aliyun.com/domestic/text/qualification">withdraw the application</a> in the Short Message Service console before making modifications.</description></item>
+        /// <item><description>Modified SMS qualifications <b>must be reviewed again</b> (including approved qualifications). Upload materials that meet the specifications according to the <a href="https://help.aliyun.com/document_detail/2384377.html">qualification material instructions</a>.</description></item>
+        /// <item><description>You <b>cannot modify</b> the qualification name, application purpose, or unified social credit code.</description></item>
+        /// <item><description>Batch modification of SMS qualifications is not supported. Leave an interval of at least 5 seconds between modifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14843,16 +16915,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you need to update SMS qualification information, you can submit a modification request through this API. After submission, it will re-enter the review process.</para>
+        /// <para>Submits a modification request to update SMS qualification information. The qualification re-enters the review process after submission.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Qualifications under review do not support modification. Please wait for the review process to finish, or <a href="https://dysms.console.aliyun.com/domestic/text/qualification">withdraw the application</a> in the SMS Service console before making modifications.</description></item>
-        /// <item><description>The modified SMS qualification <b>must be re-reviewed</b> (including qualifications that have already passed review). Please upload materials that meet the specifications according to the <a href="https://help.aliyun.com/document_detail/2384377.html">Qualification Material Description</a>.</description></item>
-        /// <item><description><b>Modification is not supported</b> for the qualification name, application purpose, or unified social credit code.</description></item>
-        /// <item><description>Batch modification of SMS qualifications is not supported. It is recommended to leave at least 5 seconds between modifications.</description></item>
+        /// <item><description>Qualifications under review cannot be modified. Wait for the review process to finish or <a href="https://dysms.console.aliyun.com/domestic/text/qualification">withdraw the application</a> in the Short Message Service console before making modifications.</description></item>
+        /// <item><description>Modified SMS qualifications <b>must be reviewed again</b> (including approved qualifications). Upload materials that meet the specifications according to the <a href="https://help.aliyun.com/document_detail/2384377.html">qualification material instructions</a>.</description></item>
+        /// <item><description>You <b>cannot modify</b> the qualification name, application purpose, or unified social credit code.</description></item>
+        /// <item><description>Batch modification of SMS qualifications is not supported. Leave an interval of at least 5 seconds between modifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14871,16 +16943,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can modify rejected or approved signatures. A modified signature is automatically submitted for review, and its status changes to pending review.</para>
+        /// <para>Modifies SMS signatures that have failed the review or have been approved. After the modification, an autocommit is performed to commit the signature for review, and the signature enters the pending review state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the updates to the signature and template APIs, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Updating Signature &amp; Template APIs for Short Message Service</a>.</description></item>
-        /// <item><description>You can modify signatures that are either <b>rejected</b> or <b>approved</b>. For guidance on handling review failures, see <a href="https://help.aliyun.com/document_detail/65990.html">Handling signature review failures</a>. Call this API to modify and resubmit the signature for review.</description></item>
-        /// <item><description>You cannot use this API to edit the name of a <b>rejected</b> signature. To edit the name, go to the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a>.</description></item>
-        /// <item><description>Signatures you request using this API are synchronized with the Short Message Service console. For information on managing signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">Signatures</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>You can modify signatures that <b>failed the review</b> or <b>have been approved</b>. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. Call this API operation to modify the signature and resubmit it for review.</description></item>
+        /// <item><description>This API operation does not support editing the name of a signature that <b>failed the review</b>. To edit the name, go to the console. <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service signature console</a>.</description></item>
+        /// <item><description>Signature information applied for through API operations is synchronized to the Short Message Service console. For related operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14981,16 +17053,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can modify rejected or approved signatures. A modified signature is automatically submitted for review, and its status changes to pending review.</para>
+        /// <para>Modifies SMS signatures that have failed the review or have been approved. After the modification, an autocommit is performed to commit the signature for review, and the signature enters the pending review state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the updates to the signature and template APIs, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Updating Signature &amp; Template APIs for Short Message Service</a>.</description></item>
-        /// <item><description>You can modify signatures that are either <b>rejected</b> or <b>approved</b>. For guidance on handling review failures, see <a href="https://help.aliyun.com/document_detail/65990.html">Handling signature review failures</a>. Call this API to modify and resubmit the signature for review.</description></item>
-        /// <item><description>You cannot use this API to edit the name of a <b>rejected</b> signature. To edit the name, go to the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a>.</description></item>
-        /// <item><description>Signatures you request using this API are synchronized with the Short Message Service console. For information on managing signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">Signatures</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>You can modify signatures that <b>failed the review</b> or <b>have been approved</b>. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. Call this API operation to modify the signature and resubmit it for review.</description></item>
+        /// <item><description>This API operation does not support editing the name of a signature that <b>failed the review</b>. To edit the name, go to the console. <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service signature console</a>.</description></item>
+        /// <item><description>Signature information applied for through API operations is synchronized to the Short Message Service console. For related operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15091,16 +17163,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can modify rejected or approved signatures. A modified signature is automatically submitted for review, and its status changes to pending review.</para>
+        /// <para>Modifies SMS signatures that have failed the review or have been approved. After the modification, an autocommit is performed to commit the signature for review, and the signature enters the pending review state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the updates to the signature and template APIs, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Updating Signature &amp; Template APIs for Short Message Service</a>.</description></item>
-        /// <item><description>You can modify signatures that are either <b>rejected</b> or <b>approved</b>. For guidance on handling review failures, see <a href="https://help.aliyun.com/document_detail/65990.html">Handling signature review failures</a>. Call this API to modify and resubmit the signature for review.</description></item>
-        /// <item><description>You cannot use this API to edit the name of a <b>rejected</b> signature. To edit the name, go to the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a>.</description></item>
-        /// <item><description>Signatures you request using this API are synchronized with the Short Message Service console. For information on managing signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">Signatures</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>You can modify signatures that <b>failed the review</b> or <b>have been approved</b>. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. Call this API operation to modify the signature and resubmit it for review.</description></item>
+        /// <item><description>This API operation does not support editing the name of a signature that <b>failed the review</b>. To edit the name, go to the console. <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service signature console</a>.</description></item>
+        /// <item><description>Signature information applied for through API operations is synchronized to the Short Message Service console. For related operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15119,16 +17191,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can modify rejected or approved signatures. A modified signature is automatically submitted for review, and its status changes to pending review.</para>
+        /// <para>Modifies SMS signatures that have failed the review or have been approved. After the modification, an autocommit is performed to commit the signature for review, and the signature enters the pending review state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the updates to the signature and template APIs, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Updating Signature &amp; Template APIs for Short Message Service</a>.</description></item>
-        /// <item><description>You can modify signatures that are either <b>rejected</b> or <b>approved</b>. For guidance on handling review failures, see <a href="https://help.aliyun.com/document_detail/65990.html">Handling signature review failures</a>. Call this API to modify and resubmit the signature for review.</description></item>
-        /// <item><description>You cannot use this API to edit the name of a <b>rejected</b> signature. To edit the name, go to the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a>.</description></item>
-        /// <item><description>Signatures you request using this API are synchronized with the Short Message Service console. For information on managing signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">Signatures</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
+        /// <item><description>You can modify signatures that <b>failed the review</b> or <b>have been approved</b>. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>. Call this API operation to modify the signature and resubmit it for review.</description></item>
+        /// <item><description>This API operation does not support editing the name of a signature that <b>failed the review</b>. To edit the name, go to the console. <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service signature console</a>.</description></item>
+        /// <item><description>Signature information applied for through API operations is synchronized to the Short Message Service console. For related operations on signatures in the console, see <a href="https://help.aliyun.com/document_detail/108073.html">SMS signatures</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15147,18 +17219,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API modifies a template that failed review and automatically resubmits it.</para>
+        /// <para>Modifies an SMS template that failed the review. The modified template is automatically submitted for review after this operation is called.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the changes to the signature and template APIs, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Updating Signature &amp; Template APIs for Short Message Service</a>.</description></item>
-        /// <item><description>You can only modify templates that have failed review. For troubleshooting, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling failed SMS template reviews</a>. After modifying a template with this API, you must resubmit it for review.</description></item>
-        /// <item><description>Template changes made using this API are synchronized with the Short Message Service console. To learn more about managing templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and Related operations for Short Message Service</a>.</description></item>
+        /// <item><description>Only templates that failed the review can be modified. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, modify the template by calling this operation, and resubmit it for review.</description></item>
+        /// <item><description>Template modifications made through this operation are synchronized to the Short Message Service console. For console-based Related operations, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this API is 1,000 queries per second per user. If you exceed this limit, your API calls will be throttled. This can affect your business, so please use the API responsibly.</para>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -15213,6 +17285,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaleSkuCode))
+            {
+                query["SaleSkuCode"] = request.SaleSkuCode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
             {
                 query["TemplateCode"] = request.TemplateCode;
@@ -15258,18 +17334,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API modifies a template that failed review and automatically resubmits it.</para>
+        /// <para>Modifies an SMS template that failed the review. The modified template is automatically submitted for review after this operation is called.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the changes to the signature and template APIs, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Updating Signature &amp; Template APIs for Short Message Service</a>.</description></item>
-        /// <item><description>You can only modify templates that have failed review. For troubleshooting, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling failed SMS template reviews</a>. After modifying a template with this API, you must resubmit it for review.</description></item>
-        /// <item><description>Template changes made using this API are synchronized with the Short Message Service console. To learn more about managing templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and Related operations for Short Message Service</a>.</description></item>
+        /// <item><description>Only templates that failed the review can be modified. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, modify the template by calling this operation, and resubmit it for review.</description></item>
+        /// <item><description>Template modifications made through this operation are synchronized to the Short Message Service console. For console-based Related operations, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this API is 1,000 queries per second per user. If you exceed this limit, your API calls will be throttled. This can affect your business, so please use the API responsibly.</para>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -15324,6 +17400,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaleSkuCode))
+            {
+                query["SaleSkuCode"] = request.SaleSkuCode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
             {
                 query["TemplateCode"] = request.TemplateCode;
@@ -15369,18 +17449,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API modifies a template that failed review and automatically resubmits it.</para>
+        /// <para>Modifies an SMS template that failed the review. The modified template is automatically submitted for review after this operation is called.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the changes to the signature and template APIs, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Updating Signature &amp; Template APIs for Short Message Service</a>.</description></item>
-        /// <item><description>You can only modify templates that have failed review. For troubleshooting, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling failed SMS template reviews</a>. After modifying a template with this API, you must resubmit it for review.</description></item>
-        /// <item><description>Template changes made using this API are synchronized with the Short Message Service console. To learn more about managing templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and Related operations for Short Message Service</a>.</description></item>
+        /// <item><description>Only templates that failed the review can be modified. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, modify the template by calling this operation, and resubmit it for review.</description></item>
+        /// <item><description>Template modifications made through this operation are synchronized to the Short Message Service console. For console-based Related operations, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this API is 1,000 queries per second per user. If you exceed this limit, your API calls will be throttled. This can affect your business, so please use the API responsibly.</para>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15398,18 +17478,18 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API modifies a template that failed review and automatically resubmits it.</para>
+        /// <para>Modifies an SMS template that failed the review. The modified template is automatically submitted for review after this operation is called.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>For details about the changes to the signature and template APIs, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on Updating Signature &amp; Template APIs for Short Message Service</a>.</description></item>
-        /// <item><description>You can only modify templates that have failed review. For troubleshooting, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling failed SMS template reviews</a>. After modifying a template with this API, you must resubmit it for review.</description></item>
-        /// <item><description>Template changes made using this API are synchronized with the Short Message Service console. To learn more about managing templates in the console, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
+        /// <item><description>For details about the changes between the new and original operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating signature and Related operations for Short Message Service</a>.</description></item>
+        /// <item><description>Only templates that failed the review can be modified. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, modify the template by calling this operation, and resubmit it for review.</description></item>
+        /// <item><description>Template modifications made through this operation are synchronized to the Short Message Service console. For console-based Related operations, see <a href="https://help.aliyun.com/document_detail/108085.html">SMS templates</a>.</description></item>
         /// </list>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for this API is 1,000 queries per second per user. If you exceed this limit, your API calls will be throttled. This can affect your business, so please use the API responsibly.</para>
+        /// <para>The single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15427,8 +17507,23 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>升级文本短信为5g签名</para>
+        /// <para>Upgrades an approved SMS signature to a 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Upgrades an approved SMS signature to a 5G message signature. After a successful upgrade, the system assigns a unique SignId and ChatbotCode to the signature for use in subsequent 5G message sending.</para>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>You have created an SMS signature in the SMS console, and the signature approval status is <b>Approved</b>.</description></item>
+        /// <item><description>You have activated the 5G message service.</description></item>
+        /// </list>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>After you submit a signature upgrade, the carrier must review it.</description></item>
+        /// <item><description>The fileKey for the Logo and BackgroundImage parameters must be obtained by uploading files through the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpgradeToRCSSignatureRequest
@@ -15444,14 +17539,6 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackgroundImage))
-            {
-                query["BackgroundImage"] = request.BackgroundImage;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BubbleColor))
-            {
-                query["BubbleColor"] = request.BubbleColor;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Category))
             {
                 query["Category"] = request.Category;
@@ -15517,8 +17604,23 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>升级文本短信为5g签名</para>
+        /// <para>Upgrades an approved SMS signature to a 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Upgrades an approved SMS signature to a 5G message signature. After a successful upgrade, the system assigns a unique SignId and ChatbotCode to the signature for use in subsequent 5G message sending.</para>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>You have created an SMS signature in the SMS console, and the signature approval status is <b>Approved</b>.</description></item>
+        /// <item><description>You have activated the 5G message service.</description></item>
+        /// </list>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>After you submit a signature upgrade, the carrier must review it.</description></item>
+        /// <item><description>The fileKey for the Logo and BackgroundImage parameters must be obtained by uploading files through the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpgradeToRCSSignatureRequest
@@ -15534,14 +17636,6 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackgroundImage))
-            {
-                query["BackgroundImage"] = request.BackgroundImage;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BubbleColor))
-            {
-                query["BubbleColor"] = request.BubbleColor;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Category))
             {
                 query["Category"] = request.Category;
@@ -15607,8 +17701,23 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>升级文本短信为5g签名</para>
+        /// <para>Upgrades an approved SMS signature to a 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Upgrades an approved SMS signature to a 5G message signature. After a successful upgrade, the system assigns a unique SignId and ChatbotCode to the signature for use in subsequent 5G message sending.</para>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>You have created an SMS signature in the SMS console, and the signature approval status is <b>Approved</b>.</description></item>
+        /// <item><description>You have activated the 5G message service.</description></item>
+        /// </list>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>After you submit a signature upgrade, the carrier must review it.</description></item>
+        /// <item><description>The fileKey for the Logo and BackgroundImage parameters must be obtained by uploading files through the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpgradeToRCSSignatureRequest
@@ -15625,8 +17734,23 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>升级文本短信为5g签名</para>
+        /// <para>Upgrades an approved SMS signature to a 5G message signature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Upgrades an approved SMS signature to a 5G message signature. After a successful upgrade, the system assigns a unique SignId and ChatbotCode to the signature for use in subsequent 5G message sending.</para>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>You have created an SMS signature in the SMS console, and the signature approval status is <b>Approved</b>.</description></item>
+        /// <item><description>You have activated the 5G message service.</description></item>
+        /// </list>
+        /// <h2>Usage notes</h2>
+        /// <list type="bullet">
+        /// <item><description>After you submit a signature upgrade, the carrier must review it.</description></item>
+        /// <item><description>The fileKey for the Logo and BackgroundImage parameters must be obtained by uploading files through the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpgradeToRCSSignatureRequest
@@ -15643,14 +17767,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>When applying for SMS qualification, the administrator\&quot;s phone number must be verified. This operation verifies the phone number and the received verification code.</para>
+        /// <para>Verifies the phone number and the verification code received when applying for SMS qualifications, which requires administrator phone number verification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Call the <a href="~~RequiredPhoneCode~~">RequiredPhoneCode</a> operation first. Alibaba Cloud sends an SMS verification code to the phone number that you provided.</description></item>
-        /// <item><description>This operation does not affect the SMS qualification application process and is used only to verify the SMS verification code. When you submit the actual application, pass the verification code into the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">SubmitSmsQualification</a> operation.</description></item>
+        /// <item><description>Call the <a href="~~RequiredPhoneCode~~">Get phone verification code</a> operation first. Alibaba Cloud will send an SMS verification code to the phone number you provided.</description></item>
+        /// <item><description>This operation does not affect the SMS qualification application process and is only used to verify the SMS verification code. When actually applying, pass the verification code in the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">Apply for SMS qualification</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15709,14 +17833,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>When applying for SMS qualification, the administrator\&quot;s phone number must be verified. This operation verifies the phone number and the received verification code.</para>
+        /// <para>Verifies the phone number and the verification code received when applying for SMS qualifications, which requires administrator phone number verification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Call the <a href="~~RequiredPhoneCode~~">RequiredPhoneCode</a> operation first. Alibaba Cloud sends an SMS verification code to the phone number that you provided.</description></item>
-        /// <item><description>This operation does not affect the SMS qualification application process and is used only to verify the SMS verification code. When you submit the actual application, pass the verification code into the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">SubmitSmsQualification</a> operation.</description></item>
+        /// <item><description>Call the <a href="~~RequiredPhoneCode~~">Get phone verification code</a> operation first. Alibaba Cloud will send an SMS verification code to the phone number you provided.</description></item>
+        /// <item><description>This operation does not affect the SMS qualification application process and is only used to verify the SMS verification code. When actually applying, pass the verification code in the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">Apply for SMS qualification</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15775,14 +17899,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>When applying for SMS qualification, the administrator\&quot;s phone number must be verified. This operation verifies the phone number and the received verification code.</para>
+        /// <para>Verifies the phone number and the verification code received when applying for SMS qualifications, which requires administrator phone number verification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Call the <a href="~~RequiredPhoneCode~~">RequiredPhoneCode</a> operation first. Alibaba Cloud sends an SMS verification code to the phone number that you provided.</description></item>
-        /// <item><description>This operation does not affect the SMS qualification application process and is used only to verify the SMS verification code. When you submit the actual application, pass the verification code into the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">SubmitSmsQualification</a> operation.</description></item>
+        /// <item><description>Call the <a href="~~RequiredPhoneCode~~">Get phone verification code</a> operation first. Alibaba Cloud will send an SMS verification code to the phone number you provided.</description></item>
+        /// <item><description>This operation does not affect the SMS qualification application process and is only used to verify the SMS verification code. When actually applying, pass the verification code in the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">Apply for SMS qualification</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15801,14 +17925,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>When applying for SMS qualification, the administrator\&quot;s phone number must be verified. This operation verifies the phone number and the received verification code.</para>
+        /// <para>Verifies the phone number and the verification code received when applying for SMS qualifications, which requires administrator phone number verification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Call the <a href="~~RequiredPhoneCode~~">RequiredPhoneCode</a> operation first. Alibaba Cloud sends an SMS verification code to the phone number that you provided.</description></item>
-        /// <item><description>This operation does not affect the SMS qualification application process and is used only to verify the SMS verification code. When you submit the actual application, pass the verification code into the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">SubmitSmsQualification</a> operation.</description></item>
+        /// <item><description>Call the <a href="~~RequiredPhoneCode~~">Get phone verification code</a> operation first. Alibaba Cloud will send an SMS verification code to the phone number you provided.</description></item>
+        /// <item><description>This operation does not affect the SMS qualification application process and is only used to verify the SMS verification code. When actually applying, pass the verification code in the <c>CertifyCode</c> parameter of the <a href="~~SubmitSmsQualification~~">Apply for SMS qualification</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 

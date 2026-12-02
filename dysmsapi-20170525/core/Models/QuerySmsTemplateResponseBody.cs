@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QuerySmsTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code of the request.</para>
+        /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description><para>OK indicates that the request was successful.</para>
-        /// </description></item>
-        /// <item><description><para>For a list of other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</para>
-        /// </description></item>
+        /// <item><description>A value of OK indicates that the request is successful.</description></item>
+        /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The time when the template was created.</para>
+        /// <para>The time when the SMS template was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-06-03 10:02:34</para>
@@ -46,16 +44,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The review notes for the template.</para>
+        /// <para>The template review remark.</para>
         /// <list type="bullet">
-        /// <item><description><para>If the review status is <b>Approved</b> or <b>Reviewing</b>, the message &quot;No review remarks&quot; is returned.</para>
-        /// </description></item>
-        /// <item><description><para>If the review status is <b>Rejected</b>, the reason for the rejection is returned.</para>
-        /// </description></item>
+        /// <item><description>If the review status is <b>Approved</b> or <b>Under review</b>, Reason returns &quot;No review remark&quot;.</description></item>
+        /// <item><description>If the review status is <b>Rejected</b>, Reason returns the specific cause of the rejection.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>无审批备注</para>
+        /// <para>No review remark</para>
         /// </summary>
         [NameInMap("Reason")]
         [Validation(Required=false)]
@@ -72,7 +68,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The template code.</para>
+        /// <para>The SMS template code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SMS_1525****</para>
@@ -82,36 +78,32 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string TemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The template content.</para>
+        /// <para>The SMS template content.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>亲爱的会员！阿里云短信服务祝您新年快乐！</para>
+        /// <para>Dear member! Alibaba Cloud SMS wishes you a Happy New Year!</para>
         /// </summary>
         [NameInMap("TemplateContent")]
         [Validation(Required=false)]
         public string TemplateContent { get; set; }
 
         /// <summary>
-        /// <para>The template name.</para>
+        /// <para>The SMS template name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>通知短信</para>
+        /// <para>SMS notification</para>
         /// </summary>
         [NameInMap("TemplateName")]
         [Validation(Required=false)]
         public string TemplateName { get; set; }
 
         /// <summary>
-        /// <para>The review status of the template. Valid values:</para>
+        /// <para>The template review status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: Reviewing.</para>
-        /// </description></item>
-        /// <item><description><para><b>1</b>: Approved.</para>
-        /// </description></item>
-        /// <item><description><para><b>2</b>: Rejected. The reason for the rejection is returned in the response. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling a failed review</a>. You can then call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API or modify the template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</para>
-        /// </description></item>
-        /// <item><description><para><b>10</b>: Canceled.</para>
-        /// </description></item>
+        /// <item><description><b>0</b>: Under review.</description></item>
+        /// <item><description><b>1</b>: Approved.</description></item>
+        /// <item><description><b>2</b>: Rejected. The cause of the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API operation, or modify the SMS template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</description></item>
+        /// <item><description><b>10</b>: Review canceled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -122,16 +114,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public int? TemplateStatus { get; set; }
 
         /// <summary>
-        /// <para>The message type. Valid values:</para>
+        /// <para>The SMS type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: Verification code.</para>
-        /// </description></item>
-        /// <item><description><para><b>1</b>: Message notification.</para>
-        /// </description></item>
-        /// <item><description><para><b>2</b>: Promotional message.</para>
-        /// </description></item>
-        /// <item><description><para><b>3</b>: International message.</para>
-        /// </description></item>
+        /// <item><description><b>0</b>: Verification code.</description></item>
+        /// <item><description><b>1</b>: SMS notification.</description></item>
+        /// <item><description><b>2</b>: Promotional message.</description></item>
+        /// <item><description><b>3</b>: International and Hong Kong, Macao, and Taiwan message.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

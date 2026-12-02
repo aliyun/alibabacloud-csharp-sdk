@@ -22,15 +22,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The signature name. The signature must be applied for by your account.</para>
+        /// <para>The name of the signature. The signature must be applied for by using the current account.</para>
         /// <list type="bullet">
-        /// <item><description>After you call the <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a> operation, obtain the signature name from the response.</description></item>
-        /// <item><description>View the signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signatures</a> page.</description></item>
+        /// <item><description>Obtain the name from the response parameters after you call the <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a> operation.</description></item>
+        /// <item><description>View the signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云</para>
+        /// <para>Alibaba Cloud</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QuerySmsAppIcpRecordRequest : TeaModel {
         /// <summary>
-        /// <para>A list of icp record entity IDs.</para>
+        /// <para>The list of ICP filing entity IDs.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("AppIcpRecordIdList")]

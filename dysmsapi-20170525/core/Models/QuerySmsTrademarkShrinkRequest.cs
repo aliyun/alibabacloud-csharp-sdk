@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>A list of trademark IDs.</para>
+        /// <para>The list of trademark entity IDs.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("TrademarkIdList")]

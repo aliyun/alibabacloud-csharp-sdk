@@ -10,23 +10,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class CreateCardSmsTemplateShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The vendors to which the template will be submitted. Valid values:</para>
+        /// <para>The manufacturers to which the template is submitted. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>HuaWei</b>: Huawei</para>
-        /// </description></item>
-        /// <item><description><para><b>XiaoMi</b>: Xiaomi</para>
-        /// </description></item>
-        /// <item><description><para><b>OPPO</b>: OPPO</para>
-        /// </description></item>
-        /// <item><description><para><b>VIVO</b>: VIVO</para>
-        /// </description></item>
-        /// <item><description><para><b>MEIZU</b>: MEIZU</para>
-        /// </description></item>
-        /// <item><description><para><b>HONOR</b>: HONOR</para>
-        /// </description></item>
+        /// <item><description><b>HuaWei</b>: Huawei.</description></item>
+        /// <item><description><b>XiaoMi</b>: Xiaomi.</description></item>
+        /// <item><description><b>OPPO</b>: OPPO.</description></item>
+        /// <item><description><b>VIVO</b>: VIVO.</description></item>
+        /// <item><description><b>MEIZU</b>: Meizu.</description></item>
+        /// <item><description><b>HONOR</b>: Honor.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system automatically submits the template to all supported mobile phone vendors.</para>
+        /// <para>If this parameter is not specified, the system automatically matches the mobile phone manufacturers that support the template.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -37,10 +31,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Factorys { get; set; }
 
         /// <summary>
-        /// <para>A description of the template.</para>
+        /// <para>The description of the uploaded template.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>图文类模板</para>
+        /// <para>Image-text template.</para>
         /// </summary>
         [NameInMap("Memo")]
         [Validation(Required=false)]
@@ -50,10 +44,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>The content of the card SMS template.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>For more information about the <c>Template</c>, <c>ExtendInfo</c>, <c>TemplateContent</c>, <c>TmpCard</c>, and <c>Action</c> fields, see <a href="https://help.aliyun.com/document_detail/434929.html">Card SMS template parameters</a>.</para>
-        /// </description></item>
-        /// <item><description><para>The content structure varies based on the type of card SMS template. For more information, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</para>
-        /// </description></item>
+        /// <item><description>For descriptions of fields such as Template, ExtendInfo, TemplateContent, TmpCard, and Action, see <a href="https://help.aliyun.com/document_detail/434929.html">Card SMS template parameter field descriptions</a>.</description></item>
+        /// <item><description>The content structure varies depending on the type of card SMS template. For more information, see <a href="https://help.aliyun.com/document_detail/435361.html">Card SMS template examples</a>.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>
@@ -61,7 +53,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <b>Example:</b>
         /// <para>{
         ///        &quot;extendInfo&quot;:{
-        ///               &quot;scene&quot;:&quot;HMOVM图文&quot;,
+        ///               &quot;scene&quot;:&quot;HMOVM image-text&quot;,
         ///               &quot;purpose&quot;:&quot;2&quot;,
         ///               &quot;userExt&quot;:{
         ///                      &quot;outId&quot;:&quot;1234554321&quot;
@@ -78,7 +70,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         ///                                           &quot;actionType&quot;:&quot;OPEN_APP&quot;,
         ///                                           &quot;action&quot;:{
         ///                                                  &quot;target&quot;:&quot;<a href="https://s.tb.cn/c.KxzZ">https://s.tb.cn/c.KxzZ</a>&quot;,
-        ///                                                  &quot;merchantName&quot;:&quot;测试-图文模板&quot;,
+        ///                                                  &quot;merchantName&quot;:&quot;Test-Image-text template&quot;,
         ///                                                  &quot;packageName&quot;:[
         ///                                                         &quot;com.taobao.taobao&quot;],
         ///                                                  &quot;floorUrl&quot;:&quot;<a href="https://s.tb.cn/c.KxzZ">https://s.tb.cn/c.KxzZ</a>&quot;
@@ -87,31 +79,31 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         ///                                    },
         ///                                    {
         ///                                           &quot;type&quot;:&quot;TEXT&quot;,
-        ///                                           &quot;content&quot;:&quot;测试- BENZ AMG 2020 试驾邀请&quot;,
+        ///                                           &quot;content&quot;:&quot;Test- BENZ AMG 2020 Test Drive Invitation&quot;,
         ///                                           &quot;isTextTitle&quot;:true,
         ///                                           &quot;positionNumber&quot;:2
         ///                                    },
         ///                                    {
         ///                                           &quot;type&quot;:&quot;TEXT&quot;,
-        ///                                           &quot;content&quot;:&quot;测试-梅赛德斯-奔驰，创新激情永不灭。作为汽车 XXXX&quot;,
+        ///                                           &quot;content&quot;:&quot;Test-Mercedes-Benz, innovation and passion never die. As an automobile XXXX&quot;,
         ///                                           &quot;isTextTitle&quot;:false,
         ///                                           &quot;positionNumber&quot;:3
         ///                                    },
         ///                                    {
         ///                                           &quot;type&quot;:&quot;BUTTON&quot;,
-        ///                                           &quot;content&quot;:&quot;预约试驾&quot;,
+        ///                                           &quot;content&quot;:&quot;Book a test drive&quot;,
         ///                                           &quot;actionType&quot;:&quot;OPEN_BROWSER&quot;,
         ///                                           &quot;action&quot;:{
         ///                                                  &quot;target&quot;:&quot;<a href="https://www.mercedes-benz.com.cn">https://www.mercedes-benz.com.cn</a>&quot;,
-        ///                                                  &quot;merchantName&quot;:&quot;测试-正在跳转梅赛德斯-奔驰&quot;
+        ///                                                  &quot;merchantName&quot;:&quot;Test-Redirecting to Mercedes-Benz&quot;
         /// },
         ///                                           &quot;positionNumber&quot;:4
         ///                                    }]
         ///                      }]
         ///        },
-        ///        &quot;cardSignName&quot;:&quot;阿里云&quot;,
+        ///        &quot;cardSignName&quot;:&quot;Alibaba Cloud&quot;,
         ///        &quot;cardType&quot;:5,
-        ///        &quot;companyName&quot;: &quot;投放企业名称&quot;
+        ///        &quot;companyName&quot;: &quot;Company name&quot;
         /// }</para>
         /// </summary>
         [NameInMap("Template")]
@@ -123,7 +115,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云图文类模板</para>
+        /// <para>Alibaba Cloud image-text template.</para>
         /// </summary>
         [NameInMap("TemplateName")]
         [Validation(Required=false)]

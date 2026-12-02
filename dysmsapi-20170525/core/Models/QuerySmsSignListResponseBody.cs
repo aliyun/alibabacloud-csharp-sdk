@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QuerySmsSignListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code. Valid values:</para>
+        /// <para>The request status code. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>OK: The request was successful.</para>
         /// </description></item>
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: <b>1</b>.</para>
+        /// <para>The current page number. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The number of signatures to return on each page. Default value: <b>10</b>. Valid values: <b>1 to 50</b>.</para>
+        /// <para>The number of signatures displayed per page. Default value: <b>10</b>. Valid values: <b>1 to 50</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -66,14 +66,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of returned results.</para>
+        /// <para>The result list.</para>
         /// </summary>
         [NameInMap("SmsSignList")]
         [Validation(Required=false)]
         public List<QuerySmsSignListResponseBodySmsSignList> SmsSignList { get; set; }
         public class QuerySmsSignListResponseBodySmsSignList : TeaModel {
             /// <summary>
-            /// <para>The APP-ICP filing entity ID.</para>
+            /// <para>The ID of the APP-ICP filing entity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000001***123</para>
@@ -83,15 +83,15 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public long? AppIcpRecordId { get; set; }
 
             /// <summary>
-            /// <para>The audit status of the signature. Valid values:</para>
+            /// <para>The signature approval status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>AUDIT_STATE_INIT</b>: under review.</para>
+            /// <item><description><para><b>AUDIT_STATE_INIT</b>: Under review.</para>
             /// </description></item>
-            /// <item><description><para><b>AUDIT_STATE_PASS</b>: approved.</para>
+            /// <item><description><para><b>AUDIT_STATE_PASS</b>: Approved.</para>
             /// </description></item>
-            /// <item><description><para><b>AUDIT_STATE_NOT_PASS</b>: rejected. You can view the rejection reason in the Reason response parameter.</para>
+            /// <item><description><para><b>AUDIT_STATE_NOT_PASS</b>: Rejected. Check the Reason response parameter for the rejection reason.</para>
             /// </description></item>
-            /// <item><description><para><b>AUDIT_STATE_CANCEL</b>: review canceled.</para>
+            /// <item><description><para><b>AUDIT_STATE_CANCEL</b>: Review canceled.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string AuditStatus { get; set; }
 
             /// <summary>
-            /// <para>The ID of the letter of authorization.</para>
+            /// <para>The ID of the authorization letter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000********1234</para>
@@ -113,23 +113,23 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public long? AuthorizationLetterId { get; set; }
 
             /// <summary>
-            /// <para>The scenario type of the signature. Valid values:</para>
+            /// <para>The signature scenario type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Verification code.</para>
+            /// <item><description><para>Verification code type.</para>
             /// </description></item>
-            /// <item><description><para>General-purpose.</para>
+            /// <item><description><para>General type.</para>
             /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>验证码类型</para>
+            /// <para>Verification code type.</para>
             /// </summary>
             [NameInMap("BusinessType")]
             [Validation(Required=false)]
             public string BusinessType { get; set; }
 
             /// <summary>
-            /// <para>The time when the SMS signature was created. The format is yyyy-MM-dd HH:mm:ss.</para>
+            /// <para>The date and time when the SMS signature was created, in the format of yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-06-04 11:42:17</para>
@@ -139,8 +139,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string CreateDate { get; set; }
 
             /// <summary>
-            /// <para>The order ID.</para>
-            /// <para>This parameter is used by auditors when querying the audit. You must provide this order ID if you need to expedite the audit.</para>
+            /// <para>The ticket number.</para>
+            /// <para>Reviewers use this parameter when querying reviews. Provide this ticket number if you need to expedite the review.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2005098****</para>
@@ -150,11 +150,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string OrderId { get; set; }
 
             /// <summary>
-            /// <para>The audit remarks.</para>
+            /// <para>The review remarks.</para>
             /// <list type="bullet">
-            /// <item><description><para>If the audit status is <b>approved</b> or <b>under review</b>, the Reason parameter is displayed as &quot;No audit remarks&quot;.</para>
+            /// <item><description><para>If the review status is <b>Approved</b> or <b>Under review</b>, the Reason parameter displays &quot;No review remarks&quot;.</para>
             /// </description></item>
-            /// <item><description><para>If the audit status is <b>rejected</b>, the Reason parameter displays the specific reason for the rejection.</para>
+            /// <item><description><para>If the review status is <b>Rejected</b>, the Reason parameter displays the specific reason for rejection.</para>
             /// </description></item>
             /// </list>
             /// </summary>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public QuerySmsSignListResponseBodySmsSignListReason Reason { get; set; }
             public class QuerySmsSignListResponseBodySmsSignListReason : TeaModel {
                 /// <summary>
-                /// <para>The time when the signature was rejected. The format is yyyy-MM-dd HH:mm:ss.</para>
+                /// <para>The time when the signature was rejected, in the format of yyyy-MM-dd HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-06-04 13:35:10</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 /// <para>The reason for the rejection.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>文件不能证明信息真实性，请重新上传。</para>
+                /// <para>The file cannot prove the authenticity of the information. Upload a new file.</para>
                 /// </summary>
                 [NameInMap("RejectInfo")]
                 [Validation(Required=false)]
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 /// <para>The remarks for the rejection.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>文件不能证明信息真实性，请重新上传。</para>
+                /// <para>The file cannot prove the authenticity of the information. Upload a new file.</para>
                 /// </summary>
                 [NameInMap("RejectSubInfo")]
                 [Validation(Required=false)]
@@ -198,14 +198,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             /// <para>The signature name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>阿里云</para>
+            /// <para>Alibaba Cloud.</para>
             /// </summary>
             [NameInMap("SignName")]
             [Validation(Required=false)]
             public string SignName { get; set; }
 
             /// <summary>
-            /// <para>The trademark entity ID.</para>
+            /// <para>The ID of the trademark entity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000009081***</para>
@@ -215,10 +215,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public long? TrademarkId { get; set; }
 
             /// <summary>
-            /// <para>The audit status of the letter of authorization. Valid values:</para>
+            /// <para>The review status of the authorization letter. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: approved.</description></item>
-            /// <item><description>false: not approved (includes all statuses other than approved).</description></item>
+            /// <item><description>true: Approved.</description></item>
+            /// <item><description>false: Not approved (includes all statuses other than approved).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

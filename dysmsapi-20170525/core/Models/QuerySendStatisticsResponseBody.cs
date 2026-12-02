@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class QuerySendStatisticsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. Valid values:</para>
+        /// <para>The request status code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>OK: The request was successful.</para>
+        /// <item><description><para>OK: The request is successful.</para>
         /// </description></item>
-        /// <item><description><para>For other values, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</para>
+        /// <item><description><para>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,21 +26,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QuerySendStatisticsResponseBodyData Data { get; set; }
         public class QuerySendStatisticsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>A list of delivery statistics.</para>
+            /// <para>The list of returned data.</para>
             /// </summary>
             [NameInMap("TargetList")]
             [Validation(Required=false)]
             public List<QuerySendStatisticsResponseBodyDataTargetList> TargetList { get; set; }
             public class QuerySendStatisticsResponseBodyDataTargetList : TeaModel {
                 /// <summary>
-                /// <para>The number of messages with no delivery receipts.</para>
+                /// <para>The number of messages for which no receipts are received.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public long? NoRespondedCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of messages with failed delivery receipts.</para>
+                /// <para>The number of messages for which failed receipts are received.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public long? RespondedFailCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of messages with successful delivery receipts.</para>
+                /// <para>The number of messages for which successful receipts are received.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>17</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public long? RespondedSuccessCount { get; set; }
 
                 /// <summary>
-                /// <para>The date the messages were sent. Format: yyyyMMdd.</para>
+                /// <para>The SMS sending date. Format: yyyyMMdd.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20201010</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
                 public string SendDate { get; set; }
 
                 /// <summary>
-                /// <para>The number of successfully sent messages (billable message count).</para>
+                /// <para>The number of successfully sent messages (billable messages).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of returned entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

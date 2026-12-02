@@ -14,11 +14,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The application description. Describe your business use case for the template.</para>
+        /// <para>The application description for the SMS template. Describe your business scenarios in the description.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>***业务需要</para>
+        /// <para>Required for *** business</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]
@@ -36,14 +36,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>The signature.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>签名</para>
+        /// <para>Signature</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]
         public string SignName { get; set; }
 
         /// <summary>
-        /// <para>An array of objects that define the template content.</para>
+        /// <para>The content array of the SMS template.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("TemplateContents")]
@@ -51,17 +51,17 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public List<CreateDigitalSmsTemplateRequestTemplateContents> TemplateContents { get; set; }
         public class CreateDigitalSmsTemplateRequestTemplateContents : TeaModel {
             /// <summary>
-            /// <para>The file content, converted to a Base64 string. The file must be UTF-8 encoded before the Base64 conversion.</para>
+            /// <para>The Base64-encoded content of the file. Convert the binary array of the file to Base64 by using the UTF-8 encoding format.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>字符</para>
+            /// <para>String</para>
             /// </summary>
             [NameInMap("FileContents")]
             [Validation(Required=false)]
             public string FileContents { get; set; }
 
             /// <summary>
-            /// <para>The file name without the extension.</para>
+            /// <para>The name of the file. Do not include the file name extension.</para>
             /// 
             /// <b>Example:</b>
             /// <para>file-1</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The file size, in bytes.</para>
+            /// <para>The size of the file. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1840901</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
             public int? FileSize { get; set; }
 
             /// <summary>
-            /// <para>The file suffix. Supported formats are <c>txt</c> for text; <c>gif</c>, <c>jpg</c>, and <c>png</c> for images; <c>mp3</c> for audio; and <c>mp4</c> for video. You can upload only one video file per template.</para>
+            /// <para>The file name extension. Text content must be in TXT format. Images support GIF, JPG, and PNG formats. Audio files support the MP3 format. Video files support the MP4 format. Only one video file can be uploaded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>txt</para>
@@ -93,11 +93,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>The template name. The name can contain up to 20 characters.</para>
+        /// <para>The name of the template. The name cannot exceed 20 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>****模板</para>
+        /// <para>****Template</para>
         /// </summary>
         [NameInMap("TemplateName")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class AddShortUrlRequest : TeaModel {
         /// <summary>
-        /// <para>The validity period of the short URL, in days. The maximum value is 90.</para>
+        /// <para>The validity period of the short URL service. Unit: days. The maximum validity period is 90 days.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -33,22 +33,21 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The name of the short URL. Maximum length: 13 characters.</para>
+        /// <para>Service name of the short URL service. Service name can be up to 13 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里短链测试</para>
+        /// <para>Short URL test</para>
         /// </summary>
         [NameInMap("ShortUrlName")]
         [Validation(Required=false)]
         public string ShortUrlName { get; set; }
 
         /// <summary>
-        /// <para>The URL that you want to shorten. Maximum length: 1,000 characters.</para>
+        /// <para>The original URL. The URL can be up to 1,000 characters in length.</para>
         /// <remarks>
-        /// <para>Notice: </para>
+        /// <para>Notice: Short Message Service (SMS) does not currently support this operation.</para>
         /// </remarks>
-        /// <para>Short Message Service does not currently support this API operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

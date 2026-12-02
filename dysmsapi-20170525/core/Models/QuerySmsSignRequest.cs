@@ -22,11 +22,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The name of an existing SMS signature in your account.</para>
+        /// <para>The name of the signature. It must be an SMS signature applied for by using the current account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云</para>
+        /// <para>Alibaba Cloud</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]

@@ -27,11 +27,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The recipient\&quot;s mobile number. The format varies based on the destination region:</para>
+        /// <para>The recipient&quot;s mobile number. The format varies based on the destination region:</para>
         /// <list type="bullet">
-        /// <item><description><para>For messages to the Chinese mainland: A mobile number, with or without a country code. Valid prefixes are +, +86, 0086, and 86. Example: 1390000\<em>\</em>\<em>\</em>.</para>
+        /// <item><description><para>For messages to the Chinese mainland: A mobile number, with or without a country code. Valid prefixes are +, +86, 0086, and 86. Example: 1390000****.</para>
         /// </description></item>
-        /// <item><description><para>For international messages or messages to Hong Kong, Macao, or Taiwan: Use the format [Country code][Mobile number]. Example: 852000012\<em>\</em>\<em>\</em>.</para>
+        /// <item><description><para>For international messages or messages to Hong Kong, Macao, or Taiwan: Use the format [Country code][Mobile number]. Example: 852000012****.</para>
         /// </description></item>
         /// <item><description><para>To send a test message, bind a test mobile number in the <a href="https://dysms.console.aliyun.com/quickstart">console</a>.</para>
         /// </description></item>
@@ -61,9 +61,9 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>Call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> API or view your list of signatures in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a>. You must use a signature that has been <b>approved</b>.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>1\. If a verification code signature and a general-purpose signature share the same name, the general-purpose signature is used by default.</para>
+        /// <item><description><para>1. If a verification code signature and a general-purpose signature share the same name, the general-purpose signature is used by default.</para>
         /// </description></item>
-        /// <item><description><para>2\. The system uses the specified signature to send the message.</para>
+        /// <item><description><para>2. The system uses the specified signature to send the message.</para>
         /// </description></item>
         /// </list>
         /// </remarks>

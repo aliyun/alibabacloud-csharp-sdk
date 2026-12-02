@@ -10,19 +10,19 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class CreateSmsTrademarkResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details about the access denial.</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>The status code of the request.</para>
+        /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description>If OK is returned, the request was successful.</description></item>
+        /// <item><description>A value of OK indicates that the request is successful.</description></item>
         /// <item><description>For other error codes, see the error code list in this topic or <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</description></item>
         /// </list>
         /// 
@@ -64,11 +64,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call was successful. Valid values:</para>
+        /// <para>Indicates whether the API operation is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The call was successful.</para>
+        /// <item><description><para><b>true</b>: The call is successful.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: The call failed.</para>
+        /// <item><description><para><b>false</b>: The call fails.</para>
         /// </description></item>
         /// </list>
         /// 

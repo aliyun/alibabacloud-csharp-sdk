@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The request status code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>OK: The request was successful.</para>
-        /// </description></item>
-        /// <item><description><para>For a list of other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</para>
-        /// </description></item>
+        /// <item><description>OK: The request was successful.</description></item>
+        /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,16 +24,16 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The data returned by the operation.</para>
+        /// <para>The response object.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public CreateCardSmsTemplateResponseBodyData Data { get; set; }
         public class CreateCardSmsTemplateResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The code for the card SMS template. You can view the <b>Template Code</b> on the <b>Card SMS</b> &gt; <a href="https://dysms.console.aliyun.com/domestic/card">template management</a> page in the console.</para>
+            /// <para>The code of the card SMS template. You can view the <b>Template Code</b> on the <a href="https://dysms.console.aliyun.com/domestic/card">Template Management</a> page in the <b>Card SMS</b> section of the console.</para>
             /// <remarks>
-            /// <para>The card SMS template must be approved before it can be used.</para>
+            /// <para>The template must be added and approved.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -58,12 +56,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The call was successful.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: The call failed.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

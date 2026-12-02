@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class AddSmsSignResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description>OK is returned if the request is successful.</description></item>
+        /// <item><description>OK indicates that the request was successful.</description></item>
         /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</description></item>
         /// </list>
         /// 
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <para>The signature name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云</para>
+        /// <para>China Chinese Chinese.</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class SendBatchCardSmsRequest : TeaModel {
         /// <summary>
-        /// <para>The code of the card SMS template. On the <b>Card SMS</b> <a href="https://dysms.console.aliyun.com/domestic/card">Template Management</a> page in the console, select the code of a card SMS template that has been <b>approved</b>.</para>
+        /// <para>The code of the card message template. On the <b>Card Message</b> <a href="https://dysms.console.aliyun.com/domestic/card">Template Management</a> page in the console, select a card message template code that has <b>passed the review</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,9 +21,9 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string CardTemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The actual values of the variables in the card SMS template. This parameter is required when the card SMS template specified by <b>CardTemplateCode</b> contains variables.</para>
+        /// <para>The actual values of the variables in the card message template. This parameter is required when the <b>CardTemplateCode</b> card message template contains variables.</para>
         /// <remarks>
-        /// <para>If the JSON contains line breaks, handle them based on the standard JSON protocol.</para>
+        /// <para>If the JSON contains line breaks, process them according to the standard JSON protocol.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -34,8 +34,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string CardTemplateParamJson { get; set; }
 
         /// <summary>
-        /// <para>The code of the digital SMS template used for fallback. This parameter is required when <b>FallbackType</b> is set to <b>DIGITALSMS</b> (fallback to digital SMS).</para>
-        /// <para>You can view the list of digital SMS templates on the <b>Domestic Digital SMS</b> <a href="https://dysms.console.aliyun.com/domestic/digit">Template Management</a> page in the console.</para>
+        /// <para>The code of the fallback digital message template. This parameter is required when <b>FallbackType</b> is set to <b>DIGITALSMS</b> for fallback to digital messages.</para>
+        /// <para>You can view the digital message template list on the <b>Domestic Digital Message</b> <a href="https://dysms.console.aliyun.com/domestic/digit">Template Management</a> page in the console.</para>
         /// <remarks>
         /// <para>The template must be added and approved.</para>
         /// </remarks>
@@ -48,9 +48,9 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string DigitalTemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The actual values of the variables in the digital SMS template. This parameter is required when the fallback digital SMS template specified by <b>DigitalTemplateCode</b> contains variables.</para>
+        /// <para>The actual values of the variables in the digital message template. This parameter is required when the <b>DigitalTemplateCode</b> fallback digital message template contains variables.</para>
         /// <remarks>
-        /// <para>If the JSON contains line breaks, handle them based on the standard JSON protocol.</para>
+        /// <para>If the JSON contains line breaks, process them according to the standard JSON protocol.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -63,8 +63,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The fallback type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>SMS</b>: Phone numbers that do not support card SMS messages fall back to text SMS messages.</description></item>
-        /// <item><description><b>DIGITALSMS</b>: Phone numbers that do not support card SMS messages fall back to digital SMS messages.</description></item>
+        /// <item><description><b>SMS</b>: Falls back to text messages for phone numbers that do not support card messages.</description></item>
+        /// <item><description><b>DIGITALSMS</b>: Falls back to digital messages for phone numbers that do not support card messages.</description></item>
         /// <item><description><b>NONE</b>: No fallback is required.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string OutId { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone numbers that receive the SMS messages.</para>
+        /// <para>The phone numbers to receive the messages.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -98,23 +98,23 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string PhoneNumberJson { get; set; }
 
         /// <summary>
-        /// <para>The name of the SMS signature.
-        /// You can call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> operation to query the signatures that have been submitted under the current account, or you can view the list of signatures in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a>.</para>
+        /// <para>The signature names for the messages.
+        /// You can call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> operation to query signatures applied for under the current account, or view the signature list in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">SMS Service console</a>.</para>
         /// <remarks>
-        /// <para>The signature must be added and approved. The number of SMS signatures must be the same as the number of phone numbers, and the signatures must be in one-to-one correspondence with the phone numbers.</para>
+        /// <para>The signatures must be added and approved. The number of signatures must be the same as the number of phone numbers, and they must correspond one-to-one.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[&quot;阿里云&quot;,&quot;阿里巴巴&quot;]</para>
+        /// <para>[&quot;Alibaba Cloud&quot;,&quot;Alibaba&quot;]</para>
         /// </summary>
         [NameInMap("SignNameJson")]
         [Validation(Required=false)]
         public string SignNameJson { get; set; }
 
         /// <summary>
-        /// <para>The code of the text SMS template used for fallback. This parameter is required when <b>FallbackType</b> is set to <b>SMS</b> (fallback to text SMS).</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query the templates that have been submitted under the current account, or you can view the list of templates in the <a href="https://dysms.console.aliyun.com/domestic/text/template">Short Message Service console</a>.</para>
+        /// <para>The code of the fallback text message template. This parameter is required when <b>FallbackType</b> is set to <b>SMS</b> for fallback to text messages.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query templates applied for under the current account, or view the template list in the <a href="https://dysms.console.aliyun.com/domestic/text/template">SMS Service console</a>.</para>
         /// <remarks>
         /// <para>The template must be added and approved.</para>
         /// </remarks>
@@ -127,9 +127,9 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string SmsTemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The actual values of the variables in the text SMS template. This parameter is required when the fallback text SMS template specified by <b>SmsTemplateCode</b> contains variables.</para>
+        /// <para>The actual values of the variables in the text message template. This parameter is required when the <b>SmsTemplateCode</b> fallback text message template contains variables.</para>
         /// <remarks>
-        /// <para>If the JSON contains line breaks, handle them based on the standard JSON protocol.</para>
+        /// <para>If the JSON contains line breaks, process them according to the standard JSON protocol.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -140,22 +140,22 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string SmsTemplateParamJson { get; set; }
 
         /// <summary>
-        /// <para>The extension code of the MO (mobile-originated) SMS message.</para>
+        /// <para>The upstream message extension code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;6\&quot;,\&quot;6\&quot;]</para>
+        /// <para>[&quot;6&quot;,&quot;6&quot;]</para>
         /// </summary>
         [NameInMap("SmsUpExtendCodeJson")]
         [Validation(Required=false)]
         public string SmsUpExtendCodeJson { get; set; }
 
         /// <summary>
-        /// <para>The code of the custom send content template.</para>
-        /// <para>The custom content is sent to the terminal in the form of the selected text SMS template plus the card parsing link. You can log on to the <a href="https://dysms.console.aliyun.com/overview">Short Message Service console</a>, choose <b>Domestic Messages</b> or <b>International/Hong Kong, Macao, and Taiwan Messages</b>, and then view the <b>Template Code</b> on the <b>Template Management</b> page.</para>
+        /// <para>The code of the custom content template.</para>
+        /// <para>The custom content is sent to the terminal in the format of the selected text message template plus the card parsing link. Log on to the <a href="https://dysms.console.aliyun.com/overview">SMS Service console</a>, select <b>Domestic Messages</b> or <b>International/Hong Kong, Macao, and Taiwan Messages</b>, and view the <b>Template CODE</b> on the <b>Template Management</b> page.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The template must be added and approved. To send international or Hong Kong, Macao, and Taiwan messages, use an international or Hong Kong, Macao, and Taiwan SMS template.</description></item>
-        /// <item><description>For example, the selected text SMS template content is: You have a message to check; the card parsing link is: <c>1*.cn/2**d</c>. The final delivered content is: <c>You have a message to check 1*.cn/2**d</c>. Perform testing and control the number of characters before sending.</description></item>
+        /// <item><description>The template must be added and approved. When sending international/Hong Kong, Macao, and Taiwan messages, use the corresponding international message template.</description></item>
+        /// <item><description>For example, if the selected text message template content is: You have a message to view, and the card parsing link is: <c>1*.cn/2**d</c>, the final delivered content is: <c>You have a message to view 1*.cn/2**d</c>. Test and control the character count before sending.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -167,11 +167,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string TemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The actual values of the variables in the custom send content template. This parameter is required when the SMS template specified by <b>TemplateCode</b> contains variables.</para>
+        /// <para>The actual values of the variables in the custom content template. This parameter is required when the <b>TemplateCode</b> contains a message template with variables.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If the JSON contains line breaks, handle them based on the standard JSON protocol.</description></item>
-        /// <item><description>The number of template variable values must be the same as the number of phone numbers and signatures, and they must be in one-to-one correspondence. This indicates that an SMS message with the corresponding signature is sent to the specified phone number, and the variable parameters in the SMS template are replaced with the corresponding values.</description></item>
+        /// <item><description>If the JSON contains line breaks, process them according to the standard JSON protocol.</description></item>
+        /// <item><description>The number of template variable values must be the same as the number of phone numbers and signatures, and they must correspond one-to-one. This indicates that the message with the corresponding signature is sent to the specified phone number, and the variables in the message template are replaced with the corresponding values.</description></item>
         /// </list>
         /// </remarks>
         /// 
