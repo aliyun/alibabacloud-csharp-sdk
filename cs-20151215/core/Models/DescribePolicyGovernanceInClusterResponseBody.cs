@@ -314,7 +314,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <para>The detailed information about the policy action.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Admission webhook \&quot;validation.gatekeeper.sh\&quot; denied request, Resource Namespace: , Constraint: namespace-delete-protection-jpjwv, Message: not allow to delete protection namespace test.</para>
+                /// <para>Admission webhook &quot;validation.gatekeeper.sh&quot; denied request, Resource Namespace: , Constraint: namespace-delete-protection-jpjwv, Message: not allow to delete protection namespace test.</para>
                 /// </summary>
                 [NameInMap("event_msg")]
                 [Validation(Required=false)]

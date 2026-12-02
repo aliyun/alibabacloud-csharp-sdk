@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches existing Elastic Compute Service (ECS) instances to an Alibaba Cloud Container Service for Kubernetes (ACK) cluster. You can call this operation to add purchased ECS instances to an ACK cluster as worker nodes, or re-add removed worker nodes to a node pool.</para>
+        /// <para>Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches existing Elastic Compute Service (ECS) instances to an Alibaba Cloud Container Service for Kubernetes (ACK) cluster. You can call this operation to add purchased ECS instances to an ACK cluster as worker nodes, or re-add removed worker nodes to a node pool.</para>
+        /// <para>Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -297,7 +297,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches existing Elastic Compute Service (ECS) instances to an Alibaba Cloud Container Service for Kubernetes (ACK) cluster. You can call this operation to add purchased ECS instances to an ACK cluster as worker nodes, or re-add removed worker nodes to a node pool.</para>
+        /// <para>Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -327,7 +327,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches existing Elastic Compute Service (ECS) instances to an Alibaba Cloud Container Service for Kubernetes (ACK) cluster. You can call this operation to add purchased ECS instances to an ACK cluster as worker nodes, or re-add removed worker nodes to a node pool.</para>
+        /// <para>Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3309,7 +3309,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a node pool for a cluster. A node pool is a logical collection of nodes that share the same property. It allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs. These features include automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can invoke CreateClusterNodePool to create a node pool for a cluster.</para>
+        /// <para>Creates a node pool, which is a logical collection of nodes with the same property that allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs by using features such as automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can call CreateClusterNodePool to create a node pool for a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3415,7 +3415,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a node pool for a cluster. A node pool is a logical collection of nodes that share the same property. It allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs. These features include automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can invoke CreateClusterNodePool to create a node pool for a cluster.</para>
+        /// <para>Creates a node pool, which is a logical collection of nodes with the same property that allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs by using features such as automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can call CreateClusterNodePool to create a node pool for a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3521,7 +3521,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a node pool for a cluster. A node pool is a logical collection of nodes that share the same property. It allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs. These features include automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can invoke CreateClusterNodePool to create a node pool for a cluster.</para>
+        /// <para>Creates a node pool, which is a logical collection of nodes with the same property that allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs by using features such as automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can call CreateClusterNodePool to create a node pool for a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3540,7 +3540,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a node pool for a cluster. A node pool is a logical collection of nodes that share the same property. It allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs. These features include automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can invoke CreateClusterNodePool to create a node pool for a cluster.</para>
+        /// <para>Creates a node pool, which is a logical collection of nodes with the same property that allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs by using features such as automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can call CreateClusterNodePool to create a node pool for a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7147,7 +7147,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of all installed components in a cluster by cluster ID.</para>
+        /// <para>Queries the details of all installed components in a cluster based on the cluster ID.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -7189,7 +7189,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of all installed components in a cluster by cluster ID.</para>
+        /// <para>Queries the details of all installed components in a cluster based on the cluster ID.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -7231,7 +7231,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of all installed components in a cluster by cluster ID.</para>
+        /// <para>Queries the details of all installed components in a cluster based on the cluster ID.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -7252,7 +7252,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of all installed components in a cluster by cluster ID.</para>
+        /// <para>Queries the details of all installed components in a cluster based on the cluster ID.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -7829,7 +7829,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration of a specified node pool in a cluster.</para>
+        /// <para>クラスター内の指定されたノードプールの構成を照会します。</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -7865,7 +7865,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration of a specified node pool in a cluster.</para>
+        /// <para>クラスター内の指定されたノードプールの構成を照会します。</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -7901,7 +7901,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration of a specified node pool in a cluster.</para>
+        /// <para>クラスター内の指定されたノードプールの構成を照会します。</para>
         /// </summary>
         /// 
         /// <returns>
@@ -7916,7 +7916,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration of a specified node pool in a cluster.</para>
+        /// <para>クラスター内の指定されたノードプールの構成を照会します。</para>
         /// </summary>
         /// 
         /// <returns>
@@ -7937,12 +7937,12 @@ namespace AlibabaCloud.SDK.CS20151215
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you remove a node, perform standard operations by using this API operation or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <c>kubectl delete node</c> command.</description></item>
-        /// <item><description>Do not proactively release nodes or remove instances in the ECS or Auto Scaling (ESS) console or by calling related API operations, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</description></item>
-        /// <item><description>If the expected number of nodes is configured for a node pool, the node pool automatically scales out other instances based on the configurations to maintain the expected number of nodes.</description></item>
-        /// <item><description>Removing a node involves pod migration and may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</description></item>
-        /// <item><description>When a node is removed, ACK performs a drain operation. Make sure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</description></item>
-        /// <item><description>Check the node affinity rules and scheduling policies of the pods on the node to be removed. Make sure that the pods can be scheduled to other nodes after the node is removed.</description></item>
+        /// <item><description>When removing nodes, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <c>kubectl delete node</c> command.</description></item>
+        /// <item><description>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</description></item>
+        /// <item><description>If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.</description></item>
+        /// <item><description>Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</description></item>
+        /// <item><description>When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</description></item>
+        /// <item><description>Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7995,12 +7995,12 @@ namespace AlibabaCloud.SDK.CS20151215
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you remove a node, perform standard operations by using this API operation or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <c>kubectl delete node</c> command.</description></item>
-        /// <item><description>Do not proactively release nodes or remove instances in the ECS or Auto Scaling (ESS) console or by calling related API operations, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</description></item>
-        /// <item><description>If the expected number of nodes is configured for a node pool, the node pool automatically scales out other instances based on the configurations to maintain the expected number of nodes.</description></item>
-        /// <item><description>Removing a node involves pod migration and may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</description></item>
-        /// <item><description>When a node is removed, ACK performs a drain operation. Make sure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</description></item>
-        /// <item><description>Check the node affinity rules and scheduling policies of the pods on the node to be removed. Make sure that the pods can be scheduled to other nodes after the node is removed.</description></item>
+        /// <item><description>When removing nodes, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <c>kubectl delete node</c> command.</description></item>
+        /// <item><description>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</description></item>
+        /// <item><description>If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.</description></item>
+        /// <item><description>Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</description></item>
+        /// <item><description>When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</description></item>
+        /// <item><description>Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8053,12 +8053,12 @@ namespace AlibabaCloud.SDK.CS20151215
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you remove a node, perform standard operations by using this API operation or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <c>kubectl delete node</c> command.</description></item>
-        /// <item><description>Do not proactively release nodes or remove instances in the ECS or Auto Scaling (ESS) console or by calling related API operations, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</description></item>
-        /// <item><description>If the expected number of nodes is configured for a node pool, the node pool automatically scales out other instances based on the configurations to maintain the expected number of nodes.</description></item>
-        /// <item><description>Removing a node involves pod migration and may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</description></item>
-        /// <item><description>When a node is removed, ACK performs a drain operation. Make sure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</description></item>
-        /// <item><description>Check the node affinity rules and scheduling policies of the pods on the node to be removed. Make sure that the pods can be scheduled to other nodes after the node is removed.</description></item>
+        /// <item><description>When removing nodes, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <c>kubectl delete node</c> command.</description></item>
+        /// <item><description>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</description></item>
+        /// <item><description>If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.</description></item>
+        /// <item><description>Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</description></item>
+        /// <item><description>When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</description></item>
+        /// <item><description>Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8084,12 +8084,12 @@ namespace AlibabaCloud.SDK.CS20151215
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you remove a node, perform standard operations by using this API operation or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <c>kubectl delete node</c> command.</description></item>
-        /// <item><description>Do not proactively release nodes or remove instances in the ECS or Auto Scaling (ESS) console or by calling related API operations, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</description></item>
-        /// <item><description>If the expected number of nodes is configured for a node pool, the node pool automatically scales out other instances based on the configurations to maintain the expected number of nodes.</description></item>
-        /// <item><description>Removing a node involves pod migration and may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</description></item>
-        /// <item><description>When a node is removed, ACK performs a drain operation. Make sure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</description></item>
-        /// <item><description>Check the node affinity rules and scheduling policies of the pods on the node to be removed. Make sure that the pods can be scheduled to other nodes after the node is removed.</description></item>
+        /// <item><description>When removing nodes, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <c>kubectl delete node</c> command.</description></item>
+        /// <item><description>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</description></item>
+        /// <item><description>If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.</description></item>
+        /// <item><description>Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</description></item>
+        /// <item><description>When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</description></item>
+        /// <item><description>Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9883,7 +9883,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agent configuration of a registered cluster based on the cluster ID.</para>
+        /// <para>Retrieves the agent configuration of a registered cluster. You can deploy the configuration to your cluster to access the API server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9944,7 +9944,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agent configuration of a registered cluster based on the cluster ID.</para>
+        /// <para>Retrieves the agent configuration of a registered cluster. You can deploy the configuration to your cluster to access the API server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10005,7 +10005,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agent configuration of a registered cluster based on the cluster ID.</para>
+        /// <para>Retrieves the agent configuration of a registered cluster. You can deploy the configuration to your cluster to access the API server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10035,7 +10035,7 @@ namespace AlibabaCloud.SDK.CS20151215
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agent configuration of a registered cluster based on the cluster ID.</para>
+        /// <para>Retrieves the agent configuration of a registered cluster. You can deploy the configuration to your cluster to access the API server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15639,7 +15639,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the node components that can be installed in a node pool.</para>
+        /// <para>Queries the installable node components for a node pool.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -15715,7 +15715,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the node components that can be installed in a node pool.</para>
+        /// <para>Queries the installable node components for a node pool.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -15791,7 +15791,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the node components that can be installed in a node pool.</para>
+        /// <para>Queries the installable node components for a node pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15810,7 +15810,7 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the node components that can be installed in a node pool.</para>
+        /// <para>Queries the installable node components for a node pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17273,12 +17273,12 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of a specified node pool.</para>
+        /// <para>Updates the configurations of a specified node pool based on the node pool ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management API operations and API operation deprecation</a>.</notice></para>
+        /// <para><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management-related OpenAPI operations and OpenAPI deprecation</a>.</notice></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17356,12 +17356,12 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of a specified node pool.</para>
+        /// <para>Updates the configurations of a specified node pool based on the node pool ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management API operations and API operation deprecation</a>.</notice></para>
+        /// <para><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management-related OpenAPI operations and OpenAPI deprecation</a>.</notice></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17439,12 +17439,12 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of a specified node pool.</para>
+        /// <para>Updates the configurations of a specified node pool based on the node pool ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management API operations and API operation deprecation</a>.</notice></para>
+        /// <para><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management-related OpenAPI operations and OpenAPI deprecation</a>.</notice></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17463,12 +17463,12 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of a specified node pool.</para>
+        /// <para>Updates the configurations of a specified node pool based on the node pool ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management API operations and API operation deprecation</a>.</notice></para>
+        /// <para><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management-related OpenAPI operations and OpenAPI deprecation</a>.</notice></para>
         /// </description>
         /// 
         /// <param name="request">

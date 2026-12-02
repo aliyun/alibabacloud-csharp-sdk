@@ -17,10 +17,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public List<ListNodePoolComponentsResponseBodyComponents> Components { get; set; }
         public class ListNodePoolComponentsResponseBodyComponents : TeaModel {
             /// <summary>
-            /// <para>The configuration schema of the node component, including custom parameters and system parameters.</para>
+            /// <para>The parameter schema of the node component, including custom parameters and system parameters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>&quot;{\&quot;$schema\&quot;: \&quot;\&quot;,\&quot;properties\&quot;: {}&quot;</para>
+            /// <para>&quot;{&quot;$schema&quot;: &quot;&quot;,&quot;properties&quot;: {}&quot;</para>
             /// </summary>
             [NameInMap("config_schema")]
             [Validation(Required=false)]
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of results to return. Default value: 200.</para>
+        /// <para>The maximum number of results per page. Default value: 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The next token for pagination.</para>
+        /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5c0a1c0f91c14c6****</para>

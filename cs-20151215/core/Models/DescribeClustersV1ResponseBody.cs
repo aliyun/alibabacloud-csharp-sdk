@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <para>The access addresses of the cluster API server, including the internal network access address and the public network access address.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;api_server_endpoint\&quot;:\&quot;\&quot;,\&quot;intranet_api_server_endpoint\&quot;:\&quot;<a href="https://192.168.xx.xx:6443%5C%5C%22%7D">https://192.168.xx.xx:6443\\&quot;}</a></para>
+            /// <para>{&quot;api_server_endpoint&quot;:&quot;&quot;,&quot;intranet_api_server_endpoint&quot;:&quot;<a href="https://192.168.xx.xx:6443%5C%22%7D">https://192.168.xx.xx:6443\&quot;}</a></para>
             /// </summary>
             [NameInMap("master_url")]
             [Validation(Required=false)]
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <para>The metadata information of the cluster.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;Addons\&quot;:[{\&quot;config\&quot;:***}}</para>
+            /// <para>{&quot;Addons&quot;:[{&quot;config&quot;:***}}</para>
             /// </summary>
             [NameInMap("meta_data")]
             [Validation(Required=false)]

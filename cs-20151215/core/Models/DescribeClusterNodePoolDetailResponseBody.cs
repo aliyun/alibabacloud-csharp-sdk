@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class DescribeClusterNodePoolDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The auto mode configuration.</para>
+        /// <para>インテリジェント管理構成。</para>
         /// </summary>
         [NameInMap("auto_mode")]
         [Validation(Required=false)]
         public DescribeClusterNodePoolDetailResponseBodyAutoMode AutoMode { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyAutoMode : TeaModel {
             /// <summary>
-            /// <para>Specifies whether auto mode is enabled.</para>
+            /// <para>インテリジェント管理が有効かどうかを示します。</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -29,14 +29,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The auto scaling configuration of the node pool.</para>
+        /// <para>ノードプールの auto scaling 構成。</para>
         /// </summary>
         [NameInMap("auto_scaling")]
         [Validation(Required=false)]
         public DescribeClusterNodePoolDetailResponseBodyAutoScaling AutoScaling { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyAutoScaling : TeaModel {
             /// <summary>
-            /// <para>The peak bandwidth of the elastic IP address (EIP). Valid values: 1 to 100. Unit: Mbit/s.</para>
+            /// <para>Elastic IP (EIP) のピーク帯域幅。有効な値: 1～100。単位: Mbit/s。</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -46,10 +46,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? EipBandwidth { get; set; }
 
             /// <summary>
-            /// <para>The billing method of the EIP. Valid values:</para>
+            /// <para>EIP の課金方法。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>PayByBandwidth</c>: pay-by-bandwidth</description></item>
-            /// <item><description><c>PayByTraffic</c>: pay-by-data-transfer</description></item>
+            /// <item><description><c>PayByBandwidth</c>: 帯域幅課金。</description></item>
+            /// <item><description><c>PayByTraffic</c>: データ転送量課金。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -60,14 +60,12 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string EipInternetChargeType { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether auto scaling is enabled. Valid values:</para>
+            /// <para>auto scaling を有効にするかどうかを指定します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>true</c>: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales the node resources based on the configured minimum and maximum numbers of instances. For clusters of Kubernetes 1.24 and later, node instant elasticity is enabled by default. For clusters earlier than Kubernetes 1.24, node auto scaling is enabled by default. For more information, see <a href="https://help.aliyun.com/document_detail/2746785.html">Node scaling</a>.</para>
-            /// </description></item>
-            /// <item><description><para><c>false</c>: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes and always maintains the number of nodes at the expected value.</para>
-            /// </description></item>
+            /// <item><description><c>true</c>: ノードプールの auto scaling を有効にします。クラスターの容量計画がアプリケーション Pod のスケジューリング要件を満たせない場合、ACK は設定されたインスタンスの最小値と最大値に基づいてノードリソースを自動的にスケーリングします。Kubernetes 1.24 以降のクラスターでは、ジャストインタイム弾力性がデフォルトで有効になります。Kubernetes 1.24 より前のクラスターでは、auto scaling がデフォルトで有効になります。詳細については、「<a href="https://help.aliyun.com/document_detail/2746785.html">ノードの auto scaling</a>」を参照してください。</description></item>
+            /// <item><description><c>false</c>: auto scaling を無効にします。ACK は、設定された期待ノード数に基づいてノードプール内のノード数を調整し、常にノード数を期待値に維持します。
+            /// このパラメーターが false にセットされている場合、<c>auto_scaling</c> 内の他の構成パラメーターは効果を発揮しません。</description></item>
             /// </list>
-            /// <para>If this parameter is set to false, other configuration parameters in <c>auto_scaling</c> do not take effect.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -77,10 +75,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? Enable { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to associate an EIP. Valid values:</para>
+            /// <para>EIP をバインドするかどうかを指定します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: associates an EIP.</description></item>
-            /// <item><description><c>false</c>: does not associate an EIP.</description></item>
+            /// <item><description><c>true</c>: EIP をバインドします。</description></item>
+            /// <item><description><c>false</c>: EIP をバインドしません。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -91,7 +89,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? IsBondEip { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of scalable instances in the node pool, excluding existing instances.</para>
+            /// <para>既存のインスタンスを除く、ノードプール内のスケーラブルなインスタンスの最大値。</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -101,7 +99,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? MaxInstances { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of scalable instances in the node pool, excluding existing instances.</para>
+            /// <para>既存のインスタンスを除く、ノードプール内のスケーラブルなインスタンスの最小値。</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -111,12 +109,81 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? MinInstances { get; set; }
 
             /// <summary>
-            /// <para>The auto scaling type, which is classified by the type of auto scaling instances. Valid values:</para>
+            /// <para>ノードプール内でのスケールアウトの優先ポリシー。有効な値: byInstanceType (ノードプールに渡されたインスタンスタイプの注文に基づいてスケールアウトします。ランクが高いほど優先度が高くなります)、byInstanceTypeFamily (ノードプールに渡されたインスタンスファミリーの注文に基づいてスケールアウトします。ランクが高いほど優先度が高くなります)、および none (優先ソートは実行されず、auto scaling コンポーネントがオンデマンドでインスタンスを選択します)。空の値または none は、優先ソートが実行されず、auto scaling コンポーネントがオンデマンドでインスタンスを選択することを示します。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>byInstanceType</para>
+            /// </summary>
+            [NameInMap("priority_policy")]
+            [Validation(Required=false)]
+            public string PriorityPolicy { get; set; }
+
+            /// <summary>
+            /// <para>ノードプールレベルのスケールダウン構成。この構成は scaling_config_enabled が true にセットされている場合にのみ効果を発揮します。指定されていないサブフィールドは、auto scaling コンポーネントのグローバル構成を継承します。</para>
+            /// </summary>
+            [NameInMap("scaling_config")]
+            [Validation(Required=false)]
+            public DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig ScalingConfig { get; set; }
+            public class DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig : TeaModel {
+                /// <summary>
+                /// <para>GPU ノードの低使用率しきい値。有効な値: [0,1]。指定されていない場合、グローバルの --scale-down-gpu-utilization-threshold 値が継承されます。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0.3</para>
+                /// </summary>
+                [NameInMap("gpu_utilization_threshold")]
+                [Validation(Required=false)]
+                public string GpuUtilizationThreshold { get; set; }
+
+                /// <summary>
+                /// <para>このノードプールのスケールダウンを有効にするかどうかを指定します。指定されていない場合、グローバルの --scale-down-enabled 値が継承されます。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
+                /// </summary>
+                [NameInMap("scale_down_enabled")]
+                [Validation(Required=false)]
+                public bool? ScaleDownEnabled { get; set; }
+
+                /// <summary>
+                /// <para>ノードがスケールダウンされるまでに継続的に低使用率である持続時間。10m や 1h などの Go の duration 構文を使用します。指定されていない場合、グローバルの --scale-down-unneeded-time 値が継承されます。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>10m</para>
+                /// </summary>
+                [NameInMap("unneeded_duration")]
+                [Validation(Required=false)]
+                public string UnneededDuration { get; set; }
+
+                /// <summary>
+                /// <para>標準ノードの低使用率しきい値。有効な値: [0,1]。指定されていない場合、グローバルの --scale-down-utilization-threshold 値が継承されます。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0.5</para>
+                /// </summary>
+                [NameInMap("utilization_threshold")]
+                [Validation(Required=false)]
+                public string UtilizationThreshold { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>ノードプールレベルのスケーリング構成を有効にするかどうかを指定します。このパラメーターは scaling_config にのみ適用されます。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("scaling_config_enabled")]
+            [Validation(Required=false)]
+            public bool? ScalingConfigEnabled { get; set; }
+
+            /// <summary>
+            /// <para>auto scaling タイプ。auto scaling インスタンスタイプによって分類されます。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>cpu</c>: regular instance</description></item>
-            /// <item><description><c>gpu</c>: GPU-accelerated instance</description></item>
-            /// <item><description><c>gpushare</c>: shared GPU-accelerated instance</description></item>
-            /// <item><description><c>spot</c>: spot instance</description></item>
+            /// <item><description><c>cpu</c>: スタンダードインスタンス。</description></item>
+            /// <item><description><c>gpu</c>: GPU アクセラレーションインスタンス。</description></item>
+            /// <item><description><c>gpushare</c>: 共有 GPU インスタンス。</description></item>
+            /// <item><description><c>spot</c>: スポットインスタンス。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -129,21 +196,21 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The Lingjun node group information.</para>
+        /// <para>Lingjun ノードグループ情報 (フォーマット)。</para>
         /// </summary>
         [NameInMap("eflo_node_group")]
         [Validation(Required=false)]
         public DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup EfloNodeGroup { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable automatic addition to the Lingjun node pool.</para>
+            /// <para>Lingjun ノードプールで自動追加が有効かどうかを示します。</para>
             /// </summary>
             [NameInMap("auto_attach_enabled")]
             [Validation(Required=false)]
             public bool? AutoAttachEnabled { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Lingjun cluster.</para>
+            /// <para>Lingjun クラスターの ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>i113790071760688002461</para>
@@ -153,7 +220,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Lingjun group.</para>
+            /// <para>Lingjun グループの ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>i128147721760688002463</para>
@@ -163,7 +230,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string GroupId { get; set; }
 
             /// <summary>
-            /// <para>The name of the worker RAM role used by the Lingjun node pool.</para>
+            /// <para>Lingjun ノードプールで使用される作業 RAM ロール。</para>
             /// </summary>
             [NameInMap("worker_ram_role_name")]
             [Validation(Required=false)]
@@ -172,10 +239,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether pods in the node pool use the host network mode. Valid values:</para>
+        /// <para>Pod ネットワークモードでホストネットワークモードを使用するかどうかを指定します。</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: host network. Pods directly use the network stack of the host and share the IP address and ports with the host.</description></item>
-        /// <item><description><c>false</c>: container network. Pods have independent network stacks and do not occupy host network ports.</description></item>
+        /// <item><description>true: ホストネットワーク。Pod はホストのネットワークスタックを直接使用し、ホストと IP アドレスおよびポートを共有します。</description></item>
+        /// <item><description>false: コンテナネットワーク。Pod は独立したネットワークスタックを持ち、ホストのネットワークポートを占有しません。</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -186,14 +253,16 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public bool? HostNetwork { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> The network configuration related to the edge node pool. This parameter is valid only for node pools whose type is edge.</para>
+        /// <para><b>[非推奨]</b></para>
+        /// <para>エッジノードプールのネットワーク関連の構成。この値は、タイプが edge のノードプールに対してのみ意味を持ちます。</para>
         /// </summary>
         [NameInMap("interconnect_config")]
         [Validation(Required=false)]
         public DescribeClusterNodePoolDetailResponseBodyInterconnectConfig InterconnectConfig { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyInterconnectConfig : TeaModel {
             /// <summary>
-            /// <para><b>[Deprecated]</b> The network bandwidth of the edge-enhanced node pool. Unit: Mbit/s.</para>
+            /// <para><b>[非推奨]</b></para>
+            /// <para>エッジ最適化ノードプールのネットワーク帯域幅 (Mbit/s)。</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -203,7 +272,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? Bandwidth { get; set; }
 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The instance ID of the Cloud Connect Network (CCN) attached to the edge-enhanced node pool.</para>
+            /// <para><b>[非推奨]</b></para>
+            /// <para>エッジ最適化ノードプールにアタッチされた Cloud Connect Network (CCN) のインスタンス ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>ccn-qm5i0i0q9yi*******</para>
@@ -213,7 +283,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string CcnId { get; set; }
 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The region of the CCN instance associated with the edge-enhanced node pool.</para>
+            /// <para><b>[非推奨]</b></para>
+            /// <para>エッジ最適化ノードプールにバインドされた CCN インスタンスのリージョン。</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>
@@ -223,7 +294,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string CcnRegionId { get; set; }
 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The instance ID of the Cloud Enterprise Network (CEN) attached to the edge-enhanced node pool.</para>
+            /// <para><b>[非推奨]</b></para>
+            /// <para>エッジ最適化ノードプールにアタッチされた Cloud Enterprise Network (CEN) のインスタンス ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>cen-ey9k9nfhz0f*******</para>
@@ -233,7 +305,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string CenId { get; set; }
 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The subscription duration of the edge-enhanced node pool. Unit: months.</para>
+            /// <para><b>[非推奨]</b></para>
+            /// <para>エッジ最適化ノードプールのサブスクリプション期間 (月)。</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -245,10 +318,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The network type of the edge node pool. This parameter takes effect only when <c>type</c> is set to <c>edge</c>. Valid values:</para>
+        /// <para>エッジノードプールのネットワークタイプ。このパラメーターは、タイプが edge のノードプールに対してのみ有効です。有効な値:</para>
         /// <list type="bullet">
-        /// <item><description><c>basic</c>: Internet. Nodes in cloud node pool interact with cloud nodes over the Internet. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.</description></item>
-        /// <item><description><c>private</c>: private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN. This provides higher cloud-edge communication quality and more effective security protection.</description></item>
+        /// <item><description>basic: パブリックネットワーク。クラウドノードプール内のノードは、パブリックネットワーク経由でクラウドノードと対話します。クラウドノードプール内のアプリケーションは、クラウド VPC の内部ネットワークに直接アクセスできません。</description></item>
+        /// <item><description>private: 非公開ネットワーク。クラウドノードプール内のノードは、Express Connect 回線、VPN、または CEN を介してクラウドとオンプレミスネットワークを接続します。これにより、クラウドエッジ間の通信品質が向上し、より効果的なセキュリティ保証が提供されます。</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -259,10 +332,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string InterconnectMode { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether Layer 3 network connectivity is enabled among nodes in the edge node pool. Valid values:</para>
+        /// <para>エッジノードプール内のノードがレイヤー 3 ネットワーク経由で相互に通信する作業ができるかどうかを示します。</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enabled. Layer 3 network connectivity is enabled among all nodes in the node pool.</description></item>
-        /// <item><description><c>false</c>: disabled. Layer 3 network connectivity is disabled among all hosts in the node pool.</description></item>
+        /// <item><description>true: 接続済み。ノードプール内のすべてのノードがレイヤー 3 ネットワーク経由で相互に通信できます。</description></item>
+        /// <item><description>false: 切断済み。ノードプール内のすべてのノードはレイヤー 3 ネットワーク経由で相互に通信できません。</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -273,17 +346,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public bool? Intranet { get; set; }
 
         /// <summary>
-        /// <para>The cluster-related configurations.</para>
+        /// <para>クラスター関連の構成。</para>
         /// </summary>
         [NameInMap("kubernetes_config")]
         [Validation(Required=false)]
         public DescribeClusterNodePoolDetailResponseBodyKubernetesConfig KubernetesConfig { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to install the CloudMonitor agent on ECS nodes. After the agent is installed, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Valid values:</para>
+            /// <para>ECS ノードに CloudMonitor をインストールするかどうかを指定します。インストール後、CloudMonitor コンソールで作成された ECS インスタンスのモニタリング情報のビューを確認できます。推奨。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: installs the CloudMonitor agent on ECS nodes.</description></item>
-            /// <item><description><c>false</c>: does not install the CloudMonitor agent on ECS nodes.</description></item>
+            /// <item><description>true: ECS ノードに CloudMonitor をインストールします。</description></item>
+            /// <item><description>false: ECS ノードに CloudMonitor をインストールしません。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -294,10 +367,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? CmsEnabled { get; set; }
 
             /// <summary>
-            /// <para>The CPU management policy for nodes. The following two policies are supported when the cluster version is 1.12.6 or later:</para>
+            /// <para>ノードの CPU 管理ポリシー。クラスターバージョンが 1.12.6 以降の場合、次の 2 つのポリシーがサポートされています。</para>
             /// <list type="bullet">
-            /// <item><description><c>static</c>: allows you to enhance the CPU affinity and exclusivity for pods with specific resource characteristics on the node.</description></item>
-            /// <item><description><c>none</c>: indicates that the existing default CPU affinity scheme is used.</description></item>
+            /// <item><description>static: 静的ポリシー。ノード上の特定のリソース特性を持つ Pod の CPU アフィニティと排他性を強化できます。</description></item>
+            /// <item><description>none: 既存のデフォルト CPU アフィニティスキームが有効であることを示します。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -308,20 +381,20 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string CpuPolicy { get; set; }
 
             /// <summary>
-            /// <para>The node labels.</para>
+            /// <para>ノードのタグ。</para>
             /// </summary>
             [NameInMap("labels")]
             [Validation(Required=false)]
             public List<Tag> Labels { get; set; }
 
             /// <summary>
-            /// <para>The custom node name.</para>
-            /// <para>A node name consists of three parts: prefix + node IP address substring + suffix:</para>
+            /// <para>カスタムノード名。</para>
+            /// <para>ノード名は、プレフィックス + ノード IP アドレスの部分文字列 + サフィックスの 3 つの部分で構成されます。</para>
             /// <list type="bullet">
-            /// <item><description>The prefix and suffix can each consist of one or more parts separated by periods (.). Each part can contain lowercase letters, digits, and hyphens (-). The node name must start and end with a lowercase letter or a digit.</description></item>
-            /// <item><description>The IP address substring length refers to the number of digits truncated from the end of the node IP address. Valid values: 5 to 12.</description></item>
+            /// <item><description>プレフィックスとサフィックスは、ドット (.) で区切られた 1 つ以上の部分で構成できます。各部分には、小文字、数字、ハイフン (-) を含めることができます。ノード名は、小文字または数字で始まり、小文字または数字で終わる必要があります。</description></item>
+            /// <item><description>IP アドレスの部分文字列の長さは、ノード IP アドレスの末尾から切り捨てられる桁数を指します。有効な値: 5 ～ 12。</description></item>
             /// </list>
-            /// <para>For example, if the node IP address is 192.168.0.55, the specified prefix is aliyun.com, the IP address substring length is 5, and the suffix is test, the node name is aliyun.com00055test.</para>
+            /// <para>たとえば、ノード IP アドレスが 192.168.0.55 で、指定されたプレフィックスが aliyun.com、IP アドレスの部分文字列の長さが 5、サフィックスが test の場合、ノード名は aliyun.com00055test になります。</para>
             /// 
             /// <b>Example:</b>
             /// <para>aliyun.com192.XX.YY.55test</para>
@@ -331,7 +404,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string NodeNameMode { get; set; }
 
             /// <summary>
-            /// <para>The pre-custom data of the node pool, which is the script that runs before node initialization. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</para>
+            /// <para>ノードプールの事前カスタムデータ。ノードの初期化前に実行されるスクリプトを指します。詳細については、「<a href="https://help.aliyun.com/document_detail/49121.html">インスタンスユーザーデータの生成</a>」を参照してください。</para>
             /// 
             /// <b>Example:</b>
             /// <para>dGhpcyBpcyBhIGV4YW1wbGU</para>
@@ -341,11 +414,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string PreUserData { get; set; }
 
             /// <summary>
-            /// <para>The name of the container runtime. ACK supports the following three container runtimes:</para>
+            /// <para>コンテナランタイムの名前。ACK は次の 3 つのコンテナランタイムをサポートしています。</para>
             /// <list type="bullet">
-            /// <item><description>containerd: recommended. Supported by all cluster versions.</description></item>
-            /// <item><description>Sandboxed-Container.runv: sandboxed container. Provides higher isolation. Supported by clusters of version 1.31 and earlier.</description></item>
-            /// <item><description>docker: no longer maintained. Supported by clusters of version 1.22 and earlier.</description></item>
+            /// <item><description>containerd: 推奨。すべてのクラスターバージョンでサポートされています。</description></item>
+            /// <item><description>Sandboxed-Container.runv: より高い隔離を提供するサンドボックスコンテナ。バージョン 1.31 以前のクラスターでサポートされています。</description></item>
+            /// <item><description>docker: 保守終了。バージョン 1.22 以前のクラスターでサポートされています。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -356,7 +429,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Runtime { get; set; }
 
             /// <summary>
-            /// <para>The container runtime version.</para>
+            /// <para>コンテナランタイムのバージョン。</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.6.38</para>
@@ -366,18 +439,18 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string RuntimeVersion { get; set; }
 
             /// <summary>
-            /// <para>The node taint information. Taints and tolerations work together to prevent pods from being scheduled onto inappropriate nodes. For more information, see <a href="https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/">taint-and-toleration</a>.</para>
+            /// <para>ノードの Taint 情報。Taint と Toleration は連携して機能し、Pod が不適切なノードにスケジューリングされたりエビクションされたりするのを防ぎます。詳細については、「<a href="https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/">Taint と Toleration</a>」を参照してください。</para>
             /// </summary>
             [NameInMap("taints")]
             [Validation(Required=false)]
             public List<Taint> Taints { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether nodes are unschedulable after a scale-out. Valid values:</para>
+            /// <para>スケールアウト後にノードがスケジュール不可になるかどうかを指定します。</para>
             /// <list type="bullet">
-            /// <item><description><para>true: The nodes are unschedulable.</para>
+            /// <item><description><para>true: スケジュール不可。</para>
             /// </description></item>
-            /// <item><description><para>false: The nodes are schedulable.</para>
+            /// <item><description><para>false: スケジュール可能。</para>
             /// </description></item>
             /// </list>
             /// 
@@ -389,7 +462,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? Unschedulable { get; set; }
 
             /// <summary>
-            /// <para>The custom data of the node pool, which is the script that runs after node initialization. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</para>
+            /// <para>ノードプールのカスタムデータ。ノードの初期化後に実行されるスクリプトを指します。詳細については、「<a href="https://help.aliyun.com/document_detail/49121.html">インスタンスユーザーデータの生成</a>」を参照してください。</para>
             /// 
             /// <b>Example:</b>
             /// <para>IyEvYmluL3NoCmVjaG8gIkhlbGxvIEFDSyEi</para>
@@ -401,24 +474,24 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The managed node pool configuration.</para>
+        /// <para>マネージドノードプールの構成。</para>
         /// </summary>
         [NameInMap("management")]
         [Validation(Required=false)]
         public DescribeClusterNodePoolDetailResponseBodyManagement Management { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyManagement : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable ECS fault detection for node self-healing.</para>
+            /// <para>ノードの自動修復のために Elastic Compute Service (ECS) の障害検出を有効にするかどうかを指定します。</para>
             /// </summary>
             [NameInMap("auto_fault_diagnosis")]
             [Validation(Required=false)]
             public bool? AutoFaultDiagnosis { get; set; }
 
             /// <summary>
-            /// <para>The auto repair feature. This feature takes effect only when <c>enable</c> is set to <c>true</c>. Valid values:</para>
+            /// <para>自動修復を有効にするかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: enables auto repair.</description></item>
-            /// <item><description><c>false</c>: disables auto repair.</description></item>
+            /// <item><description>true: 自動修復を有効にします。</description></item>
+            /// <item><description>false: 自動修復を無効にします。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -429,14 +502,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? AutoRepair { get; set; }
 
             /// <summary>
-            /// <para>The auto-repair policy for nodes.</para>
+            /// <para>ノードの自動修復ポリシー。</para>
             /// </summary>
             [NameInMap("auto_repair_policy")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy AutoRepairPolicy { get; set; }
             public class DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether manual approval is required for node repair.</para>
+                /// <para>ノードの修復に手動での承認が必要かどうかを指定します。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -446,7 +519,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? ApprovalRequired { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the auto-repair policy.</para>
+                /// <para>自動修復ポリシーの ID。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>r-xxxxxxxxxx</para>
@@ -456,7 +529,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string AutoRepairPolicyId { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number or percentage of nodes that can be repaired simultaneously when a large number of abnormal nodes exist in the node pool.</para>
+                /// <para>ノードプール内に多数の異常なノードが存在する場合に同時に修復できるノードの最大数または割合。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -466,7 +539,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string MaxParallelRepairingNodes { get; set; }
 
                 /// <summary>
-                /// <para>The circuit breaker threshold for auto-repair. When the number or percentage of failed nodes exceeds this threshold, the auto-repair process enters the circuit breaker state and stops initiating new repair actions.</para>
+                /// <para>自動修復のサーキットブレーカーしきい値。失敗したノードの数または割合がこのしきい値を超えると、自動修復プロセスはサーキットブレーカー状態に入り、新しい自動修復アクションの開始を停止します。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10%</para>
@@ -476,10 +549,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string MaxUnhealthyNodesThreshold { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to allow node restarts. This parameter takes effect only when auto_repair is set to true. Valid values:</para>
+                /// <para>ノードの再起動を許可するかどうかを指定します。このパラメーターは、auto_repair が true に設定されている場合にのみ効果を発揮します。有効な値:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Node restarts are allowed.</description></item>
-                /// <item><description>false: Node restarts are not allowed.</description></item>
+                /// <item><description>true: ノードの再起動を許可します。</description></item>
+                /// <item><description>false: ノードの再起動を許可しません。</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -492,10 +565,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to automatically upgrade nodes. This parameter takes effect only when enable is set to true. Valid values:</para>
+            /// <para>ノードを自動的にスペックアップするかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description>true: Auto-upgrade is enabled.</description></item>
-            /// <item><description>false: Auto-upgrade is disabled.</description></item>
+            /// <item><description>true: 自動スペックアップを有効にします。</description></item>
+            /// <item><description>false: 自動スペックアップを無効にします。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -506,17 +579,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? AutoUpgrade { get; set; }
 
             /// <summary>
-            /// <para>The auto-upgrade policy.</para>
+            /// <para>自動スペックアップポリシー。</para>
             /// </summary>
             [NameInMap("auto_upgrade_policy")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolDetailResponseBodyManagementAutoUpgradePolicy AutoUpgradePolicy { get; set; }
             public class DescribeClusterNodePoolDetailResponseBodyManagementAutoUpgradePolicy : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when auto_upgrade is set to true. Valid values:</para>
+                /// <para>kubelet の自動スペックアップを許可するかどうかを指定します。このパラメーターは、auto_upgrade が true に設定されている場合にのみ効果を発揮します。有効な値:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Automatic kubelet upgrades are allowed.</description></item>
-                /// <item><description>false: Automatic kubelet upgrades are not allowed.</description></item>
+                /// <item><description>true: kubelet の自動スペックアップを許可します。</description></item>
+                /// <item><description>false: kubelet の自動スペックアップを許可しません。</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -529,10 +602,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to automatically fix CVEs. This parameter takes effect only when enable is set to true. Valid values:</para>
+            /// <para>Common Vulnerabilities and Exposures (CVE) を自動的に修復するかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description>true: Automatic CVE fixes are allowed.</description></item>
-            /// <item><description>false: Automatic CVE fixes are not allowed.</description></item>
+            /// <item><description>true: CVE を自動的に修復します。</description></item>
+            /// <item><description>false: CVE を自動的に修復しません。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -543,14 +616,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? AutoVulFix { get; set; }
 
             /// <summary>
-            /// <para>The automatic CVE fix policy.</para>
+            /// <para>CVE を自動的に修復するためのポリシー。</para>
             /// </summary>
             [NameInMap("auto_vul_fix_policy")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy AutoVulFixPolicy { get; set; }
             public class DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy : TeaModel {
                 /// <summary>
-                /// <para>The packages to be excluded during vulnerability fixes.</para>
+                /// <para>脆弱性修復中に除外するパッケージ。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>kernel</para>
@@ -560,10 +633,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string ExcludePackages { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to allow node restarts. This parameter takes effect only when auto_vul_fix is set to true. Valid values:</para>
+                /// <para>ノードの再起動を許可するかどうかを指定します。このパラメーターは、auto_vul_fix が true に設定されている場合にのみ効果を発揮します。有効な値:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Node restarts are allowed.</description></item>
-                /// <item><description>false: Node restarts are not allowed.</description></item>
+                /// <item><description>true: ノードの再起動を許可します。</description></item>
+                /// <item><description>false: ノードの再起動を許可しません。</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -574,11 +647,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? RestartNode { get; set; }
 
                 /// <summary>
-                /// <para>The vulnerability levels that are allowed for automatic fixes, separated by commas. Valid values:</para>
+                /// <para>自動修復が許可される脆弱性レベル。カンマで区切ります。有効な値:</para>
                 /// <list type="bullet">
-                /// <item><description>asap: high</description></item>
-                /// <item><description>later: medium</description></item>
-                /// <item><description>nntf: low</description></item>
+                /// <item><description>asap: 高</description></item>
+                /// <item><description>later: 中間</description></item>
+                /// <item><description>nntf: 低</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -591,17 +664,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to enable the node rotation capability. This feature is supported only by intelligent managed node pools and is enabled by default. Common node pools do not support this feature.</para>
+            /// <para>ノードローテーションを有効にするかどうかを指定します。この特徴はインテリジェントマネージドノードプールでのみサポートされており、デフォルトで有効になっています。通常のノードプールではサポートされていません。</para>
             /// </summary>
             [NameInMap("drift_enabled")]
             [Validation(Required=false)]
             public bool? DriftEnabled { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the managed node pool. Valid values:</para>
+            /// <para>マネージドノードプールを有効にするかどうかを指定します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description>true: The managed node pool is enabled.</description></item>
-            /// <item><description>false: The managed node pool is disabled. Other related configurations take effect only when enable is set to true.</description></item>
+            /// <item><description>true: マネージドノードプールを有効にします。</description></item>
+            /// <item><description>false: マネージドノードプールを有効にしません。その他の関連構成は、enable が true に設定されている場合にのみ効果を発揮します。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -612,17 +685,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? Enable { get; set; }
 
             /// <summary>
-            /// <para>The auto-upgrade configuration. This parameter takes effect only when enable is set to true.</para>
+            /// <para>自動スペックアップの構成。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。</para>
             /// </summary>
             [NameInMap("upgrade_config")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig UpgradeConfig { get; set; }
             public class DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable auto-upgrade. Valid values:</para>
+                /// <para>自動スペックアップを有効にするかどうかを指定します。有効な値:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Auto-upgrade is enabled.</description></item>
-                /// <item><description>false: Auto-upgrade is disabled.</description></item>
+                /// <item><description>true: 自動スペックアップを有効にします。</description></item>
+                /// <item><description>false: 自動スペックアップを無効にします。</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -633,8 +706,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? AutoUpgrade { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number of unavailable nodes. Valid values: 1 to 1000.</para>
-                /// <para>Default value: 1.</para>
+                /// <para>使用不可ノードの最大数。有効な値: 1～1000。</para>
+                /// <para>デフォルト値: 1。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -644,7 +717,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? MaxUnavailable { get; set; }
 
                 /// <summary>
-                /// <para>The number of surge nodes. This parameter and surge_percentage are mutually exclusive.</para>
+                /// <para>追加ノードの数。このパラメーターまたは surge_percentage のいずれかを指定する必要があります。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -654,8 +727,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? Surge { get; set; }
 
                 /// <summary>
-                /// <para>The percentage of surge nodes. This parameter and surge are mutually exclusive.</para>
-                /// <para>The number of surge nodes is calculated by multiplying the surge node percentage by the total number of nodes. For example, if the surge node percentage is set to 50% and the total number of nodes is 6, the number of surge nodes generated is 50% × 6 = 3.</para>
+                /// <para>追加ノードの割合。このパラメーターまたは surge のいずれかを指定する必要があります。追加ノードの数は、追加ノードの割合にノードの総数を乗じて計算されます。たとえば、追加ノードの割合が 50% に設定され、ノードの総数が 6 の場合、生成される追加ノードの数は 3 (50% × 6) になります。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>50</para>
@@ -669,7 +741,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> The maximum number of nodes that an edge node pool can accommodate.</para>
+        /// <para><b>[非推奨]</b></para>
+        /// <para>エッジノードプールで許可されるノードの最大値。</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -679,21 +752,21 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public long? MaxNodes { get; set; }
 
         /// <summary>
-        /// <para>The list of node components.</para>
+        /// <para>ノードコンポーネントのリスト。</para>
         /// </summary>
         [NameInMap("node_components")]
         [Validation(Required=false)]
         public List<DescribeClusterNodePoolDetailResponseBodyNodeComponents> NodeComponents { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyNodeComponents : TeaModel {
             /// <summary>
-            /// <para>The configuration of the node component.</para>
+            /// <para>ノードコンポーネントの構成。</para>
             /// </summary>
             [NameInMap("config")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig Config { get; set; }
             public class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig : TeaModel {
                 /// <summary>
-                /// <para>The custom configuration of the node component.</para>
+                /// <para>ノードコンポーネントのカスタム構成。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;cpuManagerPolicy&quot;:&quot;static&quot;}</para>
@@ -703,14 +776,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public Dictionary<string, object> CustomConfig { get; set; }
 
                 /// <summary>
-                /// <para>The environment variables of the node component.</para>
+                /// <para>ノードコンポーネントの環境変数。</para>
                 /// </summary>
                 [NameInMap("envs")]
                 [Validation(Required=false)]
                 public List<DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs> Envs { get; set; }
                 public class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs : TeaModel {
                     /// <summary>
-                    /// <para>The name of the environment variable.</para>
+                    /// <para>環境変数の名前。</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>LOG_LEVEL</para>
@@ -720,7 +793,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the environment variable.</para>
+                    /// <para>環境変数の値。</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>info</para>
@@ -734,7 +807,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The version number of the custom configuration for the node component.</para>
+            /// <para>ノードコンポーネントのカスタム構成のバージョン番号。</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -744,7 +817,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ConfigRevision { get; set; }
 
             /// <summary>
-            /// <para>The name of the node component.</para>
+            /// <para>ノードコンポーネントの名前。</para>
             /// 
             /// <b>Example:</b>
             /// <para>kubelet</para>
@@ -754,7 +827,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The version of the node component.</para>
+            /// <para>ノードコンポーネントのバージョン。</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.33.3-aliyun.1</para>
@@ -766,35 +839,35 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The node configuration.</para>
+        /// <para>ノード構成。</para>
         /// </summary>
         [NameInMap("node_config")]
         [Validation(Required=false)]
         public DescribeClusterNodePoolDetailResponseBodyNodeConfig NodeConfig { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyNodeConfig : TeaModel {
             /// <summary>
-            /// <para>The kubelet parameter settings.</para>
+            /// <para>Kubelet のパラメータ設定。</para>
             /// </summary>
             [NameInMap("kubelet_configuration")]
             [Validation(Required=false)]
             public KubeletConfig KubeletConfiguration { get; set; }
 
             /// <summary>
-            /// <para>The node operating system configuration.</para>
+            /// <para>ノードのオペレーティングシステム構成。</para>
             /// </summary>
             [NameInMap("node_os_config")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig NodeOsConfig { get; set; }
             public class DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig : TeaModel {
                 /// <summary>
-                /// <para>The huge page configuration.</para>
+                /// <para>Hugepage 構成。</para>
                 /// </summary>
                 [NameInMap("hugepage")]
                 [Validation(Required=false)]
                 public Hugepage Hugepage { get; set; }
 
                 /// <summary>
-                /// <para>The sysctl kernel parameter settings.</para>
+                /// <para>sysctl カーネルパラメーター設定。</para>
                 /// </summary>
                 [NameInMap("sysctl")]
                 [Validation(Required=false)]
@@ -805,14 +878,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The node pool configuration.</para>
+        /// <para>ノードプールの構成。</para>
         /// </summary>
         [NameInMap("nodepool_info")]
         [Validation(Required=false)]
         public DescribeClusterNodePoolDetailResponseBodyNodepoolInfo NodepoolInfo { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo : TeaModel {
             /// <summary>
-            /// <para>The time when the node pool was created.</para>
+            /// <para>ノードプールが作成された時間。</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-04-10T14:25:37.285530433+08:00</para>
@@ -822,10 +895,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Created { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the node pool is the default node pool. Typically, a cluster has only one default node pool. Valid values:</para>
+            /// <para>ノードプールがデフォルトノードプールであるかどうかを示します。通常、クラスターにはデフォルトノードプールが 1 つだけ存在します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description>true: The node pool is the default node pool.</description></item>
-            /// <item><description>false: The node pool is not the default node pool.</description></item>
+            /// <item><description><c>true</c>: ノードプールはデフォルトノードプールです。</description></item>
+            /// <item><description><c>false</c>: ノードプールはデフォルトノードプールではありません。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -836,7 +909,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? IsDefault { get; set; }
 
             /// <summary>
-            /// <para>The name of the node pool.</para>
+            /// <para>ノードプールの名前。</para>
             /// 
             /// <b>Example:</b>
             /// <para>default-nodepool</para>
@@ -846,7 +919,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The node pool ID.</para>
+            /// <para>ノードプールの ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>np615c0e0966124216a0412e10afe0****</para>
@@ -856,7 +929,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string NodepoolId { get; set; }
 
             /// <summary>
-            /// <para>The region ID.</para>
+            /// <para>リージョン ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing</para>
@@ -866,7 +939,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The resource group ID.</para>
+            /// <para>リソースグループの ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-acfmyvw3wjmb****</para>
@@ -876,11 +949,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The node pool type. Valid values:</para>
+            /// <para>ノードプールのタイプ。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>ess</c>: standard node pool (includes managed and automatic scaling features).</description></item>
-            /// <item><description><c>edge</c>: edge node pool.</description></item>
-            /// <item><description><c>lingjun</c>: Lingjun node pool.</description></item>
+            /// <item><description><c>ess</c>: 標準ノードプール。マネージドおよび弾力的スケーリングの特徴が含まれます。</description></item>
+            /// <item><description><c>edge</c>: エッジノードプール。</description></item>
+            /// <item><description><c>lingjun</c>: Lingjun ノードプール。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -891,7 +964,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The time when the node pool was updated.</para>
+            /// <para>ノードプールが更新された時間。</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-04-15T15:39:45.41+08:00</para>
@@ -903,17 +976,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The scaling group configurations of the node pool.</para>
+        /// <para>ノードプールのスケーリンググループ構成。</para>
         /// </summary>
         [NameInMap("scaling_group")]
         [Validation(Required=false)]
         public DescribeClusterNodePoolDetailResponseBodyScalingGroup ScalingGroup { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyScalingGroup : TeaModel {
             /// <summary>
-            /// <para>Specifies whether auto-renewal is enabled for nodes. This parameter takes effect only when <c>instance_charge_type</c> is set to <c>PrePaid</c>. Valid values:</para>
+            /// <para>ノードの自動更新を有効にするかどうかを指定します。このパラメーターは、instance_charge_type が PrePaid に設定されている場合にのみ効果を発揮します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: enables auto-renewal.</description></item>
-            /// <item><description><c>false</c>: disables auto-renewal.</description></item>
+            /// <item><description>true: 自動更新を有効にします。</description></item>
+            /// <item><description>false: 自動更新を無効にします。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -924,10 +997,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? AutoRenew { get; set; }
 
             /// <summary>
-            /// <para>The auto-renewal duration for a single renewal. Valid values:</para>
+            /// <para>自動更新期間。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description>When PeriodUnit is set to Week: 1, 2, and 3.</description></item>
-            /// <item><description>When PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.</description></item>
+            /// <item><description>PeriodUnit が Week に設定されている場合、有効な値は 1、2、3 です。</description></item>
+            /// <item><description>PeriodUnit が Month に設定されている場合、有効な値は 1、2、3、6、12、24、36、48、60 です。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -940,7 +1013,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para><b>[Deprecated]</b> Use the security_hardening_os parameter instead.</para>
+            /// <para><b>[非推奨]</b> 代わりに security_hardening_os パラメーターを使用してください。</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -951,10 +1024,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? CisEnabled { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when <c>multi_az_policy</c> is set to <c>COST_OPTIMIZED</c> and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:</para>
+            /// <para>multi_az_policy が COST_OPTIMIZED にセットされている場合に、価格または在庫の制約により十分なスポットインスタンスを作成できない場合、必須の ECS インスタンス数を満たすために従量課金インスタンスを自動的に作成するかどうかを指定します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: automatically creates pay-as-you-go instances to meet the required number of ECS instances.</description></item>
-            /// <item><description><c>false</c>: does not automatically create pay-as-you-go instances.</description></item>
+            /// <item><description>true: 必須の ECS インスタンス数を満たすために、システムが従量課金インスタンスを自動的に作成することを許可します。</description></item>
+            /// <item><description>false: 必須の ECS インスタンス数を満たすために、システムが従量課金インスタンスを自動的に作成することを許可しません。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -965,17 +1038,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? CompensateWithOnDemand { get; set; }
 
             /// <summary>
-            /// <para>The CPU options.</para>
+            /// <para>CPU 関連の構成オプション。</para>
             /// </summary>
             [NameInMap("cpu_options")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolDetailResponseBodyScalingGroupCpuOptions CpuOptions { get; set; }
             public class DescribeClusterNodePoolDetailResponseBodyScalingGroupCpuOptions : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable nested virtualization. Valid values:</para>
+                /// <para>入れ子になった仮想化を有効にするかどうかを指定します。有効な値:</para>
                 /// <list type="bullet">
-                /// <item><description>disabled: disables nested virtualization.</description></item>
-                /// <item><description>enabled: enables nested virtualization.</description></item>
+                /// <item><description>disabled: 入れ子になった仮想化を無効にします。</description></item>
+                /// <item><description>enabled: 入れ子になった仮想化を有効にします。</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -988,14 +1061,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The combination of configurations such as the type and size of data cloud disks for nodes.</para>
+            /// <para>ノードのデータディスクのカテゴリやサイズなどの構成の組み合わせ。</para>
             /// </summary>
             [NameInMap("data_disks")]
             [Validation(Required=false)]
             public List<DataDisk> DataDisks { get; set; }
 
             /// <summary>
-            /// <para>The deployment set ID.</para>
+            /// <para>デプロイメントセットの ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>ds-bp1d19mmbsv3jf6xxxxx</para>
@@ -1005,7 +1078,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string DeploymentsetId { get; set; }
 
             /// <summary>
-            /// <para>The expected number of nodes in the node pool.</para>
+            /// <para>ノードプール内の予想ノード数。</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -1015,14 +1088,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? DesiredSize { get; set; }
 
             /// <summary>
-            /// <para>The block device initialization configurations.</para>
+            /// <para>ブロックデバイスの初期化構成。</para>
             /// </summary>
             [NameInMap("disk_init")]
             [Validation(Required=false)]
             public List<DiskInit> DiskInit { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the high-density cloud disk mode. This mode is supported only when the node pool uses instance types. After this mode is enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.</para>
+            /// <para>高密度クラウドディスクモードを有効にするかどうかを指定します。このモードは、ノードプールが特定のインスタンスタイプを使用している場合にのみサポートされます。このモードを有効にすると、システムディスクとデータディスクの合計数は、インスタンスタイプでサポートされる高密度クラウドディスクの最大値を超えません。</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -1032,7 +1105,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? EnableHighDensityMode { get; set; }
 
             /// <summary>
-            /// <para>The custom image ID.</para>
+            /// <para>カスタムイメージの ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>aliyun_3_x64_20G_alibase_20241218.vhd</para>
@@ -1042,18 +1115,18 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ImageId { get; set; }
 
             /// <summary>
-            /// <para>The operating system image type. We recommend that you use this field to specify the node operating system. Valid values:</para>
+            /// <para>オペレーティングシステムイメージのタイプ。このフィールドを使用してノードのオペレーティングシステムを指定することを推奨します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>AliyunLinux</c>: Alinux2 image.</description></item>
-            /// <item><description><c>AliyunLinuxSecurity</c>: Alinux2 UEFI image.</description></item>
-            /// <item><description><c>AliyunLinux3</c>: Alinux3 image.</description></item>
-            /// <item><description><c>AliyunLinux3Arm64</c>: Alinux3 ARM image.</description></item>
-            /// <item><description><c>AliyunLinux3Security</c>: Alinux3 UEFI image.</description></item>
-            /// <item><description><c>CentOS</c>: CentOS image.</description></item>
-            /// <item><description><c>Windows</c>: Windows image.</description></item>
-            /// <item><description><c>WindowsCore</c>: Windows Core image.</description></item>
-            /// <item><description><c>ContainerOS</c>: container-optimized image.</description></item>
-            /// <item><description><c>AliyunLinux3ContainerOptimized</c>: Alinux3 container-optimized image.</description></item>
+            /// <item><description>AliyunLinux: Alinux2 イメージ</description></item>
+            /// <item><description>AliyunLinuxSecurity: Alinux2 UEFI イメージ</description></item>
+            /// <item><description>AliyunLinux3: Alinux3 イメージ</description></item>
+            /// <item><description>AliyunLinux3Arm64: Alinux3 ARM イメージ</description></item>
+            /// <item><description>AliyunLinux3Security: Alinux3 UEFI イメージ</description></item>
+            /// <item><description>CentOS: CentOS イメージ</description></item>
+            /// <item><description>Windows: Windows イメージ</description></item>
+            /// <item><description>WindowsCore: Windows Core イメージ</description></item>
+            /// <item><description>ContainerOS: コンテナ最適化イメージ</description></item>
+            /// <item><description>AliyunLinux3ContainerOptimized: Alinux3 コンテナ最適化イメージ</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1064,10 +1137,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ImageType { get; set; }
 
             /// <summary>
-            /// <para>The billing method of nodes in the node pool. Valid values:</para>
+            /// <para>ノードプール内のノードの課金方法。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>PrePaid</c>: subscription.</description></item>
-            /// <item><description><c>PostPaid</c>: pay-as-you-go.</description></item>
+            /// <item><description>PrePaid: サブスクリプション</description></item>
+            /// <item><description>PostPaid: 従量課金</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1078,31 +1151,31 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string InstanceChargeType { get; set; }
 
             /// <summary>
-            /// <para>The metadata access configurations for ECS instances.</para>
+            /// <para>Elastic Compute Service (ECS) インスタンスのメタデータアクセス構成。</para>
             /// </summary>
             [NameInMap("instance_metadata_options")]
             [Validation(Required=false)]
             public InstanceMetadataOptions InstanceMetadataOptions { get; set; }
 
             /// <summary>
-            /// <para>The instance property configurations.</para>
+            /// <para>インスタンスプロパティの構成。</para>
             /// </summary>
             [NameInMap("instance_patterns")]
             [Validation(Required=false)]
             public List<InstancePatterns> InstancePatterns { get; set; }
 
             /// <summary>
-            /// <para>The list of instance types for nodes.</para>
+            /// <para>ノードのインスタンスタイプのリスト。</para>
             /// </summary>
             [NameInMap("instance_types")]
             [Validation(Required=false)]
             public List<string> InstanceTypes { get; set; }
 
             /// <summary>
-            /// <para>The billing method for public IP addresses of nodes. Valid values:</para>
+            /// <para>ノードのパブリック IP アドレスの課金方法。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description>PayByBandwidth: pay-by-bandwidth.</description></item>
-            /// <item><description>PayByTraffic: pay-by-traffic.</description></item>
+            /// <item><description>PayByBandwidth: 帯域幅課金。</description></item>
+            /// <item><description>PayByTraffic: データ転送量課金。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1113,7 +1186,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string InternetChargeType { get; set; }
 
             /// <summary>
-            /// <para>The maximum outbound bandwidth for public IP addresses of nodes. Unit: Mbit/s. Valid values: 1 to 100.</para>
+            /// <para>パブリック IP アドレスのアウトバウンド帯域幅の最大値。単位: Mbit/s。有効な値: 1 ~ 100。</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -1123,7 +1196,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? InternetMaxBandwidthOut { get; set; }
 
             /// <summary>
-            /// <para>The key pair name. You must specify either this parameter or <c>login_password</c>. If the node pool is a managed node pool, only <c>key_pair</c> is supported.</para>
+            /// <para>キーペアの名前。このパラメーターまたは login_password のいずれかを指定する必要があります。ノードプールがマネージドノードプールである場合、key_pair のみがサポートされます。</para>
             /// 
             /// <b>Example:</b>
             /// <para>pro-nodepool</para>
@@ -1133,10 +1206,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string KeyPair { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to log on to the created ECS instances as a non-root user. Valid values:</para>
+            /// <para>作成された ECS インスタンスに非ルートユーザーとしてログインするかどうかを指定します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description>true: logs on as a non-root user (ecs-user).</description></item>
-            /// <item><description>false: logs on as the root user.</description></item>
+            /// <item><description>true: 非ルートユーザー (ecs-user) としてログインします。</description></item>
+            /// <item><description>false: ルートユーザーとしてログインします。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1147,8 +1220,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? LoginAsNonRoot { get; set; }
 
             /// <summary>
-            /// <para>The SSH logon password. You must specify either this parameter or <c>key_pair</c>. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
-            /// For security reasons, the password is encrypted in the query result.</para>
+            /// <para>SSH ログインパスワード。このパラメーターまたは key_pair のいずれかを指定する必要があります。パスワードは 8 ~ 30 文字の長さで、大文字、小文字、数字、特殊文字のうち少なくとも 3 種類を含む必要があります。セキュリティ上の理由から、クエリ結果ではパスワードを暗号化します。</para>
             /// 
             /// <b>Example:</b>
             /// <hr>
@@ -1158,16 +1230,19 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string LoginPassword { get; set; }
 
             /// <summary>
-            /// <para>The scaling policy for ECS instances in a multi-zone scaling group. Valid values:</para>
+            /// <para>マルチゾーンスケーリンググループ内の ECS インスタンスのスケーリングポリシー。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>PRIORITY</c>: scales ECS instances based on the vSwitches (VSwitchIds.N) that you specify. If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.</description></item>
-            /// <item><description><c>COST_OPTIMIZED</c>: creates ECS instances based on the unit price of vCPUs in ascending order. If the scaling configuration settings specify multiple instance types and the billing method is set to preemptible, the system preferentially creates spot instances. You can use the <c>CompensateWithOnDemand</c> parameter to specify whether to automatically create pay-as-you-go instances when spot instances cannot be created due to insufficient inventory.<remarks>
-            /// <para><c>COST_OPTIMIZED</c> takes effect only when the scaling configuration settings specify multiple instance types or use spot instances.</para>
+            /// <item><description><para>PRIORITY: 指定した vSwitch (VSwitchIds.N) に基づいて ECS インスタンスをスケーリングします。最も優先度の高い vSwitch が存在するアクティブなゾーンで ECS インスタンスを作成できない場合、システムは自動的に次に優先度の高い vSwitch を使用して ECS インスタンスを作成します。</para>
+            /// </description></item>
+            /// <item><description><para>COST_OPTIMIZED: vCPU の単位価格の昇順で ECS インスタンスを作成します。スケーリング設定で複数のインスタンスタイプが指定されており、課金方法にスポットインスタンスが含まれている場合、システムは優先的にスポットインスタンスを作成します。CompensateWithOnDemand パラメーターを使用して、在庫不足によりスポットインスタンスを作成できない場合に、従量課金インスタンスを自動的に作成するかどうかを指定できます。</para>
+            /// <remarks>
+            /// <para>COST_OPTIMIZED は、スケーリング設定で複数のインスタンスタイプが指定されているか、スポットインスタンスが使用されている場合にのみ効果を発揮します。</para>
             /// </remarks>
             /// </description></item>
-            /// <item><description><c>BALANCE</c>: evenly allocates ECS instances across the zones specified in the scaling group. If the distribution becomes unbalanced due to insufficient inventory, you can call the RebalanceInstances operation to balance the resources. For more information, see <a href="https://help.aliyun.com/document_detail/71516.html">RebalanceInstances</a>.
-            /// Default value: <c>PRIORITY</c>.</description></item>
+            /// <item><description><para>BALANCE: システムは、スケーリンググループで指定されたゾーン全体に ECS インスタンスを均等に割り当てるよう構成されます。在庫不足によりインスタンスがゾーン間に不均等に分散されている場合は、RebalanceInstances 操作を呼び出してリソースのバランスを調整できます。詳細については、「<a href="https://help.aliyun.com/document_detail/71516.html">RebalanceInstances</a>」を参照してください。</para>
+            /// </description></item>
             /// </list>
+            /// <para>デフォルト値: PRIORITY。</para>
             /// 
             /// <b>Example:</b>
             /// <para>BALANCE</para>
@@ -1177,7 +1252,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string MultiAzPolicy { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of pay-as-you-go instances required by the scaling group. Valid values: [0,1000\]. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.</para>
+            /// <para>スケーリンググループで必須の従量課金インスタンスの最小値。有効な値: 0 ~ 1000。従量課金インスタンスの数がこの値未満の場合、システムは優先的に従量課金インスタンスを作成します。</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -1187,7 +1262,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? OnDemandBaseCapacity { get; set; }
 
             /// <summary>
-            /// <para>The percentage of pay-as-you-go instances among the instances that exceed the minimum number of pay-as-you-go instances (<c>on_demand_base_capacity</c>) required by the scaling group. Valid values: [0,100\].</para>
+            /// <para>スケーリンググループが従量課金インスタンスの最小値 (on_demand_base_capacity) を満たした後の超過インスタンスにおける従量課金インスタンスの割合。有効な値: 0 ~ 100。</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -1197,10 +1272,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? OnDemandPercentageAboveBaseCapacity { get; set; }
 
             /// <summary>
-            /// <para>The subscription duration of nodes. This parameter takes effect and is required only when <c>instance_charge_type</c> is set to <c>PrePaid</c>. Valid values:</para>
+            /// <para>ノードのサブスクリプション期間。このパラメーターは必須であり、instance_charge_type が PrePaid に設定されている場合にのみ効果を発揮します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description>When <c>period_unit</c> is set to <c>Week</c>: 1, 2, 3, and 4.</description></item>
-            /// <item><description>When <c>period_unit</c> is set to <c>Month</c>: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</description></item>
+            /// <item><description>period_unit が Week に設定されている場合、有効な値は 1、2、3、4 です。</description></item>
+            /// <item><description>period_unit が Month に設定されている場合、有効な値は 1、2、3、4、5、6、7、8、9、12、24、36、48、60 です。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1211,10 +1286,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? Period { get; set; }
 
             /// <summary>
-            /// <para>The subscription epoch of nodes. This parameter is required when <c>instance_charge_type</c> is set to <c>PrePaid</c>. Valid values:</para>
+            /// <para>ノードの課金エポック。instance_charge_type が PrePaid に設定されている場合は、エポックを指定する必要があります。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>Month</c>: uses month as the compute unit (CU).</description></item>
-            /// <item><description><c>Week</c>: uses week as the compute unit (CU).</description></item>
+            /// <item><description>Month: 月。</description></item>
+            /// <item><description>Week: 計算ユニット (CU) としての週。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1225,12 +1300,12 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string PeriodUnit { get; set; }
 
             /// <summary>
-            /// <para>The operating system distribution. Valid values:</para>
+            /// <para>オペレーティングシステムのディストリビューション。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>CentOS</c></description></item>
-            /// <item><description><c>AliyunLinux</c></description></item>
-            /// <item><description><c>Windows</c></description></item>
-            /// <item><description><c>WindowsCore</c></description></item>
+            /// <item><description>CentOS</description></item>
+            /// <item><description>AliyunLinux</description></item>
+            /// <item><description>Windows</description></item>
+            /// <item><description>WindowsCore</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1241,14 +1316,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Platform { get; set; }
 
             /// <summary>
-            /// <para>The private node pool configurations.</para>
+            /// <para>ノードプールの非公開プール構成。</para>
             /// </summary>
             [NameInMap("private_pool_options")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOptions PrivatePoolOptions { get; set; }
             public class DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOptions : TeaModel {
                 /// <summary>
-                /// <para>The private node pool ID.</para>
+                /// <para>ノードプールの非公開プールの ID。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>eap-bp67acfmxazb4****</para>
@@ -1258,11 +1333,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The private pool capacity matching criteria for instance startup. After an elasticity assurance or capacity reservation takes effect, a private pool is generated for you to select when you start instances. Valid values:</para>
+                /// <para>ノードプールの非公開プールのタイプ。このパラメーターは、インスタンス起動時の非公開プール容量の一致条件を指定します。エラスティシティ保証または容量予約が効果を発揮すると、インスタンスを起動するための非公開プールが生成されます。有効な値:</para>
                 /// <list type="bullet">
-                /// <item><description><c>Open</c>: open mode. The system automatically matches the capacity of an open private pool. If no matching private pool capacity is available, the system uses public pool resources to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.</description></item>
-                /// <item><description><c>Target</c>: specified mode. The system uses the capacity of the specified private pool to start the instance. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID by setting the PrivatePoolOptions.Id parameter.</description></item>
-                /// <item><description><c>None</c>: no private pool mode. The system does not use private pool capacity to start the instance.</description></item>
+                /// <item><description>Open: オープンモード。システムは自動的にオープンの非公開プールの容量に一致させます。条件を満たす非公開プール容量がない場合、システムはパブリックプールリソースを使用してインスタンスを起動します。このモードでは、PrivatePoolOptions.Id パラメーターを指定する必要はありません。</description></item>
+                /// <item><description>Target: 指定モード。システムは指定された非公開プールの容量を使用してインスタンスを起動します。指定された非公開プール容量が利用できない場合、インスタンスの起動は失敗します。このモードでは、非公開プール ID を指定する必要があるため、PrivatePoolOptions.Id パラメーターが必須です。</description></item>
+                /// <item><description>None: 非公開プールなし。システムは非公開プール容量を使用してインスタンスを起動しません。</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1275,7 +1350,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para><b>[Deprecated]</b> Use the ram_role_name parameter instead.</para>
+            /// <para><b>[非推奨]</b> 代わりに RAM ロール名 (ram_role_name) を使用します。</para>
             /// 
             /// <b>Example:</b>
             /// <para>KubernetesWorkerRole-021dc54f-929b-437a-8ae0-34c24d3e****</para>
@@ -1285,7 +1360,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string RamPolicy { get; set; }
 
             /// <summary>
-            /// <para>The name of the RAM role for worker nodes.</para>
+            /// <para>ワーカー RAM ロールの名前。</para>
             /// 
             /// <b>Example:</b>
             /// <para>KubernetesWorkerRole-4a4fa089-80c1-48a5-b3c6-9349311f****</para>
@@ -1295,31 +1370,33 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string RamRoleName { get; set; }
 
             /// <summary>
-            /// <para>If ApsaraDB RDS instances are specified, the ECS instances in the cluster are automatically added to the whitelist of the RDS instances.</para>
+            /// <para>ApsaraDB RDS インスタンスを指定すると、クラスター内の ECS インスタンスが自動的に ApsaraDB RDS インスタンスのホワイトリストに追加されます。</para>
             /// </summary>
             [NameInMap("rds_instances")]
             [Validation(Required=false)]
             public List<string> RdsInstances { get; set; }
 
             /// <summary>
-            /// <para>The resource pool and resource pool policy used when creating instances.</para>
+            /// <para>インスタンス作成時に使用されるリソースプールおよびリソースプールポリシー。</para>
             /// </summary>
             [NameInMap("resource_pool_options")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolDetailResponseBodyScalingGroupResourcePoolOptions ResourcePoolOptions { get; set; }
             public class DescribeClusterNodePoolDetailResponseBodyScalingGroupResourcePoolOptions : TeaModel {
                 /// <summary>
-                /// <para>The list of private pool IDs.</para>
+                /// <para>非公開プール ID のリスト。</para>
                 /// </summary>
                 [NameInMap("private_pool_ids")]
                 [Validation(Required=false)]
                 public List<string> PrivatePoolIds { get; set; }
 
                 /// <summary>
-                /// <para>The resource pool strategy used to create instances. Valid values:
-                /// PrivatePoolFirst: Private pools are prioritized.
-                /// PrivatePoolOnly: Only private pools are used.
-                /// None: No resource pool strategy is used.</para>
+                /// <para>インスタンス作成時に使用されるリソースプール戦略。有効な値:</para>
+                /// <list type="bullet">
+                /// <item><description>PrivatePoolFirst: 非公開プールが優先されます。</description></item>
+                /// <item><description>PrivatePoolOnly: 非公開プールのみが使用されます。</description></item>
+                /// <item><description>None: リソースプール戦略は使用されません。</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PrivatePoolFirst</para>
@@ -1331,7 +1408,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The scaling group ID.</para>
+            /// <para>スケーリンググループの ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>asg-2zeieod8giqmov7z****</para>
@@ -1341,10 +1418,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ScalingGroupId { get; set; }
 
             /// <summary>
-            /// <para>The scaling group pattern. Valid values:</para>
+            /// <para>スケーリンググループのスケーリングモード。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>release</c>: standard pattern. Scales by creating and releasing ECS instances based on the requested resource usage.</description></item>
-            /// <item><description><c>recycle</c>: extreme pattern. Scales by creating, stopping, and starting instances to improve scaling speed. When an instance is stopped, compute resources are not billed, but storage resources are billed, except for instances with local disks.</description></item>
+            /// <item><description>release: 標準モード。スケーリンググループは、リクエストされたリソースに基づいて ECS インスタンスを作成およびリリースすることでインスタンスをスケーリングします。</description></item>
+            /// <item><description>recycle: 高速モード。スケーリンググループは、ECS インスタンスの作成、停止、起動を行うことでインスタンスをスケーリングし、後続のスケーリング操作を高速化します。インスタンスが停止されている場合、コンピューティングリソースに対しては課金されませんが、ローカルディスクを持つインスタンスを除き、ストレージリソースに対しては引き続き課金されます。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1355,7 +1432,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ScalingPolicy { get; set; }
 
             /// <summary>
-            /// <para>The security group ID of the node pool. If multiple security groups are bound to the node pool, this is the first value in <c>security_group_ids</c>.</para>
+            /// <para>ノードプールのセキュリティグループ ID。ノードプールが複数のセキュリティグループに関連付けられている場合、この値は security_group_ids の最初の ID です。</para>
             /// 
             /// <b>Example:</b>
             /// <para>sg-2ze60ockeekspl3d****</para>
@@ -1365,19 +1442,19 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string SecurityGroupId { get; set; }
 
             /// <summary>
-            /// <para>The list of security group IDs for the node pool.</para>
+            /// <para>ノードプールのセキュリティグループ ID のリスト。</para>
             /// </summary>
             [NameInMap("security_group_ids")]
             [Validation(Required=false)]
             public List<string> SecurityGroupIds { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:</para>
+            /// <para>Alibaba Cloud OS セキュリティ強化を有効にするかどうかを指定します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: enables Alibaba Cloud OS security hardening.</description></item>
-            /// <item><description><c>false</c>: does not enable Alibaba Cloud OS security hardening.</description></item>
+            /// <item><description>true: Alibaba Cloud OS セキュリティ強化を有効にします。</description></item>
+            /// <item><description>false: Alibaba Cloud OS セキュリティ強化を無効にします。
+            /// デフォルト値: false。</description></item>
             /// </list>
-            /// <para>Default value: <c>false</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -1387,7 +1464,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? SecurityHardeningOs { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides classified protection compliance baseline check standards and scanning programs for the MLPS 2.0 Level 3 images of Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3.</para>
+            /// <para>MLPS 2.0 セキュリティ強化を有効にするかどうかを指定します。この特徴は、システムイメージが Alibaba Cloud Linux 2 または Alibaba Cloud Linux 3 の場合にのみノードに対して有効にできます。Alibaba Cloud は、MLPS 2.0 Level 3 エディションの Alibaba Cloud Linux 2 および Alibaba Cloud Linux 3 イメージに対して、等級保護コンプライアンスベースラインチェック標準およびスキャンプログラムを提供しています。</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -1397,7 +1474,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? SocEnabled { get; set; }
 
             /// <summary>
-            /// <para>The number of available instance types. The scaling group evenly creates spot instances across multiple instance types with the lowest cost. Valid values: [1, 10].</para>
+            /// <para>使用可能なインスタンスタイプの数。スケーリンググループは、最も費用対効果の高いインスタンスタイプに基づいてスポットインスタンスを均等に作成します。有効な値: 1 ~ 10。</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -1407,10 +1484,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? SpotInstancePools { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable spot instance replenishment. After this feature is enabled, when a system message indicating that a spot instance will be reclaimed is received, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:</para>
+            /// <para>スポットインスタンスの補充を有効にするかどうかを指定します。この特徴を有効にすると、スポットインスタンスが回収されるというシステムメッセージをスケーリンググループが受信した際に、回収されるスポットインスタンスを置き換える新しいインスタンスの作成を試みます。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: enables spot instance replenishment.</description></item>
-            /// <item><description><c>false</c>: disables spot instance replenishment.</description></item>
+            /// <item><description>true: スポットインスタンスの補充を有効にします。</description></item>
+            /// <item><description>false: スポットインスタンスの補充を無効にします。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1421,14 +1498,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? SpotInstanceRemedy { get; set; }
 
             /// <summary>
-            /// <para>The market price range configuration for spot instances.</para>
+            /// <para>スポットインスタンスの市場価格範囲の構成。</para>
             /// </summary>
             [NameInMap("spot_price_limit")]
             [Validation(Required=false)]
             public List<DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit> SpotPriceLimit { get; set; }
             public class DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit : TeaModel {
                 /// <summary>
-                /// <para>The instance type of the spot instance.</para>
+                /// <para>スポットインスタンスのインスタンスタイプ。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ecs.c6.large</para>
@@ -1438,9 +1515,9 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string InstanceType { get; set; }
 
                 /// <summary>
-                /// <para>The market price of a single instance.</para>
-                /// <para>&lt;props=&quot;china&quot;&gt;Unit: CNY/hour.</para>
-                /// <para>&lt;props=&quot;intl&quot;&gt;Unit: USD/hour.</para>
+                /// <para>インスタンスあたりの市場価格。</para>
+                /// <para>&lt;props=&quot;china&quot;&gt;単位: CNY/時間。</para>
+                /// <para>&lt;props=&quot;intl&quot;&gt;単位: USD/時間。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.39</para>
@@ -1452,13 +1529,13 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The spot instance strategy. Valid values:</para>
+            /// <para>スポットインスタンスの入札戦略。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description>NoSpot: non-spot instance.</description></item>
-            /// <item><description>SpotWithPriceLimit: sets a maximum price for spot instances.</description></item>
-            /// <item><description>SpotAsPriceGo: uses automatic system bidding, which follows the actual market price.</description></item>
+            /// <item><description>NoSpot: 非スポットインスタンス</description></item>
+            /// <item><description>SpotWithPriceLimit: スポットインスタンスの最大値価格を設定します</description></item>
+            /// <item><description>SpotAsPriceGo: 実際の市場価格に従うシステムの自動入札戦略を使用します</description></item>
             /// </list>
-            /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/157759.html">Spot instances</a>.</para>
+            /// <para>詳細については、「<a href="https://help.aliyun.com/document_detail/157759.html">スポットインスタンス</a>」を参照してください。</para>
             /// 
             /// <b>Example:</b>
             /// <para>NoSpot</para>
@@ -1468,12 +1545,12 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string SpotStrategy { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the burst mode (performance burst) for the system disk of the node. Valid values:</para>
+            /// <para>システムディスクのバースト機能を有効にするかどうかを指定します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description>true: enables the burst mode. After this feature is enabled, when a volatile business faces sudden data read and write pressure, the cloud disk temporarily improves its performance based on the actual business conditions until the business returns to a stable state.</description></item>
-            /// <item><description>false: disables the burst mode.</description></item>
+            /// <item><description>true: バースト機能を有効にします。この特徴を有効にすると、ワークロードでデータの読み取りおよび書き込みリクエストが急増した場合、クラウドディスクはワークロードが安定するまで、実際のワークロード条件に基づいて一時的にパフォーマンスを向上させます。</description></item>
+            /// <item><description>false: バースト機能を無効にします。
+            /// このパラメーターは、system_disk_category が cloud_auto にセットされている場合にのみサポートされます。詳細については、「<a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL ディスク</a>」を参照してください。</description></item>
             /// </list>
-            /// <para>This parameter is supported only when <c>system_disk_category</c> is set to <c>cloud_auto</c>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -1483,20 +1560,20 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? SystemDiskBurstingEnabled { get; set; }
 
             /// <summary>
-            /// <para>The categories of the system disk. If a high-priority disk category is unavailable, the system automatically attempts to use the next priority disk category to create the system disk.</para>
+            /// <para>システムディスクのカテゴリ。優先度の高いディスクカテゴリが利用できない場合、システムは自動的に優先度リスト内の次のディスクカテゴリを使用してシステムディスクを作成します。</para>
             /// </summary>
             [NameInMap("system_disk_categories")]
             [Validation(Required=false)]
             public List<string> SystemDiskCategories { get; set; }
 
             /// <summary>
-            /// <para>The category of the node system disk. Valid values:</para>
+            /// <para>ノードのシステムディスクカテゴリ。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>cloud_efficiency</c>: ultra disk.</description></item>
-            /// <item><description><c>cloud_ssd</c>: standard SSD.</description></item>
-            /// <item><description><c>cloud_essd</c>: ESSD.</description></item>
-            /// <item><description><c>cloud_auto</c>: ESSD AutoPL cloud disk.</description></item>
-            /// <item><description><c>cloud_essd_entry</c>: ESSD Entry cloud disk.</description></item>
+            /// <item><description>cloud_efficiency: Ultra ディスク。</description></item>
+            /// <item><description>cloud_ssd: 標準 SSD。</description></item>
+            /// <item><description>cloud_essd: ESSD。</description></item>
+            /// <item><description>cloud_auto: ESSD AutoPL。</description></item>
+            /// <item><description>cloud_essd_entry: ESSD Entry。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1507,7 +1584,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string SystemDiskCategory { get; set; }
 
             /// <summary>
-            /// <para>The encryption algorithm used for the system disk. Valid value: aes-256.</para>
+            /// <para>システムディスクに使用される暗号化アルゴリズム。有効な値: aes-256。</para>
             /// 
             /// <b>Example:</b>
             /// <para>aes-256</para>
@@ -1517,10 +1594,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string SystemDiskEncryptAlgorithm { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to encrypt the system disk. Valid values:</para>
+            /// <para>システムディスクを暗号化するかどうかを指定します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: encrypts the system disk.</description></item>
-            /// <item><description><c>false</c>: does not encrypt the system disk.</description></item>
+            /// <item><description>true: システムディスクを暗号化します。</description></item>
+            /// <item><description>false: システムディスクを暗号化しません。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1531,7 +1608,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? SystemDiskEncrypted { get; set; }
 
             /// <summary>
-            /// <para>The ID of the KMS key used for the system disk.</para>
+            /// <para>システムディスクに使用されるキー管理サービス (KMS) キーの ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>0e478b7a-4262-4802-b8cb-00d3fb40****</para>
@@ -1541,12 +1618,12 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string SystemDiskKmsKeyId { get; set; }
 
             /// <summary>
-            /// <para>The performance level of the node system disk. This parameter takes effect only for ESSD. The performance level is related to the disk size. For more information, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSD</a>.</para>
+            /// <para>システムディスクのパフォーマンスレベル。このパラメーターは ESSD に対してのみ効果を発揮します。パフォーマンスレベルはディスクサイズに関連しています。詳細については、「<a href="https://help.aliyun.com/document_detail/122389.html">ESSD</a>」を参照してください。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description>PL0: provides medium concurrent I/O performance and relatively stable read/write latency.</description></item>
-            /// <item><description>PL1: provides medium concurrent I/O performance and relatively stable read/write latency.</description></item>
-            /// <item><description>PL2: provides high concurrent I/O performance and stable read/write latency.</description></item>
-            /// <item><description>PL3: provides extremely high concurrent I/O performance and highly stable read/write latency.</description></item>
+            /// <item><description>PL0: 中間の同時 I/O パフォーマンスと、比較的安定した読み取り/書き込み待機時間。</description></item>
+            /// <item><description>PL1: 中間の同時 I/O パフォーマンスと、比較的安定した読み取り/書き込み待機時間。</description></item>
+            /// <item><description>PL2: 高い同時 I/O パフォーマンスと、安定した読み取り/書き込み待機時間。</description></item>
+            /// <item><description>PL3: 非常に高い同時 I/O パフォーマンスと、非常に安定した読み取り/書き込み待機時間。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1557,9 +1634,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string SystemDiskPerformanceLevel { get; set; }
 
             /// <summary>
-            /// <para>The provisioned read/write IOPS for the node system disk.</para>
-            /// <para>Valid values: 0 to min{50,000, 1000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50000}.</para>
-            /// <para>This parameter is supported only when <c>system_disk_category</c> is set to <c>cloud_auto</c>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</para>
+            /// <para>システムディスクのプロビジョニング済み読み取りおよび書き込み IOPS。有効な値: 0 ~ min(50,000, 1000 × Capacity - Baseline performance)。Baseline performance = min(1,800 + 50 × Capacity, 50,000)。このパラメーターは、system_disk_category が cloud_auto にセットされている場合にのみサポートされます。詳細については、「<a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL ディスク</a>」を参照してください。</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -1569,8 +1644,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? SystemDiskProvisionedIops { get; set; }
 
             /// <summary>
-            /// <para>The size of the node system disk. Unit: GiB.</para>
-            /// <para>Valid values: [20, 2048].</para>
+            /// <para>システムディスクのサイズ。単位: GiB。有効な値: 20 ~ 2048。</para>
             /// 
             /// <b>Example:</b>
             /// <para>120</para>
@@ -1580,7 +1654,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? SystemDiskSize { get; set; }
 
             /// <summary>
-            /// <para>The snapshot policy for the system disk.</para>
+            /// <para>システムクラウドディスクのスナップショットポリシー。</para>
             /// 
             /// <b>Example:</b>
             /// <para>sp-bp11g8z59rawcud9****</para>
@@ -1590,14 +1664,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string SystemDiskSnapshotPolicyId { get; set; }
 
             /// <summary>
-            /// <para>The ECS instance labels.</para>
+            /// <para>ECS インスタンスのタグ。</para>
             /// </summary>
             [NameInMap("tags")]
             [Validation(Required=false)]
             public List<Tag> Tags { get; set; }
 
             /// <summary>
-            /// <para>The list of vSwitch IDs.</para>
+            /// <para>vSwitch ID のリスト。</para>
             /// </summary>
             [NameInMap("vswitch_ids")]
             [Validation(Required=false)]
@@ -1606,21 +1680,21 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The status of the node pool.</para>
+        /// <para>ノードプールのステータス。</para>
         /// </summary>
         [NameInMap("status")]
         [Validation(Required=false)]
         public DescribeClusterNodePoolDetailResponseBodyStatus Status { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyStatus : TeaModel {
             /// <summary>
-            /// <para>The current conditions of the node pool, which indicate the status information of the node pool in different dimensions.</para>
+            /// <para>ノードプールの現在の条件。ノードプールのさまざまな次元におけるステータス情報を表します。</para>
             /// </summary>
             [NameInMap("conditions")]
             [Validation(Required=false)]
             public List<DescribeClusterNodePoolDetailResponseBodyStatusConditions> Conditions { get; set; }
             public class DescribeClusterNodePoolDetailResponseBodyStatusConditions : TeaModel {
                 /// <summary>
-                /// <para>The time of the last status transition, in ISO 8601 format with time zone information.</para>
+                /// <para>最後のステータストランジションの時間。ISO 8601 フォーマットで、タイムゾーン情報を含みます。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20**-**-30T10:39:00+08:00</para>
@@ -1630,7 +1704,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string LastTransitionTime { get; set; }
 
                 /// <summary>
-                /// <para>The detailed information.</para>
+                /// <para>条件の詳細情報。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AutoUpgradeDisabled</para>
@@ -1640,7 +1714,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string Message { get; set; }
 
                 /// <summary>
-                /// <para>The reason.</para>
+                /// <para>条件の理由。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>UpgradeDisabled</para>
@@ -1650,7 +1724,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string Reason { get; set; }
 
                 /// <summary>
-                /// <para>The status.</para>
+                /// <para>条件のステータス。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -1660,7 +1734,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The type.</para>
+                /// <para>条件のタイプ。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ImageUpgradeReady</para>
@@ -1672,7 +1746,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The number of failed nodes.</para>
+            /// <para>失敗したノードの数。</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -1682,7 +1756,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? FailedNodes { get; set; }
 
             /// <summary>
-            /// <para>The number of healthy nodes.</para>
+            /// <para>正常なノードの数。</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -1692,7 +1766,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? HealthyNodes { get; set; }
 
             /// <summary>
-            /// <para>The number of nodes being created.</para>
+            /// <para>作成中のノードの数。</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -1702,7 +1776,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? InitialNodes { get; set; }
 
             /// <summary>
-            /// <para>The number of offline nodes.</para>
+            /// <para>オフラインノードの数。</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -1712,7 +1786,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? OfflineNodes { get; set; }
 
             /// <summary>
-            /// <para>The number of nodes being removed.</para>
+            /// <para>削除中のノードの数。</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -1722,7 +1796,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? RemovingNodes { get; set; }
 
             /// <summary>
-            /// <para>The number of serving nodes.</para>
+            /// <para>作業中のノードの数。</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -1732,13 +1806,13 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? ServingNodes { get; set; }
 
             /// <summary>
-            /// <para>The state of the node pool. Valid values:</para>
+            /// <para>ノードプールの状態。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>active</c>: Activated.</description></item>
-            /// <item><description><c>scaling</c>: Scaling.</description></item>
-            /// <item><description><c>removing</c>: Removing nodes.</description></item>
-            /// <item><description><c>deleting</c>: Deleting.</description></item>
-            /// <item><description><c>updating</c>: Updating.</description></item>
+            /// <item><description><c>active</c>: ノードプールはアクティブな状態です。</description></item>
+            /// <item><description><c>scaling</c>: ノードプールはスケーリング中です。</description></item>
+            /// <item><description><c>removing</c>: ノードプールからノードが削除されています。</description></item>
+            /// <item><description><c>deleting</c>: ノードプールは削除中です。</description></item>
+            /// <item><description><c>updating</c>: ノードプールは更新中です。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1749,7 +1823,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The total number of nodes in the node pool.</para>
+            /// <para>ノードプール内のノードの総数。</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -1761,17 +1835,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The TEE cluster configuration.</para>
+        /// <para>機密コンピューティングクラスターの構成。</para>
         /// </summary>
         [NameInMap("tee_config")]
         [Validation(Required=false)]
         public DescribeClusterNodePoolDetailResponseBodyTeeConfig TeeConfig { get; set; }
         public class DescribeClusterNodePoolDetailResponseBodyTeeConfig : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable the TEE cluster. Valid values:</para>
+            /// <para>機密コンピューティングクラスターを有効にするかどうかを指定します。有効な値:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: Enabled.</description></item>
-            /// <item><description><c>false</c>: Disabled.</description></item>
+            /// <item><description>true: 有効。</description></item>
+            /// <item><description>false: 無効。</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

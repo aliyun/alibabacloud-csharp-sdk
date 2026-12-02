@@ -390,7 +390,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <para>The optional JSON Schema for tool parameters. This parameter cannot be null. The internal structure is defined by the tool.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;region\&quot;: \&quot;cn-shanghai\&quot;, \&quot;vpcId\&quot;: \&quot;vpc-uf6bnhlxne8enjurxxjv4\&quot;, \&quot;functionName\&quot;: \&quot;filemgr-cn-shanghai-334a349cd2\&quot;, \&quot;mountPointsServerAddr\&quot;: \&quot;334a349cd2-umc45.cn-shanghai.nas.aliyuncs.com\&quot;}</para>
+            /// <para>{&quot;region&quot;: &quot;cn-shanghai&quot;, &quot;vpcId&quot;: &quot;vpc-uf6bnhlxne8enjurxxjv4&quot;, &quot;functionName&quot;: &quot;filemgr-cn-shanghai-334a349cd2&quot;, &quot;mountPointsServerAddr&quot;: &quot;334a349cd2-umc45.cn-shanghai.nas.aliyuncs.com&quot;}</para>
             /// </summary>
             [NameInMap("parameters")]
             [Validation(Required=false)]

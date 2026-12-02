@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <para>The custom parameters of the component, encoded as a JSON string.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;IngressDashboardEnabled\&quot;:\&quot;true\&quot;,\&quot;sls_project_name\&quot;:\&quot;your_sls_project_name\&quot;}</para>
+            /// <para>{&quot;IngressDashboardEnabled&quot;:&quot;true&quot;,&quot;sls_project_name&quot;:&quot;your_sls_project_name&quot;}</para>
             /// </summary>
             [NameInMap("config")]
             [Validation(Required=false)]

@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <para>The resource metadata. For more information about the source information of resources, see <a href="https://help.aliyun.com/document_detail/133836.html">ListStackResources</a>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;Id\&quot;:\&quot;KubernetesWorkerRole\&quot;,\&quot;Name\&quot;:\&quot;KubernetesWorkerRole\&quot;,\&quot;Type\&quot;:\&quot;ALIYUN::RAM::Role\&quot;,\&quot;Status\&quot;:\&quot;CREATE_COMPLETE\&quot;,\&quot;StatusReason\&quot;:\&quot;state changed\&quot;,\&quot;Updated\&quot;:\&quot;2025-04-10T06:21:17\&quot;,\&quot;PhysicalId\&quot;:\&quot;KubernetesWorkerRole-7e611193-225f-40f6-bc3c-ea8633******\&quot;}</para>
+            /// <para>{&quot;Id&quot;:&quot;KubernetesWorkerRole&quot;,&quot;Name&quot;:&quot;KubernetesWorkerRole&quot;,&quot;Type&quot;:&quot;ALIYUN::RAM::Role&quot;,&quot;Status&quot;:&quot;CREATE_COMPLETE&quot;,&quot;StatusReason&quot;:&quot;state changed&quot;,&quot;Updated&quot;:&quot;2025-04-10T06:21:17&quot;,&quot;PhysicalId&quot;:&quot;KubernetesWorkerRole-7e611193-225f-40f6-bc3c-ea8633******&quot;}</para>
             /// </summary>
             [NameInMap("resource_info")]
             [Validation(Required=false)]

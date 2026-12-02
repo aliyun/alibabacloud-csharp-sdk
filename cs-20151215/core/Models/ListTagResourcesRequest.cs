@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <para>The list of tags to query. You can specify a maximum of 20 tags.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;key\&quot;:\&quot;env\&quot;,\&quot;value\&quot;,\&quot;dev\&quot;},{\&quot;key\&quot;:\&quot;dev\&quot;, \&quot;value\&quot;:\&quot;IT\&quot;}]</para>
+        /// <para>[{&quot;key&quot;:&quot;env&quot;,&quot;value&quot;,&quot;dev&quot;},{&quot;key&quot;:&quot;dev&quot;, &quot;value&quot;:&quot;IT&quot;}]</para>
         /// </summary>
         [NameInMap("tags")]
         [Validation(Required=false)]

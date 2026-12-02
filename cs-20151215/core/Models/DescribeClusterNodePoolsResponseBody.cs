@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public List<DescribeClusterNodePoolsResponseBodyNodepools> Nodepools { get; set; }
         public class DescribeClusterNodePoolsResponseBodyNodepools : TeaModel {
             /// <summary>
-            /// <para>The auto mode configuration.</para>
+            /// <para>The intelligent hosting configuration.</para>
             /// </summary>
             [NameInMap("auto_mode")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolsResponseBodyNodepoolsAutoMode AutoMode { get; set; }
             public class DescribeClusterNodePoolsResponseBodyNodepoolsAutoMode : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether auto mode is enabled.</para>
+                /// <para>Specifies whether to enable intelligent hosting.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling AutoScaling { get; set; }
             public class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling : TeaModel {
                 /// <summary>
-                /// <para>The peak bandwidth of the elastic IP address (EIP). Valid values: 1 to 100. Unit: Mbit/s.</para>
+                /// <para>The peak bandwidth of the EIP. Valid values: [1,100]. Unit: Mbit/s.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -55,8 +55,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <summary>
                 /// <para>The billing method of the EIP. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>PayByBandwidth: pay-by-bandwidth</description></item>
-                /// <item><description>PayByTraffic: pay-by-data-transfer</description></item>
+                /// <item><description><c>PayByBandwidth</c>: pay-by-bandwidth</description></item>
+                /// <item><description><c>PayByTraffic</c>: pay-by-data-transfer</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -67,11 +67,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string EipInternetChargeType { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether auto scaling is enabled. Valid values:</para>
+                /// <para>Specifies whether to enable auto scaling. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales the node resources based on the configured minimum and maximum number of instances. For clusters of version 1.24 and later, node instant elasticity is enabled by default. For clusters earlier than version 1.24, node auto scaling is enabled by default. For more information, see <a href="https://help.aliyun.com/document_detail/2746785.html">Node scaling</a>.</description></item>
-                /// <item><description>false: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes, and always maintains the number of nodes at the expected number.
-                /// When this parameter is set to false, other configuration parameters in auto_scaling do not take effect.</description></item>
+                /// <item><description><c>true</c>: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling of application pods, ACK automatically scales the node resources based on the configured minimum and maximum number of instances. For clusters of version 1.24 and later, node instant elasticity is enabled by default. For clusters earlier than version 1.24, node auto scaling is enabled by default. For more information, see <a href="https://help.aliyun.com/document_detail/2746785.html">Node scaling</a>.</description></item>
+                /// <item><description><c>false</c>: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes, and always maintains the number of nodes at the expected value.
+                /// When this parameter is set to false, other configuration parameters in <c>auto_scaling</c> do not take effect.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -84,8 +84,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <summary>
                 /// <para>Specifies whether to bind an EIP. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: binds an EIP.</description></item>
-                /// <item><description>false: does not bind an EIP.</description></item>
+                /// <item><description><c>true</c>: binds an EIP.</description></item>
+                /// <item><description><c>false</c>: does not bind an EIP.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -116,12 +116,81 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? MinInstances { get; set; }
 
                 /// <summary>
-                /// <para>The auto scaling type, which is categorized by the auto scaling instance type. Valid values:</para>
+                /// <para>The priority policy for scale-out within the pool. Valid values: byInstanceType (scales out based on the order of instance types passed to the node pool, where a higher rank indicates a higher priority), byInstanceTypeFamily (scales out based on the order of instance families passed to the node pool, where a higher rank indicates a higher priority), and none (no priority sorting, the auto scaling component selects instances on demand). An empty value or none indicates no priority sorting, and the auto scaling component selects instances on demand.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>byInstanceType</para>
+                /// </summary>
+                [NameInMap("priority_policy")]
+                [Validation(Required=false)]
+                public string PriorityPolicy { get; set; }
+
+                /// <summary>
+                /// <para>The node pool-level scale-down configuration. This configuration takes effect only when scaling_config_enabled is set to true. Unspecified sub-fields inherit the global configuration of the auto scaling component.</para>
+                /// </summary>
+                [NameInMap("scaling_config")]
+                [Validation(Required=false)]
+                public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig ScalingConfig { get; set; }
+                public class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig : TeaModel {
+                    /// <summary>
+                    /// <para>The low utilization threshold for GPU nodes. Valid values: [0,1]. If not specified, it inherits the global --scale-down-gpu-utilization-threshold setting.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0.3</para>
+                    /// </summary>
+                    [NameInMap("gpu_utilization_threshold")]
+                    [Validation(Required=false)]
+                    public string GpuUtilizationThreshold { get; set; }
+
+                    /// <summary>
+                    /// <para>Specifies whether to allow scale-down for this node pool. If not specified, it inherits the global --scale-down-enabled setting.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>true</para>
+                    /// </summary>
+                    [NameInMap("scale_down_enabled")]
+                    [Validation(Required=false)]
+                    public bool? ScaleDownEnabled { get; set; }
+
+                    /// <summary>
+                    /// <para>The duration of continuous low utilization before a node can be scaled down. Uses Go duration syntax, such as 10m or 1h. If not specified, it inherits the global --scale-down-unneeded-time setting.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>10m</para>
+                    /// </summary>
+                    [NameInMap("unneeded_duration")]
+                    [Validation(Required=false)]
+                    public string UnneededDuration { get; set; }
+
+                    /// <summary>
+                    /// <para>The low utilization threshold for standard nodes. Valid values: [0,1]. If not specified, it inherits the global --scale-down-utilization-threshold setting.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0.5</para>
+                    /// </summary>
+                    [NameInMap("utilization_threshold")]
+                    [Validation(Required=false)]
+                    public string UtilizationThreshold { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>Specifies whether to enable the node pool-level scaling configuration. This parameter only applies to scaling_config.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
+                /// </summary>
+                [NameInMap("scaling_config_enabled")]
+                [Validation(Required=false)]
+                public bool? ScalingConfigEnabled { get; set; }
+
+                /// <summary>
+                /// <para>The auto scaling type, which is classified by the auto scaling instance type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>cpu: regular instance.</description></item>
-                /// <item><description>gpu: GPU-accelerated instance.</description></item>
-                /// <item><description>gpushare: shared GPU instance.</description></item>
-                /// <item><description>spot: spot instance.</description></item>
+                /// <item><description><c>cpu</c>: standard instance</description></item>
+                /// <item><description><c>gpu</c>: GPU-accelerated instance</description></item>
+                /// <item><description><c>gpushare</c>: shared GPU instance</description></item>
+                /// <item><description><c>spot</c>: spot instance</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -134,14 +203,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The Lingjun node group information.</para>
+            /// <para>The information about the Lingjun node group.</para>
             /// </summary>
             [NameInMap("eflo_node_group")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolsResponseBodyNodepoolsEfloNodeGroup EfloNodeGroup { get; set; }
             public class DescribeClusterNodePoolsResponseBodyNodepoolsEfloNodeGroup : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable auto-attach for the Lingjun node pool. This parameter does not take effect.</para>
+                /// <para>Specifies whether to enable automatic attachment for the Lingjun node pool. This parameter does not take effect.</para>
                 /// </summary>
                 [NameInMap("auto_attach_enabled")]
                 [Validation(Required=false)]
@@ -168,7 +237,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string GroupId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the worker RAM role used by the Lingjun node pool.</para>
+                /// <para>The worker RAM role used by the Lingjun node pool.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>KubernetesWorkerRole-c000a00a00aa000a00a00a00a000a0000-Role</para>
@@ -180,14 +249,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The network configuration of the edge node pool. This parameter is valid only for node pools of the edge type.</para>
+            /// <para><b>[Deprecated]</b> The network-related configuration of the edge node pool. This value is valid only for node pools of the edge type.</para>
             /// </summary>
             [NameInMap("interconnect_config")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig InterconnectConfig { get; set; }
             public class DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig : TeaModel {
                 /// <summary>
-                /// <para><b>[Deprecated]</b> The network bandwidth of the edge-optimized node pool. Unit: Mbit/s.</para>
+                /// <para><b>[Deprecated]</b> The network bandwidth of the edge-enhanced node pool. Unit: Mbps.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -197,7 +266,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? Bandwidth { get; set; }
 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> The Cloud Connect Network (CCN) instance ID attached to the edge-optimized node pool.</para>
+                /// <para><b>[Deprecated]</b> The Cloud Connect Network (CCN) instance ID attached to the edge-enhanced node pool.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ccn-qm5i0i0q9yi*******</para>
@@ -207,7 +276,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string CcnId { get; set; }
 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> The region of the CCN instance bound to the edge-optimized node pool.</para>
+                /// <para><b>[Deprecated]</b> The region of the CCN instance bound to the edge-enhanced node pool.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shanghai</para>
@@ -217,7 +286,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string CcnRegionId { get; set; }
 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> The Cloud Enterprise Network (CEN) instance ID attached to the edge-optimized node pool.</para>
+                /// <para><b>[Deprecated]</b> The Cloud Enterprise Network (CEN) instance ID attached to the edge-enhanced node pool.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cen-ey9k9nfhz0f*******</para>
@@ -227,7 +296,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string CenId { get; set; }
 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> The subscription duration of the edge-optimized node pool. Unit: months.</para>
+                /// <para><b>[Deprecated]</b> The subscription duration of the edge-enhanced node pool. Unit: months.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -239,10 +308,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The network type of the edge node pool. This parameter takes effect only when type is set to edge. Valid values:</para>
+            /// <para>The network type of the edge node pool. This parameter takes effect only for node pools whose type is edge. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>basic: Internet. Nodes in cloud node pool interact with cloud nodes over the Internet. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.</description></item>
-            /// <item><description>private: private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN, which provides higher cloud-edge communication quality and more effective security assurance.</description></item>
+            /// <item><description>basic: Public network. Nodes in cloud node pool interact with cloud nodes over the public network. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.</description></item>
+            /// <item><description>private: Private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN. This provides higher cloud-edge communication quality and more effective security assurance.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -253,17 +322,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string InterconnectMode { get; set; }
 
             /// <summary>
-            /// <para>The cluster-related configurations.</para>
+            /// <para>The cluster-related configuration.</para>
             /// </summary>
             [NameInMap("kubernetes_config")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig KubernetesConfig { get; set; }
             public class DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to install CloudMonitor on ECS nodes. After installation, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Enable this feature. Valid values:</para>
+                /// <para>Specifies whether to install CloudMonitor on ECS nodes. After CloudMonitor is installed, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Enabling this feature is recommended. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: installs CloudMonitor on ECS nodes.</description></item>
-                /// <item><description>false: does not install CloudMonitor on ECS nodes.</description></item>
+                /// <item><description>true: CloudMonitor is installed on ECS nodes.</description></item>
+                /// <item><description>false: CloudMonitor is not installed on ECS nodes.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -274,10 +343,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? CmsEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The CPU management policy for nodes. When the cluster version is 1.12.6 or later, the following two policies are supported:</para>
+                /// <para>The CPU management policy of the node. The following two policies are supported when the cluster version is 1.12.6 or later:</para>
                 /// <list type="bullet">
-                /// <item><description>static: allows you to enhance CPU affinity and exclusivity for pods with specific resource characteristics on the node.</description></item>
-                /// <item><description>none: enables the existing default CPU affinity scheme.</description></item>
+                /// <item><description>static: Allows pods with specific resource characteristics on the node to have enhanced CPU affinity and exclusivity.</description></item>
+                /// <item><description>none: Uses the existing default CPU affinity scheme.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -288,7 +357,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string CpuPolicy { get; set; }
 
                 /// <summary>
-                /// <para>The node labels.</para>
+                /// <para>The tag of the node.</para>
                 /// </summary>
                 [NameInMap("labels")]
                 [Validation(Required=false)]
@@ -296,10 +365,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 
                 /// <summary>
                 /// <para>The custom node name.
-                /// A node name consists of three parts: prefix + node IP address substring + suffix:</para>
+                /// The node name consists of three parts: prefix + node IP address substring + suffix:</para>
                 /// <list type="bullet">
-                /// <item><description>The prefix and suffix can each consist of one or more parts separated by periods (.). Each part can contain lowercase letters, digits, and hyphens (-). The node name must start and end with a lowercase letter or digit.</description></item>
-                /// <item><description>The IP address substring length refers to the number of digits intercepted from the end of the node IP address. Valid values: 5 to 12.
+                /// <item><description>The prefix and suffix can each consist of one or more parts separated by periods (.). Each part can contain lowercase letters, digits, and hyphens (-). The node name must start and end with a lowercase letter or a digit.</description></item>
+                /// <item><description>The IP address substring length refers to the number of digits truncated from the end of the node IP address. Valid values: 5 to 12.
                 /// For example, if the node IP address is 192.168.0.55, the specified prefix is aliyun.com, the IP address substring length is 5, and the suffix is test, the node name is aliyun.com00055test.</description></item>
                 /// </list>
                 /// 
@@ -311,7 +380,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string NodeNameMode { get; set; }
 
                 /// <summary>
-                /// <para>The pre-custom data of the node pool, which is the script that runs before node initialization. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</para>
+                /// <para>The pre-custom data of the node pool, which is the script that runs before the node is initialized. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>IyEvYmluL3NoCmVjaG8gIkhlbGxvIEFD</para>
@@ -323,9 +392,9 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <summary>
                 /// <para>The name of the container runtime. ACK supports the following three container runtimes:</para>
                 /// <list type="bullet">
-                /// <item><description>containerd: recommended. Supports all cluster versions.</description></item>
-                /// <item><description>Sandboxed-Container.runv: sandboxed container. Provides higher isolation. Supports clusters of version 1.31 and earlier.</description></item>
-                /// <item><description>docker: deprecated. Supports clusters of version 1.22 and earlier.</description></item>
+                /// <item><description>containerd: Recommended. Supported by all cluster versions.</description></item>
+                /// <item><description>Sandboxed-Container.runv: Sandboxed container. Provides higher isolation. Supported by clusters of version 1.31 and earlier.</description></item>
+                /// <item><description>docker: No longer maintained. Supported by clusters of version 1.22 and earlier.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -346,17 +415,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string RuntimeVersion { get; set; }
 
                 /// <summary>
-                /// <para>The node taint information. Taints and tolerations work together to prevent pods from being scheduled to inappropriate nodes. For more information, see <a href="https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/">Taints and Tolerations</a>.</para>
+                /// <para>The taint information of the node. Taints and tolerations work together to prevent pods from being scheduled onto inappropriate nodes. For more information, see <a href="https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/">Taints and tolerations</a>.</para>
                 /// </summary>
                 [NameInMap("taints")]
                 [Validation(Required=false)]
                 public List<Taint> Taints { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the nodes are unschedulable after scale-out. Valid values:</para>
+                /// <para>Specifies whether the nodes added by scale-out are unschedulable. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: unschedulable.</description></item>
-                /// <item><description>false: schedulable.</description></item>
+                /// <item><description>true: Unschedulable.</description></item>
+                /// <item><description>false: Schedulable.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -367,7 +436,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? Unschedulable { get; set; }
 
                 /// <summary>
-                /// <para>The custom data of the node pool, which is the script that runs after node initialization. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</para>
+                /// <para>The custom data of the node pool, which is the script that runs after the node is initialized. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>IyEvYmluL3NoCmVjaG8gIkhlbGxvIEFD****</para>
@@ -386,17 +455,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public DescribeClusterNodePoolsResponseBodyNodepoolsManagement Management { get; set; }
             public class DescribeClusterNodePoolsResponseBodyNodepoolsManagement : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable ECS fault detection for node self-healing.</para>
+                /// <para>Specifies whether to enable ECS fault detection for node auto-repair.</para>
                 /// </summary>
                 [NameInMap("auto_fault_diagnosis")]
                 [Validation(Required=false)]
                 public bool? AutoFaultDiagnosis { get; set; }
 
                 /// <summary>
-                /// <para>The auto repair feature. This feature takes effect only when enable is set to true. Valid values:</para>
+                /// <para>Specifies whether to enable auto repair. This parameter takes effect only when <c>enable</c> is set to true. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: enables auto repair.</description></item>
-                /// <item><description>false: disables auto repair.</description></item>
+                /// <item><description><c>true</c>: enables auto repair.</description></item>
+                /// <item><description><c>false</c>: disables auto repair.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -444,7 +513,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public string MaxParallelRepairingNodes { get; set; }
 
                     /// <summary>
-                    /// <para>The auto-healing circuit breaker condition. When the number or percentage of faulty nodes exceeds this threshold, auto-healing enters the circuit breaker state and stops initiating new auto-healing repair actions.</para>
+                    /// <para>The circuit breaker threshold for auto-repair. When the number or percentage of faulty nodes exceeds this threshold, the auto-repair process enters the circuit breaker state and stops initiating new auto-repair actions.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10%</para>
@@ -454,7 +523,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public string MaxUnhealthyNodesThreshold { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to allow node restarts. This parameter takes effect only when <c>auto_repair=true</c>. Valid values:</para>
+                    /// <para>Specifies whether node restarts are allowed. This parameter takes effect only when <c>auto_repair</c> is set to <c>true</c>. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><c>true</c>: Node restarts are allowed.</description></item>
                     /// <item><description><c>false</c>: Node restarts are not allowed.</description></item>
@@ -470,10 +539,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 }
 
                 /// <summary>
-                /// <para>Specifies whether to automatically upgrade nodes. This parameter takes effect only when <c>enable=true</c>. Valid values:</para>
+                /// <para>Specifies whether to automatically upgrade nodes. This parameter takes effect only when <c>enable</c> is set to <c>true</c>. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>true</c>: Auto-upgrade is enabled.</description></item>
-                /// <item><description><c>false</c>: Auto-upgrade is disabled.</description></item>
+                /// <item><description><c>true</c>: Automatic upgrade is enabled.</description></item>
+                /// <item><description><c>false</c>: Automatic upgrade is disabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -484,14 +553,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? AutoUpgrade { get; set; }
 
                 /// <summary>
-                /// <para>The auto-upgrade policy.</para>
+                /// <para>The automatic upgrade policy.</para>
                 /// </summary>
                 [NameInMap("auto_upgrade_policy")]
                 [Validation(Required=false)]
                 public DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoUpgradePolicy AutoUpgradePolicy { get; set; }
                 public class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoUpgradePolicy : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when <c>auto_upgrade=true</c>. Valid values:</para>
+                    /// <para>Specifies whether automatic kubelet upgrades are allowed. This parameter takes effect only when <c>auto_upgrade</c> is set to <c>true</c>. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><c>true</c>: Automatic kubelet upgrades are allowed.</description></item>
                     /// <item><description><c>false</c>: Automatic kubelet upgrades are not allowed.</description></item>
@@ -507,10 +576,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 }
 
                 /// <summary>
-                /// <para>Specifies whether to automatically fix CVEs. This parameter takes effect only when <c>enable=true</c>. Valid values:</para>
+                /// <para>Specifies whether to automatically repair CVE vulnerabilities. This parameter takes effect only when <c>enable</c> is set to <c>true</c>. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>true</c>: Automatic CVE fixes are allowed.</description></item>
-                /// <item><description><c>false</c>: Automatic CVE fixes are not allowed.</description></item>
+                /// <item><description><c>true</c>: Automatic CVE repair is allowed.</description></item>
+                /// <item><description><c>false</c>: Automatic CVE repair is not allowed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -521,14 +590,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? AutoVulFix { get; set; }
 
                 /// <summary>
-                /// <para>The automatic CVE fix policy.</para>
+                /// <para>The automatic CVE repair policy.</para>
                 /// </summary>
                 [NameInMap("auto_vul_fix_policy")]
                 [Validation(Required=false)]
                 public DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoVulFixPolicy AutoVulFixPolicy { get; set; }
                 public class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoVulFixPolicy : TeaModel {
                     /// <summary>
-                    /// <para>The packages to exclude during the vulnerability fix process.</para>
+                    /// <para>The packages to be excluded during vulnerability repair.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>kernel</para>
@@ -538,7 +607,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public string ExcludePackages { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to allow node restarts. This parameter takes effect only when <c>auto_vul_fix=true</c>. Valid values:</para>
+                    /// <para>Specifies whether node restarts are allowed. This parameter takes effect only when <c>auto_vul_fix</c> is set to <c>true</c>. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><c>true</c>: Node restarts are allowed.</description></item>
                     /// <item><description><c>false</c>: Node restarts are not allowed.</description></item>
@@ -552,11 +621,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public bool? RestartNode { get; set; }
 
                     /// <summary>
-                    /// <para>The vulnerability levels that are allowed for automatic fixes, separated by commas. Valid values:</para>
+                    /// <para>The vulnerability levels that are allowed for automatic repair, separated by commas. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><c>asap</c>: high</description></item>
-                    /// <item><description><c>later</c>: medium</description></item>
-                    /// <item><description><c>nntf</c>: low</description></item>
+                    /// <item><description><c>asap</c>: High.</description></item>
+                    /// <item><description><c>later</c>: Medium.</description></item>
+                    /// <item><description><c>nntf</c>: Low.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -569,7 +638,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the node rotation capability. This capability is supported only by smart managed node pools and is enabled by default. Standard node pools do not support this capability.</para>
+                /// <para>Specifies whether to enable node rotation. This feature is supported only by intelligent managed node pools and is enabled by default. It is not supported by regular node pools.</para>
                 /// </summary>
                 [NameInMap("drift_enabled")]
                 [Validation(Required=false)]
@@ -578,8 +647,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <summary>
                 /// <para>Specifies whether to enable the managed node pool. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>true</c>: The managed node pool is enabled.</description></item>
-                /// <item><description><c>false</c>: The managed node pool is disabled. Other related configurations take effect only when <c>enable=true</c>.</description></item>
+                /// <item><description><c>true</c>: enables the managed node pool.</description></item>
+                /// <item><description><c>false</c>: disables the managed node pool. Other related configurations take effect only when this parameter is set to true.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -590,17 +659,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? Enable { get; set; }
 
                 /// <summary>
-                /// <para>The auto-upgrade configuration. This configuration takes effect only when <c>enable=true</c>.</para>
+                /// <para>The automatic upgrade configuration. This parameter takes effect only when <c>enable</c> is set to <c>true</c>.</para>
                 /// </summary>
                 [NameInMap("upgrade_config")]
                 [Validation(Required=false)]
                 public DescribeClusterNodePoolsResponseBodyNodepoolsManagementUpgradeConfig UpgradeConfig { get; set; }
                 public class DescribeClusterNodePoolsResponseBodyNodepoolsManagementUpgradeConfig : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to enable auto-upgrade. Valid values:</para>
+                    /// <para>Specifies whether to enable automatic upgrades. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><c>true</c>: Auto-upgrade is enabled.</description></item>
-                    /// <item><description><c>false</c>: Auto-upgrade is disabled.</description></item>
+                    /// <item><description><c>true</c>: Automatic upgrades are enabled.</description></item>
+                    /// <item><description><c>false</c>: Automatic upgrades are disabled.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -621,7 +690,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public long? MaxUnavailable { get; set; }
 
                     /// <summary>
-                    /// <para>The number of surge nodes. This parameter and <c>surge_percentage</c> are mutually exclusive.</para>
+                    /// <para>The number of extra nodes. This parameter and <c>surge_percentage</c> are mutually exclusive.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5</para>
@@ -631,7 +700,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public long? Surge { get; set; }
 
                     /// <summary>
-                    /// <para>The percentage of surge nodes. This parameter and <c>surge</c> are mutually exclusive. The number of surge nodes is calculated by multiplying the percentage by the total number of nodes. For example, if the percentage is set to 50% and the total number of nodes is 6, the number of surge nodes is 50% × 6, which results in 3 surge nodes.</para>
+                    /// <para>The percentage of extra nodes. This parameter and <c>surge</c> are mutually exclusive. The number of extra nodes is calculated by multiplying the percentage of extra nodes by the total number of nodes. For example, if the percentage of extra nodes is set to 50% and the total number of nodes is 6, the number of extra nodes generated is 50% × 6 = 3.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>50</para>
@@ -645,7 +714,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of nodes that the node pool can accommodate. The value must be greater than or equal to 0. A value of 0 indicates no additional limit, meaning the node pool is only limited by the maximum number of nodes that the entire cluster can accommodate. For edge node pools, this value is typically greater than 0. For ESS node pools and default edge node pools, this value is 0.</para>
+            /// <para>The maximum number of nodes allowed in the edge node pool. The value must be greater than or equal to 0. A value of 0 indicates no additional limit, meaning the limit is only subject to the maximum number of nodes the entire cluster can accommodate. For edge node pools, this value is usually greater than 0. For node pools of the ess type and default edge type, this value is 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -710,7 +779,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 }
 
                 /// <summary>
-                /// <para>The version number of the custom configuration for the node component.</para>
+                /// <para>The version number of the custom configuration of the node component.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -822,7 +891,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The node pool ID.</para>
+                /// <para>The ID of the node pool.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>np615c0e0966124216a0412e10afe0****</para>
@@ -842,7 +911,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The resource group ID.</para>
+                /// <para>The ID of the resource group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rg-acfmyvw3wjm****</para>
@@ -852,11 +921,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string ResourceGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The node pool type. Valid values:</para>
+                /// <para>The type of the node pool. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>ess</c>: standard node pool (includes managed features and elastic scaling features).</description></item>
-                /// <item><description><c>edge</c>: edge node pool.</description></item>
-                /// <item><description><c>lingjun</c>: Lingjun node pool.</description></item>
+                /// <item><description><c>ess</c>: standard node pool (includes managed and elastic scaling features)</description></item>
+                /// <item><description><c>edge</c>: edge node pool</description></item>
+                /// <item><description><c>lingjun</c>: Lingjun node pool</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -879,17 +948,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The scaling group configurations of the node pool.</para>
+            /// <para>The scaling group configuration of the node pool.</para>
             /// </summary>
             [NameInMap("scaling_group")]
             [Validation(Required=false)]
             public DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup ScalingGroup { get; set; }
             public class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable auto-renewal for nodes. This parameter takes effect only when instance_charge_type is set to PrePaid. Valid values:</para>
+                /// <para>Specifies whether to enable auto-renewal for nodes. This parameter takes effect only when <c>instance_charge_type</c> is set to <c>PrePaid</c>. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>true</c>: Enables auto-renewal.</description></item>
-                /// <item><description><c>false</c>: Disables auto-renewal.</description></item>
+                /// <item><description><c>true</c>: Auto-renewal is enabled.</description></item>
+                /// <item><description><c>false</c>: Auto-renewal is disabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -900,10 +969,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? AutoRenew { get; set; }
 
                 /// <summary>
-                /// <para>The auto-renewal duration. Valid values:</para>
+                /// <para>The auto-renewal period. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>If PeriodUnit is set to Week: 1, 2, and 3.</description></item>
-                /// <item><description>If PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.</description></item>
+                /// <item><description>When PeriodUnit is set to Week, valid values are 1, 2, and 3.</description></item>
+                /// <item><description>When PeriodUnit is set to Month, valid values are 1, 2, 3, 6, 12, 24, 36, 48, and 60.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -916,7 +985,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <term><b>Obsolete</b></term>
                 /// 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> Use the security_hardening_os parameter instead.</para>
+                /// <para><b>[Deprecated]</b></para>
+                /// <para>Use the <c>security_hardening_os</c> parameter instead.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -927,7 +997,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? CisEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the multi_az_policy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory issues. Valid values:</para>
+                /// <para>Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if sufficient spot instances cannot be created due to price, inventory, or other reasons when <c>multi_az_policy</c> is set to <c>COST_OPTIMIZED</c>. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><c>true</c>: Allows the system to automatically create pay-as-you-go instances to meet the required number of ECS instances.</description></item>
                 /// <item><description><c>false</c>: Does not allow the system to automatically create pay-as-you-go instances to meet the required number of ECS instances.</description></item>
@@ -941,7 +1011,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? CompensateWithOnDemand { get; set; }
 
                 /// <summary>
-                /// <para>The CPU options.</para>
+                /// <para>The CPU-related configuration options.</para>
                 /// </summary>
                 [NameInMap("cpu_options")]
                 [Validation(Required=false)]
@@ -964,14 +1034,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 }
 
                 /// <summary>
-                /// <para>The configurations of the data disks for nodes, such as the disk category and size.</para>
+                /// <para>The combination of configurations such as the type and size of the data cloud disks for the node.</para>
                 /// </summary>
                 [NameInMap("data_disks")]
                 [Validation(Required=false)]
                 public List<DataDisk> DataDisks { get; set; }
 
                 /// <summary>
-                /// <para>The deployment set ID.</para>
+                /// <para>The ID of the deployment set.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ds-bp1d19mmbsv3jf6xxxxx</para>
@@ -998,7 +1068,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public List<DiskInit> DiskInit { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the high-density cloud disk mode. This mode is supported only when the node pool uses instance types. After this mode is enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.</para>
+                /// <para>Specifies whether to enable the high-density cloud disk mode. This mode is supported only when the node pool uses instance types. When enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -1008,7 +1078,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? EnableHighDensityMode { get; set; }
 
                 /// <summary>
-                /// <para>The custom image ID. You can call the DescribeKubernetesVersionMetadata operation to query the images supported by the system.</para>
+                /// <para>The ID of the custom image. You can call the <c>DescribeKubernetesVersionMetadata</c> operation to query the images supported by the system.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>aliyun_3_x64_20G_alibase_20241218.vhd</para>
@@ -1018,7 +1088,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string ImageId { get; set; }
 
                 /// <summary>
-                /// <para>The operating system image type. Valid values:</para>
+                /// <para>The type of the operating system image. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><c>AliyunLinux</c>: Alinux2 image.</description></item>
                 /// <item><description><c>AliyunLinuxSecurity</c>: Alinux2 UEFI image.</description></item>
@@ -1028,7 +1098,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <item><description><c>CentOS</c>: CentOS image.</description></item>
                 /// <item><description><c>Windows</c>: Windows image.</description></item>
                 /// <item><description><c>WindowsCore</c>: Windows Core image.</description></item>
-                /// <item><description><c>ContainerOS</c>: container-optimized image.</description></item>
+                /// <item><description><c>ContainerOS</c>: Container-optimized image.</description></item>
                 /// <item><description><c>AliyunLinux3ContainerOptimized</c>: Alinux3 container-optimized image.</description></item>
                 /// </list>
                 /// 
@@ -1040,7 +1110,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string ImageType { get; set; }
 
                 /// <summary>
-                /// <para>The billing method of nodes in the node pool. Valid values:</para>
+                /// <para>The billing method of the nodes in the node pool. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><c>PrePaid</c>: Subscription.</description></item>
                 /// <item><description><c>PostPaid</c>: Pay-as-you-go.</description></item>
@@ -1054,27 +1124,24 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string InstanceChargeType { get; set; }
 
                 /// <summary>
-                /// <para>The instance property configurations.</para>
+                /// <para>The instance attribute configurations.</para>
                 /// </summary>
                 [NameInMap("instance_patterns")]
                 [Validation(Required=false)]
                 public List<InstancePatterns> InstancePatterns { get; set; }
 
                 /// <summary>
-                /// <para>The list of instance types for nodes. You can select multiple instance types as backups. When a node is created, the system attempts to purchase an instance of the first instance type in the list. If the purchase fails, the system tries the next instance type until the node is created. The actual instance type purchased may vary based on inventory.</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>ecs.n4.large</para>
+                /// <para>The list of instance types for nodes. You can select multiple instance types as backups. When a node is created, the system attempts to purchase the first instance type in the list and proceeds to the next until the creation succeeds. The final purchased instance type may vary depending on inventory.</para>
                 /// </summary>
                 [NameInMap("instance_types")]
                 [Validation(Required=false)]
                 public List<string> InstanceTypes { get; set; }
 
                 /// <summary>
-                /// <para>The billing method of the public IP address for nodes. Valid values:</para>
+                /// <para>The billing method for the public IP address of the node. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>PayByBandwidth: Pay-by-bandwidth.</description></item>
-                /// <item><description>PayByTraffic: Pay-by-traffic.</description></item>
+                /// <item><description>PayByTraffic: Pay-by-data-transfer.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1085,7 +1152,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string InternetChargeType { get; set; }
 
                 /// <summary>
-                /// <para>The maximum outbound public bandwidth of the node. Unit: Mbit/s. Valid values: 1 to 100.</para>
+                /// <para>The maximum outbound bandwidth for the public IP address of the node. Unit: Mbit/s. Valid values: 1 to 100.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -1095,8 +1162,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? InternetMaxBandwidthOut { get; set; }
 
                 /// <summary>
-                /// <para>The name of the key pair. You must specify this parameter or the login_password parameter.
-                /// If the node pool is a managed node pool, only key_pair is supported.</para>
+                /// <para>The name of the key pair. You must specify either this parameter or <c>login_password</c>.</para>
+                /// <para>If the node pool is a managed node pool, only <c>key_pair</c> is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pro-nodepool</para>
@@ -1108,8 +1175,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <summary>
                 /// <para>Specifies whether to log on to the created ECS instances as a non-root user. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Logs on as a non-root user (ecs-user).</description></item>
-                /// <item><description>false: Logs on as the root user.</description></item>
+                /// <item><description><para>true: Logs on as a non-root user (ecs-user).</para>
+                /// </description></item>
+                /// <item><description><para>false: Logs on as the root user.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1120,8 +1189,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? LoginAsNonRoot { get; set; }
 
                 /// <summary>
-                /// <para>The SSH logon password. You must specify this parameter or the key_pair parameter. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
-                /// For security reasons, the password is encrypted in the query result.</para>
+                /// <para>The SSH logon password. You must specify either this parameter or <c>key_pair</c>. The password must be 8 to 30 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</para>
+                /// <para>For security reasons, the password in the query result is encrypted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <hr>
@@ -1131,16 +1200,16 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string LoginPassword { get; set; }
 
                 /// <summary>
-                /// <para>The elastic scaling policy for ECS instances in a multi-zone scaling group. Valid values:</para>
+                /// <para>The scaling policy for ECS instances in a multi-zone scaling group. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>PRIORITY</c>: Scales ECS instances based on the vSwitches specified by VSwitchIds.N. If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.</para>
+                /// <item><description><para><c>PRIORITY</c>: Scales ECS instances based on the priorities of the vSwitches that you specify in VSwitchIds.N. If ECS instances cannot be created in the active zone of the highest-priority vSwitch, the system automatically uses the next highest-priority vSwitch to create ECS instances.</para>
                 /// </description></item>
-                /// <item><description><para><c>COST_OPTIMIZED</c>: Creates ECS instances based on the vCPU unit price in ascending order. When the scaling configuration settings specify multiple instance types with the spot billing method, the system preferentially creates spot instances. You can use the <c>CompensateWithOnDemand</c> parameter to specify whether to automatically create pay-as-you-go instances when spot instances cannot be created due to inventory issues.</para>
+                /// <item><description><para><c>COST_OPTIMIZED</c>: Creates ECS instances based on the unit prices of vCPUs in ascending order. If the scaling configuration specifies multiple instance types and the billing method is set to preemptible, the system preferentially creates spot instances. You can use the <c>CompensateWithOnDemand</c> parameter to specify whether to automatically create pay-as-you-go instances if spot instances cannot be created due to insufficient inventory or other reasons.</para>
                 /// <remarks>
-                /// <para>The <c>COST_OPTIMIZED</c> value is active only when the scaling configuration settings specify multiple instance types or use spot instances.</para>
+                /// <para><c>COST_OPTIMIZED</c> takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.</para>
                 /// </remarks>
                 /// </description></item>
-                /// <item><description><para><c>BALANCE</c>: Evenly allocates ECS instances across the zones specified in the scaling group. If the instances are unevenly distributed across zones due to inventory shortages, you can call the <c>RebalanceInstances</c> operation to balance the resources. For more information, see <a href="https://help.aliyun.com/document_detail/71516.html">RebalanceInstances</a>.</para>
+                /// <item><description><para><c>BALANCE</c>: Evenly allocates ECS instances across the zones specified in the scaling group. If the instances are unevenly distributed across zones due to insufficient inventory or other reasons, you can call the <c>RebalanceInstances</c> operation to balance the resources. For more information, see <a href="https://help.aliyun.com/document_detail/71516.html">RebalanceInstances</a>.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -1152,7 +1221,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string MultiAzPolicy { get; set; }
 
                 /// <summary>
-                /// <para>The minimum number of pay-as-you-go instances required in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.</para>
+                /// <para>The minimum number of pay-as-you-go instances required in the scaling group. Valid values: [0,1000]. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -1162,7 +1231,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? OnDemandBaseCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The percentage of pay-as-you-go instances among the extra instances that exceed the minimum number of pay-as-you-go instances specified by on_demand_base_capacity. Valid values: 0 to 100.</para>
+                /// <para>The percentage of pay-as-you-go instances among the instances that exceed the minimum number of pay-as-you-go instances (<c>on_demand_base_capacity</c>) in the scaling group. Valid values: [0,100].</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -1172,10 +1241,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? OnDemandPercentageAboveBaseCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The subscription duration of the node. This parameter takes effect and is required only when instance_charge_type is set to PrePaid. Valid values:</para>
+                /// <para>The subscription duration of the nodes. This parameter is required and takes effect only when <c>instance_charge_type</c> is set to <c>PrePaid</c>. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>If period_unit is set to Week: 1, 2, 3, and 4.</description></item>
-                /// <item><description>If period_unit is set to Month: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</description></item>
+                /// <item><description>When <c>period_unit</c> is set to <c>Week</c>, valid values are 1, 2, 3, and 4.</description></item>
+                /// <item><description>When <c>period_unit</c> is set to <c>Month</c>, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1186,10 +1255,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? Period { get; set; }
 
                 /// <summary>
-                /// <para>The billing cycle of the node. This parameter is required when <c>instance_charge_type</c> is set to <c>PrePaid</c>. Valid values:</para>
+                /// <para>The billing cycle of the nodes. This parameter is required when <c>instance_charge_type</c> is set to <c>PrePaid</c>. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>Month</c>: Month.</description></item>
-                /// <item><description><c>Week</c>: Week.</description></item>
+                /// <item><description><c>Month</c>: Month is used as the billing cycle unit.</description></item>
+                /// <item><description><c>Week</c>: Week is used as the billing cycle unit.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1200,7 +1269,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string PeriodUnit { get; set; }
 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> The operating system distribution. Valid values:</para>
+                /// <para><b>[Deprecated]</b></para>
+                /// <para>The operating system distribution. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><c>CentOS</c></description></item>
                 /// <item><description><c>AliyunLinux</c></description></item>
@@ -1223,7 +1293,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupPrivatePoolOptions PrivatePoolOptions { get; set; }
                 public class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupPrivatePoolOptions : TeaModel {
                     /// <summary>
-                    /// <para>The private pool ID, which is the ID of the elasticity assurance or capacity reservation.</para>
+                    /// <para>The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>eap-bp67acfmxazb4****</para>
@@ -1233,11 +1303,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The private pool capacity matching criteria for instance startup. After an elasticity assurance or capacity reservation takes effect, private pool capacity is generated for you to select when you start instances. Valid values:</para>
+                    /// <para>The type of the private node pool and the private pool capacity matching criteria for instance startup. After an elasticity assurance or capacity reservation takes effect, private pool capacity is generated for you to select when you start instances. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><c>Open</c>: Open mode. The system automatically matches the private pool capacity of the open type. If no matching private pool capacity is available, the system uses public pool resources to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.</description></item>
-                    /// <item><description><c>Target</c>: Specified mode. The system uses the specified private pool capacity to start the instance. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID by setting the PrivatePoolOptions.Id parameter.</description></item>
-                    /// <item><description><c>None</c>: No private pool mode. The system does not use private pool capacity to start the instance.</description></item>
+                    /// <item><description><para><c>Open</c>: Open mode. The system automatically matches the open private pool capacity. If no eligible private pool capacity is available, the system uses public pool resources to start the instance.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>Target</c>: Target mode. The system uses the specified private pool capacity to start the instance. If the specified private pool capacity is unavailable, the instance fails to start.</para>
+                    /// </description></item>
+                    /// <item><description><para><c>None</c>: None mode. The system does not use private pool capacity to start the instance.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -1250,7 +1323,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 }
 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> Use the ram_role_name parameter instead.</para>
+                /// <para><b>[Deprecated]</b> Use <c>ram_role_name</c> instead.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>KubernetesWorkerRole-021dc54f-929b-437a-8ae0-34c24d3e****</para>
@@ -1260,7 +1333,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string RamPolicy { get; set; }
 
                 /// <summary>
-                /// <para>The name of the Resource Access Management (RAM) role for worker nodes.</para>
+                /// <para>The name of the RAM role for worker nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>KubernetesWorkerRole-4a4fa089-80c1-48a5-b3c6-9349311f****</para>
@@ -1270,14 +1343,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string RamRoleName { get; set; }
 
                 /// <summary>
-                /// <para>The list of ApsaraDB RDS instances. If this list is specified, the ECS instances of the cluster nodes are automatically added to the RDS access whitelist.</para>
+                /// <para>If ApsaraDB RDS instances are specified, the ECS instances in the cluster nodes are automatically added to the whitelists of the ApsaraDB RDS instances.</para>
                 /// </summary>
                 [NameInMap("rds_instances")]
                 [Validation(Required=false)]
                 public List<string> RdsInstances { get; set; }
 
                 /// <summary>
-                /// <para>The resource pool and resource pool policy used when creating instances.</para>
+                /// <para>The resource pool and resource pool policy used to create instances.</para>
                 /// </summary>
                 [NameInMap("resource_pool_options")]
                 [Validation(Required=false)]
@@ -1291,11 +1364,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public List<string> PrivatePoolIds { get; set; }
 
                     /// <summary>
-                    /// <para>The resource pool strategy used when creating instances. Valid values:</para>
+                    /// <para>The resource pool strategy used to create instances. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>PrivatePoolFirst: Private pools take priority.</description></item>
-                    /// <item><description>PrivatePoolOnly: Only private pools are used.</description></item>
-                    /// <item><description>None: No resource pool strategy is used.</description></item>
+                    /// <item><description>PrivatePoolFirst: Prioritizes private pools.</description></item>
+                    /// <item><description>PrivatePoolOnly: Uses only private pools.</description></item>
+                    /// <item><description>None: Does not use a resource pool strategy.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -1308,7 +1381,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 }
 
                 /// <summary>
-                /// <para>The scaling group ID.</para>
+                /// <para>The ID of the scaling group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>asg-2ze8n5qw4atggut8****</para>
@@ -1318,10 +1391,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string ScalingGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The scaling group mode. Valid values:</para>
+                /// <para>The scaling pattern of the scaling group. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>release</c>: Standard mode. Scales by creating and releasing ECS instances based on the requested resource usage.</description></item>
-                /// <item><description><c>recycle</c>: Swift mode. Scales by creating, stopping, and starting instances to improve the speed of subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources, except for instances with local disks.</description></item>
+                /// <item><description><c>release</c>: Standard pattern. The scaling group scales instances by creating and releasing ECS instances based on the requested resource usage.</description></item>
+                /// <item><description><c>recycle</c>: Swift pattern. The scaling group scales instances by creating, stopping, and starting ECS instances to accelerate subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources. This does not apply to instances with local disks.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1333,7 +1406,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 
                 /// <summary>
                 /// <para><b>[Deprecated]</b></para>
-                /// <para>The security group ID of the node pool. If the node pool is associated with multiple security groups, this value is the first ID in <c>security_group_ids</c>.</para>
+                /// <para>The ID of the security group for the node pool. If the node pool is associated with multiple security groups, this value is the first value in <c>security_group_ids</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sg-2ze1iuk12m2sb4c4****</para>
@@ -1353,9 +1426,9 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <para>Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><c>true</c>: Enables Alibaba Cloud OS security hardening.</description></item>
-                /// <item><description><c>false</c>: Disables Alibaba Cloud OS security hardening.
-                /// Default value: <c>false</c>.</description></item>
+                /// <item><description><c>false</c>: Disables Alibaba Cloud OS security hardening.</description></item>
                 /// </list>
+                /// <para>Default value: <c>false</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -1365,7 +1438,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? SecurityHardeningOs { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides baseline check standards and scanning programs for classified protection compliance for the MLPS 2.0 Level 3 images of Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3.</para>
+                /// <para>Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides baseline check standards and scanning programs for classified protection compliance for the Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3 MLPS 2.0 Level 3 images.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -1375,7 +1448,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? SocEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The number of available instance types. The scaling group evenly creates spot instances across multiple instance types with the lowest costs. Valid values: [1,10].</para>
+                /// <para>The number of available instance types. The scaling group evenly creates spot instances based on the most cost-effective instance types. Valid values: [1,10].</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -1385,7 +1458,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? SpotInstancePools { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable spot instance replenishment. After this feature is enabled, when the scaling group receives a system message that a spot instance will be reclaimed, it attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:</para>
+                /// <para>Specifies whether to enable spot instance replenishment. When enabled, if the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><c>true</c>: Enables spot instance replenishment.</description></item>
                 /// <item><description><c>false</c>: Disables spot instance replenishment.</description></item>
@@ -1416,7 +1489,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public string InstanceType { get; set; }
 
                     /// <summary>
-                    /// <para>The market price range for a single instance.</para>
+                    /// <para>The market price range per instance.</para>
                     /// <para>&lt;props=&quot;china&quot;&gt;Unit: CNY/hour.</para>
                     /// <para>&lt;props=&quot;intl&quot;&gt;Unit: USD/hour.</para>
                     /// 
@@ -1430,13 +1503,13 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 }
 
                 /// <summary>
-                /// <para>The spot instance type. Valid values:</para>
+                /// <para>The bidding strategy for spot instances. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>NoSpot: Non-spot instance.</description></item>
                 /// <item><description>SpotWithPriceLimit: Sets a maximum price for the spot instance.</description></item>
-                /// <item><description>SpotAsPriceGo: The system automatically places bids based on the current market price.</description></item>
+                /// <item><description>SpotAsPriceGo: The system automatically bids based on the current market price.
+                /// For more information, see <a href="https://help.aliyun.com/document_detail/157759.html">Spot instances</a>.</description></item>
                 /// </list>
-                /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/157759.html">Spot instances</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>NoSpot</para>
@@ -1446,10 +1519,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string SpotStrategy { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the burst mode (performance burst) for the system cloud disk of the node. Valid values:</para>
+                /// <para>Specifies whether to enable performance burst for the system cloud disk of the node. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Enables the burst mode. When a volatile workload faces sudden data read and write pressure, the cloud disk temporarily improves its performance based on the actual workload conditions until the workload returns to a steady state.</description></item>
-                /// <item><description>false: Disables the burst mode.</description></item>
+                /// <item><description>true: Enables performance burst. When enabled, if a fluctuating workload faces sudden data read/write pressure, the cloud disk temporarily boosts its performance based on the actual workload until the workload returns to a steady state.</description></item>
+                /// <item><description>false: Disables performance burst.</description></item>
                 /// </list>
                 /// <para>This parameter is supported only when <c>system_disk_category</c> is set to <c>cloud_auto</c>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</para>
                 /// 
@@ -1461,14 +1534,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? SystemDiskBurstingEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The categories of the system cloud disk. If a disk category with a higher priority is unavailable, the system automatically attempts to use the next priority disk category to create the system cloud disk.</para>
+                /// <para>The multiple types of system cloud disks. If a high-priority disk type is unavailable, the system automatically attempts to use the next priority disk type to create the system cloud disk.</para>
                 /// </summary>
                 [NameInMap("system_disk_categories")]
                 [Validation(Required=false)]
                 public List<string> SystemDiskCategories { get; set; }
 
                 /// <summary>
-                /// <para>The category of the system cloud disk. Valid values:</para>
+                /// <para>The type of the system cloud disk. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><c>cloud_efficiency</c>: Ultra disk.</description></item>
                 /// <item><description><c>cloud_ssd</c>: Standard SSD.</description></item>
@@ -1485,7 +1558,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string SystemDiskCategory { get; set; }
 
                 /// <summary>
-                /// <para>The encryption algorithm used for the system cloud disk. Valid values: aes-256.</para>
+                /// <para>The encryption algorithm used for the system cloud disk. Valid value: aes-256.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>aes-256</para>
@@ -1509,7 +1582,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? SystemDiskEncrypted { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the KMS key used for the system cloud disk.</para>
+                /// <para>The ID of the Key Management Service (KMS) key used for the system cloud disk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0e478b7a-4262-4802-b8cb-00d3fb40****</para>
@@ -1519,12 +1592,12 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string SystemDiskKmsKeyId { get; set; }
 
                 /// <summary>
-                /// <para>The performance level of the system cloud disk. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSD standard SSD</a>. Valid values:</para>
+                /// <para>The performance level of the system cloud disk for the node. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSD standard SSD</a>. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>PL0: Medium concurrent I/O performance and relatively stable read/write latency.</description></item>
                 /// <item><description>PL1: Medium concurrent I/O performance and relatively stable read/write latency.</description></item>
                 /// <item><description>PL2: High concurrent I/O performance and stable read/write latency.</description></item>
-                /// <item><description>PL3: Extremely high concurrent I/O performance and highly stable read/write latency.</description></item>
+                /// <item><description>PL3: Ultra-high concurrent I/O performance and extremely stable read/write latency.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1535,7 +1608,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string SystemDiskPerformanceLevel { get; set; }
 
                 /// <summary>
-                /// <para>The provisioned read/write IOPS for the system cloud disk. This parameter is configured when the disk category is <c>cloud_auto</c>.</para>
+                /// <para>The provisioned read/write IOPS for the system cloud disk of the node. This parameter is configured when the disk type is cloud_auto.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -1545,8 +1618,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? SystemDiskProvisionedIops { get; set; }
 
                 /// <summary>
-                /// <para>The size of the system cloud disk. Unit: GiB.</para>
-                /// <para>Valid values: [20,2048].</para>
+                /// <para>The size of the system cloud disk for the node. Unit: GiB. Valid values: [20,2048].</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>120</para>
@@ -1609,7 +1681,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? HealthyNodes { get; set; }
 
                 /// <summary>
-                /// <para>The number of nodes being created.</para>
+                /// <para>The number of nodes that are being created.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -1629,7 +1701,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? OfflineNodes { get; set; }
 
                 /// <summary>
-                /// <para>The number of nodes being removed.</para>
+                /// <para>The number of nodes that are being removed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -1639,7 +1711,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public long? RemovingNodes { get; set; }
 
                 /// <summary>
-                /// <para>The number of nodes in the serving state.</para>
+                /// <para>The number of working nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -1651,11 +1723,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <summary>
                 /// <para>The state of the node pool. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>active</c>: Activated.</description></item>
-                /// <item><description><c>scaling</c>: Scaling.</description></item>
-                /// <item><description><c>removing</c>: Removing nodes.</description></item>
-                /// <item><description><c>deleting</c>: Deleting.</description></item>
-                /// <item><description><c>updating</c>: Updating.</description></item>
+                /// <item><description><c>active</c>: active</description></item>
+                /// <item><description><c>scaling</c>: scaling</description></item>
+                /// <item><description><c>removing</c>: removing</description></item>
+                /// <item><description><c>deleting</c>: deleting</description></item>
+                /// <item><description><c>updating</c>: updating</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1666,7 +1738,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string State { get; set; }
 
                 /// <summary>
-                /// <para>The number of nodes in the node pool.</para>
+                /// <para>The total number of nodes in the node pool.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -1687,8 +1759,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <summary>
                 /// <para>Specifies whether to enable the confidential computing cluster. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>true</c>: Enabled.</description></item>
-                /// <item><description><c>false</c>: Disabled.</description></item>
+                /// <item><description>true: Enabled.</description></item>
+                /// <item><description>false: Disabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

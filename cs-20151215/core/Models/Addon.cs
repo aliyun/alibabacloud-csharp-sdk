@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <para>The component configuration.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;IngressSlbNetworkType\&quot;:\&quot;internet\&quot;}</para>
+        /// <para>{&quot;IngressSlbNetworkType&quot;:&quot;internet&quot;}</para>
         /// </summary>
         [NameInMap("config")]
         [Validation(Required=false)]
