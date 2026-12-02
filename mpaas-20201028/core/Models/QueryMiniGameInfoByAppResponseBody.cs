@@ -65,9 +65,17 @@ namespace AlibabaCloud.SDK.MPaaS20201028.Models
             [Validation(Required=false)]
             public string MiniProgramName { get; set; }
 
+            [NameInMap("MonetizationType")]
+            [Validation(Required=false)]
+            public string MonetizationType { get; set; }
+
             [NameInMap("Slogan")]
             [Validation(Required=false)]
             public string Slogan { get; set; }
+
+            [NameInMap("SubType")]
+            [Validation(Required=false)]
+            public string SubType { get; set; }
 
             [NameInMap("UserProfileData")]
             [Validation(Required=false)]
