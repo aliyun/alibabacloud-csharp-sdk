@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public List<DescribeDesktopIdsByVulNamesResponseBodyDesktopItems> DesktopItems { get; set; }
         public class DescribeDesktopIdsByVulNamesResponseBodyDesktopItems : TeaModel {
             /// <summary>
-            /// <para>The cloud desktop ID.</para>
+            /// <para>The ID of the cloud desktop.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecd-138dsptkrt00u****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string DesktopId { get; set; }
 
             /// <summary>
-            /// <para>The cloud desktop name.</para>
+            /// <para>The name of the cloud desktop.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Graphics-21</para>

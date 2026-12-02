@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class ImportDriveResponseBody : TeaModel {
         /// <summary>
-        /// <para>The modification result. A value of <c>success</c> indicates success. Otherwise, an error message is returned.</para>
+        /// <para>The result code. A value of <c>success</c> indicates that the operation is successful. Otherwise, an error message is returned.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Response code. 200 indicates success</para>
+        /// <para>The response code. 200 indicates success</para>
         /// </summary>
         [NameInMap("Code")]
         [Validation(Required=false)]
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The newly created or reused target drive ID. A success response only indicates that the import task has been accepted.</para>
+        /// <para>The newly created or reused target drive ID. A success response only indicates that the import task is accepted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dri-aaaa****</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Response message</para>
+        /// <para>The response message</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

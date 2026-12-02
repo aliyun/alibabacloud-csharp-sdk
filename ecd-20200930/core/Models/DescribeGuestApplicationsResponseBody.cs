@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 /// <para>The path to the process.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>C:\\Program Files\\Google\\Chrome\\Application\\ch****.exe</para>
+                /// <para>C:\Program Files\Google\Chrome\Application\ch****.exe</para>
                 /// </summary>
                 [NameInMap("ProcessPath")]
                 [Validation(Required=false)]
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             /// <para>The path to the process.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>C:\\Program Files\\Google\\Chrome\\Application\\ch****.exe</para>
+            /// <para>C:\Program Files\Google\Chrome\Application\ch****.exe</para>
             /// </summary>
             [NameInMap("ProcessPath")]
             [Validation(Required=false)]

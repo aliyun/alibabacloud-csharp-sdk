@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class ModifyDiskSpecResponseBody : TeaModel {
         /// <summary>
-        /// <para>The order ID. You can obtain the order ID on the &lt;props=&quot;china&quot;&gt;<a href="https://billing-cost.console.aliyun.com/order/list">Expenses and Costs &gt; My Orders</a> page.&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs &gt; Order Management</a> page.</para>
+        /// <para>The order ID. You can obtain the order ID on the &lt;props=&quot;china&quot;&gt;<a href="https://billing-cost.console.aliyun.com/order/list">Expenses and Costs &gt; My Orders</a> page.
+        /// &lt;props=&quot;intl&quot;&gt;You can obtain the order ID on the <a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs &gt; Order Management</a> page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>219861020660568</para>

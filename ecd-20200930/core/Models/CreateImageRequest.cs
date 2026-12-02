@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class CreateImageRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to clear personal user data. If this parameter is set to <c>true</c>, the created image clears data in all directories under <c>C:\\Users</c> except the <c>Administrator</c> and <c>Public</c> directories.</para>
+        /// <para>Specifies whether to clear personal user data. If this parameter is set to <c>true</c>, the created image clears data in all directories under <c>C:\Users</c> except the <c>Administrator</c> and <c>Public</c> directories.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

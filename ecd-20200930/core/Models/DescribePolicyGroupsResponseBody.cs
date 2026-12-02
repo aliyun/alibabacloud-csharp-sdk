@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string BucketName { get; set; }
 
                 /// <summary>
-                /// <para>The region where the user\&quot;s OSS bucket is located. It must match the actual region of the bucket.</para>
+                /// <para>The region where the user&quot;s OSS bucket is located. It must match the actual region of the bucket.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -644,7 +644,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string DisplayMode { get; set; }
 
             /// <summary>
-            /// <para>The access control for domain names. Domain names support wildcards (\*). Separate multiple domain names with commas (,).</para>
+            /// <para>The access control for domain names. Domain names support wildcards (*). Separate multiple domain names with commas (,).</para>
             /// 
             /// <b>Example:</b>
             /// <para>off</para>

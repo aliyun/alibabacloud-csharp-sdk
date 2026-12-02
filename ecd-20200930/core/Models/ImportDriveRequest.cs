@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class ImportDriveRequest : TeaModel {
         /// <summary>
-        /// <para>The target UPM domain ID. For workspace scenarios, use the UpmDomainId instead of the NAS file system ID.</para>
+        /// <para>The domain ID of the target UPM. In workspace scenarios, use the UpmDomainId instead of the NAS file system ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string DomainId { get; set; }
 
         /// <summary>
-        /// <para>The target ECD end user ID. The caller account is obtained from the authentication context.</para>
+        /// <para>The ID of the target ECD end user. The caller account is obtained from the authentication context.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string EndUserId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to force an update. Default value: false. If the file already exists and this parameter is set to false, the request fails. If this parameter is set to true, the original DriveId is reused for the update.</para>
+        /// <para>Specifies whether to force an update. Default value: false. If the resource already exists and this parameter is set to false, the request fails. If this parameter is set to true, the original DriveId is reused for the update.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public bool? ForceUpdate { get; set; }
 
         /// <summary>
-        /// <para>The relative path of the cloud application UPM. It must be the same as the path specified during upload authorization. For cloud desktops, do not pass this parameter or pass an empty value.</para>
+        /// <para>The relative path of the cloud application UPM. It must be consistent with the path specified during upload authorization. For cloud desktops, do not pass this parameter or pass an empty value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>appv1/ab****</para>

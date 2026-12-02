@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         /// <summary>
         /// <para>The custom user-mode application to configure. After the credential is obtained, the application is automatically started.</para>
         /// <list type="bullet">
-        /// <item><description>appPath: a value of the STRING type that specifies the path of the application startup file. Example: <c>&quot;C:\\Program Files (x86)\\000\\000.exe&quot;</c>. Use double backslashes (\\) as path separators.</description></item>
+        /// <item><description>appPath: a value of the STRING type that specifies the path of the application startup file. Example: <c>&quot;C:\Program Files (x86)\000\000.exe&quot;</c>. Use double backslashes (\) as path separators.</description></item>
         /// <item><description>appParameter: a value of the STRING type that specifies the application startup parameters. Example: <c>&quot;meetingid 000 meetingname aaa&quot;</c>. Separate parameters with spaces.</description></item>
         /// </list>
         /// 
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         ///                         &quot;sessionName&quot;: &quot;&quot;,
         ///                         &quot;appList&quot;: [
         ///                               {
-        ///                                     &quot;appPath&quot;: &quot;C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe&quot;,
+        ///                                     &quot;appPath&quot;: &quot;C:\Program Files\Google\Chrome\Application\chrome.exe&quot;,
         ///                                     &quot;appParameter&quot;: &quot;<a href="http://www.example.com">www.example.com</a> <a href="http://www.example1.com">www.example1.com</a>&quot;
         ///                               }
         ///                         ]

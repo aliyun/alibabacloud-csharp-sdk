@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             /// <para>The client operating system.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>windows_\&quot;Windows10Enterprise\&quot;10.0(Build22000)</para>
+            /// <para>windows_&quot;Windows10Enterprise&quot;10.0(Build22000)</para>
             /// </summary>
             [NameInMap("ClientOS")]
             [Validation(Required=false)]

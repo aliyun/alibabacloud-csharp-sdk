@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The storage resource type.</para>
+        /// <para>The type of the storage resource.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NAS</para>

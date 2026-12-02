@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             /// <para>The range label, which is used in the response.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>label-02\&quot;</para>
+            /// <para>label-02&quot;</para>
             /// </summary>
             [NameInMap("Label")]
             [Validation(Required=false)]

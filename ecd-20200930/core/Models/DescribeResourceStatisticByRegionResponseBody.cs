@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class DescribeResourceStatisticByRegionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public DescribeResourceStatisticByRegionResponseBodyStatistic Statistic { get; set; }
         public class DescribeResourceStatisticByRegionResponseBodyStatistic : TeaModel {
             /// <summary>
-            /// <para>The statistics by region.</para>
+            /// <para>The region-specific results.</para>
             /// </summary>
             [NameInMap("RegionStatistics")]
             [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public long? ConnectedEndUserCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of cloud desktops in the current region.</para>
+                /// <para>The number of cloud computers in the current region.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public long? DesktopCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of shared cloud desktops in the current region.</para>
+                /// <para>The number of shared desktops in the current region.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public long? NetworkPackageCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of policy groups in the current region.</para>
+                /// <para>The number of policies in the current region.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public long? PolicyGroupCount { get; set; }
 
                 /// <summary>
-                /// <para>The region ID. You can call the <a href="https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions">DescribeRegions</a> operation to query the regions supported by WUYING Workspace.</para>
+                /// <para>The region ID. You can call the <a href="https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions">DescribeRegions</a> operation to query the list of regions supported by WUYING Workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shenzhen</para>

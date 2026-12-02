@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string BucketName { get; set; }
 
             /// <summary>
-            /// <para>The region where the user\&quot;s OSS bucket is located. The value must match the actual region of the bucket.</para>
+            /// <para>The region where the user&quot;s OSS bucket is located. The value must match the actual region of the bucket.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>

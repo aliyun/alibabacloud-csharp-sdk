@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             /// <summary>
             /// <para>The cron expression of the schedule.</para>
             /// <remarks>
-            /// <para>The time must be in UTC. For example, for 24:00 (UTC+8), you must set the value to 0 0 16 ? \* 1,2,3,4,5,6,7</para>
+            /// <para>The time must be in UTC. For example, for 24:00 (UTC+8), you must set the value to 0 0 16 ? * 1,2,3,4,5,6,7</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -231,7 +231,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use the <c>DesktopTimers</c>\<em>\</em> parameter. Set the value to <c>true</c>\<em>\</em>.</para>
+        /// <para>Specifies whether to use the <c>DesktopTimers</c>** parameter. Set the value to <c>true</c>**.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

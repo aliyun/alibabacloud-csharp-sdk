@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 /// <para>The event details.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\n\t\&quot;messageInfo\&quot; : \&quot;mouse_move\&quot;,\n\t\&quot;messageType\&quot; : \&quot;UserInput\&quot;\n}\n&quot;</para>
+                /// <para>{\n\t&quot;messageInfo&quot; : &quot;mouse_move&quot;,\n\t&quot;messageType&quot; : &quot;UserInput&quot;\n}\n&quot;</para>
                 /// </summary>
                 [NameInMap("EventName")]
                 [Validation(Required=false)]

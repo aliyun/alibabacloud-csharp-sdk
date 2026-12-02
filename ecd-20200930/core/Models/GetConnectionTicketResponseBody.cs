@@ -36,8 +36,8 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         ///     &quot;Ticket&quot;: &quot;W0VuY29kaW5nXQ0KSW5wdXRFbmNvZGluZz1V********&quot;,
         ///     &quot;RequestId&quot;: &quot;1CBAFFAB-B697-4049-A9B1-67E1FC5F****&quot;,
         /// }
-        /// f = open (\\&quot;xxx.ica\\&quot;, \\&quot;w\\&quot;)
-        /// out = base64.b64decode(response[\\&quot;Ticket\\&quot;])
+        /// f = open (\&quot;xxx.ica\&quot;, \&quot;w\&quot;)
+        /// out = base64.b64decode(response[\&quot;Ticket\&quot;])
         /// f.write(out)
         /// f.close()
         /// </c></pre>

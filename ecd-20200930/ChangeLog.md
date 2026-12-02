@@ -1,3 +1,6 @@
+2026-12-02 Version: 5.3.7
+- Generated csharp 2020-09-30 for ecd.
+
 2026-11-24 Version: 5.3.6
 - Generated csharp 2020-09-30 for ecd.
 

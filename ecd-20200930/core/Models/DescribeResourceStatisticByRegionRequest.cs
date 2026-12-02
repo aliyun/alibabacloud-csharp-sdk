@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class DescribeResourceStatisticByRegionRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the statistics include the number of shared cloud desktops.</para>
+        /// <para>Specifies whether the statistical results include the number of shared desktops.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public bool? IncludeGroupDesktops { get; set; }
 
         /// <summary>
-        /// <para>The ID of the service region. Valid values: China (Shanghai) and Singapore.</para>
+        /// <para>The region ID of the service. Valid values: Shanghai and Singapore.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region to search. This parameter is used to filter cloud desktops in the specified region.</para>
+        /// <para>The search region ID. This parameter is used to filter desktop information in the specified region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>

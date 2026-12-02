@@ -131,8 +131,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The DNS address of the existing AD subdomain.\
-        /// If you specify the <c>SubDomainName</c> parameter but you do not specify this parameter, the DNS address of the subdomain is the same as the DNS address of the parent domain.</para>
+        /// <para>The DNS address of the existing AD subdomain.<br>If you specify the <c>SubDomainName</c> parameter but you do not specify this parameter, the DNS address of the subdomain is the same as the DNS address of the parent domain.</para>
         /// 
         /// <b>Example:</b>
         /// <para><c>127.0.**.**</c></para>

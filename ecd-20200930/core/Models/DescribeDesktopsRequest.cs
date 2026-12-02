@@ -11,8 +11,8 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
     public class DescribeDesktopsRequest : TeaModel {
         /// <summary>
         /// <para>The business channel. Valid values:
-        /// Enterprise: Enterprise Edition
-        /// Business: Business Edition</para>
+        /// Enterprise: Enterprise Edition.
+        /// Business: Business Edition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Enterprise</para>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The desktop group ID. If you specify <c>DesktopId</c>, the <c>DesktopGroupId</c> parameter is ignored. If <c>DesktopId</c> is empty, the system queries the <c>DesktopId</c> of all cloud desktops in the desktop group based on <c>DesktopGroupId</c>.</para>
+        /// <para>The ID of the cloud desktop pool. If <c>DesktopId</c> is specified, <c>DesktopGroupId</c> is ignored. If <c>DesktopId</c> is empty, the <c>DesktopId</c> of all cloud desktops in the cloud desktop pool is obtained based on <c>DesktopGroupId</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dg-2i8qxpv6t1a03****</para>
@@ -42,17 +42,14 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string DesktopGroupId { get; set; }
 
         /// <summary>
-        /// <para>The cloud desktop IDs. You can specify 1 to 100 IDs.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>ecd-gx2x1dhsmucyy****</para>
+        /// <para>The IDs of the cloud desktops. You can specify 1 to 100 IDs.</para>
         /// </summary>
         [NameInMap("DesktopId")]
         [Validation(Required=false)]
         public List<string> DesktopId { get; set; }
 
         /// <summary>
-        /// <para>The cloud desktop name.</para>
+        /// <para>The name of the cloud desktop.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DemoComputer01</para>
@@ -62,7 +59,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string DesktopName { get; set; }
 
         /// <summary>
-        /// <para>The cloud desktop status.</para>
+        /// <para>The status of the cloud desktop.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Running</para>
@@ -79,7 +76,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public List<string> DesktopStatusList { get; set; }
 
         /// <summary>
-        /// <para>The cloud desktop type. You can call the <a href="https://help.aliyun.com/document_detail/188882.html">DescribeDesktopTypes</a> operation to query the supported cloud desktop types.</para>
+        /// <para>The specifications of the cloud desktop. You can call the <a href="https://help.aliyun.com/document_detail/188882.html">DescribeDesktopTypes</a> operation to query the IDs of the specifications supported by the cloud desktop.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eds.general.2c8g</para>
@@ -89,7 +86,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string DesktopType { get; set; }
 
         /// <summary>
-        /// <para>The directory ID. This parameter is equivalent to the office network ID.</para>
+        /// <para>The directory ID. The value is the same as the office network ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou+dir-363353****</para>
@@ -99,31 +96,24 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The authorized users of the cloud desktop. You can specify 1 to 100 users.</para>
+        /// <para>The list of authorized users of the cloud desktop. You can specify 1 to 100 users.</para>
         /// <remarks>
         /// <para>Only one user can connect to and use the cloud desktop at a time.</para>
         /// </remarks>
-        /// 
-        /// <b>Example:</b>
-        /// <para>alice</para>
         /// </summary>
         [NameInMap("EndUserId")]
         [Validation(Required=false)]
         public List<string> EndUserId { get; set; }
 
         /// <summary>
-        /// <para>The authorized users of the cloud desktop to exclude. You can specify 1 to 100 users.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>andy</para>
+        /// <para>The list of authorized users to exclude from the cloud desktop. You can specify 1 to 100 users.</para>
         /// </summary>
         [NameInMap("ExcludedEndUserId")]
         [Validation(Required=false)]
         public List<string> ExcludedEndUserId { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the subscription cloud desktop.
-        /// The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+        /// <para>The expiration time of the subscription cloud desktop. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-12-31T15:59:59Z</para>
@@ -143,7 +133,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public bool? FillResourceGroup { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to exclude pooled cloud desktops (cloud desktops in a desktop group).</para>
+        /// <para>Specifies whether to exclude pooled cloud desktops (cloud desktops in a cloud desktop pool).</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -153,7 +143,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public bool? FilterDesktopGroup { get; set; }
 
         /// <summary>
-        /// <para>The elastic GPU pool ID.</para>
+        /// <para>The ID of the elastic GPU pool.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gp-0bm2iz1v6m6nx****</para>
@@ -163,7 +153,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string GpuInstanceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The desktop group ID.</para>
+        /// <para>The ID of the cloud desktop pool.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dg-boyczi8enfyc5****</para>
@@ -180,7 +170,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public List<string> ImageId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include the automatic snapshot policy information in the response.</para>
+        /// <para>Specifies whether to include automatic snapshot policy information in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -200,10 +190,10 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string ManagementFlag { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page in a paging query.</para>
+        /// <para>The number of entries to return on each page in a paging query.</para>
         /// <list type="bullet">
-        /// <item><description>Maximum value: 100.</description></item>
-        /// <item><description>Default value: 10.</description></item>
+        /// <item><description>Maximum value: 100</description></item>
+        /// <item><description>Default value: 10</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -214,7 +204,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether there are multiple resources.</para>
+        /// <para>Specifies whether multiple resources exist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -234,7 +224,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string NetworkInterfaceIp { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to start the next query. If NextToken is empty, no more results exist.</para>
+        /// <para>The token used to start the next query. An empty value indicates that no next token is available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a4883</para>
@@ -244,7 +234,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The office network ID.</para>
+        /// <para>The ID of the office network.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou+dir-363353****</para>
@@ -254,7 +244,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string OfficeSiteId { get; set; }
 
         /// <summary>
-        /// <para>The office network name.</para>
+        /// <para>The name of the office network.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -264,7 +254,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string OfficeSiteName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query only pooled cloud desktops (cloud desktops in a desktop group).</para>
+        /// <para>Specifies whether to query only pooled cloud desktops (cloud desktops in a cloud desktop pool).</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -301,7 +291,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The cloud desktop policy ID.</para>
+        /// <para>The ID of the cloud desktop policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>system-all-enabled-policy</para>
@@ -331,7 +321,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string PublicIp { get; set; }
 
         /// <summary>
-        /// <para>The public network bandwidth throttling rule ID.</para>
+        /// <para>The ID of the Internet bandwidth throttling rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qos-5605u0gelk200****</para>
@@ -351,7 +341,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public bool? QueryFotaUpdate { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the regions supported by WUYING Workspace.</para>
+        /// <para>The region ID. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the list of regions supported by WUYING Workspace.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -362,7 +352,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource reservation pool ID (rp-xxx). This parameter is used to filter cloud desktops precisely by reservation pool. If this parameter is not specified or is empty, cloud desktops are not filtered by reservation pool.</para>
+        /// <para>The ID of the resource reservation pool (rp-xxx). Cloud desktops are filtered by the specified reservation pool. If this parameter is not specified or is empty, cloud desktops are not filtered by reservation pool.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rp-xxx</para>
@@ -382,7 +372,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The snapshot policy ID.</para>
+        /// <para>The ID of the snapshot policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sp-hb12mclyne09xw***</para>
@@ -392,7 +382,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string SnapshotPolicyId { get; set; }
 
         /// <summary>
-        /// <para>The billing method for the cloud desktop.</para>
+        /// <para>The purchase method for the cloud desktop.</para>
         /// 
         /// <b>Example:</b>
         /// <para>monthPackage</para>
@@ -402,14 +392,14 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string SubPayType { get; set; }
 
         /// <summary>
-        /// <para>The list of tags. A tag consists of a key-value pair and is used to identify a resource. You can use tags to manage cloud desktops in groups for easy search and batch operations. For more information, see <a href="https://help.aliyun.com/document_detail/203781.html">Use tags to manage cloud desktops</a>.</para>
+        /// <para>The list of tags. A tag consists of a key-value pair and is used to identify a resource. You can use tags to group and manage cloud desktops for easy search and batch operations. For more information, see <a href="https://help.aliyun.com/document_detail/203781.html">Use tags to manage cloud desktops</a>.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<DescribeDesktopsRequestTag> Tag { get; set; }
         public class DescribeDesktopsRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. If you specify <c>Tag</c>, <c>Key</c> is required. The tag key can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>, and cannot contain only spaces.</para>
+            /// <para>The tag key. If you specify <c>Tag</c>, <c>Key</c> is required. The tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, contain <c>http://</c> or <c>https://</c>, or contain only spaces.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -419,7 +409,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. The tag value can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value. The tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, or contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>

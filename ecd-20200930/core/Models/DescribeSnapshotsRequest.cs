@@ -39,6 +39,10 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         [Validation(Required=false)]
         public string DesktopName { get; set; }
 
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>office</para>
+        /// </summary>
         [NameInMap("DesktopScenario")]
         [Validation(Required=false)]
         public string DesktopScenario { get; set; }

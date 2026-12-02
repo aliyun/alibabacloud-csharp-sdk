@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class DescribeDesktopsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the cloud desktops.</para>
+        /// <para>The details of the cloud desktop.</para>
         /// </summary>
         [NameInMap("Desktops")]
         [Validation(Required=false)]
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string AccountType { get; set; }
 
             /// <summary>
-            /// <para>The list of agents supported by the cloud desktop.</para>
+            /// <para>The list of agents supported by the current cloud desktop.</para>
             /// </summary>
             [NameInMap("AgentProviderList")]
             [Validation(Required=false)]
             public List<string> AgentProviderList { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.</para>
+            /// <para>The number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public int? Cpu { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the cloud desktop. The time is in the ISO 8601 standard (UTC).</para>
+            /// <para>The time when the cloud desktop was created. The time follows the ISO 8601 standard in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-11-06T08:28Z</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string DesktopGroupId { get; set; }
 
             /// <summary>
-            /// <para>The cloud desktop ID.</para>
+            /// <para>The ID of the cloud desktop.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecd-gx2x1dhsmucyy****</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string DesktopId { get; set; }
 
             /// <summary>
-            /// <para>The cloud desktop name.</para>
+            /// <para>The name of the cloud desktop.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DemoComputer01</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string DesktopName { get; set; }
 
             /// <summary>
-            /// <para>The cloud desktop status.</para>
+            /// <para>The status of the cloud desktop.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Running</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string DesktopType { get; set; }
 
             /// <summary>
-            /// <para>The directory ID. This is the same as the office network ID (OfficeSiteId).</para>
+            /// <para>The directory ID. This ID is the same as the office network ID (OfficeSiteId).</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou+dir-363353****</para>
@@ -265,10 +265,10 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public List<DescribeDesktopsResponseBodyDesktopsDisks> Disks { get; set; }
             public class DescribeDesktopsResponseBodyDesktopsDisks : TeaModel {
                 /// <summary>
-                /// <para>The disk category. Valid values:</para>
+                /// <para>The disk category.</para>
                 /// <list type="bullet">
-                /// <item><description>cloud_efficiency (ultra cloud disk)</description></item>
-                /// <item><description>cloud_auto (auto cloud disk)</description></item>
+                /// <item><description>cloud_efficiency (high-performance cloud disk)</description></item>
+                /// <item><description>cloud_auto (extreme-performance cloud disk)</description></item>
                 /// <item><description>cloud_essd (enhanced standard SSD cloud disk, supported only by specific instance types)</description></item>
                 /// </list>
                 /// 
@@ -310,8 +310,8 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string DiskType { get; set; }
 
                 /// <summary>
-                /// <para>The performance level of the enhanced standard SSD cloud disk. This parameter is valid only when the cloud disk is an enhanced standard SSD cloud disk.</para>
-                /// <para>For more information about the differences between performance levels, see <a href="https://help.aliyun.com/document_detail/122389.html">Enhanced standard SSD cloud disks</a>.</para>
+                /// <para>The performance level of the standard SSD (ESSD). This parameter takes effect only when the disk is an ESSD.</para>
+                /// <para>For more information about the differences between disks at different performance levels, see <a href="https://help.aliyun.com/document_detail/122389.html">Standard SSDs</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PL0</para>
@@ -333,7 +333,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string DomainType { get; set; }
 
             /// <summary>
-            /// <para>The number of times the specifications can be downgraded.</para>
+            /// <para>The number of allowed specification downgrades.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -343,7 +343,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public long? DowngradeQuota { get; set; }
 
             /// <summary>
-            /// <para>The number of times the specifications have been downgraded.</para>
+            /// <para>The number of specification downgrades that have been performed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -390,7 +390,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string EnvType { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the subscription cloud desktop. The time is in the ISO 8601 standard (UTC).</para>
+            /// <para>The expiration time of the subscription cloud desktop. The time follows the ISO 8601 standard in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-12-31T15:59Z</para>
@@ -417,7 +417,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string CurrentAppVersion { get; set; }
 
                 /// <summary>
-                /// <para>The version number of the image to which the cloud desktop can be upgraded.</para>
+                /// <para>The image version number to which the cloud desktop can be upgraded.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.0.0-R-20220307.190736</para>
@@ -440,7 +440,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 /// <para>The English description of the upgradable version.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>What\&quot;s new</para>
+                /// <para>What&quot;s new</para>
                 /// </summary>
                 [NameInMap("ReleaseNoteEn")]
                 [Validation(Required=false)]
@@ -597,7 +597,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public long? Memory { get; set; }
 
             /// <summary>
-            /// <para>The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.</para>
+            /// <para>The ID of the secondary ENI created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -617,7 +617,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string NetworkInterfaceIp { get; set; }
 
             /// <summary>
-            /// <para>The office network ID.</para>
+            /// <para>The ID of the office network.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou+dir-363353****</para>
@@ -627,7 +627,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string OfficeSiteId { get; set; }
 
             /// <summary>
-            /// <para>The office network name.</para>
+            /// <para>The name of the office network.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -684,7 +684,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string CheckId { get; set; }
 
                 /// <summary>
-                /// <para>The number of patch packages to be updated.</para>
+                /// <para>The number of patches to be updated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -694,7 +694,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public int? PackageCount { get; set; }
 
                 /// <summary>
-                /// <para>The list of system patch packages.</para>
+                /// <para>The list of system patches.</para>
                 /// </summary>
                 [NameInMap("Packages")]
                 [Validation(Required=false)]
@@ -745,7 +745,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string Platform { get; set; }
 
             /// <summary>
-            /// <para>The cloud desktop policy ID.</para>
+            /// <para>The ID of the cloud desktop policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>system-all-enabled-policy</para>
@@ -755,7 +755,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string PolicyGroupId { get; set; }
 
             /// <summary>
-            /// <para>The collection of cloud desktop policy IDs.</para>
+            /// <para>The list of cloud desktop policy IDs.</para>
             /// </summary>
             [NameInMap("PolicyGroupIdList")]
             [Validation(Required=false)]
@@ -799,7 +799,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string ProtocolType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the resource reservation pool associated with the cloud desktop, such as rp-xxx. This parameter is empty if no pool is associated.</para>
+            /// <para>The ID of the resource reservation pool associated with the cloud desktop (rp-xxx). This parameter is empty if no pool is associated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rp-xxx</para>
@@ -885,7 +885,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string EndUserId { get; set; }
 
                 /// <summary>
-                /// <para>The time when the cloud desktop session was connected. The time follows the ISO 8601 standard in UTC.</para>
+                /// <para>The time when the cloud desktop session was connected. The time follows the ISO 8601 standard and is in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-03-07T08:23Z</para>
@@ -907,7 +907,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             }
 
             /// <summary>
-            /// <para>The snapshot policy ID.</para>
+            /// <para>The ID of the snapshot policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sp-gi007jgyc3kce****</para>
@@ -927,7 +927,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string SnapshotPolicyName { get; set; }
 
             /// <summary>
-            /// <para>The start time of the query. The time is expressed in the ISO 8601 standard in UTC+0, in the <c>yyyy-mm-ddthh:mm:ssz</c> format.</para>
+            /// <para>The start time of the query. The time follows the ISO 8601 standard and is in UTC+0. Format: <c>yyyy-mm-ddthh:mm:ssz</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-01-27T02:20:10Z</para>
@@ -937,7 +937,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string StandardStartTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the cloud desktop was started for the first time. The time follows the ISO 8601 standard in UTC.</para>
+            /// <para>The time when the cloud desktop was first started. The time follows the ISO 8601 standard and is in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-11-06T08:31Z</para>
@@ -1030,7 +1030,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether volume encryption is enabled.</para>
+            /// <para>Specifies whether disk encryption is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -1040,7 +1040,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public bool? VolumeEncryptionEnabled { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Key Management Service (KMS) key used when volume encryption is enabled. You can obtain the key ID by calling the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation.</para>
+            /// <para>The ID of the Key Management Service (KMS) key used when disk encryption is enabled. You can obtain the key ID by calling the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>08c33a6f-4e0a-4a1b-a3fa-7ddfa1d4****</para>
@@ -1060,7 +1060,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string ZoneId { get; set; }
 
             /// <summary>
-            /// <para>The type of the zone. Default value: <c>AvailabilityZone</c>, which indicates a regular availability zone.</para>
+            /// <para>The type of the zone to query. Default value: <c>AvailabilityZone</c>, which indicates a regular availability zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AvailabilityZone</para>
@@ -1072,7 +1072,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         }
 
         /// <summary>
-        /// <para>The token that is used to start the next query. If NextToken is empty, no more results exist.</para>
+        /// <para>The token used to start the next query. An empty value indicates that no next token is available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a4883</para>
@@ -1082,7 +1082,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The current page number for a paging query.</para>
+        /// <para>The page number of the current page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -1092,7 +1092,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for a paging query.</para>
+        /// <para>The maximum number of entries per page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -1112,7 +1112,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of cloud computers.</para>
+        /// <para>The total number of cloud desktops.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

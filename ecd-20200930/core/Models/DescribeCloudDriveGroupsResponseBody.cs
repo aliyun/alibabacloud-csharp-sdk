@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string AdminUserIds { get; set; }
 
             /// <summary>
-            /// <para>The information about the administrators of the team storage management.</para>
+            /// <para>The information about the administrators of the team workspace storage management.</para>
             /// </summary>
             [NameInMap("AdminUserInfos")]
             [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 /// <para>The nickname of the administrator.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>John Doe</para>
+                /// <para>Zhang San</para>
                 /// </summary>
                 [NameInMap("NickName")]
                 [Validation(Required=false)]
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 /// <para>The nickname of the administrator.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>John Doe</para>
+                /// <para>Zhang San</para>
                 /// </summary>
                 [NameInMap("RealNickName")]
                 [Validation(Required=false)]
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 /// <para>The remarks.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>John Doe</para>
+                /// <para>Zhang San</para>
                 /// </summary>
                 [NameInMap("Remark")]
                 [Validation(Required=false)]
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             /// <para>The name of the team workspace.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>TestTeam1</para>
+            /// <para>Test Team 1</para>
             /// </summary>
             [NameInMap("GroupName")]
             [Validation(Required=false)]
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public long? Count { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. If <c>NextToken</c> is empty, no more results are available.</para>
+        /// <para>The pagination token for the next query. If <c>NextToken</c> is empty, no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****</para>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EF015AE5-B30A-5189-B519-735CEE40****</para>

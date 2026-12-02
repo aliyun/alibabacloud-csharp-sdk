@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
     public class DescribeDesktopMetadataRequest : TeaModel {
         /// <summary>
         /// <para>The time when the cloud desktop was created. Specify the time in the UTC format:
-        /// <c>yyyy-MM-dd\\&quot;T\\&quot;HH:mm:ss\\&quot;Z\\&quot;</c>.</para>
+        /// <c>yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot;</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-01-01T12:00:00Z</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 
         /// <summary>
         /// <para>The start time of the operation on the cloud desktop. Time format:
-        /// <c>yyyy-MM-dd\\&quot;T\\&quot;HH:mm:ss\\&quot;Z\\&quot;</c>.</para>
+        /// <c>yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot;</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-01-01T12:00:00Z</para>

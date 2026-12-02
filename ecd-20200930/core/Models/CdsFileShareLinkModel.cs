@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         /// <para>The file sharing task IDs.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;63886f1fe2014d9a5a3348768dcc27dfc57ee103\&quot;]</para>
+        /// <para>[&quot;63886f1fe2014d9a5a3348768dcc27dfc57ee103&quot;]</para>
         /// </summary>
         [NameInMap("FileIds")]
         [Validation(Required=false)]

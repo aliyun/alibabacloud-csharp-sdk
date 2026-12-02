@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             /// <item><description>DesktopIP: the cloud computer IP address.</description></item>
             /// <item><description>SubPayType: the billing method.</description></item>
             /// <item><description>EndUserId: the username (fuzzy match).</description></item>
-            /// <item><description>ExpireTime: the expiration time, in the yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot; format.</description></item>
+            /// <item><description>ExpireTime: the expiration time, in the yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot; format.</description></item>
             /// <item><description>IncludeAssignedUser: specifies whether users are assigned.</description></item>
             /// <item><description>ResourceGroupId: the resource group ID.</description></item>
             /// <item><description>PolicyId: the policy ID.</description></item>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class DescribeDesktopIdsByVulNamesRequest : TeaModel {
         /// <summary>
-        /// <para>The necessity level for vulnerability fixing, which indicates the urgency of the vulnerability. Valid values:</para>
+        /// <para>The necessity level for vulnerability remediation, which indicates the urgency of the vulnerability. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>asap: high</description></item>
         /// <item><description>later: medium</description></item>
