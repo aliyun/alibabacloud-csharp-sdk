@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "RealTranslationAgent";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -1010,21 +1013,21 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a translation task. You can submit a new translation task by passing in a TaskId, or resubmit a historical task for translation by passing in a BaseTaskId. After successful submission, the translation task ID and current task status are returned. You can use the task ID to call subsequent operations to query translation progress and results.</para>
+        /// <para>Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Billing description</em>*
-        /// This operation involves Credits consumption. Before submitting a translation task, ensure that your account has sufficient Credits balance. After calling <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether your current balance meets the requirements of this translation task. For detailed billing information, refer to the <c>CreditBreakdown</c> field.
-        /// <b>Task submission description</b></para>
+        /// <para><em>Billing</em>*
+        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the <c>CreditBreakdown</c> field.
+        /// <b>Task submission</b></para>
         /// <list type="bullet">
-        /// <item><description>To submit a new translation task, pass in the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
-        /// <item><description>To resubmit a historical task for translation, pass in the task ID of a previously submitted translation task, which is the <c>BaseTaskId</c>.</description></item>
-        /// <item><description>You must pass in either <c>TaskId</c> or <c>BaseTaskId</c>. You cannot pass in both at the same time.
+        /// <item><description>To submit a new translation task, specify the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
+        /// <item><description>To resubmit a historical task, specify the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
+        /// <item><description>You must specify either <c>TaskId</c> or <c>BaseTaskId</c>, but not both.
         /// <b>Precautions</b></description></item>
-        /// <item><description>The <c>Style</c> parameter takes effect only when the translation file is a PPT file. Passing in this parameter for files in other formats has no effect.</description></item>
-        /// <item><description>For new tasks, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For retranslation of historical tasks, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
+        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.</description></item>
+        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a resubmitted historical task, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1095,21 +1098,21 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a translation task. You can submit a new translation task by passing in a TaskId, or resubmit a historical task for translation by passing in a BaseTaskId. After successful submission, the translation task ID and current task status are returned. You can use the task ID to call subsequent operations to query translation progress and results.</para>
+        /// <para>Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Billing description</em>*
-        /// This operation involves Credits consumption. Before submitting a translation task, ensure that your account has sufficient Credits balance. After calling <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether your current balance meets the requirements of this translation task. For detailed billing information, refer to the <c>CreditBreakdown</c> field.
-        /// <b>Task submission description</b></para>
+        /// <para><em>Billing</em>*
+        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the <c>CreditBreakdown</c> field.
+        /// <b>Task submission</b></para>
         /// <list type="bullet">
-        /// <item><description>To submit a new translation task, pass in the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
-        /// <item><description>To resubmit a historical task for translation, pass in the task ID of a previously submitted translation task, which is the <c>BaseTaskId</c>.</description></item>
-        /// <item><description>You must pass in either <c>TaskId</c> or <c>BaseTaskId</c>. You cannot pass in both at the same time.
+        /// <item><description>To submit a new translation task, specify the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
+        /// <item><description>To resubmit a historical task, specify the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
+        /// <item><description>You must specify either <c>TaskId</c> or <c>BaseTaskId</c>, but not both.
         /// <b>Precautions</b></description></item>
-        /// <item><description>The <c>Style</c> parameter takes effect only when the translation file is a PPT file. Passing in this parameter for files in other formats has no effect.</description></item>
-        /// <item><description>For new tasks, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For retranslation of historical tasks, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
+        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.</description></item>
+        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a resubmitted historical task, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1180,21 +1183,21 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a translation task. You can submit a new translation task by passing in a TaskId, or resubmit a historical task for translation by passing in a BaseTaskId. After successful submission, the translation task ID and current task status are returned. You can use the task ID to call subsequent operations to query translation progress and results.</para>
+        /// <para>Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Billing description</em>*
-        /// This operation involves Credits consumption. Before submitting a translation task, ensure that your account has sufficient Credits balance. After calling <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether your current balance meets the requirements of this translation task. For detailed billing information, refer to the <c>CreditBreakdown</c> field.
-        /// <b>Task submission description</b></para>
+        /// <para><em>Billing</em>*
+        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the <c>CreditBreakdown</c> field.
+        /// <b>Task submission</b></para>
         /// <list type="bullet">
-        /// <item><description>To submit a new translation task, pass in the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
-        /// <item><description>To resubmit a historical task for translation, pass in the task ID of a previously submitted translation task, which is the <c>BaseTaskId</c>.</description></item>
-        /// <item><description>You must pass in either <c>TaskId</c> or <c>BaseTaskId</c>. You cannot pass in both at the same time.
+        /// <item><description>To submit a new translation task, specify the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
+        /// <item><description>To resubmit a historical task, specify the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
+        /// <item><description>You must specify either <c>TaskId</c> or <c>BaseTaskId</c>, but not both.
         /// <b>Precautions</b></description></item>
-        /// <item><description>The <c>Style</c> parameter takes effect only when the translation file is a PPT file. Passing in this parameter for files in other formats has no effect.</description></item>
-        /// <item><description>For new tasks, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For retranslation of historical tasks, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
+        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.</description></item>
+        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a resubmitted historical task, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1213,21 +1216,21 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a translation task. You can submit a new translation task by passing in a TaskId, or resubmit a historical task for translation by passing in a BaseTaskId. After successful submission, the translation task ID and current task status are returned. You can use the task ID to call subsequent operations to query translation progress and results.</para>
+        /// <para>Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Billing description</em>*
-        /// This operation involves Credits consumption. Before submitting a translation task, ensure that your account has sufficient Credits balance. After calling <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether your current balance meets the requirements of this translation task. For detailed billing information, refer to the <c>CreditBreakdown</c> field.
-        /// <b>Task submission description</b></para>
+        /// <para><em>Billing</em>*
+        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the <c>CreditBreakdown</c> field.
+        /// <b>Task submission</b></para>
         /// <list type="bullet">
-        /// <item><description>To submit a new translation task, pass in the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
-        /// <item><description>To resubmit a historical task for translation, pass in the task ID of a previously submitted translation task, which is the <c>BaseTaskId</c>.</description></item>
-        /// <item><description>You must pass in either <c>TaskId</c> or <c>BaseTaskId</c>. You cannot pass in both at the same time.
+        /// <item><description>To submit a new translation task, specify the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
+        /// <item><description>To resubmit a historical task, specify the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
+        /// <item><description>You must specify either <c>TaskId</c> or <c>BaseTaskId</c>, but not both.
         /// <b>Precautions</b></description></item>
-        /// <item><description>The <c>Style</c> parameter takes effect only when the translation file is a PPT file. Passing in this parameter for files in other formats has no effect.</description></item>
-        /// <item><description>For new tasks, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For retranslation of historical tasks, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
+        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.</description></item>
+        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a resubmitted historical task, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1549,7 +1552,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -1557,7 +1560,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 uploadTranslationFileReq.File = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             UploadTranslationFileResponse uploadTranslationFileResp = UploadTranslationFileWithOptions(uploadTranslationFileReq, runtime);
@@ -1645,7 +1648,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -1653,11 +1656,35 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 uploadTranslationFileReq.File = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             UploadTranslationFileResponse uploadTranslationFileResp = await UploadTranslationFileWithOptionsAsync(uploadTranslationFileReq, runtime);
             return uploadTranslationFileResp;
+        }
+
+        public Dictionary<string, object> _uploadOSSObject(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return PostOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return _postOSSObject(bucketName, form, runtime);
+        }
+
+        public async Task<Dictionary<string, object>> _uploadOSSObjectAsync(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return await PostOSSObjectWithURLAsync(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return await _postOSSObjectAsync(bucketName, form, runtime);
         }
 
     }

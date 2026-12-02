@@ -10,19 +10,19 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
 {
     public class SubmitTranslationTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The API key that identifies the identity of the member account. You can obtain this from the RuiYiBao console.</para>
+        /// <para>The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>sk-0123456789ab****0123456789abcdef</para>
         /// </summary>
         [NameInMap("APIKey")]
         [Validation(Required=false)]
         public string APIKey { get; set; }
 
         /// <summary>
-        /// <para>The translation task ID of a previously submitted translation task. Pass in this parameter when resubmitting a translation task.</para>
+        /// <para>The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.</para>
         /// <list type="bullet">
-        /// <item><description>You must pass in either this parameter or TaskId.</description></item>
+        /// <item><description>Specify either this parameter or TaskId.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public string Agent { get; set; }
 
             /// <summary>
-            /// <para>The agent ID passed to the Agent Console platform.</para>
+            /// <para>The agent ID of the Agent Console platform.</para>
             /// 
             /// <b>Example:</b>
             /// <para>app-11111111</para>
@@ -65,8 +65,8 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             /// <summary>
             /// <para>The font.</para>
             /// <list type="bullet">
-            /// <item><description>For new tasks, obtain this from UploadTranslationFile.</description></item>
-            /// <item><description>For retranslation of historical tasks, obtain this from GetTranslationTask.</description></item>
+            /// <item><description>For a new task, obtain the font from UploadTranslationFile.</description></item>
+            /// <item><description>For a resubmitted historical task, obtain the font from GetTranslationTask.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public string Font { get; set; }
 
             /// <summary>
-            /// <para>The language of the source file.</para>
+            /// <para>The source language of the file.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public string SourceLanguage { get; set; }
 
             /// <summary>
-            /// <para>The translation style. Takes effect only when the translation file is a PPT file.</para>
+            /// <para>The translation style. This parameter takes effect only when the file to be translated is a PPT file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>minimal</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         /// <summary>
         /// <para>The custom terms.</para>
         /// <remarks>
-        /// <para>Notice: Custom terms are for reference only. Actual translation results may differ. Refer to the final output for the definitive result.</notice></para>
+        /// <para>Notice: Custom terms are for reference only. The actual translation results may vary. The final output shall prevail.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -148,8 +148,8 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         /// <summary>
         /// <para>The translation task ID.</para>
         /// <list type="bullet">
-        /// <item><description>Obtained from the TaskId returned by UploadTranslationFile.</description></item>
-        /// <item><description>You must pass in either this parameter or BaseTaskId.</description></item>
+        /// <item><description>The task ID obtained from UploadTranslationFile.</description></item>
+        /// <item><description>Specify either this parameter or BaseTaskId.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

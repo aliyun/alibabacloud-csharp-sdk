@@ -10,19 +10,19 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
 {
     public class SubmitTranslationTaskShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The API key that identifies the identity of the member account. You can obtain this from the RuiYiBao console.</para>
+        /// <para>The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>sk-0123456789ab****0123456789abcdef</para>
         /// </summary>
         [NameInMap("APIKey")]
         [Validation(Required=false)]
         public string APIKey { get; set; }
 
         /// <summary>
-        /// <para>The translation task ID of a previously submitted translation task. Pass in this parameter when resubmitting a translation task.</para>
+        /// <para>The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.</para>
         /// <list type="bullet">
-        /// <item><description>You must pass in either this parameter or TaskId.</description></item>
+        /// <item><description>Specify either this parameter or TaskId.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         /// <summary>
         /// <para>The custom terms.</para>
         /// <remarks>
-        /// <para>Notice: Custom terms are for reference only. Actual translation results may differ. Refer to the final output for the definitive result.</notice></para>
+        /// <para>Notice: Custom terms are for reference only. The actual translation results may vary. The final output shall prevail.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -64,8 +64,8 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         /// <summary>
         /// <para>The translation task ID.</para>
         /// <list type="bullet">
-        /// <item><description>Obtained from the TaskId returned by UploadTranslationFile.</description></item>
-        /// <item><description>You must pass in either this parameter or BaseTaskId.</description></item>
+        /// <item><description>The task ID obtained from UploadTranslationFile.</description></item>
+        /// <item><description>Specify either this parameter or BaseTaskId.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
