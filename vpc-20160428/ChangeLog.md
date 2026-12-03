@@ -1,3 +1,6 @@
+2026-12-03 Version: 7.5.2
+- Generated csharp 2016-04-28 for Vpc.
+
 2026-12-02 Version: 7.5.1
 - Generated csharp 2016-04-28 for Vpc.
 
