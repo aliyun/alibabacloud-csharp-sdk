@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
 {
     public class GetPreSignedUrlForPutObjectResponseBody : TeaModel {
         /// <summary>
-        /// <para>The file upload URL.</para>
+        /// <para>The information about the file upload URL.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetPreSignedUrlForObjectResult Data { get; set; }
 
         /// <summary>
-        /// <para>The business error code. This parameter is not empty when success is false, and is empty when success is true.</para>
+        /// <para>The error code. This parameter is not empty if success is false, and is empty if success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>990301</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The business error message. This parameter is not empty when success is false, and is empty when success is true.</para>
+        /// <para>The error message. This parameter is not empty if success is false, and is empty if success is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The file does not exist</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ververica20220718.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The business status code, which is always 200. The success parameter indicates whether the request is successful.</para>
+        /// <para>The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
