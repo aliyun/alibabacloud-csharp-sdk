@@ -21,65 +21,61 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 
         /// <summary>
         /// <para>The core data object of the response.</para>
-        /// <para><b>pipelineCommercialType</b> (String): The edition of the knowledge base.</para>
+        /// <para><b>pipelineCommercialType</b> (String): The knowledge base edition.</para>
         /// <list type="bullet">
-        /// <item><description><para>standard: Standard Edition</para>
+        /// <item><description><para>standard: Standard Edition.</para>
         /// </description></item>
-        /// <item><description><para>enterprise: Ultimate Edition</para>
+        /// <item><description><para>enterprise: Ultimate Edition.</para>
         /// </description></item>
         /// </list>
         /// <para><b>storageMonitorData</b> (Object): The storage monitoring data of the knowledge base.</para>
         /// <list type="bullet">
-        /// <item><description><para>indexStorageLimit (Number): The index storage limit of the knowledge base, in GB.</para>
+        /// <item><description><para>indexStorageLimit (Number): The index storage quota of the knowledge base, in GB.</para>
         /// </description></item>
         /// <item><description><para>indexStorageUsage (Number): The current index storage usage of the knowledge base, in GB.</para>
         /// </description></item>
         /// </list>
-        /// <para><b>pipelineCommercialCu</b> (Integer): The number of RCU for the Ultimate Edition knowledge base. For example: 2.</para>
-        /// <para><b>qpsMonitorData</b> (Object): The aggregated retrieval monitoring data for the knowledge base over the entire query period.</para>
+        /// <para><b>pipelineCommercialCu</b> (Integer): The RCU of the Ultimate Edition knowledge base, such as 2.</para>
+        /// <para><b>qpsMonitorData</b> (Object): The retrieve (QPS) aggregation monitoring data of the knowledge base over the entire query period.</para>
         /// <list type="bullet">
-        /// <item><description><para>peakQps (Integer): The peak QPS over the entire time period.</para>
+        /// <item><description><para>peakQps (Integer): The peak QPS over the entire period.</para>
         /// </description></item>
-        /// <item><description><para>totalRequests (Integer): The total number of requests over the entire time period.</para>
+        /// <item><description><para>totalRequests (Integer): The total number of requests over the entire period.</para>
         /// </description></item>
-        /// <item><description><para>avgQpsOfActiveSeconds (Number): The average QPS during active seconds over the entire time period. Active seconds are seconds in which calls were made.</para>
+        /// <item><description><para>avgQpsOfActiveSeconds (Number): The average QPS of all active seconds (seconds with invoke operations) over the entire period.</para>
         /// </description></item>
-        /// <item><description><para>monitorData (Array): An array of detailed monitoring data broken down by time window. Each object in the array represents the performance statistics for a single time window.</para>
-        /// <details>
-        /// 
-        /// <summary>
-        /// 
-        /// <para>Sub-properties</para>
-        /// </summary>
-        /// 
+        /// <item><description><para>monitorData (Array): The detailed monitoring data array divided by time windows. Each object in the array represents the statistics information of a time window.</para>
+        ///   <details>
+        ///   <summary>Sub property</summary>
+        ///   
         /// <list type="bullet">
-        /// <item><description><para>successData (Object): The statistics for successful requests within this window.</para>
+        /// <item><description><para>successData (Object): The statistics information of successful requests within the window.</para>
         /// </description></item>
-        /// <item><description><para>limitData (Object): The statistics for rate-limited requests within this window.</para>
+        /// <item><description><para>limitData (Object): The statistics information of throttled requests within the window.</para>
         /// </description></item>
-        /// <item><description><para>failData (Object): The statistics for failed calls within this window.</para>
+        /// <item><description><para>failData (Object): The statistics information of failed invoke operations within the window.</para>
         /// </description></item>
-        /// <item><description><para>peakQpsInWindowRange (Integer): The total peak QPS within this window (successful + rate-limited + failed).</para>
+        /// <item><description><para>peakQpsInWindowRange (Integer): The total peak QPS (successful + throttled + failed) within the window.</para>
         /// </description></item>
-        /// <item><description><para>totalRequests (Integer): The total number of requests within this window (successful + rate-limited + failed).</para>
+        /// <item><description><para>totalRequests (Integer): The total number of requests (successful + throttled + failed) within the window.</para>
         /// </description></item>
         /// <item><description><para>windowRange (Integer): The start time of the time window (UNIX timestamp in seconds).</para>
         /// </description></item>
         /// <item><description><para>windowRangeEnd (Integer): The end time of the time window (UNIX timestamp in seconds).</para>
         /// </description></item>
-        /// <item><description><para>avgQpsOfActiveSeconds (Number): The average QPS during active seconds within this window.</para>
+        /// <item><description><para>avgQpsOfActiveSeconds (Number): The average QPS of active seconds within the window.</para>
         /// </description></item>
         /// </list>
-        /// <para><b>The successData, limitData, and failData objects have the same internal structure, as described below:</b></para>
+        /// <para>  <b>The internal structures of successData, limitData, and failData are identical, as follows:</b></para>
         /// <list type="bullet">
         /// <item><description><para>peakQpsInWindowRange (Integer): The peak QPS for the corresponding status.</para>
         /// </description></item>
         /// <item><description><para>totalRequests (Integer): The total number of requests for the corresponding status.</para>
         /// </description></item>
-        /// <item><description><para>avgQpsOfActiveSeconds (Number): The average QPS during active seconds for the corresponding status.</para>
+        /// <item><description><para>avgQpsOfActiveSeconds (Number): The average QPS of active seconds for the corresponding status.</para>
         /// </description></item>
         /// </list>
-        /// </details></description></item>
+        ///   </details></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -131,7 +127,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

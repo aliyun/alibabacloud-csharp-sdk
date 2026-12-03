@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class RetrieveShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The top K value for AISearch. The system generates a vector for the input text and retrieves the top K text chunks in the knowledge base that are most similar to the vector representation. Valid values: 0 to 100.
-        /// The sum of DenseSimilarityTopK and SparseSimilarityTopK must be less than or equal to 200.</para>
+        /// <para>The top K value for AISearch. The system generates a vector for the input text to retrieve the top K text chunks in the knowledge base that are most similar to the vector representation. Valid values: 0 to 100.
+        /// The sum of <c>DenseSimilarityTopK</c> and <c>SparseSimilarityTopK</c> must be less than or equal to 200.</para>
         /// <para>Default value: 100.</para>
         /// 
         /// <b>Example:</b>
@@ -37,8 +37,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public bool? EnableReranking { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>.
-        /// Valid values:</para>
+        /// <para>Specifies whether to enable &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Enabled.</description></item>
         /// <item><description>false: Disabled.</description></item>
@@ -52,19 +51,22 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         [Validation(Required=false)]
         public bool? EnableRewrite { get; set; }
 
+        /// <summary>
+        /// <para>The optional extended information, which includes the uniqueId string field.</para>
+        /// </summary>
         [NameInMap("Extra")]
         [Validation(Required=false)]
         public string ExtraShrink { get; set; }
 
         /// <summary>
-        /// <para>The URLs of the images passed in the query.</para>
+        /// <para>Supports passing image URLs when asking a question.</para>
         /// </summary>
         [NameInMap("Images")]
         [Validation(Required=false)]
         public string ImagesShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the knowledge base, which is the Data.Id returned by the CreateIndex operation.</para>
+        /// <para>The ID of the knowledge base, which is the <c>Data.Id</c> returned by the <b>CreateIndex</b> operation.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>Make sure that the corresponding knowledge base is created and not deleted.</description></item>
@@ -90,7 +92,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Query { get; set; }
 
         /// <summary>
-        /// <para>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a> allows you to pass in your own managed conversation history. This parameter takes effect only when EnableRewrite is set to <b>true</b>. Otherwise, it does not take effect even if you specify it.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a> allows you to pass in your own managed conversation history. This takes effect only when EnableRewrite is set to <b>true</b>. Otherwise, it does not take effect even if it is passed.</para>
         /// </summary>
         [NameInMap("QueryHistory")]
         [Validation(Required=false)]
@@ -104,7 +106,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string RerankShrink { get; set; }
 
         /// <summary>
-        /// <para>The similarity threshold. This threshold specifies the minimum similarity score allowed for recalled text chunks and is used to filter the text chunks returned by the ranking model. Only text chunks with a score greater than this value are recalled. Valid values: 0.01 to 1.00. This parameter has a higher priority than the similarity threshold configured for the knowledge base.</para>
+        /// <para>The similarity threshold. This threshold specifies the minimum similarity score allowed for recalled text chunks. It is used to filter the text chunks returned by the ranking model, meaning that only text chunks with a score exceeding this value are recalled. Valid values: 0.01 to 1.00. This parameter takes precedence over the similarity threshold configured for the knowledge base.</para>
         /// <para>If no specific value is specified, the similarity threshold configured for the knowledge base is used by default.</para>
         /// 
         /// <b>Example:</b>
@@ -115,7 +117,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public float? RerankMinScore { get; set; }
 
         /// <summary>
-        /// <para>The top N text chunks to return after reranking. Valid values: 1 to 20. Default value: 5.</para>
+        /// <para>The top N returned data after reranking. Valid values: 1 to 20. Default value: 5.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -147,17 +149,16 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public bool? SaveRetrieverHistory { get; set; }
 
         /// <summary>
-        /// <para>The personalized retrieval conditions, such as tags, configured by using SearchFilter to filter semantic retrieval results and exclude information irrelevant to the query.
-        /// The filtering logic takes effect when the is_displayed_chunk_content parameter is set to true. For more information, see <a href="https://help.aliyun.com/document_detail/2869641.html">Knowledge base SearchFilters</a>.</para>
+        /// <para>Supports setting personalized retrieval conditions (such as tags) through SearchFilter to filter semantic retrieval results and exclude information irrelevant to the query.
+        /// Set the is_displayed_chunk_content parameter to true to enable the filtering logic. For more information, see <a href="https://help.aliyun.com/document_detail/2869641.html">Knowledge base SearchFilters</a>.</para>
         /// </summary>
         [NameInMap("SearchFilters")]
         [Validation(Required=false)]
         public string SearchFiltersShrink { get; set; }
 
         /// <summary>
-        /// <para>The top K value for keyword retrieval. The system retrieves chunks from the knowledge base that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provides more accurate results.
-        /// Valid values: 0 to 100.
-        /// The sum of DenseSimilarityTopK and SparseSimilarityTopK must be less than or equal to 200.</para>
+        /// <para>The top K value to retrieve by keyword, which searches the knowledge base to retrieve chunks that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provide more accurate results. Valid values: 0 to 100.
+        /// The sum of <c>DenseSimilarityTopK</c> and <c>SparseSimilarityTopK</c> must be less than or equal to 200.</para>
         /// <para>Default value: 100.</para>
         /// 
         /// <b>Example:</b>

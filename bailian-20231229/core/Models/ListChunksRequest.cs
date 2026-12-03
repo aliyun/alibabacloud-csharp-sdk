@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class ListChunksRequest : TeaModel {
         /// <summary>
-        /// <para>An array of field names used to filter non-private fields (those not prefixed with an underscore _) in the Metadata field returned by this operation. By default, Fields is empty, and all non-private fields in Metadata are returned. To return only specific non-private fields in Metadata, such as title, pass title in this parameter.</para>
+        /// <para>Fields is an array of field names used to filter non-private fields (prefixed with an underscore) in the Metadata field returned by this operation. By default, if Fields is empty, all non-private fields in the Metadata field are returned. If you want the returned Metadata field to contain only specific non-private fields, such as title, pass title here.</para>
         /// <para>Default value: empty.</para>
         /// </summary>
         [NameInMap("Fields")]
@@ -19,11 +19,9 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 
         /// <summary>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
-        /// <para>The file ID, which is the <c>FileId</c> returned by the <b>AddFile</b> operation. This field is not required for data query or image Q&amp;A knowledge bases. This field is required for document search or audio/video search knowledge bases. You can also obtain the file ID by clicking the ID icon next to the file name on the Files tab of <a href="https://bailian.console.aliyun.com/?tab=app#/data-center">Application Data</a>. You can use the file ID to filter the returned chunks. Default value: empty.</para>
+        /// <para>The file ID, which is the FileId returned by the <b>AddFile</b> operation. You do not need to pass this field for data query or image Q&amp;A knowledge bases. You must pass this field for document search or audio/video search knowledge bases. You can also obtain the file ID by going to the <b>Files</b> tab on the <a href="https://bailian.console.aliyun.com/?tab=app#/data-center">Application Data</a> page and clicking the ID icon next to the file name. You can use the file ID to filter the returned chunks. Default value: empty.</para>
         /// <para>&lt;props=&quot;intl&quot;&gt;</para>
-        /// <para>The file ID, which is the <c>FileId</c> returned by the <b>AddFile</b> operation. This field is not required for data query or image Q&amp;A knowledge bases. This field is required for document search knowledge bases. You can also obtain the file ID by clicking the ID icon next to the file name on the Files tab of
-        /// <a href="https://modelstudio.console.alibabacloud.com/?tab=app#/data-center">Application Data</a>. You can use the file ID to filter the returned chunks. Default value: empty.</para>
-        /// <para>.</para>
+        /// <para>The file ID, which is the FileId returned by the <b>AddFile</b> operation. You do not need to pass this field for data query or image Q&amp;A knowledge bases. You must pass this field for document search knowledge bases. You can also obtain the file ID by going to the <b>Files</b> tab on the <a href="https://modelstudio.console.alibabacloud.com/?tab=app#/data-center">Application Data</a> page and clicking the ID icon next to the file name. You can use the file ID to filter the returned chunks. Default value: empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>file_5f03dfea56da4050ab68d61871fc4cb3_xxxxxxxx</para>
@@ -33,9 +31,9 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string FileId { get; set; }
 
         /// <summary>
-        /// <para>The file ID field in the legacy Model Studio SDK. The usage and default value are identical to those of the <c>FileId</c> field. If you are using the following versions (or later) of the Model Studio SDK, use the <c>FileId</c> field instead. If you are using the SWIFT Model Studio SDK, continue to use this field.</para>
+        /// <para>This field is the file ID field in the legacy Alibaba Cloud Model Studio SDK. Its usage and default value are exactly the same as those of the FileId field. If you use the Alibaba Cloud Model Studio SDK of the following versions or later, we recommend that you use the FileId field to specify the file ID. If you use the Swift Alibaba Cloud Model Studio SDK, continue to use this field.</para>
         /// <list type="bullet">
-        /// <item><description>Java (async): 1.0.18</description></item>
+        /// <item><description>Java (asynchronous): 1.0.18</description></item>
         /// <item><description>Java: 1.10.2</description></item>
         /// <item><description>TypeScript: 1.10.2</description></item>
         /// <item><description>Go: 1.10.2</description></item>
@@ -45,7 +43,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         /// <item><description>C++: 1.10.17</description></item>
         /// </list>
         /// <remarks>
-        /// <para><b>How to check the Model Studio SDK version</b>: Visit the &lt;props=&quot;china&quot;&gt;<a href="https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29">Model Studio SDK center</a>&lt;props=&quot;intl&quot;&gt;<a href="https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29">Model Studio SDK center</a>, click &quot;<b>Install</b>&quot; in the left-side navigation pane, set the API version to &quot;<b>2023-12-29</b>&quot;, select your programming language, and then click &quot;<b>History Versions</b>&quot; to view the version.</para>
+        /// <para><b>How to check the Alibaba Cloud Model Studio SDK version</b>: Go to the &lt;props=&quot;china&quot;&gt;<a href="https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29">Alibaba Cloud Model Studio SDK Center</a>&lt;props=&quot;intl&quot;&gt;<a href="https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29">Alibaba Cloud Model Studio SDK Center</a>, click <b>Install</b> in the left-side navigation pane, select <b>2023-12-29</b> for the API version, select your programming language, and then click <b>Historical Versions</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -56,7 +54,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Filed { get; set; }
 
         /// <summary>
-        /// <para>The knowledge base ID, which is the <c>Data.Id</c> returned by the <b>CreateIndex</b> operation.</para>
+        /// <para>The knowledge base ID, which is the Data.Id returned by the <b>CreateIndex</b> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -67,7 +65,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string IndexId { get; set; }
 
         /// <summary>
-        /// <para>The page number to query. Minimum value: 1. Default value: 1.</para>
+        /// <para>The page number to query. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -77,7 +75,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The number of text chunks to display per page in a paged query. Maximum value: 100. Default value: 10.</para>
+        /// <para>Specifies the number of text chunks to display per page in a paging query. Maximum value: 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class RetrieveResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code.</para>
+        /// <para>The error status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Index.InvalidParameter</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business data field returned by the operation.</para>
+        /// <para>The business data field of the operation.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -37,24 +37,24 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <para>&lt;props=&quot;china&quot;&gt;</para>
                 /// <para>The metadata map of the text chunk.</para>
                 /// <remarks>
-                /// <para>The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.</para>
+                /// <para>The <c>file_path</c> field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.</para>
                 /// </remarks>
                 /// <remarks>
-                /// <para>When you retrieve a document search knowledge base, if a chunk contains an image, the image is returned in the image_url field of the metadata map, along with an expiration time.</para>
+                /// <para>When retrieving a document search knowledge base, if a chunk contains an image, the image is exposed through the <c>image_url</c> field in the metadata map, along with an expiration time.</para>
                 /// </remarks>
                 /// <remarks>
-                /// <para>When you retrieve an audio and video search knowledge base, if a chunk contains audio, the audio is returned in the audio_url field of the metadata map, along with an expiration time.</para>
+                /// <para>When retrieving an audio and video search knowledge base, if a chunk contains audio, the audio is exposed through the <c>audio_url</c> field in the metadata map, along with an expiration time.</para>
                 /// </remarks>
                 /// <remarks>
-                /// <para>When you retrieve an audio and video search knowledge base, if a chunk contains a video, the video is returned in the video_url field of the metadata map, along with an expiration time.</para>
+                /// <para>When retrieving an audio and video search knowledge base, if a chunk contains a video, the video is exposed through the <c>video_url</c> field in the metadata map, along with an expiration time.</para>
                 /// </remarks>
                 /// <para>&lt;props=&quot;intl&quot;&gt;</para>
                 /// <para>The metadata map of the text chunk.</para>
                 /// <remarks>
-                /// <para>The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.</para>
+                /// <para>The <c>file_path</c> field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.</para>
                 /// </remarks>
                 /// <remarks>
-                /// <para>When you retrieve a document search knowledge base, if a chunk contains an image, the image is returned in the image_url field of the metadata map, along with an expiration time.</para>
+                /// <para>When retrieving a document search knowledge base, if a chunk contains an image, the image is exposed through the <c>image_url</c> field in the metadata map, along with an expiration time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 ///   &quot;nid&quot;: &quot;<em><b>&quot;,
                 ///   &quot;title&quot;: &quot;Alibaba Cloud Model Studio Documentation&quot;,
                 ///   &quot;doc_id&quot;: &quot;doc_</b></em>&quot;,
-                ///   &quot;content&quot;: &quot;Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installed with rich capability plugins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications.&quot;,
+                ///   &quot;content&quot;: &quot;Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installs rich capability plug-ins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications.&quot;,
                 ///   &quot;workspace_id&quot;: &quot;ws_***&quot;,
                 ///   &quot;hier_title&quot;: &quot;Alibaba Cloud Model Studio Documentation&quot;,
                 ///   &quot;doc_name&quot;: &quot;Introduction to Alibaba Cloud Model Studio Documentation.pdpf&quot;,
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <para>The content of the text chunk.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installed with rich capability plugins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications</para>
+                /// <para>Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installs rich capability plug-ins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications</para>
                 /// </summary>
                 [NameInMap("Text")]
                 [Validation(Required=false)]
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status code returned.</para>
+        /// <para>The status code returned by the operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -134,10 +134,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. Valid values:</para>
+        /// <para>Indicates whether the operation call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The operation was successful.</description></item>
-        /// <item><description>false: The operation failed.</description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

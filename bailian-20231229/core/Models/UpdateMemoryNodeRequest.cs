@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class UpdateMemoryNodeRequest : TeaModel {
         /// <summary>
-        /// <para>The memory fragment content.</para>
+        /// <para>The content of the memory snippet.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>用户喜欢吃西红柿炒鸡蛋</para>
+        /// <para>The user likes scrambled eggs with tomatoes</para>
         /// </summary>
         [NameInMap("content")]
         [Validation(Required=false)]

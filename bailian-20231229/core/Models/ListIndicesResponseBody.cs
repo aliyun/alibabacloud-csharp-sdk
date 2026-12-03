@@ -203,8 +203,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <summary>
                 /// <para>The sentence separator. If multiple separators are used, they are separated by |. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>\
-                /// : line break</description></item>
+                /// <item><description><br>: line break</description></item>
                 /// <item><description>，: Chinese comma</description></item>
                 /// <item><description>,: English comma</description></item>
                 /// <item><description>。: Chinese period</description></item>

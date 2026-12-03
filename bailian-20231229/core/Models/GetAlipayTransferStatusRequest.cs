@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The Bailian workspace ID.</para>
+        /// <para>The ID of the Model Studio workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>llm-cxxxxxxb8d47ks</para>

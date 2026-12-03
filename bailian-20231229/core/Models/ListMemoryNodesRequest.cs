@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token returned from a previous request. If specified, the query results are paginated based on the previous request.</para>
+        /// <para>The pagination token returned by the previous request. If you specify this parameter, the current query results are paginated based on the results of the previous request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dc270401186b433f975d7e1faaa34e0e</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class DeleteConnectorResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error status code.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Index.InvalidParameter</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business data field of the operation.</para>
+        /// <para>The business data field of the API.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DeleteConnectorResponseBodyData Data { get; set; }
         public class DeleteConnectorResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The connector ID.</para>
+            /// <para>The ID of the connector.</para>
             /// 
             /// <b>Example:</b>
             /// <para>conn_file_e0c9db4030b2465a9478028f7d76cd92_1234</para>
@@ -69,10 +69,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. Valid values:</para>
+        /// <para>Specifies whether the operation was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Succeeded.</description></item>
-        /// <item><description>false: Failed.</description></item>
+        /// <item><description>true: The operation was successful.</description></item>
+        /// <item><description>false: The operation failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class GetAvailableParserTypesRequest : TeaModel {
         /// <summary>
-        /// <para>The file type (extension) for which to retrieve supported parsers. Valid values: </para>
+        /// <para>The file type (extension) used to retrieve the parsers that support this file type. Valid values: </para>
         /// <list type="bullet">
         /// <item><description>doc</description></item>
         /// <item><description>docx</description></item>

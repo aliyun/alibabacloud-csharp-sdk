@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class GetMemoryNodeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The content of the memory fragment.</para>
+        /// <para>The memory fragment content.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>用户喜欢吃西红柿炒鸡蛋</para>
+        /// <para>The user likes scrambled eggs with tomatoes</para>
         /// </summary>
         [NameInMap("content")]
         [Validation(Required=false)]

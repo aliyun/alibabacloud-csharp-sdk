@@ -31,13 +31,13 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string DataId { get; set; }
 
         /// <summary>
-        /// <para>The chunk content to insert, passed as key-value pairs. For document search knowledge bases, use the following fixed key list:</para>
+        /// <para>The content information of the inserted chunks, passed in as key-value pairs. Document search knowledge bases use a fixed list of keys:</para>
         /// <list type="bullet">
-        /// <item><description>content (<b>String</b>): <b>Required</b>. The body content of the chunk.</description></item>
+        /// <item><description>content (<b>String</b>): <b>Required</b>. The text content of the chunk.</description></item>
         /// <item><description>title (<b>String</b>): <b>Optional</b>. The title of the chunk.</description></item>
-        /// <item><description>image_urls (<b>Array</b>): <b>Optional</b>. Image URLs included in the chunk. A maximum of 10 images are supported.</description></item>
+        /// <item><description>image_urls (<b>Array</b>): <b>Optional</b>. The image URLs included in the chunk. A maximum of 10 images are supported.</description></item>
         /// </list>
-        /// <para>For data query and image Q&amp;A knowledge bases, the keys are not fixed and are determined by the data source spreadsheet of the knowledge base. The key is the Excel column header, and the value is the corresponding column value.</para>
+        /// <para>For data query and image question answering knowledge bases, the keys are not fixed and are determined by the data source table of the knowledge base. The key is the Excel column header, and the value is the value of the corresponding column.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{

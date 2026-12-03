@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business data returned upon a successful request.</para>
+        /// <para>The business data returned when the request succeeds.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string FileType { get; set; }
 
             /// <summary>
-            /// <para>The list of parsers supported for the specified file type.</para>
+            /// <para>The list of parsers supported by the current file type.</para>
             /// </summary>
             [NameInMap("ParserList")]
             [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <para>The display name of the parsing method.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Intelligent Document Parsing</para>
+                /// <para>Intelligent document parsing</para>
                 /// </summary>
                 [NameInMap("DisplayName")]
                 [Validation(Required=false)]
@@ -56,10 +56,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <summary>
                 /// <para>The parser code. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>DOCMIND: Intelligent Document Parsing.</description></item>
-                /// <item><description>DOCMIND_DIGITAL: Electronic Document Parsing.</description></item>
-                /// <item><description>DOCMIND_LLM_VERSION: LLM-based Document Parsing.</description></item>
-                /// <item><description>DASH_QWEN_VL_PARSER: Qwen-VL Parsing.</description></item>
+                /// <item><description>DOCMIND: Intelligent document parsing.</description></item>
+                /// <item><description>DOCMIND_DIGITAL: Electronic document parsing.</description></item>
+                /// <item><description>DOCMIND_LLM_VERSION: LLM-based document parsing.</description></item>
+                /// <item><description>DASH_QWEN_VL_PARSER: Qwen-VL parsing.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

@@ -10,22 +10,22 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class CreatePromptTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>Prompt template content.</para>
+        /// <para>The prompt template content.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>请写一篇小红书种草笔记，增加丰富的emoji元素，结尾作总结，并加上相关标签。主题为：${theme}</para>
+        /// <para>Write a Xiaohongshu product recommendation post, add rich emoji elements, summarize at the end, and add relevant tags. Theme: ${theme}</para>
         /// </summary>
         [NameInMap("content")]
         [Validation(Required=false)]
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>Template name.</para>
+        /// <para>The template name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>小红书文案助手</para>
+        /// <para>Xiaohongshu Copywriting Assistant</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]

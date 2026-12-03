@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class ApplyTempStorageLeaseRequest : TeaModel {
         /// <summary>
-        /// <para>The file name, including the file extension.</para>
+        /// <para>The name of the file, which must include the file name extension.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

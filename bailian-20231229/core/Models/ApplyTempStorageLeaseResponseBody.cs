@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class ApplyTempStorageLeaseResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code.</para>
+        /// <para>The error status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DataCenter.FileTooLarge</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data fields.</para>
+        /// <para>The business data field.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ApplyTempStorageLeaseResponseBodyData Data { get; set; }
         public class ApplyTempStorageLeaseResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>HTTP parameters used for uploading the file.</para>
+            /// <para>The HTTP parameters used to upload the file.</para>
             /// </summary>
             [NameInMap("Param")]
             [Validation(Required=false)]
             public ApplyTempStorageLeaseResponseBodyDataParam Param { get; set; }
             public class ApplyTempStorageLeaseResponseBodyDataParam : TeaModel {
                 /// <summary>
-                /// <para>K-V fields to be included in the Header; both Key and Value are strings.</para>
+                /// <para>The key-value pairs to be included in the HTTP header. Both keys and values are strings.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Content-Type: application/json</para>
@@ -44,7 +44,11 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public object Headers { get; set; }
 
                 /// <summary>
-                /// <para>HTTP method for the call. Valid values: PUT POST</para>
+                /// <para>The HTTP method. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>PUT</description></item>
+                /// <item><description>POST</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PUT</para>
@@ -54,7 +58,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string Method { get; set; }
 
                 /// <summary>
-                /// <para>Authorized URL for the file upload.</para>
+                /// <para>The authorized URL for uploading the file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://bailian-datahub-data-origin-prod.oss-cn-hangzhou.aliyuncs.com/1005426495169178/10024405/68abd1dea7b6404d8f7d7b9f7fbd332d.1716698936847.pdf?Expires=1716699536&OSSAccessKeyId=TestID&Signature=HfwPUZo4pR6DatSDym0zFKVh9Wg%3D">https://bailian-datahub-data-origin-prod.oss-cn-hangzhou.aliyuncs.com/1005426495169178/10024405/68abd1dea7b6404d8f7d7b9f7fbd332d.1716698936847.pdf?Expires=1716699536&amp;OSSAccessKeyId=TestID&amp;Signature=HfwPUZo4pR6DatSDym0zFKVh9Wg%3D</a></para>
@@ -66,7 +70,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             }
 
             /// <summary>
-            /// <para>Unique lease ID. This parameter is required when retrieving the uploaded file within the application later.</para>
+            /// <para>The unique ID of the lease. This parameter is required when you retrieve the uploaded file in the application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1e6a159107384782be5e45ac4759b247.1719325231035</para>
@@ -98,7 +102,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code returned.</para>
+        /// <para>The status code returned by the API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -108,7 +112,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the API operation is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

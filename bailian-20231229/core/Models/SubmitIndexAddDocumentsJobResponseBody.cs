@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business data returned by the operation.</para>
+        /// <para>The business fields returned in the response.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public SubmitIndexAddDocumentsJobResponseBodyData Data { get; set; }
         public class SubmitIndexAddDocumentsJobResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The task ID, also known as <c>JobId</c>.</para>
+            /// <para>The task ID, also known as JobId.</para>
             /// 
             /// <b>Example:</b>
             /// <para>42687eb254a34802bed398357f5498ae</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status code returned by the operation.</para>
+        /// <para>The status code returned in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -69,10 +69,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. Valid values:</para>
+        /// <para>Indicates whether the operation is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Successful.</description></item>
-        /// <item><description>false: Failed.</description></item>
+        /// <item><description>true: successful</description></item>
+        /// <item><description>false: failed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

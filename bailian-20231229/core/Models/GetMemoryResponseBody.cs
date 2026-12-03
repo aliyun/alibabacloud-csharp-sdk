@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         /// <para>The description of the long-term memory.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>我的大模型应用$APP_ID关于A用户的长期记忆体</para>
+        /// <para>Long-term memory for User A in my large language model application $APP_ID</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string MemoryId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6a71f2d9-f1c9-913b-818b-11402910xxxx</para>

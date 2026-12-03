@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business data field returned by the operation.</para>
+        /// <para>The business data field.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DeleteIndexDocumentResponseBodyData Data { get; set; }
         public class DeleteIndexDocumentResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of successfully deleted file IDs.</para>
+            /// <para>The list of IDs of the files that were successfully deleted.</para>
             /// </summary>
             [NameInMap("DeletedDocument")]
             [Validation(Required=false)]
@@ -66,10 +66,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The operation was successful.</description></item>
-        /// <item><description>false: The operation failed.</description></item>
+        /// <item><description>true: The call was successful.</description></item>
+        /// <item><description>false: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

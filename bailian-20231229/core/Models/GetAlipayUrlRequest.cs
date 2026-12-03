@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class GetAlipayUrlRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Bailian application.</para>
+        /// <para>The ID of the Model Studio application.</para>
         /// 
         /// <b>Example:</b>
         /// <para>asfasdfxxasdf</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string AppId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Bailian workspace.</para>
+        /// <para>The ID of the Model Studio workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxxllm-czb8d47ks</para>

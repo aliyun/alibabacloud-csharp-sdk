@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class UpdateIndexRequest : TeaModel {
         /// <summary>
-        /// <para>The top K value for AISearch. The system generates a vector for the input text and retrieves the K text chunks with the most similar vector representations from the knowledge base. Valid values: 0 to 100.
+        /// <para>The top K value for AISearch. This parameter specifies the number of text chunks retrieved from the knowledge base that are most similar to the vector representation of the input text. Valid values: 0 to 100.
         /// The sum of <c>DenseSimilarityTopK</c> and <c>SparseSimilarityTopK</c> must be less than or equal to 200.</para>
         /// <para>Default value: 100.</para>
         /// 
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public int? DenseSimilarityTopK { get; set; }
 
         /// <summary>
-        /// <para>The knowledge base description.</para>
+        /// <para>The description of the knowledge base.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Enterprise knowledge base</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The knowledge base name.</para>
+        /// <para>The name of the knowledge base.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Enterprise help documentation library</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The number of RCUs for an Ultimate Edition knowledge base. This parameter is required only when pipelineCommercialType is set to enterprise.</para>
+        /// <para>The number of RCUs for the Ultimate Edition knowledge base. This parameter is required only when PipelineCommercialType is set to enterprise.</para>
         /// <para>Valid values: 1 to 200.</para>
         /// 
         /// <b>Example:</b>
@@ -64,11 +64,11 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public int? PipelineCommercialCu { get; set; }
 
         /// <summary>
-        /// <para>The specification type of the knowledge base. Valid values:</para>
+        /// <para>The edition of the knowledge base. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>standard: Standard Edition.</para>
+        /// <item><description><para>standard: Standard Edition</para>
         /// </description></item>
-        /// <item><description><para>enterprise: Ultimate Edition.</para>
+        /// <item><description><para>enterprise: Ultimate Edition</para>
         /// </description></item>
         /// </list>
         /// 
@@ -90,8 +90,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string RerankMinScore { get; set; }
 
         /// <summary>
-        /// <para>The top K value for keyword retrieval. The system retrieves text chunks in the knowledge base that are an exact match for the keywords of the input text. This helps filter out irrelevant text chunks and provides more accurate results.
-        /// Valid values: 0 to 100.
+        /// <para>The top K value for keyword search. This parameter specifies the number of text chunks retrieved from the knowledge base that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provide more accurate results. Valid values: 0 to 100.
         /// The sum of <c>DenseSimilarityTopK</c> and <c>SparseSimilarityTopK</c> must be less than or equal to 200.</para>
         /// <para>Default value: 100.</para>
         /// 

@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string DocumentIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The knowledge base ID, which is the <c>Data.Id</c> returned by the <b>CreateIndex</b> operation.</para>
+        /// <para>The knowledge base ID, which is the Data.Id value returned by the CreateIndex operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

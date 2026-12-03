@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class ListMemoryNodesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of results returned.</para>
+        /// <para>The maximum number of results requested.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,24 +20,24 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The array of memory nodes.</para>
+        /// <para>The array of memory fragments.</para>
         /// </summary>
         [NameInMap("memoryNodes")]
         [Validation(Required=false)]
         public List<ListMemoryNodesResponseBodyMemoryNodes> MemoryNodes { get; set; }
         public class ListMemoryNodesResponseBodyMemoryNodes : TeaModel {
             /// <summary>
-            /// <para>The content of the memory node.</para>
+            /// <para>The content of the memory fragment.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>用户喜欢吃西红柿炒鸡蛋</para>
+            /// <para>The user likes scrambled eggs with tomatoes</para>
             /// </summary>
             [NameInMap("content")]
             [Validation(Required=false)]
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The memory node ID.</para>
+            /// <para>The memory fragment ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>68de06c95368463a8be4a84efc872cc5</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of memory nodes.</para>
+        /// <para>The total number of memory fragments.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public GetAlipayTransferStatusResponseBodyData Data { get; set; }
         public class GetAlipayTransferStatusResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The sub-account ID (ignored by the API).</para>
+            /// <para>The ID of the sub-account. This field is ignored by the API.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1348393307144609</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string AccountId { get; set; }
 
             /// <summary>
-            /// <para>The payment details (ignored by the API).</para>
+            /// <para>The payment details. This field is ignored by the API.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string AlipayOrderDetail { get; set; }
 
             /// <summary>
-            /// <para>The Alipay order ID.</para>
+            /// <para>The ID of the Alipay order.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1234234</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string AlipayOrderId { get; set; }
 
             /// <summary>
-            /// <para>The code associated with the tipping.</para>
+            /// <para>The code corresponding to the tipping.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The creator (ignored by the API).</para>
+            /// <para>The creator. This field is ignored by the API.</para>
             /// 
             /// <b>Example:</b>
             /// <para>234234</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string Creator { get; set; }
 
             /// <summary>
-            /// <para>The primary account ID (ignored by the API).</para>
+            /// <para>The ID of the primary account. This field is ignored by the API.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1007576424487905</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string MainAccountId { get; set; }
 
             /// <summary>
-            /// <para>The modifier (ignored by the API).</para>
+            /// <para>The modifier. This field is ignored by the API.</para>
             /// 
             /// <b>Example:</b>
             /// <para>234234</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string Modifier { get; set; }
 
             /// <summary>
-            /// <para>The tipping link (ignored by the API).</para>
+            /// <para>The tipping link. This field is ignored by the API.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://xxx.aliyun.com">https://xxx.aliyun.com</a></para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string QrURL { get; set; }
 
             /// <summary>
-            /// <para>The ownership status of the tipping application.</para>
+            /// <para>The ownership status of the tipped application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>publish</para>
@@ -109,9 +109,9 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             /// <summary>
             /// <para>The tipping status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: Succeeded.</description></item>
+            /// <item><description>1: Success.</description></item>
             /// <item><description>0: Deleted.</description></item>
-            /// <item><description>2: Pending tipping.</description></item>
+            /// <item><description>2: Pending.</description></item>
             /// <item><description>3: Canceled.</description></item>
             /// <item><description>4: Refunded.</description></item>
             /// <item><description>5: Closed.</description></item>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public long? Status { get; set; }
 
             /// <summary>
-            /// <para>The transfer title.</para>
+            /// <para>The title of the transfer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string Title { get; set; }
 
             /// <summary>
-            /// <para>The total order amount. Unit: CNY.</para>
+            /// <para>The total amount of the order, in CNY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.22</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string TransAmount { get; set; }
 
             /// <summary>
-            /// <para>The Alipay product wallet code.</para>
+            /// <para>The code of the Alipay commodity wallet.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xsdfsdf</para>

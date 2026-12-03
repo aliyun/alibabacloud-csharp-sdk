@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The generated tipping URL.</para>
+            /// <para>The generated tipping link.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://xxxxxx.aliyun-inc.com">https://xxxxxx.aliyun-inc.com</a></para>
