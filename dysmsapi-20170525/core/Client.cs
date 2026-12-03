@@ -14209,28 +14209,28 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <list type="bullet">
         /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
         /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
-        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to an SMS message.</description></item>
+        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to a text message.</description></item>
         /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
         /// </list>
         /// <h3>Supported scope</h3>
         /// <list type="bullet">
         /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
-        /// <item><description>Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:<list type="bullet">
-        /// <item><description>iPhone 11 and later with iOS 18.1 or later.</description></item>
+        /// <item><description>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<list type="bullet">
+        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
         /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
-        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</description></item>
         /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
-        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.</description></item>
-        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.</description></item>
-        /// <item><description>Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.</description></item>
+        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</description></item>
+        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</description></item>
+        /// <item><description>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.</description></item>
+        /// <item><description>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.</description></item>
-        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// <item><description>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14248,6 +14248,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FallbackStrategy))
+            {
+                query["FallbackStrategy"] = request.FallbackStrategy;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OutId))
             {
                 query["OutId"] = request.OutId;
@@ -14303,28 +14307,28 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <list type="bullet">
         /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
         /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
-        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to an SMS message.</description></item>
+        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to a text message.</description></item>
         /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
         /// </list>
         /// <h3>Supported scope</h3>
         /// <list type="bullet">
         /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
-        /// <item><description>Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:<list type="bullet">
-        /// <item><description>iPhone 11 and later with iOS 18.1 or later.</description></item>
+        /// <item><description>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<list type="bullet">
+        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
         /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
-        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</description></item>
         /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
-        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.</description></item>
-        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.</description></item>
-        /// <item><description>Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.</description></item>
+        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</description></item>
+        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</description></item>
+        /// <item><description>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.</description></item>
+        /// <item><description>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.</description></item>
-        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// <item><description>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14342,6 +14346,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FallbackStrategy))
+            {
+                query["FallbackStrategy"] = request.FallbackStrategy;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OutId))
             {
                 query["OutId"] = request.OutId;
@@ -14397,28 +14405,28 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <list type="bullet">
         /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
         /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
-        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to an SMS message.</description></item>
+        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to a text message.</description></item>
         /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
         /// </list>
         /// <h3>Supported scope</h3>
         /// <list type="bullet">
         /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
-        /// <item><description>Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:<list type="bullet">
-        /// <item><description>iPhone 11 and later with iOS 18.1 or later.</description></item>
+        /// <item><description>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<list type="bullet">
+        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
         /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
-        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</description></item>
         /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
-        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.</description></item>
-        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.</description></item>
-        /// <item><description>Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.</description></item>
+        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</description></item>
+        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</description></item>
+        /// <item><description>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.</description></item>
+        /// <item><description>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.</description></item>
-        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// <item><description>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14451,28 +14459,28 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <list type="bullet">
         /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
         /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
-        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to an SMS message.</description></item>
+        /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to a text message.</description></item>
         /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
         /// </list>
         /// <h3>Supported scope</h3>
         /// <list type="bullet">
         /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
-        /// <item><description>Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:<list type="bullet">
-        /// <item><description>iPhone 11 and later with iOS 18.1 or later.</description></item>
+        /// <item><description>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<list type="bullet">
+        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
         /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
-        /// <item><description>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</description></item>
         /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
-        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.</description></item>
-        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.</description></item>
-        /// <item><description>Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.</description></item>
+        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</description></item>
+        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</description></item>
+        /// <item><description>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.</description></item>
+        /// <item><description>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.</description></item>
-        /// <item><description>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</description></item>
+        /// <item><description>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</description></item>
         /// </list>
         /// </description>
         /// 
