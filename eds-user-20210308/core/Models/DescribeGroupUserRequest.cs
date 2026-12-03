@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page for paging in a paged query.</para>
+        /// <para>The number of entries to return per page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. You can obtain the token from the response parameters of the previous call to this operation.</para>
+        /// <para>The pagination token for the next query. You can obtain this token from the response parameters of the previous call to this operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK****</para>

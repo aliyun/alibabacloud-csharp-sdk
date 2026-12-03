@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string BizType { get; set; }
 
         /// <summary>
-        /// <para>The business channel.</para>
+        /// <para>The channel.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ENTERPRISE</para>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string BusinessChannel { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to exclude user groups that are associated with logon policies.</para>
+        /// <para>Specifies whether to exclude user groups that are associated with a logon policy.</para>
         /// </summary>
         [NameInMap("ExcludeAttachedLoginPolicyGroups")]
         [Validation(Required=false)]
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>Filters user groups by the identity provider ID.</para>
+        /// <para>The ID of the identity provider used to filter user groups.</para>
         /// 
         /// <b>Example:</b>
         /// <para>idp-hlyexfvwert9m8****</para>
@@ -69,14 +69,17 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string IdpId { get; set; }
 
         /// <summary>
-        /// <para>Specifies the ID of the associated logon policy for filtering.</para>
+        /// <para>The ID of the logon policy used to filter user groups.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>up-example123456****</para>
         /// </summary>
         [NameInMap("LoginPolicyId")]
         [Validation(Required=false)]
         public string LoginPolicyId { get; set; }
 
         /// <summary>
-        /// <para>The page number for paging in the paged query.</para>
+        /// <para>The page number for paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -86,7 +89,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for paging in the paged query Settings. Maximum value: 100. Default value: 10.</para>
+        /// <para>The page size Settings for paging in a paged query. Maximum value: 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

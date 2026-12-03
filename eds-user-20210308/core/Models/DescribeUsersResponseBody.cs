@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string Address { get; set; }
 
             /// <summary>
-            /// <para>The URL of the profile picture.</para>
+            /// <para>The URL of the user profile picture.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://cdn">https://cdn</a>.*****</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string Email { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable administrator access permissions.</para>
+            /// <para>Indicates whether administrator access permissions are enabled.</para>
             /// </summary>
             [NameInMap("EnableAdminAccess")]
             [Validation(Required=false)]
@@ -94,10 +94,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string EndUserId { get; set; }
 
             /// <summary>
-            /// <para>The name of the externally imported user.</para>
-            /// <remarks>
-            /// <para>This field is not publicly available.</para>
-            /// </remarks>
+            /// <para>The name of the externally imported user. This field is not publicly available.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Ma**</para>
@@ -115,6 +112,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public class DescribeUsersResponseBodyUsersExtras : TeaModel {
                 /// <summary>
                 /// <para>The number of allocated cloud resources.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;Desktop&quot;:3}</para>
                 /// </summary>
                 [NameInMap("AssignedResourceCount")]
                 [Validation(Required=false)]
@@ -128,14 +128,20 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
                 public List<DescribeUsersResponseBodyUsersExtrasResourcePolicyList> ResourcePolicyList { get; set; }
                 public class DescribeUsersResponseBodyUsersExtrasResourcePolicyList : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the resource policy.</para>
+                    /// <para>The resource policy ID.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>policy-example</para>
                     /// </summary>
                     [NameInMap("PolicyId")]
                     [Validation(Required=false)]
                     public string PolicyId { get; set; }
 
                     /// <summary>
-                    /// <para>The Policy Name of the resource policy.</para>
+                    /// <para>The resource policy name.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>示例资源策略</para>
                     /// </summary>
                     [NameInMap("PolicyName")]
                     [Validation(Required=false)]
@@ -153,7 +159,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public List<DescribeUsersResponseBodyUsersGroups> Groups { get; set; }
             public class DescribeUsersResponseBodyUsersGroups : TeaModel {
                 /// <summary>
-                /// <para>The ID of the user group.</para>
+                /// <para>The user group ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ug-12341234****</para>
@@ -163,7 +169,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
                 public string GroupId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the user group.</para>
+                /// <para>The user group name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>User Group 1</para>
@@ -175,7 +181,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             }
 
             /// <summary>
-            /// <para>The ID of the convenience user.</para>
+            /// <para>The convenience user ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4205**</para>
@@ -185,7 +191,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the user is a tenant administrator. If the convenience user to be created uses the administrator activation type, you must specify a tenant administrator. Notifications such as password resets initiated by end users through the client are sent to the email address or mobile phone number of the tenant administrator. For more information, see <a href="https://help.aliyun.com/document_detail/214472.html">Create a convenience user</a>.</para>
+            /// <para>Indicates whether the user is a tenant administrator. If the convenience user is activated by an administrator, you must specify a tenant administrator. Notifications, such as password reset requests from end users through the client, are sent to the email address or mobile phone number of the tenant administrator. For more information, see <a href="https://help.aliyun.com/document_detail/214472.html">Create a convenience user</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -220,10 +226,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string NickName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the department to which the convenience user belongs.</para>
-            /// <remarks>
-            /// <para><b>[Deprecated]</b> This parameter will be deprecated soon.</para>
-            /// </remarks>
+            /// <para><b>[Deprecated]</b> The ID of the department to which the convenience user belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>org-4mdgc1cocc59z****</para>
@@ -240,7 +243,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public List<DescribeUsersResponseBodyUsersOrgs> Orgs { get; set; }
             public class DescribeUsersResponseBodyUsersOrgs : TeaModel {
                 /// <summary>
-                /// <para>The ID of the department.</para>
+                /// <para>The department ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>org-4mdgc1cocc59z****</para>
@@ -250,7 +253,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
                 public string OrgId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the department.</para>
+                /// <para>The department name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Department 1</para>
@@ -274,8 +277,8 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             /// <summary>
             /// <para>The convenience user type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CreateFromManager: administrator-activated. The administrator sets the username and password. User notifications such as password reset notifications are sent to the email address or mobile phone number of the administrator.</description></item>
-            /// <item><description>Normal: user-activated. The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications such as cloud desktop activation notifications (including the initial password) are sent to the email address or mobile phone number of the user.</description></item>
+            /// <item><description>Administrator-activated: The administrator sets the username and password. User notifications such as password reset notifications are sent to the email address or mobile phone number of the administrator.</description></item>
+            /// <item><description>User-activated: The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications such as the cloud computer activation notification that contains the initial password are sent to the email address or mobile phone number of the user.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -286,7 +289,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string OwnerType { get; set; }
 
             /// <summary>
-            /// <para>The password validity period, in days. Valid values: 30 to 365. By default, the password never expires.</para>
+            /// <para>The password validity period, in days. Valid values: 30 to 365. By default, the password is permanently valid.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -355,7 +358,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string RealNickName { get; set; }
 
             /// <summary>
-            /// <para>The remarks for the convenience user.</para>
+            /// <para>The remark of the convenience user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test user.</para>
@@ -375,7 +378,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public long? Status { get; set; }
 
             /// <summary>
-            /// <para>用户来源的企业身份源类型，由后端根据企业身份源自定义列的显隐配置决定是否查询。取值：DINGDING（钉钉）、FEISHU（飞书）、WECHAT（企业微信）、ENTRA_ID（Microsoft Entra ID）。列隐藏、未配置或无企业身份源关联时为空。</para>
+            /// <para>The enterprise identity source type of the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty if the column is hidden, not configured, or not associated with an enterprise identity source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FEISHU</para>

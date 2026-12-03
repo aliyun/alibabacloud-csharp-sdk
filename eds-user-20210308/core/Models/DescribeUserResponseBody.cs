@@ -97,6 +97,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
             /// <summary>
             /// <para>The extended information.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{}</para>
             /// </summary>
             [NameInMap("Extras")]
             [Validation(Required=false)]
@@ -113,7 +116,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public long? GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The display nickname of the convenience user.</para>
+            /// <para>The display nickname of the convenience account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Li**</para>
@@ -137,7 +140,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public List<string> OrgPaths { get; set; }
 
             /// <summary>
-            /// <para>The mobile phone number.</para>
+            /// <para>The phone number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1888888****</para>

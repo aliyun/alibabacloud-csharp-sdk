@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The list of policy IDs. This is a filter condition for the query.</para>
+        /// <para>The list of policy IDs used as a filter condition for the query.</para>
         /// </summary>
         [NameInMap("PolicyIds")]
         [Validation(Required=false)]

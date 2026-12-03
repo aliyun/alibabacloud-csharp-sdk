@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user group.</para>
+        /// <para>The user group ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

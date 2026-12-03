@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public List<string> ExcludeEndUserIds { get; set; }
 
         /// <summary>
-        /// <para>The fuzzy search string. This parameter supports matching the username (EndUserId) and email address (Email). Wildcards (<em>) are supported. For example, if you set this parameter to a</em>m, all results where the username or email address starts with a and ends with m are returned.</para>
+        /// <para>The fuzzy search string. This parameter supports matching the username (EndUserId) and email address (Email). Wildcards (*) are supported. For example, if you set this parameter to a*m, all results where the username or email address starts with a and ends with m are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a*m</para>
@@ -37,14 +37,17 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string Filter { get; set; }
 
         /// <summary>
-        /// <para>The fuzzy match condition mapping for user information. This parameter supports fields such as the username, remarks, phone number, email address, nickname, and employee ID.</para>
+        /// <para>The mapping of fuzzy match conditions for user information. This parameter supports fields such as username, description, phone number, email address, nickname, and employee ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;nameFilter&quot;:&quot;alice&quot;}</para>
         /// </summary>
         [NameInMap("FilterMap")]
         [Validation(Required=false)]
         public string FilterMapShrink { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the number of cloud computers assigned to the user.</para>
+        /// <para>Specifies whether to return the number of cloud desktops assigned to the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -54,7 +57,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public bool? IncludeDesktopCount { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the number of cloud computer pools assigned to the user.</para>
+        /// <para>Specifies whether to return the number of cloud desktop pools assigned to the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -92,7 +95,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public bool? IsQueryAllSubOrgs { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query. If the value exceeds 100, it is automatically reset to 100.</para>
+        /// <para>The number of entries to return per page. If the value is greater than 100, it is automatically reset to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -102,7 +105,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. You do not need to specify this parameter when you call this operation for the first time. If the response does not contain all results, a non-empty NextToken is returned. You can use the returned NextToken in subsequent queries to obtain the remaining results.</para>
+        /// <para>The token for the next query. You do not need to specify this parameter for the first call. If the response does not contain all results, the returned NextToken is not empty. You can use the returned NextToken in subsequent queries to retrieve the remaining results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a****</para>
@@ -139,7 +142,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string OwnerType { get; set; }
 
         /// <summary>
-        /// <para>The list of user attributes for fuzzy queries.</para>
+        /// <para>The list of user attributes to use for fuzzy search.</para>
         /// </summary>
         [NameInMap("PropertyFilterParam")]
         [Validation(Required=false)]
@@ -197,14 +200,17 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         }
 
         /// <summary>
-        /// <para>The switch mapping for additional response information. This parameter controls whether to include desktop policy information.</para>
+        /// <para>The mapping of switches for additional return information. This parameter controls whether to display desktop policy information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;resourcePolicy&quot;:&quot;true&quot;}</para>
         /// </summary>
         [NameInMap("ShowExtras")]
         [Validation(Required=false)]
         public Dictionary<string, string> ShowExtras { get; set; }
 
         /// <summary>
-        /// <para>The user status used to filter results.</para>
+        /// <para>The status used to filter users.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

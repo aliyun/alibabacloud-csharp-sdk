@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string AgentType { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the cloud platform resource groups.</para>
+        /// <para>The cloud platform resource group IDs.</para>
         /// </summary>
         [NameInMap("AliyunResourceGroupIds")]
         [Validation(Required=false)]
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter is not publicly available.</para>
+        /// <para>This parameter is not available for public use.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         /// <remarks>
         /// <para>Fixed value: AliyunConsole.</para>
         /// <list type="bullet">
-        /// <item><description>For Wuying Enterprise Edition, set this parameter to AliyunConsole. Other platforms are not publicly available.</description></item>
+        /// <item><description>For Wuying Workspace Enterprise Edition, always pass AliyunConsole. Other platforms are not currently available for public use.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string ResourceClassification { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the resource groups.</para>
+        /// <para>The list of resource group IDs.</para>
         /// </summary>
         [NameInMap("ResourceGroupIds")]
         [Validation(Required=false)]

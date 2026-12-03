@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 {
     public class DescribeResourceGroupsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>68BA1DF7-8814-5AED-B844-F8F7F7****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string AgentType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud resource group.</para>
+            /// <para>The Alibaba Cloud resource group ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-123456</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public List<DescribeResourceGroupsResponseBodyResourceGroupAppRules> AppRules { get; set; }
             public class DescribeResourceGroupsResponseBodyResourceGroupAppRules : TeaModel {
                 /// <summary>
-                /// <para>The ID of the application rule.</para>
+                /// <para>The application rule ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ruleId1</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The name of the application rule.</para>
+                /// <para>The application rule name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ruleName1</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The type of the application rule.</para>
+                /// <para>The application rule type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public List<DescribeResourceGroupsResponseBodyResourceGroupPolicies> Policies { get; set; }
             public class DescribeResourceGroupsResponseBodyResourceGroupPolicies : TeaModel {
                 /// <summary>
-                /// <para>The ID of the policy.</para>
+                /// <para>The policy ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pl-a8jnatl8kjasb***</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the policy is the default policy.</para>
+                /// <para>Indicates whether the policy is the default policy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>False</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string ResourceGroupDescription { get; set; }
 
             /// <summary>
-            /// <para>The ID of the resource group.</para>
+            /// <para>The resource group ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-cyo0il2pzge1***</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
             /// <summary>
             /// <remarks>
-            /// <para>The scheduled tasks associated with the resource group.</para>
+            /// <para>The associated scheduled tasks.</para>
             /// <list type="bullet">
             /// <item><description>The associated scheduled tasks take effect on the cloud computers in the resource group. If a cloud computer in the resource group is already associated with another scheduled task, the task associated with the resource group takes precedence.</description></item>
             /// </list>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public List<DescribeResourceGroupsResponseBodyResourceGroupTimers> Timers { get; set; }
             public class DescribeResourceGroupsResponseBodyResourceGroupTimers : TeaModel {
                 /// <summary>
-                /// <para>The association status between the scheduled task and the resource group.</para>
+                /// <para>The binding status of the scheduled task and the resource group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>BIND</para>
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
                 public string BindStatus { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the scheduled task.</para>
+                /// <para>The scheduled task ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>t-asdzx0mbjhg***</para>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The name of the scheduled task.</para>
+                /// <para>The scheduled task name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Test task 123</para>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
                 public string TimerStatus { get; set; }
 
                 /// <summary>
-                /// <para>The type of the scheduled task.</para>
+                /// <para>The scheduled task type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TIMER</para>

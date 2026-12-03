@@ -85,6 +85,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public class DescribeOrgsResponseBodyOrgsResourcePolicyList : TeaModel {
                 /// <summary>
                 /// <para>The resource policy ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>policy-example</para>
                 /// </summary>
                 [NameInMap("PolicyId")]
                 [Validation(Required=false)]
@@ -92,6 +95,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
                 /// <summary>
                 /// <para>The Policy Name.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>示例资源策略</para>
                 /// </summary>
                 [NameInMap("PolicyName")]
                 [Validation(Required=false)]

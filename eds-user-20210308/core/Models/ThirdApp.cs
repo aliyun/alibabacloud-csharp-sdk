@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
     public class ThirdApp : TeaModel {
         /// <summary>
         /// <para>The application ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>app-example</para>
         /// </summary>
         [NameInMap("AppKey")]
         [Validation(Required=false)]
@@ -18,6 +21,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
         /// <summary>
         /// <para>The application name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>示例业务应用</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -32,6 +38,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public class ThirdAppOidcSsoConfig : TeaModel {
             /// <summary>
             /// <para>1</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1200</para>
             /// </summary>
             [NameInMap("AccessTokenEffectiveTime")]
             [Validation(Required=false)]
@@ -39,6 +48,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
             /// <summary>
             /// <para>1</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>300</para>
             /// </summary>
             [NameInMap("CodeEffectiveTime")]
             [Validation(Required=false)]
@@ -60,6 +72,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public class ThirdAppOidcSsoConfigEndpoints : TeaModel {
                 /// <summary>
                 /// <para>The authorization endpoint.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://eds-local.wuying.aliyuncs.com/login">https://eds-local.wuying.aliyuncs.com/login</a></para>
                 /// </summary>
                 [NameInMap("AuthorizationEndpoint")]
                 [Validation(Required=false)]
@@ -67,6 +82,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
                 /// <summary>
                 /// <para>The discovery endpoint.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://example.com/app/app-example/oidc/.well-known/openid-configuration">https://example.com/app/app-example/oidc/.well-known/openid-configuration</a></para>
                 /// </summary>
                 [NameInMap("DiscoveryEndpoint")]
                 [Validation(Required=false)]
@@ -74,6 +92,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
                 /// <summary>
                 /// <para>The guest authorization endpoint.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://eds-local.wuying.aliyuncs.com/authorize_native">https://eds-local.wuying.aliyuncs.com/authorize_native</a></para>
                 /// </summary>
                 [NameInMap("GuestAuthorizationEndpoint")]
                 [Validation(Required=false)]
@@ -81,6 +102,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
                 /// <summary>
                 /// <para>Issuer</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://example.com/app/login/app-example/oidc">https://example.com/app/login/app-example/oidc</a></para>
                 /// </summary>
                 [NameInMap("Issuer")]
                 [Validation(Required=false)]
@@ -88,6 +112,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
                 /// <summary>
                 /// <para>The signature public key endpoint.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://example.com/app/login/app-example/oidc/jwks">https://example.com/app/login/app-example/oidc/jwks</a></para>
                 /// </summary>
                 [NameInMap("JwksEndpoint")]
                 [Validation(Required=false)]
@@ -109,6 +136,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
                 /// <summary>
                 /// <para>The token endpoint.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://example.com/app/login/app-example/oidc/token">https://example.com/app/login/app-example/oidc/token</a></para>
                 /// </summary>
                 [NameInMap("TokenEndpoint")]
                 [Validation(Required=false)]
@@ -116,6 +146,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
                 /// <summary>
                 /// <para>The user information endpoint.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://example.com/app/login/app-example/oidc/userinfo">https://example.com/app/login/app-example/oidc/userinfo</a></para>
                 /// </summary>
                 [NameInMap("UserinfoEndpoint")]
                 [Validation(Required=false)]
@@ -139,6 +172,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
             /// <summary>
             /// <para>The signature type.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>RSA-SHA256</para>
             /// </summary>
             [NameInMap("IdTokenAlgorithmType")]
             [Validation(Required=false)]
@@ -146,6 +182,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
             /// <summary>
             /// <para>1</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>300</para>
             /// </summary>
             [NameInMap("IdTokenEffectiveTime")]
             [Validation(Required=false)]
@@ -160,6 +199,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
             /// <summary>
             /// <para>1</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>86400</para>
             /// </summary>
             [NameInMap("RefreshTokenEffective")]
             [Validation(Required=false)]
@@ -183,6 +225,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
             /// <summary>
             /// <para>The ciphertext.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>A1b2C3d4E5f6G7****j0K1l2M3n4O5p6</para>
             /// </summary>
             [NameInMap("Secret")]
             [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 {
     public class GetAdUsersCountResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of Active Directory (AD) users.</para>
+        /// <para>The number of Active Directory users.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>

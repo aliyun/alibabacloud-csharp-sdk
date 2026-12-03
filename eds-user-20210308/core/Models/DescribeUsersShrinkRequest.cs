@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public List<string> ExcludeEndUserIds { get; set; }
 
         /// <summary>
-        /// <para>Excludes convenience users that belong to the specified user group.</para>
+        /// <para>The ID of the user group used to exclude convenience users.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ug-12341234****</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string ExcludeGroupId { get; set; }
 
         /// <summary>
-        /// <para>The fuzzy search string. This parameter supports matching usernames (EndUserId) and email addresses (Email). This field supports wildcards (*). For example, if you set this field to <c>a*m</c>, all results where the username or email address starts with <c>a</c> and ends with <c>m</c> are returned.</para>
+        /// <para>The fuzzy search string, which supports matching usernames (EndUserId) and email addresses (Email). This field supports wildcards (*). For example, if you set this field to <c>a*m</c>, all results whose username or email address starts with <c>a</c> and ends with <c>m</c> are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a*m</para>
@@ -58,28 +58,37 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string Filter { get; set; }
 
         /// <summary>
-        /// <para>The mapping of fuzzy match conditions for user information. This parameter supports usernames, nicknames, mobile phone numbers, email addresses, remarks, and employee IDs.</para>
+        /// <para>The fuzzy match condition map for user information, which supports usernames, nicknames, mobile phone numbers, email addresses, remarks, and employee IDs.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;nameFilter&quot;:&quot;alice&quot;}</para>
         /// </summary>
         [NameInMap("FilterMap")]
         [Validation(Required=false)]
         public string FilterMapShrink { get; set; }
 
         /// <summary>
-        /// <para>Filters users based on the allocation relationship of specified resources. The mapping key is the resource type.</para>
+        /// <para>Filters users based on the assignment relationships of specified resources. The map key is the resource type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;App&quot;:&quot;aig-example123456****&quot;}</para>
         /// </summary>
         [NameInMap("FilterWithAssignedResource")]
         [Validation(Required=false)]
         public string FilterWithAssignedResourceShrink { get; set; }
 
         /// <summary>
-        /// <para>Filters users based on whether cloud resources are allocated.</para>
+        /// <para>Filters users based on whether cloud resources are assigned.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;DesktopGroup&quot;:true}</para>
         /// </summary>
         [NameInMap("FilterWithAssignedResources")]
         [Validation(Required=false)]
         public string FilterWithAssignedResourcesShrink { get; set; }
 
         /// <summary>
-        /// <para>The user group ID for exact match. Queries the list of accounts that belong to the specified user group.</para>
+        /// <para>The user group ID for exact match.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ug-12341234****</para>
@@ -113,7 +122,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. You do not need to specify this parameter for the first call.<br>If the results returned in a single call do not include all entries, a non-empty NextToken is returned. You can use the returned NextToken in subsequent calls to continue the query.</para>
+        /// <para>The pagination token for the next query. You do not need to specify this parameter for the first call. If a query does not return all results, a non-empty NextToken is returned. You can use the returned NextToken to continue the query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a****</para>
@@ -123,7 +132,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The organization ID for exact match. Queries the list of accounts that belong to the specified organization.</para>
+        /// <para>The organization ID for exact match.</para>
         /// 
         /// <b>Example:</b>
         /// <para>org-4mdgc1cocc59z****</para>
@@ -133,7 +142,10 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string OrgId { get; set; }
 
         /// <summary>
-        /// <para>The extended information of users to query.</para>
+        /// <para>The extended user information to query.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;ResourcesCount&quot;:true}</para>
         /// </summary>
         [NameInMap("ShowExtras")]
         [Validation(Required=false)]

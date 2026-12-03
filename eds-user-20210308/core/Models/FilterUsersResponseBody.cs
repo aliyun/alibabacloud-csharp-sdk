@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 {
     public class FilterUsersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in a subsequent query to continue the query.</para>
+        /// <para>The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in the next query to continue querying.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string AutoLockTime { get; set; }
 
             /// <summary>
-            /// <para>The number of cloud computers assigned to the user.</para>
+            /// <para>The number of cloud desktops assigned to the user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public long? DesktopCount { get; set; }
 
             /// <summary>
-            /// <para>The number of cloud computer pools authorized for the user. This value is returned when <c>IncludeDesktopGroupCount</c> is set to <c>true</c>.</para>
+            /// <para>The number of cloud desktop pools authorized for the user. This value is returned when <c>IncludeDesktopGroupCount</c> is set to <c>true</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public FilterUsersResponseBodyUsersExternalInfo ExternalInfo { get; set; }
             public class FilterUsersResponseBodyUsersExternalInfo : TeaModel {
                 /// <summary>
-                /// <para>The name of the external account associated with the user.</para>
+                /// <para>The name of the account associated with the user.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>account</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
                 public string ExternalName { get; set; }
 
                 /// <summary>
-                /// <para>The external account, student ID, or employee ID associated with the user.</para>
+                /// <para>The account, student ID, or employee ID associated with the user.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>030801</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             /// <summary>
             /// <para>The password of the user account is valid permanently by default. You can use this parameter to set a password validity period of 30 to 365 days. After the password expires, the end user must change the password before logging on again.</para>
             /// <remarks>
-            /// <para>This feature is currently in invitational preview. To use this feature, submit a ticket.</para>
+            /// <para>This feature is in invitational preview. To use this feature, submit a ticket to apply for activation.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -260,14 +260,14 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             /// <para>The user nickname.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Xiaoming</para>
+            /// <para>John</para>
             /// </summary>
             [NameInMap("RealNickName")]
             [Validation(Required=false)]
             public string RealNickName { get; set; }
 
             /// <summary>
-            /// <para>The user remarks.</para>
+            /// <para>The remarks for the user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>For testing only</para>
@@ -285,6 +285,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public class FilterUsersResponseBodyUsersResourcePolicyList : TeaModel {
                 /// <summary>
                 /// <para>The resource policy ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>policy-example</para>
                 /// </summary>
                 [NameInMap("PolicyId")]
                 [Validation(Required=false)]
@@ -292,6 +295,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
                 /// <summary>
                 /// <para>The resource policy name.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>示例资源策略</para>
                 /// </summary>
                 [NameInMap("PolicyName")]
                 [Validation(Required=false)]
@@ -310,7 +316,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public long? Status { get; set; }
 
             /// <summary>
-            /// <para>The supported logon identity sources.</para>
+            /// <para>The supported identity sources for logon.</para>
             /// </summary>
             [NameInMap("SupportLoginIdps")]
             [Validation(Required=false)]
@@ -427,7 +433,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             }
 
             /// <summary>
-            /// <para>用户来源的企业身份源类型，由后端根据企业身份源自定义列的显隐配置决定是否查询。取值：DINGDING（钉钉）、FEISHU（飞书）、WECHAT（企业微信）、ENTRA_ID（Microsoft Entra ID）。列隐藏、未配置或无企业身份源关联时为空。</para>
+            /// <para>The enterprise identity source type for the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty when the column is hidden, not configured, or not associated with an enterprise identity source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FEISHU</para>

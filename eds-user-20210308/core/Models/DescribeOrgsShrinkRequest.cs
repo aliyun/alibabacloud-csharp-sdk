@@ -75,6 +75,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
         /// <summary>
         /// <para>The switch mapping for additional response information. This parameter controls whether to return organization paths and resource policy information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;OrgPath&quot;:true}</para>
         /// </summary>
         [NameInMap("ShowExtras")]
         [Validation(Required=false)]

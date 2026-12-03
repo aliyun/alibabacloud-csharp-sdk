@@ -35,6 +35,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public class DescribeGroupsResponseBodyGroupsAttachedLoginPolicy : TeaModel {
                 /// <summary>
                 /// <para>The Policy Name of the logon policy.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>示例登录策略</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
@@ -42,6 +45,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
                 /// <summary>
                 /// <para>The ID of the logon policy.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>up-example123456****</para>
                 /// </summary>
                 [NameInMap("PolicyId")]
                 [Validation(Required=false)]
@@ -51,13 +57,16 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
             /// <summary>
             /// <para>The list of allocated resources.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{}</para>
             /// </summary>
             [NameInMap("AuthedResources")]
             [Validation(Required=false)]
             public Dictionary<string, string> AuthedResources { get; set; }
 
             /// <summary>
-            /// <para>The creation time in the ISO 8601 standard in the UTC+08:00 time zone.</para>
+            /// <para>The creation time in the ISO 8601 format in the UTC+08:00 time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-08-07T13:40:40+08:00</para>
@@ -77,7 +86,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether approval is required for downloads.</para>
+            /// <para>Specifies whether approval is required for downloads.</para>
             /// </summary>
             [NameInMap("DownloadNeedApproval")]
             [Validation(Required=false)]
@@ -114,7 +123,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public bool? TransferFileNeedApproval { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether approval is required for uploads.</para>
+            /// <para>Specifies whether approval is required for uploads.</para>
             /// </summary>
             [NameInMap("UploadNeedApproval")]
             [Validation(Required=false)]
@@ -133,7 +142,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</para>

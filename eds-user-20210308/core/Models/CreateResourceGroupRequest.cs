@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string ResourceClassification { get; set; }
 
         /// <summary>
-        /// <para>The description of the resource group. This parameter is optional. The description can be up to 500 characters in length and is saved as-is.</para>
+        /// <para>The description of the resource group. This parameter is optional. The description can be up to 500 characters in length and is saved as the original value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Department A resource group</para>

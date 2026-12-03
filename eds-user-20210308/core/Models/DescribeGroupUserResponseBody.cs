@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             /// <para>The name of the user group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Development team</para>
+            /// <para>Development group</para>
             /// </summary>
             [NameInMap("GroupName")]
             [Validation(Required=false)]
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         }
 
         /// <summary>
-        /// <para>The token for the next query. If NextToken is empty, all results have been returned.</para>
+        /// <para>The pagination token for the next query. An empty NextToken indicates that all results have been retrieved.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK****</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string EndUserId { get; set; }
 
             /// <summary>
-            /// <para>The time when the user was created.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-08-26T02:59:22.000+00:00</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string NickName { get; set; }
 
             /// <summary>
-            /// <para>The mobile phone number.</para>
+            /// <para>The phone number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>138****1111</para>

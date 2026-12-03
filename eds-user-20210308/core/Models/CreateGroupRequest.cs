@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         /// <para>The name of the user group.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Development Group</para>
+        /// <para>Development group</para>
         /// </summary>
         [NameInMap("GroupName")]
         [Validation(Required=false)]

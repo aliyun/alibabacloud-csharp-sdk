@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The list of IDs of the resource groups to delete.</para>
+        /// <para>The IDs of the resource groups to delete.</para>
         /// <remarks>
         /// <para>If the <c>ResourceGroupIds</c> parameter is not empty, both parameters take effect.</para>
         /// </remarks>

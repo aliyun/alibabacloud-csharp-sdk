@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public string AliasSourceType { get; set; }
 
             /// <summary>
-            /// <para>The time when editing is allowed, in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The time when editing is allowed. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-04-17 20:31:48</para>

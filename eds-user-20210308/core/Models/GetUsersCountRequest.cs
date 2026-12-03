@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
     public class GetUsersCountRequest : TeaModel {
         /// <summary>
         /// <remarks>
-        /// <para>This parameter is not available.</para>
+        /// <para>This parameter is not available for public use.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter is currently not available.</para>
+        /// <para>This parameter is currently not available for public use.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

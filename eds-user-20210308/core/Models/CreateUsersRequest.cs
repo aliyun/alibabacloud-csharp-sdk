@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public bool? IsLocalAdmin { get; set; }
 
         /// <summary>
-        /// <para>The initial password. If you do not specify this parameter, a password reset email is sent to the user\&quot;s email address.</para>
+        /// <para>The initial password. If you do not specify this parameter, a password reset email is sent to the user&quot;s email address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Test123****</para>
