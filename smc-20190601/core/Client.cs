@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "smc";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "central";
             CheckConfig(config);
             this._endpoint = GetEndpoint("smc", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -39,7 +42,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates multiple migration sources with a workgroup.</para>
+        /// <para>Associates a migration source with a workgroup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -98,7 +101,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates multiple migration sources with a workgroup.</para>
+        /// <para>Associates a migration source with a workgroup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -157,7 +160,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates multiple migration sources with a workgroup.</para>
+        /// <para>Associates a migration source with a workgroup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -180,7 +183,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates multiple migration sources with a workgroup.</para>
+        /// <para>Associates a migration source with a workgroup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -208,7 +211,7 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to import the information of migration sources by using an activation code, you can call this operation to create one.</para>
+        /// <para>If you need an activation code to import a migration source, call this operation to create one.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -275,7 +278,7 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to import the information of migration sources by using an activation code, you can call this operation to create one.</para>
+        /// <para>If you need an activation code to import a migration source, call this operation to create one.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -342,7 +345,7 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to import the information of migration sources by using an activation code, you can call this operation to create one.</para>
+        /// <para>If you need an activation code to import a migration source, call this operation to create one.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -365,7 +368,7 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to import the information of migration sources by using an activation code, you can call this operation to create one.</para>
+        /// <para>If you need an activation code to import a migration source, call this operation to create one.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -383,12 +386,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.</para>
+        /// <para>Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the limits and impacts of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone ECS instance migration</a>.</para>
+        /// <para>For more information about the limits and effects of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone migration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -470,12 +473,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.</para>
+        /// <para>Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the limits and impacts of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone ECS instance migration</a>.</para>
+        /// <para>For more information about the limits and effects of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone migration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -557,12 +560,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.</para>
+        /// <para>Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the limits and impacts of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone ECS instance migration</a>.</para>
+        /// <para>For more information about the limits and effects of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone migration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -580,12 +583,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.</para>
+        /// <para>Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the limits and impacts of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone ECS instance migration</a>.</para>
+        /// <para>For more information about the limits and effects of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone migration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -603,19 +606,19 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a migration job for a source server.</para>
+        /// <para>Creates a migration task for a migration source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>You can create migration jobs only for source servers that are in the Available state.</description></item>
-        /// <item><description>Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.</description></item>
-        /// <item><description>You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.</description></item>
-        /// <item><description>If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</description></item>
-        /// <item><description>If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.</description></item>
-        /// <item><description>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.</description></item>
+        /// <item><description>You can only create a migration task for a migration source that is in the Available state.</description></item>
+        /// <item><description>Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.</description></item>
+        /// <item><description>Each Alibaba Cloud account can create up to 1,000 migration tasks.</description></item>
+        /// <item><description>If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</description></item>
+        /// <item><description>If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.</description></item>
+        /// <item><description>The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -684,6 +687,10 @@ namespace AlibabaCloud.SDK.Smc20190601
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobType))
             {
                 query["JobType"] = request.JobType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LaunchParameters))
+            {
+                query["LaunchParameters"] = request.LaunchParameters;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LaunchTemplateId))
             {
@@ -790,19 +797,19 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a migration job for a source server.</para>
+        /// <para>Creates a migration task for a migration source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>You can create migration jobs only for source servers that are in the Available state.</description></item>
-        /// <item><description>Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.</description></item>
-        /// <item><description>You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.</description></item>
-        /// <item><description>If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</description></item>
-        /// <item><description>If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.</description></item>
-        /// <item><description>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.</description></item>
+        /// <item><description>You can only create a migration task for a migration source that is in the Available state.</description></item>
+        /// <item><description>Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.</description></item>
+        /// <item><description>Each Alibaba Cloud account can create up to 1,000 migration tasks.</description></item>
+        /// <item><description>If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</description></item>
+        /// <item><description>If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.</description></item>
+        /// <item><description>The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -871,6 +878,10 @@ namespace AlibabaCloud.SDK.Smc20190601
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobType))
             {
                 query["JobType"] = request.JobType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LaunchParameters))
+            {
+                query["LaunchParameters"] = request.LaunchParameters;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LaunchTemplateId))
             {
@@ -977,19 +988,19 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a migration job for a source server.</para>
+        /// <para>Creates a migration task for a migration source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>You can create migration jobs only for source servers that are in the Available state.</description></item>
-        /// <item><description>Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.</description></item>
-        /// <item><description>You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.</description></item>
-        /// <item><description>If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</description></item>
-        /// <item><description>If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.</description></item>
-        /// <item><description>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.</description></item>
+        /// <item><description>You can only create a migration task for a migration source that is in the Available state.</description></item>
+        /// <item><description>Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.</description></item>
+        /// <item><description>Each Alibaba Cloud account can create up to 1,000 migration tasks.</description></item>
+        /// <item><description>If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</description></item>
+        /// <item><description>If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.</description></item>
+        /// <item><description>The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1008,19 +1019,19 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a migration job for a source server.</para>
+        /// <para>Creates a migration task for a migration source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>You can create migration jobs only for source servers that are in the Available state.</description></item>
-        /// <item><description>Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.</description></item>
-        /// <item><description>You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.</description></item>
-        /// <item><description>If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</description></item>
-        /// <item><description>If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.</description></item>
-        /// <item><description>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.</description></item>
+        /// <item><description>You can only create a migration task for a migration source that is in the Available state.</description></item>
+        /// <item><description>Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.</description></item>
+        /// <item><description>Each Alibaba Cloud account can create up to 1,000 migration tasks.</description></item>
+        /// <item><description>If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</description></item>
+        /// <item><description>If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.</description></item>
+        /// <item><description>The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1039,14 +1050,14 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.</para>
+        /// <para>Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can create up to 50 workgroups within an Alibaba Cloud account.</para>
         /// <list type="bullet">
-        /// <item><description>A workgroup can be associated with a maximum of 50 migration sources.</description></item>
+        /// <item><description>Each Alibaba Cloud account can create up to 50 workgroups.</description></item>
+        /// <item><description>A workgroup can be associated with up to 50 migration sources.</description></item>
         /// <item><description>A migration source can be associated with only one workgroup.</description></item>
         /// </list>
         /// </description>
@@ -1110,14 +1121,14 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.</para>
+        /// <para>Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can create up to 50 workgroups within an Alibaba Cloud account.</para>
         /// <list type="bullet">
-        /// <item><description>A workgroup can be associated with a maximum of 50 migration sources.</description></item>
+        /// <item><description>Each Alibaba Cloud account can create up to 50 workgroups.</description></item>
+        /// <item><description>A workgroup can be associated with up to 50 migration sources.</description></item>
         /// <item><description>A migration source can be associated with only one workgroup.</description></item>
         /// </list>
         /// </description>
@@ -1181,14 +1192,14 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.</para>
+        /// <para>Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can create up to 50 workgroups within an Alibaba Cloud account.</para>
         /// <list type="bullet">
-        /// <item><description>A workgroup can be associated with a maximum of 50 migration sources.</description></item>
+        /// <item><description>Each Alibaba Cloud account can create up to 50 workgroups.</description></item>
+        /// <item><description>A workgroup can be associated with up to 50 migration sources.</description></item>
         /// <item><description>A migration source can be associated with only one workgroup.</description></item>
         /// </list>
         /// </description>
@@ -1208,14 +1219,14 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.</para>
+        /// <para>Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can create up to 50 workgroups within an Alibaba Cloud account.</para>
         /// <list type="bullet">
-        /// <item><description>A workgroup can be associated with a maximum of 50 migration sources.</description></item>
+        /// <item><description>Each Alibaba Cloud account can create up to 50 workgroups.</description></item>
+        /// <item><description>A workgroup can be associated with up to 50 migration sources.</description></item>
         /// <item><description>A migration source can be associated with only one workgroup.</description></item>
         /// </list>
         /// </description>
@@ -1235,15 +1246,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.</para>
+        /// <para>Stops the periodic execution of a specified incremental migration job and completes the migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Description</h2>
         /// <list type="bullet">
         /// <item><description>The incremental migration job must be in the Waiting state.</description></item>
-        /// <item><description>After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the <c>SyncData</c> parameter. If you set the SyncData parameter to <c>false</c>, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to <c>true</c>, SMC performs a full data migration and releases intermediate resources before the migration job is complete.</description></item>
+        /// <item><description>When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is <c>false</c>, no more data is migrated. If <c>SyncData</c> is <c>true</c>, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1298,15 +1309,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.</para>
+        /// <para>Stops the periodic execution of a specified incremental migration job and completes the migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Description</h2>
         /// <list type="bullet">
         /// <item><description>The incremental migration job must be in the Waiting state.</description></item>
-        /// <item><description>After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the <c>SyncData</c> parameter. If you set the SyncData parameter to <c>false</c>, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to <c>true</c>, SMC performs a full data migration and releases intermediate resources before the migration job is complete.</description></item>
+        /// <item><description>When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is <c>false</c>, no more data is migrated. If <c>SyncData</c> is <c>true</c>, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1361,15 +1372,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.</para>
+        /// <para>Stops the periodic execution of a specified incremental migration job and completes the migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Description</h2>
         /// <list type="bullet">
         /// <item><description>The incremental migration job must be in the Waiting state.</description></item>
-        /// <item><description>After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the <c>SyncData</c> parameter. If you set the SyncData parameter to <c>false</c>, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to <c>true</c>, SMC performs a full data migration and releases intermediate resources before the migration job is complete.</description></item>
+        /// <item><description>When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is <c>false</c>, no more data is migrated. If <c>SyncData</c> is <c>true</c>, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1388,15 +1399,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.</para>
+        /// <para>Stops the periodic execution of a specified incremental migration job and completes the migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Description</h2>
         /// <list type="bullet">
         /// <item><description>The incremental migration job must be in the Waiting state.</description></item>
-        /// <item><description>After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the <c>SyncData</c> parameter. If you set the SyncData parameter to <c>false</c>, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to <c>true</c>, SMC performs a full data migration and releases intermediate resources before the migration job is complete.</description></item>
+        /// <item><description>When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is <c>false</c>, no more data is migrated. If <c>SyncData</c> is <c>true</c>, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1420,7 +1431,7 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.</para>
+        /// <para>You can delete an activation code when it is no longer needed for importing migration sources or has expired.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1475,7 +1486,7 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.</para>
+        /// <para>You can delete an activation code when it is no longer needed for importing migration sources or has expired.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1530,7 +1541,7 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.</para>
+        /// <para>You can delete an activation code when it is no longer needed for importing migration sources or has expired.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1553,7 +1564,7 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.</para>
+        /// <para>You can delete an activation code when it is no longer needed for importing migration sources or has expired.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1571,15 +1582,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a migration job.</para>
+        /// <para>Deletes a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Deleted migration jobs cannot be restored.</description></item>
-        /// <item><description>After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.</description></item>
+        /// <item><description>Deleted migration nodes cannot be recovered.</description></item>
+        /// <item><description>After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1630,15 +1641,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a migration job.</para>
+        /// <para>Deletes a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Deleted migration jobs cannot be restored.</description></item>
-        /// <item><description>After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.</description></item>
+        /// <item><description>Deleted migration nodes cannot be recovered.</description></item>
+        /// <item><description>After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1689,15 +1700,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a migration job.</para>
+        /// <para>Deletes a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Deleted migration jobs cannot be restored.</description></item>
-        /// <item><description>After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.</description></item>
+        /// <item><description>Deleted migration nodes cannot be recovered.</description></item>
+        /// <item><description>After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1716,15 +1727,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a migration job.</para>
+        /// <para>Deletes a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Deleted migration jobs cannot be restored.</description></item>
-        /// <item><description>After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.</description></item>
+        /// <item><description>Deleted migration nodes cannot be recovered.</description></item>
+        /// <item><description>After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1748,10 +1759,10 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.</description></item>
-        /// <item><description>If a migration job is created for the migration source but the migration job is not in the Running state, you can set the <c>Force</c> parameter to true to delete the migration source.</description></item>
+        /// <item><description>You cannot delete a migration source if it is associated with a migration task in the Running state.</description></item>
+        /// <item><description>If a migration source is associated with a migration task in a state other than Running, you must set <c>Force=true</c> to delete the migration source.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1811,10 +1822,10 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.</description></item>
-        /// <item><description>If a migration job is created for the migration source but the migration job is not in the Running state, you can set the <c>Force</c> parameter to true to delete the migration source.</description></item>
+        /// <item><description>You cannot delete a migration source if it is associated with a migration task in the Running state.</description></item>
+        /// <item><description>If a migration source is associated with a migration task in a state other than Running, you must set <c>Force=true</c> to delete the migration source.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1874,10 +1885,10 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.</description></item>
-        /// <item><description>If a migration job is created for the migration source but the migration job is not in the Running state, you can set the <c>Force</c> parameter to true to delete the migration source.</description></item>
+        /// <item><description>You cannot delete a migration source if it is associated with a migration task in the Running state.</description></item>
+        /// <item><description>If a migration source is associated with a migration task in a state other than Running, you must set <c>Force=true</c> to delete the migration source.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1901,10 +1912,10 @@ namespace AlibabaCloud.SDK.Smc20190601
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.</description></item>
-        /// <item><description>If a migration job is created for the migration source but the migration job is not in the Running state, you can set the <c>Force</c> parameter to true to delete the migration source.</description></item>
+        /// <item><description>You cannot delete a migration source if it is associated with a migration task in the Running state.</description></item>
+        /// <item><description>If a migration source is associated with a migration task in a state other than Running, you must set <c>Force=true</c> to delete the migration source.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1923,12 +1934,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a workgroup.</para>
+        /// <para>Deletes a workgroup if it is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">DeleteSourceServer</a>.</para>
+        /// <para>Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">Delete a migration source</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1978,12 +1989,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a workgroup.</para>
+        /// <para>Deletes a workgroup if it is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">DeleteSourceServer</a>.</para>
+        /// <para>Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">Delete a migration source</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2033,12 +2044,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a workgroup.</para>
+        /// <para>Deletes a workgroup if it is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">DeleteSourceServer</a>.</para>
+        /// <para>Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">Delete a migration source</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2056,12 +2067,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a workgroup.</para>
+        /// <para>Deletes a workgroup if it is no longer needed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">DeleteSourceServer</a>.</para>
+        /// <para>Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">Delete a migration source</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2079,15 +2090,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of migration jobs.</para>
+        /// <para>Queries the details of one or more migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.</description></item>
-        /// <item><description>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</description></item>
+        /// <item><description>Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.</description></item>
+        /// <item><description>The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2182,15 +2193,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of migration jobs.</para>
+        /// <para>Queries the details of one or more migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.</description></item>
-        /// <item><description>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</description></item>
+        /// <item><description>Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.</description></item>
+        /// <item><description>The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2285,15 +2296,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of migration jobs.</para>
+        /// <para>Queries the details of one or more migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.</description></item>
-        /// <item><description>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</description></item>
+        /// <item><description>Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.</description></item>
+        /// <item><description>The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2312,15 +2323,15 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of migration jobs.</para>
+        /// <para>Queries the details of one or more migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.</description></item>
-        /// <item><description>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</description></item>
+        /// <item><description>Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.</description></item>
+        /// <item><description>The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2339,13 +2350,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about one or more source servers.</para>
+        /// <para>Queries the details of one or more migration sources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
-        /// <para>You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2431,13 +2442,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about one or more source servers.</para>
+        /// <para>Queries the details of one or more migration sources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
-        /// <para>You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2523,13 +2534,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about one or more source servers.</para>
+        /// <para>Queries the details of one or more migration sources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
-        /// <para>You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2547,13 +2558,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about one or more source servers.</para>
+        /// <para>Queries the details of one or more migration sources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
-        /// <para>You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2571,7 +2582,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.</para>
+        /// <para>Queries the details of workgroups, including the workgroup names, descriptions, and alert information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2641,7 +2652,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.</para>
+        /// <para>Queries the details of workgroups, including the workgroup names, descriptions, and alert information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2711,7 +2722,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.</para>
+        /// <para>Queries the details of workgroups, including the workgroup names, descriptions, and alert information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2729,7 +2740,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.</para>
+        /// <para>Queries the details of workgroups, including the workgroup names, descriptions, and alert information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2747,12 +2758,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables an activation code.</para>
+        /// <para>You can call the DisableAccessToken operation to disable an activation code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.</para>
+        /// <para>If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2802,12 +2813,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables an activation code.</para>
+        /// <para>You can call the DisableAccessToken operation to disable an activation code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.</para>
+        /// <para>If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2857,12 +2868,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables an activation code.</para>
+        /// <para>You can call the DisableAccessToken operation to disable an activation code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.</para>
+        /// <para>If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2880,12 +2891,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables an activation code.</para>
+        /// <para>You can call the DisableAccessToken operation to disable an activation code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.</para>
+        /// <para>If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2903,7 +2914,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.</para>
+        /// <para>Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2957,7 +2968,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.</para>
+        /// <para>Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3011,7 +3022,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.</para>
+        /// <para>Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3029,7 +3040,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.</para>
+        /// <para>Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3047,12 +3058,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries activation codes and the usage details of the activation codes.</para>
+        /// <para>Queries the created activation codes and their usage.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.</para>
+        /// <para>Queries the created activation codes and their usage.
+        /// The status of an activation code can be activated, unactivated, or expired.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3110,12 +3122,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries activation codes and the usage details of the activation codes.</para>
+        /// <para>Queries the created activation codes and their usage.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.</para>
+        /// <para>Queries the created activation codes and their usage.
+        /// The status of an activation code can be activated, unactivated, or expired.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3173,12 +3186,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries activation codes and the usage details of the activation codes.</para>
+        /// <para>Queries the created activation codes and their usage.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.</para>
+        /// <para>Queries the created activation codes and their usage.
+        /// The status of an activation code can be activated, unactivated, or expired.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3196,12 +3210,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries activation codes and the usage details of the activation codes.</para>
+        /// <para>Queries the created activation codes and their usage.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.</para>
+        /// <para>Queries the created activation codes and their usage.
+        /// The status of an activation code can be activated, unactivated, or expired.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3219,7 +3234,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.</para>
+        /// <para>Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3281,7 +3296,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.</para>
+        /// <para>Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3343,7 +3358,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.</para>
+        /// <para>Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3361,7 +3376,7 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.</para>
+        /// <para>Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3379,17 +3394,17 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a migration job.</para>
+        /// <para>Modifies the attributes of a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>Before you modify the parameters of a migration job, take note of the following information:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Before you modify a migration task, read the following precautions:</para>
         /// <list type="bullet">
-        /// <item><description>The <c>Name</c> and <c>Description</c> parameters can be modified during the lifecycle of the migration job.</description></item>
-        /// <item><description>The <c>Frequency</c> and <c>MaxNumberOfImageToKeep</c> parameters can be modified only before the migration job is executed or when the migration job is in the <c>Waiting</c> state.</description></item>
-        /// <item><description>Other parameters can be modified only before the migration job is executed.</description></item>
+        /// <item><description>You can modify the <c>Name</c> and <c>Description</c> parameters throughout the lifecycle of the migration task.</description></item>
+        /// <item><description>You can modify the <c>Frequency</c> and <c>MaxNumberOfImageToKeep</c> parameters only before the migration task is executed or when the task is in the <c>Waiting</c> state.</description></item>
+        /// <item><description>You can modify other parameters only before the migration task is executed.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3450,6 +3465,10 @@ namespace AlibabaCloud.SDK.Smc20190601
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
             {
                 query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LaunchParameters))
+            {
+                query["LaunchParameters"] = request.LaunchParameters;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LaunchTemplateId))
             {
@@ -3532,17 +3551,17 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a migration job.</para>
+        /// <para>Modifies the attributes of a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>Before you modify the parameters of a migration job, take note of the following information:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Before you modify a migration task, read the following precautions:</para>
         /// <list type="bullet">
-        /// <item><description>The <c>Name</c> and <c>Description</c> parameters can be modified during the lifecycle of the migration job.</description></item>
-        /// <item><description>The <c>Frequency</c> and <c>MaxNumberOfImageToKeep</c> parameters can be modified only before the migration job is executed or when the migration job is in the <c>Waiting</c> state.</description></item>
-        /// <item><description>Other parameters can be modified only before the migration job is executed.</description></item>
+        /// <item><description>You can modify the <c>Name</c> and <c>Description</c> parameters throughout the lifecycle of the migration task.</description></item>
+        /// <item><description>You can modify the <c>Frequency</c> and <c>MaxNumberOfImageToKeep</c> parameters only before the migration task is executed or when the task is in the <c>Waiting</c> state.</description></item>
+        /// <item><description>You can modify other parameters only before the migration task is executed.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3603,6 +3622,10 @@ namespace AlibabaCloud.SDK.Smc20190601
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
             {
                 query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LaunchParameters))
+            {
+                query["LaunchParameters"] = request.LaunchParameters;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LaunchTemplateId))
             {
@@ -3685,17 +3708,17 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a migration job.</para>
+        /// <para>Modifies the attributes of a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>Before you modify the parameters of a migration job, take note of the following information:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Before you modify a migration task, read the following precautions:</para>
         /// <list type="bullet">
-        /// <item><description>The <c>Name</c> and <c>Description</c> parameters can be modified during the lifecycle of the migration job.</description></item>
-        /// <item><description>The <c>Frequency</c> and <c>MaxNumberOfImageToKeep</c> parameters can be modified only before the migration job is executed or when the migration job is in the <c>Waiting</c> state.</description></item>
-        /// <item><description>Other parameters can be modified only before the migration job is executed.</description></item>
+        /// <item><description>You can modify the <c>Name</c> and <c>Description</c> parameters throughout the lifecycle of the migration task.</description></item>
+        /// <item><description>You can modify the <c>Frequency</c> and <c>MaxNumberOfImageToKeep</c> parameters only before the migration task is executed or when the task is in the <c>Waiting</c> state.</description></item>
+        /// <item><description>You can modify other parameters only before the migration task is executed.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3714,17 +3737,17 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a migration job.</para>
+        /// <para>Modifies the attributes of a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>Before you modify the parameters of a migration job, take note of the following information:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Before you modify a migration task, read the following precautions:</para>
         /// <list type="bullet">
-        /// <item><description>The <c>Name</c> and <c>Description</c> parameters can be modified during the lifecycle of the migration job.</description></item>
-        /// <item><description>The <c>Frequency</c> and <c>MaxNumberOfImageToKeep</c> parameters can be modified only before the migration job is executed or when the migration job is in the <c>Waiting</c> state.</description></item>
-        /// <item><description>Other parameters can be modified only before the migration job is executed.</description></item>
+        /// <item><description>You can modify the <c>Name</c> and <c>Description</c> parameters throughout the lifecycle of the migration task.</description></item>
+        /// <item><description>You can modify the <c>Frequency</c> and <c>MaxNumberOfImageToKeep</c> parameters only before the migration task is executed or when the task is in the <c>Waiting</c> state.</description></item>
+        /// <item><description>You can modify other parameters only before the migration task is executed.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3743,13 +3766,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a migration source.</para>
+        /// <para>The ModifySourceServerAttribute operation modifies the name and description of a migration source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>You can call this operation regardless of the status of the migration source.</para>
+        /// <h2>Description</h2>
+        /// <para>You can modify the name and description of a migration source regardless of its status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3807,13 +3830,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a migration source.</para>
+        /// <para>The ModifySourceServerAttribute operation modifies the name and description of a migration source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>You can call this operation regardless of the status of the migration source.</para>
+        /// <h2>Description</h2>
+        /// <para>You can modify the name and description of a migration source regardless of its status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3871,13 +3894,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a migration source.</para>
+        /// <para>The ModifySourceServerAttribute operation modifies the name and description of a migration source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>You can call this operation regardless of the status of the migration source.</para>
+        /// <h2>Description</h2>
+        /// <para>You can modify the name and description of a migration source regardless of its status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3895,13 +3918,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a migration source.</para>
+        /// <para>The ModifySourceServerAttribute operation modifies the name and description of a migration source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>You can call this operation regardless of the status of the migration source.</para>
+        /// <h2>Description</h2>
+        /// <para>You can modify the name and description of a migration source regardless of its status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4071,13 +4094,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a migration job.</para>
+        /// <para>Starts a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can call this API operation to start a migration task only when the task is in the <b>Ready</b>, <b>Stopped</b>, or <b>InError</b> state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4127,13 +4150,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a migration job.</para>
+        /// <para>Starts a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can call this API operation to start a migration task only when the task is in the <b>Ready</b>, <b>Stopped</b>, or <b>InError</b> state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4183,13 +4206,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a migration job.</para>
+        /// <para>Starts a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can call this API operation to start a migration task only when the task is in the <b>Ready</b>, <b>Stopped</b>, or <b>InError</b> state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4207,13 +4230,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a migration job.</para>
+        /// <para>Starts a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can call this API operation to start a migration task only when the task is in the <b>Ready</b>, <b>Stopped</b>, or <b>InError</b> state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4231,13 +4254,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a migration job.</para>
+        /// <para>Stops a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can use this API operation to stop a migration task only when it is in the Running and Syncing state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4287,13 +4310,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a migration job.</para>
+        /// <para>Stops a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can use this API operation to stop a migration task only when it is in the Running and Syncing state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4343,13 +4366,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a migration job.</para>
+        /// <para>Stops a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can use this API operation to stop a migration task only when it is in the Running and Syncing state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4367,13 +4390,13 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a migration job.</para>
+        /// <para>Stops a migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can use this API operation to stop a migration task only when it is in the Running and Syncing state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4391,14 +4414,14 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</para>
+        /// <para>Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>Up to 20 tags can be added to each SMC resource.
-        /// Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can attach up to 20 tags to each SMC resource.
+        /// Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4456,14 +4479,14 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</para>
+        /// <para>Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>Up to 20 tags can be added to each SMC resource.
-        /// Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can attach up to 20 tags to each SMC resource.
+        /// Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4521,14 +4544,14 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</para>
+        /// <para>Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>Up to 20 tags can be added to each SMC resource.
-        /// Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can attach up to 20 tags to each SMC resource.
+        /// Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4546,14 +4569,14 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</para>
+        /// <para>Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>Up to 20 tags can be added to each SMC resource.
-        /// Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can attach up to 20 tags to each SMC resource.
+        /// Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4571,12 +4594,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</para>
+        /// <para>Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.</para>
+        /// <para>If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4638,12 +4661,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</para>
+        /// <para>Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.</para>
+        /// <para>If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4705,12 +4728,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</para>
+        /// <para>Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.</para>
+        /// <para>If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4728,12 +4751,12 @@ namespace AlibabaCloud.SDK.Smc20190601
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</para>
+        /// <para>Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.</para>
+        /// <para>If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.</para>
         /// </description>
         /// 
         /// <param name="request">

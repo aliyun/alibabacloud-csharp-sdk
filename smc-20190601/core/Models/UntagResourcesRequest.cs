@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
 {
     public class UntagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to remove all tags that are added to the specified SMC resource. This parameter is valid only if you do not set <c>TagKey.N</c>. Valid values:</para>
+        /// <para>Specifies whether to delete all tags attached to the SMC resources. This parameter takes effect only when <c>TagKey.N</c> is not specified in the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: removes all tags that are added to the specified SMC resource. If no tags are added to the specified SMC resource, no operation is performed.</description></item>
-        /// <item><description>false: does not remove tags that are added to the specified SMC resource.</description></item>
+        /// <item><description>true: Deletes all tags attached to the specified SMC resources. If no tags are attached to the specified SMC resources, no action is performed.</description></item>
+        /// <item><description>false: Does not delete any tags attached to the specified SMC resources.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of N SMC resources. SMC resources include migration sources and jobs. Valid values of N: 1 to 50.</para>
+        /// <para>The IDs of the SMC resources. SMC resources include migration sources and migration tasks. Valid values of N: 1 to 50.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -44,10 +44,12 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The type of the SMC resource. Valid values:</para>
+        /// <para>The SMC resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>sourceserver: migration source.</description></item>
-        /// <item><description>replicationjob: migration job.</description></item>
+        /// <item><description><para>sourceserver: migration source</para>
+        /// </description></item>
+        /// <item><description><para>replicationjob: migration task</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -59,7 +61,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The key of tag N that is added to the SMC resource. Tag keys are case-sensitive. Valid values of N: 1 to 20.</para>
+        /// <para>The tag keys of the SMC resources. Tag keys are case-sensitive. Valid values of N: 1 to 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TestKey</para>

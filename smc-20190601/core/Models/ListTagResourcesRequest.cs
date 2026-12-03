@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
 {
     public class ListTagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results.</para>
+        /// <para>The token for the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a4883</para>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of SMC resources. SMC resources include migration sources and migration jobs. You can specify a maximum of 50 SMC resource IDs.</para>
+        /// <para>The IDs of the SMC resources, including migration sources and migration tasks. The list can contain up to 50 IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>s-bp1e2fsl57knvuug****</para>
@@ -38,10 +38,10 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The type of the SMC resource. Valid values:</para>
+        /// <para>The SMC resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>sourceserver: migration source.</description></item>
-        /// <item><description>replicationjob: migration job.</description></item>
+        /// <item><description>sourceserver: migration source</description></item>
+        /// <item><description>replicationjob: migration task</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -53,20 +53,20 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tags that are attached to SMC resources.</para>
+        /// <para>The tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<ListTagResourcesRequestTag> Tag { get; set; }
         public class ListTagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of tag N. The tag key must be 1 to 64 characters in length. Valid values of N: 1 to 20.</para>
-            /// <para>Tag.N is used for exact match of SMC resources to which the tag is attached. Tag N consists of a key-value pair.</para>
+            /// <para>The tag key of the SMC resource. The tag key must be 1 to 64 characters in length. N ranges from 1 to 20.</para>
+            /// <para>Tag.N is used to precisely search for SMC resources bound to specific tags and consists of a key-value pair.</para>
             /// <list type="bullet">
             /// <item><description>Tag keys and values are case-sensitive.</description></item>
-            /// <item><description>If you set only the Tag.N.Key parameter, all resources to which the specified tags are attached are returned.</description></item>
-            /// <item><description>If you set only the Tag.N.Value parameter, the error message InvalidParameter.TagValue is returned.</description></item>
-            /// <item><description>If you specify multiple tag key-value pairs at a time, only SMC resources that match all tag key-value pairs are returned.</description></item>
+            /// <item><description>If only Tag.N.Key is specified, all resources associated with the tag key are returned.</description></item>
+            /// <item><description>If only Tag.N.Value is specified, the InvalidParameter.TagValue error is returned.</description></item>
+            /// <item><description>If multiple tag key-value pairs are specified, only SMC resources that match all the specified tag key-value pairs are returned.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of tag N. The value must be 1 to 64 characters in length. Valid values of N: 1 to 20.</para>
+            /// <para>The tag value of the SMC resource. The tag value must be 1 to 64 characters in length. N ranges from 1 to 20.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>

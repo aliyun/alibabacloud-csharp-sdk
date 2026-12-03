@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The name of the workgroup. The name must meet the following requirements:</para>
+        /// <para>The workgroup name. The name must meet the following requirements:</para>
         /// <list type="bullet">
         /// <item><description>The name must be unique.</description></item>
-        /// <item><description>The name must be 2 to 64 characters in length. It must start with a letter and cannot start with <c>http://</c> or <c>https://</c>. It can contain digits, colons (:), periods (.), underscores (_), and hyphens (-).</description></item>
+        /// <item><description>The name must be 2 to 64 characters in length. It must start with a letter or a Chinese character and cannot start with <c>http://</c> or <c>https://</c>. It can contain digits, half-width colons (:), periods (.), underscores (_), and hyphens (-).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,11 +42,11 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workgroup.</para>
+        /// <para>The workgroup ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>w-***</para>
+        /// <para>w-bp10geepnj916e3d****</para>
         /// </summary>
         [NameInMap("WorkgroupId")]
         [Validation(Required=false)]

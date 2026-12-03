@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
 {
     public class ModifyReplicationJobAttributeRequest : TeaModel {
         /// <summary>
-        /// <para>The namespace of the destination Docker container image. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</para>
+        /// <para>The Docker namespace. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testNamespace</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ContainerNamespace { get; set; }
 
         /// <summary>
-        /// <para>The repository that stores the destination Docker container image. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</para>
+        /// <para>The Docker image repository. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testRepository</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ContainerRepository { get; set; }
 
         /// <summary>
-        /// <para>The tag of the destination Docker container image. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</para>
+        /// <para>The Docker image tag. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CentOS:v1</para>
@@ -40,17 +40,17 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ContainerTag { get; set; }
 
         /// <summary>
-        /// <para>The information about the data disk.</para>
+        /// <para>The list of data cloud disks.</para>
         /// </summary>
         [NameInMap("DataDisk")]
         [Validation(Required=false)]
         public List<ModifyReplicationJobAttributeRequestDataDisk> DataDisk { get; set; }
         public class ModifyReplicationJobAttributeRequestDataDisk : TeaModel {
             /// <summary>
-            /// <para>The index of data disk N on the destination ECS instance. Valid values of N: 1 to 16.</para>
-            /// <para>Data disks on a destination ECS instance are arranged in a sequential order that starts from 1.</para>
+            /// <para>The index of the data cloud disk on the target ECS instance. Valid values: 1 to 16.</para>
+            /// <para>The initial value is 1.</para>
             /// <remarks>
-            /// <para> You can create a destination data disk only for a source server that has data disks.</para>
+            /// <para>You can only create target data cloud disks for data cloud disks that exist on the source server.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -61,14 +61,14 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
             public int? Index { get; set; }
 
             /// <summary>
-            /// <para>The information about partitions.</para>
+            /// <para>The partition list.</para>
             /// </summary>
             [NameInMap("Part")]
             [Validation(Required=false)]
             public List<ModifyReplicationJobAttributeRequestDataDiskPart> Part { get; set; }
             public class ModifyReplicationJobAttributeRequestDataDiskPart : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable block replication for partition N in the destination data disk. Valid values:</para>
+                /// <para>Specifies whether to enable block replication for partition N on target data cloud disk N. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>true</description></item>
                 /// <item><description>false</description></item>
@@ -82,9 +82,9 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
                 public bool? Block { get; set; }
 
                 /// <summary>
-                /// <para>The ID of partition N in the destination data disk.</para>
+                /// <para>The device identifier of partition N on target data cloud disk N.</para>
                 /// <remarks>
-                /// <para> The partitions in the destination data disk are arranged in the same sequential order as those in the source data disk.</para>
+                /// <para>For the actual value of N, refer to the partition device identifier of the migration source.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -95,9 +95,9 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
                 public string Device { get; set; }
 
                 /// <summary>
-                /// <para>The size of partition N in the destination data disk. Unit: bytes. The default value is equal to the corresponding size of the partition in the source data disk.</para>
+                /// <para>The size of partition N on target data cloud disk N. Unit: bytes. Default value: the size of the corresponding partition on the source data cloud disk.</para>
                 /// <remarks>
-                /// <para> The total size of all partitions in the destination data disk cannot exceed the size of the destination data disk.</para>
+                /// <para>The size of a partition cannot exceed the size of the data cloud disk, and the total size of all partitions on the same data cloud disk cannot exceed the size of the data cloud disk.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -110,9 +110,9 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
             }
 
             /// <summary>
-            /// <para>The size of the data disk on the destination ECS instance. Unit: GiB. Valid values: 20 to 32768.</para>
+            /// <para>The size of the data cloud disk on the target ECS instance. Unit: GiB. Valid values: 20 to 32768.</para>
             /// <remarks>
-            /// <para> The size of a destination data disk must be greater than the size of data in the source data disk. For example, if the source data disk has 500 GiB of storage space and 100 GiB of data, you must set this parameter to a value greater than 100.</para>
+            /// <para>The value of this parameter must be greater than the actual used space of the data cloud disk on the source server. For example, if the source data cloud disk is 500 GiB in size and 100 GiB is actually used, the value of this parameter must be greater than 100 GiB.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -125,8 +125,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         }
 
         /// <summary>
-        /// <para>The description of the migration job.</para>
-        /// <para>The description must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The description of the migration task. The description must be 2 to 128 characters in length and start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>This_is_my_migration_task</para>
@@ -136,8 +135,8 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The interval at which an incremental migration job runs. Unit: hour. Valid values: 1 to 168.</para>
-        /// <para>This parameter is required if you set the <c>RunOnce</c> parameter to false.</para>
+        /// <para>The interval at which the incremental migration task runs. Unit: hours. Valid values: 1 to 168.</para>
+        /// <para>This parameter is required when the <c>RunOnce</c> parameter is set to false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -147,13 +146,13 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public int? Frequency { get; set; }
 
         /// <summary>
-        /// <para>The name of the destination image. The name must meet the following requirements:</para>
+        /// <para>The name of the destination image delivered by the migration task. The name of the destination image must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>The name must be unique within an Alibaba Cloud region.</description></item>
-        /// <item><description>The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with <c>http://</c> or <c>https://</c>.</description></item>
+        /// <item><description>The image name must be unique within the same Alibaba Cloud region.</description></item>
+        /// <item><description>It must be 2 to 128 characters in length, must start with a letter or a Chinese character, and cannot start with <c>http://</c> or <c>https://</c>. It can contain digits, half-width colons (:), underscores (_), and hyphens (-).</description></item>
         /// </list>
         /// <remarks>
-        /// <para> If an image whose name is the same as that of the destination image already exists in the current region when the migration job is in progress, the system adds the migration job ID to the end of the image name by default. Example: ImageName-JobId.</para>
+        /// <para>If an image with the same name already exists in the current region when the migration task is running, the system automatically appends the migration task ID (JobId) to the image name as a suffix, such as ImageName-JobId.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -164,7 +163,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ImageName { get; set; }
 
         /// <summary>
-        /// <para>The destination instance ID.</para>
+        /// <para>The target instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp1f1dvfto1sigz5****</para>
@@ -174,7 +173,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the Resource Access Management (RAM) role that is attached to the intermediate instance.</para>
+        /// <para>The name of the RAM role for the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SMCAdmin</para>
@@ -184,13 +183,12 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string InstanceRamRole { get; set; }
 
         /// <summary>
-        /// <para>The type of the intermediate instance.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the ECS instance types.</para>
+        /// <para>The instance type of the intermediate instance.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the instance types provided by Elastic Compute Service (ECS) servers.</para>
         /// <list type="bullet">
-        /// <item><description>If you specify this parameter, SMC creates an intermediate instance of the specified instance type. If the specified instance type is unavailable, you cannot create the migration job.</description></item>
-        /// <item><description>If you do not specify this parameter, SMC selects an available instance type in a specific order to create an intermediate instance. For more information,</description></item>
+        /// <item><description>If you specify this parameter, the system uses this instance type to create the intermediate instance. If the inventory of this instance type is insufficient, the migration task fails to be created.</description></item>
+        /// <item><description>If you do not specify this parameter, the system by default selects an instance type in a specific order to create the intermediate instance. For more information, see <a href="https://help.aliyun.com/document_detail/121707.html">SMC FAQ: What are the instance types of intermediate instances?</a>.</description></item>
         /// </list>
-        /// <para>see the &quot;How does SMC create an intermediate instance?&quot; section of the &quot;FAQ&quot; topic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.c5.large</para>
@@ -200,7 +198,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>The migration job ID.</para>
+        /// <para>The ID of the migration task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -211,7 +209,17 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The launch template ID.</para>
+        /// <para>The LaunchParameters parameter takes effect only when TargetType is set to NewInstance.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{     &quot;regionId&quot;: &quot;cn-hangzhou&quot;,     &quot;zoneId&quot;: &quot;cn-hangzhou-i&quot;,     &quot;instanceType&quot;: &quot;ecs.c5.large&quot;,     &quot;diskCategory&quot;: &quot;cloud_essd&quot;,     &quot;diskPerformanceLevel&quot;: &quot;PL0&quot;,     &quot;diskEncrypted&quot;: true,     &quot;vpcId&quot;: &quot;vpc-xxx&quot;,     &quot;vSwitchId&quot;: &quot;vsw-xxx&quot;,     &quot;securityGroupId&quot;: &quot;sg-xxx&quot;,     &quot;internetMaxBandwidthOut&quot;: 10,     &quot;ipStrategy&quot;:&quot;auto&quot;,     &quot;autoStart&quot;: true }</para>
+        /// </summary>
+        [NameInMap("LaunchParameters")]
+        [Validation(Required=false)]
+        public string LaunchParameters { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the instance launch template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lt-bp16jovvln1cgaaq****</para>
@@ -221,7 +229,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string LaunchTemplateId { get; set; }
 
         /// <summary>
-        /// <para>The version number of the launch template.</para>
+        /// <para>The version of the instance launch template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Latest</para>
@@ -231,8 +239,8 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string LaunchTemplateVersion { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of images that are retained for an incremental migration job. Valid values: 1 to 10.</para>
-        /// <para>This parameter is required if you set the <c>RunOnce</c> parameter to false.</para>
+        /// <para>The maximum number of images retained by default for the incremental migration task. Valid values: 1 to 10.</para>
+        /// <para>This parameter is required when the <c>RunOnce</c> parameter is set to false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -242,10 +250,10 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public int? MaxNumberOfImageToKeep { get; set; }
 
         /// <summary>
-        /// <para>The name of the migration job. The name must meet the following requirements:</para>
+        /// <para>The name of the migration task. The name must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>The name must be unique.</description></item>
-        /// <item><description>The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with <c>http://</c> or <c>https://</c>.</description></item>
+        /// <item><description>The task name must be unique.</description></item>
+        /// <item><description>The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <c>http://</c> or <c>https://</c>. It can contain digits, colons (:), underscores (_), and hyphens (-).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -258,8 +266,8 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         /// <summary>
         /// <para>The network mode for data transmission. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: Data is transmitted over the Internet. Make sure that the source server can access the Internet.</description></item>
-        /// <item><description>2: Data is transmitted over a virtual private cloud (VPC). If you set this parameter to 2, you must specify the VSwitchId parameter. You can leave the VpcId parameter empty, the VPC ID can be queried by calling an operation.</description></item>
+        /// <item><description>0: Internet transmission mode. This mode requires that your source server can access the Internet. Migration data is transmitted over the Internet.</description></item>
+        /// <item><description>2: Internal network transmission mode. If you select this mode, you must specify the VSwitchId parameter. The VpcId parameter is optional because the service can query it internally through an API operation.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -274,14 +282,14 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The parameters of the replication driver. The parameters are fixed key-value pairs of the JSON format. The value can be up to 2,048 characters in length.</para>
-        /// <para>A replication driver is a tool that is used to replicate the data of a source server to an intermediate instance. The parameters vary based on the replication driver type. If you use a Server Migration Tool (SMT) driver, you can set the following parameters:</para>
+        /// <para>The parameter information of the replication driver. The parameter information is a JSON-formatted key-value pair with fixed keys. Maximum length: 2,048 characters.</para>
+        /// <para>A replication driver is a tool used to replicate data from the source server to the intermediate instance. Different replication drivers may support different parameters. The SMT replication driver currently supports the following parameters:</para>
         /// <list type="bullet">
-        /// <item><description>bandwidth_limit: the maximum bandwidth for data transmission.</description></item>
-        /// <item><description>compress_level: the compression ratio of data to be transmitted.</description></item>
-        /// <item><description>checksum: specifies whether to enable checksum verification</description></item>
+        /// <item><description>bandwidth_limit: the bandwidth limit for transmission speed.</description></item>
+        /// <item><description>compress_level: the compression ratio for transmission.</description></item>
+        /// <item><description>checksum: specifies whether to enable checksum verification.</description></item>
         /// </list>
-        /// <para>For more information about the replication driver, see the response parameter <c>SourceServers.ReplicationDriver</c> of the <a href="https://help.aliyun.com/document_detail/2402126.html">DescribeSourceServers</a> operation.</para>
+        /// <para>For the values of the replication driver, see the <c>SourceServers.ReplicationDriver</c> response parameter in <a href="https://help.aliyun.com/document_detail/2402126.html">DescribeSourceServers</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;bandwidth_limit&quot;:0,&quot;compress_level&quot;:1,&quot;checksum&quot;:true}</para>
@@ -295,10 +303,10 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The time when the migration job is executed. SMC starts the migration job at the specified time.</para>
-        /// <para>Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).</para>
+        /// <para>The scheduled start time of the migration task. SMC automatically starts the migration task at the specified time.</para>
+        /// <para>The time must follow the ISO 8601 standard and use UTC. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).</para>
         /// <remarks>
-        /// <para> If ScheduledStartTime is left empty, SMC does not automatically start the migration job. In this case, you must call the <a href="https://help.aliyun.com/document_detail/121823.html">StartReplicationJob</a> operation to start the migration job.</para>
+        /// <para>If the start time is left empty, SMC does not automatically start the migration task. You must call the <a href="https://help.aliyun.com/document_detail/121823.html">StartReplicationJob</a> operation to start the task.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -309,14 +317,14 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ScheduledStartTime { get; set; }
 
         /// <summary>
-        /// <para>The partition information of the system disk.</para>
+        /// <para>The partition list of the system cloud disk.</para>
         /// </summary>
         [NameInMap("SystemDiskPart")]
         [Validation(Required=false)]
         public List<ModifyReplicationJobAttributeRequestSystemDiskPart> SystemDiskPart { get; set; }
         public class ModifyReplicationJobAttributeRequestSystemDiskPart : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable block replication for partition N in the destination system disk. Valid values:</para>
+            /// <para>Specifies whether to enable block replication for partition N on the target system cloud disk. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true</description></item>
             /// <item><description>false</description></item>
@@ -330,9 +338,9 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
             public bool? Block { get; set; }
 
             /// <summary>
-            /// <para>The ID of partition N in the destination system disk.</para>
+            /// <para>The device identifier of partition N on the target system cloud disk.</para>
             /// <remarks>
-            /// <para> The partitions in the destination system disk are arranged in the same sequential order as those in the source system disk.</para>
+            /// <para>For the actual value of N, refer to the partition device identifier of the migration source.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -343,9 +351,9 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
             public string Device { get; set; }
 
             /// <summary>
-            /// <para>The size of partition N in the destination system disk. Unit: bytes. The default value is equal to the partition size of the source system disk.</para>
+            /// <para>The size of partition N on the target system cloud disk. Unit: bytes. Default value: the size of the corresponding partition on the source system cloud disk.</para>
             /// <remarks>
-            /// <para> The total size of all partitions in the destination system disk cannot exceed the size of the destination system disk.</para>
+            /// <para>The size of a partition cannot exceed the size of the system cloud disk, and the total size of all partitions on the system cloud disk cannot exceed the size of the system cloud disk.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -358,9 +366,9 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         }
 
         /// <summary>
-        /// <para>The system disk size of the destination ECS instance. Unit: GiB. Valid values: 20 to 500.</para>
+        /// <para>The size of the system cloud disk on the target ECS instance. Unit: GiB. Valid values: 20 to 500.</para>
         /// <remarks>
-        /// <para> The size of a destination data disk must be greater than the size of data in the source data disk. For example, if the source data disk has 500 GiB of storage space and 100 GiB of data, you must set this parameter to a value greater than 100.</para>
+        /// <para>The value of this parameter must be greater than the actual used space of the system cloud disk on the source server. For example, if the source system cloud disk is 500 GiB in size and 100 GiB is actually used, the value of this parameter must be greater than 100 GiB.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -371,19 +379,19 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public int? SystemDiskSize { get; set; }
 
         /// <summary>
-        /// <para>The type of destination to which the source server is migrated. You can modify the value only before the migration job starts. Valid values:</para>
+        /// <para>The target type for migration delivery. This parameter can only be modified before the migration task is started. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Image: After the migration job is complete, Server Migration Center (SMC) generates a destination Elastic Compute Service (ECS) image for the source server. You can use the image to create an ECS instance.</description></item>
-        /// <item><description>ContainerImage: After the migration job is complete, SMC generates a container image for the source server. You can use the container image in Container Registry.</description></item>
-        /// <item><description>TargetInstance: After the migration job is complete, SMC migrates the source server to the destination instance. If you set this parameter to TargetInstance, you must set the <c>InstanceId</c> parameter.</description></item>
+        /// <item><description>Image: After the migration succeeds, Server Migration Center (SMC) generates an Alibaba Cloud image for your source server. You can use this image to create an ECS instance to complete the migration to Alibaba Cloud.</description></item>
+        /// <item><description>ContainerImage: After the migration succeeds, SMC generates a container image for your source server. You can use this image in Container Registry.</description></item>
+        /// <item><description>TargetInstance: After the migration succeeds, SMC migrates your migration source directly to the target instance. When you set this parameter to TargetInstance, you must also specify the <c>InstanceId</c> parameter.</description></item>
         /// </list>
         /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>The value of this parameter is not case-sensitive.</description></item>
+        /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>The value of this parameter is not case-sensitive.</para>
-        /// </description></item>
-        /// <item><description><para>SMC does not allow you to migrate Windows servers or servers that run operating systems on the ARM architecture to Container Registry.</para>
-        /// </description></item>
+        /// <item><description>Windows and ARM-based operating systems do not support migration to container images.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -394,7 +402,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string TargetType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the vSwitch in the VPC.</para>
+        /// <para>The ID of the vSwitch in the specified VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsw-bp1ddbrxdlrcbim46****</para>
@@ -404,14 +412,14 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string VSwitchId { get; set; }
 
         /// <summary>
-        /// <para>The time when the migration job expires. You can schedule the migration job to expire 7 to 90 days after the job is created.</para>
+        /// <para>The expiration time of the migration task. Valid values: 7 days to 90 days after the migration task is created.</para>
         /// <list type="bullet">
-        /// <item><description>This parameter can be modified only if the migration job is in the Ready, Running, Stopped, InError, or Waiting state.</description></item>
-        /// <item><description>Specify the time in the ISO 8601 standard in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time must be in UTC. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).</description></item>
-        /// <item><description>If you do not specify this parameter, the migration job does not expire.</description></item>
-        /// <item><description>After a migration job expires, the job state changes to Expired. SMC retains the migration job for seven days after the job expires. After the job is retained for seven days, SMC deletes the migration job.</description></item>
+        /// <item><description>The expiration time can only be modified when the migration task is in the Ready, Running, Stopped, InError, or Waiting state.</description></item>
+        /// <item><description>The expiration time must follow the ISO 8601 standard and use UTC. The format is <c>YYYY-MM-DDThh:mm:ssZ</c>. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).</description></item>
+        /// <item><description>If the expiration time is left empty, the task is valid indefinitely.</description></item>
+        /// <item><description>After the task expires, it is marked as expired and retained for 7 days. The system automatically cleans it up after 7 days.</description></item>
         /// </list>
-        /// <para>By default, a migration job is valid for 30 days after it is created.</para>
+        /// <para>Default value: 30 days after the migration task is created, which means the default validity period of the migration task is 30 days after creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-06-04T13:35:00Z</para>
@@ -421,7 +429,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ValidTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC for which an Express Connect circuit or VPN gateway is configured.</para>
+        /// <para>The ID of the VPC that is configured with Express Connect or a VPN gateway.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-bp1vwnn14rqpyiczj****</para>

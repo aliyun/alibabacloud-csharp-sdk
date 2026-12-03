@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
 {
     public class StopReplicationJobRequest : TeaModel {
         /// <summary>
-        /// <para>The migration job ID.</para>
+        /// <para>The ID of the migration task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

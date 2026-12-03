@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workgroup.</para>
+        /// <para>The workgroup ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>w-***</para>
+        /// <para>w-bp10geepnj916e3d****</para>
         /// </summary>
         [NameInMap("WorkgroupId")]
         [Validation(Required=false)]

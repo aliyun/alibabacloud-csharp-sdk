@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The ID of the migration source. A workgroup can be associated with a maximum of 50 migration sources.</para>
+        /// <para>The migration source ID. A workgroup can be associated with up to 50 migration sources.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("SourceId")]
@@ -26,11 +26,11 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public List<string> SourceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workgroup.</para>
+        /// <para>The workgroup ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>w-***</para>
+        /// <para>w-bp10geepnj916e3d****</para>
         /// </summary>
         [NameInMap("WorkgroupId")]
         [Validation(Required=false)]

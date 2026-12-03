@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
 {
     public class DeleteSourceServerRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to forcibly delete the migration source. Valid values:</para>
+        /// <para>Specifies whether to force delete the migration source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: forcibly deletes the migration source and the migration job created for the migration source, and releases the intermediate resources of the migration job.</description></item>
-        /// <item><description>false: does not delete the migration source if a migration job is created for the migration source.</description></item>
+        /// <item><description>true: Force deletes the migration source, the associated migration tasks, and the intermediate resources of the tasks.</description></item>
+        /// <item><description>false: The migration source cannot be deleted if it is associated with a migration task.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The migration source ID.</para>
+        /// <para>The ID of the migration source.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

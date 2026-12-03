@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
 {
     public class CreateReplicationJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the migration job.</para>
+        /// <para>The ID of the migration task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>j-bp17bclvg344jlyt****</para>

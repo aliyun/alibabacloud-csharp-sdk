@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
 {
     public class CreateAccessTokenRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of times that the activation code can be used to import the information of migration sources. Valid values: 1 to 1000.</para>
+        /// <para>The maximum number of times that the activation code can be used to register migration sources. Valid values: 1 to 1000.</para>
         /// <para>Default value: 100.</para>
         /// 
         /// <b>Example:</b>
@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         /// <para>The description of the activation code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The description of the activation code.</para>
+        /// <para>这是导入迁移源激活码</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The name of the activation code. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
+        /// <para>The name of the activation code. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. The name can contain digits, colons (:), underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_name</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the activation code. The activation code can no longer be used to import the information of migration sources after the code expires. Unit: day. Valid values: 1 to 90.</para>
+        /// <para>The validity period of the activation code, in days. The activation code cannot be used to register new instances after it expires. Valid values: 1 to 90.</para>
         /// <para>Default value: 30.</para>
         /// 
         /// <b>Example:</b>

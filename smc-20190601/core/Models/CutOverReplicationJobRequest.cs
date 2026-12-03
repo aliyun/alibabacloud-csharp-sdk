@@ -29,10 +29,12 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to migrate full data for the last time. Valid Values:</para>
+        /// <para>Specifies whether to perform a final full data migration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: migrates full data for the last time.</description></item>
-        /// <item><description>false: does not migrate full data for the last time.</description></item>
+        /// <item><description><para>true: Performs a final full data migration.</para>
+        /// </description></item>
+        /// <item><description><para>false: Does not perform a final full data migration.</para>
+        /// </description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 

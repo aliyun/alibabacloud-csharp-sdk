@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The name of the migration source. The name must be 2 to 128 characters in length. It must start with a letter but cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
-        /// <para>This parameter is empty by default.</para>
+        /// <para>The name of the migration source. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
+        /// <para>Default value: empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testSourceServerName</para>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Minimum value: 1.</para>
+        /// <para>The page number of the returned migration source list. Pages start from page 1.</para>
         /// <para>Default value: 1.</para>
         /// 
         /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 50.</para>
+        /// <para>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 50.</para>
         /// <para>Default value: 10.</para>
         /// 
         /// <b>Example:</b>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The type of migration job that is associated with the migration source.</para>
+        /// <para>The type of the associated job.</para>
         /// </summary>
         [NameInMap("RelatedJobType")]
         [Validation(Required=false)]
         public List<string> RelatedJobType { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmw3ty5y7****</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The migration source ID. You can specify multiple IDs.</para>
+        /// <para>The IDs of the migration sources. You can specify multiple IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>s-bp1e2fsl57knvuug****</para>
@@ -88,12 +88,12 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public List<string> SourceId { get; set; }
 
         /// <summary>
-        /// <para>The state of the migration source. Valid values:</para>
+        /// <para>The status of the migration source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Unavailable: The migration source is inactive, or an error occurs in the migration source.</description></item>
-        /// <item><description>Available: The migration source is active.</description></item>
+        /// <item><description>Unavailable: The migration source is unavailable, including offline and error states.</description></item>
+        /// <item><description>Available: The migration source is online.</description></item>
         /// <item><description>InUse: The migration source is being migrated.</description></item>
-        /// <item><description>Deleting: The migration source is being deleted from Server Migration Center (SMC).</description></item>
+        /// <item><description>Deleting: The migration source is being deleted.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -104,15 +104,15 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The tag.</para>
+        /// <para>The tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<DescribeSourceServersRequestTag> Tag { get; set; }
         public class DescribeSourceServersRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.</para>
-            /// <para>You cannot specify an empty string as a tag key. The tag key can be up to 64 characters in length and cannot contain http:// or https://. The tag key cannot start with acs: or aliyun.</para>
+            /// <para>The tag key of the Server Migration Center (SMC) resource. Valid values of N: 1 to 20.</para>
+            /// <para>The tag key cannot be an empty string. The tag key can be up to 64 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -122,8 +122,8 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.</para>
-            /// <para>You can specify an empty string as a tag key. The tag value can be up to 64 characters in length and cannot contain http:// or https://.</para>
+            /// <para>The tag value of the SMC resource. Valid values of N: 1 to 20.</para>
+            /// <para>The tag value can be an empty string. The tag value can be up to 64 characters in length, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         }
 
         /// <summary>
-        /// <para>The workgroup ID.</para>
+        /// <para>The ID of the workgroup.</para>
         /// 
         /// <b>Example:</b>
         /// <para>w-bp1ja22kdqphehlj****</para>

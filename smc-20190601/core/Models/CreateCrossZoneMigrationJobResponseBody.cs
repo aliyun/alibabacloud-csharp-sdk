@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
 {
     public class CreateCrossZoneMigrationJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the migration job.</para>
+        /// <para>The migration job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>j-bp17bclvg344jlyt****</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
 {
     public class DescribeWorkgroupsRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the workgroup.</para>
+        /// <para>The workgroup name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Minimum value: 1. Default value: 1.</para>
+        /// <para>The page number of the workgroup list. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 50. Default value: 10.</para>
+        /// <para>The number of entries per page for a paged query. Maximum value: 50. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -48,12 +48,12 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The state of the workgroup. Valid values:</para>
+        /// <para>The status of the workgroup. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>NotStarted</description></item>
-        /// <item><description>InProgress</description></item>
-        /// <item><description>Cutover</description></item>
-        /// <item><description>Completed</description></item>
+        /// <item><description>NotStarted: not started</description></item>
+        /// <item><description>InProgress: in progress</description></item>
+        /// <item><description>Cutover: in cutover</description></item>
+        /// <item><description>Completed: completed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The tags of the reserved instance. You can specify up to 20 tags. If you specify multiple tags, the tag keys cannot be duplicated.</para>
+        /// <para>The tag array. Array length: 1 to 20. If the array contains multiple tag objects, the tag keys must be unique.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<DescribeWorkgroupsRequestTag> Tag { get; set; }
         public class DescribeWorkgroupsRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the workgroup. You cannot specify an empty string as a tag key. The tag key can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key of the workgroup. The tag key can be up to 128 characters in length. If you specify this parameter, the value cannot be an empty string. The value cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the workgroup. The tag value can be up to 128 characters in length, cannot be an empty string, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value of the workgroup. The tag value can be up to 128 characters in length. If you specify this parameter, the value can be an empty string. The value cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         }
 
         /// <summary>
-        /// <para>The workgroup IDs. You can specify up to 50 workgroup IDs.</para>
+        /// <para>The list of workgroup IDs. You can specify up to 50 workgroup IDs.</para>
         /// </summary>
         [NameInMap("WorkgroupId")]
         [Validation(Required=false)]

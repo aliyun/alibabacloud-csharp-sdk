@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The name of the migration source. The name must be 2 to 128 characters in length. The name must start with a letter and cannot start with <c>http://</c> or <c>https://</c>. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).</para>
+        /// <para>The name of the migration source. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with <c>http://</c> or <c>https://</c>. The name can contain digits, colons (:), underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>testSourceServerName</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The migration source ID.</para>
+        /// <para>The ID of the migration source.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

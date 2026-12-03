@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of N SMC resources. SMC resources include migration sources and jobs. Valid values of N: 1 to 50.</para>
+        /// <para>The ID of the SMC resource. SMC resources include migration sources and migration tasks. Valid values of N: 1 to 50.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -29,10 +29,12 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The type of the SMC resource. Valid values:</para>
+        /// <para>The SMC resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>sourceserver: migration source.</description></item>
-        /// <item><description>replicationjob: migration job.</description></item>
+        /// <item><description><para>sourceserver: migration source</para>
+        /// </description></item>
+        /// <item><description><para>replicationjob: migration task</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -44,7 +46,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tags.</para>
+        /// <para>The list of tags.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Tag")]
@@ -52,8 +54,8 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         public List<TagResourcesRequestTag> Tag { get; set; }
         public class TagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of tag N to be added to the SMC resource. Valid values of N: 1 to 20.</para>
-            /// <para>The tag key cannot be an empty string. It can be up to 64 characters in length and cannot start with acs: or aliyun. It cannot contain http:// or https://.</para>
+            /// <para>The tag key specified for the SMC resource. Valid values of N: 1 to 20.</para>
+            /// <para>If this parameter is specified, it cannot be an empty string. The tag key can be up to 64 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -63,8 +65,8 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of tag N to be added to the SMC resource. Valid values of N: 1 to 20.</para>
-            /// <para>The tag value can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.</para>
+            /// <para>The tag value specified for the SMC resource. Valid values of N: 1 to 20.</para>
+            /// <para>If this parameter is specified, it can be an empty string. The tag value can be up to 64 characters in length and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>

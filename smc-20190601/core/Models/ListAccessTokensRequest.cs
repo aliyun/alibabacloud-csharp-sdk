@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
 {
     public class ListAccessTokensRequest : TeaModel {
         /// <summary>
-        /// <para>The information about activation codes.</para>
+        /// <para>The collection of activation code information.</para>
         /// </summary>
         [NameInMap("AccessTokenId")]
         [Validation(Required=false)]
@@ -37,9 +37,12 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         /// <summary>
         /// <para>The status of the activation code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>activated</description></item>
-        /// <item><description>unactivated</description></item>
-        /// <item><description>expired</description></item>
+        /// <item><description><para>activated: Activated.</para>
+        /// </description></item>
+        /// <item><description><para>unactivated: Unactivated.</para>
+        /// </description></item>
+        /// <item><description><para>expired: Expired.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

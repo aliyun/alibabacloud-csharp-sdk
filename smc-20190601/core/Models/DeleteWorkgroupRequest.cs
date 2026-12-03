@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Smc20190601.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>w-***</para>
+        /// <para>w-bp10geepnj916e3d****</para>
         /// </summary>
         [NameInMap("WorkgroupId")]
         [Validation(Required=false)]
