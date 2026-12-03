@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeCdnLinkageRulesRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name of your website.</para>
+        /// <para>The domain name of the website service.</para>
         /// <remarks>
-        /// <para>The domain name must be added to your Anti-DDoS instance. Call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</para>
+        /// <para>The domain name must have a website traffic forwarding rule configured. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return for a paged query.</para>
+        /// <para>The page number Settings for paging in a paged query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page for a paged query.</para>
+        /// <para>The number of records to return on each page for paging in a paged query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the Anti-DDoS instance belongs in Resource Management. If you leave this parameter empty, the instance belongs to the default resource group.</para>
+        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>

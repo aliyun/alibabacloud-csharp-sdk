@@ -60,8 +60,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                 /// <summary>
                 /// <para>The type of the blocked line. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>ct</b>: China Telecom international line.</description></item>
-                /// <item><description><b>cut</b>: China Unicom international line.</description></item>
+                /// <item><description><b>ct</b>: China Telecom overseas line.</description></item>
+                /// <item><description><b>cut</b>: China Unicom overseas line.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

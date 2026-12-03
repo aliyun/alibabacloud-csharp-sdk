@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeL7GlobalRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name of the website service to operate on.</para>
+        /// <para>The domain name of the website service.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,10 +21,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The language type for the request and response messages. Valid values:</para>
+        /// <para>The language of the request and response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>zh: Chinese.</description></item>
-        /// <item><description>en: English.</description></item>
+        /// <item><description>zh: Chinese</description></item>
+        /// <item><description>en: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

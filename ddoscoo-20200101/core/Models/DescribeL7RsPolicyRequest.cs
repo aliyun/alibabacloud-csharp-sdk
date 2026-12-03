@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeL7RsPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name of the website to query.</para>
+        /// <para>The domain name of the website service to query.</para>
         /// <remarks>
-        /// <para>A forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query the domain names for which forwarding rules are configured.</para>
+        /// <para>The domain name must have a forwarding rule configured for the website service. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names that have forwarding rules configured for website services.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,17 +24,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>An array that consists of N addresses of origin servers to query. The maximum value of N is 200. You can specify up to 200 addresses.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1.<em><b>.</b></em>.1</para>
+        /// <para>The list of origin server addresses to query. Maximum value of N: 200, which means you can configure up to 200 origin server addresses.</para>
         /// </summary>
         [NameInMap("RealServers")]
         [Validation(Required=false)]
         public List<string> RealServers { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</para>
+        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.</para>
         /// <para>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</para>
         /// 
         /// <b>Example:</b>

@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             /// <para>The attack source IP address.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>218.<em><b>.</b></em>.24</para>
+            /// <para>218.XX.XX.24</para>
             /// </summary>
             [NameInMap("SrcIp")]
             [Validation(Required=false)]

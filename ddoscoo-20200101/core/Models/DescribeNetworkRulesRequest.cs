@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string ForwardProtocol { get; set; }
 
         /// <summary>
-        /// <para>The forward port.</para>
+        /// <para>The redirection port.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80</para>
@@ -34,10 +34,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? FrontendPort { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
-        /// <remarks>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
-        /// </remarks>
+        /// <para>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance. You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,7 +45,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The page number to return in a paging query. For example, set this parameter to <b>1</b> to return the first page of results.</para>
+        /// <para>The page number to return for a paginated query. For example, to query the first page of results, set the value to <b>1</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -59,7 +56,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records displayed on each page.</para>
+        /// <para>The number of entries to return on each page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public List<DescribeCnameReusesResponseBodyCnameReuses> CnameReuses { get; set; }
         public class DescribeCnameReusesResponseBodyCnameReuses : TeaModel {
             /// <summary>
-            /// <para>The reused canonical name value.</para>
+            /// <para>The reused CNAME value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4o6ep6q217k9****.aliyunddos0004.com</para>
@@ -39,10 +39,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             /// <summary>
             /// <para>Indicates whether CNAME reuse is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: disabled</para>
-            /// </description></item>
-            /// <item><description><para><b>1</b>: enabled</para>
-            /// </description></item>
+            /// <item><description><b>0</b>: Disabled.</description></item>
+            /// <item><description><b>1</b>: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

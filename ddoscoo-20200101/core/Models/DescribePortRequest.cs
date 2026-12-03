@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribePortRequest : TeaModel {
         /// <summary>
-        /// <para>The forward port to query. Valid values: <b>0</b> to <b>65535</b>.</para>
+        /// <para>The forwarding port to query. Valid values: <b>0</b> to <b>65535</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>55</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? FrontendPort { get; set; }
 
         /// <summary>
-        /// <para>The Forwarding Protocol type to query. Valid values:</para>
+        /// <para>The forwarding protocol type to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>tcp</b>: TCP protocol.</description></item>
-        /// <item><description><b>udp</b>: UDP protocol.</description></item>
+        /// <item><description><b>tcp</b>: TCP.</description></item>
+        /// <item><description><b>udp</b>: UDP.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance to query.</para>
         /// <remarks>
-        /// <para>You can invoke <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The page number to return in a paged query. For example, set this parameter to <b>1</b> to return the first page of results.</para>
+        /// <para>The page number to return in a paged query. For example, to query the first page of results, set the value to <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records on each page in a paged query.</para>
+        /// <para>The number of records to return on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

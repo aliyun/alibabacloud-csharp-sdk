@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>default</para>
+        /// <para>rg-acfm2pz25js****</para>
         /// </summary>
         [NameInMap("ResourceGroupId")]
         [Validation(Required=false)]

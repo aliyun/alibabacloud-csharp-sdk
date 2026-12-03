@@ -10,19 +10,16 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeWebCacheConfigsRequest : TeaModel {
         /// <summary>
-        /// <para>An array consisting of domain names for which you want to query the Static Page Caching configurations.</para>
+        /// <para>The list of domain names for which you want to query the configurations of the static page caching feature.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para><a href="http://www.aliyun.com">www.aliyun.com</a></para>
         /// </summary>
         [NameInMap("Domains")]
         [Validation(Required=false)]
         public List<string> Domains { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the instance belongs in Resource Management.</para>
-        /// <para>If you do not configure this parameter, the instance belongs to the default resource group.</para>
+        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management.</para>
+        /// <para>If you do not specify this parameter, the default resource group is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfm2pz25js****</para>

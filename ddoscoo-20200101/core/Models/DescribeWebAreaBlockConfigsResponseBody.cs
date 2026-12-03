@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeWebAreaBlockConfigsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The configuration information of the Location Blacklist feature (for domain names).</para>
+        /// <para>The Location Blacklist configurations for website services by domain name.</para>
         /// </summary>
         [NameInMap("AreaBlockConfigs")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>The information about the blocked regions.</para>
+            /// <para>The blocked regions.</para>
             /// </summary>
             [NameInMap("RegionList")]
             [Validation(Required=false)]
@@ -36,10 +36,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                 /// <summary>
                 /// <para>The blocking status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>0</b>: not blocked</para>
-                /// </description></item>
-                /// <item><description><para><b>1</b>: blocked</para>
-                /// </description></item>
+                /// <item><description><b>0</b>: Not blocked.</description></item>
+                /// <item><description><b>1</b>: Blocked.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

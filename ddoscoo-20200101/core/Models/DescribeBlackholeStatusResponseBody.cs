@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeBlackholeStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The blackhole filtering status information of the Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>The blackhole filtering status of the Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         [NameInMap("BlackholeStatus")]
         [Validation(Required=false)]
@@ -19,10 +19,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             /// <summary>
             /// <para>The blackhole filtering status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>blackhole</b>: Black Hole Activated</para>
-            /// </description></item>
-            /// <item><description><para><b>normal</b>: Normal</para>
-            /// </description></item>
+            /// <item><description><b>blackhole</b>: Black Hole Activated.</description></item>
+            /// <item><description><b>normal</b>: Normal.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -33,7 +31,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string BlackStatus { get; set; }
 
             /// <summary>
-            /// <para>The end time of blackhole filtering. This value is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The end time of blackhole filtering. The value is a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1540196323</para>
@@ -43,7 +41,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the Anti-DDoS Proxy instance.</para>
+            /// <para>The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>203.<em><b>.</b></em>.132</para>
@@ -53,7 +51,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string Ip { get; set; }
 
             /// <summary>
-            /// <para>The start time of blackhole filtering. This value is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The start time of blackhole filtering. The value is a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1540195323</para>

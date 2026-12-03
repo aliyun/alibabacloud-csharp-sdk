@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeWebPreciseAccessRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The precise access control rules for the website.</para>
+        /// <para>The accurate access control rules for website services.</para>
         /// </summary>
         [NameInMap("PreciseAccessConfigList")]
         [Validation(Required=false)]
@@ -34,14 +34,11 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public List<DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList> RuleList { get; set; }
             public class DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList : TeaModel {
                 /// <summary>
-                /// <para>The action that is performed on requests that match the rule. Valid values:</para>
+                /// <para>The action performed on matched requests. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>accept</b>: allows the requests.</para>
-                /// </description></item>
-                /// <item><description><para><b>block</b>: blocks the requests.</para>
-                /// </description></item>
-                /// <item><description><para><b>challenge</b>: triggers a JavaScript Challenge for the requests.</para>
-                /// </description></item>
+                /// <item><description><b>accept</b>: allow</description></item>
+                /// <item><description><b>block</b>: block</description></item>
+                /// <item><description><b>challenge</b>: challenge</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -50,6 +47,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                 [NameInMap("Action")]
                 [Validation(Required=false)]
                 public string Action { get; set; }
+
+                [NameInMap("CaseInsensitive")]
+                [Validation(Required=false)]
+                public bool? CaseInsensitive { get; set; }
 
                 /// <summary>
                 /// <para>The list of match conditions.</para>
@@ -69,21 +70,21 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                     public string Content { get; set; }
 
                     /// <summary>
-                    /// <para>The match conditions of the rule. The value is a JSON string. The value contains the following fields:</para>
+                    /// <para>The match conditions of the rule. The structure is as follows:</para>
                     /// <remarks>
-                    /// <para>If you specify multiple match conditions, the logical relation between these conditions is AND.</para>
+                    /// <para>If multiple match conditions are configured, the conditions are connected by the AND logical operator.</para>
                     /// </remarks>
                     /// <list type="bullet">
-                    /// <item><description><para><b>field</b>: The match field. This parameter is of the string type.</para>
+                    /// <item><description><para><b>field</b>: String. The match field.</para>
                     /// </description></item>
-                    /// <item><description><para><b>match_method</b>: The match method. This parameter is of the string type.</para>
+                    /// <item><description><para><b>match_method</b>: String. The match method.</para>
                     /// <remarks>
-                    /// <para>For more information about the valid values of <b>field</b> and <b>match_method</b>, see the &quot;Additional information about field and match_method&quot; section in this topic.</para>
+                    /// <para>For more information about the valid values of <b>field</b> and <b>match_method</b>, see the supplementary description below the request parameter table.</para>
                     /// </remarks>
                     /// </description></item>
-                    /// <item><description><para><b>content</b>: The match content. This parameter is of the string type.</para>
+                    /// <item><description><para><b>content</b>: String. The match content.</para>
                     /// </description></item>
-                    /// <item><description><para><b>header_name</b>: The name of the header field. This parameter is of the string type. This parameter is required only when <b>field</b> is set to <b>header</b>.</para>
+                    /// <item><description><para><b>header_name</b>: String. The name of the header field. This parameter takes effect only when <b>field</b> is set to <b>header</b>.</para>
                     /// </description></item>
                     /// </list>
                     /// </summary>
@@ -104,7 +105,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                     /// <summary>
                     /// <para>The name of the custom HTTP header field.</para>
                     /// <remarks>
-                    /// <para>This parameter is required only when <b>Field</b> is set to <b>header</b>.</para>
+                    /// <para>This parameter takes effect only when <b>Field</b> is set to <b>header</b>.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -127,7 +128,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The validity period of the rule. This value is a UNIX timestamp. Unit: seconds.</para>
+                /// <para>The expiration timestamp of the rule. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1598889600</para>
@@ -137,7 +138,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                 public long? ExpirePeriod { get; set; }
 
                 /// <summary>
-                /// <para>The validity period of the rule. Unit: seconds. This parameter is required only when the <b>action</b> of the rule is <b>block</b>. Requests that match the rule are blocked within the validity period. A value of <b>0</b> indicates that the rule is permanently valid.</para>
+                /// <para>The validity period of the rule. Unit: seconds. This parameter takes effect only when the match action of the rule is block (<b>action</b> is <b>block</b>). Access requests are blocked within the validity period. A value of <b>0</b> indicates that the rule permanently takes effect.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -159,10 +160,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                 /// <summary>
                 /// <para>The source of the rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>manual</b> (default): The rule is manually created.</para>
-                /// </description></item>
-                /// <item><description><para><b>clover</b>: The rule is automatically generated.</para>
-                /// </description></item>
+                /// <item><description><b>manual</b>: manually added (default)</description></item>
+                /// <item><description><b>clover</b>: automatically generated</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

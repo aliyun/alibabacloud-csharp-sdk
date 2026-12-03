@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class ModifyBlockStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The blocking period. Valid values: <b>15</b> to <b>43200</b>. Unit: minutes.</para>
+        /// <para>The blocking duration. Valid values: <b>15</b> to <b>43200</b>. Unit: minutes.</para>
         /// <remarks>
-        /// <para>If you set <b>Status</b> to <b>do</b>, you must also specify this parameter.</para>
+        /// <para>This parameter is required when <b>Status</b> is set to <b>do</b>, which indicates that near-origin traffic diversion is enabled.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,9 +23,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? Duration { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Anti-DDoS Proxy (Chinese Mainland) instance to manage.</para>
+        /// <para>The ID of the Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Proxy instances.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -37,21 +37,18 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>An array consisting of the Internet service provider (ISP) lines from which traffic is blocked.</para>
+        /// <para>The list of lines to block.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>ct</para>
         /// </summary>
         [NameInMap("Lines")]
         [Validation(Required=false)]
         public List<string> Lines { get; set; }
 
         /// <summary>
-        /// <para>Specifies the status of the Diversion from Origin Server policy. Valid values:</para>
+        /// <para>Specifies the status of near-origin traffic diversion. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>do</b>: enables the policy.</description></item>
-        /// <item><description><b>undo</b>: disables the policy.</description></item>
+        /// <item><description><b>do</b>: enables near-origin traffic diversion.</description></item>
+        /// <item><description><b>undo</b>: disables near-origin traffic diversion.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class AddAutoCcWhitelistRequest : TeaModel {
         /// <summary>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated.</para>
+        /// <para><b>[Deprecated]</b></para>
         /// <remarks>
-        /// <para>This parameter specifies the validity period of blacklist IP addresses. Whitelist IP addresses are permanently valid by default. You do not need to set this parameter.</para>
+        /// <para>This parameter specifies the validity period of a blacklisted IP address. Whitelisted IP addresses are permanently valid by default. You do not need to specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,9 +23,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? ExpireTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance for which you want to add whitelist IP addresses.</para>
+        /// <para>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance to which you want to add the whitelisted IP address.</para>
         /// <remarks>
-        /// <para>You can invoke <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -37,9 +37,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The configuration of the whitelist IP addresses to add. This parameter is a string that is converted from a JSON array. Each element in the JSON array is a whitelist IP struct that contains the following field:</para>
+        /// <para>The configuration of the IP address to be added to the whitelist. The value is a string that represents a JSON array. Each element in the JSON array is a whitelist IP address struct that contains the following parameters:</para>
         /// <list type="bullet">
-        /// <item><description><b>src</b>: String | Required | The IP address to add to the whitelist.</description></item>
+        /// <item><description><b>src</b>: String | Required | The IP address to be added to the whitelist.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

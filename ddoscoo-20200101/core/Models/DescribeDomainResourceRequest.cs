@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeDomainResourceRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name to query.</para>
+        /// <para>The domain name of the website to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the Anti-DDoS Pro instances to query.</para>
+        /// <para>The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to query.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
         public List<string> InstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. The default value is <b>1</b>.</para>
+        /// <para>The page number of the page to return in a paged query. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of forwarding rules per page.</para>
+        /// <para>The number of forwarding rules to return on each page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -47,12 +47,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The matching pattern for the query. Valid values:</para>
+        /// <para>The matching mode for the query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>fuzzy</b> (default): Specifies a fuzzy search.</para>
-        /// </description></item>
-        /// <item><description><para><b>exact</b>: Specifies an exact match.</para>
-        /// </description></item>
+        /// <item><description><b>fuzzy</b> (default): fuzzy match.</description></item>
+        /// <item><description><b>exact</b>: exact match.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

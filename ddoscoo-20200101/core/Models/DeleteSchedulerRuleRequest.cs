@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DeleteSchedulerRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</para>
+        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The name of the scheduling rule that you want to delete.</para>
+        /// <para>The name of the rule to delete.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

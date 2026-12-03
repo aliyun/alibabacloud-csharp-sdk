@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class ModifySceneDefensePolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the policy. The value is a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The time when the policy stops taking effect. Specify the time as a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The name of the policy.</para>
+        /// <para>The policy name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,9 +32,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The ID of the policy that you want to modify.</para>
+        /// <para>The ID of the policy to be modified.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/159382.html">DescribeSceneDefensePolicies</a> operation to query the IDs of all policies.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/159382.html">DescribeSceneDefensePolicies</a> operation to query all policy IDs.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string PolicyId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the policy. The value is a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The time when the policy starts to take effect. Specify the time as a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,11 +57,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The template of the policy. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><b>promotion</b>: important activity.</description></item>
-        /// <item><description><b>bypass</b>: all traffic forwarded.</description></item>
-        /// </list>
+        /// <para>The policy templatetype. Set the value to <b>promotion</b>, which indicates an important activity.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

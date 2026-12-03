@@ -10,19 +10,17 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeDomainCcProtectSwitchResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status of each protection feature for the website.</para>
+        /// <para>The enabling status of each protection feature for the website services.</para>
         /// </summary>
         [NameInMap("ProtectSwitchList")]
         [Validation(Required=false)]
         public List<DescribeDomainCcProtectSwitchResponseBodyProtectSwitchList> ProtectSwitchList { get; set; }
         public class DescribeDomainCcProtectSwitchResponseBodyProtectSwitchList : TeaModel {
             /// <summary>
-            /// <para>The mode of AI-powered protection. Valid values:</para>
+            /// <para>The mode of AI-based intelligent protection. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>watch</b>: Warning mode</para>
-            /// </description></item>
-            /// <item><description><para><b>defense</b>: Defense mode</para>
-            /// </description></item>
+            /// <item><description><b>watch</b>: warning mode</description></item>
+            /// <item><description><b>defense</b>: defense mode</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -33,12 +31,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string AiMode { get; set; }
 
             /// <summary>
-            /// <para>The status of the AI-powered protection feature. Valid values:</para>
+            /// <para>The enabling status of the AI-based intelligent protection feature. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: Disabled</para>
-            /// </description></item>
-            /// <item><description><para><b>1</b>: Enabled</para>
-            /// </description></item>
+            /// <item><description><b>0</b>: disabled</description></item>
+            /// <item><description><b>1</b>: enabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -49,14 +45,11 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? AiRuleEnable { get; set; }
 
             /// <summary>
-            /// <para>The level of AI-powered protection. Valid values:</para>
+            /// <para>The level of AI-based intelligent protection. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>level30</b>: Loose</para>
-            /// </description></item>
-            /// <item><description><para><b>level60</b>: Normal</para>
-            /// </description></item>
-            /// <item><description><para><b>level90</b>: Strict</para>
-            /// </description></item>
+            /// <item><description><b>level30</b>: loose</description></item>
+            /// <item><description><b>level60</b>: normal</description></item>
+            /// <item><description><b>level90</b>: strict</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -67,12 +60,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string AiTemplate { get; set; }
 
             /// <summary>
-            /// <para>The status of the blacklists and whitelists feature. Valid values:</para>
+            /// <para>The enabling status of the blacklists and whitelists feature. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: Disabled</para>
-            /// </description></item>
-            /// <item><description><para><b>1</b>: Enabled</para>
-            /// </description></item>
+            /// <item><description><b>0</b>: disabled</description></item>
+            /// <item><description><b>1</b>: enabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -83,12 +74,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? BlackWhiteListEnable { get; set; }
 
             /// <summary>
-            /// <para>The status of custom CC rules. Valid values:</para>
+            /// <para>The enabling status of custom HTTP flood rules. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: Disabled</para>
-            /// </description></item>
-            /// <item><description><para><b>1</b>: Enabled</para>
-            /// </description></item>
+            /// <item><description><b>0</b>: disabled</description></item>
+            /// <item><description><b>1</b>: enabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -99,12 +88,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? CcCustomRuleEnable { get; set; }
 
             /// <summary>
-            /// <para>The status of the rate limiting (CC protection) feature. Valid values:</para>
+            /// <para>The enabling status of the frequency control (HTTP flood mitigation) feature. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: Disabled</para>
-            /// </description></item>
-            /// <item><description><para><b>1</b>: Enabled</para>
-            /// </description></item>
+            /// <item><description><b>0</b>: disabled</description></item>
+            /// <item><description><b>1</b>: enabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -115,12 +102,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? CcEnable { get; set; }
 
             /// <summary>
-            /// <para>The status of the global switch for custom and precise CC protection. Valid values:</para>
+            /// <para>The enabling status of custom and accurate HTTP flood mitigation. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>open</b>: Enabled</para>
-            /// </description></item>
-            /// <item><description><para><b>close</b>: Disabled</para>
-            /// </description></item>
+            /// <item><description><b>open</b>: enabled</description></item>
+            /// <item><description><b>close</b>: disabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -131,16 +116,12 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string CcGlobalSwitch { get; set; }
 
             /// <summary>
-            /// <para>The CC protection mode. Valid values:</para>
+            /// <para>The HTTP flood defense pattern. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>default</b>: Normal</para>
-            /// </description></item>
-            /// <item><description><para><b>gf_under_attack</b>: Emergency</para>
-            /// </description></item>
-            /// <item><description><para><b>gf_sos_verify</b>: Strict</para>
-            /// </description></item>
-            /// <item><description><para><b>gf_sos_enhance</b>: Very Strict</para>
-            /// </description></item>
+            /// <item><description><b>default</b>: normal</description></item>
+            /// <item><description><b>gf_under_attack</b>: emergency</description></item>
+            /// <item><description><b>gf_sos_verify</b>: strict</description></item>
+            /// <item><description><b>gf_sos_enhance</b>: very strict</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -161,12 +142,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>The status of the precise access control feature. Valid values:</para>
+            /// <para>The enabling status of the accurate access control feature. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: Disabled</para>
-            /// </description></item>
-            /// <item><description><para><b>1</b>: Enabled</para>
-            /// </description></item>
+            /// <item><description><b>0</b>: disabled</description></item>
+            /// <item><description><b>1</b>: enabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -177,12 +156,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? PreciseRuleEnable { get; set; }
 
             /// <summary>
-            /// <para>The status of the Location Blacklist (Domain Names) feature. Valid values:</para>
+            /// <para>The enabling status of the location blacklist feature for the domain name. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: Disabled</para>
-            /// </description></item>
-            /// <item><description><para><b>1</b>: Enabled</para>
-            /// </description></item>
+            /// <item><description><b>0</b>: disabled</description></item>
+            /// <item><description><b>1</b>: enabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -195,7 +172,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This ID is unique to the request. Use the request ID to troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CF33B4C3-196E-4015-AADD-5CAD00057B80</para>

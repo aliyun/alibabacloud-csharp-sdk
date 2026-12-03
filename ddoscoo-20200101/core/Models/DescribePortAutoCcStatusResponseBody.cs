@@ -10,18 +10,18 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribePortAutoCcStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>An array that consists of the configurations of the Intelligent Protection policy.</para>
+        /// <para>The configuration information of AI-based intelligent protection for non-website services.</para>
         /// </summary>
         [NameInMap("PortAutoCcStatus")]
         [Validation(Required=false)]
         public List<DescribePortAutoCcStatusResponseBodyPortAutoCcStatus> PortAutoCcStatus { get; set; }
         public class DescribePortAutoCcStatusResponseBodyPortAutoCcStatus : TeaModel {
             /// <summary>
-            /// <para>The mode of the Intelligent Protection policy. Valid values:</para>
+            /// <para>The mode of AI-based intelligent protection. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>normal</b></description></item>
-            /// <item><description><b>loose</b></description></item>
-            /// <item><description><b>strict</b></description></item>
+            /// <item><description><b>normal</b>: Normal.</description></item>
+            /// <item><description><b>loose</b>: Loose.</description></item>
+            /// <item><description><b>strict</b>: Strict.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -32,10 +32,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string Mode { get; set; }
 
             /// <summary>
-            /// <para>The status of the Intelligent Protection policy. Valid values:</para>
+            /// <para>The status of the AI-based intelligent protection switch. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>on</b>: enabled</description></item>
-            /// <item><description><b>off</b>: disabled</description></item>
+            /// <item><description><b>on</b>: Enabled.</description></item>
+            /// <item><description><b>off</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -46,11 +46,11 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string Switch { get; set; }
 
             /// <summary>
-            /// <para>The protection mode for ports 80 and 443. Valid values:</para>
+            /// <para>The protection pattern for ports 80 and 443. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>normal</b></description></item>
-            /// <item><description><b>loose</b></description></item>
-            /// <item><description><b>strict</b></description></item>
+            /// <item><description><b>normal</b>: Normal.</description></item>
+            /// <item><description><b>loose</b>: Loose.</description></item>
+            /// <item><description><b>strict</b>: Strict.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -61,10 +61,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string WebMode { get; set; }
 
             /// <summary>
-            /// <para>The status of the Intelligent Protection policy for ports 80 and 443. Valid values:</para>
+            /// <para>The status of the protection switch for ports 80 and 443. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>on</b>: enabled</description></item>
-            /// <item><description><b>off</b>: disabled</description></item>
+            /// <item><description><b>on</b>: Enabled.</description></item>
+            /// <item><description><b>off</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

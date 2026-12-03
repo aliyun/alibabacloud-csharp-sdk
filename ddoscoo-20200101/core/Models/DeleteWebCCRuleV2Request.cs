@@ -10,10 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DeleteWebCCRuleV2Request : TeaModel {
         /// <summary>
-        /// <para>The domain name of the website.</para>
-        /// <remarks>
-        /// <para>A forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</para>
-        /// </remarks>
+        /// <para>The domain name of the website service. The domain name must have a forwarding rule configured for website services. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -24,12 +21,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The source of the rule. Valid values:</para>
+        /// <para>The source of the rules. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>manual</b> (default): manually created.</para>
-        /// </description></item>
-        /// <item><description><para><b>clover</b>: automatically created. Specify this value when you want to delete intelligent protection rules.</para>
-        /// </description></item>
+        /// <item><description><b>manual</b>: Manually added. This is the default value.</description></item>
+        /// <item><description><b>clover</b>: Automatically generated. Specify this value to delete intelligent rules.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -40,10 +35,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The names of the rules that you want to delete.</para>
+        /// <para>The names of the rules to delete.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;trdsss\&quot;]</para>
+        /// <para>[&quot;trdsss&quot;]</para>
         /// </summary>
         [NameInMap("RuleNames")]
         [Validation(Required=false)]

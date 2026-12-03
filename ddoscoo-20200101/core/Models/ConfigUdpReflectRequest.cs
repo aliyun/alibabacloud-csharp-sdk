@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;UdpSports\&quot;:[17,19]}</para>
+        /// <para>{&quot;UdpSports&quot;:[17,19]}</para>
         /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeAttackAnalysisMaxQpsRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the query. Use the UNIX timestamp format. Unit: seconds.</para>
+        /// <para>The end time of the query. The value is a UNIX timestamp. Unit: seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,12 +20,18 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         [Validation(Required=false)]
         public long? EndTime { get; set; }
 
+        /// <summary>
+        /// <para>The IP address of the Anti-DDoS Proxy instance to query.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>203.107.XX.XX</para>
+        /// </summary>
         [NameInMap("Ip")]
         [Validation(Required=false)]
         public string Ip { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. Use the UNIX timestamp format. Unit: seconds.</para>
+        /// <para>The start time of the query. The value is a UNIX timestamp. Unit: seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

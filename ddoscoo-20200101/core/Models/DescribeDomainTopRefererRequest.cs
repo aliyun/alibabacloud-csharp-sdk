@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The domain name of the website service.</para>
         /// <remarks>
-        /// <para>The domain name must have a website traffic forwarding rule configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</para>
+        /// <para>The domain name must be configured with a traffic forwarding rule for the website service. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,9 +23,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. This value is a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The end time of the query. The value is a UNIX timestamp in seconds.</para>
         /// <remarks>
-        /// <para>The value must be on the hour or half hour.</para>
+        /// <para>The time must be accurate to the minute.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The number of data entries to return.</para>
+        /// <para>The number of entries to return.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -47,15 +47,25 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         [Validation(Required=false)]
         public long? Limit { get; set; }
 
+        /// <summary>
+        /// <para>The source of the queried data. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>block</b>: statistics on blocked access sources</description></item>
+        /// <item><description><b>visit</b>: statistics on normal access sources</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>block</para>
+        /// </summary>
         [NameInMap("QueryType")]
         [Validation(Required=false)]
         public string QueryType { get; set; }
 
         /// <summary>
-        /// <para>The region of the service. Valid values:</para>
+        /// <para>The service region. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>cn</b>: the Chinese mainland.</description></item>
-        /// <item><description><b>cn-hongkong</b>: outside the Chinese mainland.</description></item>
+        /// <item><description><b>cn</b>: the Chinese mainland</description></item>
+        /// <item><description><b>cn-hongkong</b>: outside the Chinese mainland</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -67,9 +77,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. This value is a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The start time of the query. The value is a UNIX timestamp in seconds.</para>
         /// <remarks>
-        /// <para>The value must be on the hour or half hour.</para>
+        /// <para>The time must be accurate to the minute.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

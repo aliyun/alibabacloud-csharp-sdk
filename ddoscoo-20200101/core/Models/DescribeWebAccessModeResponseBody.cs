@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeWebAccessModeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access mode information of website businesses.</para>
+        /// <para>The access mode information of the website services.</para>
         /// </summary>
         [NameInMap("DomainModes")]
         [Validation(Required=false)]
@@ -19,12 +19,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             /// <summary>
             /// <para>The access mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: A record access</para>
-            /// </description></item>
-            /// <item><description><para><b>1</b>: Anti-DDoS Proxy mode</para>
-            /// </description></item>
-            /// <item><description><para><b>2</b>: Back-to-origin mode</para>
-            /// </description></item>
+            /// <item><description><b>0</b>: A record</description></item>
+            /// <item><description><b>1</b>: Anti-DDoS mode</description></item>
+            /// <item><description><b>2</b>: back-to-origin mode</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

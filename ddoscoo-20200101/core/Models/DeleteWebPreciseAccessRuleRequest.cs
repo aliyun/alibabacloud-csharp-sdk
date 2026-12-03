@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DeleteWebPreciseAccessRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name of the website.</para>
+        /// <para>The domain name of the website service.</para>
         /// <remarks>
-        /// <para>A forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</para>
+        /// <para>A traffic forwarding rule for website services must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</para>
+        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>An array that consists of the names of rules to delete.</para>
+        /// <para>The names of the accurate access control rules to delete.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

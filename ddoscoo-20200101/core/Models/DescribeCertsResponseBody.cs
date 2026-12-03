@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public List<DescribeCertsResponseBodyCerts> Certs { get; set; }
         public class DescribeCertsResponseBodyCerts : TeaModel {
             /// <summary>
-            /// <para>The global certificate ID. The value is a string that consists of the certificate ID and the region ID, separated by a hyphen (-). For example, if the certificate ID is \<c>123\\</c> and the region is \<c>cn-hangzhou\\</c>, the value of \<c>CertIdentifier\\</c> is \<c>123-cn-hangzhou\\</c>.</para>
+            /// <para>The global certificate ID. The value is a string that consists of the certificate ID and the region ID, separated by a hyphen (-). For example, if the certificate ID is `123` and the region is `cn-hangzhou`, the value of `CertIdentifier` is `123-cn-hangzhou`.</para>
             /// 
             /// <b>Example:</b>
             /// <para>126345-ap-southeast-1</para>

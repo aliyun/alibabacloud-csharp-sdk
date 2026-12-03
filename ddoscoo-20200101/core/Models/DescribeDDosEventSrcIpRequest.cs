@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>203.<em><b>.</b></em>.199</para>
+        /// <para>203.XX.XX.199</para>
         /// </summary>
         [NameInMap("Ip")]
         [Validation(Required=false)]

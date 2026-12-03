@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeDomainResourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>39499F01-19D9-4EA4-A0E9-C6014BA5CDBE</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of web rules returned.</para>
+        /// <para>The total number of forwarding rules for website services returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,26 +30,24 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>An array of web rule configurations.</para>
+        /// <para>The configurations of the forwarding rules for website services.</para>
         /// </summary>
         [NameInMap("WebRules")]
         [Validation(Required=false)]
         public List<DescribeDomainResourceResponseBodyWebRules> WebRules { get; set; }
         public class DescribeDomainResourceResponseBodyWebRules : TeaModel {
             /// <summary>
-            /// <para>An array of IP addresses on the blocklist for the domain.</para>
+            /// <para>The IP addresses in the blacklist for the domain name.</para>
             /// </summary>
             [NameInMap("BlackList")]
             [Validation(Required=false)]
             public List<string> BlackList { get; set; }
 
             /// <summary>
-            /// <para>Whether CC protection is enabled. Valid values:</para>
+            /// <para>Indicates whether Frequency Control protection is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Enabled.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: Disabled.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: enabled.</description></item>
+            /// <item><description><b>false</b>: disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -60,12 +58,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public bool? CcEnabled { get; set; }
 
             /// <summary>
-            /// <para>Whether custom CC protection rules are enabled. Valid values:</para>
+            /// <para>Indicates whether custom Frequency Control protection is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Enabled.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: Disabled.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: enabled.</description></item>
+            /// <item><description><b>false</b>: disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -76,16 +72,12 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public bool? CcRuleEnabled { get; set; }
 
             /// <summary>
-            /// <para>The CC protection mode. Valid values:</para>
+            /// <para>The mode of Frequency Control protection. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>default</b>: normal mode</para>
-            /// </description></item>
-            /// <item><description><para><b>gf_under_attack</b>: Emergency mode</para>
-            /// </description></item>
-            /// <item><description><para><b>gf_sos_verify</b>: Strict mode</para>
-            /// </description></item>
-            /// <item><description><para><b>gf_sos_enhance</b>: Super Strict mode</para>
-            /// </description></item>
+            /// <item><description><b>default</b>: Normal mode.</description></item>
+            /// <item><description><b>gf_under_attack</b>: Emergency mode.</description></item>
+            /// <item><description><b>gf_sos_verify</b>: Strict mode.</description></item>
+            /// <item><description><b>gf_sos_enhance</b>: Super Strict mode.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -96,7 +88,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string CcTemplate { get; set; }
 
             /// <summary>
-            /// <para>The name of the SSL certificate used by the domain.</para>
+            /// <para>The name of the SSL certificate used by the domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>49944XX.pem</para>
@@ -106,7 +98,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string CertName { get; set; }
 
             /// <summary>
-            /// <para>The CNAME assigned to the domain by Anti-DDoS Pro.</para>
+            /// <para>The CNAME record assigned by Anti-DDoS Pro or Anti-DDoS Premium to the domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0ekb69x3j9wvXXXX.aliyunddosXXXX.com</para>
@@ -116,14 +108,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string Cname { get; set; }
 
             /// <summary>
-            /// <para>An array of custom cipher suites.</para>
+            /// <para>The custom cipher suites.</para>
             /// </summary>
             [NameInMap("CustomCiphers")]
             [Validation(Required=false)]
             public List<string> CustomCiphers { get; set; }
 
             /// <summary>
-            /// <para>The domain name.</para>
+            /// <para>The domain name of the website service.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -133,12 +125,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>Whether HTTP/2 is enabled. Valid values:</para>
+            /// <para>Indicates whether HTTP/2 is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Enabled.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: Disabled.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: enabled.</description></item>
+            /// <item><description><b>false</b>: disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -149,12 +139,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public bool? Http2Enable { get; set; }
 
             /// <summary>
-            /// <para>Whether forced HTTPS redirect is enabled. Valid values:</para>
+            /// <para>Indicates whether HTTPS force redirect is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Enabled.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: Disabled.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: enabled.</description></item>
+            /// <item><description><b>false</b>: disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -165,12 +153,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public bool? Http2HttpsEnable { get; set; }
 
             /// <summary>
-            /// <para>Whether HTTP back-to-source is enabled. Valid values:</para>
+            /// <para>Indicates whether HTTP back-to-origin is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Enabled.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: Disabled.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: enabled.</description></item>
+            /// <item><description><b>false</b>: disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -181,14 +167,11 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public bool? Https2HttpEnable { get; set; }
 
             /// <summary>
-            /// <para>The advanced HTTPS settings, formatted as a JSON string. These settings apply only when the domain uses HTTPS (the <c>ProxyType</c> value includes <c>https</c>). The string contains the following fields:</para>
+            /// <para>The advanced HTTPS settings. These settings take effect only when the website protocol type supports HTTPS (the value of <b>ProxyType</b> includes <b>https</b>). The value is a JSON string that contains the following fields:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Http2https</b>: integer. Specifies whether to enable forced HTTPS redirect. Valid values: <b>0</b> (disabled) and <b>1</b> (enabled).</para>
-            /// </description></item>
-            /// <item><description><para><b>Https2http</b>: integer. Specifies whether to enable HTTP back-to-source. Valid values: <b>0</b> (disabled) and <b>1</b> (enabled).</para>
-            /// </description></item>
-            /// <item><description><para><b>Http2</b>: integer. Specifies whether to enable HTTP/2. Valid values: <b>0</b> (disabled) and <b>1</b> (enabled).</para>
-            /// </description></item>
+            /// <item><description><b>Http2https</b>: Integer type | Indicates whether HTTPS force redirect is enabled. Valid values: <b>0</b> (disabled) and <b>1</b> (enabled).</description></item>
+            /// <item><description><b>Https2http</b>: Integer type | Indicates whether HTTP back-to-origin is enabled. Valid values: <b>0</b> (disabled) and <b>1</b> (enabled).</description></item>
+            /// <item><description><b>Http2</b>: Integer type | Indicates whether HTTP/2 is enabled. Valid values: <b>0</b> (disabled) and <b>1</b> (enabled).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -199,19 +182,17 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string HttpsExt { get; set; }
 
             /// <summary>
-            /// <para>An array of IDs for the Anti-DDoS Pro instances associated with the domain.</para>
+            /// <para>The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances associated with the domain name.</para>
             /// </summary>
             [NameInMap("InstanceIds")]
             [Validation(Required=false)]
             public List<string> InstanceIds { get; set; }
 
             /// <summary>
-            /// <para>Whether Online Certificate Status Protocol (OCSP) is enabled. Valid values:</para>
+            /// <para>Indicates whether Online Certificate Status Protocol (OCSP) is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Enabled.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: Disabled.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: enabled.</description></item>
+            /// <item><description><b>false</b>: disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -222,14 +203,11 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public bool? OcspEnabled { get; set; }
 
             /// <summary>
-            /// <para>The back-to-source load balancing algorithm. This algorithm determines how traffic is distributed to origin servers. Valid values:</para>
+            /// <para>The type of the back-to-origin load balancing algorithm. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>ip_hash</b>: IP Hash. This algorithm hashes the source IP address and routes all requests from the same IP address to the same origin server.</para>
-            /// </description></item>
-            /// <item><description><para><b>rr</b>: Round Robin. This algorithm distributes requests across origin servers in turn.</para>
-            /// </description></item>
-            /// <item><description><para><b>least_time</b>: Least Time. This algorithm uses intelligent DNS resolution to minimize end-to-end latency from the protection node to the origin server.</para>
-            /// </description></item>
+            /// <item><description><b>ip_hash</b>: IP hash algorithm. This algorithm maps requests based on the source IP addresses and directs all requests from the same IP address to the same origin server.</description></item>
+            /// <item><description><b>rr</b>: Round-robin algorithm. This algorithm is used to allocate requests to different origin servers in turn.</description></item>
+            /// <item><description><b>least_time</b>: Least-time algorithm. This algorithm uses intelligent DNS resolution capability to ensure the shortest latency for service traffic across the entire link from the protection node to the origin server when you forward the traffic back.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -240,12 +218,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string PolicyMode { get; set; }
 
             /// <summary>
-            /// <para>Whether Anti-DDoS Pro forwards traffic for the domain. Valid values:</para>
+            /// <para>Indicates whether Anti-DDoS Pro or Anti-DDoS Premium forwards traffic for the website service. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Forwarding is enabled.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: Forwarding is disabled.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: Traffic is forwarded.</description></item>
+            /// <item><description><b>false</b>: Traffic forwarding is stopped.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -256,30 +232,26 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public bool? ProxyEnabled { get; set; }
 
             /// <summary>
-            /// <para>An array of proxy configurations for the domain, each specifying a protocol and its associated ports.</para>
+            /// <para>The protocol and port configurations of the website.</para>
             /// </summary>
             [NameInMap("ProxyTypes")]
             [Validation(Required=false)]
             public List<DescribeDomainResourceResponseBodyWebRulesProxyTypes> ProxyTypes { get; set; }
             public class DescribeDomainResourceResponseBodyWebRulesProxyTypes : TeaModel {
                 /// <summary>
-                /// <para>The array of ports associated with the protocol.</para>
+                /// <para>The ports used by the website to provide external services.</para>
                 /// </summary>
                 [NameInMap("ProxyPorts")]
                 [Validation(Required=false)]
                 public List<string> ProxyPorts { get; set; }
 
                 /// <summary>
-                /// <para>The proxy protocol. Valid values:</para>
+                /// <para>The protocol type used by the website to provide external services. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>http</b>: HTTP</para>
-                /// </description></item>
-                /// <item><description><para><b>https</b>: HTTPS</para>
-                /// </description></item>
-                /// <item><description><para><b>websocket</b>: WebSocket</para>
-                /// </description></item>
-                /// <item><description><para><b>websockets</b>: WebSockets</para>
-                /// </description></item>
+                /// <item><description><b>http</b>: HTTP.</description></item>
+                /// <item><description><b>https</b>: HTTPS.</description></item>
+                /// <item><description><b>websocket</b>: WebSocket.</description></item>
+                /// <item><description><b>websockets</b>: WebSockets.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -292,14 +264,12 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             }
 
             /// <summary>
-            /// <para>The reason the domain is penalized. Valid values:</para>
+            /// <para>The reason why the domain name is penalized for violations. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>1</b>: The domain does not have an ICP filing.</para>
-            /// </description></item>
-            /// <item><description><para><b>2</b>: The business hosted on the domain does not meet regulatory requirements.</para>
-            /// </description></item>
+            /// <item><description><b>1</b>: The domain name does not have an ICP filing.</description></item>
+            /// <item><description><b>2</b>: The business operated by the domain name does not meet regulatory requirements.</description></item>
             /// </list>
-            /// <para>If both reasons apply, this parameter returns <b>2</b>.</para>
+            /// <para>If both reasons <b>1</b> and <b>2</b> apply, this parameter returns <b>2</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -309,12 +279,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? PunishReason { get; set; }
 
             /// <summary>
-            /// <para>Whether the domain is penalized. Valid values:</para>
+            /// <para>Indicates whether the domain name is penalized for violations. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: The domain is penalized. For more information, see the <c>PunishReason</c> parameter.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: The domain is not penalized.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: The domain name is penalized. You can check the <b>PunishReason</b> parameter for the specific reason.</description></item>
+            /// <item><description><b>false</b>: The domain name is not penalized.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -325,7 +293,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public bool? PunishStatus { get; set; }
 
             /// <summary>
-            /// <para>An array of origin server addresses.</para>
+            /// <para>The addresses of the origin servers.</para>
             /// </summary>
             [NameInMap("RealServers")]
             [Validation(Required=false)]
@@ -334,10 +302,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             /// <summary>
             /// <para>The address type of the origin server. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: IP address</para>
-            /// </description></item>
-            /// <item><description><para><b>1</b>: domain</para>
-            /// </description></item>
+            /// <item><description><b>0</b>: IP address.</description></item>
+            /// <item><description><b>1</b>: domain name.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -348,12 +314,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? RsType { get; set; }
 
             /// <summary>
-            /// <para>Whether TLS 1.3 is enabled. Valid values:</para>
+            /// <para>Indicates whether TLS 1.3 is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Enabled.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: Disabled.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: enabled.</description></item>
+            /// <item><description><b>false</b>: disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -364,16 +328,12 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public bool? Ssl13Enabled { get; set; }
 
             /// <summary>
-            /// <para>The cipher suite configuration type. Valid values:</para>
+            /// <para>The type of the cipher suite. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>default</b>: Custom</para>
-            /// </description></item>
-            /// <item><description><para><b>all</b>: All</para>
-            /// </description></item>
-            /// <item><description><para><b>strong</b>: Strong</para>
-            /// </description></item>
-            /// <item><description><para><b>improved</b>: Improved</para>
-            /// </description></item>
+            /// <item><description><b>default</b>: custom cipher suite.</description></item>
+            /// <item><description><b>all</b>: all cipher suites.</description></item>
+            /// <item><description><b>strong</b>: strong cipher suite.</description></item>
+            /// <item><description><b>improved</b>: enhanced cipher suite.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -384,14 +344,11 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string SslCiphers { get; set; }
 
             /// <summary>
-            /// <para>The minimum TLS protocol version. Valid values:</para>
+            /// <para>The TLS version. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>tls1.0</b>: TLS 1.0 and later versions.</para>
-            /// </description></item>
-            /// <item><description><para><b>tls1.1</b>: TLS 1.1 and later versions.</para>
-            /// </description></item>
-            /// <item><description><para><b>tls1.2</b>: TLS 1.2 and later versions.</para>
-            /// </description></item>
+            /// <item><description><b>tls1.0</b>: TLS 1.0 and later.</description></item>
+            /// <item><description><b>tls1.1</b>: TLS 1.1 and later.</description></item>
+            /// <item><description><b>tls1.2</b>: TLS 1.2 and later.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -402,7 +359,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string SslProtocols { get; set; }
 
             /// <summary>
-            /// <para>An array of IP addresses on the allowlist for the domain.</para>
+            /// <para>The IP addresses in the whitelist for the domain name.</para>
             /// </summary>
             [NameInMap("WhiteList")]
             [Validation(Required=false)]

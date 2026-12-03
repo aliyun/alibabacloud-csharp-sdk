@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeDomainAttackEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>An array that consists of the details of the DDoS attack event.</para>
+        /// <para>The information about DDoS attack events against website services.</para>
         /// </summary>
         [NameInMap("DomainAttackEvents")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>The time when the DDoS attack stopped. The value is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The end time of the attack. Specify a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1560320160</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The peak attack QPS.</para>
+            /// <para>The Peak Attack Throughput in queries per second (QPS).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public long? MaxQps { get; set; }
 
             /// <summary>
-            /// <para>The time when the DDoS attack started. The value is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The start time of the attack. Specify a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1560312900</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of returned DDoS attack events.</para>
+        /// <para>The total number of attack events.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

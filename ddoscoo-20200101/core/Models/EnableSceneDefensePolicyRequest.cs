@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class EnableSceneDefensePolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the policy that you want to enable.</para>
+        /// <para>The ID of the policy to enable.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/159382.html">DescribeSceneDefensePolicies</a> operation to query the IDs of all policies.</para>
+        /// <para>You can call <a href="https://help.aliyun.com/document_detail/159382.html">DescribeSceneDefensePolicies</a> to query all policy IDs.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

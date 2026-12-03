@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeDomainQPSListRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name of the website. If you do not specify this parameter, the statistics on the QPS of all domain names are queried.</para>
+        /// <para>The domain name of the website service to query. If you do not specify this parameter, the data of all domain names is queried.</para>
         /// <remarks>
-        /// <para>A forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</para>
+        /// <para>The domain name must be added to Anti-DDoS Pro and Anti-DDoS Premium. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names that are added to Anti-DDoS Pro and Anti-DDoS Premium.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,9 +23,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. The value is a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The end time of the query. Specify a UNIX timestamp. Unit: seconds.</para>
         /// <remarks>
-        /// <para>This UNIX timestamp must indicate a point in time that is accurate to the minute.</para>
+        /// <para>The time must be accurate to the minute.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The interval for returning data. Unit: seconds.</para>
+        /// <para>The time interval of the returned data. Unit: seconds. This parameter specifies the interval at which data points are returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,19 +48,20 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? Interval { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</para>
+        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.</para>
+        /// <para>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>default</para>
+        /// <para>rg-acfm2pz25js****</para>
         /// </summary>
         [NameInMap("ResourceGroupId")]
         [Validation(Required=false)]
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. The value is a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The start time of the query. Specify a UNIX timestamp. Unit: seconds.</para>
         /// <remarks>
-        /// <para>This UNIX timestamp must indicate a point in time that is accurate to the minute.</para>
+        /// <para>The time must be accurate to the minute.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

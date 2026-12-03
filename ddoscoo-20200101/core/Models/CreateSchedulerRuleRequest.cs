@@ -10,14 +10,18 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class CreateSchedulerRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The details of the CDN interaction rule. This parameter is a JSON format character string. The following list describes the structure:</para>
+        /// <para>The details of the CDN interaction rule. The value is a character string in JSON format. The structure is as follows:</para>
         /// <list type="bullet">
-        /// <item><description><b>ParamType</b>: Required. String type. The type of CDN interaction. Valid values: <b>cdn</b>, which indicates CDN interaction.</description></item>
-        /// <item><description><b>ParamData</b>: Required. Map type. The CDN interaction parameters. The following list describes the structure:<list type="bullet">
-        /// <item><description><b>Domain</b>: Required. String type. The CDN-accelerated domain name.</description></item>
-        /// <item><description><b>Cname</b>: Required. String type. The CNAME of the accelerated domain name.</description></item>
-        /// <item><description><b>AccessQps</b>: Required. Integer type. The access QPS threshold. If the QPS exceeds this threshold, traffic is switched to Anti-DDoS Pro and Anti-DDoS Premium.</description></item>
-        /// <item><description><b>UpstreamQps</b>: Optional. Integer type. The back-to-origin QPS threshold. If the QPS is lower than this threshold, traffic is switched to CDN.</description></item>
+        /// <item><description><b>ParamType</b>: the type of CDN interaction. This parameter is required and must be a character string. Valid values:<list type="bullet">
+        /// <item><description><b>cdn</b>: CDN interaction </description></item>
+        /// <item><description><b>dcdn</b>: DCDN interaction</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description><b>ParamData</b>: the parameters for CDN interaction. This parameter is required and must be a map. The structure is as follows:<list type="bullet">
+        /// <item><description><b>Domain</b>: the accelerated domain name in CDN. This parameter is required and must be a character string.</description></item>
+        /// <item><description><b>Cname</b>: the CNAME of the accelerated domain name. This parameter is required and must be a character string.</description></item>
+        /// <item><description><b>AccessQps</b>: the threshold for access QPS. This parameter is required and must be an integer. If the QPS exceeds the threshold, traffic is switched to Anti-DDoS Pro and Anti-DDoS Premium.</description></item>
+        /// <item><description><b>UpstreamQps</b>: the threshold for back-to-origin QPS. This parameter is optional and must be an integer. If the QPS is lower than the threshold, traffic is switched to CDN.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -30,7 +34,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Param { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</para>
+        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. By default, this parameter is empty, which indicates that the instance belongs to the default resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -54,8 +58,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <para>The type of the rule. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>2</b>: tiered protection</description></item>
-        /// <item><description><b>3</b>: acceleration for China-to-global traffic</description></item>
-        /// <item><description><b>5</b>: CDN interaction</description></item>
+        /// <item><description><b>3</b>: cross-border acceleration</description></item>
+        /// <item><description><b>5</b>: CDN or DCDN interaction</description></item>
         /// <item><description><b>6</b>: cloud service interaction</description></item>
         /// <item><description><b>8</b>: secure acceleration</description></item>
         /// </list>
@@ -69,24 +73,24 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? RuleType { get; set; }
 
         /// <summary>
-        /// <para>The details of the general interaction rule. This parameter is a JSON string that consists of the following characters. The following list describes the structure:</para>
+        /// <para>The details of the general interaction rule. The value is a character string in JSON format. The structure is as follows:</para>
         /// <list type="bullet">
-        /// <item><description><b>Type</b>: String type. Required. The format of the Resource for Interaction address. Valid values:<list type="bullet">
+        /// <item><description><b>Type</b>: the address format of the resource for interaction. This parameter is required and must be a character string. Valid values:<list type="bullet">
         /// <item><description><b>A</b>: IP address</description></item>
         /// <item><description><b>CNAME</b>: domain name</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>Value</b>: String type. Required. The address of the Resource for Interaction.</description></item>
-        /// <item><description><b>Priority</b>: Integer type. Required. The priority of the rule. Valid values: <b>0</b> to <b>100</b>. A larger value indicates a higher priority.</description></item>
-        /// <item><description><b>ValueType</b>: Integer type. Required. The type of the Resource for Interaction. Valid values:<list type="bullet">
-        /// <item><description><b>1</b>: IP Address of Anti-DDoS Proxy instance </description></item>
-        /// <item><description><b>2</b>: (Tiered protection) IP addresses of cloud resources</description></item>
-        /// <item><description><b>3</b>: (Sec-acceleration for China-to-global traffic) acceleration line IP address</description></item>
-        /// <item><description><b>5</b>: (CDN interaction) acceleration domain name</description></item>
-        /// <item><description><b>6</b>: (Cloud service interaction) IP addresses of cloud resources</description></item>
+        /// <item><description><b>Value</b>: the address of the resource for interaction. This parameter is required and must be a character string.</description></item>
+        /// <item><description><b>Priority</b>: the priority of the rule. This parameter is required and must be an integer. Valid values: <b>0</b> to <b>100</b>. A larger value indicates a higher priority.</description></item>
+        /// <item><description><b>ValueType</b>: the type of the resource for interaction. This parameter is required and must be an integer. Valid values:<list type="bullet">
+        /// <item><description><b>1</b>: IP address of Anti-DDoS Pro and Anti-DDoS Premium</description></item>
+        /// <item><description><b>2</b>: IP addresses of cloud resources (tiered protection)</description></item>
+        /// <item><description><b>3</b>: IP address of an acceleration line (cross-border acceleration)</description></item>
+        /// <item><description><b>5</b>: accelerated domain name (CDN interaction)</description></item>
+        /// <item><description><b>6</b>: IP addresses of cloud resources (cloud service interaction)</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>RegionId</b>: String type. Optional (required when <b>ValueType</b> is <b>2</b>). The region ID.</description></item>
+        /// <item><description><b>RegionId</b>: the region ID. This parameter is optional and must be a character string. It is required when <b>ValueType</b> is set to <b>2</b>.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

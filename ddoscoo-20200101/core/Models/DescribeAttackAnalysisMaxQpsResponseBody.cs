@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeAttackAnalysisMaxQpsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The peak value of the DDoS attack. Unit: QPS.</para>
+        /// <para>The peak QPS of DDoS attacks. Unit: QPS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>41652</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? Qps { get; set; }
 
         /// <summary>
-        /// <para>The ID of this request.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8DFB602D-1AAC-46C4-90F2-C84086E7A6E4</para>

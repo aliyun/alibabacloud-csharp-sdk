@@ -54,8 +54,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The forwarding configuration for request headers. This parameter is a JSON string of key-value pairs where the key is the header field name and the value is a boolean. Set the value to <c>true</c> to enable forwarding or <c>false</c> to disable it.</para>
         /// <para>Field description:</para>
-        /// <para><c>X-Client-IP</c>: Forwards the client\&quot;s real IP address.</para>
-        /// <para><c>X-True-IP</c>: Forwards the client\&quot;s connection IP address.</para>
+        /// <para><c>X-Client-IP</c>: Forwards the client&quot;s real IP address.</para>
+        /// <para><c>X-True-IP</c>: Forwards the client&quot;s connection IP address.</para>
         /// <para><c>Web-Server-Type</c>: Informs the back-end server about the type of front-end web server or proxy that is handling the request.</para>
         /// <para><c>WL-Proxy-Client-IP</c>: A request header specific to Oracle WebLogic Server that provides the same functionality as <c>X-Client-IP</c>.</para>
         /// <para><c>X-Forwarded-Proto</c>: Indicates the protocol used for the connection between the client and the first proxy.</para>

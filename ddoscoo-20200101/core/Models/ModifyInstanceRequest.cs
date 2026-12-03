@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string AddressType { get; set; }
 
         /// <summary>
-        /// <para>The burstable protection bandwidth (the Chinese mainland). Unit: Gbit/s.</para>
+        /// <para>The burstable protection bandwidth in the Chinese mainland. Unit: Gbit/s.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Bandwidth { get; set; }
 
         /// <summary>
-        /// <para>The basic protection bandwidth (the Chinese mainland). Unit: Gbit/s.</para>
+        /// <para>The basic protection bandwidth in the Chinese mainland. Unit: Gbit/s.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -54,10 +54,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string DomainCount { get; set; }
 
         /// <summary>
-        /// <para>The mitigation plan (the Chinese mainland). Valid values:</para>
+        /// <para>The mitigation plan in the Chinese mainland. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>coop</b>: Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).</description></item>
-        /// <item><description><b>advance</b>: Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).</description></item>
+        /// <item><description><b>coop</b>: indicates the Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.</description></item>
+        /// <item><description><b>advance</b>: indicates the Premium Edition of Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -68,10 +68,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string EditionSale { get; set; }
 
         /// <summary>
-        /// <para>The function version. Valid values:</para>
+        /// <para>The feature edition. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: standard features.</description></item>
-        /// <item><description><b>1</b>: enhanced features.</description></item>
+        /// <item><description><b>0</b>: Standard features.</description></item>
+        /// <item><description><b>1</b>: Enhanced features.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// <remarks>
-        /// <para>You can invoke <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -104,14 +104,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Upgrade</para>
+        /// <para>UPGRADE</para>
         /// </summary>
         [NameInMap("ModifyType")]
         [Validation(Required=false)]
         public string ModifyType { get; set; }
 
         /// <summary>
-        /// <para>The clean bandwidth (outside the Chinese mainland). Unit: Mbit/s.</para>
+        /// <para>The clean bandwidth outside the Chinese mainland. Unit: Mbit/s.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -141,12 +141,12 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string PortCount { get; set; }
 
         /// <summary>
-        /// <para>The mitigation plan (outside the Chinese mainland). Valid values:</para>
+        /// <para>The mitigation plan outside the Chinese mainland. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Insurance mitigation plan for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).</description></item>
-        /// <item><description><b>1</b>: Unlimited mitigation plan for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).</description></item>
-        /// <item><description><b>2</b>: acceleration line for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).</description></item>
-        /// <item><description><b>3</b>: secure acceleration line for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).</description></item>
+        /// <item><description><b>0</b>: indicates the Insurance mitigation plan of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.</description></item>
+        /// <item><description><b>1</b>: indicates the Unlimited mitigation plan of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.</description></item>
+        /// <item><description><b>2</b>: indicates the acceleration line of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.</description></item>
+        /// <item><description><b>3</b>: indicates the secure acceleration line of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -157,12 +157,11 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string ProductPlan { get; set; }
 
         /// <summary>
-        /// <para>The product type.</para>
-        /// <para>Valid values:</para>
+        /// <para>The product type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ddoscoo</b>: indicates that the China site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland) instance.</description></item>
-        /// <item><description><b>ddoscoo_intl</b>: indicates that the international site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland) instance.</description></item>
-        /// <item><description><b>ddosDip</b>: indicates that the China site account or international site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) instance.</description></item>
+        /// <item><description><b>ddoscoo</b>: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance in the Chinese mainland by using an Alibaba Cloud account on the China site.</description></item>
+        /// <item><description><b>ddoscoo_intl</b>: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance in the Chinese mainland by using an Alibaba Cloud account on the International site.</description></item>
+        /// <item><description><b>ddosDip</b>: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance outside the Chinese mainland by using an Alibaba Cloud account on the China site or International site.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -174,7 +173,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string ProductType { get; set; }
 
         /// <summary>
-        /// <para>The clean bandwidth (the Chinese mainland). Unit: Mbit/s.</para>
+        /// <para>The clean bandwidth in the Chinese mainland. Unit: Mbit/s.</para>
         /// 
         /// <b>Example:</b>
         /// <para>300</para>
@@ -184,9 +183,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string ServiceBandwidth { get; set; }
 
         /// <summary>
-        /// <para>The line resource of the instance (the Chinese mainland). Valid values:</para>
+        /// <para>The line resource of the instance in the Chinese mainland. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>coop-line-001</b>: eight-line BGP line for Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).</description></item>
+        /// <item><description><b>coop-line-001</b>: indicates the 8-line BGP line for Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

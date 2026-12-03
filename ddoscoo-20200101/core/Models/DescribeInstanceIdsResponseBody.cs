@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeInstanceIdsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The IDs, editions, remarks, and IP types of the Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <para>The IDs, editions, remarks, and IP address types of the Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
@@ -21,8 +21,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             /// <list type="bullet">
             /// <item><description><b>0</b>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Insurance Edition.</description></item>
             /// <item><description><b>1</b>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Unlimited Edition.</description></item>
-            /// <item><description><b>2</b>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Acceleration Line.</description></item>
-            /// <item><description><b>3</b>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Secure Acceleration Line.</description></item>
+            /// <item><description><b>2</b>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) acceleration line.</description></item>
+            /// <item><description><b>3</b>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) secure acceleration line.</description></item>
             /// <item><description><b>9</b>: Anti-DDoS Pro or Anti-DDoS Premium (the Chinese mainland) Professional Edition.</description></item>
             /// </list>
             /// 
@@ -44,10 +44,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The IP forwarding mode of the instance. Valid values:</para>
+            /// <para>The IP address forwarding mode of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>fnat</b>: The IP versions of the origin server and the client are the same. IPv4 client requests are forwarded to the IPv4 origin server, and IPv6 client requests are forwarded to the IPv6 origin server.</description></item>
-            /// <item><description><b>v6tov4</b>: Both IPv6 and IPv4 client requests are forwarded to the IPv4 origin server.</description></item>
+            /// <item><description><b>fnat</b>: The IP version of the origin server is the same as that of the client. Requests from IPv4 clients are forwarded to IPv4 origin servers, and requests from IPv6 clients are forwarded to IPv6 origin servers.</description></item>
+            /// <item><description><b>v6tov4</b>: Requests from both IPv6 and IPv4 clients are forwarded to IPv4 origin servers.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -60,8 +60,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             /// <summary>
             /// <para>The IP protocol version of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Ipv4</b>: IPv4.</description></item>
-            /// <item><description><b>Ipv6</b>: IPv6.</description></item>
+            /// <item><description><b>Ipv4</b>: IPv4</description></item>
+            /// <item><description><b>Ipv6</b>: IPv6</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>310A41FD-0990-5610-92E0-A6A55D7C6444</para>

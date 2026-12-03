@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string BackendPort { get; set; }
 
         /// <summary>
-        /// <para>The forward port. Valid values: <b>0</b> to <b>65535</b>.</para>
+        /// <para>The redirection port. Valid values: <b>0</b> to <b>65535</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -33,8 +33,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The forwarding protocol type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>tcp</b>: TCP protocol.</description></item>
-        /// <item><description><b>udp</b>: UDP protocol.</description></item>
+        /// <item><description><b>tcp</b>: TCP</description></item>
+        /// <item><description><b>udp</b>: UDP</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance to which the port forwarding rule belongs.</para>
         /// <remarks>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -59,15 +59,25 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         [Validation(Required=false)]
         public string InstanceId { get; set; }
 
+        /// <summary>
+        /// <para>The IP forwarding mode. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>v6tov4</b>: The IP versions of the origin server and the client are the same. IPv4 client requests are forwarded to an IPv4 origin server, and IPv6 client requests are forwarded to an IPv6 origin server.</description></item>
+        /// <item><description><b>fnat</b>: IPv6 client requests are forwarded to an IPv4 origin server.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>fnat</para>
+        /// </summary>
         [NameInMap("IpMode")]
         [Validation(Required=false)]
         public string IpMode { get; set; }
 
         /// <summary>
-        /// <para>The traffic redirection switch. Valid values:</para>
+        /// <para>Specifies whether to enable traffic redirection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: disabled.</description></item>
-        /// <item><description><b>1</b>: enabled.</description></item>
+        /// <item><description><b>0</b>: disabled</description></item>
+        /// <item><description><b>1</b>: enabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -78,7 +88,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? ProxyEnable { get; set; }
 
         /// <summary>
-        /// <para>The list of origin server IP addresses.</para>
+        /// <para>The list of origin IP addresses.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("RealServers")]

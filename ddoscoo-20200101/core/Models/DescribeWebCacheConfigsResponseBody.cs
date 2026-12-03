@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeWebCacheConfigsResponseBody : TeaModel {
         /// <summary>
-        /// <para>An array that consists of Static Page Caching configurations.</para>
+        /// <para>The configuration information of the static page caching feature.</para>
         /// </summary>
         [NameInMap("DomainCacheConfigs")]
         [Validation(Required=false)]
         public List<DescribeWebCacheConfigsResponseBodyDomainCacheConfigs> DomainCacheConfigs { get; set; }
         public class DescribeWebCacheConfigsResponseBodyDomainCacheConfigs : TeaModel {
             /// <summary>
-            /// <para>An array that consists of custom caching rules.</para>
+            /// <para>The configurations of custom cache rules.</para>
             /// </summary>
             [NameInMap("CustomRules")]
             [Validation(Required=false)]
@@ -36,9 +36,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                 /// <summary>
                 /// <para>The cache mode. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>standard</b>: The standard cache mode is used.</description></item>
-                /// <item><description><b>aggressive</b>: The enhanced cache mode is used.</description></item>
-                /// <item><description><b>bypass</b>: No data is cached.</description></item>
+                /// <item><description><b>standard</b>: Standard mode.</description></item>
+                /// <item><description><b>aggressive</b>: Strong Mode.</description></item>
+                /// <item><description><b>bypass</b>: No caching.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The path to the cached page.</para>
+                /// <para>The path of the cached page.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/blog/</para>
@@ -81,10 +81,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>The status of the Static Page Caching policy. Valid values:</para>
+            /// <para>The enabling status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: enabled</description></item>
-            /// <item><description><b>0</b>: disabled</description></item>
+            /// <item><description><b>1</b>: Enabled.</description></item>
+            /// <item><description><b>0</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -97,9 +97,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             /// <summary>
             /// <para>The cache mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>standard</b>: The standard cache mode is used.</description></item>
-            /// <item><description><b>aggressive</b>: The enhanced cache mode is used.</description></item>
-            /// <item><description><b>bypass</b>: No data is cached.</description></item>
+            /// <item><description><b>standard</b>: Standard mode.</description></item>
+            /// <item><description><b>aggressive</b>: Strong Mode.</description></item>
+            /// <item><description><b>bypass</b>: No caching.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class CreateSceneDefensePolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The end time when the policy takes effect. This value is a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The time when the policy stops taking effect. Specify the time in the UNIX timestamp format. Unit: milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The start time when the policy takes effect. This value is a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The time when the policy takes effect. Specify the time in the UNIX timestamp format. Unit: milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,11 +43,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The policy template. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><b>promotion</b>: Important Activity template.</description></item>
-        /// <item><description><b>bypass</b>: full forwarding.</description></item>
-        /// </list>
+        /// <para>The policy template type. Set the value to <b>promotion</b>, which indicates an important activity.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

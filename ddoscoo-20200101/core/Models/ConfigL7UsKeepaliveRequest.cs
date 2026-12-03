@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class ConfigL7UsKeepaliveRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name of the website service.</para>
+        /// <para>The domain name of the website.</para>
         /// <remarks>
-        /// <para>The domain name must have a website service forwarding rule configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</para>
+        /// <para>A traffic forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The idle timeout period of the persistent connection between the client and Anti-DDoS Proxy.</para>
+        /// <para>The idle timeout period for the keep-alive connection between the client and Anti-DDoS Proxy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -33,11 +33,11 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string DownstreamKeepalive { get; set; }
 
         /// <summary>
-        /// <para>The persistent connection settings for back-to-origin requests of Anti-DDoS Proxy. The value is a string that represents a JSON struct. The JSON struct contains the following fields:</para>
+        /// <para>The back-to-origin keep-alive settings for Anti-DDoS Proxy. The settings are specified as a JSON string. The JSON struct contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>enabled</b>: Boolean | Required | Specifies whether to enable persistent connections for back-to-origin requests.</description></item>
-        /// <item><description><b>keepalive_requests</b>: Integer | Required | The number of requests that can be sent over a persistent connection.</description></item>
-        /// <item><description><b>keepalive_timeout</b>: Integer | Required | The idle timeout period of a persistent connection.</description></item>
+        /// <item><description><b>enabled</b>: Boolean | Required | Specifies whether to enable the back-to-origin keep-alive feature.</description></item>
+        /// <item><description><b>keepalive_requests</b>: Integer | Required | The number of requests that can be reused over a keep-alive connection.</description></item>
+        /// <item><description><b>keepalive_timeout</b>: Integer | Required | The idle timeout period for a keep-alive connection.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

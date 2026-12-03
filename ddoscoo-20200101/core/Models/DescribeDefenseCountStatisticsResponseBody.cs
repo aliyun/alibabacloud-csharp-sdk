@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeDefenseCountStatisticsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The statistics on the number of advanced mitigation sessions.</para>
+        /// <para>The statistics on advanced mitigation sessions.</para>
         /// </summary>
         [NameInMap("DefenseCountStatistics")]
         [Validation(Required=false)]
         public DescribeDefenseCountStatisticsResponseBodyDefenseCountStatistics DefenseCountStatistics { get; set; }
         public class DescribeDefenseCountStatisticsResponseBodyDefenseCountStatistics : TeaModel {
             /// <summary>
-            /// <para>The number of advanced mitigation sessions that are used within the current calendar month.</para>
+            /// <para>The total number of advanced mitigation sessions used in the current calendar month, including the advanced mitigation sessions provided by the instance and the global advanced mitigation session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? DefenseCountTotalUsageOfCurrentMonth { get; set; }
 
             /// <summary>
-            /// <para>The number of available global advanced mitigation sessions for the Insurance mitigation plan.</para>
+            /// <para>The number of remaining advanced mitigation sessions of the Insurance mitigation plan in the global advanced mitigation session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? FlowPackCountRemain { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of advanced mitigation sessions available for the current calendar month. The advanced mitigation sessions include the advanced mitigation sessions that are provided free of charge and the global advanced mitigation sessions that you purchase.</para>
+            /// <para>The maximum number of advanced mitigation sessions that can be used in the current calendar month, including the advanced mitigation sessions provided by the instance and the global advanced mitigation session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? MaxUsableDefenseCountCurrentMonth { get; set; }
 
             /// <summary>
-            /// <para>The number of available global advanced mitigation sessions for the Secure Chinese Mainland Acceleration (Sec-CMA) mitigation plan.</para>
+            /// <para>The number of remaining advanced mitigation sessions for secure acceleration in the global advanced mitigation session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>

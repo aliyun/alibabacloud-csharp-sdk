@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class CreateSceneDefensePolicyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F65DF043-E0EB-4796-9467-23DDCDF92C1D</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <para>Indicates whether the policy is created. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: The policy is created.</description></item>
-        /// <item><description><b>false</b>: The policy failed to be created.</description></item>
+        /// <item><description><b>false</b>: The policy is not created.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

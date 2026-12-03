@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class ModifyWebAreaBlockRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name for which you want to configure geo-blocking.</para>
+        /// <para>The domain name to manage.</para>
         /// <remarks>
-        /// <para>The domain name must have a website forwarding rule configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</para>
+        /// <para>The domain name must have a forwarding rule configured for website services. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -26,18 +26,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The list of regions to block.</para>
         /// <remarks>
-        /// <para>If you do not set this parameter, the Location Blacklist (domain-specific) feature is shutdown.</para>
+        /// <para>If you do not specify this parameter, the Location Blacklist (for domain names) feature is disabled.</para>
         /// </remarks>
-        /// 
-        /// <b>Example:</b>
-        /// <para>CN-SHANGHAI</para>
         /// </summary>
         [NameInMap("Regions")]
         [Validation(Required=false)]
         public List<string> Regions { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</para>
+        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.</para>
         /// <para>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</para>
         /// 
         /// <b>Example:</b>

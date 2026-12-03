@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// <remarks>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The details of the whitelist IP, expressed as a JSON string with the following structure.</para>
+        /// <para>The details of the whitelisted IP addresses. The value is a JSON string with the following structure:</para>
         /// <list type="bullet">
-        /// <item><description><b>src: String</b> type, required, the whitelist IP.</description></item>
+        /// <item><description><b>src</b>: String. Required. The whitelisted IP address.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

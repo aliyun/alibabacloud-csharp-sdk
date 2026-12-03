@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeSchedulerRulesRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the returned page. For example, to query the results on the first page, enter <b>1</b>.</para>
+        /// <para>The page number to return for a paged query. For example, to query the first page of results, set the value to <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records displayed on each page.</para>
+        /// <para>The number of entries to return on each page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID of the Anti-DDoS Proxy instance in Resource Management. The default value is empty, which indicates that the instance belongs to the default resource group.</para>
+        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. By default, this parameter is empty, which indicates that the instance belongs to the default resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The rule name.</para>
+        /// <para>The name of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testrule</para>

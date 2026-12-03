@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;InstanceId\&quot;:\&quot;ddosDip-sg-4hr2b3l****\&quot;,\&quot;Protocol\&quot;:\&quot;udp\&quot;,\&quot;FrontendPort\&quot;:2020,\&quot;BackendPort\&quot;:2022,\&quot;PriRealServers\&quot;:[{\&quot;RealServer\&quot;:\&quot;192.0.2.1\&quot;},{\&quot;RealServer\&quot;:\&quot;192.0.2.2\&quot;}],\&quot;SecRealServers\&quot;:[{\&quot;RealServer\&quot;:\&quot;192.0.2.3\&quot;},{\&quot;RealServer\&quot;:\&quot;192.0.2.4\&quot;}],\&quot;CurrentRsIndex\&quot;:1}]</para>
+        /// <para>[{&quot;InstanceId&quot;:&quot;ddosDip-sg-4hr2b3l****&quot;,&quot;Protocol&quot;:&quot;udp&quot;,&quot;FrontendPort&quot;:2020,&quot;BackendPort&quot;:2022,&quot;PriRealServers&quot;:[{&quot;RealServer&quot;:&quot;192.0.2.1&quot;},{&quot;RealServer&quot;:&quot;192.0.2.2&quot;}],&quot;SecRealServers&quot;:[{&quot;RealServer&quot;:&quot;192.0.2.3&quot;},{&quot;RealServer&quot;:&quot;192.0.2.4&quot;}],&quot;CurrentRsIndex&quot;:1}]</para>
         /// </summary>
         [NameInMap("Listeners")]
         [Validation(Required=false)]

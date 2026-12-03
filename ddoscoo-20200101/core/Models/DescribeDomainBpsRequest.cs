@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The domain name of the website.</para>
         /// <remarks>
-        /// <para>A forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</para>
+        /// <para>A traffic forwarding rule for websites must be configured for the domain name. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,9 +23,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. This value is a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The end time of the request data to query. The time is expressed as a UNIX timestamp in seconds.</para>
         /// <remarks>
-        /// <para>This UNIX timestamp must indicate a point in time that is accurate to the minute.</para>
+        /// <para>The time must be specified in whole minutes.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The interval for returning data. Unit: seconds. Valid values are 300, 3600, and 86400. If the time span between StartTime and EndTime is less than 3 days, valid values are 300, 3600, and 86400. If the time span between StartTime and EndTime is from 3 to 30 days, valid values are 3600 and 86400. If the time span between StartTime and EndTime is 31 days or longer, the valid value is 86400. If you leave this parameter empty or specify an invalid value, the default value is used.</para>
+        /// <para>The time granularity of the queried data. Unit: seconds. Valid values: 300, 3600, and 86400. If the time range is less than 3 days, valid values are 300, 3600, and 86400. If the time range is 3 to 31 days, valid values are 3600 and 86400. If the time range is more than 31 days, the valid value is 86400. If this parameter is not specified or an unsupported value is specified, the default value is used.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,12 +48,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? Interval { get; set; }
 
         /// <summary>
-        /// <para>The region in which your service is deployed. Valid values:</para>
+        /// <para>The service region. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>cn</b>: a region in the Chinese mainland.</para>
-        /// </description></item>
-        /// <item><description><para><b>cn-hongkong</b>: a region outside the Chinese mainland.</para>
-        /// </description></item>
+        /// <item><description><b>cn</b>: the Chinese mainland.</description></item>
+        /// <item><description><b>cn-hongkong</b>: outside the Chinese mainland.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -65,9 +63,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. This value is a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The start time of the request data to query. The time is expressed as a UNIX timestamp in seconds.</para>
         /// <remarks>
-        /// <para>This UNIX timestamp must indicate a point in time that is accurate to the minute.</para>
+        /// <para>The time must be specified in whole minutes.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

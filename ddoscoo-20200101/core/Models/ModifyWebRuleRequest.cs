@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class ModifyWebRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name of the website business to operate.</para>
+        /// <para>The domain name of the website service.</para>
         /// <remarks>
-        /// <para>The domain name must have a website forwarding rule configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names that have website forwarding rules configured.</para>
+        /// <para>The domain name must have forwarding rules configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names that have forwarding rules configured.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,16 +24,16 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The HTTPS advanced settings, which take effect only when the website protocol type supports HTTPS (<b>ProxyType</b> includes <b>https</b>). This parameter is a string converted from a JSON struct that contains the following fields:</para>
+        /// <para>The advanced HTTPS settings. These settings take effect only when the website protocol type supports HTTPS (<b>ProxyType</b> includes <b>https</b>). The value is a JSON struct converted to a string. The JSON struct contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Http2https</b>: Integer type | Optional | Specifies whether to enable the HTTPS force redirect feature. Valid values: <b>0</b> (disabled) | <b>1</b> (enabled). Default value: 0 (disabled).</para>
-        /// <para>This is applicable when your website supports both HTTP and HTTPS protocols. After this setting is enabled, all HTTP requests will be forcibly converted to HTTPS requests and redirected to port 443 by default.</para>
+        /// <item><description><para><b>Http2https</b>: Integer | Optional | Specifies whether to enable the force redirect feature for HTTPS. Valid values: <b>0</b> (disable) and <b>1</b> (enable). Default value: <b>0</b>.</para>
+        /// <para>  This setting applies when your website supports both HTTP and HTTPS. After you enable this setting, all HTTP requests are forcibly redirected to HTTPS, and the default redirect port is 443.</para>
         /// </description></item>
-        /// <item><description><para><b>Https2http</b>: Integer type | Optional | Specifies whether to enable the HTTP back-to-origin feature. Valid values: <b>0</b> (disabled) | <b>1</b> (enabled). Default value: 0 (disabled).</para>
-        /// <para>This is applicable when your website does not support HTTPS back-to-origin. After this setting is enabled, all HTTPS protocol requests will be forwarded to the origin through HTTP (Websockets protocol requests will be forwarded through Websocket), and the default back-to-origin port is 80.</para>
+        /// <item><description><para><b>Https2http</b>: Integer | Optional | Specifies whether to enable back-to-origin over HTTP. Valid values: <b>0</b> (disable) and <b>1</b> (enable). Default value: <b>0</b>.</para>
+        /// <para>  This setting applies when your website does not support back-to-origin over HTTPS. After you enable this setting, all HTTPS requests are forwarded to the origin server over HTTP (WebSocket requests are forwarded over WebSocket), and the default back-to-origin port is 80.</para>
         /// </description></item>
-        /// <item><description><para><b>Http2</b>: Integer type | Optional | Specifies whether to enable the HTTP2.0 protocol type. Valid values: <b>0</b> (disabled) | <b>1</b> (enabled). Default value: 0 (disabled).</para>
-        /// <para>After this setting is enabled, the protocol version is HTTP2.0.</para>
+        /// <item><description><para><b>Http2</b>: Integer | Optional | Specifies whether to enable HTTP/2. Valid values: <b>0</b> (disable) and <b>1</b> (enable). Default value: <b>0</b>.</para>
+        /// <para>  After you enable this setting, the protocol version is HTTP/2.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -45,22 +45,17 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string HttpsExt { get; set; }
 
         /// <summary>
-        /// <para>The list of Anti-DDoS Proxy instance IDs to associate. You can associate up to 100 instances.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>ddoscoo-cn-mp91j1ao****</para>
+        /// <para>The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to associate. You can associate up to 100 instances.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
         public List<string> InstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The protocol information of the website forwarding rule. This parameter is a string converted from a JSON array. Each element in the JSON array is a JSON struct that contains the following fields:</para>
+        /// <para>The protocol information of the forwarding rules for the website service. The value is a JSON array converted to a string. Each element in the JSON array is a JSON struct that contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ProxyType</b>: String type | Required | The website protocol type. Valid values: <b>http</b> | <b>https</b> | <b>websocket</b> | <b>websockets</b>.</para>
-        /// </description></item>
-        /// <item><description><para><b>ProxyPorts</b>: array type | Required | The port numbers corresponding to the protocol.</para>
-        /// </description></item>
+        /// <item><description><b>ProxyType</b>: String | Required | The protocol type of the website. Valid values: <b>http</b>, <b>https</b>, <b>websocket</b>, and <b>websockets</b>.</description></item>
+        /// <item><description><b>ProxyPorts</b>: Array | Required | The port numbers corresponding to the protocol.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -74,17 +69,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The list of origin server addresses.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1.xxx.xxx.1</para>
         /// </summary>
         [NameInMap("RealServers")]
         [Validation(Required=false)]
         public List<string> RealServers { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID of the Anti-DDoS Proxy instance in Resource Management. Default value: empty, which indicates that the instance belongs to the default resource group.</para>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</para>
+        /// <para>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.</para>
+        /// <para>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfm2pz25js****</para>
@@ -96,10 +88,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The address type of the origin server. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: indicates the IP address of the origin server.</para>
-        /// </description></item>
-        /// <item><description><para><b>1</b>: indicates the domain name of the origin server. This is typically applicable to scenarios where other proxy services (such as WAF) are deployed between the origin server and Anti-DDoS Proxy, specifically referring to the redirect address of the proxy service (such as the WAF CNAME address).</para>
-        /// </description></item>
+        /// <item><description><b>0</b>: IP address of the origin server.</description></item>
+        /// <item><description><b>1</b>: Domain name of the origin server. This value is typically used when another proxy service, such as WAF, is deployed between the origin server and the Anti-DDoS Pro or Anti-DDoS Premium instance. It specifies the redirect address of the proxy service, such as the CNAME address of WAF.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

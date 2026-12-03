@@ -10,14 +10,11 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeWebAccessModeRequest : TeaModel {
         /// <summary>
-        /// <para>The domain names of website businesses.</para>
+        /// <para>The domain names of the website services.</para>
         /// <remarks>
-        /// <para>The domain names must have website forwarding rules configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</para>
+        /// <para>The domain names must have forwarding rules for website services configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para><a href="http://www.aliyun.com">www.aliyun.com</a></para>
         /// </summary>
         [NameInMap("Domains")]
         [Validation(Required=false)]

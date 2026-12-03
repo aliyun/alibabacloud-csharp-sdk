@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeDomainsResponseBody : TeaModel {
         /// <summary>
-        /// <para>An array consisting of details of the domain name for which the forwarding rules are configured.</para>
+        /// <para>The domain names for which website service forwarding rules are configured.</para>
         /// </summary>
         [NameInMap("Domains")]
         [Validation(Required=false)]

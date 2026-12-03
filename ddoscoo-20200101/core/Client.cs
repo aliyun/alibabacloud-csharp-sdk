@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "ddoscoo";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("ddoscoo", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -39,13 +42,13 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds IP addresses to the blacklist for an Anti-DDoS Pro instance.</para>
+        /// <para>Adds an IP address to the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS limit</h3>
-        /// <para>If you exceed the limit, your API calls are throttled, which may impact your business. To avoid throttling, call this operation at a reasonable rate.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -95,13 +98,13 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds IP addresses to the blacklist for an Anti-DDoS Pro instance.</para>
+        /// <para>Adds an IP address to the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS limit</h3>
-        /// <para>If you exceed the limit, your API calls are throttled, which may impact your business. To avoid throttling, call this operation at a reasonable rate.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -151,13 +154,13 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds IP addresses to the blacklist for an Anti-DDoS Pro instance.</para>
+        /// <para>Adds an IP address to the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS limit</h3>
-        /// <para>If you exceed the limit, your API calls are throttled, which may impact your business. To avoid throttling, call this operation at a reasonable rate.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -175,13 +178,13 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds IP addresses to the blacklist for an Anti-DDoS Pro instance.</para>
+        /// <para>Adds an IP address to the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS limit</h3>
-        /// <para>If you exceed the limit, your API calls are throttled, which may impact your business. To avoid throttling, call this operation at a reasonable rate.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -199,15 +202,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds whitelist IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation adds whitelist IP addresses for a single Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP addresses.
-        /// After whitelist IP addresses are added, they are permanently valid by default. If you no longer need the whitelist IP addresses, invoke <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> to clear the whitelist IP address list.</para>
+        /// <para>This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
+        /// By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> operation to clear the whitelist.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -257,15 +260,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds whitelist IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation adds whitelist IP addresses for a single Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP addresses.
-        /// After whitelist IP addresses are added, they are permanently valid by default. If you no longer need the whitelist IP addresses, invoke <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> to clear the whitelist IP address list.</para>
+        /// <para>This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
+        /// By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> operation to clear the whitelist.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -315,15 +318,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds whitelist IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation adds whitelist IP addresses for a single Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP addresses.
-        /// After whitelist IP addresses are added, they are permanently valid by default. If you no longer need the whitelist IP addresses, invoke <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> to clear the whitelist IP address list.</para>
+        /// <para>This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
+        /// By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> operation to clear the whitelist.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -341,15 +344,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds whitelist IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation adds whitelist IP addresses for a single Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP addresses.
-        /// After whitelist IP addresses are added, they are permanently valid by default. If you no longer need the whitelist IP addresses, invoke <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> to clear the whitelist IP address list.</para>
+        /// <para>This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
+        /// By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> operation to clear the whitelist.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -671,7 +674,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the switch and level of the Anti-DDoS Global Mitigation Policy mitigation policies.</para>
+        /// <para>Configures the enabling status and protection level of the Anti-DDoS Global Mitigation Policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -721,7 +724,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the switch and level of the Anti-DDoS Global Mitigation Policy mitigation policies.</para>
+        /// <para>Configures the enabling status and protection level of the Anti-DDoS Global Mitigation Policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -771,7 +774,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the switch and level of the Anti-DDoS Global Mitigation Policy mitigation policies.</para>
+        /// <para>Configures the enabling status and protection level of the Anti-DDoS Global Mitigation Policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -789,7 +792,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the switch and level of the Anti-DDoS Global Mitigation Policy mitigation policies.</para>
+        /// <para>Configures the enabling status and protection level of the Anti-DDoS Global Mitigation Policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -807,7 +810,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures an Anti-DDoS Global Mitigation Policy.</para>
+        /// <para>Configures the Anti-DDoS Global Mitigation Policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -853,7 +856,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures an Anti-DDoS Global Mitigation Policy.</para>
+        /// <para>Configures the Anti-DDoS Global Mitigation Policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -899,7 +902,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures an Anti-DDoS Global Mitigation Policy.</para>
+        /// <para>Configures the Anti-DDoS Global Mitigation Policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -917,7 +920,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures an Anti-DDoS Global Mitigation Policy.</para>
+        /// <para>Configures the Anti-DDoS Global Mitigation Policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1099,7 +1102,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the persistent connection settings for back-to-origin requests of a domain name.</para>
+        /// <para>Configures the back-to-origin keep-alive settings for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1149,7 +1152,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the persistent connection settings for back-to-origin requests of a domain name.</para>
+        /// <para>Configures the back-to-origin keep-alive settings for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1199,7 +1202,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the persistent connection settings for back-to-origin requests of a domain name.</para>
+        /// <para>Configures the back-to-origin keep-alive settings for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1217,7 +1220,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the persistent connection settings for back-to-origin requests of a domain name.</para>
+        /// <para>Configures the back-to-origin keep-alive settings for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2143,7 +2146,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies a custom rule for frequency control (HTTP flood mitigation) of website services.</para>
+        /// <para>Creates or modifies a custom rule for Frequency Control (CC protection) of website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2193,7 +2196,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies a custom rule for frequency control (HTTP flood mitigation) of website services.</para>
+        /// <para>Creates or modifies a custom rule for Frequency Control (CC protection) of website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2243,7 +2246,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies a custom rule for frequency control (HTTP flood mitigation) of website services.</para>
+        /// <para>Creates or modifies a custom rule for Frequency Control (CC protection) of website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2261,7 +2264,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies a custom rule for frequency control (HTTP flood mitigation) of website services.</para>
+        /// <para>Creates or modifies a custom rule for Frequency Control (CC protection) of website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2415,7 +2418,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the IP blacklist and whitelist for a website.</para>
+        /// <para>Configures IP address blacklists and whitelists for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2469,7 +2472,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the IP blacklist and whitelist for a website.</para>
+        /// <para>Configures IP address blacklists and whitelists for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2523,7 +2526,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the IP blacklist and whitelist for a website.</para>
+        /// <para>Configures IP address blacklists and whitelists for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2541,7 +2544,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the IP blacklist and whitelist for a website.</para>
+        /// <para>Configures IP address blacklists and whitelists for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3315,7 +3318,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Sec-Traffic Manager rule.</para>
+        /// <para>Creates a scheduling rule for Sec-Traffic Manager.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3373,7 +3376,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Sec-Traffic Manager rule.</para>
+        /// <para>Creates a scheduling rule for Sec-Traffic Manager.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3431,7 +3434,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Sec-Traffic Manager rule.</para>
+        /// <para>Creates a scheduling rule for Sec-Traffic Manager.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3449,7 +3452,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Sec-Traffic Manager rule.</para>
+        /// <para>Creates a scheduling rule for Sec-Traffic Manager.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3855,7 +3858,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a forwarding rule for a website.</para>
+        /// <para>Creates a forwarding rule for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3921,7 +3924,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a forwarding rule for a website.</para>
+        /// <para>Creates a forwarding rule for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3987,7 +3990,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a forwarding rule for a website.</para>
+        /// <para>Creates a forwarding rule for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4005,7 +4008,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a forwarding rule for a website.</para>
+        /// <para>Creates a forwarding rule for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4151,7 +4154,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes IP addresses from the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Deletes blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4201,7 +4204,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes IP addresses from the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Deletes blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4251,7 +4254,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes IP addresses from the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Deletes blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4269,7 +4272,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes IP addresses from the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Deletes blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4287,7 +4290,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes whitelist IPs for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Deletes the whitelisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4333,7 +4336,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes whitelist IPs for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Deletes the whitelisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4379,7 +4382,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes whitelist IPs for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Deletes the whitelisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4397,7 +4400,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes whitelist IPs for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Deletes the whitelisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4839,7 +4842,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scenario-specific custom policy.</para>
+        /// <para>Deletes a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4881,7 +4884,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scenario-specific custom policy.</para>
+        /// <para>Deletes a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4923,7 +4926,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scenario-specific custom policy.</para>
+        /// <para>Deletes a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4941,7 +4944,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scenario-specific custom policy.</para>
+        /// <para>Deletes a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4959,7 +4962,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scheduling rule of Sec-Traffic Manager.</para>
+        /// <para>Deletes a Sec-Traffic Manager scheduling rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5005,7 +5008,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scheduling rule of Sec-Traffic Manager.</para>
+        /// <para>Deletes a Sec-Traffic Manager scheduling rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5051,7 +5054,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scheduling rule of Sec-Traffic Manager.</para>
+        /// <para>Deletes a Sec-Traffic Manager scheduling rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5069,7 +5072,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scheduling rule of Sec-Traffic Manager.</para>
+        /// <para>Deletes a Sec-Traffic Manager scheduling rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5447,7 +5450,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes custom frequency control rules of a website.</para>
+        /// <para>Deletes custom Frequency Control (CC protection) rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5497,7 +5500,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes custom frequency control rules of a website.</para>
+        /// <para>Deletes custom Frequency Control (CC protection) rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5547,7 +5550,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes custom frequency control rules of a website.</para>
+        /// <para>Deletes custom Frequency Control (CC protection) rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5565,7 +5568,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes custom frequency control rules of a website.</para>
+        /// <para>Deletes custom Frequency Control (CC protection) rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5583,14 +5586,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the custom rules of the Static Page Caching policy for a website.</para>
+        /// <para>Deletes custom rules for the static page caching feature of websites.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DeleteWebCacheCustomRule operation to delete the custom rules of the Static Page Caching policy for a website.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation deletes custom rules for the static page caching feature of websites in batches.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5640,14 +5643,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the custom rules of the Static Page Caching policy for a website.</para>
+        /// <para>Deletes custom rules for the static page caching feature of websites.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DeleteWebCacheCustomRule operation to delete the custom rules of the Static Page Caching policy for a website.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation deletes custom rules for the static page caching feature of websites in batches.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5697,14 +5700,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the custom rules of the Static Page Caching policy for a website.</para>
+        /// <para>Deletes custom rules for the static page caching feature of websites.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DeleteWebCacheCustomRule operation to delete the custom rules of the Static Page Caching policy for a website.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation deletes custom rules for the static page caching feature of websites in batches.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5722,14 +5725,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the custom rules of the Static Page Caching policy for a website.</para>
+        /// <para>Deletes custom rules for the static page caching feature of websites.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DeleteWebCacheCustomRule operation to delete the custom rules of the Static Page Caching policy for a website.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation deletes custom rules for the static page caching feature of websites in batches.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5747,7 +5750,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the accurate access control rules that are created for a website.</para>
+        /// <para>Deletes accurate access control rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5797,7 +5800,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the accurate access control rules that are created for a website.</para>
+        /// <para>Deletes accurate access control rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5847,7 +5850,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the accurate access control rules that are created for a website.</para>
+        /// <para>Deletes accurate access control rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5865,7 +5868,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the accurate access control rules that are created for a website.</para>
+        /// <para>Deletes accurate access control rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6175,7 +6178,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak value (QPS) of DDoS attacks within a specified time period.</para>
+        /// <para>Queries the peak QPS of DDoS attacks within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6225,7 +6228,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak value (QPS) of DDoS attacks within a specified time period.</para>
+        /// <para>Queries the peak QPS of DDoS attacks within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6275,7 +6278,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak value (QPS) of DDoS attacks within a specified time period.</para>
+        /// <para>Queries the peak QPS of DDoS attacks within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6293,7 +6296,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak value (QPS) of DDoS attacks within a specified time period.</para>
+        /// <para>Queries the peak QPS of DDoS attacks within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6311,7 +6314,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the blacklisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Queries the blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6369,7 +6372,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the blacklisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Queries the blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6427,7 +6430,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the blacklisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Queries the blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6445,7 +6448,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the blacklisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Queries the blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6871,7 +6874,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the blackhole filtering status of an Anti-DDoS Proxy instance.</para>
+        /// <para>Queries the blackhole filtering status of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6913,7 +6916,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the blackhole filtering status of an Anti-DDoS Proxy instance.</para>
+        /// <para>Queries the blackhole filtering status of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6955,7 +6958,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the blackhole filtering status of an Anti-DDoS Proxy instance.</para>
+        /// <para>Queries the blackhole filtering status of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6973,7 +6976,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the blackhole filtering status of an Anti-DDoS Proxy instance.</para>
+        /// <para>Queries the blackhole filtering status of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6991,17 +6994,17 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
+        /// <para>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is used to query the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
+        /// <para>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</para>
         /// <remarks>
-        /// <para>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (Chinese Mainland).</para>
+        /// <para>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7047,17 +7050,17 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
+        /// <para>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is used to query the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
+        /// <para>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</para>
         /// <remarks>
-        /// <para>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (Chinese Mainland).</para>
+        /// <para>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7103,17 +7106,17 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
+        /// <para>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is used to query the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
+        /// <para>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</para>
         /// <remarks>
-        /// <para>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (Chinese Mainland).</para>
+        /// <para>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7131,17 +7134,17 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
+        /// <para>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is used to query the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
+        /// <para>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</para>
         /// <remarks>
-        /// <para>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (Chinese Mainland).</para>
+        /// <para>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.</para>
         /// </remarks>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7159,7 +7162,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the CDN interaction rule configurations for a specified domain name.</para>
+        /// <para>Queries the CDN interaction rule configurations for a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7213,7 +7216,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the CDN interaction rule configurations for a specified domain name.</para>
+        /// <para>Queries the CDN interaction rule configurations for a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7267,7 +7270,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the CDN interaction rule configurations for a specified domain name.</para>
+        /// <para>Queries the CDN interaction rule configurations for a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7285,7 +7288,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the CDN interaction rule configurations for a specified domain name.</para>
+        /// <para>Queries the CDN interaction rule configurations for a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7463,12 +7466,12 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the CNAME reuse information about websites.</para>
+        /// <para>Queries the CNAME reuse information for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to Anti-DDoS Proxy (Outside Chinese Mainland).</para>
+        /// <para>This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7514,12 +7517,12 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the CNAME reuse information about websites.</para>
+        /// <para>Queries the CNAME reuse information for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to Anti-DDoS Proxy (Outside Chinese Mainland).</para>
+        /// <para>This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7565,12 +7568,12 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the CNAME reuse information about websites.</para>
+        /// <para>Queries the CNAME reuse information for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to Anti-DDoS Proxy (Outside Chinese Mainland).</para>
+        /// <para>This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7588,12 +7591,12 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the CNAME reuse information about websites.</para>
+        /// <para>Queries the CNAME reuse information for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to Anti-DDoS Proxy (Outside Chinese Mainland).</para>
+        /// <para>This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8467,7 +8470,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak attack throughput of volumetric attacks (bps), connection flood attacks (cps), and web resource exhaustion attacks (qps).</para>
+        /// <para>Queries the peak attack throughput of volumetric attacks (bit/s), connection flood attacks (CPS), and web resource exhaustion attacks (QPS).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8517,7 +8520,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak attack throughput of volumetric attacks (bps), connection flood attacks (cps), and web resource exhaustion attacks (qps).</para>
+        /// <para>Queries the peak attack throughput of volumetric attacks (bit/s), connection flood attacks (CPS), and web resource exhaustion attacks (QPS).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8567,7 +8570,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak attack throughput of volumetric attacks (bps), connection flood attacks (cps), and web resource exhaustion attacks (qps).</para>
+        /// <para>Queries the peak attack throughput of volumetric attacks (bit/s), connection flood attacks (CPS), and web resource exhaustion attacks (QPS).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8585,7 +8588,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak attack throughput of volumetric attacks (bps), connection flood attacks (cps), and web resource exhaustion attacks (qps).</para>
+        /// <para>Queries the peak attack throughput of volumetric attacks (bit/s), connection flood attacks (CPS), and web resource exhaustion attacks (QPS).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8775,17 +8778,17 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance.</para>
+        /// <para>Queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeDefenseCountStatistics operation to query the information about advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance. For example, you can query the number of advanced mitigation sessions that are used within the current calendar month and the number of remaining advanced mitigation sessions.</para>
+        /// <para>This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.</para>
         /// <remarks>
-        /// <para> This operation is suitable only for Anti-DDoS Proxy (Outside Chinese Mainland).</para>
+        /// <para>Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</para>
         /// </remarks>
-        /// <h3><a href="#qps-"></a>QPS limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8827,17 +8830,17 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance.</para>
+        /// <para>Queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeDefenseCountStatistics operation to query the information about advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance. For example, you can query the number of advanced mitigation sessions that are used within the current calendar month and the number of remaining advanced mitigation sessions.</para>
+        /// <para>This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.</para>
         /// <remarks>
-        /// <para> This operation is suitable only for Anti-DDoS Proxy (Outside Chinese Mainland).</para>
+        /// <para>Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</para>
         /// </remarks>
-        /// <h3><a href="#qps-"></a>QPS limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8879,17 +8882,17 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance.</para>
+        /// <para>Queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeDefenseCountStatistics operation to query the information about advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance. For example, you can query the number of advanced mitigation sessions that are used within the current calendar month and the number of remaining advanced mitigation sessions.</para>
+        /// <para>This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.</para>
         /// <remarks>
-        /// <para> This operation is suitable only for Anti-DDoS Proxy (Outside Chinese Mainland).</para>
+        /// <para>Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</para>
         /// </remarks>
-        /// <h3><a href="#qps-"></a>QPS limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8907,17 +8910,17 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance.</para>
+        /// <para>Queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeDefenseCountStatistics operation to query the information about advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance. For example, you can query the number of advanced mitigation sessions that are used within the current calendar month and the number of remaining advanced mitigation sessions.</para>
+        /// <para>This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.</para>
         /// <remarks>
-        /// <para> This operation is suitable only for Anti-DDoS Proxy (Outside Chinese Mainland).</para>
+        /// <para>Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</para>
         /// </remarks>
-        /// <h3><a href="#qps-"></a>QPS limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9123,7 +9126,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of request packets received by the destination ports of the attacked IP address that is protected by Anti-DDoS Proxy.</para>
+        /// <para>Queries the packet count information of destination ports for attacked IP addresses in Anti-DDoS Pro and Anti-DDoS Premium.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9181,7 +9184,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of request packets received by the destination ports of the attacked IP address that is protected by Anti-DDoS Proxy.</para>
+        /// <para>Queries the packet count information of destination ports for attacked IP addresses in Anti-DDoS Pro and Anti-DDoS Premium.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9239,7 +9242,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of request packets received by the destination ports of the attacked IP address that is protected by Anti-DDoS Proxy.</para>
+        /// <para>Queries the packet count information of destination ports for attacked IP addresses in Anti-DDoS Pro and Anti-DDoS Premium.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9257,7 +9260,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of request packets received by the destination ports of the attacked IP address that is protected by Anti-DDoS Proxy.</para>
+        /// <para>Queries the packet count information of destination ports for attacked IP addresses in Anti-DDoS Pro and Anti-DDoS Premium.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9275,7 +9278,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack events launched against a website.</para>
+        /// <para>Queries attack events against website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9337,7 +9340,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack events launched against a website.</para>
+        /// <para>Queries attack events against website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9399,7 +9402,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack events launched against a website.</para>
+        /// <para>Queries attack events against website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9417,7 +9420,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack events launched against a website.</para>
+        /// <para>Queries attack events against website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9435,7 +9438,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bandwidths of a website.</para>
+        /// <para>Queries the bandwidth and traffic of a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9493,7 +9496,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bandwidths of a website.</para>
+        /// <para>Queries the bandwidth and traffic of a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9551,7 +9554,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bandwidths of a website.</para>
+        /// <para>Queries the bandwidth and traffic of a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9569,7 +9572,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bandwidths of a website.</para>
+        /// <para>Queries the bandwidth and traffic of a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9587,7 +9590,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of the CC protection feature for the specified domain names.</para>
+        /// <para>Queries the enabling status of the HTTP flood protection feature for specified domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9633,7 +9636,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of the CC protection feature for the specified domain names.</para>
+        /// <para>Queries the enabling status of the HTTP flood protection feature for specified domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9679,7 +9682,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of the CC protection feature for the specified domain names.</para>
+        /// <para>Queries the enabling status of the HTTP flood protection feature for specified domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9697,7 +9700,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of the CC protection feature for the specified domain names.</para>
+        /// <para>Queries the enabling status of the HTTP flood protection feature for specified domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10011,7 +10014,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on the queries per second (QPS) of a website.</para>
+        /// <para>Queries the QPS statistics for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10069,7 +10072,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on the queries per second (QPS) of a website.</para>
+        /// <para>Queries the QPS statistics for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10127,7 +10130,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on the queries per second (QPS) of a website.</para>
+        /// <para>Queries the QPS statistics for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10145,7 +10148,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on the queries per second (QPS) of a website.</para>
+        /// <para>Queries the QPS statistics for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10163,15 +10166,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the forwarding rule configuration for a web service.</para>
+        /// <para>Queries the configurations of forwarding rules for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API returns a paginated list of detailed configurations for your website forwarding rules, such as website domain name, protocol, HTTPS settings, and CC attack protection configuration.
-        /// This API integrates with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
+        /// <para>This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
+        /// This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this API is 50 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Plan your API calls accordingly.</para>
+        /// <para>The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10229,15 +10232,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the forwarding rule configuration for a web service.</para>
+        /// <para>Queries the configurations of forwarding rules for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API returns a paginated list of detailed configurations for your website forwarding rules, such as website domain name, protocol, HTTPS settings, and CC attack protection configuration.
-        /// This API integrates with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
+        /// <para>This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
+        /// This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this API is 50 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Plan your API calls accordingly.</para>
+        /// <para>The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10295,15 +10298,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the forwarding rule configuration for a web service.</para>
+        /// <para>Queries the configurations of forwarding rules for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API returns a paginated list of detailed configurations for your website forwarding rules, such as website domain name, protocol, HTTPS settings, and CC attack protection configuration.
-        /// This API integrates with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
+        /// <para>This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
+        /// This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this API is 50 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Plan your API calls accordingly.</para>
+        /// <para>The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10321,15 +10324,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the forwarding rule configuration for a web service.</para>
+        /// <para>Queries the configurations of forwarding rules for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API returns a paginated list of detailed configurations for your website forwarding rules, such as website domain name, protocol, HTTPS settings, and CC attack protection configuration.
-        /// This API integrates with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
+        /// <para>This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
+        /// This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
         /// <h3>QPS limit</h3>
-        /// <para>The per-user QPS limit for this API is 50 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Plan your API calls accordingly.</para>
+        /// <para>The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10915,7 +10918,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N client fingerprints for a website.</para>
+        /// <para>Queries the top N client fingerprints for websites.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10981,7 +10984,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N client fingerprints for a website.</para>
+        /// <para>Queries the top N client fingerprints for websites.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11047,7 +11050,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N client fingerprints for a website.</para>
+        /// <para>Queries the top N client fingerprints for websites.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11065,7 +11068,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N client fingerprints for a website.</para>
+        /// <para>Queries the top N client fingerprints for websites.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11083,7 +11086,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N HTTP methods for a website.</para>
+        /// <para>Queries the top N HTTP methods for websites.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11145,7 +11148,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N HTTP methods for a website.</para>
+        /// <para>Queries the top N HTTP methods for websites.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11207,7 +11210,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N HTTP methods for a website.</para>
+        /// <para>Queries the top N HTTP methods for websites.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11225,7 +11228,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N HTTP methods for a website.</para>
+        /// <para>Queries the top N HTTP methods for websites.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11243,7 +11246,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N referers of a website.</para>
+        /// <para>Queries the top N referers for a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11305,7 +11308,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N referers of a website.</para>
+        /// <para>Queries the top N referers for a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11367,7 +11370,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N referers of a website.</para>
+        /// <para>Queries the top N referers for a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11385,7 +11388,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top N referers of a website.</para>
+        /// <para>Queries the top N referers for a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11403,7 +11406,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top User-Agents for a website.</para>
+        /// <para>Queries the top user agents for a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11465,7 +11468,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top User-Agents for a website.</para>
+        /// <para>Queries the top user agents for a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11527,7 +11530,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top User-Agents for a website.</para>
+        /// <para>Queries the top user agents for a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11545,7 +11548,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top User-Agents for a website.</para>
+        /// <para>Queries the top user agents for a website.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12163,7 +12166,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries domain names for which forwarding rules are created.</para>
+        /// <para>Queries the domain names for which website service forwarding rules are configured.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12209,7 +12212,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries domain names for which forwarding rules are created.</para>
+        /// <para>Queries the domain names for which website service forwarding rules are configured.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12255,7 +12258,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries domain names for which forwarding rules are created.</para>
+        /// <para>Queries the domain names for which website service forwarding rules are configured.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12273,7 +12276,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries domain names for which forwarding rules are created.</para>
+        /// <para>Queries the domain names for which website service forwarding rules are configured.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12727,7 +12730,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom headers for a domain name.</para>
+        /// <para>Queries the custom headers of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12773,7 +12776,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom headers for a domain name.</para>
+        /// <para>Queries the custom headers of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12819,7 +12822,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom headers for a domain name.</para>
+        /// <para>Queries the custom headers of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12837,7 +12840,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom headers for a domain name.</para>
+        /// <para>Queries the custom headers of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13379,14 +13382,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs, editions, remarks, and IP types of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <para>Queries the IDs, editions, remarks, and IP address types of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the IDs, editions, remarks, and IP types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate.</para>
+        /// <para>Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13436,14 +13439,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs, editions, remarks, and IP types of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <para>Queries the IDs, editions, remarks, and IP address types of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the IDs, editions, remarks, and IP types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate.</para>
+        /// <para>Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13493,14 +13496,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs, editions, remarks, and IP types of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <para>Queries the IDs, editions, remarks, and IP address types of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the IDs, editions, remarks, and IP types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate.</para>
+        /// <para>Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13518,14 +13521,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs, editions, remarks, and IP types of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <para>Queries the IDs, editions, remarks, and IP address types of Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the IDs, editions, remarks, and IP types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate.</para>
+        /// <para>Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13691,7 +13694,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on one or more Anti-DDoS Proxy instances, such as the numbers of protected domain names and ports.</para>
+        /// <para>Queries the statistics of Anti-DDoS Pro or Anti-DDoS Premium instances, such as the number of protected domain names and ports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13733,7 +13736,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on one or more Anti-DDoS Proxy instances, such as the numbers of protected domain names and ports.</para>
+        /// <para>Queries the statistics of Anti-DDoS Pro or Anti-DDoS Premium instances, such as the number of protected domain names and ports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13775,7 +13778,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on one or more Anti-DDoS Proxy instances, such as the numbers of protected domain names and ports.</para>
+        /// <para>Queries the statistics of Anti-DDoS Pro or Anti-DDoS Premium instances, such as the number of protected domain names and ports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13793,7 +13796,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on one or more Anti-DDoS Proxy instances, such as the numbers of protected domain names and ports.</para>
+        /// <para>Queries the statistics of Anti-DDoS Pro or Anti-DDoS Premium instances, such as the number of protected domain names and ports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14303,7 +14306,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the back-to-origin policies for the forwarding rule of a website.</para>
+        /// <para>Queries the back-to-origin policies of forwarding rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14353,7 +14356,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the back-to-origin policies for the forwarding rule of a website.</para>
+        /// <para>Queries the back-to-origin policies of forwarding rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14403,7 +14406,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the back-to-origin policies for the forwarding rule of a website.</para>
+        /// <para>Queries the back-to-origin policies of forwarding rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14421,7 +14424,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the back-to-origin policies for the forwarding rule of a website.</para>
+        /// <para>Queries the back-to-origin policies of forwarding rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14439,7 +14442,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the persistent connection settings for back-to-origin requests of a domain name.</para>
+        /// <para>Queries the back-to-origin keep-alive connection settings for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14481,7 +14484,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the persistent connection settings for back-to-origin requests of a domain name.</para>
+        /// <para>Queries the back-to-origin keep-alive connection settings for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14523,7 +14526,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the persistent connection settings for back-to-origin requests of a domain name.</para>
+        /// <para>Queries the back-to-origin keep-alive connection settings for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14541,7 +14544,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the persistent connection settings for back-to-origin requests of a domain name.</para>
+        /// <para>Queries the back-to-origin keep-alive connection settings for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15396,7 +15399,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
+        /// <para>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15459,7 +15462,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
+        /// <para>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15522,7 +15525,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
+        /// <para>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15545,7 +15548,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</para>
+        /// <para>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15735,7 +15738,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the Intelligent Protection policy for non-website services.</para>
+        /// <para>Queries the configuration information of AI-based intelligent protection for non-website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15777,7 +15780,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the Intelligent Protection policy for non-website services.</para>
+        /// <para>Queries the configuration information of AI-based intelligent protection for non-website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15819,7 +15822,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the Intelligent Protection policy for non-website services.</para>
+        /// <para>Queries the configuration information of AI-based intelligent protection for non-website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15837,7 +15840,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the Intelligent Protection policy for non-website services.</para>
+        /// <para>Queries the configuration information of AI-based intelligent protection for non-website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17059,15 +17062,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the protected objects of a scenario-specific custom policy.</para>
+        /// <para>Queries the protected objects of a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeSceneDefenseObjects operation to query the protected objects of a scenario-specific custom policy.
-        /// Before you call this operation, make sure that you have created a scenario-specific custom policy by calling the <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> operation.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation queries the protected objects of a scenario-specific policy.
+        /// Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> to create a scenario-specific policy.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17113,15 +17116,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the protected objects of a scenario-specific custom policy.</para>
+        /// <para>Queries the protected objects of a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeSceneDefenseObjects operation to query the protected objects of a scenario-specific custom policy.
-        /// Before you call this operation, make sure that you have created a scenario-specific custom policy by calling the <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> operation.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation queries the protected objects of a scenario-specific policy.
+        /// Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> to create a scenario-specific policy.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17167,15 +17170,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the protected objects of a scenario-specific custom policy.</para>
+        /// <para>Queries the protected objects of a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeSceneDefenseObjects operation to query the protected objects of a scenario-specific custom policy.
-        /// Before you call this operation, make sure that you have created a scenario-specific custom policy by calling the <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> operation.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation queries the protected objects of a scenario-specific policy.
+        /// Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> to create a scenario-specific policy.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17193,15 +17196,15 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the protected objects of a scenario-specific custom policy.</para>
+        /// <para>Queries the protected objects of a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeSceneDefenseObjects operation to query the protected objects of a scenario-specific custom policy.
-        /// Before you call this operation, make sure that you have created a scenario-specific custom policy by calling the <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> operation.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation queries the protected objects of a scenario-specific policy.
+        /// Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> to create a scenario-specific policy.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17226,7 +17229,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// <description>
         /// <para>This operation queries the detailed configurations of created scenario-specific policies, such as the policy status, protected objects, and protection rules.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 10 times per second per user. If the number of calls exceeds the limit, throttling is triggered. This may affect your business. Call this operation within the limit.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17283,7 +17286,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// <description>
         /// <para>This operation queries the detailed configurations of created scenario-specific policies, such as the policy status, protected objects, and protection rules.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 10 times per second per user. If the number of calls exceeds the limit, throttling is triggered. This may affect your business. Call this operation within the limit.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17340,7 +17343,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// <description>
         /// <para>This operation queries the detailed configurations of created scenario-specific policies, such as the policy status, protected objects, and protection rules.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 10 times per second per user. If the number of calls exceeds the limit, throttling is triggered. This may affect your business. Call this operation within the limit.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17365,7 +17368,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// <description>
         /// <para>This operation queries the detailed configurations of created scenario-specific policies, such as the policy status, protected objects, and protection rules.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 10 times per second per user. If the number of calls exceeds the limit, throttling is triggered. This may affect your business. Call this operation within the limit.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17383,7 +17386,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the scheduling rules of Sec-Traffic Manager.</para>
+        /// <para>Queries the scheduling rules of a traffic scheduler.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17437,7 +17440,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the scheduling rules of Sec-Traffic Manager.</para>
+        /// <para>Queries the scheduling rules of a traffic scheduler.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17491,7 +17494,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the scheduling rules of Sec-Traffic Manager.</para>
+        /// <para>Queries the scheduling rules of a traffic scheduler.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17509,7 +17512,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the scheduling rules of Sec-Traffic Manager.</para>
+        /// <para>Queries the scheduling rules of a traffic scheduler.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19739,7 +19742,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access mode of website businesses.</para>
+        /// <para>Queries the access modes for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19781,7 +19784,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access mode of website businesses.</para>
+        /// <para>Queries the access modes for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19823,7 +19826,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access mode of website businesses.</para>
+        /// <para>Queries the access modes for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19841,7 +19844,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access mode of website businesses.</para>
+        /// <para>Queries the access modes for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19859,7 +19862,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of the Location Blacklist feature (for domain names) in website services.</para>
+        /// <para>Queries the Location Blacklist configurations for website services by domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19905,7 +19908,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of the Location Blacklist feature (for domain names) in website services.</para>
+        /// <para>Queries the Location Blacklist configurations for website services by domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19951,7 +19954,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of the Location Blacklist feature (for domain names) in website services.</para>
+        /// <para>Queries the Location Blacklist configurations for website services by domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19969,7 +19972,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of the Location Blacklist feature (for domain names) in website services.</para>
+        /// <para>Queries the Location Blacklist configurations for website services by domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20155,7 +20158,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom rules of frequency control (HTTP flood mitigation) for website services.</para>
+        /// <para>Queries the custom rules for Frequency Control (CC) protection for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20209,7 +20212,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom rules of frequency control (HTTP flood mitigation) for website services.</para>
+        /// <para>Queries the custom rules for Frequency Control (CC) protection for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20263,7 +20266,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom rules of frequency control (HTTP flood mitigation) for website services.</para>
+        /// <para>Queries the custom rules for Frequency Control (CC) protection for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20281,7 +20284,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom rules of frequency control (HTTP flood mitigation) for website services.</para>
+        /// <para>Queries the custom rules for Frequency Control (CC) protection for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20299,14 +20302,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Static Page Caching configuration of websites.</para>
+        /// <para>Queries the configurations of the static page caching feature for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeWebCacheConfigs operation to query the Static Page Caching configurations of websites. The configurations include cache modes and custom caching rules.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20352,14 +20355,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Static Page Caching configuration of websites.</para>
+        /// <para>Queries the configurations of the static page caching feature for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeWebCacheConfigs operation to query the Static Page Caching configurations of websites. The configurations include cache modes and custom caching rules.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20405,14 +20408,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Static Page Caching configuration of websites.</para>
+        /// <para>Queries the configurations of the static page caching feature for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeWebCacheConfigs operation to query the Static Page Caching configurations of websites. The configurations include cache modes and custom caching rules.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20430,14 +20433,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Static Page Caching configuration of websites.</para>
+        /// <para>Queries the configurations of the static page caching feature for website services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the DescribeWebCacheConfigs operation to query the Static Page Caching configurations of websites. The configurations include cache modes and custom caching rules.</para>
-        /// <h3>Limits</h3>
-        /// <para>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <para>This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20455,7 +20458,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of protection features for website services.</para>
+        /// <para>Queries the enabling status of each protection feature for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20501,7 +20504,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of protection features for website services.</para>
+        /// <para>Queries the enabling status of each protection feature for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20547,7 +20550,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of protection features for website services.</para>
+        /// <para>Queries the enabling status of each protection feature for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20565,7 +20568,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of protection features for website services.</para>
+        /// <para>Queries the enabling status of each protection feature for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20831,7 +20834,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the precise access control rules configured for a website.</para>
+        /// <para>Queries the accurate access control rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20881,7 +20884,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the precise access control rules configured for a website.</para>
+        /// <para>Queries the accurate access control rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20931,7 +20934,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the precise access control rules configured for a website.</para>
+        /// <para>Queries the accurate access control rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20949,7 +20952,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the precise access control rules configured for a website.</para>
+        /// <para>Queries the accurate access control rules for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21132,10 +21135,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is used to query the configurations of website forwarding rules that you have created by using paging. For example, you can query the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
-        /// Before you invoke this operation, you must have invoked <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create website forwarding rules.</para>
+        /// <para>This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+        /// Before you invoke this operation, you must invoke <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create a forwarding rule for a website service.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 50 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21206,10 +21209,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is used to query the configurations of website forwarding rules that you have created by using paging. For example, you can query the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
-        /// Before you invoke this operation, you must have invoked <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create website forwarding rules.</para>
+        /// <para>This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+        /// Before you invoke this operation, you must invoke <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create a forwarding rule for a website service.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 50 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21280,10 +21283,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is used to query the configurations of website forwarding rules that you have created by using paging. For example, you can query the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
-        /// Before you invoke this operation, you must have invoked <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create website forwarding rules.</para>
+        /// <para>This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+        /// Before you invoke this operation, you must invoke <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create a forwarding rule for a website service.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 50 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21306,10 +21309,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is used to query the configurations of website forwarding rules that you have created by using paging. For example, you can query the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
-        /// Before you invoke this operation, you must have invoked <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create website forwarding rules.</para>
+        /// <para>This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+        /// Before you invoke this operation, you must invoke <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create a forwarding rule for a website service.</para>
         /// <h3>QPS limit</h3>
-        /// <para>You can invoke this operation up to 50 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21463,7 +21466,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables a scenario-specific policy.</para>
+        /// <para>Disables scenario-specific policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21505,7 +21508,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables a scenario-specific policy.</para>
+        /// <para>Disables scenario-specific policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21547,7 +21550,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables a scenario-specific policy.</para>
+        /// <para>Disables scenario-specific policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21565,7 +21568,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables a scenario-specific policy.</para>
+        /// <para>Disables scenario-specific policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22327,7 +22330,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables a scenario-specific custom policy.</para>
+        /// <para>Enables scenario-specific policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22369,7 +22372,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables a scenario-specific custom policy.</para>
+        /// <para>Enables scenario-specific policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22411,7 +22414,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables a scenario-specific custom policy.</para>
+        /// <para>Enables scenario-specific policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22429,7 +22432,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables a scenario-specific custom policy.</para>
+        /// <para>Enables scenario-specific policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23087,13 +23090,13 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the Diversion from Origin Server configuration of an Anti-DDoS Proxy (Chinese Mainland) instance.</para>
+        /// <para>Configures the near-origin traffic diversion settings for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).</para>
+        /// <para>This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -23148,13 +23151,13 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the Diversion from Origin Server configuration of an Anti-DDoS Proxy (Chinese Mainland) instance.</para>
+        /// <para>Configures the near-origin traffic diversion settings for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).</para>
+        /// <para>This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -23209,13 +23212,13 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the Diversion from Origin Server configuration of an Anti-DDoS Proxy (Chinese Mainland) instance.</para>
+        /// <para>Configures the near-origin traffic diversion settings for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).</para>
+        /// <para>This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -23234,13 +23237,13 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the Diversion from Origin Server configuration of an Anti-DDoS Proxy (Chinese Mainland) instance.</para>
+        /// <para>Configures the near-origin traffic diversion settings for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).</para>
+        /// <para>This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24619,7 +24622,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Upgrades or downgrades the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24717,7 +24720,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Upgrades or downgrades the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24815,7 +24818,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Upgrades or downgrades the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24833,7 +24836,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
+        /// <para>Upgrades or downgrades the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25723,7 +25726,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a scenario-specific custom policy.</para>
+        /// <para>Modifies a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25781,7 +25784,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a scenario-specific custom policy.</para>
+        /// <para>Modifies a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25839,7 +25842,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a scenario-specific custom policy.</para>
+        /// <para>Modifies a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25857,7 +25860,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a scenario-specific custom policy.</para>
+        /// <para>Modifies a scenario-specific policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26563,7 +26566,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the blocked regions for Location Blacklist (domain-specific) of website services.</para>
+        /// <para>Configures the blocked regions for the Location Blacklist (for domain names) for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26613,7 +26616,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the blocked regions for Location Blacklist (domain-specific) of website services.</para>
+        /// <para>Configures the blocked regions for the Location Blacklist (for domain names) for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26663,7 +26666,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the blocked regions for Location Blacklist (domain-specific) of website services.</para>
+        /// <para>Configures the blocked regions for the Location Blacklist (for domain names) for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26681,7 +26684,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the blocked regions for Location Blacklist (domain-specific) of website services.</para>
+        /// <para>Configures the blocked regions for the Location Blacklist (for domain names) for website services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28051,7 +28054,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an existing website forwarding rule.</para>
+        /// <para>Modifies the forwarding rules for an existing website service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28117,7 +28120,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an existing website forwarding rule.</para>
+        /// <para>Modifies the forwarding rules for an existing website service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28183,7 +28186,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an existing website forwarding rule.</para>
+        /// <para>Modifies the forwarding rules for an existing website service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28201,7 +28204,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an existing website forwarding rule.</para>
+        /// <para>Modifies the forwarding rules for an existing website service.</para>
         /// </summary>
         /// 
         /// <param name="request">

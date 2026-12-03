@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeDomainQPSListResponseBody : TeaModel {
         /// <summary>
-        /// <para>An array that consists of the statistics on the QPS of the website.</para>
+        /// <para>The QPS statistics for website services.</para>
         /// </summary>
         [NameInMap("DomainQPSList")]
         [Validation(Required=false)]
         public List<DescribeDomainQPSListResponseBodyDomainQPSList> DomainQPSList { get; set; }
         public class DescribeDomainQPSListResponseBodyDomainQPSList : TeaModel {
             /// <summary>
-            /// <para>The attack QPS.</para>
+            /// <para>The QPS of attacks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public long? Index { get; set; }
 
             /// <summary>
-            /// <para>The peak attack QPS.</para>
+            /// <para>The peak QPS of attacks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>37</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public long? MaxAttackQps { get; set; }
 
             /// <summary>
-            /// <para>The peak of normal QPS.</para>
+            /// <para>The peak normal QPS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>93</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public long? MaxNormalQps { get; set; }
 
             /// <summary>
-            /// <para>The peak of total QPS.</para>
+            /// <para>The peak total QPS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>130</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public long? MaxQps { get; set; }
 
             /// <summary>
-            /// <para>The time when the data was collected. The value is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The statistical time. The time is in the UNIX timestamp format. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1582992000</para>

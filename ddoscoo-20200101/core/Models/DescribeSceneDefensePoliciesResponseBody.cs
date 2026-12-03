@@ -19,9 +19,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             /// <summary>
             /// <para>The execution status of the policy. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: not executed or execution completed.</description></item>
-            /// <item><description><b>0</b>: being executed.</description></item>
-            /// <item><description><b>-1</b>: execution failed.</description></item>
+            /// <item><description><b>1</b>: Not executed or execution completed.</description></item>
+            /// <item><description><b>0</b>: Executing.</description></item>
+            /// <item><description><b>-1</b>: Execution failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? Done { get; set; }
 
             /// <summary>
-            /// <para>The time when the policy stops taking effect. The value is a timestamp. Unit: milliseconds.</para>
+            /// <para>The time when the policy stops taking effect. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1586016000000</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The number of protected objects in the policy.</para>
+            /// <para>The number of protected objects for the policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? ObjectCount { get; set; }
 
             /// <summary>
-            /// <para>The policy ID.</para>
+            /// <para>The ID of the policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>321a-fd31-df51-****</para>
@@ -79,9 +79,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public List<DescribeSceneDefensePoliciesResponseBodyPoliciesRuntimePolicies> RuntimePolicies { get; set; }
             public class DescribeSceneDefensePoliciesResponseBodyPoliciesRuntimePolicies : TeaModel {
                 /// <summary>
-                /// <para>The protection rule when the policy takes effect.</para>
-                /// <para>If <b>PolicyType</b> is <b>1</b>, the value is <b>{&quot;cc_rule_enable&quot;: false }</b>, which indicates that frequency control is disabled.</para>
-                /// <para>If <b>PolicyType</b> is <b>2</b>, the value is <b>{&quot;ai_rule_enable&quot;: 0}</b>, which indicates that AI-based intelligent analysis is disabled.</para>
+                /// <para>The protection rules when the policy takes effect.</para>
+                /// <para>If <b>PolicyType</b> is set to <b>1</b>, the value is <b>{&quot;cc_rule_enable&quot;: false }</b>, which indicates that frequency control is disabled.</para>
+                /// <para>If <b>PolicyType</b> is set to <b>2</b>, the value is <b>{&quot;ai_rule_enable&quot;: 0}</b>, which indicates that AI-based intelligent protection is disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;cc_rule_enable&quot;: false }</para>
@@ -93,8 +93,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                 /// <summary>
                 /// <para>The type of protection feature change triggered when the policy takes effect. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: frequency control feature change.</description></item>
-                /// <item><description><b>2</b>: AI-based intelligent analysis feature change.</description></item>
+                /// <item><description><b>1</b>: Frequency control feature change.</description></item>
+                /// <item><description><b>2</b>: AI-based intelligent protection feature change.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -107,13 +107,13 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                 /// <summary>
                 /// <para>The runtime status of the policy. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: not delivered or policy restored successfully.</description></item>
-                /// <item><description><b>1</b>: active (policy takes effect).</description></item>
-                /// <item><description><b>2</b>: being restored (policy restoration).</description></item>
-                /// <item><description><b>3</b>: policy took effect successfully.</description></item>
-                /// <item><description><b>4</b>: policy failed to take effect.</description></item>
-                /// <item><description><b>5</b>: policy restoration failed.</description></item>
-                /// <item><description><b>6</b>: the configuration of the object associated with the policy does not exist (may have been deleted).</description></item>
+                /// <item><description><b>0</b>: Not delivered or the policy was restored successfully.</description></item>
+                /// <item><description><b>1</b>: Taking effect.</description></item>
+                /// <item><description><b>2</b>: Restoring.</description></item>
+                /// <item><description><b>3</b>: The policy took effect successfully.</description></item>
+                /// <item><description><b>4</b>: The policy failed to take effect.</description></item>
+                /// <item><description><b>5</b>: The policy restoration failed.</description></item>
+                /// <item><description><b>6</b>: The configuration of the object corresponding to the policy does not exist. The object may have been deleted.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -124,9 +124,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
                 public int? Status { get; set; }
 
                 /// <summary>
-                /// <para>The protection rule before the policy takes effect.</para>
-                /// <para>If <b>PolicyType</b> is <b>1</b>, the value is <b>{&quot;cc_rule_enable&quot;: true}</b>, which indicates that frequency control is enabled.</para>
-                /// <para>If <b>PolicyType</b> is <b>2</b>, the value is <b>{&quot;ai_rule_enable&quot;: 1}</b>, which indicates that AI-based intelligent analysis is enabled.</para>
+                /// <para>The protection rules before the policy takes effect.</para>
+                /// <para>If <b>PolicyType</b> is set to <b>1</b>, the value is <b>{&quot;cc_rule_enable&quot;: true}</b>, which indicates that frequency control is enabled.</para>
+                /// <para>If <b>PolicyType</b> is set to <b>2</b>, the value is <b>{&quot;ai_rule_enable&quot;: 1}</b>, which indicates that AI-based intelligent protection is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;cc_rule_enable&quot;: true}</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             }
 
             /// <summary>
-            /// <para>The time when the policy starts to take effect. The value is a timestamp. Unit: milliseconds.</para>
+            /// <para>The time when the policy starts taking effect. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1585670400000</para>
@@ -148,12 +148,12 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The status of the policy. Valid values:</para>
+            /// <para>The effective status of the policy. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: disabled.</description></item>
-            /// <item><description><b>1</b>: pending activation.</description></item>
-            /// <item><description><b>2</b>: active.</description></item>
-            /// <item><description><b>3</b>: expired.</description></item>
+            /// <item><description><b>0</b>: Disabled.</description></item>
+            /// <item><description><b>1</b>: Pending to take effect.</description></item>
+            /// <item><description><b>2</b>: In effect.</description></item>
+            /// <item><description><b>3</b>: Expired.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -164,10 +164,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The templatetype used by the policy. Valid values:</para>
+            /// <para>The template type used by the policy. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>promotion</b>: Important Activity template.</description></item>
-            /// <item><description><b>bypass</b>: full forwarding template.</description></item>
+            /// <item><description><b>bypass</b>: Full forwarding template.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F65DF043-E0EB-4796-9467-23DDCDF92C1D</para>
@@ -192,8 +192,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

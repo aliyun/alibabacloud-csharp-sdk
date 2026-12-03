@@ -10,13 +10,13 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class AddAutoCcBlacklistRequest : TeaModel {
         /// <summary>
-        /// <para>The IP addresses to add to the blacklist. This is a JSON array. Each object in the array contains the following field:</para>
+        /// <para>The details of the IP addresses to be added to the blacklist. The value is a JSON string in the following format:</para>
         /// <list type="bullet">
-        /// <item><description><b>src</b>: String. Required. The IP address to add.</description></item>
-        /// </list>
-        /// <remarks>
-        /// <para>You can add up to 2,000 IP addresses per request.</para>
+        /// <item><description><b>src</b>: String. Required. The IP address to be added to the blacklist.<remarks>
+        /// <para>You can manually add up to 2,000 IP addresses to the blacklist. Separate multiple IP addresses with spaces or line breaks.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Blacklist { get; set; }
 
         /// <summary>
-        /// <para>The expiration time for the blacklist entries, in seconds. Valid values: <b>300</b> to <b>604800</b>.</para>
+        /// <para>The expiration time of the blacklist. You can specify a custom value. Valid values: <b>300</b> to <b>604800</b>. Unit: seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,9 +38,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public int? ExpireTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Anti-DDoS Pro instance.</para>
+        /// <para>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.</para>
         /// <remarks>
-        /// <para>Call the <b>DescribeInstanceIds</b> operation to query the IDs of all Anti-DDoS Pro instances.</para>
+        /// <para>You can call the <b>DescribeInstanceIds</b> operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

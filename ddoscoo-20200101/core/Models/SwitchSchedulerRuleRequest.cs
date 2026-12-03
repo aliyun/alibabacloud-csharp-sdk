@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// </description></item>
         /// <item><description><para><b>Interval</b>: optional. The waiting time that is required before the service traffic is switched back. Unit: minutes. Data type: integer. Usage notes:</para>
         /// <list type="bullet">
-        /// <item><description><para>If the <b>State</b> parameter is set to <b>0</b>, you must set this parameter to \<em>\</em>-1\<em>\</em>. Otherwise, the call fails.</para>
+        /// <item><description><para>If the <b>State</b> parameter is set to <b>0</b>, you must set this parameter to **-1**. Otherwise, the call fails.</para>
         /// </description></item>
         /// <item><description><para>If the <b>State</b> parameter is set to <b>1</b>, you do not need to set this parameter.</para>
         /// </description></item>

@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeDestinationPortEventRequest : TeaModel {
         /// <summary>
-        /// <para>The type of the attack event that you want to query. Valid values:</para>
+        /// <para>The attack event type to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>defense</b>: attack events that trigger traffic scrubbing.</para>
-        /// </description></item>
-        /// <item><description><para><b>blackhole</b>: attack events that trigger blackhole filtering.</para>
-        /// </description></item>
+        /// <item><description><b>defense</b>: traffic scrubbing events for volumetric attacks.</description></item>
+        /// <item><description><b>blackhole</b>: blackhole filtering events for volumetric attacks.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -38,7 +36,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Ip { get; set; }
 
         /// <summary>
-        /// <para>The number of destination ports to return. The ports are sorted in descending order of the number of received request packets. By default, the first <b>10</b> ports are returned.</para>
+        /// <para>The number of destination ports to return. The ports are sorted in descending order based on the number of request packets. By default, the top <b>10</b> ports are returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,12 +47,10 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public long? Range { get; set; }
 
         /// <summary>
-        /// <para>The region in which your service is deployed. Valid values:</para>
+        /// <para>The service region. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>cn</b>: a region in the Chinese mainland.</para>
-        /// </description></item>
-        /// <item><description><para><b>cn-hongkong</b>: a region outside the Chinese mainland.</para>
-        /// </description></item>
+        /// <item><description><b>cn</b>: the Chinese mainland.</description></item>
+        /// <item><description><b>cn-hongkong</b>: outside the Chinese mainland.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -66,9 +62,9 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. The value is a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The start time of the query. The value is a UNIX timestamp in seconds.</para>
         /// <remarks>
-        /// <para>This UNIX timestamp must indicate a point in time that is accurate to the minute.</para>
+        /// <para>The time must be on the minute.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

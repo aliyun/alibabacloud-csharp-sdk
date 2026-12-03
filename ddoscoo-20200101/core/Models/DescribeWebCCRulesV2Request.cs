@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
 {
     public class DescribeWebCCRulesV2Request : TeaModel {
         /// <summary>
-        /// <para>The domain name of the website that is added to Anti-DDoS Pro and Anti-DDoS Premium for protection.</para>
+        /// <para>The domain name of the website to be protected by Anti-DDoS Pro and Anti-DDoS Premium.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The start index, which specifies the position from which the results are displayed. Default value: <b>0</b>.</para>
+        /// <para>The starting index of the entries to return. Default value: <b>0</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -32,8 +32,8 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         /// <summary>
         /// <para>The source of the rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>manual</b> (default): manually added.</description></item>
-        /// <item><description><b>clover</b>: automatically generated.</description></item>
+        /// <item><description><b>manual</b> (default): Manually added.</description></item>
+        /// <item><description><b>clover</b>: Automatically generated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Ddoscoo20200101.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Maximum value: <b>20</b>. Default value: <b>20</b>.</para>
+        /// <para>The number of entries to return on each page. Maximum value: <b>20</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
