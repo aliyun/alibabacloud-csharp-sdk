@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
 {
     public class ModifyChatappTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The template category for Viber templates. This parameter is invalid for WhatsApp templates.</para>
+        /// <para>The category of the template when you modify a Viber template. This parameter is invalid when you modify a WhatsApp template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MARKETING</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string Category { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to pause sending the template when its category is changed from Utility to Marketing.</para>
+        /// <para>Specifies whether to pause sending the template when a utility template is changed to a marketing template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <summary>
         /// <para>The list of message template components.</para>
         /// <remarks>
-        /// <para>When Category is AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. When Type is BODY or FOOTER, if Text is empty, the content is automatically generated.</para>
+        /// <para>When Category is set to AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. If Type is set to BODY or FOOTER, the Text content is left empty and automatically generated.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public List<ModifyChatappTemplateRequestComponents> Components { get; set; }
         public class ModifyChatappTemplateRequestComponents : TeaModel {
             /// <summary>
-            /// <para>The prompt displayed above the body that advises users not to share the verification code with others. This parameter is valid only for WhatsApp templates where Category is Authentication and Component Type is Body.</para>
+            /// <para>Specifies whether to display a prompt message above the body to remind users not to share the verification code with others. This parameter is valid only for WhatsApp templates where Category is set to Authentication and the component type is Body.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             /// <remarks>
             /// <para>WhatsApp button limits</para>
             /// <list type="bullet">
-            /// <item><description>For MARKETING or UTILITY templates, a maximum of 10 buttons are allowed.</description></item>
+            /// <item><description>For WhatsApp templates of the MARKETING or UTILITY type, a maximum of 10 buttons are allowed.</description></item>
             /// <item><description>Only one PHONE_NUMBER button is allowed.</description></item>
             /// <item><description>A maximum of two URL buttons are allowed.</description></item>
             /// <item><description>QUICK_REPLY buttons must not be mixed with PHONE_NUMBER or URL buttons.</description></item>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public List<ModifyChatappTemplateRequestComponentsButtons> Buttons { get; set; }
             public class ModifyChatappTemplateRequestComponentsButtons : TeaModel {
                 /// <summary>
-                /// <para>The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates where Category is Authentication and Button Type is ONE_TAP.</para>
+                /// <para>The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Autofill</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 public string FlowId { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the button is a marketing opt-out button. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages are not sent to the customer. This parameter is valid only for WhatsApp templates where Category is Marketing and Button Type is QUICK_REPLY.</para>
+                /// <para>Specifies whether the button is a marketing opt-out button. This parameter is valid only for WhatsApp templates where Category is set to Marketing and Button Type is set to QUICK_REPLY. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages are not sent to the customer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 public bool? IsOptOut { get; set; }
 
                 /// <summary>
-                /// <para>The navigation screen. This parameter is required when FlowAction is NAVIGATE.</para>
+                /// <para>The navigation screen. This parameter is required when FlowAction is set to NAVIGATE.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SIGN_UP</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 public string NavigateScreen { get; set; }
 
                 /// <summary>
-                /// <para>The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is Authentication and Button Type is ONE_TAP or ZERO_TAP.</para>
+                /// <para>The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>com.aliyun.pack.***</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 public string PhoneNumber { get; set; }
 
                 /// <summary>
-                /// <para>The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is Authentication and Button Type is ONE_TAP or ZERO_TAP.</para>
+                /// <para>The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>kdikie9398k</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 public List<ModifyChatappTemplateRequestComponentsButtonsSupportedApps> SupportedApps { get; set; }
                 public class ModifyChatappTemplateRequestComponentsButtonsSupportedApps : TeaModel {
                     /// <summary>
-                    /// <para>The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is Authentication and Button Type is ONE_TAP or ZERO_TAP.</para>
+                    /// <para>The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>com.aliyun.pack.***</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                     public string PackageName { get; set; }
 
                     /// <summary>
-                    /// <para>The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is Authentication and Button Type is ONE_TAP or ZERO_TAP.</para>
+                    /// <para>The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>kdikie9398k</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 public long? TtlMinutes { get; set; }
 
                 /// <summary>
-                /// <para>The button type. Valid values: PHONE_NUMBER, URL, and QUICK_REPLY.</para>
+                /// <para>The button type. Valid values: PHONE_NUMBER (phone number), URL (web page button), and QUICK_REPLY (quick reply).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             }
 
             /// <summary>
-            /// <para>The description. You can add a description when Type is Header and Format is IMGAGE, DOCUMENT, or VIDEO.</para>
+            /// <para>The caption. You can add a caption when Type is set to Header and Format is set to IMAGE, DOCUMENT, or VIDEO.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 public List<ModifyChatappTemplateRequestComponentsCardsCardComponents> CardComponents { get; set; }
                 public class ModifyChatappTemplateRequestComponentsCardsCardComponents : TeaModel {
                     /// <summary>
-                    /// <para>The buttons in the carousel card. The button type, name, and order must be consistent across all cards. Each card can have a maximum of two buttons.</para>
+                    /// <para>The buttons in the carousel card. The button type, name, and order must be consistent across all cards. A maximum of two buttons are allowed per card.</para>
                     /// </summary>
                     [NameInMap("Buttons")]
                     [Validation(Required=false)]
@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                         public string Text { get; set; }
 
                         /// <summary>
-                        /// <para>The button type of the carousel template. Valid values: URL, PHONE_NUMBER, and QUICK_REQLY.</para>
+                        /// <para>The button type of the carousel template. Valid values: URL, PHONE_NUMBER, and QUICK_REPLY.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -324,7 +324,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                     }
 
                     /// <summary>
-                    /// <para>The header type in the carousel template. Only IMAGE and VIDEO are supported. The header must be consistent across all cards. Valid values: IMGAGE and VIDEO.</para>
+                    /// <para>The format of the header in the carousel template. Only IMAGE and VIDEO are supported. The header must be consistent across all cards. Valid values: IMAGE (image) and VIDEO (video).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>IMAGE</para>
@@ -334,7 +334,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                     public string Format { get; set; }
 
                     /// <summary>
-                    /// <para>The body content in the carousel card.</para>
+                    /// <para>The body content of the carousel card.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>body</para>
@@ -369,7 +369,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             }
 
             /// <summary>
-            /// <para>The validity period of the verification code in minutes for WhatsApp authentication templates. This parameter is valid only for WhatsApp messages where Category is Authentication and Component Type is Footer. This information is displayed in the footer.</para>
+            /// <para>The validity period of the verification code in minutes for WhatsApp authentication templates. This parameter is valid only for WhatsApp messages where Category is set to Authentication and Component Type is set to Footer. This information is displayed in the footer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -389,7 +389,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public int? Duration { get; set; }
 
             /// <summary>
-            /// <para>The file name. You can specify a file name when Type is Header and Format is DOCUMENT.</para>
+            /// <para>The file name. You can specify a file name when Type is set to Header and Format is set to DOCUMENT.</para>
             /// 
             /// <b>Example:</b>
             /// <para>txt.txt</para>
@@ -478,7 +478,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         }
 
         /// <summary>
-        /// <para>The Space ID of the ISV sub-customer or the instance ID of the direct customer.</para>
+        /// <para>The SpaceId of the ISV sub-customer or the instanceId of the direct customer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cams-did***</para>
@@ -488,7 +488,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string CustSpaceId { get; set; }
 
         /// <summary>
-        /// <para>The WABA ID of the ISV customer. This parameter is deprecated. Use CustSpaceId instead.</para>
+        /// <para>The WabaId of the ISV customer. This parameter is deprecated. Use CustSpaceId instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>939***</para>
@@ -499,6 +499,9 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
 
         /// <summary>
         /// <para>The variables in a key-value structure.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{}</para>
         /// </summary>
         [NameInMap("Example")]
         [Validation(Required=false)]
@@ -507,7 +510,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The ISV verification code, which is used to verify whether the RAM user is authorized by the ISV.</para>
+        /// <para>The ISV verification code used to verify whether the RAM user is authorized by the ISV.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9393***</para>
@@ -529,7 +532,12 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The validity period for sending WhatsApp authentication template messages.</para>
+        /// <para>The time-to-live (TTL) for sending template messages in WhatsApp. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>AUTHENTICATION: 30 to 900.</description></item>
+        /// <item><description>UTILITY: 30 to 43200.</description></item>
+        /// <item><description>MARKETING: 43200 to 2592000.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>120</para>
@@ -549,7 +557,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string ProductSetId { get; set; }
 
         /// <summary>
-        /// <para>The message template code.</para>
+        /// <para>The code of the message template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>93938**</para>
@@ -559,7 +567,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string TemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The template name.</para>
+        /// <para>The name of the template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_name</para>
@@ -569,7 +577,12 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string TemplateName { get; set; }
 
         /// <summary>
-        /// <para>The templatetype to modify. Valid values: WHATSAPP and VIBER. Default value: WHATSAPP.</para>
+        /// <para>The templatetype to be modified. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>WHATSAPP</description></item>
+        /// <item><description>VIBER
+        /// Default value: WHATSAPP.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>WHATSAPP</para>

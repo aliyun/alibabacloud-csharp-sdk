@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public string MarketingMessagesCostPerLinkBtnClick { get; set; }
 
             /// <summary>
-            /// <para>The number of messages that businesses send to users and that are successfully delivered. Some messages may not be delivered, such as when the user\&quot;s device is unavailable. This metric excludes messages delivered to Europe and Japan. In some cases, this metric may be an estimate, and there may be data inconsistency between its value and the data displayed on your bill due to minor differences in the data processing procedure.</para>
+            /// <para>The number of messages that businesses send to users and that are successfully delivered. Some messages may not be delivered, such as when the user&quot;s device is unavailable. This metric excludes messages delivered to Europe and Japan. In some cases, this metric may be an estimate, and there may be data inconsistency between its value and the data displayed on your bill due to minor differences in the data processing procedure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2755</para>

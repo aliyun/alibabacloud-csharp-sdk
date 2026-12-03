@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <para>The pagination token that is used in the next request to retrieve a new page of results.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>kdkii48jfjjei3</para>
         /// </summary>
         [NameInMap("NextToken")]
         [Validation(Required=false)]

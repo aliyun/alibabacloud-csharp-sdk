@@ -391,13 +391,12 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Notice: Creating IM groups by calling API operations is a Meta closed beta feature. Contact your account manager to apply for whitelist access.</para>
-        /// </remarks>
+        /// <para><notice>The feature to create an IM group by calling API operations is available only to customers with an official Meta business account (OBA).</notice></para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to create an IM group. Currently, you can create IM groups only by calling API operations.</description></item>
+        /// <item><description>You can obtain your OBA information from the <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/groups">Meta official documentation</a>.</description></item>
+        /// <item><description>You can call this operation to create an IM group. Currently, you can create an IM group only by calling API operations.</description></item>
         /// <item><description>After the group is created, you can call the <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operation to add an invitation link and invite members to join the IM group.</description></item>
-        /// <item><description>The maximum number of members in a group whose channel type is WhatsApp is 8.</description></item>
+        /// <item><description>For a group whose channel type is WhatsApp, the maximum number of members is 8.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -477,13 +476,12 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Notice: Creating IM groups by calling API operations is a Meta closed beta feature. Contact your account manager to apply for whitelist access.</para>
-        /// </remarks>
+        /// <para><notice>The feature to create an IM group by calling API operations is available only to customers with an official Meta business account (OBA).</notice></para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to create an IM group. Currently, you can create IM groups only by calling API operations.</description></item>
+        /// <item><description>You can obtain your OBA information from the <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/groups">Meta official documentation</a>.</description></item>
+        /// <item><description>You can call this operation to create an IM group. Currently, you can create an IM group only by calling API operations.</description></item>
         /// <item><description>After the group is created, you can call the <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operation to add an invitation link and invite members to join the IM group.</description></item>
-        /// <item><description>The maximum number of members in a group whose channel type is WhatsApp is 8.</description></item>
+        /// <item><description>For a group whose channel type is WhatsApp, the maximum number of members is 8.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -563,13 +561,12 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Notice: Creating IM groups by calling API operations is a Meta closed beta feature. Contact your account manager to apply for whitelist access.</para>
-        /// </remarks>
+        /// <para><notice>The feature to create an IM group by calling API operations is available only to customers with an official Meta business account (OBA).</notice></para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to create an IM group. Currently, you can create IM groups only by calling API operations.</description></item>
+        /// <item><description>You can obtain your OBA information from the <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/groups">Meta official documentation</a>.</description></item>
+        /// <item><description>You can call this operation to create an IM group. Currently, you can create an IM group only by calling API operations.</description></item>
         /// <item><description>After the group is created, you can call the <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operation to add an invitation link and invite members to join the IM group.</description></item>
-        /// <item><description>The maximum number of members in a group whose channel type is WhatsApp is 8.</description></item>
+        /// <item><description>For a group whose channel type is WhatsApp, the maximum number of members is 8.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -593,13 +590,12 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>Notice: Creating IM groups by calling API operations is a Meta closed beta feature. Contact your account manager to apply for whitelist access.</para>
-        /// </remarks>
+        /// <para><notice>The feature to create an IM group by calling API operations is available only to customers with an official Meta business account (OBA).</notice></para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to create an IM group. Currently, you can create IM groups only by calling API operations.</description></item>
+        /// <item><description>You can obtain your OBA information from the <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/groups">Meta official documentation</a>.</description></item>
+        /// <item><description>You can call this operation to create an IM group. Currently, you can create an IM group only by calling API operations.</description></item>
         /// <item><description>After the group is created, you can call the <a href="https://help.aliyun.com/document_detail/3019211.html">AddChatGroupInviteLink</a> operation to add an invitation link and invite members to join the IM group.</description></item>
-        /// <item><description>The maximum number of members in a group whose channel type is WhatsApp is 8.</description></item>
+        /// <item><description>For a group whose channel type is WhatsApp, the maximum number of members is 8.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2751,7 +2747,7 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The queries per second (QPS) limit for a single user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2768,6 +2764,10 @@ namespace AlibabaCloud.SDK.Cams20200606
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Currency))
+            {
+                query["Currency"] = request.Currency;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
             {
                 query["OwnerId"] = request.OwnerId;
@@ -2810,7 +2810,7 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The queries per second (QPS) limit for a single user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2827,6 +2827,10 @@ namespace AlibabaCloud.SDK.Cams20200606
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Currency))
+            {
+                query["Currency"] = request.Currency;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
             {
                 query["OwnerId"] = request.OwnerId;
@@ -2869,7 +2873,7 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The queries per second (QPS) limit for a single user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2892,7 +2896,7 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The queries per second (QPS) limit for a single user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5138,13 +5142,13 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a message template. You can send messages after the template is approved.</para>
+        /// <para>Creates a message template. Messages can be sent after the template is approved.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user calling this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user calling this API operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
         /// <h3>Status changes</h3>
         /// <para>You can listen for template status and quality changes by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Message receipts</a>.</para>
         /// </description>
@@ -5246,13 +5250,13 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a message template. You can send messages after the template is approved.</para>
+        /// <para>Creates a message template. Messages can be sent after the template is approved.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user calling this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user calling this API operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
         /// <h3>Status changes</h3>
         /// <para>You can listen for template status and quality changes by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Message receipts</a>.</para>
         /// </description>
@@ -5354,13 +5358,13 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a message template. You can send messages after the template is approved.</para>
+        /// <para>Creates a message template. Messages can be sent after the template is approved.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user calling this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user calling this API operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
         /// <h3>Status changes</h3>
         /// <para>You can listen for template status and quality changes by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Message receipts</a>.</para>
         /// </description>
@@ -5380,13 +5384,13 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a message template. You can send messages after the template is approved.</para>
+        /// <para>Creates a message template. Messages can be sent after the template is approved.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user calling this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user calling this API operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
         /// <h3>Status changes</h3>
         /// <para>You can listen for template status and quality changes by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Message receipts</a>.</para>
         /// </description>
@@ -15884,11 +15888,11 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.</description></item>
-        /// <item><description>If no phone number has been added under your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code and register the phone number.</description></item>
+        /// <item><description>Before calling this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.</description></item>
+        /// <item><description>If no phone number has been added to your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code, verify the code, and register the phone number.</description></item>
         /// </list>
         /// <h4>QPS limit</h4>
-        /// <para>The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
+        /// <para>The Queries Per Second (QPS) limit per user for this operation is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15952,11 +15956,11 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.</description></item>
-        /// <item><description>If no phone number has been added under your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code and register the phone number.</description></item>
+        /// <item><description>Before calling this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.</description></item>
+        /// <item><description>If no phone number has been added to your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code, verify the code, and register the phone number.</description></item>
         /// </list>
         /// <h4>QPS limit</h4>
-        /// <para>The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
+        /// <para>The Queries Per Second (QPS) limit per user for this operation is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16020,11 +16024,11 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.</description></item>
-        /// <item><description>If no phone number has been added under your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code and register the phone number.</description></item>
+        /// <item><description>Before calling this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.</description></item>
+        /// <item><description>If no phone number has been added to your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code, verify the code, and register the phone number.</description></item>
         /// </list>
         /// <h4>QPS limit</h4>
-        /// <para>The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
+        /// <para>The Queries Per Second (QPS) limit per user for this operation is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16048,11 +16052,11 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.</description></item>
-        /// <item><description>If no phone number has been added under your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code and register the phone number.</description></item>
+        /// <item><description>Before calling this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.</description></item>
+        /// <item><description>If no phone number has been added to your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code, verify the code, and register the phone number.</description></item>
         /// </list>
         /// <h4>QPS limit</h4>
-        /// <para>The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.</para>
+        /// <para>The Queries Per Second (QPS) limit per user for this operation is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19370,6 +19374,10 @@ namespace AlibabaCloud.SDK.Cams20200606
             {
                 query["GroupMessageId"] = request.GroupMessageId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessageItem))
+            {
+                query["MessageItem"] = request.MessageItem;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessageStatus))
             {
                 query["MessageStatus"] = request.MessageStatus;
@@ -19490,6 +19498,10 @@ namespace AlibabaCloud.SDK.Cams20200606
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupMessageId))
             {
                 query["GroupMessageId"] = request.GroupMessageId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessageItem))
+            {
+                query["MessageItem"] = request.MessageItem;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessageStatus))
             {
@@ -23418,15 +23430,15 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a message template. Only templates that are pending review or have failed the review can be modified.</para>
+        /// <para>Modifies a message template. You can only modify templates that are pending review or have failed the review.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>QPS limit</h3>
-        /// <para>The queries per second (QPS) limit per user for this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
         /// <h3>Status changes</h3>
-        /// <para>You can listen for template status and quality changes by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Receipt messages</a>.</para>
+        /// <para>You can listen for changes in template status and quality by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Receipt messages</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -23526,15 +23538,15 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a message template. Only templates that are pending review or have failed the review can be modified.</para>
+        /// <para>Modifies a message template. You can only modify templates that are pending review or have failed the review.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>QPS limit</h3>
-        /// <para>The queries per second (QPS) limit per user for this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
         /// <h3>Status changes</h3>
-        /// <para>You can listen for template status and quality changes by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Receipt messages</a>.</para>
+        /// <para>You can listen for changes in template status and quality by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Receipt messages</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -23634,15 +23646,15 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a message template. Only templates that are pending review or have failed the review can be modified.</para>
+        /// <para>Modifies a message template. You can only modify templates that are pending review or have failed the review.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>QPS limit</h3>
-        /// <para>The queries per second (QPS) limit per user for this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
         /// <h3>Status changes</h3>
-        /// <para>You can listen for template status and quality changes by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Receipt messages</a>.</para>
+        /// <para>You can listen for changes in template status and quality by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Receipt messages</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23660,15 +23672,15 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a message template. Only templates that are pending review or have failed the review can be modified.</para>
+        /// <para>Modifies a message template. You can only modify templates that are pending review or have failed the review.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>QPS limit</h3>
-        /// <para>The queries per second (QPS) limit per user for this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
         /// <h3>Status changes</h3>
-        /// <para>You can listen for template status and quality changes by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Receipt messages</a>.</para>
+        /// <para>You can listen for changes in template status and quality by using MNS or HTTP. For more information, see <a href="https://help.aliyun.com/document_detail/421545.html">Receipt messages</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25442,12 +25454,12 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the WABA bound to a customer.</para>
+        /// <para>Queries the WABA associated with a customer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled. This may affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25505,12 +25517,12 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the WABA bound to a customer.</para>
+        /// <para>Queries the WABA associated with a customer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled. This may affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25568,12 +25580,12 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the WABA bound to a customer.</para>
+        /// <para>Queries the WABA associated with a customer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled. This may affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25591,12 +25603,12 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the WABA bound to a customer.</para>
+        /// <para>Queries the WABA associated with a customer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled. This may affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28994,16 +29006,16 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an online flow version with a manual trigger.</para>
+        /// <para>Triggers an online flow version whose trigger type is manual.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to trigger an online flow version with a manual trigger. You can also trigger the flow in the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Activity Management</a> console by using a flow with a manual trigger that is associated with a marketing activity.</description></item>
-        /// <item><description>Before calling this operation, make sure that the flow you created has a manual trigger and is online.</description></item>
-        /// <item><description>If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page and manually publish the flow version, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion">OnlineFlowVersion</a> operation to publish the flow version.</description></item>
-        /// <item><description>After triggering an online flow, if your flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, make sure that you fully understand the billing methods and pricing of the related services before using this operation.</description></item>
+        /// <item><description>You can call this operation to trigger an online flow version whose trigger type is manual. You can also trigger the flow in the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Activity Management</a> console by using a flow with a manual trigger that is associated with a marketing activity.</description></item>
+        /// <item><description>Before calling this operation, ensure that the flow you created has a manual trigger and is online.</description></item>
+        /// <item><description>If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page and manually bring the flow version online, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion">OnlineFlowVersion</a> operation to bring the flow version online.</description></item>
+        /// <item><description>After you trigger an online flow, if the flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, ensure that you fully understand the billing methods and pricing of the related services before you use this operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29084,16 +29096,16 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an online flow version with a manual trigger.</para>
+        /// <para>Triggers an online flow version whose trigger type is manual.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to trigger an online flow version with a manual trigger. You can also trigger the flow in the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Activity Management</a> console by using a flow with a manual trigger that is associated with a marketing activity.</description></item>
-        /// <item><description>Before calling this operation, make sure that the flow you created has a manual trigger and is online.</description></item>
-        /// <item><description>If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page and manually publish the flow version, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion">OnlineFlowVersion</a> operation to publish the flow version.</description></item>
-        /// <item><description>After triggering an online flow, if your flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, make sure that you fully understand the billing methods and pricing of the related services before using this operation.</description></item>
+        /// <item><description>You can call this operation to trigger an online flow version whose trigger type is manual. You can also trigger the flow in the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Activity Management</a> console by using a flow with a manual trigger that is associated with a marketing activity.</description></item>
+        /// <item><description>Before calling this operation, ensure that the flow you created has a manual trigger and is online.</description></item>
+        /// <item><description>If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page and manually bring the flow version online, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion">OnlineFlowVersion</a> operation to bring the flow version online.</description></item>
+        /// <item><description>After you trigger an online flow, if the flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, ensure that you fully understand the billing methods and pricing of the related services before you use this operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29174,16 +29186,16 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an online flow version with a manual trigger.</para>
+        /// <para>Triggers an online flow version whose trigger type is manual.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to trigger an online flow version with a manual trigger. You can also trigger the flow in the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Activity Management</a> console by using a flow with a manual trigger that is associated with a marketing activity.</description></item>
-        /// <item><description>Before calling this operation, make sure that the flow you created has a manual trigger and is online.</description></item>
-        /// <item><description>If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page and manually publish the flow version, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion">OnlineFlowVersion</a> operation to publish the flow version.</description></item>
-        /// <item><description>After triggering an online flow, if your flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, make sure that you fully understand the billing methods and pricing of the related services before using this operation.</description></item>
+        /// <item><description>You can call this operation to trigger an online flow version whose trigger type is manual. You can also trigger the flow in the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Activity Management</a> console by using a flow with a manual trigger that is associated with a marketing activity.</description></item>
+        /// <item><description>Before calling this operation, ensure that the flow you created has a manual trigger and is online.</description></item>
+        /// <item><description>If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page and manually bring the flow version online, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion">OnlineFlowVersion</a> operation to bring the flow version online.</description></item>
+        /// <item><description>After you trigger an online flow, if the flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, ensure that you fully understand the billing methods and pricing of the related services before you use this operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29202,16 +29214,16 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an online flow version with a manual trigger.</para>
+        /// <para>Triggers an online flow version whose trigger type is manual.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to trigger an online flow version with a manual trigger. You can also trigger the flow in the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Activity Management</a> console by using a flow with a manual trigger that is associated with a marketing activity.</description></item>
-        /// <item><description>Before calling this operation, make sure that the flow you created has a manual trigger and is online.</description></item>
-        /// <item><description>If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page and manually publish the flow version, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion">OnlineFlowVersion</a> operation to publish the flow version.</description></item>
-        /// <item><description>After triggering an online flow, if your flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, make sure that you fully understand the billing methods and pricing of the related services before using this operation.</description></item>
+        /// <item><description>You can call this operation to trigger an online flow version whose trigger type is manual. You can also trigger the flow in the <a href="https://chatapp.console.aliyun.com/MarketingActivityManagement">Marketing Activity Management</a> console by using a flow with a manual trigger that is associated with a marketing activity.</description></item>
+        /// <item><description>Before calling this operation, ensure that the flow you created has a manual trigger and is online.</description></item>
+        /// <item><description>If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page and manually bring the flow version online, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion">OnlineFlowVersion</a> operation to bring the flow version online.</description></item>
+        /// <item><description>After you trigger an online flow, if the flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, ensure that you fully understand the billing methods and pricing of the related services before you use this operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32036,11 +32048,11 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.</description></item>
-        /// <item><description>If no phone number has been added under your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code and register a phone number.</description></item>
+        /// <item><description>Before you call this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.</description></item>
+        /// <item><description>If no phone number has been added to your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code, verify the code, and register the phone number.</description></item>
         /// </list>
         /// <h4>QPS limit</h4>
-        /// <para>The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// <para>The queries per second (QPS) limit per user is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -32108,11 +32120,11 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.</description></item>
-        /// <item><description>If no phone number has been added under your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code and register a phone number.</description></item>
+        /// <item><description>Before you call this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.</description></item>
+        /// <item><description>If no phone number has been added to your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code, verify the code, and register the phone number.</description></item>
         /// </list>
         /// <h4>QPS limit</h4>
-        /// <para>The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// <para>The queries per second (QPS) limit per user is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -32180,11 +32192,11 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.</description></item>
-        /// <item><description>If no phone number has been added under your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code and register a phone number.</description></item>
+        /// <item><description>Before you call this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.</description></item>
+        /// <item><description>If no phone number has been added to your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code, verify the code, and register the phone number.</description></item>
         /// </list>
         /// <h4>QPS limit</h4>
-        /// <para>The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// <para>The queries per second (QPS) limit per user is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -32208,11 +32220,11 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.</description></item>
-        /// <item><description>If no phone number has been added under your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code and register a phone number.</description></item>
+        /// <item><description>Before you call this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.</description></item>
+        /// <item><description>If no phone number has been added to your WABA, call the <a href="https://help.aliyun.com/document_detail/600746.html">GetChatappVerifyCode</a> and <a href="https://help.aliyun.com/document_detail/600770.html">ChatappVerifyAndRegister</a> operations to obtain a verification code, verify the code, and register the phone number.</description></item>
         /// </list>
         /// <h4>QPS limit</h4>
-        /// <para>The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// <para>The queries per second (QPS) limit per user is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -32958,7 +32970,7 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls, answers, or hangs up a WhatsApp voice call. The WhatsApp voice call feature is currently in an invite-only phase. To use this feature, contact your account manager or customer service representative to request allowlisting. This feature cannot be used without allowlisting.</para>
+        /// <para>Initiates, answers, or hangs up WhatsApp voice calls. The WhatsApp voice call feature is currently available by invitation only. To use this feature, contact your account manager or customer service representative to request whitelist access. The feature is unavailable without whitelist access.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -33001,6 +33013,10 @@ namespace AlibabaCloud.SDK.Cams20200606
             {
                 query["OwnerId"] = request.OwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecipientType))
+            {
+                query["RecipientType"] = request.RecipientType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerAccount))
             {
                 query["ResourceOwnerAccount"] = request.ResourceOwnerAccount;
@@ -33038,7 +33054,7 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls, answers, or hangs up a WhatsApp voice call. The WhatsApp voice call feature is currently in an invite-only phase. To use this feature, contact your account manager or customer service representative to request allowlisting. This feature cannot be used without allowlisting.</para>
+        /// <para>Initiates, answers, or hangs up WhatsApp voice calls. The WhatsApp voice call feature is currently available by invitation only. To use this feature, contact your account manager or customer service representative to request whitelist access. The feature is unavailable without whitelist access.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -33081,6 +33097,10 @@ namespace AlibabaCloud.SDK.Cams20200606
             {
                 query["OwnerId"] = request.OwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecipientType))
+            {
+                query["RecipientType"] = request.RecipientType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerAccount))
             {
                 query["ResourceOwnerAccount"] = request.ResourceOwnerAccount;
@@ -33118,7 +33138,7 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls, answers, or hangs up a WhatsApp voice call. The WhatsApp voice call feature is currently in an invite-only phase. To use this feature, contact your account manager or customer service representative to request allowlisting. This feature cannot be used without allowlisting.</para>
+        /// <para>Initiates, answers, or hangs up WhatsApp voice calls. The WhatsApp voice call feature is currently available by invitation only. To use this feature, contact your account manager or customer service representative to request whitelist access. The feature is unavailable without whitelist access.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33136,7 +33156,7 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls, answers, or hangs up a WhatsApp voice call. The WhatsApp voice call feature is currently in an invite-only phase. To use this feature, contact your account manager or customer service representative to request allowlisting. This feature cannot be used without allowlisting.</para>
+        /// <para>Initiates, answers, or hangs up WhatsApp voice calls. The WhatsApp voice call feature is currently available by invitation only. To use this feature, contact your account manager or customer service representative to request whitelist access. The feature is unavailable without whitelist access.</para>
         /// </summary>
         /// 
         /// <param name="request">

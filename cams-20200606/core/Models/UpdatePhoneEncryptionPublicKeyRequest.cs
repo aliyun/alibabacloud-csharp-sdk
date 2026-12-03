@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
 {
     public class UpdatePhoneEncryptionPublicKeyRequest : TeaModel {
         /// <summary>
-        /// <para>The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the Space ID on the
+        /// <para>The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the space ID on the
         /// &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>
         /// &lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a>
         /// page.</para>
@@ -27,7 +27,11 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+PMrYw4zUDEk+VeTrp0\n8LZaoVpiVFErX7iuoDjUs4F9vkxMQuIABjcXw\/swzTMEopLORQV28uqN\/2\/x9hjU\****\/Zwa\/Vk5Svp4\niVY4e22FsJCCWUEMvayO8Q+3UGq0eXXQ+8SlUWEMq1VaJ4pwCLsMnmgybA+VmJxi\nkwIDAQAB\n-----END PUBLIC KEY-----&quot;</para>
+        /// <para>-----BEGIN PUBLIC KEY-----MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+PMrYw4zUDEk+VeTrp0
+        /// 8LZaoVpiVFErX7iuoDjUs4F9vkxMQuIABjcXwswzTMEopLORQV28uqN2x9hjU****ZwaVk5Svp4
+        /// iVY4e22FsJCCWUEMvayO8Q+3UGq0eXXQ+8SlUWEMq1VaJ4pwCLsMnmgybA+VmJxi
+        /// kwIDAQAB
+        /// -----END PUBLIC KEY-----</para>
         /// </summary>
         [NameInMap("EncryptionPublicKey")]
         [Validation(Required=false)]
@@ -38,9 +42,9 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The phone number. You can view the phone number on the
+        /// <para>The phone number. You can view the phone number on the <b>Management</b> &gt; <b>WABA Management</b> &gt; <b>Phone Number Management</b> page in the
         /// &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement"><b>Channel Management</b></a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a>&gt; <b>Manage</b> &gt; <b>WABA Management</b> &gt; <b>Number Management</b> page.</para>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a> console.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -9,6 +9,16 @@ using Tea;
 namespace AlibabaCloud.SDK.Cams20200606.Models
 {
     public class ChatappBindWabaRequest : TeaModel {
+        /// <summary>
+        /// <para>The currency type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Sample value</para>
+        /// </summary>
+        [NameInMap("Currency")]
+        [Validation(Required=false)]
+        public string Currency { get; set; }
+
         [NameInMap("OwnerId")]
         [Validation(Required=false)]
         public long? OwnerId { get; set; }

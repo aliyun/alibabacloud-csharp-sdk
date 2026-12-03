@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
 {
     public class ModifyChatappTemplateShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The template category for Viber templates. This parameter is invalid for WhatsApp templates.</para>
+        /// <para>The category of the template when you modify a Viber template. This parameter is invalid when you modify a WhatsApp template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MARKETING</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string Category { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to pause sending the template when its category is changed from Utility to Marketing.</para>
+        /// <para>Specifies whether to pause sending the template when a utility template is changed to a marketing template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <summary>
         /// <para>The list of message template components.</para>
         /// <remarks>
-        /// <para>When Category is AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. When Type is BODY or FOOTER, if Text is empty, the content is automatically generated.</para>
+        /// <para>When Category is set to AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. If Type is set to BODY or FOOTER, the Text content is left empty and automatically generated.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string ComponentsShrink { get; set; }
 
         /// <summary>
-        /// <para>The Space ID of the ISV sub-customer or the instance ID of the direct customer.</para>
+        /// <para>The SpaceId of the ISV sub-customer or the instanceId of the direct customer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cams-did***</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string CustSpaceId { get; set; }
 
         /// <summary>
-        /// <para>The WABA ID of the ISV customer. This parameter is deprecated. Use CustSpaceId instead.</para>
+        /// <para>The WabaId of the ISV customer. This parameter is deprecated. Use CustSpaceId instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>939***</para>
@@ -62,6 +62,9 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
 
         /// <summary>
         /// <para>The variables in a key-value structure.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{}</para>
         /// </summary>
         [NameInMap("Example")]
         [Validation(Required=false)]
@@ -70,7 +73,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The ISV verification code, which is used to verify whether the RAM user is authorized by the ISV.</para>
+        /// <para>The ISV verification code used to verify whether the RAM user is authorized by the ISV.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9393***</para>
@@ -92,7 +95,12 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The validity period for sending WhatsApp authentication template messages.</para>
+        /// <para>The time-to-live (TTL) for sending template messages in WhatsApp. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>AUTHENTICATION: 30 to 900.</description></item>
+        /// <item><description>UTILITY: 30 to 43200.</description></item>
+        /// <item><description>MARKETING: 43200 to 2592000.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>120</para>
@@ -112,7 +120,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string ProductSetId { get; set; }
 
         /// <summary>
-        /// <para>The message template code.</para>
+        /// <para>The code of the message template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>93938**</para>
@@ -122,7 +130,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string TemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The template name.</para>
+        /// <para>The name of the template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_name</para>
@@ -132,7 +140,12 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string TemplateName { get; set; }
 
         /// <summary>
-        /// <para>The templatetype to modify. Valid values: WHATSAPP and VIBER. Default value: WHATSAPP.</para>
+        /// <para>The templatetype to be modified. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>WHATSAPP</description></item>
+        /// <item><description>VIBER
+        /// Default value: WHATSAPP.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>WHATSAPP</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
 {
     public class QueryChatappBindWabaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details about the access denial.</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <summary>
         /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description><para>A return value of OK indicates that the request was successful.</para>
+        /// <item><description><para>A value of OK indicates that the request is successful.</para>
         /// </description></item>
         /// <item><description><para>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</para>
         /// </description></item>
@@ -36,18 +36,18 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QueryChatappBindWabaResponseBodyData Data { get; set; }
         public class QueryChatappBindWabaResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The review status of the WABA. Valid values:</para>
+            /// <para>The WABA review status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>PENDING: Pending review.</description></item>
-            /// <item><description>APPROVED: Review approved.</description></item>
-            /// <item><description>REJECTED: Review rejected.</description></item>
+            /// <item><description>APPROVED: Approved.</description></item>
+            /// <item><description>REJECTED: Rejected.</description></item>
             /// <item><description>DISABLED: Disabled.</description></item>
             /// </list>
             /// 
@@ -89,6 +89,16 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public string BusinessName { get; set; }
 
             /// <summary>
+            /// <para>Indicates whether templates can be synchronized.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("CanSyncTemplate")]
+            [Validation(Required=false)]
+            public bool? CanSyncTemplate { get; set; }
+
+            /// <summary>
             /// <para>The currency.</para>
             /// 
             /// <b>Example:</b>
@@ -109,7 +119,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the phone number is in use in the WhatsApp Business app.</para>
+            /// <para>Indicates whether the phone number is being used in the WhatsApp Business app.</para>
             /// 
             /// <b>Example:</b>
             /// <para>N</para>
@@ -149,7 +159,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The international rate eligibility.</para>
+            /// <para>The international rate capability eligibility.</para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;start_time&quot;:1721952000</para>
@@ -181,10 +191,10 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <para>Indicates whether the call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call succeeded.</description></item>
-        /// <item><description><b>false</b>: The call failed.</description></item>
+        /// <item><description><b>true</b>: The call is successful.</description></item>
+        /// <item><description><b>false</b>: The call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

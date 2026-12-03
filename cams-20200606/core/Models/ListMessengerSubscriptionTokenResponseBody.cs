@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public string PageId { get; set; }
 
             /// <summary>
-            /// <para>The customer\&quot;s Page-scoped ID (PSID)</para>
+            /// <para>The customer&quot;s Page-scoped ID (PSID)</para>
             /// 
             /// <b>Example:</b>
             /// <para>Example</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public long? TokenExpiryTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The message\&quot;s title</para>
+            /// <para>The message&quot;s title</para>
             /// 
             /// <b>Example:</b>
             /// <para>Example</para>

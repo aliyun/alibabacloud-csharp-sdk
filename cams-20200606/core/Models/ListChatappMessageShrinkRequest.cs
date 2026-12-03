@@ -107,6 +107,14 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string GroupMessageId { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>示例值</para>
+        /// </summary>
+        [NameInMap("MessageItem")]
+        [Validation(Required=false)]
+        public string MessageItem { get; set; }
+
+        /// <summary>
         /// <para>The message status.</para>
         /// 
         /// <b>Example:</b>

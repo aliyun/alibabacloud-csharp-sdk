@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public long? ClaimTimeMillis { get; set; }
 
         /// <summary>
-        /// <para>The input parameters in key-value format. The keys must match the input parameter policy that you configured for the start node of the flow. To view the variable names of the start node, click the name of the flow with a manual trigger in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page.</para>
+        /// <para>The input parameters in key-value format. The keys must match the input parameter policies that you configured for the start node of the flow. To view the variable names of the start node, click the name of the flow with a manual trigger in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string FlowCode { get; set; }
 
         /// <summary>
-        /// <para>The custom serial number of the external system. This parameter is used to associate the serial number of the external business system. After the flow is triggered, you can obtain this parameter in the flow.</para>
+        /// <para>The custom serial number of the external system. This number is used to associate with the serial number of the external business system. After the flow is triggered, you can obtain this parameter in the flow.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8d4acf7e-e360-eb83-6d74-fcf9c4538fda</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The custom unique ID of the event. This parameter is used to ensure idempotence for the trigger. Do not include any business semantics in this parameter. After the flow is triggered, you can obtain this parameter in the flow.</para>
+        /// <para>The custom unique ID of the event. This ID is used to ensure idempotence for the trigger. Do not include any business semantics in this ID. After the flow is triggered, you can obtain this parameter in the flow.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c68622e6-5f0d-c8a4-af41-e949c2a7580e</para>

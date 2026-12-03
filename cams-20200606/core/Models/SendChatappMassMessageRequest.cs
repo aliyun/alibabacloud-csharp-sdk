@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string FallBackRule { get; set; }
 
         /// <summary>
-        /// <para>The sender\&quot;s phone number.</para>
+        /// <para>The sender&quot;s phone number.</para>
         /// <list type="bullet">
         /// <item><description>If ChannelType is <b>whatsapp</b>, this is the phone number registered and bound to WhatsApp. You can view it on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement"><b>Channel Management</b></a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Manage</b> &gt; <b>WABA Management</b> &gt; <b>Number Management</b> page.</description></item>
         /// <item><description>If ChannelType is <b>messenger</b>, this is the Page ID of the public page. You can view it on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement"><b>Channel Management</b></a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Manage</b> &gt; <b>Public Pages</b> page.</description></item>
@@ -287,12 +287,12 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public Dictionary<string, string> TemplateParams { get; set; }
 
             /// <summary>
-            /// <para>The recipient\&quot;s phone number.</para>
+            /// <para>The recipient&quot;s phone number.</para>
             /// <list type="bullet">
-            /// <item><description>If ChannelType is <b>whatsapp</b>, this is the recipient\&quot;s phone number.</description></item>
+            /// <item><description>If ChannelType is <b>whatsapp</b>, this is the recipient&quot;s phone number.</description></item>
             /// <item><description>If ChannelType is <b>messenger</b>, this is the Page-Scoped User ID generated when the user interacts with a Facebook page message.</description></item>
             /// <item><description>If ChannelType is <b>instagram</b>, this is the Instagram User ID generated when the user interacts with an Instagram business account or creator account.
-            /// &lt;props=&quot;intl&quot;&gt;- If ChannelType is <b>viber</b>, this is the recipient\&quot;s phone number.</description></item>
+            /// &lt;props=&quot;intl&quot;&gt;- If ChannelType is <b>viber</b>, this is the recipient&quot;s phone number.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

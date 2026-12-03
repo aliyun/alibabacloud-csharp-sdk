@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
     public class ListInstanceRequest : TeaModel {
         /// <summary>
         /// <para>The binding ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10001</para>
         /// </summary>
         [NameInMap("BindId")]
         [Validation(Required=false)]

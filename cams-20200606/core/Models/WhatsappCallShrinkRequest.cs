@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string CallId { get; set; }
 
         /// <summary>
-        /// <para>The space ID or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a> page.</para>
+        /// <para>The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a> page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -55,6 +55,16 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         [NameInMap("OwnerId")]
         [Validation(Required=false)]
         public long? OwnerId { get; set; }
+
+        /// <summary>
+        /// <para>The recipient type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>individual</para>
+        /// </summary>
+        [NameInMap("RecipientType")]
+        [Validation(Required=false)]
+        public string RecipientType { get; set; }
 
         [NameInMap("ResourceOwnerAccount")]
         [Validation(Required=false)]

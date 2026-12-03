@@ -1,3 +1,6 @@
+2026-12-03 Version: 5.4.1
+- Generated csharp 2020-06-06 for cams.
+
 2026-11-17 Version: 5.4.0
 - Generated csharp 2020-06-06 for cams.
 

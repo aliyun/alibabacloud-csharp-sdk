@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
 {
     public class GetPhoneEncryptionPublicKeyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details about the access denial.</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -40,7 +40,11 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             /// <para>The public key.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+PMrYw4zUDEk+VeTrp0\n8LZaoVpiVFErX7iuoDjUs4F9vkxMQuIABjcXw\/swzTMEopLORQV28uqN\/2\/x9hjU\****\/Zwa\/Vk5Svp4\niVY4e22FsJCCWUEMvayO8Q+3UGq0eXXQ+8SlUWEMq1VaJ4pwCLsMnmgybA+VmJxi\nkwIDAQAB\n-----END PUBLIC KEY-----&quot;</para>
+            /// <para>-----BEGIN PUBLIC KEY-----MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+PMrYw4zUDEk+VeTrp0
+            /// LZaoVpiVFErX7iuoDjUs4F9vkxMQuIABjcXwswzTMEopLORQV28uqNx9hjU****ZwaVk5Svp4
+            /// iVY4e22FsJCCWUEMvayO8Q+3UGq0eXXQ+8SlUWEMq1VaJ4pwCLsMnmgybA+VmJxin
+            /// kwIDAQAB
+            /// -----END PUBLIC KEY-----</para>
             /// </summary>
             [NameInMap("EncryptionPublicKey")]
             [Validation(Required=false)]
@@ -49,9 +53,9 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             /// <summary>
             /// <para>The validity status of the public key. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>MISMATCH: invalid.</para>
+            /// <item><description><para>MISMATCH: Invalid.</para>
             /// </description></item>
-            /// <item><description><para>VALID: valid.</para>
+            /// <item><description><para>VALID: Valid.</para>
             /// </description></item>
             /// </list>
             /// 

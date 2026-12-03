@@ -10,61 +10,67 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
 {
     public class CreateChatappTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to allow Facebook to automatically change the category of the template to improve the approval rate. This property is valid only when TemplateType is set to WHATSAPP.</para>
-        /// <remarks>
-        /// <para>Notice: <b>[Deprecated]</b> WhatsApp no longer supports this property.</notice></para>
-        /// </remarks>
+        /// <para>Specifies whether to allow Facebook to automatically change the category of the template to improve the approval rate. This parameter is valid only when TemplateType is set to WHATSAPP.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>true</para>
+        /// <para>false</para>
         /// </summary>
         [NameInMap("AllowCategoryChange")]
         [Validation(Required=false)]
         public bool? AllowCategoryChange { get; set; }
 
         /// <summary>
-        /// <para>WhatsApp template categories:</para>
+        /// <para>The template category.</para>
+        /// <details>
+        /// <summary>Valid values for WHATSAPP</summary>
+        ///  
         /// <list type="bullet">
-        /// <item><description><para><b>UTILITY</b>: Transaction-related.</para>
-        /// </description></item>
-        /// <item><description><para><b>MARKETING</b>: Marketing templates.</para>
-        /// </description></item>
-        /// <item><description><para><b>AUTHENTICATION</b>: Authenticate identity.</para>
-        /// </description></item>
+        /// <item><description>AUTHENTICATION</description></item>
         /// </list>
-        /// <para>Viber template categories:</para>
+        /// <remarks>
+        /// <para>The body must contain a verificationCode variable.</para>
+        /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para><b>UTILITY</b>: Transaction-related.</para>
-        /// </description></item>
-        /// <item><description><para><b>MARKETING</b>: Marketing templates.</para>
-        /// </description></item>
-        /// <item><description><para><b>AUTHENTICATION</b>: Authenticate identity.</para>
-        /// </description></item>
+        /// <item><description>UTILITY</description></item>
+        /// <item><description>MARKETING</description></item>
         /// </list>
+        /// </details>
+        /// <details>
+        /// <summary>Valid values for VIBER</summary>
+        ///  
+        /// <list type="bullet">
+        /// <item><description>AUTHENTICATION</description></item>
+        /// </list>
+        /// <remarks>
+        /// <para>The body must contain a pin variable.</para>
+        /// </remarks>
+        /// <list type="bullet">
+        /// <item><description>UTILITY</description></item>
+        /// <item><description>MARKETING</description></item>
+        /// </list>
+        /// </details>
+        /// 
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>UTILITY</para>
+        /// <para>MARKETING</para>
         /// </summary>
         [NameInMap("Category")]
         [Validation(Required=false)]
         public string Category { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to pause sending the template when a utility template is changed to a marketing template. This property is valid only for WhatsApp templates.</para>
+        /// <para>Specifies whether to pause sending the template when a utility template is changed to a marketing template.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>false</para>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("CategoryChangePaused")]
         [Validation(Required=false)]
         public bool? CategoryChangePaused { get; set; }
 
         /// <summary>
-        /// <para>The list of message template components.</para>
-        /// <remarks>
-        /// <para>When Category is set to AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. Additionally, when Type is set to BODY or FOOTER, the Text content must be empty.</para>
-        /// </remarks>
+        /// <para>The template content.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Components")]
@@ -72,40 +78,24 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public List<CreateChatappTemplateRequestComponents> Components { get; set; }
         public class CreateChatappTemplateRequestComponents : TeaModel {
             /// <summary>
-            /// <para>The security recommendation text displayed above the body to warn users not to share the verification code with others. This parameter is valid only for WhatsApp templates where Category is set to AUTHENTICATION and Component Type is set to BODY.</para>
+            /// <para>Specifies whether to display a warning message above the body advising users not to share their verification code with others. This parameter is valid only for WhatsApp templates where the category is Authentication and the component type is Body.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>true</para>
+            /// <para>false</para>
             /// </summary>
             [NameInMap("AddSecretRecommendation")]
             [Validation(Required=false)]
             public bool? AddSecretRecommendation { get; set; }
 
             /// <summary>
-            /// <para>The list of buttons. This parameter is only applicable to the <b>BUTTONS</b> component.</para>
-            /// <remarks>
-            /// <para>WhatsApp button limits:</para>
-            /// <list type="bullet">
-            /// <item><description>For MARKETING or UTILITY templates, a maximum of 10 buttons are allowed.</description></item>
-            /// <item><description>Only one PHONE_NUMBER button is allowed.</description></item>
-            /// <item><description>A maximum of two URL buttons are allowed.</description></item>
-            /// <item><description>QUICK_REPLY buttons cannot be mixed with PHONE_NUMBER or URL buttons in an unordered manner.</description></item>
-            /// </list>
-            /// </remarks>
-            /// <remarks>
-            /// <para>Viber button limits:</para>
-            /// <list type="bullet">
-            /// <item><description>Only the URL type is supported, and only one button is allowed.</description></item>
-            /// <item><description>When the HEADER is a VIDEO, the button type must be URL, but the URL address cannot be set.</description></item>
-            /// </list>
-            /// </remarks>
+            /// <para>The buttons.</para>
             /// </summary>
             [NameInMap("Buttons")]
             [Validation(Required=false)]
             public List<CreateChatappTemplateRequestComponentsButtons> Buttons { get; set; }
             public class CreateChatappTemplateRequestComponentsButtons : TeaModel {
                 /// <summary>
-                /// <para>The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates where Category is set to AUTHENTICATION and Button Type is set to ONE_TAP or ZERO_TAP.</para>
+                /// <para>The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates where the category is Authentication and the button type is ONE_TAP.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Autofill</para>
@@ -115,23 +105,17 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 public string AutofillText { get; set; }
 
                 /// <summary>
-                /// <para>The coupon code value. Only letters and digits are supported. You can pass a variable such as $(couponCode) and specify the actual coupon code when sending the message.</para>
+                /// <para>The coupon code.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>120293</para>
+                /// <para>23838jdjdj</para>
                 /// </summary>
                 [NameInMap("CouponCode")]
                 [Validation(Required=false)]
                 public string CouponCode { get; set; }
 
                 /// <summary>
-                /// <para>The flow data event type. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><para>DATA_EXCHANGE: data exchange.</para>
-                /// </description></item>
-                /// <item><description><para>NAVIGATE: navigation.</para>
-                /// </description></item>
-                /// </list>
+                /// <para>The flow data event type. Valid values: NAVIGATE and DATA_EXCHANGE.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>NAVIGATE</para>
@@ -141,20 +125,20 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 public string FlowAction { get; set; }
 
                 /// <summary>
-                /// <para>The flow ID.</para>
+                /// <para>Flow id</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>479884093605****</para>
+                /// <para>28383872***</para>
                 /// </summary>
                 [NameInMap("FlowId")]
                 [Validation(Required=false)]
                 public string FlowId { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the button is a marketing opt-out button. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages will not be sent to the customer. This parameter is valid only for WhatsApp templates where Category is set to Marketing and Button Type is set to QUICK_REPLY.</para>
+                /// <para>Specifies whether the button is a marketing opt-out button. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages are not sent to the customer. This parameter is valid only for WhatsApp templates where the category is Marketing and the button type is QUICK_REPLY.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>false</para>
+                /// <para>true</para>
                 /// </summary>
                 [NameInMap("IsOptOut")]
                 [Validation(Required=false)]
@@ -164,64 +148,64 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 /// <para>The navigation screen. This parameter is required when FlowAction is set to NAVIGATE.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>DETAILS</para>
+                /// <para>SIGN_UP</para>
                 /// </summary>
                 [NameInMap("NavigateScreen")]
                 [Validation(Required=false)]
                 public string NavigateScreen { get; set; }
 
                 /// <summary>
-                /// <para>Use the properties under SupportedApps.</para>
+                /// <para>The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>com.demo</para>
+                /// <para>com.aliyun.pack.***</para>
                 /// </summary>
                 [NameInMap("PackageName")]
                 [Validation(Required=false)]
                 public string PackageName { get; set; }
 
                 /// <summary>
-                /// <para>The phone number. This parameter is valid only when the button type is <b>PHONE_NUMBER</b>.</para>
+                /// <para>The phone number.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>+861368897****</para>
+                /// <para>8613800**</para>
                 /// </summary>
                 [NameInMap("PhoneNumber")]
                 [Validation(Required=false)]
                 public string PhoneNumber { get; set; }
 
                 /// <summary>
-                /// <para>Use the properties under SupportedApps.</para>
+                /// <para>The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>wi299382</para>
+                /// <para>293882</para>
                 /// </summary>
                 [NameInMap("SignatureHash")]
                 [Validation(Required=false)]
                 public string SignatureHash { get; set; }
 
                 /// <summary>
-                /// <para>The list of supported apps.</para>
+                /// <para>The applications supported by the ONE_TAP or ZERO_TAP verification code.</para>
                 /// </summary>
                 [NameInMap("SupportedApps")]
                 [Validation(Required=false)]
                 public List<CreateChatappTemplateRequestComponentsButtonsSupportedApps> SupportedApps { get; set; }
                 public class CreateChatappTemplateRequestComponentsButtonsSupportedApps : TeaModel {
                     /// <summary>
-                    /// <para>The package name of the app invoked by WhatsApp. This parameter is required for WhatsApp templates where Category is set to AUTHENTICATION and Button Type is set to ONE_TAP or ZERO_TAP.</para>
+                    /// <para>The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>com.kuaidian.waimaistaff</para>
+                    /// <para>com.aliyun.pack.***</para>
                     /// </summary>
                     [NameInMap("PackageName")]
                     [Validation(Required=false)]
                     public string PackageName { get; set; }
 
                     /// <summary>
-                    /// <para>The signature hash value of the app invoked by WhatsApp. This parameter is required for WhatsApp templates where Category is set to AUTHENTICATION and Button Type is set to ONE_TAP or ZERO_TAP.</para>
+                    /// <para>The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>ieid83kdiek</para>
+                    /// <para>293882</para>
                     /// </summary>
                     [NameInMap("SignatureHash")]
                     [Validation(Required=false)]
@@ -230,10 +214,10 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 }
 
                 /// <summary>
-                /// <para>The display name of the button.</para>
+                /// <para>The text of the message to be sent.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Call Me</para>
+                /// <para>CTA</para>
                 /// </summary>
                 [NameInMap("Text")]
                 [Validation(Required=false)]
@@ -250,60 +234,28 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                 public long? TtlMinutes { get; set; }
 
                 /// <summary>
-                /// <para>The button type. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><para><b>PHONE_NUMBER</b>: call button.</para>
-                /// </description></item>
-                /// <item><description><para><b>URL</b>: URL button.</para>
-                /// </description></item>
-                /// <item><description><para><b>QUICK_REPLY</b>: quick reply button.</para>
-                /// </description></item>
-                /// <item><description><para><b>COPY_CODE</b>: copy verification code or coupon code button.</para>
-                /// </description></item>
-                /// <item><description><para><b>ONE_TAP</b>: autofill button for AUTHENTICATION templates.</para>
-                /// </description></item>
-                /// <item><description><para><b>ZERO_TAP</b>: autofill button for AUTHENTICATION templates.</para>
-                /// </description></item>
-                /// <item><description><para><b>MPM</b>: multi-product message.</para>
-                /// </description></item>
-                /// <item><description><para><b>CATALOG</b>: catalog.</para>
-                /// </description></item>
-                /// <item><description><para><b>FLOW</b>: open WhatsApp flow.</para>
-                /// </description></item>
-                /// </list>
-                /// <remarks>
-                /// <list type="bullet">
-                /// <item><description>For WhatsApp templates where Category is set to AUTHENTICATION, only one button is allowed, and its type must be COPY_CODE or ONE_TAP. If the type is COPY_CODE, Text is required. If the type is ONE_TAP, Text (displayed when the target app is not installed on the device, representing the name of the copy verification code button), SignatureHash, PackageName, and AutofillText are required.</description></item>
-                /// <item><description>For Viber templates, only one button is allowed, and its type must be URL.</description></item>
-                /// </list>
-                /// </remarks>
+                /// <para>The button type. Valid values: PHONE_NUMBER, URL, and QUICK_REPLY.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>PHONE_NUMBER</para>
+                /// <para>URL</para>
                 /// </summary>
                 [NameInMap("Type")]
                 [Validation(Required=false)]
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The URL to be accessed when the link button is clicked.</para>
+                /// <para>The URL to be accessed when the button is clicked.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para><a href="https://example.com">https://example.com</a></para>
+                /// <para><a href="https://aliyun.com">https://aliyun.com</a></para>
                 /// </summary>
                 [NameInMap("Url")]
                 [Validation(Required=false)]
                 public string Url { get; set; }
 
                 /// <summary>
-                /// <para>The URL type. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><para><b>static</b>: static.</para>
-                /// </description></item>
-                /// <item><description><para><b>dynamic</b>: dynamic.</para>
-                /// </description></item>
-                /// </list>
+                /// <para>The URL type. Valid values: static and dynamic.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>static</para>
@@ -315,7 +267,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             }
 
             /// <summary>
-            /// <para>The description of the file.</para>
+            /// <para>The caption. You can add a caption when the type is Header and the format is IMAGE, DOCUMENT, or VIDEO.</para>
             /// 
             /// <b>Example:</b>
             /// <para>This is a video</para>
@@ -325,21 +277,24 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public string Caption { get; set; }
 
             /// <summary>
-            /// <para>The list of carousel template cards.</para>
+            /// <para>The list of cards in the carousel template.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[]</para>
             /// </summary>
             [NameInMap("Cards")]
             [Validation(Required=false)]
             public List<CreateChatappTemplateRequestComponentsCards> Cards { get; set; }
             public class CreateChatappTemplateRequestComponentsCards : TeaModel {
                 /// <summary>
-                /// <para>The list of controls in the carousel card.</para>
+                /// <para>The list of components in the carousel card.</para>
                 /// </summary>
                 [NameInMap("CardComponents")]
                 [Validation(Required=false)]
                 public List<CreateChatappTemplateRequestComponentsCardsCardComponents> CardComponents { get; set; }
                 public class CreateChatappTemplateRequestComponentsCardsCardComponents : TeaModel {
                     /// <summary>
-                    /// <para>The list of buttons. This parameter is only applicable to the BUTTONS component. Each carousel card can have a maximum of two buttons.</para>
+                    /// <para>The buttons in the carousel card. The button type, name, and order must be consistent across all cards. Each card can have a maximum of two buttons.</para>
                     /// </summary>
                     [NameInMap("Buttons")]
                     [Validation(Required=false)]
@@ -349,7 +304,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                         /// <para>The phone number.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>+86138007****</para>
+                        /// <para>8613800**</para>
                         /// </summary>
                         [NameInMap("PhoneNumber")]
                         [Validation(Required=false)]
@@ -359,26 +314,18 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                         /// <para>The button text.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>Call me</para>
+                        /// <para>CTA</para>
                         /// </summary>
                         [NameInMap("Text")]
                         [Validation(Required=false)]
                         public string Text { get; set; }
 
                         /// <summary>
-                        /// <para>The button type. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description><para><b>PHONE_NUMBER</b>: call button.</para>
-                        /// </description></item>
-                        /// <item><description><para><b>URL</b>: URL button.</para>
-                        /// </description></item>
-                        /// <item><description><para><b>QUICK_REPLY</b>: quick reply button.</para>
-                        /// </description></item>
-                        /// </list>
+                        /// <para>The button type in the carousel template. Valid values: URL, PHONE_NUMBER, and QUICK_REPLY.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>PHONE_NUMBER</para>
+                        /// <para>URL</para>
                         /// </summary>
                         [NameInMap("Type")]
                         [Validation(Required=false)]
@@ -388,20 +335,14 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                         /// <para>The URL to be accessed when the button is clicked.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para><a href="https://alibaba.com/xx">https://alibaba.com/xx</a></para>
+                        /// <para><a href="https://aliyun.com">https://aliyun.com</a></para>
                         /// </summary>
                         [NameInMap("Url")]
                         [Validation(Required=false)]
                         public string Url { get; set; }
 
                         /// <summary>
-                        /// <para>The URL type. Valid values: </para>
-                        /// <list type="bullet">
-                        /// <item><description><para><b>static</b>: static.</para>
-                        /// </description></item>
-                        /// <item><description><para><b>dynamic</b>: dynamic.</para>
-                        /// </description></item>
-                        /// </list>
+                        /// <para>The URL type. Valid values: static and dynamic.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>static</para>
@@ -413,13 +354,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                     }
 
                     /// <summary>
-                    /// <para>The media resource type. This parameter is valid when Type is set to HEADER. Valid values:</para>
-                    /// <list type="bullet">
-                    /// <item><description><para><b>IMAGE</b>: image. </para>
-                    /// </description></item>
-                    /// <item><description><para><b>VIDEO</b>: video.</para>
-                    /// </description></item>
-                    /// </list>
+                    /// <para>The header format in the carousel template. Only IMAGE and VIDEO are supported. The header format must be consistent across all cards. Valid values: IMAGE and VIDEO.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>IMAGE</para>
@@ -429,25 +364,17 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                     public string Format { get; set; }
 
                     /// <summary>
-                    /// <para>The body content in the carousel card.</para>
+                    /// <para>The body text in the carousel card.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Who is the very powerful team</para>
+                    /// <para>text</para>
                     /// </summary>
                     [NameInMap("Text")]
                     [Validation(Required=false)]
                     public string Text { get; set; }
 
                     /// <summary>
-                    /// <para>The component type. Valid values:</para>
-                    /// <list type="bullet">
-                    /// <item><description><para><b>BODY</b></para>
-                    /// </description></item>
-                    /// <item><description><para><b>HEADER</b></para>
-                    /// </description></item>
-                    /// <item><description><para><b>BUTTONS</b></para>
-                    /// </description></item>
-                    /// </list>
+                    /// <para>The component type. Valid values: BODY, HEADER, and BUTTONS.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -458,10 +385,10 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>The media URL.</para>
+                    /// <para>The URL of the image or video in the header.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para><a href="https://alibaba.com/img.png">https://alibaba.com/img.png</a></para>
+                    /// <para><a href="https://aliyun.com">https://aliyun.com</a></para>
                     /// </summary>
                     [NameInMap("Url")]
                     [Validation(Required=false)]
@@ -472,7 +399,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             }
 
             /// <summary>
-            /// <para>The validity period of the verification code in minutes for WhatsApp AUTHENTICATION templates. This parameter is valid only for WhatsApp messages where Category is set to AUTHENTICATION and Component Type is set to FOOTER. This information is displayed in the footer.</para>
+            /// <para>The validity period of the verification code in minutes for WhatsApp authentication templates. This parameter is valid only for WhatsApp messages where the category is Authentication and the component type is Footer. This information is displayed in the footer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -482,7 +409,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public int? CodeExpirationMinutes { get; set; }
 
             /// <summary>
-            /// <para>The duration of the Viber video message in seconds. Valid values: 0 to 600.</para>
+            /// <para>The duration of the Viber video message. Valid values: 0 to 600.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120</para>
@@ -492,10 +419,10 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public int? Duration { get; set; }
 
             /// <summary>
-            /// <para>The name of the file.</para>
+            /// <para>The file name. You can specify a file name when the type is Header and the format is DOCUMENT.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Express delivery video</para>
+            /// <para>name.txt</para>
             /// </summary>
             [NameInMap("FileName")]
             [Validation(Required=false)]
@@ -512,27 +439,17 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public string FileType { get; set; }
 
             /// <summary>
-            /// <para>The media resource type. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para><b>TEXT</b>: text.</para>
-            /// </description></item>
-            /// <item><description><para><b>IMAGE</b>: image.</para>
-            /// </description></item>
-            /// <item><description><para><b>DOCUMENT</b>: document.</para>
-            /// </description></item>
-            /// <item><description><para><b>VIDEO</b>: video.</para>
-            /// </description></item>
-            /// </list>
+            /// <para>The format. Valid values: TEXT, IMAGE, DOCUMENT, and VIDEO.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>TEXT</para>
+            /// <para>IMAGE</para>
             /// </summary>
             [NameInMap("Format")]
             [Validation(Required=false)]
             public string Format { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the coupon code has an expiration time. This parameter is used when Type is set to LIMITED_TIME_OFFER.</para>
+            /// <para>Specifies whether the limited-time offer (LTO) template has an expiration time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -542,13 +459,10 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public bool? HasExpiration { get; set; }
 
             /// <summary>
-            /// <para>The text of the message to send.</para>
-            /// <remarks>
-            /// <para>For WhatsApp templates, when Category is set to AUTHENTICATION, this property is empty.</para>
-            /// </remarks>
+            /// <para>The text of the message to be sent.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>hello whatsapp</para>
+            /// <para>body</para>
             /// </summary>
             [NameInMap("Text")]
             [Validation(Required=false)]
@@ -558,52 +472,29 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             /// <para>The thumbnail for Viber video messages.</para>
             /// 
             /// <b>Example:</b>
-            /// <para><a href="https://cdn.multiplymall.mobiapp.cloud/yunmall/B-LM-LMALL202207130001/20220730/d712a057-a6af-4513-bbe6-7ee57ea60983.png?x-oss-process=image/resize,w_100">https://cdn.multiplymall.mobiapp.cloud/yunmall/B-LM-LMALL202207130001/20220730/d712a057-a6af-4513-bbe6-7ee57ea60983.png?x-oss-process=image/resize,w_100</a></para>
+            /// <para><a href="https://img.png">https://img.png</a></para>
             /// </summary>
             [NameInMap("ThumbUrl")]
             [Validation(Required=false)]
             public string ThumbUrl { get; set; }
 
             /// <summary>
-            /// <para>The component type. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para><b>BODY</b></para>
-            /// </description></item>
-            /// <item><description><para><b>HEADER</b></para>
-            /// </description></item>
-            /// <item><description><para><b>FOOTER</b></para>
-            /// </description></item>
-            /// <item><description><para><b>BUTTONS</b></para>
-            /// </description></item>
-            /// <item><description><para><b>CAROUSEL</b></para>
-            /// </description></item>
-            /// <item><description><para><b>LIMITED_TIME_OFFER</b></para>
-            /// </description></item>
-            /// </list>
-            /// <remarks>
-            /// <list type="bullet">
-            /// <item><description>For WhatsApp templates, the <b>BODY</b> component cannot exceed 1,024 characters in length. The <b>HEADER</b> and <b>FOOTER</b> components cannot exceed 60 characters in length.</description></item>
-            /// <item><description>For Viber templates, the <b>FOOTER</b>, <b>CAROUSEL</b>, and <b>LIMITED_TIME_OFFER</b> types are invalid.</description></item>
-            /// <item><description>In Viber templates, images, videos, and files are placed in the <b>HEADER</b> (the client displays the image below the text). Text is placed in the <b>BODY</b>.</description></item>
-            /// </list>
-            /// </remarks>
+            /// <para>The component type.
+            /// Valid values: BODY, HEADER, FOOTER, and BUTTONS.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>BODY</para>
+            /// <para>HEADER</para>
             /// </summary>
             [NameInMap("Type")]
             [Validation(Required=false)]
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The URL of the media.</para>
-            /// <remarks>
-            /// <para>For Viber templates, the recommended image size is 800 × 800 pixels.</para>
-            /// </remarks>
+            /// <para>The media path.</para>
             /// 
             /// <b>Example:</b>
-            /// <para><a href="https://image.developer.aliyundoc.com">https://image.developer.aliyundoc.com</a></para>
+            /// <para><a href="https://img.png">https://img.png</a></para>
             /// </summary>
             [NameInMap("Url")]
             [Validation(Required=false)]
@@ -615,7 +506,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <para>The SpaceId of the ISV sub-customer or the instance ID of the direct customer.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>293483938849493</para>
+        /// <para>cams-jd***</para>
         /// </summary>
         [NameInMap("CustSpaceId")]
         [Validation(Required=false)]
@@ -624,13 +515,10 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The WabaId of the ISV customer.</para>
-        /// <remarks>
-        /// <para><b>[Deprecated]</b> Use CustSpaceId instead.</para>
-        /// </remarks>
+        /// <para>The WabaId of the ISV customer. This parameter will be deprecated. Use CustSpaceId instead.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>65921621816****</para>
+        /// <para>9393***</para>
         /// </summary>
         [NameInMap("CustWabaId")]
         [Validation(Required=false)]
@@ -638,10 +526,10 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string CustWabaId { get; set; }
 
         /// <summary>
-        /// <para>The example for creating a template.</para>
+        /// <para>The variables in key-value format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>hello_whatsapp</para>
+        /// <para>{}</para>
         /// </summary>
         [NameInMap("Example")]
         [Validation(Required=false)]
@@ -653,7 +541,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <para>The ISV verification code used to verify whether the RAM user is authorized by the ISV.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>skdi3kksloslikdkkdk</para>
+        /// <para>idk***</para>
         /// </summary>
         [NameInMap("IsvCode")]
         [Validation(Required=false)]
@@ -661,7 +549,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string IsvCode { get; set; }
 
         /// <summary>
-        /// <para>The template language. For detailed language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</para>
+        /// <para>The language.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -672,14 +560,18 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The validity period for sending template messages in WhatsApp.</para>
+        /// <para>The validity period of the template message sent in WhatsApp.</para>
+        /// <remarks>
+        /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>AUTHENTICATION: 30 to 900. </description></item>
-        /// <item><description>UTILITY: 30 to 43200.</description></item>
+        /// <item><description>AUTHENTICATION: 30 to 900</description></item>
+        /// <item><description>UTILITY: 30 to 43200</description></item>
+        /// <item><description>MARKETING: 43200 to 2592000</description></item>
         /// </list>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>120</para>
+        /// <para>62</para>
         /// </summary>
         [NameInMap("MessageSendTtlSeconds")]
         [Validation(Required=false)]
@@ -690,7 +582,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>hello_whatsapp</para>
+        /// <para>test</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -708,12 +600,6 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
 
         /// <summary>
         /// <para>The templatetype.</para>
-        /// <list type="bullet">
-        /// <item><description><para><b>WHATSAPP</b></para>
-        /// </description></item>
-        /// <item><description><para><b>VIBER</b></para>
-        /// </description></item>
-        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
