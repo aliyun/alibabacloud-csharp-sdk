@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class GetOrCreateInvitationCodeRequest : TeaModel {
         /// <summary>
-        /// <para>The validity period in days, calculated from the current time. Set to -1 for permanent validity.</para>
+        /// <para>The validity period in days from the current time. A value of -1 indicates that the code is permanently valid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public int? ExpireDays { get; set; }
 
         /// <summary>
-        /// <para>The validity period in minutes, calculated from the current time. Set to -1 for permanent validity.</para>
+        /// <para>The validity period in minutes from the current time. A value of -1 indicates that the code is permanently valid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,14 +40,10 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string TerminalGroupId { get; set; }
 
         /// <summary>
-        /// <para>The validity period type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>1: The response returns the expiration in days. This is the default value if Type is not specified.</description></item>
-        /// <item><description>2: The response returns the expiration in minutes.</description></item>
-        /// </list>
+        /// <para>The validity period type. If this parameter is not specified or is set to 1, the expiration time is calculated in days. If this parameter is set to 2, the expiration time is calculated in minutes.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>cron</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("Type")]
         [Validation(Required=false)]

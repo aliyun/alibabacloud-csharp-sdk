@@ -25,6 +25,10 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             [Validation(Required=false)]
             public string SerialNumber { get; set; }
 
+            [NameInMap("Uuid")]
+            [Validation(Required=false)]
+            public string Uuid { get; set; }
+
         }
 
         [NameInMap("HttpStatusCode")]

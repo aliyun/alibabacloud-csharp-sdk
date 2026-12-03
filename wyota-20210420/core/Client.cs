@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "wyota";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("wyota", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -619,6 +622,134 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Closes a feedback record by issue ID and specifies the reason for closing.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CloseFeedbackIssueRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CloseFeedbackIssueResponse
+        /// </returns>
+        public CloseFeedbackIssueResponse CloseFeedbackIssueWithOptions(CloseFeedbackIssueRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloseReason))
+            {
+                body["CloseReason"] = request.CloseReason;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IssueId))
+            {
+                body["IssueId"] = request.IssueId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CloseFeedbackIssue",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CloseFeedbackIssueResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Closes a feedback record by issue ID and specifies the reason for closing.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CloseFeedbackIssueRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CloseFeedbackIssueResponse
+        /// </returns>
+        public async Task<CloseFeedbackIssueResponse> CloseFeedbackIssueWithOptionsAsync(CloseFeedbackIssueRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloseReason))
+            {
+                body["CloseReason"] = request.CloseReason;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IssueId))
+            {
+                body["IssueId"] = request.IssueId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CloseFeedbackIssue",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CloseFeedbackIssueResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Closes a feedback record by issue ID and specifies the reason for closing.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CloseFeedbackIssueRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CloseFeedbackIssueResponse
+        /// </returns>
+        public CloseFeedbackIssueResponse CloseFeedbackIssue(CloseFeedbackIssueRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CloseFeedbackIssueWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Closes a feedback record by issue ID and specifies the reason for closing.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CloseFeedbackIssueRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CloseFeedbackIssueResponse
+        /// </returns>
+        public async Task<CloseFeedbackIssueResponse> CloseFeedbackIssueAsync(CloseFeedbackIssueRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CloseFeedbackIssueWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates dedicated terminal management invitation codes for one or more users under the current Alibaba Cloud account, generates an eight-digit code for each user, and uniformly specifies the terminal group and validity period.</para>
         /// </summary>
         /// 
@@ -626,10 +757,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
         /// <description>
         /// <h2>Usage notes</h2>
         /// <list type="bullet">
-        /// <item><description>Call this operation over HTTPS POST, sign the request with an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</description></item>
+        /// <item><description>Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</description></item>
         /// <item><description>You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.</description></item>
-        /// <item><description>Users in a single request share the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</description></item>
-        /// <item><description>Both users and groups must already exist and belong to the current account. The group cannot be in a deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</description></item>
+        /// <item><description>Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</description></item>
+        /// <item><description>Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</description></item>
         /// <item><description>A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.</description></item>
         /// <item><description>The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.</description></item>
         /// <item><description>Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.</description></item>
@@ -695,10 +826,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
         /// <description>
         /// <h2>Usage notes</h2>
         /// <list type="bullet">
-        /// <item><description>Call this operation over HTTPS POST, sign the request with an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</description></item>
+        /// <item><description>Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</description></item>
         /// <item><description>You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.</description></item>
-        /// <item><description>Users in a single request share the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</description></item>
-        /// <item><description>Both users and groups must already exist and belong to the current account. The group cannot be in a deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</description></item>
+        /// <item><description>Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</description></item>
+        /// <item><description>Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</description></item>
         /// <item><description>A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.</description></item>
         /// <item><description>The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.</description></item>
         /// <item><description>Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.</description></item>
@@ -764,10 +895,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
         /// <description>
         /// <h2>Usage notes</h2>
         /// <list type="bullet">
-        /// <item><description>Call this operation over HTTPS POST, sign the request with an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</description></item>
+        /// <item><description>Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</description></item>
         /// <item><description>You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.</description></item>
-        /// <item><description>Users in a single request share the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</description></item>
-        /// <item><description>Both users and groups must already exist and belong to the current account. The group cannot be in a deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</description></item>
+        /// <item><description>Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</description></item>
+        /// <item><description>Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</description></item>
         /// <item><description>A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.</description></item>
         /// <item><description>The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.</description></item>
         /// <item><description>Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.</description></item>
@@ -797,10 +928,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
         /// <description>
         /// <h2>Usage notes</h2>
         /// <list type="bullet">
-        /// <item><description>Call this operation over HTTPS POST, sign the request with an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</description></item>
+        /// <item><description>Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</description></item>
         /// <item><description>You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.</description></item>
-        /// <item><description>Users in a single request share the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</description></item>
-        /// <item><description>Both users and groups must already exist and belong to the current account. The group cannot be in a deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</description></item>
+        /// <item><description>Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</description></item>
+        /// <item><description>Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</description></item>
         /// <item><description>A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.</description></item>
         /// <item><description>The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.</description></item>
         /// <item><description>Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.</description></item>
@@ -823,7 +954,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes managed terminal devices by UUID.</para>
+        /// <para>Removes endpoint devices from management based on their UUIDs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -881,7 +1012,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes managed terminal devices by UUID.</para>
+        /// <para>Removes endpoint devices from management based on their UUIDs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -939,7 +1070,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes managed terminal devices by UUID.</para>
+        /// <para>Removes endpoint devices from management based on their UUIDs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -957,7 +1088,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes managed terminal devices by UUID.</para>
+        /// <para>Removes endpoint devices from management based on their UUIDs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -975,7 +1106,383 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all managed clients.</para>
+        /// <para>Deletes a custom resource.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomResourceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomResourceResponse
+        /// </returns>
+        public DeleteCustomResourceResponse DeleteCustomResourceWithOptions(DeleteCustomResourceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomResourceId))
+            {
+                body["CustomResourceId"] = request.CustomResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteCustomResource",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteCustomResourceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a custom resource.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomResourceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomResourceResponse
+        /// </returns>
+        public async Task<DeleteCustomResourceResponse> DeleteCustomResourceWithOptionsAsync(DeleteCustomResourceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomResourceId))
+            {
+                body["CustomResourceId"] = request.CustomResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteCustomResource",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteCustomResourceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a custom resource.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomResourceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomResourceResponse
+        /// </returns>
+        public DeleteCustomResourceResponse DeleteCustomResource(DeleteCustomResourceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteCustomResourceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a custom resource.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomResourceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomResourceResponse
+        /// </returns>
+        public async Task<DeleteCustomResourceResponse> DeleteCustomResourceAsync(DeleteCustomResourceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteCustomResourceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified terminal group by terminal group ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTerminalGroupRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTerminalGroupResponse
+        /// </returns>
+        public DeleteTerminalGroupResponse DeleteTerminalGroupWithOptions(DeleteTerminalGroupRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
+            {
+                body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteTerminalGroup",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteTerminalGroupResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified terminal group by terminal group ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTerminalGroupRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTerminalGroupResponse
+        /// </returns>
+        public async Task<DeleteTerminalGroupResponse> DeleteTerminalGroupWithOptionsAsync(DeleteTerminalGroupRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
+            {
+                body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteTerminalGroup",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteTerminalGroupResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified terminal group by terminal group ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTerminalGroupRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTerminalGroupResponse
+        /// </returns>
+        public DeleteTerminalGroupResponse DeleteTerminalGroup(DeleteTerminalGroupRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteTerminalGroupWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified terminal group by terminal group ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTerminalGroupRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTerminalGroupResponse
+        /// </returns>
+        public async Task<DeleteTerminalGroupResponse> DeleteTerminalGroupAsync(DeleteTerminalGroupRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteTerminalGroupWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an endpoint policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTerminalPolicyRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTerminalPolicyResponse
+        /// </returns>
+        public DeleteTerminalPolicyResponse DeleteTerminalPolicyWithOptions(DeleteTerminalPolicyRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalPolicyId))
+            {
+                body["TerminalPolicyId"] = request.TerminalPolicyId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteTerminalPolicy",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteTerminalPolicyResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an endpoint policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTerminalPolicyRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTerminalPolicyResponse
+        /// </returns>
+        public async Task<DeleteTerminalPolicyResponse> DeleteTerminalPolicyWithOptionsAsync(DeleteTerminalPolicyRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalPolicyId))
+            {
+                body["TerminalPolicyId"] = request.TerminalPolicyId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteTerminalPolicy",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteTerminalPolicyResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an endpoint policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTerminalPolicyRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTerminalPolicyResponse
+        /// </returns>
+        public DeleteTerminalPolicyResponse DeleteTerminalPolicy(DeleteTerminalPolicyRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteTerminalPolicyWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an endpoint policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteTerminalPolicyRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTerminalPolicyResponse
+        /// </returns>
+        public async Task<DeleteTerminalPolicyResponse> DeleteTerminalPolicyAsync(DeleteTerminalPolicyRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteTerminalPolicyWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the information of all managed clients.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1081,7 +1588,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all managed clients.</para>
+        /// <para>Queries the information of all managed clients.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1187,7 +1694,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all managed clients.</para>
+        /// <para>Queries the information of all managed clients.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1205,7 +1712,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all managed clients.</para>
+        /// <para>Queries the information of all managed clients.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1343,9 +1850,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves or creates an invitation code for desktop device enrollment.
-        /// Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
-        /// Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.</para>
+        /// <para>Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1399,9 +1904,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves or creates an invitation code for desktop device enrollment.
-        /// Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
-        /// Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.</para>
+        /// <para>Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1455,9 +1958,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves or creates an invitation code for desktop device enrollment.
-        /// Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
-        /// Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.</para>
+        /// <para>Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1475,9 +1976,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves or creates an invitation code for desktop device enrollment.
-        /// Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
-        /// Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.</para>
+        /// <para>Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1831,7 +2330,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the version distribution of terminals.</para>
+        /// <para>Queries the distribution of endpoint versions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1889,7 +2388,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the version distribution of terminals.</para>
+        /// <para>Queries the distribution of endpoint versions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1947,7 +2446,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the version distribution of terminals.</para>
+        /// <para>Queries the distribution of endpoint versions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1965,7 +2464,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the version distribution of terminals.</para>
+        /// <para>Queries the distribution of endpoint versions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2159,6 +2658,134 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Sets the location remark.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetLocationInfoRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetLocationInfoResponse
+        /// </returns>
+        public SetLocationInfoResponse SetLocationInfoWithOptions(SetLocationInfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocationInfo))
+            {
+                body["LocationInfo"] = request.LocationInfo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SerialNumber))
+            {
+                body["SerialNumber"] = request.SerialNumber;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetLocationInfo",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetLocationInfoResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the location remark.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetLocationInfoRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetLocationInfoResponse
+        /// </returns>
+        public async Task<SetLocationInfoResponse> SetLocationInfoWithOptionsAsync(SetLocationInfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocationInfo))
+            {
+                body["LocationInfo"] = request.LocationInfo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SerialNumber))
+            {
+                body["SerialNumber"] = request.SerialNumber;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetLocationInfo",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetLocationInfoResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the location remark.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetLocationInfoRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetLocationInfoResponse
+        /// </returns>
+        public SetLocationInfoResponse SetLocationInfo(SetLocationInfoRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SetLocationInfoWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the location remark.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetLocationInfoRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetLocationInfoResponse
+        /// </returns>
+        public async Task<SetLocationInfoResponse> SetLocationInfoAsync(SetLocationInfoRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SetLocationInfoWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>解绑免账号登录用户</para>
         /// </summary>
         /// 
@@ -2283,6 +2910,134 @@ namespace AlibabaCloud.SDK.Wyota20210420
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UnbindAccountLessLoginUserWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates the specified custom access domain name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnbindCustomDomainRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindCustomDomainResponse
+        /// </returns>
+        public UnbindCustomDomainResponse UnbindCustomDomainWithOptions(UnbindCustomDomainRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomDomain))
+            {
+                body["CustomDomain"] = request.CustomDomain;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UnbindCustomDomain",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UnbindCustomDomainResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates the specified custom access domain name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnbindCustomDomainRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindCustomDomainResponse
+        /// </returns>
+        public async Task<UnbindCustomDomainResponse> UnbindCustomDomainWithOptionsAsync(UnbindCustomDomainRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomDomain))
+            {
+                body["CustomDomain"] = request.CustomDomain;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UnbindCustomDomain",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UnbindCustomDomainResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates the specified custom access domain name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnbindCustomDomainRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindCustomDomainResponse
+        /// </returns>
+        public UnbindCustomDomainResponse UnbindCustomDomain(UnbindCustomDomainRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UnbindCustomDomainWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates the specified custom access domain name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnbindCustomDomainRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindCustomDomainResponse
+        /// </returns>
+        public async Task<UnbindCustomDomainResponse> UnbindCustomDomainAsync(UnbindCustomDomainRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UnbindCustomDomainWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>

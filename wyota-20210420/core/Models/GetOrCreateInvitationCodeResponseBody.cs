@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public GetOrCreateInvitationCodeResponseBodyData Data { get; set; }
         public class GetOrCreateInvitationCodeResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The authentication code for device enrollment.</para>
+            /// <para>The authentication code for device authentication.</para>
             /// 
             /// <b>Example:</b>
             /// <para>000000</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the invitation code has expired.</para>
+            /// <para>Indicates whether the code has expired.</para>
             /// 
             /// <b>Example:</b>
             /// <para>True</para>

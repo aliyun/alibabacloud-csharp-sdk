@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class DescribeClientsRequest : TeaModel {
         /// <summary>
-        /// <para>The Alibaba Cloud account ID.</para>
+        /// <para>aliuid</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>1234567890123456</para>
         /// </summary>
         [NameInMap("CallerAliUid")]
         [Validation(Required=false)]
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public int? ClientType { get; set; }
 
         /// <summary>
-        /// <para>The custom task ID.</para>
+        /// <para>The ID of the custom task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cr-***</para>
@@ -41,12 +41,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string CustomResourceId { get; set; }
 
         /// <summary>
-        /// <para>The effective status of the custom task. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: effective.</description></item>
-        /// <item><description>false: ineffective.</description></item>
-        /// <item><description>null: all.</description></item>
-        /// </list>
+        /// <para>The effective status of the custom task. Valid values: true (effective), false (invalid), and null (all).</para>
         /// </summary>
         [NameInMap("CustomResourceStatus")]
         [Validation(Required=false)]
@@ -73,7 +68,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public bool? IncludeSubGroups { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return.</para>
+        /// <para>The maximum number of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -83,7 +78,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The device model.</para>
+        /// <para>The model.</para>
         /// 
         /// <b>Example:</b>
         /// <para>US02-2BFXG</para>
@@ -103,7 +98,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The soft client status.</para>
+        /// <para>The status of the software client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>
@@ -113,7 +108,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public bool? OnlineStatus { get; set; }
 
         /// <summary>
-        /// <para>The soft client platform.</para>
+        /// <para>The platform of the software client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>linux</para>
@@ -123,7 +118,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Platform { get; set; }
 
         /// <summary>
-        /// <para>The fuzzy search parameter. Supports fuzzy search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.</para>
+        /// <para>The keyword for fuzzy search. You can search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>061</para>
@@ -150,7 +145,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public List<string> Uuids { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return bound users.</para>
+        /// <para>Specifies whether to return the bound users.</para>
         /// </summary>
         [NameInMap("WithBindUser")]
         [Validation(Required=false)]

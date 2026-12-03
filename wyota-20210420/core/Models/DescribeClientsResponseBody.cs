@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string Alias { get; set; }
 
             /// <summary>
-            /// <para>The area site.</para>
+            /// <para>The regional site.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ap-southeast-1</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public int? BindUserCount { get; set; }
 
             /// <summary>
-            /// <para>The password-free logon user.</para>
+            /// <para>The account-free logon user.</para>
             /// 
             /// <b>Example:</b>
             /// <hr>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string ClientVersion { get; set; }
 
             /// <summary>
-            /// <para>The currently used desktop.</para>
+            /// <para>The ID of the current desktop.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecd-drqmaogzbmbdf****</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string CurrentConnectDesktop { get; set; }
 
             /// <summary>
-            /// <para>The currently logged-on user.</para>
+            /// <para>The current logon user.</para>
             /// 
             /// <b>Example:</b>
             /// <hr>
@@ -130,14 +130,14 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             /// <para>The reason why the custom resource is invalid.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>The resource is invalid</para>
             /// </summary>
             [NameInMap("CustomResInvalidReason")]
             [Validation(Required=false)]
             public string CustomResInvalidReason { get; set; }
 
             /// <summary>
-            /// <para>The custom resource ID.</para>
+            /// <para>The ID of the custom resource.</para>
             /// 
             /// <b>Example:</b>
             /// <hr>
@@ -147,17 +147,17 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string CustomResourceId { get; set; }
 
             /// <summary>
-            /// <para>The custom resource name.</para>
+            /// <para>The name of the custom resource.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>Sample custom resource</para>
             /// </summary>
             [NameInMap("CustomResourceName")]
             [Validation(Required=false)]
             public string CustomResourceName { get; set; }
 
             /// <summary>
-            /// <para>The custom resource status.</para>
+            /// <para>The status of the custom resource.</para>
             /// 
             /// <b>Example:</b>
             /// <hr>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public bool? CustomResourceStatus { get; set; }
 
             /// <summary>
-            /// <para>The currently used desktop.</para>
+            /// <para>The ID of the current desktop.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecd-9ior729dcvn91uo9i</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string DesktopId { get; set; }
 
             /// <summary>
-            /// <para>The desktop region.</para>
+            /// <para>The region of the desktop.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string DesktopRegionId { get; set; }
 
             /// <summary>
-            /// <para>The device operating system.</para>
+            /// <para>The operating system of the device.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Windows</para>
@@ -197,14 +197,14 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string DeviceOs { get; set; }
 
             /// <summary>
-            /// <para>The features and support information.</para>
+            /// <para>The supported features.</para>
             /// </summary>
             [NameInMap("FunctionSupport")]
             [Validation(Required=false)]
             public DescribeClientsResponseBodyDataFunctionSupport FunctionSupport { get; set; }
             public class DescribeClientsResponseBodyDataFunctionSupport : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether standalone policy is supported.</para>
+                /// <para>Specifies whether standalone policies are supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public bool? EnablePolicy { get; set; }
 
                 /// <summary>
-                /// <para>The reason why password-free logon is forbidden.</para>
+                /// <para>The reason why password-free logon is disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Reason</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public string PasswordFreeLoginForbiddenReason { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether assisted logon is supported.</para>
+                /// <para>Specifies whether assisted logon is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public bool? SupportDiagnose { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether restricting logon users is supported.</para>
+                /// <para>Specifies whether restricting logon users is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -254,7 +254,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public bool? SupportLimitLoginUser { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether localDeviceSn is supported.</para>
+                /// <para>Specifies whether localDeviceSn is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public bool? SupportLocalDeviceSn { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether management is supported.</para>
+                /// <para>Specifies whether management is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public bool? SupportManage { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether policy modification is supported.</para>
+                /// <para>Specifies whether modifying policies is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -314,7 +314,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public bool? SupportReset { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the clear PIN button is grayed out.</para>
+                /// <para>Specifies whether the option to clear the PIN is grayed out.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -344,7 +344,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public bool? SupportUpgrade { get; set; }
 
                 /// <summary>
-                /// <para>The reason why assisted logon is forbidden.</para>
+                /// <para>The reason why assisted logon is disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Reason</para>
@@ -354,7 +354,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public string UnsupportAssistLoginReason { get; set; }
 
                 /// <summary>
-                /// <para>The reason why management is forbidden.</para>
+                /// <para>The reason why management is disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Reason</para>
@@ -364,7 +364,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public string UnsupportManageReason { get; set; }
 
                 /// <summary>
-                /// <para>The reason why localDeviceSn is forbidden.</para>
+                /// <para>The reason why localDeviceSn is disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Reason</para>
@@ -374,7 +374,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public string UnsupportedLocalDeviceSnReason { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the version is supported (V7.12.0 or later).</para>
+                /// <para>Specifies whether the version is supported (V7.12.0 and later).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -384,7 +384,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
                 public bool? VersionSupported { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the version is too low and an upgrade is recommended.</para>
+                /// <para>Specifies whether the version is outdated and an upgrade is recommended.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -475,7 +475,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             }
 
             /// <summary>
-            /// <para>The host operating system information.</para>
+            /// <para>The operating system of the host.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Windows</para>
@@ -485,7 +485,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string HostOsInfo { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the client is managed.</para>
+            /// <para>Indicates whether the terminal is managed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>True</para>
@@ -495,7 +495,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public bool? InManage { get; set; }
 
             /// <summary>
-            /// <para>The geolocation of the public IP address.</para>
+            /// <para>The geographic location of the public IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CN-Zhejiang</para>
@@ -515,17 +515,17 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string Ipv4 { get; set; }
 
             /// <summary>
-            /// <para>The most recently logged-on user.</para>
+            /// <para>The last logon user.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>demouser-alpha-A</para>
             /// </summary>
             [NameInMap("LastLoginUser")]
             [Validation(Required=false)]
             public string LastLoginUser { get; set; }
 
             /// <summary>
-            /// <para>The on-premises device SN.</para>
+            /// <para>The serial number (SN) of the on-premises device.</para>
             /// 
             /// <b>Example:</b>
             /// <hr>
@@ -535,17 +535,17 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string LocalDeviceSn { get; set; }
 
             /// <summary>
-            /// <para>The location remarks.</para>
+            /// <para>The location remark.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>杭州市</para>
+            /// <para>Hangzhou</para>
             /// </summary>
             [NameInMap("LocationInfo")]
             [Validation(Required=false)]
             public string LocationInfo { get; set; }
 
             /// <summary>
-            /// <para>The currently logged-on user.</para>
+            /// <para>The current logon user.</para>
             /// 
             /// <b>Example:</b>
             /// <hr>
@@ -555,7 +555,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string LoginUser { get; set; }
 
             /// <summary>
-            /// <para>The main business type.</para>
+            /// <para>The primary business type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>enterprise</para>
@@ -565,7 +565,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string MainBizType { get; set; }
 
             /// <summary>
-            /// <para>The time when the client was managed.</para>
+            /// <para>The time when the terminal was managed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-01-01 00:00:00</para>
@@ -575,7 +575,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string ManageTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the client was managed.</para>
+            /// <para>The timestamp when the terminal was managed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000000</para>
@@ -585,7 +585,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public long? ManageTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The device model.</para>
+            /// <para>The model.</para>
             /// 
             /// <b>Example:</b>
             /// <para>US01</para>
@@ -595,7 +595,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string Model { get; set; }
 
             /// <summary>
-            /// <para>The preview image URL of the device type.</para>
+            /// <para>The preview image of the device type.</para>
             /// 
             /// <b>Example:</b>
             /// <hr>
@@ -605,7 +605,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string ModelPreviewUrl { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the client is online.</para>
+            /// <para>Indicates whether the terminal is online.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -615,7 +615,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public bool? Online { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the client is online.</para>
+            /// <para>Indicates whether the terminal is online.</para>
             /// 
             /// <b>Example:</b>
             /// <para>False</para>
@@ -635,7 +635,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string PasswordFreeLoginUser { get; set; }
 
             /// <summary>
-            /// <para>The device type.</para>
+            /// <para>The type of the device.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123123</para>
@@ -685,7 +685,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string TerminalGroupId { get; set; }
 
             /// <summary>
-            /// <para>The upgrade type. Valid values: internet and lan.</para>
+            /// <para>The upgrade type, such as Internet or LAN.</para>
             /// 
             /// <b>Example:</b>
             /// <para>internet</para>
@@ -747,7 +747,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. If the results are not fully returned in a single query, a non-empty NextToken is returned. You can pass the returned NextToken in subsequent queries to continue retrieving results.</para>
+        /// <para>The token for the next query. If a single query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in a subsequent query to continue the query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdEdsXbwG2ZlbWCzN4wTTg6wQvfp7u1BJl4bxCAby41POSaYAlCvfULQpkAnb0ff****</para>
@@ -767,7 +767,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful.</para>
+        /// <para>Indicates whether the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

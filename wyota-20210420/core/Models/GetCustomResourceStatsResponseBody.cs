@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class GetCustomResourceStatsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code. 200 is returned if the call is successful. An error code is returned if the call fails.</para>
+        /// <para>The status code. 200 is returned if the call is successful, and an error code is returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PARAM_ERROR</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public GetCustomResourceStatsResponseBodyData Data { get; set; }
         public class GetCustomResourceStatsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of terminals with custom resources configured.</para>
+            /// <para>The number of endpoints configured with custom resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public long? CustomResourceCount { get; set; }
 
             /// <summary>
-            /// <para>The number of terminals on which custom resources have taken effect.</para>
+            /// <para>The number of endpoints for which custom resources have taken effect.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public long? EffectiveCount { get; set; }
 
             /// <summary>
-            /// <para>The number of terminals without custom resources configured.</para>
+            /// <para>The number of endpoints not configured with custom resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>90</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public long? NoCustomResourceCount { get; set; }
 
             /// <summary>
-            /// <para>The number of terminals on which custom resources have not taken effect.</para>
+            /// <para>The number of endpoints for which custom resources have not taken effect.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is empty if the call is successful.</para>
+        /// <para>The error message. This field is empty if the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>parameter error</para>

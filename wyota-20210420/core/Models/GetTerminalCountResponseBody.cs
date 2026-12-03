@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class GetTerminalCountResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code. 200 is returned if the call is successful. An error code is returned if the call fails.</para>
+        /// <para>The status code. 200 indicates success, and an error code indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PARAM_ERROR</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The terminal count statistics information.</para>
+        /// <para>The statistics information on the number of terminals.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetTerminalCountResponseBodyData Data { get; set; }
         public class GetTerminalCountResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of hardware terminals that are bound to users. This parameter is returned only when ClientType is set to 1.</para>
+            /// <para>The number of hardware terminals bound to users. This field is returned only when ClientType is set to 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is empty if the call is successful.</para>
+        /// <para>The error message. This field is empty if the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>parameter error</para>

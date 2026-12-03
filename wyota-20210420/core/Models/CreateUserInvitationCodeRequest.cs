@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string TerminalGroupId { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the management code, in minutes. A value of -1 indicates that the code is permanently valid. For values between 60 and 1440, only integer multiples of 60 (1 to 24 hours) are allowed. For values greater than 1440, only integer multiples of 1440 are allowed, up to a maximum of 12960 (2 to 9 days). Other values return PARAM_ERROR. The server calculates the validity period based on this duration.</para>
+        /// <para>The validity period of the management code, in minutes. A value of -1 indicates that the code is permanently valid. For values between 60 and 1440, only integer multiples of 60 (1 to 24 hours) are allowed. For values greater than 1440, only integer multiples of 1440 are allowed, up to a maximum of 12960 (2 to 9 days). If any other value is specified, PARAM_ERROR is returned. The server calculates the validity period based on this duration.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

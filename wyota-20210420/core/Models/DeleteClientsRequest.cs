@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class DeleteClientsRequest : TeaModel {
         /// <summary>
-        /// <para>The Alibaba Cloud account ID.</para>
+        /// <para>aliuid</para>
         /// 
         /// <b>Example:</b>
         /// <hr>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public bool? InManage { get; set; }
 
         /// <summary>
-        /// <para>The UUIDs of the asset instances. Separate multiple UUIDs with commas (,).</para>
+        /// <para>The list of UUIDs of the asset instances. Separate multiple UUIDs with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Uuids")]

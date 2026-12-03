@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class ListVersionDistributionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code. A value of 200 is returned if the call is successful. An error code is returned if the call fails.</para>
+        /// <para>The status code. 200 is returned if the call is successful. An error code is returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PARAMETER_MISSING</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public List<ListVersionDistributionResponseBodyData> Data { get; set; }
         public class ListVersionDistributionResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of terminals corresponding to this version.</para>
+            /// <para>The number of endpoints that run this version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful.</para>
+        /// <para>Indicates whether the call is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

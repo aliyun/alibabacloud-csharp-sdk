@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the code has expired as calculated by the server. A value of true indicates that the validity period has expired. A value of false indicates that the code has not expired or is permanently valid. This field is independent of the usage status in the Status field.</para>
+            /// <para>The expiration flag calculated by the server. A value of true indicates that the validity period has expired. A value of false indicates that the code has not expired or is permanently valid. This field is independent of the usage status indicated by Status.</para>
             /// </summary>
             [NameInMap("Expired")]
             [Validation(Required=false)]
@@ -94,12 +94,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string Platform { get; set; }
 
             /// <summary>
-            /// <para>The usage status of the management code. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>ACTIVE: The code is unused.</description></item>
-            /// <item><description>USED: The code is used.
-            /// The creation response returns ACTIVE. Expiration does not change the usage status. Use the Expired field to determine whether the code has expired.</description></item>
-            /// </list>
+            /// <para>The usage status of the management code. A value of ACTIVE indicates that the code is unused. A value of USED indicates that the code is used. The creation response returns ACTIVE. Expiration does not change the usage status. Use the Expired field to determine whether the code has expired.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -181,7 +176,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request, used to locate call logs and troubleshoot issues.</para>
+        /// <para>The request ID, used to locate call logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

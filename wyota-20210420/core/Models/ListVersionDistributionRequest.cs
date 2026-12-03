@@ -10,17 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class ListVersionDistributionRequest : TeaModel {
         /// <summary>
-        /// <para>The terminal type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>1: hardware terminal.</description></item>
-        /// <item><description>2: software terminal.</description></item>
-        /// <item><description>3: secure browser plugin.</description></item>
-        /// <item><description>4: GuestOS application.</description></item>
-        /// <item><description>5: DingTalk Wuying plugin.</description></item>
-        /// <item><description>6: cloud application component.</description></item>
-        /// <item><description>7: Cloud Hub.</description></item>
-        /// <item><description>8: H5.</description></item>
-        /// </list>
+        /// <para>The endpoint type. Valid values: 1: hardware endpoint. 2: software endpoint. 3: secure browser plug-in. 4: GuestOS application. 5: DingTalk Wuying plug-in. 6: cloud application component. 7: Cloud Hub. 8: H5.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +21,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public int? ClientType { get; set; }
 
         /// <summary>
-        /// <para>The management status. A value of true indicates managed, and a value of false indicates unmanaged. If this parameter is not specified, all terminals are queried.</para>
+        /// <para>Specifies whether the endpoint is managed. Valid values: true: The endpoint is managed. false: The endpoint is not managed. If you do not specify this parameter, all endpoints are queried.</para>
         /// </summary>
         [NameInMap("InManage")]
         [Validation(Required=false)]
@@ -48,7 +38,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string MainBizType { get; set; }
 
         /// <summary>
-        /// <para>The terminal model.</para>
+        /// <para>The endpoint model.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -59,11 +49,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The version type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>SYS: system version.</description></item>
-        /// <item><description>APP: application version.</description></item>
-        /// </list>
+        /// <para>The version type. Valid values: SYS: system version. APP: application version.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
