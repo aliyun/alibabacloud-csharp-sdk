@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class ListErrorPagesRedirectRulesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code redirect configurations.</para>
+        /// <para>The error code redirection configurations.</para>
         /// </summary>
         [NameInMap("Configs")]
         [Validation(Required=false)]
@@ -29,8 +29,8 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <summary>
             /// <para>The configuration type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>global: global configuration</description></item>
-            /// <item><description>rule: rule configuration</description></item>
+            /// <item><description>global: Global configuration.</description></item>
+            /// <item><description>rule: Rule configuration.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string ConfigType { get; set; }
 
             /// <summary>
-            /// <para>The error code redirect.</para>
+            /// <para>The error code redirection.</para>
             /// </summary>
             [NameInMap("ErrorPagesRedirect")]
             [Validation(Required=false)]
@@ -83,14 +83,14 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             }
 
             /// <summary>
-            /// <para>The rule content. A conditional expression is used to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:</para>
+            /// <para>The rule content, which uses a conditional expression to match user requests. You do not need to set this parameter when adding a global configuration. Two usage scenarios are available:</para>
             /// <list type="bullet">
             /// <item><description>Match all incoming requests: Set the value to true.</description></item>
             /// <item><description>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+            /// <para>(http.host eq &quot;video.example.com&quot;)</para>
             /// </summary>
             [NameInMap("Rule")]
             [Validation(Required=false)]
@@ -99,8 +99,8 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <summary>
             /// <para>The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>on: Enables the rule.</description></item>
-            /// <item><description>off: Disables the rule.</description></item>
+            /// <item><description>on: Enabled.</description></item>
+            /// <item><description>off: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string RuleName { get; set; }
 
             /// <summary>
-            /// <para>The execution sequence of the rule. A smaller value indicates a higher priority.</para>
+            /// <para>The execution order of the rule. A smaller value indicates a higher priority.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

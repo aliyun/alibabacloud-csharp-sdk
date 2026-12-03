@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <para>The delivery configuration.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Project\&quot;: \&quot;er-online-hjy-pro\&quot;, \&quot;Logstore\&quot;: \&quot;er-online-hjy-log\&quot;, \&quot;Region\&quot;: \&quot;cn-hangzhou\&quot;, \&quot;Endpoint\&quot;: \&quot;cn-hangzhou.log.aliyuncs.com\&quot;, \&quot;Aliuid\&quot;: \&quot;1077912128805410\&quot;}</para>
+        /// <para>{&quot;Project&quot;: &quot;er-online-hjy-pro&quot;, &quot;Logstore&quot;: &quot;er-online-hjy-log&quot;, &quot;Region&quot;: &quot;cn-hangzhou&quot;, &quot;Endpoint&quot;: &quot;cn-hangzhou.log.aliyuncs.com&quot;, &quot;Aliuid&quot;: &quot;1077912128805410&quot;}</para>
         /// </summary>
         [NameInMap("SinkConfig")]
         [Validation(Required=false)]

@@ -21,7 +21,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? SiteId { get; set; }
 
         /// <summary>
-        /// <para>The list of custom NS names. You can specify 2 to 5 custom NS names. Separate multiple names with commas (,).</para>
+        /// <para>The list of custom name server names. You can specify 2 to 5 custom name server names. Separate multiple names with commas (,).</para>
+        /// <remarks>
+        /// <para>Each name must be a fully qualified domain name that ends with a period, such as ns1.example.com.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>ns1.example.com,ns2.example.com</para>

@@ -289,7 +289,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The content of the rule.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+                /// <para>(http.host eq &quot;video.example.com&quot;)</para>
                 /// </summary>
                 [NameInMap("Rule")]
                 [Validation(Required=false)]
@@ -546,7 +546,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The content of the rule.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+                /// <para>(http.host eq &quot;video.example.com&quot;)</para>
                 /// </summary>
                 [NameInMap("Rule")]
                 [Validation(Required=false)]
@@ -1166,7 +1166,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The content of the rule.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+                /// <para>(http.host eq &quot;video.example.com&quot;)</para>
                 /// </summary>
                 [NameInMap("Rule")]
                 [Validation(Required=false)]
@@ -1276,7 +1276,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The content of the rule.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+                /// <para>(http.host eq &quot;video.example.com&quot;)</para>
                 /// </summary>
                 [NameInMap("Rule")]
                 [Validation(Required=false)]
@@ -1475,7 +1475,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The content of the rule.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+                /// <para>(http.host eq &quot;video.example.com&quot;)</para>
                 /// </summary>
                 [NameInMap("Rule")]
                 [Validation(Required=false)]
@@ -1621,7 +1621,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The matching rule content.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+                /// <para>(http.host eq &quot;video.example.com&quot;)</para>
                 /// </summary>
                 [NameInMap("Rule")]
                 [Validation(Required=false)]
@@ -2034,7 +2034,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The content of the rule.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+                /// <para>(http.host eq &quot;video.example.com&quot;)</para>
                 /// </summary>
                 [NameInMap("Rule")]
                 [Validation(Required=false)]
@@ -2269,7 +2269,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The content of the rule.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+                /// <para>(http.host eq &quot;video.example.com&quot;)</para>
                 /// </summary>
                 [NameInMap("Rule")]
                 [Validation(Required=false)]
@@ -2346,7 +2346,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The content of the rule.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+                /// <para>(http.host eq &quot;video.example.com&quot;)</para>
                 /// </summary>
                 [NameInMap("Rule")]
                 [Validation(Required=false)]
@@ -2485,7 +2485,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The content of the rule.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+                /// <para>(http.host eq &quot;video.example.com&quot;)</para>
                 /// </summary>
                 [NameInMap("Rule")]
                 [Validation(Required=false)]
@@ -2708,6 +2708,108 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 [NameInMap("Sequence")]
                 [Validation(Required=false)]
                 public string Sequence { get; set; }
+
+            }
+
+            [NameInMap("URLAuthRules")]
+            [Validation(Required=false)]
+            public List<ListSiteFunctionsResponseBodyConfigsURLAuthRules> URLAuthRules { get; set; }
+            public class ListSiteFunctionsResponseBodyConfigsURLAuthRules : TeaModel {
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>type_f</para>
+                /// </summary>
+                [NameInMap("AuthType")]
+                [Validation(Required=false)]
+                public string AuthType { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>example</para>
+                /// </summary>
+                [NameInMap("BackupKey")]
+                [Validation(Required=false)]
+                public string BackupKey { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>5678</para>
+                /// </summary>
+                [NameInMap("ConfigId")]
+                [Validation(Required=false)]
+                public long? ConfigId { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>60</para>
+                /// </summary>
+                [NameInMap("ExpirationTime")]
+                [Validation(Required=false)]
+                public string ExpirationTime { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>example</para>
+                /// </summary>
+                [NameInMap("MainKey")]
+                [Validation(Required=false)]
+                public string MainKey { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>(http.host eq &quot;video.example.com&quot;)</para>
+                /// </summary>
+                [NameInMap("Rule")]
+                [Validation(Required=false)]
+                public string Rule { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>on</para>
+                /// </summary>
+                [NameInMap("RuleEnable")]
+                [Validation(Required=false)]
+                public string RuleEnable { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>rule_example</para>
+                /// </summary>
+                [NameInMap("RuleName")]
+                [Validation(Required=false)]
+                public string RuleName { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("Sequence")]
+                [Validation(Required=false)]
+                public string Sequence { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>dec</para>
+                /// </summary>
+                [NameInMap("TimestampFormat")]
+                [Validation(Required=false)]
+                public string TimestampFormat { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>timestamp</para>
+                /// </summary>
+                [NameInMap("TimestampName")]
+                [Validation(Required=false)]
+                public string TimestampName { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>token</para>
+                /// </summary>
+                [NameInMap("TokenName")]
+                [Validation(Required=false)]
+                public string TokenName { get; set; }
 
             }
 

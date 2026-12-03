@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>(http.request.uri.path.file_name eq \&quot;jpg\&quot;)</para>
+        /// <para>(http.request.uri.path.file_name eq &quot;jpg&quot;)</para>
         /// </summary>
         [NameInMap("Rule")]
         [Validation(Required=false)]

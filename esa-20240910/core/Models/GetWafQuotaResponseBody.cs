@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 public bool? Enable { get; set; }
 
                 /// <summary>
-                /// <para>The total quantity quota for CAPTCHA rules.</para>
+                /// <para>The total quantity quota of allowed CAPTCHA rules.</para>
                 /// </summary>
                 [NameInMap("NumberTotal")]
                 [Validation(Required=false)]
@@ -54,28 +54,28 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 public bool? Enable { get; set; }
 
                 /// <summary>
-                /// <para>The object that contains quota information for each item type in custom lists.</para>
+                /// <para>The object that contains the quota information for each item type in custom lists.</para>
                 /// </summary>
                 [NameInMap("Items")]
                 [Validation(Required=false)]
                 public Dictionary<string, QuotaListItemsValue> Items { get; set; }
 
                 /// <summary>
-                /// <para>The quantity quota for items in each custom list.</para>
+                /// <para>The quantity quota of allowed items in each custom list.</para>
                 /// </summary>
                 [NameInMap("NumberItemsPerList")]
                 [Validation(Required=false)]
                 public WafQuotaInteger NumberItemsPerList { get; set; }
 
                 /// <summary>
-                /// <para>The total quantity quota for items across all custom lists.</para>
+                /// <para>The total quantity quota of allowed items across all custom lists.</para>
                 /// </summary>
                 [NameInMap("NumberItemsTotal")]
                 [Validation(Required=false)]
                 public WafQuotaInteger NumberItemsTotal { get; set; }
 
                 /// <summary>
-                /// <para>The total quantity quota for custom lists.</para>
+                /// <para>The total quantity quota of allowed custom lists.</para>
                 /// </summary>
                 [NameInMap("NumberTotal")]
                 [Validation(Required=false)]
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 public bool? Enable { get; set; }
 
                 /// <summary>
-                /// <para>The total quantity quota for WAF managed rule groups.</para>
+                /// <para>The total quantity quota of allowed WAF managed rule groups.</para>
                 /// </summary>
                 [NameInMap("NumberTotal")]
                 [Validation(Required=false)]
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public GetWafQuotaResponseBodyQuotaPage Page { get; set; }
             public class GetWafQuotaResponseBodyQuotaPage : TeaModel {
                 /// <summary>
-                /// <para>The object that contains quota information for each Content-Type in custom response pages.</para>
+                /// <para>The object that contains the quota information for each Content-Type in custom response pages.</para>
                 /// </summary>
                 [NameInMap("ContentTypes")]
                 [Validation(Required=false)]
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 public bool? Enable { get; set; }
 
                 /// <summary>
-                /// <para>The total quantity quota for custom response pages.</para>
+                /// <para>The total quantity quota of allowed custom response pages.</para>
                 /// </summary>
                 [NameInMap("NumberTotal")]
                 [Validation(Required=false)]
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             }
 
             /// <summary>
-            /// <para>The quota information for scenario-specific protection rules.</para>
+            /// <para>The quota information for scenario-specific protection.</para>
             /// </summary>
             [NameInMap("ScenePolicy")]
             [Validation(Required=false)]
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 public bool? Enable { get; set; }
 
                 /// <summary>
-                /// <para>The total quantity quota for scenario-specific protection rules.</para>
+                /// <para>The total quantity quota of allowed scenario-specific protection rules.</para>
                 /// </summary>
                 [NameInMap("NumberTotal")]
                 [Validation(Required=false)]
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public GetWafQuotaResponseBodyQuotaSliderCaptchaPage SliderCaptchaPage { get; set; }
             public class GetWafQuotaResponseBodyQuotaSliderCaptchaPage : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether slider CAPTCHA pages are enabled.</para>
+                /// <para>The switch for slider CAPTCHA pages.</para>
                 /// </summary>
                 [NameInMap("Enable")]
                 [Validation(Required=false)]

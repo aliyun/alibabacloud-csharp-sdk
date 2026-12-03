@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The list of site feature information.</para>
+        /// <para>The list of site features.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("SiteFeatures")]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public List<ModifyInstanceFeaturesRequestSiteFeatures> SiteFeatures { get; set; }
         public class ModifyInstanceFeaturesRequestSiteFeatures : TeaModel {
             /// <summary>
-            /// <para>The site feature information to be modified.</para>
+            /// <para>The site features to modify.</para>
             /// 
             /// <b>Example:</b>
             /// <para>network_optimization|smart_routing,loadbalance</para>
@@ -40,6 +40,9 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 
             /// <summary>
             /// <para>The ID of the site. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</para>
+            /// <remarks>
+            /// <para>You must specify SiteId when you call this operation. If you do not specify SiteId, the operation returns a 404 SiteNotFound error.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>151097616427232</para>

@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>The cookies to check for. If a specified cookie is present in the request, its name (case-insensitive) is added to the cache key. Separate multiple cookies with spaces. Cookie names can contain the following characters:</para>
         /// <list type="bullet">
-        /// <item><description><para>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</para>
+        /// <item><description><para>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</para>
         /// </description></item>
         /// <item><description><para>Digits: 0-9</para>
         /// </description></item>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>The headers to check for. If a specified header is present in the request, its name (case-insensitive) is added to the cache key. Separate multiple headers with spaces. Header names can contain the following characters:</para>
         /// <list type="bullet">
-        /// <item><description><para>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</para>
+        /// <item><description><para>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</para>
         /// </description></item>
         /// <item><description><para>Digits: 0-9</para>
         /// </description></item>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>The cache mode for the edge node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>follow_origin</c>: Follows the origin server\&quot;s caching policy. If the origin server has no policy, the default policy is used.</para>
+        /// <item><description><para><c>follow_origin</c>: Follows the origin server&quot;s caching policy. If the origin server has no policy, the default policy is used.</para>
         /// </description></item>
         /// <item><description><para><c>no_cache</c>: Does not cache content.</para>
         /// </description></item>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>The cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are used. Separate multiple cookies with spaces. Cookie names can contain the following characters:</para>
         /// <list type="bullet">
-        /// <item><description><para>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</para>
+        /// <item><description><para>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</para>
         /// </description></item>
         /// <item><description><para>Digits: 0-9</para>
         /// </description></item>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>The headers to include in the cache key. Both the header names (case-insensitive) and their values are used. Separate multiple headers with spaces. Header names can contain the following characters:</para>
         /// <list type="bullet">
-        /// <item><description><para>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</para>
+        /// <item><description><para>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</para>
         /// </description></item>
         /// <item><description><para>Digits: 0-9</para>
         /// </description></item>
@@ -311,7 +311,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+        /// <para>(http.host eq &quot;video.example.com&quot;)</para>
         /// </summary>
         [NameInMap("Rule")]
         [Validation(Required=false)]
@@ -413,7 +413,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string UserDeviceType { get; set; }
 
         /// <summary>
-        /// <para>Controls whether to include the client\&quot;s geographic location in the cache key. Valid values:</para>
+        /// <para>Controls whether to include the client&quot;s geographic location in the cache key. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><c>on</c>: Enables this feature.</para>
         /// </description></item>
@@ -429,7 +429,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string UserGeo { get; set; }
 
         /// <summary>
-        /// <para>Controls whether to include the client\&quot;s language in the cache key. Valid values:</para>
+        /// <para>Controls whether to include the client&quot;s language in the cache key. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><c>on</c>: Enables this feature.</para>
         /// </description></item>

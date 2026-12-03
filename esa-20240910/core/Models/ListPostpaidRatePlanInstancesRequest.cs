@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>Specifies whether to check for remaining site quotas. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Queries instances that have remaining site quotas.</para>
+        /// <item><description><para>true: Queries instances with remaining site quotas.</para>
         /// </description></item>
         /// <item><description><para>false: Does not filter by this condition.</para>
         /// </description></item>
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string CheckRemainingSiteQuota { get; set; }
 
         /// <summary>
-        /// <para>The instance ID, which is used to query a specific instance.</para>
+        /// <para>The instance ID, used to precisely query a single instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sp-dps-xxxxxx</para>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The page number Settings for paging in a paged query. The value must be greater than or equal to 1.</para>
+        /// <para>The page number for a paged query. The value must be greater than or equal to 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for paging in a paged query. Valid values: 1 to 500.</para>
+        /// <para>The number of entries per page for a paged query. Valid values: 1 to 500.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -55,6 +55,12 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The UID of the site plan owner. This parameter is not required by default and is only required when a cross-account shared site plan is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>122********801267</para>
+        /// </summary>
         [NameInMap("ResourceOwner")]
         [Validation(Required=false)]
         public long? ResourceOwner { get; set; }
@@ -62,7 +68,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>Specifies the field by which to sort the results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CreateTime: Sorts the results by creation time.</description></item>
+        /// <item><description>CreateTime: Sorts by creation time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -73,7 +79,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>Specifies the sort order. Valid values:</para>
+        /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>asc: Ascending order.</para>
         /// </description></item>
@@ -89,7 +95,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string SortOrder { get; set; }
 
         /// <summary>
-        /// <para>Specifies the instance status. Valid values:</para>
+        /// <para>The instance status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>online: Normal.</para>
         /// </description></item>
@@ -107,7 +113,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the instance has the Bot or DDoS add-on.</para>
+        /// <para>Specifies whether Bot or DDoS protection is added to the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>bot</para>

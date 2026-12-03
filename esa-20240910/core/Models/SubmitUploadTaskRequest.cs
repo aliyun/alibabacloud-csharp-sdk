@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? SiteId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the file upload task. The ID is generated when you call the <a href="~~UploadTask~~">UploadTask</a> operation.</para>
+        /// <para>The file upload task ID. This ID is generated when you call the <a href="~~UploadFile~~">UploadFile</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1593805857882113</para>

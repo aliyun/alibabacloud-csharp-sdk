@@ -10,18 +10,18 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class UpdateRecordShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The origin server authentication information for a CNAME record.</para>
+        /// <para>The origin authentication information of the CNAME record.</para>
         /// </summary>
         [NameInMap("AuthConf")]
         [Validation(Required=false)]
         public string AuthConfShrink { get; set; }
 
         /// <summary>
-        /// <para>The business scenario when record acceleration is enabled. This parameter is not required for records without acceleration enabled. Valid values:</para>
+        /// <para>The business scenario when record acceleration is enabled. This parameter is not required for records that do not have acceleration enabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>video_image</b>: Video and image.</description></item>
-        /// <item><description><b>api</b>: API.</description></item>
-        /// <item><description><b>web</b>: Web page.</description></item>
+        /// <item><description><b>video_image</b>: videos and images.</description></item>
+        /// <item><description><b>api</b>: API operations.</description></item>
+        /// <item><description><b>web</b>: web pages.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -55,10 +55,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string DataShrink { get; set; }
 
         /// <summary>
-        /// <para>The back-to-origin host policy. This parameter takes effect when the record type is CNAME and specifies the host header policy for back-to-origin requests. Valid values:</para>
+        /// <para>The back-to-origin host policy. This parameter takes effect when the record type is CNAME. It specifies the host policy for back-to-origin requests. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>follow_hostname</b>: Follows the host record.</description></item>
-        /// <item><description><b>follow_origin_domain</b>: Follows the origin domain name.</description></item>
+        /// <item><description><b>follow_hostname</b>: follows the host record.</description></item>
+        /// <item><description><b>follow_origin_domain</b>: follows the origin domain name.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -91,8 +91,8 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>Specifies whether to enable proxy acceleration for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Enables proxy acceleration.</description></item>
-        /// <item><description><b>false</b>: Disables proxy acceleration.</description></item>
+        /// <item><description><b>true</b>: enables proxy acceleration.</description></item>
+        /// <item><description><b>false</b>: disables proxy acceleration.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -114,15 +114,16 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? RecordId { get; set; }
 
         /// <summary>
-        /// <para>The origin server type for a CNAME record. This parameter is required when you add a CNAME record. Valid values:</para>
+        /// <para>The origin server type of the CNAME record. This parameter is required when you add a CNAME record. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OSS</b>: OSS origin server.</description></item>
-        /// <item><description><b>S3</b>: S3 origin server.</description></item>
-        /// <item><description><b>LB</b>: Load balancer origin server.</description></item>
-        /// <item><description><b>OP</b>: Origin address pool origin server.</description></item>
-        /// <item><description><b>Domain</b>: Common domain name origin server.</description></item>
+        /// <item><description><b>OSS</b>: an OSS origin server.</description></item>
+        /// <item><description><b>S3</b>: an S3 origin server.</description></item>
+        /// <item><description><b>LB</b>: a load balancing origin server.</description></item>
+        /// <item><description><b>OP</b>: an IPAM pool origin server.</description></item>
+        /// <item><description><b>Domain</b>: a regular domain name origin server.</description></item>
+        /// <item><description><b>tunnel_route</b>: a tunnel routing origin server. In this case, Type must be set to CNAME, Proxied must be set to true, and an existing tunnel routing must be specified by using Data.TunnelRouteId.</description></item>
         /// </list>
-        /// <para>If this parameter is not specified or is left empty, the default value is <b>Domain</b>, which indicates a common domain name origin server.</para>
+        /// <para>If this parameter is not passed or is left empty, the default value is Domain, which indicates a regular domain name origin server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OSS</para>
@@ -132,7 +133,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The time-to-live (TTL) of the record, in seconds. Valid values: <b>30</b> to <b>86400</b>, or <b>1</b>. A value of 1 indicates that the TTL is automatic.</para>
+        /// <para>The time-to-live (TTL) of the record, in seconds. Valid values: <b>30</b> to <b>86400</b>, or <b>1</b>. A value of 1 indicates that the TTL is automatically determined.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -142,7 +143,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public int? Ttl { get; set; }
 
         /// <summary>
-        /// <para>The DNS record type. Examples include A, AAAA, CNAME, and TXT.</para>
+        /// <para>The DNS record type. Examples: A, AAAA, CNAME, and TXT.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A/AAAA</para>

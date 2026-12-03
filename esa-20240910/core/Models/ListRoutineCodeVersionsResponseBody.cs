@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <para>The additional information about the code version.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;approver\&quot;:[\&quot;348678\&quot;,\&quot;111133\&quot;,\&quot;411544\&quot;]}</para>
+            /// <para>{&quot;approver&quot;:[&quot;348678&quot;,&quot;111133&quot;,&quot;411544&quot;]}</para>
             /// </summary>
             [NameInMap("ExtraInfo")]
             [Validation(Required=false)]

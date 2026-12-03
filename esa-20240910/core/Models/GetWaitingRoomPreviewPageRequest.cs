@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class GetWaitingRoomPreviewPageRequest : TeaModel {
         /// <summary>
-        /// <para>The custom content of the waiting room page. This parameter is required when the waiting room type is set to custom. The content must be URL-encoded.</para>
+        /// <para>The custom content of the waiting room page. This parameter is required when the waiting room type is custom. The content must use Base64 encoding.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Hello%20world!</para>
+        /// <para>SGVsbG8gd29ybGQ=</para>
         /// </summary>
         [NameInMap("CustomPageHtml")]
         [Validation(Required=false)]

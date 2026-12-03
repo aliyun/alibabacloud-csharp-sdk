@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>Each key is a custom name server, and its value is a comma-separated list of the server\&quot;s IP addresses.</para>
+            /// <para>Each key is a custom name server, and its value is a comma-separated list of the server&quot;s IP addresses.</para>
             /// </summary>
             [NameInMap("VanityNSList")]
             [Validation(Required=false)]

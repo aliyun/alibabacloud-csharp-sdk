@@ -30,11 +30,11 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <para>Rule content, using conditional expressions to match user requests. This parameter does not need to be set when adding global configuration. There are two usage scenarios:</para>
             /// <list type="bullet">
             /// <item><description>Match all incoming requests: set the value to true</description></item>
-            /// <item><description>Match specific requests: set the value to a custom expression, e.g., (http.host eq \&quot;video.example.com\&quot;)</description></item>
+            /// <item><description>Match specific requests: set the value to a custom expression, e.g., (http.host eq &quot;video.example.com&quot;)</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>(http.request.uri.path.file_name eq \&quot;jpg\&quot;)</para>
+            /// <para>(http.request.uri.path.file_name eq &quot;jpg&quot;)</para>
             /// </summary>
             [NameInMap("Rule")]
             [Validation(Required=false)]

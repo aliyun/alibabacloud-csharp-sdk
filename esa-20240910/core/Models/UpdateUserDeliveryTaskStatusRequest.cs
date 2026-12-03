@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class UpdateUserDeliveryTaskStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The method. Valid values: online and offline.</para>
+        /// <para>The operation method. Only the Method parameter can be modified. Valid values: online and offline.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

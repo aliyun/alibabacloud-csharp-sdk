@@ -17,11 +17,11 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string AuthConfShrink { get; set; }
 
         /// <summary>
-        /// <para>The business scenario used to tag the DNS record. This parameter is required when proxy acceleration is enabled for the DNS record. That is, the Proxied parameter is set to true. This parameter is not required when proxy acceleration is disabled. That is, the Proxied parameter is set to false. Valid values:</para>
+        /// <para>The business scenario used to tag the DNS record. This parameter is required when proxy acceleration is enabled for the DNS record, which means the Proxied parameter is set to true. This parameter is not required when proxy acceleration is disabled, which means the Proxied parameter is set to false. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>image_video</b>: Images and videos.</description></item>
-        /// <item><description><b>api</b>: API operations.</description></item>
-        /// <item><description><b>web</b>: Web pages.</description></item>
+        /// <item><description><b>image_video</b>: video and image</description></item>
+        /// <item><description><b>api</b>: API</description></item>
+        /// <item><description><b>web</b>: web page</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,9 +42,8 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The DNS information of the record. The required content for this field varies based on the record type. For more information, see
-        /// &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/2708761.html">Documentation</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/2708761.html">Documentation</a>
-        /// .</para>
+        /// <para>The DNS information of the record. The required content for this field varies based on the record type. For more information, see 
+        /// &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/2708761.html">Documentation</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/2708761.html">Documentation</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,10 +56,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string DataShrink { get; set; }
 
         /// <summary>
-        /// <para>The back-to-origin host policy. This parameter takes effect when the record type is CNAME. Settings for the host policy in back-to-origin requests. Two patterns are available:</para>
+        /// <para>The back-to-origin host policy. This policy takes effect when the record type is CNAME. Settings for the host header included in back-to-origin requests. There are two patterns:</para>
         /// <list type="bullet">
-        /// <item><description><b>follow_hostname</b>: Follows the request host.</description></item>
-        /// <item><description><b>follow_origin_domain</b>: Follows the Origin Domain Name.</description></item>
+        /// <item><description><b>follow_hostname</b>: follows the host header of the request.</description></item>
+        /// <item><description><b>follow_origin_domain</b>: follows the Origin Domain Name.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -91,7 +90,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string HttpsPorts { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable proxy acceleration for the record. Proxy acceleration can be enabled only for CNAME, A, or AAAA records. That is, the Type parameter is set to CNAME, A, or AAAA. Valid values:</para>
+        /// <para>Specifies whether to enable proxy acceleration for the record. You can enable proxy acceleration only for CNAME, A, or AAAA records. This means the Type parameter must be set to CNAME, A, or AAAA. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Enables proxy acceleration.</description></item>
         /// <item><description><b>false</b>: Disables proxy acceleration.</description></item>
@@ -105,7 +104,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public bool? Proxied { get; set; }
 
         /// <summary>
-        /// <para>The record name.</para>
+        /// <para>The name of the record.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -127,15 +126,16 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? SiteId { get; set; }
 
         /// <summary>
-        /// <para>The origin server type for a CNAME record. This parameter is required when you add a CNAME record. That is, the Type parameter is set to CNAME. Valid values:</para>
+        /// <para>The origin server type for a CNAME record. This parameter is required when you add a CNAME record, which means the Type parameter is set to CNAME. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OSS</b>: OSS origin server.</description></item>
-        /// <item><description><b>S3</b>: S3 origin server.</description></item>
-        /// <item><description><b>LB</b>: Load balancing origin server.</description></item>
-        /// <item><description><b>OP</b>: IPAM pool origin server.</description></item>
-        /// <item><description><b>Domain</b>: Common domain name origin server.</description></item>
+        /// <item><description><b>OSS</b>: OSS origin server</description></item>
+        /// <item><description><b>S3</b>: S3 origin server</description></item>
+        /// <item><description><b>LB</b>: load balancing origin server</description></item>
+        /// <item><description><b>OP</b>: source IPAM pool origin server</description></item>
+        /// <item><description><b>Domain</b>: regular domain name origin server</description></item>
+        /// <item><description><b>tunnel_route</b>: tunnel routing origin server. In this case, the Type parameter must be set to CNAME, the Proxied parameter must be set to true, and you must specify an existing tunnel routing by using the Data.TunnelRouteId parameter.</description></item>
         /// </list>
-        /// <para>If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.</para>
+        /// <para>If this parameter is not specified or is left empty, the default value is Domain, which indicates a regular domain name origin server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OSS</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatically determined.</para>
+        /// <para>The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+        /// <para>(http.host eq &quot;video.example.com&quot;)</para>
         /// </summary>
         [NameInMap("Rule")]
         [Validation(Required=false)]
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? SiteId { get; set; }
 
         /// <summary>
-        /// <para>The Site\&quot;s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.</para>
+        /// <para>The Site&quot;s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>Specifies the cookies to check for presence when generating a cache key. If a specified cookie is present in the request, its name (case-insensitive) is included in the cache key. To specify multiple cookies, separate their names with spaces. The cookie names can contain the following characters:</para>
         /// <list type="bullet">
-        /// <item><description><para>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</para>
+        /// <item><description><para>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</para>
         /// </description></item>
         /// <item><description><para>Digits: 0-9</para>
         /// </description></item>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>Specifies the headers to check for presence when generating a cache key. If a specified header is present in the request, its name (case-insensitive) is included in the cache key. To specify multiple headers, separate their names with spaces. The header names can contain the following characters:</para>
         /// <list type="bullet">
-        /// <item><description><para>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</para>
+        /// <item><description><para>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</para>
         /// </description></item>
         /// <item><description><para>Digits: 0-9</para>
         /// </description></item>
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>The cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are included. Separate multiple cookie names with spaces. The cookie names can contain the following characters:</para>
         /// <list type="bullet">
-        /// <item><description><para>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</para>
+        /// <item><description><para>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</para>
         /// </description></item>
         /// <item><description><para>Digits: 0-9</para>
         /// </description></item>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>The headers to include in the cache key. Both the header names (case-insensitive) and their values are included. Separate multiple header names with spaces. The header names can contain the following characters:</para>
         /// <list type="bullet">
-        /// <item><description><para>Symbols: ! # $ % &amp; \&quot; \* + - . ^ _ | \~</para>
+        /// <item><description><para>Symbols: ! # $ % &amp; &quot; * + - . ^ _ | ~</para>
         /// </description></item>
         /// <item><description><para>Digits: 0-9</para>
         /// </description></item>
@@ -300,7 +300,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+        /// <para>(http.host eq &quot;video.example.com&quot;)</para>
         /// </summary>
         [NameInMap("Rule")]
         [Validation(Required=false)]
@@ -412,7 +412,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string UserDeviceType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include the client\&quot;s geographic location in the cache key. Valid values:</para>
+        /// <para>Specifies whether to include the client&quot;s geographic location in the cache key. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><c>on</c>: Includes the geographic location.</para>
         /// </description></item>
@@ -428,7 +428,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string UserGeo { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include the client\&quot;s language in the cache key. Valid values:</para>
+        /// <para>Specifies whether to include the client&quot;s language in the cache key. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><c>on</c>: Includes the language.</para>
         /// </description></item>

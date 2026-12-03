@@ -1,3 +1,6 @@
+2026-12-03 Version: 3.16.0
+- Generated csharp 2024-09-10 for ESA.
+
 2026-11-17 Version: 3.15.2
 - Generated csharp 2024-09-10 for ESA.
 

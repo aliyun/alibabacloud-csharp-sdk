@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The rule expression.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>(ip.geoip.country eq \&quot;CN\&quot;)</para>
+                /// <para>(ip.geoip.country eq &quot;CN&quot;)</para>
                 /// </summary>
                 [NameInMap("Expression")]
                 [Validation(Required=false)]

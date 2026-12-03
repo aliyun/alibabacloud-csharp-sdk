@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <para>The ID of the WAF ruleset.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>665d3af3621bccf3fe29e1a4</para>
+        /// <para>13778504</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]

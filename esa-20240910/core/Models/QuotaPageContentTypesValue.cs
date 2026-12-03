@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class QuotaPageContentTypesValue : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the corresponding Content-Type for custom response pages is enabled.</para>
+        /// <para>The switch for the corresponding custom response page Content-Type.</para>
         /// </summary>
         [NameInMap("Enable")]
         [Validation(Required=false)]
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// <para>The content length quota for the corresponding Content-Type in custom response pages.</para>
+        /// <para>The content length quota for the corresponding custom response page Content-Type.</para>
         /// </summary>
         [NameInMap("ContentLength")]
         [Validation(Required=false)]

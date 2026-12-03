@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class SetHttpDDoSAttackRuleStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The list of rule IDs to be operated on. Separate multiple IDs with commas (,).</para>
+        /// <para>The IDs of the rules to be managed. Separate multiple IDs with commas (,).</para>
         /// <remarks>
-        /// <para>You can obtain this parameter by calling the <a href="~~DescribeHttpDDoSAttackRules~~">DescribeHttpDDoSAttackRules</a> operation.</para>
+        /// <para>You can call the <a href="~~DescribeHttpDDoSAttackRules~~">DescribeHttpDDoSAttackRules</a> operation to obtain the rule IDs.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string RuleIds { get; set; }
 
         /// <summary>
-        /// <para>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</para>
+        /// <para>The ID of the site. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</para>
+        /// <remarks>
+        /// <para>The site must use the Enterprise Edition plan and pass the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).</para>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +38,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? SiteId { get; set; }
 
         /// <summary>
-        /// <para>The rule status. Valid values:</para>
+        /// <para>The status of the rule. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>on</b>: Enabled.</description></item>
         /// <item><description><b>off</b>: Disabled.</description></item>

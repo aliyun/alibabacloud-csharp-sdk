@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>Indicates whether the project name can be added. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The name can be added.</description></item>
-        /// <item><description><b>false</b>: The name cannot be added.</description></item>
+        /// <item><description><b>true</b>: The project name can be added.</description></item>
+        /// <item><description><b>false</b>: The project name cannot be added.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The name of the real-time log project.</para>
+        /// <para>The project name of the real-time log task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dcdn_waf_userAccount_log</para>

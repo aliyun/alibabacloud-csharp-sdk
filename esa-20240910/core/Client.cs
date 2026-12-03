@@ -828,6 +828,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reapplies for a free certificate for a SaaS domain name.
+        /// Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ApplyCustomHostnameCertificateRequest
         /// </param>
@@ -869,6 +875,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <summary>
         /// <para>Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reapplies for a free certificate for a SaaS domain name.
+        /// Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ApplyCustomHostnameCertificateRequest
@@ -912,6 +924,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reapplies for a free certificate for a SaaS domain name.
+        /// Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ApplyCustomHostnameCertificateRequest
         /// </param>
@@ -930,6 +948,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reapplies for a free certificate for a SaaS domain name.
+        /// Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ApplyCustomHostnameCertificateRequest
         /// </param>
@@ -945,13 +969,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds DNS records in batches and supports multiple record types.</para>
+        /// <para>Creates multiple DNS records in batches and supports various record types.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-        /// Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.</para>
+        /// <para>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1003,13 +1026,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds DNS records in batches and supports multiple record types.</para>
+        /// <para>Creates multiple DNS records in batches and supports various record types.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-        /// Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.</para>
+        /// <para>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1061,13 +1083,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds DNS records in batches and supports multiple record types.</para>
+        /// <para>Creates multiple DNS records in batches and supports various record types.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-        /// Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.</para>
+        /// <para>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1085,13 +1106,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds DNS records in batches and supports multiple record types.</para>
+        /// <para>Creates multiple DNS records in batches and supports various record types.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-        /// Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.</para>
+        /// <para>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1820,7 +1840,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -1828,7 +1848,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 batchDeleteKvWithHighCapacityReq.Url = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             BatchDeleteKvWithHighCapacityResponse batchDeleteKvWithHighCapacityResp = BatchDeleteKvWithHighCapacityWithOptions(batchDeleteKvWithHighCapacityReq, runtime);
@@ -1916,7 +1936,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -1924,7 +1944,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 batchDeleteKvWithHighCapacityReq.Url = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             BatchDeleteKvWithHighCapacityResponse batchDeleteKvWithHighCapacityResp = await BatchDeleteKvWithHighCapacityWithOptionsAsync(batchDeleteKvWithHighCapacityReq, runtime);
@@ -2652,7 +2672,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -2660,7 +2680,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 batchPutKvWithHighCapacityReq.Url = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             BatchPutKvWithHighCapacityResponse batchPutKvWithHighCapacityResp = BatchPutKvWithHighCapacityWithOptions(batchPutKvWithHighCapacityReq, runtime);
@@ -2748,7 +2768,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -2756,7 +2776,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 batchPutKvWithHighCapacityReq.Url = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             BatchPutKvWithHighCapacityResponse batchPutKvWithHighCapacityResp = await BatchPutKvWithHighCapacityWithOptionsAsync(batchPutKvWithHighCapacityReq, runtime);
@@ -5529,8 +5549,14 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.</para>
+        /// <para>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+        /// Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateEdgeContainerAppRecordRequest
@@ -5579,8 +5605,14 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.</para>
+        /// <para>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+        /// Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateEdgeContainerAppRecordRequest
@@ -5629,8 +5661,14 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.</para>
+        /// <para>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+        /// Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateEdgeContainerAppRecordRequest
@@ -5647,8 +5685,14 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.</para>
+        /// <para>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+        /// Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateEdgeContainerAppRecordRequest
@@ -5848,6 +5892,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Creates a new site environment.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a new site environment.
+        /// Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateEnvironmentRequest
         /// </param>
@@ -5901,6 +5951,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <summary>
         /// <para>Creates a new site environment.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a new site environment.
+        /// Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateEnvironmentRequest
@@ -5956,6 +6012,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Creates a new site environment.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a new site environment.
+        /// Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateEnvironmentRequest
         /// </param>
@@ -5973,6 +6035,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <summary>
         /// <para>Creates a new site environment.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a new site environment.
+        /// Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateEnvironmentRequest
@@ -7153,12 +7221,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create HTTPS basic configuration for a site.</para>
+        /// <para>Creates the basic HTTPS configuration for a site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.</para>
+        /// <para>A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7256,12 +7324,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create HTTPS basic configuration for a site.</para>
+        /// <para>Creates the basic HTTPS configuration for a site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.</para>
+        /// <para>A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7359,12 +7427,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create HTTPS basic configuration for a site.</para>
+        /// <para>Creates the basic HTTPS configuration for a site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.</para>
+        /// <para>A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7382,12 +7450,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create HTTPS basic configuration for a site.</para>
+        /// <para>Creates the basic HTTPS configuration for a site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.</para>
+        /// <para>A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8178,7 +8246,8 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.</para>
+        /// <para>The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+        /// Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8265,7 +8334,8 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.</para>
+        /// <para>The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+        /// Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8352,7 +8422,8 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.</para>
+        /// <para>The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+        /// Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8375,7 +8446,8 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.</para>
+        /// <para>The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+        /// Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8393,12 +8465,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.</para>
+        /// <para>Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.</para>
+        /// <para>You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8458,12 +8530,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.</para>
+        /// <para>Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.</para>
+        /// <para>You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8523,12 +8595,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.</para>
+        /// <para>Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.</para>
+        /// <para>You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8546,12 +8618,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.</para>
+        /// <para>Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.</para>
+        /// <para>You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9149,8 +9221,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DNS record under a site.</para>
+        /// <para>Creates a DNS record for a site.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// CreateRecordRequest
@@ -9249,8 +9326,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DNS record under a site.</para>
+        /// <para>Creates a DNS record for a site.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// CreateRecordRequest
@@ -9349,8 +9431,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DNS record under a site.</para>
+        /// <para>Creates a DNS record for a site.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateRecordRequest
@@ -9367,8 +9454,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DNS record under a site.</para>
+        /// <para>Creates a DNS record for a site.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateRecordRequest
@@ -11271,9 +11363,9 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you create a site, you must have an available plan instance.</description></item>
-        /// <item><description>If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.</description></item>
-        /// <item><description>Each user can call this API operation up to 100 times per hour.</description></item>
+        /// <item><description>You must have an available plan instance before you create a site.</description></item>
+        /// <item><description>If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.</description></item>
+        /// <item><description>You can call this operation up to 100 times per hour.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11342,9 +11434,9 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you create a site, you must have an available plan instance.</description></item>
-        /// <item><description>If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.</description></item>
-        /// <item><description>Each user can call this API operation up to 100 times per hour.</description></item>
+        /// <item><description>You must have an available plan instance before you create a site.</description></item>
+        /// <item><description>If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.</description></item>
+        /// <item><description>You can call this operation up to 100 times per hour.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11413,9 +11505,9 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you create a site, you must have an available plan instance.</description></item>
-        /// <item><description>If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.</description></item>
-        /// <item><description>Each user can call this API operation up to 100 times per hour.</description></item>
+        /// <item><description>You must have an available plan instance before you create a site.</description></item>
+        /// <item><description>If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.</description></item>
+        /// <item><description>You can call this operation up to 100 times per hour.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11440,9 +11532,9 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you create a site, you must have an available plan instance.</description></item>
-        /// <item><description>If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.</description></item>
-        /// <item><description>Each user can call this API operation up to 100 times per hour.</description></item>
+        /// <item><description>You must have an available plan instance before you create a site.</description></item>
+        /// <item><description>If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.</description></item>
+        /// <item><description>You can call this operation up to 100 times per hour.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12417,6 +12509,206 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateTunnelRouteRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTunnelRouteResponse
+        /// </returns>
+        public CreateTunnelRouteResponse CreateTunnelRouteWithOptions(CreateTunnelRouteRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateTunnelRouteShrinkRequest request = new CreateTunnelRouteShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.VSwitchIds))
+            {
+                request.VSwitchIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.VSwitchIds, "VSwitchIds", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Endpoint))
+            {
+                query["Endpoint"] = request.Endpoint;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Region))
+            {
+                query["Region"] = request.Region;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VSwitchIdsShrink))
+            {
+                query["VSwitchIds"] = request.VSwitchIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcId))
+            {
+                query["VpcId"] = request.VpcId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcTunnelId))
+            {
+                query["VpcTunnelId"] = request.VpcTunnelId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateTunnelRoute",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateTunnelRouteResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateTunnelRouteRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTunnelRouteResponse
+        /// </returns>
+        public async Task<CreateTunnelRouteResponse> CreateTunnelRouteWithOptionsAsync(CreateTunnelRouteRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateTunnelRouteShrinkRequest request = new CreateTunnelRouteShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.VSwitchIds))
+            {
+                request.VSwitchIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.VSwitchIds, "VSwitchIds", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Endpoint))
+            {
+                query["Endpoint"] = request.Endpoint;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Region))
+            {
+                query["Region"] = request.Region;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VSwitchIdsShrink))
+            {
+                query["VSwitchIds"] = request.VSwitchIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcId))
+            {
+                query["VpcId"] = request.VpcId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcTunnelId))
+            {
+                query["VpcTunnelId"] = request.VpcTunnelId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateTunnelRoute",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateTunnelRouteResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateTunnelRouteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTunnelRouteResponse
+        /// </returns>
+        public CreateTunnelRouteResponse CreateTunnelRoute(CreateTunnelRouteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateTunnelRouteWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateTunnelRouteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTunnelRouteResponse
+        /// </returns>
+        public async Task<CreateTunnelRouteResponse> CreateTunnelRouteAsync(CreateTunnelRouteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateTunnelRouteWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates a web monitoring configuration.</para>
         /// </summary>
         /// 
@@ -13345,6 +13637,174 @@ namespace AlibabaCloud.SDK.ESA20240910
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateVideoProcessingWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateVpcTunnelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateVpcTunnelResponse
+        /// </returns>
+        public CreateVpcTunnelResponse CreateVpcTunnelWithOptions(CreateVpcTunnelRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateVpcTunnelShrinkRequest request = new CreateVpcTunnelShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Routes))
+            {
+                request.RoutesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Routes, "Routes", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutesShrink))
+            {
+                query["Routes"] = request.RoutesShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateVpcTunnel",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateVpcTunnelResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateVpcTunnelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateVpcTunnelResponse
+        /// </returns>
+        public async Task<CreateVpcTunnelResponse> CreateVpcTunnelWithOptionsAsync(CreateVpcTunnelRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateVpcTunnelShrinkRequest request = new CreateVpcTunnelShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Routes))
+            {
+                request.RoutesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Routes, "Routes", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutesShrink))
+            {
+                query["Routes"] = request.RoutesShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateVpcTunnel",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateVpcTunnelResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateVpcTunnelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateVpcTunnelResponse
+        /// </returns>
+        public CreateVpcTunnelResponse CreateVpcTunnel(CreateVpcTunnelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateVpcTunnelWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateVpcTunnelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateVpcTunnelResponse
+        /// </returns>
+        public async Task<CreateVpcTunnelResponse> CreateVpcTunnelAsync(CreateVpcTunnelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateVpcTunnelWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -18281,7 +18741,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete Origin Address Pool</para>
+        /// <para>Deletes a specified origin pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18327,7 +18787,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete Origin Address Pool</para>
+        /// <para>Deletes a specified origin pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18373,7 +18833,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete Origin Address Pool</para>
+        /// <para>Deletes a specified origin pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18391,7 +18851,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete Origin Address Pool</para>
+        /// <para>Deletes a specified origin pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18777,7 +19237,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DNS record based on its RecordId.</para>
+        /// <para>Deletes a single DNS record for a site based on the record ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18823,7 +19283,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DNS record based on its RecordId.</para>
+        /// <para>Deletes a single DNS record for a site based on the record ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18869,7 +19329,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DNS record based on its RecordId.</para>
+        /// <para>Deletes a single DNS record for a site based on the record ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18887,7 +19347,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DNS record based on its RecordId.</para>
+        /// <para>Deletes a single DNS record for a site based on the record ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20845,6 +21305,146 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteTunnelRouteRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTunnelRouteResponse
+        /// </returns>
+        public DeleteTunnelRouteResponse DeleteTunnelRouteWithOptions(DeleteTunnelRouteRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelRouteId))
+            {
+                query["TunnelRouteId"] = request.TunnelRouteId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteTunnelRoute",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteTunnelRouteResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteTunnelRouteRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTunnelRouteResponse
+        /// </returns>
+        public async Task<DeleteTunnelRouteResponse> DeleteTunnelRouteWithOptionsAsync(DeleteTunnelRouteRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelRouteId))
+            {
+                query["TunnelRouteId"] = request.TunnelRouteId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteTunnelRoute",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteTunnelRouteResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteTunnelRouteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTunnelRouteResponse
+        /// </returns>
+        public DeleteTunnelRouteResponse DeleteTunnelRoute(DeleteTunnelRouteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteTunnelRouteWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteTunnelRouteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTunnelRouteResponse
+        /// </returns>
+        public async Task<DeleteTunnelRouteResponse> DeleteTunnelRouteAsync(DeleteTunnelRouteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteTunnelRouteWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes page monitoring configurations.</para>
         /// </summary>
         /// 
@@ -21553,6 +22153,146 @@ namespace AlibabaCloud.SDK.ESA20240910
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteVideoProcessingWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteVpcTunnelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteVpcTunnelResponse
+        /// </returns>
+        public DeleteVpcTunnelResponse DeleteVpcTunnelWithOptions(DeleteVpcTunnelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcTunnelId))
+            {
+                query["VpcTunnelId"] = request.VpcTunnelId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteVpcTunnel",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteVpcTunnelResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteVpcTunnelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteVpcTunnelResponse
+        /// </returns>
+        public async Task<DeleteVpcTunnelResponse> DeleteVpcTunnelWithOptionsAsync(DeleteVpcTunnelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcTunnelId))
+            {
+                query["VpcTunnelId"] = request.VpcTunnelId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteVpcTunnel",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteVpcTunnelResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteVpcTunnelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteVpcTunnelResponse
+        /// </returns>
+        public DeleteVpcTunnelResponse DeleteVpcTunnel(DeleteVpcTunnelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteVpcTunnelWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteVpcTunnelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteVpcTunnelResponse
+        /// </returns>
+        public async Task<DeleteVpcTunnelResponse> DeleteVpcTunnelAsync(DeleteVpcTunnelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteVpcTunnelWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -22605,7 +23345,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the region information supported by the rule engine, including countries, regions, and Internet service providers (ISPs).</para>
+        /// <para>Queries the region information supported by the rule engine, including countries, regions, and ISPs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22643,7 +23383,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the region information supported by the rule engine, including countries, regions, and Internet service providers (ISPs).</para>
+        /// <para>Queries the region information supported by the rule engine, including countries, regions, and ISPs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22681,7 +23421,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the region information supported by the rule engine, including countries, regions, and Internet service providers (ISPs).</para>
+        /// <para>Queries the region information supported by the rule engine, including countries, regions, and ISPs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22699,7 +23439,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the region information supported by the rule engine, including countries, regions, and Internet service providers (ISPs).</para>
+        /// <para>Queries the region information supported by the rule engine, including countries, regions, and ISPs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23125,7 +23865,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak BPS and PPS data of DDoS network-layer attacks.</para>
+        /// <para>Queries the peak BPS and PPS data for network-layer DDoS attacks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23163,7 +23903,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak BPS and PPS data of DDoS network-layer attacks.</para>
+        /// <para>Queries the peak BPS and PPS data for network-layer DDoS attacks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23201,7 +23941,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak BPS and PPS data of DDoS network-layer attacks.</para>
+        /// <para>Queries the peak BPS and PPS data for network-layer DDoS attacks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23219,7 +23959,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the peak BPS and PPS data of DDoS network-layer attacks.</para>
+        /// <para>Queries the peak BPS and PPS data for network-layer DDoS attacks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23637,7 +24377,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the pricing of Anti-DDoS instances.</para>
+        /// <para>Queries the pricing of a DDoS instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23687,7 +24427,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the pricing of Anti-DDoS instances.</para>
+        /// <para>Queries the pricing of a DDoS instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23737,7 +24477,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the pricing of Anti-DDoS instances.</para>
+        /// <para>Queries the pricing of a DDoS instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23755,7 +24495,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the pricing of Anti-DDoS instances.</para>
+        /// <para>Queries the pricing of a DDoS instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24373,7 +25113,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the accurate access control rules delivered by deep learning and mitigation.</para>
+        /// <para>Queries the accurate access control rules delivered by deep learning and protection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24427,7 +25167,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the accurate access control rules delivered by deep learning and mitigation.</para>
+        /// <para>Queries the accurate access control rules delivered by deep learning and protection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24481,7 +25221,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the accurate access control rules delivered by deep learning and mitigation.</para>
+        /// <para>Queries the accurate access control rules delivered by deep learning and protection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24499,7 +25239,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the accurate access control rules delivered by deep learning and mitigation.</para>
+        /// <para>Queries the accurate access control rules delivered by deep learning and protection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26605,6 +27345,110 @@ namespace AlibabaCloud.SDK.ESA20240910
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DescribeSiteWafTopDataWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the pricing of a static IP instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeStaticIPPriceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeStaticIPPriceResponse
+        /// </returns>
+        public DescribeStaticIPPriceResponse DescribeStaticIPPriceWithOptions(DescribeStaticIPPriceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeStaticIPPrice",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeStaticIPPriceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the pricing of a static IP instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeStaticIPPriceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeStaticIPPriceResponse
+        /// </returns>
+        public async Task<DescribeStaticIPPriceResponse> DescribeStaticIPPriceWithOptionsAsync(DescribeStaticIPPriceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeStaticIPPrice",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeStaticIPPriceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the pricing of a static IP instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeStaticIPPriceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeStaticIPPriceResponse
+        /// </returns>
+        public DescribeStaticIPPriceResponse DescribeStaticIPPrice(DescribeStaticIPPriceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeStaticIPPriceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the pricing of a static IP instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeStaticIPPriceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeStaticIPPriceResponse
+        /// </returns>
+        public async Task<DescribeStaticIPPriceResponse> DescribeStaticIPPriceAsync(DescribeStaticIPPriceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeStaticIPPriceWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -33969,12 +34813,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of the longest matching active site based on the record name entered by the user. For example, if the user enters <a href="http://www.test.example.com">www.test.example.com</a> and has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.</para>
+        /// <para>Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is <a href="http://www.test.example.com">www.test.example.com</a> and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Automatically matches an active site when the Edge Routine (ER) feature is used.</para>
+        /// <para>Used with the Edge Routine (ER) feature to automatically match an active site.
+        /// This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34012,12 +34857,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of the longest matching active site based on the record name entered by the user. For example, if the user enters <a href="http://www.test.example.com">www.test.example.com</a> and has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.</para>
+        /// <para>Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is <a href="http://www.test.example.com">www.test.example.com</a> and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Automatically matches an active site when the Edge Routine (ER) feature is used.</para>
+        /// <para>Used with the Edge Routine (ER) feature to automatically match an active site.
+        /// This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34055,12 +34901,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of the longest matching active site based on the record name entered by the user. For example, if the user enters <a href="http://www.test.example.com">www.test.example.com</a> and has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.</para>
+        /// <para>Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is <a href="http://www.test.example.com">www.test.example.com</a> and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Automatically matches an active site when the Edge Routine (ER) feature is used.</para>
+        /// <para>Used with the Edge Routine (ER) feature to automatically match an active site.
+        /// This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34078,12 +34925,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of the longest matching active site based on the record name entered by the user. For example, if the user enters <a href="http://www.test.example.com">www.test.example.com</a> and has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.</para>
+        /// <para>Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is <a href="http://www.test.example.com">www.test.example.com</a> and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Automatically matches an active site when the Edge Routine (ER) feature is used.</para>
+        /// <para>Used with the Edge Routine (ER) feature to automatically match an active site.
+        /// This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34325,7 +35173,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the back-to-origin client certificate information at the domain name granularity.</para>
+        /// <para>Retrieves the origin client certificate information at the domain name level.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34363,7 +35211,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the back-to-origin client certificate information at the domain name granularity.</para>
+        /// <para>Retrieves the origin client certificate information at the domain name level.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34401,7 +35249,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the back-to-origin client certificate information at the domain name granularity.</para>
+        /// <para>Retrieves the origin client certificate information at the domain name level.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34419,7 +35267,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the back-to-origin client certificate information at the domain name granularity.</para>
+        /// <para>Retrieves the origin client certificate information at the domain name level.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34549,8 +35397,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a specific source address pool by its source address pool ID.</para>
+        /// <para>Retrieves the information of a single origin address pool by origin address pool ID.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetOriginPoolRequest
@@ -34587,8 +35440,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a specific source address pool by its source address pool ID.</para>
+        /// <para>Retrieves the information of a single origin address pool by origin address pool ID.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetOriginPoolRequest
@@ -34625,8 +35483,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a specific source address pool by its source address pool ID.</para>
+        /// <para>Retrieves the information of a single origin address pool by origin address pool ID.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetOriginPoolRequest
@@ -34643,8 +35506,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a specific source address pool by its source address pool ID.</para>
+        /// <para>Retrieves the information of a single origin address pool by origin address pool ID.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetOriginPoolRequest
@@ -35496,6 +36364,11 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetRecordRequest
         /// </param>
@@ -35533,6 +36406,11 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <summary>
         /// <para>Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetRecordRequest
@@ -35572,6 +36450,11 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetRecordRequest
         /// </param>
@@ -35589,6 +36472,11 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <summary>
         /// <para>Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetRecordRequest
@@ -38153,7 +39041,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the back-to-origin client certificate information at the site level.</para>
+        /// <para>Retrieves the site-level origin client certificate information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38191,7 +39079,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the back-to-origin client certificate information at the site level.</para>
+        /// <para>Retrieves the site-level origin client certificate information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38229,7 +39117,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the back-to-origin client certificate information at the site level.</para>
+        /// <para>Retrieves the site-level origin client certificate information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38247,7 +39135,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the back-to-origin client certificate information at the site level.</para>
+        /// <para>Retrieves the site-level origin client certificate information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38989,6 +39877,146 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTunnelRouteRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTunnelRouteResponse
+        /// </returns>
+        public GetTunnelRouteResponse GetTunnelRouteWithOptions(GetTunnelRouteRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelRouteId))
+            {
+                query["TunnelRouteId"] = request.TunnelRouteId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetTunnelRoute",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetTunnelRouteResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTunnelRouteRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTunnelRouteResponse
+        /// </returns>
+        public async Task<GetTunnelRouteResponse> GetTunnelRouteWithOptionsAsync(GetTunnelRouteRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelRouteId))
+            {
+                query["TunnelRouteId"] = request.TunnelRouteId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetTunnelRoute",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetTunnelRouteResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTunnelRouteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTunnelRouteResponse
+        /// </returns>
+        public GetTunnelRouteResponse GetTunnelRoute(GetTunnelRouteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetTunnelRouteWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTunnelRouteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTunnelRouteResponse
+        /// </returns>
+        public async Task<GetTunnelRouteResponse> GetTunnelRouteAsync(GetTunnelRouteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetTunnelRouteWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the execution status and runtime information of a file upload task by task ID.</para>
         /// </summary>
         /// 
@@ -39377,7 +40405,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the maximum value of a numeric quota across all plans under a user.</para>
+        /// <para>Queries the maximum value of a numeric quota across all plans of the user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -39424,7 +40452,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the maximum value of a numeric quota across all plans under a user.</para>
+        /// <para>Queries the maximum value of a numeric quota across all plans of the user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -39471,7 +40499,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the maximum value of a numeric quota across all plans under a user.</para>
+        /// <para>Queries the maximum value of a numeric quota across all plans of the user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -39494,7 +40522,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the maximum value of a numeric quota across all plans under a user.</para>
+        /// <para>Queries the maximum value of a numeric quota across all plans of the user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -39797,6 +40825,146 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetVpcTunnelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVpcTunnelResponse
+        /// </returns>
+        public GetVpcTunnelResponse GetVpcTunnelWithOptions(GetVpcTunnelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcTunnelId))
+            {
+                query["VpcTunnelId"] = request.VpcTunnelId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetVpcTunnel",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetVpcTunnelResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetVpcTunnelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVpcTunnelResponse
+        /// </returns>
+        public async Task<GetVpcTunnelResponse> GetVpcTunnelWithOptionsAsync(GetVpcTunnelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcTunnelId))
+            {
+                query["VpcTunnelId"] = request.VpcTunnelId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetVpcTunnel",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetVpcTunnelResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetVpcTunnelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVpcTunnelResponse
+        /// </returns>
+        public GetVpcTunnelResponse GetVpcTunnel(GetVpcTunnelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetVpcTunnelWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetVpcTunnelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVpcTunnelResponse
+        /// </returns>
+        public async Task<GetVpcTunnelResponse> GetVpcTunnelAsync(GetVpcTunnelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetVpcTunnelWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>This interface is used to obtain the application key (AppKey) for the BOT behavior detection feature in the site\&quot;s Web Application Firewall (WAF). The key is typically used for authentication and data exchange with the WAF service.</para>
         /// </summary>
         /// 
@@ -40029,7 +41197,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</para>
+        /// <para>Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40071,7 +41239,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</para>
+        /// <para>Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40113,7 +41281,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</para>
+        /// <para>Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40131,7 +41299,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</para>
+        /// <para>Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40413,7 +41581,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the preview page URL of the waiting room.</para>
+        /// <para>Queries the preview page URL for a waiting room.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40451,7 +41619,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the preview page URL of the waiting room.</para>
+        /// <para>Queries the preview page URL for a waiting room.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40489,7 +41657,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the preview page URL of the waiting room.</para>
+        /// <para>Queries the preview page URL for a waiting room.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40507,7 +41675,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the preview page URL of the waiting room.</para>
+        /// <para>Queries the preview page URL for a waiting room.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43621,7 +44789,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the error code redirect configurations.</para>
+        /// <para>Queries the error code redirection configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43687,7 +44855,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the error code redirect configurations.</para>
+        /// <para>Queries the error code redirection configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43753,7 +44921,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the error code redirect configurations.</para>
+        /// <para>Queries the error code redirection configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43771,7 +44939,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the error code redirect configurations.</para>
+        /// <para>Queries the error code redirection configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45325,17 +46493,20 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the status of origins in load balancers</para>
+        /// <para>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.</para>
+        /// <para>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.</para>
         /// <list type="bullet">
-        /// <item><description>Healthy(healthy): The probe result is available.</description></item>
-        /// <item><description>Unhealthy(unhealthy): The probe result is unavailable.</description></item>
-        /// <item><description>Unknown(unknown): Unknown, the monitor has not yet probed.</description></item>
-        /// <item><description>Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.</description></item>
+        /// <item><description>healthy: The probe result indicates that the origin server is active.</description></item>
+        /// <item><description>unhealthy: The probe result indicates that the origin server is unavailable.</description></item>
+        /// <item><description>unknown: The status is unknown because the monitor has not probed the origin server yet.</description></item>
+        /// <item><description>undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.<remarks>
+        /// <para>Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -45374,17 +46545,20 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the status of origins in load balancers</para>
+        /// <para>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.</para>
+        /// <para>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.</para>
         /// <list type="bullet">
-        /// <item><description>Healthy(healthy): The probe result is available.</description></item>
-        /// <item><description>Unhealthy(unhealthy): The probe result is unavailable.</description></item>
-        /// <item><description>Unknown(unknown): Unknown, the monitor has not yet probed.</description></item>
-        /// <item><description>Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.</description></item>
+        /// <item><description>healthy: The probe result indicates that the origin server is active.</description></item>
+        /// <item><description>unhealthy: The probe result indicates that the origin server is unavailable.</description></item>
+        /// <item><description>unknown: The status is unknown because the monitor has not probed the origin server yet.</description></item>
+        /// <item><description>undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.<remarks>
+        /// <para>Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -45423,17 +46597,20 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the status of origins in load balancers</para>
+        /// <para>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.</para>
+        /// <para>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.</para>
         /// <list type="bullet">
-        /// <item><description>Healthy(healthy): The probe result is available.</description></item>
-        /// <item><description>Unhealthy(unhealthy): The probe result is unavailable.</description></item>
-        /// <item><description>Unknown(unknown): Unknown, the monitor has not yet probed.</description></item>
-        /// <item><description>Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.</description></item>
+        /// <item><description>healthy: The probe result indicates that the origin server is active.</description></item>
+        /// <item><description>unhealthy: The probe result indicates that the origin server is unavailable.</description></item>
+        /// <item><description>unknown: The status is unknown because the monitor has not probed the origin server yet.</description></item>
+        /// <item><description>undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.<remarks>
+        /// <para>Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -45452,17 +46629,20 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the status of origins in load balancers</para>
+        /// <para>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.</para>
+        /// <para>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.</para>
         /// <list type="bullet">
-        /// <item><description>Healthy(healthy): The probe result is available.</description></item>
-        /// <item><description>Unhealthy(unhealthy): The probe result is unavailable.</description></item>
-        /// <item><description>Unknown(unknown): Unknown, the monitor has not yet probed.</description></item>
-        /// <item><description>Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.</description></item>
+        /// <item><description>healthy: The probe result indicates that the origin server is active.</description></item>
+        /// <item><description>unhealthy: The probe result indicates that the origin server is unavailable.</description></item>
+        /// <item><description>unknown: The status is unknown because the monitor has not probed the origin server yet.</description></item>
+        /// <item><description>undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.<remarks>
+        /// <para>Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -46189,8 +47369,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.</para>
+        /// <para>Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListOriginPoolsRequest
@@ -46227,8 +47412,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.</para>
+        /// <para>Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListOriginPoolsRequest
@@ -46265,8 +47455,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.</para>
+        /// <para>Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListOriginPoolsRequest
@@ -46283,8 +47478,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.</para>
+        /// <para>Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListOriginPoolsRequest
@@ -46561,12 +47761,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries pay-as-you-go plan instances.</para>
+        /// <para>Queries a list of pay-as-you-go plan instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries pay-as-you-go plan instances under a user account. You can filter and sort the instances by various conditions.</para>
+        /// <para>This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -46604,12 +47804,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries pay-as-you-go plan instances.</para>
+        /// <para>Queries a list of pay-as-you-go plan instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries pay-as-you-go plan instances under a user account. You can filter and sort the instances by various conditions.</para>
+        /// <para>This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -46647,12 +47847,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries pay-as-you-go plan instances.</para>
+        /// <para>Queries a list of pay-as-you-go plan instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries pay-as-you-go plan instances under a user account. You can filter and sort the instances by various conditions.</para>
+        /// <para>This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -46670,12 +47870,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries pay-as-you-go plan instances.</para>
+        /// <para>Queries a list of pay-as-you-go plan instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries pay-as-you-go plan instances under a user account. You can filter and sort the instances by various conditions.</para>
+        /// <para>This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -46817,7 +48017,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the minimum plan version required for a site plan quota to take effect. This indicates the minimum plan version to which you must upgrade to use the quota.</para>
+        /// <para>Queries the minimum plan version required for a site plan quota to take effect.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46855,7 +48055,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the minimum plan version required for a site plan quota to take effect. This indicates the minimum plan version to which you must upgrade to use the quota.</para>
+        /// <para>Queries the minimum plan version required for a site plan quota to take effect.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46893,7 +48093,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the minimum plan version required for a site plan quota to take effect. This indicates the minimum plan version to which you must upgrade to use the quota.</para>
+        /// <para>Queries the minimum plan version required for a site plan quota to take effect.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46911,7 +48111,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the minimum plan version required for a site plan quota to take effect. This indicates the minimum plan version to which you must upgrade to use the quota.</para>
+        /// <para>Queries the minimum plan version required for a site plan quota to take effect.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46934,7 +48134,7 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.</para>
+        /// <para>DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -46977,7 +48177,7 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.</para>
+        /// <para>DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -47020,7 +48220,7 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.</para>
+        /// <para>DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -47043,7 +48243,7 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.</para>
+        /// <para>DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49749,6 +50949,202 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTunnelRoutesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTunnelRoutesResponse
+        /// </returns>
+        public ListTunnelRoutesResponse ListTunnelRoutesWithOptions(ListTunnelRoutesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Region))
+            {
+                query["Region"] = request.Region;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcTunnelId))
+            {
+                query["VpcTunnelId"] = request.VpcTunnelId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTunnelRoutes",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTunnelRoutesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTunnelRoutesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTunnelRoutesResponse
+        /// </returns>
+        public async Task<ListTunnelRoutesResponse> ListTunnelRoutesWithOptionsAsync(ListTunnelRoutesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Region))
+            {
+                query["Region"] = request.Region;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcTunnelId))
+            {
+                query["VpcTunnelId"] = request.VpcTunnelId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTunnelRoutes",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTunnelRoutesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTunnelRoutesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTunnelRoutesResponse
+        /// </returns>
+        public ListTunnelRoutesResponse ListTunnelRoutes(ListTunnelRoutesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListTunnelRoutesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTunnelRoutesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTunnelRoutesResponse
+        /// </returns>
+        public async Task<ListTunnelRoutesResponse> ListTunnelRoutesAsync(ListTunnelRoutesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListTunnelRoutesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Lists the execution status and runtime information of file upload tasks by time and type.</para>
         /// </summary>
         /// 
@@ -50117,7 +51513,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the plan instances purchased by the user.</para>
+        /// <para>Queries the plan instances purchased by the user and their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50155,7 +51551,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the plan instances purchased by the user.</para>
+        /// <para>Queries the plan instances purchased by the user and their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50193,7 +51589,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the plan instances purchased by the user.</para>
+        /// <para>Queries the plan instances purchased by the user and their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50211,7 +51607,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the plan instances purchased by the user.</para>
+        /// <para>Queries the plan instances purchased by the user and their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50877,7 +52273,187 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.</para>
+        /// <para>Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVpcTunnelsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVpcTunnelsResponse
+        /// </returns>
+        public ListVpcTunnelsResponse ListVpcTunnelsWithOptions(ListVpcTunnelsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListVpcTunnels",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListVpcTunnelsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVpcTunnelsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVpcTunnelsResponse
+        /// </returns>
+        public async Task<ListVpcTunnelsResponse> ListVpcTunnelsWithOptionsAsync(ListVpcTunnelsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListVpcTunnels",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListVpcTunnelsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVpcTunnelsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVpcTunnelsResponse
+        /// </returns>
+        public ListVpcTunnelsResponse ListVpcTunnels(ListVpcTunnelsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListVpcTunnelsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVpcTunnelsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVpcTunnelsResponse
+        /// </returns>
+        public async Task<ListVpcTunnelsResponse> ListVpcTunnelsAsync(ListVpcTunnelsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListVpcTunnelsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -50965,7 +52541,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.</para>
+        /// <para>Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -51053,7 +52629,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.</para>
+        /// <para>Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51071,7 +52647,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.</para>
+        /// <para>Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53957,6 +55533,126 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Purchases a static IP instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PurchaseStaticIPInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PurchaseStaticIPInstanceResponse
+        /// </returns>
+        public PurchaseStaticIPInstanceResponse PurchaseStaticIPInstanceWithOptions(PurchaseStaticIPInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SiteInstanceId))
+            {
+                query["SiteInstanceId"] = request.SiteInstanceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PurchaseStaticIPInstance",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PurchaseStaticIPInstanceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Purchases a static IP instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PurchaseStaticIPInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PurchaseStaticIPInstanceResponse
+        /// </returns>
+        public async Task<PurchaseStaticIPInstanceResponse> PurchaseStaticIPInstanceWithOptionsAsync(PurchaseStaticIPInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SiteInstanceId))
+            {
+                query["SiteInstanceId"] = request.SiteInstanceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PurchaseStaticIPInstance",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PurchaseStaticIPInstanceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Purchases a static IP instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PurchaseStaticIPInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PurchaseStaticIPInstanceResponse
+        /// </returns>
+        public PurchaseStaticIPInstanceResponse PurchaseStaticIPInstance(PurchaseStaticIPInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return PurchaseStaticIPInstanceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Purchases a static IP instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PurchaseStaticIPInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PurchaseStaticIPInstanceResponse
+        /// </returns>
+        public async Task<PurchaseStaticIPInstanceResponse> PurchaseStaticIPInstanceAsync(PurchaseStaticIPInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await PurchaseStaticIPInstanceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Refreshes file content on nodes. Supports refreshing by file, directory, cache tag, ignored parameters, hostname, and entire site.</para>
         /// </summary>
         /// 
@@ -54664,7 +56360,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -54672,7 +56368,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 putKvWithHighCapacityReq.Url = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             PutKvWithHighCapacityResponse putKvWithHighCapacityResp = PutKvWithHighCapacityWithOptions(putKvWithHighCapacityReq, runtime);
@@ -54760,7 +56456,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -54768,7 +56464,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 putKvWithHighCapacityReq.Url = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             PutKvWithHighCapacityResponse putKvWithHighCapacityResp = await PutKvWithHighCapacityWithOptionsAsync(putKvWithHighCapacityReq, runtime);
@@ -55648,6 +57344,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Rolls back the deployment version of an environment.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>回滚环境的部署版本。
+        /// 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// RollbackEnvironmentVersionRequest
         /// </param>
@@ -55693,6 +57395,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <summary>
         /// <para>Rolls back the deployment version of an environment.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>回滚环境的部署版本。
+        /// 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RollbackEnvironmentVersionRequest
@@ -55740,6 +57448,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Rolls back the deployment version of an environment.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>回滚环境的部署版本。
+        /// 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// RollbackEnvironmentVersionRequest
         /// </param>
@@ -55757,6 +57471,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <summary>
         /// <para>Rolls back the deployment version of an environment.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>回滚环境的部署版本。
+        /// 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RollbackEnvironmentVersionRequest
@@ -56556,6 +58276,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Configures HTTP DDoS deep learning and protection settings.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>该接口用于设置HTTP DDoS深度学习和防护配置信息。
+        /// 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// SetHttpDDoSAttackIntelligentProtectionRequest
         /// </param>
@@ -56605,6 +58331,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <summary>
         /// <para>Configures HTTP DDoS deep learning and protection settings.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>该接口用于设置HTTP DDoS深度学习和防护配置信息。
+        /// 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SetHttpDDoSAttackIntelligentProtectionRequest
@@ -56656,6 +58388,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Configures HTTP DDoS deep learning and protection settings.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>该接口用于设置HTTP DDoS深度学习和防护配置信息。
+        /// 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// SetHttpDDoSAttackIntelligentProtectionRequest
         /// </param>
@@ -56673,6 +58411,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <summary>
         /// <para>Configures HTTP DDoS deep learning and protection settings.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>该接口用于设置HTTP DDoS深度学习和防护配置信息。
+        /// 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SetHttpDDoSAttackIntelligentProtectionRequest
@@ -56953,8 +58697,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.</para>
+        /// <para>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SetHttpDDoSAttackRuleStatusRequest
@@ -57003,8 +58752,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.</para>
+        /// <para>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SetHttpDDoSAttackRuleStatusRequest
@@ -57053,8 +58807,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.</para>
+        /// <para>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SetHttpDDoSAttackRuleStatusRequest
@@ -57071,8 +58830,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.</para>
+        /// <para>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SetHttpDDoSAttackRuleStatusRequest
@@ -63593,12 +65357,14 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.</para>
+        /// <para>Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.</para>
+        /// <para>This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+        /// If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+        /// Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -63718,12 +65484,14 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.</para>
+        /// <para>Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.</para>
+        /// <para>This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+        /// If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+        /// Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -63843,12 +65611,14 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.</para>
+        /// <para>Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.</para>
+        /// <para>This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+        /// If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+        /// Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -63866,12 +65636,14 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.</para>
+        /// <para>Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.</para>
+        /// <para>This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+        /// If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+        /// Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -64241,8 +66013,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a single origin address pool specified by the origin address pool ID.</para>
+        /// <para>Modifies a single origin address pool by specifying the origin address pool ID.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the enabled status and the list of origin servers for an origin address pool.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// UpdateOriginPoolRequest
@@ -64301,8 +66078,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a single origin address pool specified by the origin address pool ID.</para>
+        /// <para>Modifies a single origin address pool by specifying the origin address pool ID.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the enabled status and the list of origin servers for an origin address pool.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// UpdateOriginPoolRequest
@@ -64361,8 +66143,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a single origin address pool specified by the origin address pool ID.</para>
+        /// <para>Modifies a single origin address pool by specifying the origin address pool ID.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the enabled status and the list of origin servers for an origin address pool.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateOriginPoolRequest
@@ -64379,8 +66166,13 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a single origin address pool specified by the origin address pool ID.</para>
+        /// <para>Modifies a single origin address pool by specifying the origin address pool ID.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the enabled status and the list of origin servers for an origin address pool.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateOriginPoolRequest
@@ -65401,12 +67193,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a DNS record and supports multiple record types and origin server authentication configurations.</para>
+        /// <para>Updates a DNS record, supporting multiple record types and origin authentication configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.</para>
+        /// <para>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>The record value must match the record type. For example, a CNAME record must correspond to the target domain name.</description></item>
@@ -65510,12 +67302,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a DNS record and supports multiple record types and origin server authentication configurations.</para>
+        /// <para>Updates a DNS record, supporting multiple record types and origin authentication configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.</para>
+        /// <para>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>The record value must match the record type. For example, a CNAME record must correspond to the target domain name.</description></item>
@@ -65619,12 +67411,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a DNS record and supports multiple record types and origin server authentication configurations.</para>
+        /// <para>Updates a DNS record, supporting multiple record types and origin authentication configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.</para>
+        /// <para>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>The record value must match the record type. For example, a CNAME record must correspond to the target domain name.</description></item>
@@ -65650,12 +67442,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a DNS record and supports multiple record types and origin server authentication configurations.</para>
+        /// <para>Updates a DNS record, supporting multiple record types and origin authentication configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.</para>
+        /// <para>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>The record value must match the record type. For example, a CNAME record must correspond to the target domain name.</description></item>
@@ -68053,12 +69845,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the custom NS names for a single site.</para>
+        /// <para>Modifies the custom name server names for a single site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The custom NS feature is available only for sites on the Enterprise edition plan.</para>
+        /// <para>The custom name server feature is available only for sites on the Enterprise plan.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -68104,12 +69896,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the custom NS names for a single site.</para>
+        /// <para>Modifies the custom name server names for a single site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The custom NS feature is available only for sites on the Enterprise edition plan.</para>
+        /// <para>The custom name server feature is available only for sites on the Enterprise plan.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -68155,12 +69947,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the custom NS names for a single site.</para>
+        /// <para>Modifies the custom name server names for a single site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The custom NS feature is available only for sites on the Enterprise edition plan.</para>
+        /// <para>The custom name server feature is available only for sites on the Enterprise plan.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -68178,12 +69970,12 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the custom NS names for a single site.</para>
+        /// <para>Modifies the custom name server names for a single site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The custom NS feature is available only for sites on the Enterprise edition plan.</para>
+        /// <para>The custom name server feature is available only for sites on the Enterprise plan.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -68721,6 +70513,154 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateTunnelRouteRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateTunnelRouteResponse
+        /// </returns>
+        public UpdateTunnelRouteResponse UpdateTunnelRouteWithOptions(UpdateTunnelRouteRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelRouteId))
+            {
+                query["TunnelRouteId"] = request.TunnelRouteId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateTunnelRoute",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateTunnelRouteResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateTunnelRouteRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateTunnelRouteResponse
+        /// </returns>
+        public async Task<UpdateTunnelRouteResponse> UpdateTunnelRouteWithOptionsAsync(UpdateTunnelRouteRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelRouteId))
+            {
+                query["TunnelRouteId"] = request.TunnelRouteId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateTunnelRoute",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateTunnelRouteResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateTunnelRouteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateTunnelRouteResponse
+        /// </returns>
+        public UpdateTunnelRouteResponse UpdateTunnelRoute(UpdateTunnelRouteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateTunnelRouteWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateTunnelRouteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateTunnelRouteResponse
+        /// </returns>
+        public async Task<UpdateTunnelRouteResponse> UpdateTunnelRouteAsync(UpdateTunnelRouteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateTunnelRouteWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Updates the URL observation configuration.</para>
         /// </summary>
         /// 
@@ -69042,7 +70982,10 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</para>
+        /// <para>This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</para>
+        /// <remarks>
+        /// <para>TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -69085,7 +71028,10 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</para>
+        /// <para>This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</para>
+        /// <remarks>
+        /// <para>TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -69128,7 +71074,10 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</para>
+        /// <para>This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</para>
+        /// <remarks>
+        /// <para>TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -69151,7 +71100,10 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</para>
+        /// <para>This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</para>
+        /// <remarks>
+        /// <para>TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -69757,6 +71709,154 @@ namespace AlibabaCloud.SDK.ESA20240910
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdateVideoProcessingWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateVpcTunnelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateVpcTunnelResponse
+        /// </returns>
+        public UpdateVpcTunnelResponse UpdateVpcTunnelWithOptions(UpdateVpcTunnelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcTunnelId))
+            {
+                query["VpcTunnelId"] = request.VpcTunnelId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateVpcTunnel",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateVpcTunnelResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateVpcTunnelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateVpcTunnelResponse
+        /// </returns>
+        public async Task<UpdateVpcTunnelResponse> UpdateVpcTunnelWithOptionsAsync(UpdateVpcTunnelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcTunnelId))
+            {
+                query["VpcTunnelId"] = request.VpcTunnelId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateVpcTunnel",
+                Version = "2024-09-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateVpcTunnelResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateVpcTunnelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateVpcTunnelResponse
+        /// </returns>
+        public UpdateVpcTunnelResponse UpdateVpcTunnel(UpdateVpcTunnelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateVpcTunnelWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateVpcTunnelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateVpcTunnelResponse
+        /// </returns>
+        public async Task<UpdateVpcTunnelResponse> UpdateVpcTunnelAsync(UpdateVpcTunnelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateVpcTunnelWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -70800,6 +72900,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Upgrades the deployment version of an environment.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Upgrades the deployment version of an environment.
+        /// Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpgradeEnvironmentVersionRequest
         /// </param>
@@ -70845,6 +72951,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <summary>
         /// <para>Upgrades the deployment version of an environment.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Upgrades the deployment version of an environment.
+        /// Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpgradeEnvironmentVersionRequest
@@ -70892,6 +73004,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <para>Upgrades the deployment version of an environment.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Upgrades the deployment version of an environment.
+        /// Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpgradeEnvironmentVersionRequest
         /// </param>
@@ -70909,6 +73027,12 @@ namespace AlibabaCloud.SDK.ESA20240910
         /// <summary>
         /// <para>Upgrades the deployment version of an environment.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Upgrades the deployment version of an environment.
+        /// Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpgradeEnvironmentVersionRequest
@@ -71065,7 +73189,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a refresh or prefetch file to improve access speed.</para>
+        /// <para>Uploads a file for refresh or prefetching to improve access speed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -71128,7 +73252,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a refresh or prefetch file to improve access speed.</para>
+        /// <para>Uploads a file for refresh or prefetching to improve access speed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -71191,7 +73315,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a refresh or prefetch file to improve access speed.</para>
+        /// <para>Uploads a file for refresh or prefetching to improve access speed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -71218,7 +73342,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a refresh or prefetch file to improve access speed.</para>
+        /// <para>Uploads a file for refresh or prefetching to improve access speed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -71324,7 +73448,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -71332,7 +73456,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 uploadFileReq.Url = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             UploadFileResponse uploadFileResp = UploadFileWithOptions(uploadFileReq, runtime);
@@ -71420,7 +73544,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -71428,7 +73552,7 @@ namespace AlibabaCloud.SDK.ESA20240910
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 uploadFileReq.Url = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             UploadFileResponse uploadFileResp = await UploadFileWithOptionsAsync(uploadFileReq, runtime);
@@ -72157,6 +74281,30 @@ namespace AlibabaCloud.SDK.ESA20240910
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await VerifySiteWithOptionsAsync(request, runtime);
+        }
+
+        public Dictionary<string, object> _uploadOSSObject(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return PostOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return _postOSSObject(bucketName, form, runtime);
+        }
+
+        public async Task<Dictionary<string, object>> _uploadOSSObjectAsync(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return await PostOSSObjectWithURLAsync(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return await _postOSSObjectAsync(bucketName, form, runtime);
         }
 
     }

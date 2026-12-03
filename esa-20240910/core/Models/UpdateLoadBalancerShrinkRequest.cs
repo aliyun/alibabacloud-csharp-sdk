@@ -10,31 +10,37 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class UpdateLoadBalancerShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The cross-pool back-to-origin configuration.</para>
+        /// <para>The back-to-origin configuration across origin address pools.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;FailoverAcrossPools&quot;:false,&quot;OriginLevelRetry&quot;:false}</para>
         /// </summary>
         [NameInMap("AdaptiveRouting")]
         [Validation(Required=false)]
         public string AdaptiveRoutingShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of default pool IDs.</para>
+        /// <para>The list of default address pool IDs.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[3663464047454144,3663468184021312]</para>
         /// </summary>
         [NameInMap("DefaultPools")]
         [Validation(Required=false)]
         public string DefaultPoolsShrink { get; set; }
 
         /// <summary>
-        /// <para>The detailed description of the load balancing instance. This description facilitates management and identification.</para>
+        /// <para>The detailed description of the load balancer, which facilitates management and identification.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Load balancer description</para>
+        /// <para>Load Balancer Description</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the load balancing instance is enabled.</para>
+        /// <para>Specifies whether the load balancer is enabled. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Enabled.</description></item>
         /// <item><description>false: Disabled.</description></item>
@@ -48,7 +54,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The fallback pool ID. Traffic is routed to this pool when all other pools are unavailable.</para>
+        /// <para>The fallback address pool ID. Traffic is routed to this pool when all other pools are unavailable.</para>
         /// 
         /// <b>Example:</b>
         /// <para>96228666776****</para>
@@ -58,7 +64,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? FallbackPool { get; set; }
 
         /// <summary>
-        /// <para>The load balancing instance ID. You can invoke the <a href="https://help.aliyun.com/document_detail/2868897.html">ListLoadBalancers</a> operation to obtain the load balancing instance ID.</para>
+        /// <para>The load balancer ID. You can invoke the <a href="https://help.aliyun.com/document_detail/2868897.html">ListLoadBalancers</a> operation to obtain the load balancer ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -69,21 +75,24 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The monitor configuration for health checks.</para>
+        /// <para>The monitor configuration, which is used for health checks.</para>
         /// </summary>
         [NameInMap("Monitor")]
         [Validation(Required=false)]
         public string MonitorShrink { get; set; }
 
         /// <summary>
-        /// <para>The weighted round-robin configuration. This configuration controls the traffic distribution weights for different pools.</para>
+        /// <para>The weighted round-robin configuration, which is used to control the traffic distribution weights of different address pools.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;PoolWeights&quot;:{},&quot;DefaultWeight&quot;:50}</para>
         /// </summary>
         [NameInMap("RandomSteering")]
         [Validation(Required=false)]
         public string RandomSteeringShrink { get; set; }
 
         /// <summary>
-        /// <para>The pools that correspond to the primary regions.</para>
+        /// <para>The address pools corresponding to the primary regions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -101,7 +110,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public object RegionPools { get; set; }
 
         /// <summary>
-        /// <para>The list of rule configurations. This list is used to define behavior overrides under specific conditions.</para>
+        /// <para>The list of rule configurations, which is used to define behavior overrides under specific conditions.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>false</c>
@@ -111,11 +120,12 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string RulesShrink { get; set; }
 
         /// <summary>
-        /// <para>The session persistence policy. Valid values:</para>
+        /// <para>The session persistence configuration. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>off: Disabled.</description></item>
         /// <item><description>ip: Session persistence based on IP address.</description></item>
         /// <item><description>cookie: Session persistence based on cookie.</description></item>
+        /// <item><description>http_header: Session persistence based on HTTP header.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -137,7 +147,12 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? SiteId { get; set; }
 
         /// <summary>
-        /// <para>The load balancing policy.</para>
+        /// <para>The load balancing policy. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>geo: Geographic routing policy.</description></item>
+        /// <item><description>random: Weighted round-robin policy.</description></item>
+        /// <item><description>order: Active/standby policy.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>order</para>
@@ -147,7 +162,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string SteeringPolicy { get; set; }
 
         /// <summary>
-        /// <para>The pools that correspond to the secondary regions. When multiple secondary regions share the same set of pools, you can concatenate multiple secondary regions with commas (,) to use as the key.</para>
+        /// <para>The address pools corresponding to the secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate multiple secondary regions with commas to use as the key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;AL,MO&quot;: [92298024898****],&quot;CN-SH,CN-SX,CN-SC&quot;:[92304347804****,92843536908****]}</para>

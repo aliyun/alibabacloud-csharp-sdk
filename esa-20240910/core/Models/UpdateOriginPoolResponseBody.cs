@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class UpdateOriginPoolResponseBody : TeaModel {
         /// <summary>
-        /// <para>The origin address pool ID.</para>
+        /// <para>The ID of the origin address pool.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1038520525196928</para>

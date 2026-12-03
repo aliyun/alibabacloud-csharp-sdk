@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 
         /// <summary>
         /// <para>The request ID.</para>
-        /// <para>Example D03F9502-6653-127C-8A5F-0647197\<em>\</em>\<em>\</em>\*</para>
+        /// <para>Example D03F9502-6653-127C-8A5F-0647197*****</para>
         /// 
         /// <b>Example:</b>
         /// <para>36af3fcc-43d0-441c-86b1-428951dc8225</para>

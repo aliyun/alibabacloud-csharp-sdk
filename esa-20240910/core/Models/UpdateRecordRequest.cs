@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class UpdateRecordRequest : TeaModel {
         /// <summary>
-        /// <para>The origin server authentication information for a CNAME record.</para>
+        /// <para>The origin authentication information of the CNAME record.</para>
         /// </summary>
         [NameInMap("AuthConf")]
         [Validation(Required=false)]
         public UpdateRecordRequestAuthConf AuthConf { get; set; }
         public class UpdateRecordRequestAuthConf : TeaModel {
             /// <summary>
-            /// <para>The AccessKey of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the authentication type is private cross-account read, or when the origin server type is S3 and the authentication type is private read.</para>
+            /// <para>The AccessKey of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the origin authentication type is private cross-account read, or when the origin server type is S3 and the origin authentication type is private read.</para>
             /// 
             /// <b>Example:</b>
             /// <para>VIxuvJSA2S03f******kp208dy5w7</para>
@@ -27,11 +27,11 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string AccessKey { get; set; }
 
             /// <summary>
-            /// <para>The origin server authentication type. Supported authentication types vary based on the origin server type, which is specified by the SourceType parameter in this operation. This parameter is required when the origin server type is OSS or S3. Valid values:</para>
+            /// <para>The origin authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this API operation. When the origin server type is OSS or S3, you must specify the origin authentication type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>public</b>: Public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.</description></item>
-            /// <item><description><b>private</b>: Private read. Select this value when the origin server type is S3 and the origin server allows private read access.</description></item>
-            /// <item><description><b>private_same_account</b>: Private read within the same account. Select this value when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.</description></item>
+            /// <item><description><b>public</b>: public read. Select this value when the origin server type is OSS or S3, and the origin server allows public read access.</description></item>
+            /// <item><description><b>private</b>: private read. Select this value when the origin server type is S3, and the origin server allows private read access.</description></item>
+            /// <item><description><b>private_same_account</b>: private read within the same account. Select this value when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -42,14 +42,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string AuthType { get; set; }
 
             /// <summary>
-            /// <para>The signature algorithm version. This parameter is required when the origin server type is S3 and the authentication type is private read. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para><b>v2</b></para>
-            /// </description></item>
-            /// <item><description><para><b>v4</b></para>
-            /// </description></item>
-            /// </list>
-            /// <para>If this parameter is not specified, the default value is <b>v4</b>.</para>
+            /// <para>The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v2</para>
@@ -59,7 +52,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The secret key of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the authentication type is private cross-account read, or when the origin server type is S3 and the authentication type is private read.</para>
+            /// <para>The SecretKey of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the origin authentication type is private cross-account read, or when the origin server type is S3 and the origin authentication type is private read.</para>
             /// 
             /// <b>Example:</b>
             /// <para>u0Nkg5gBK*******QF5wvKMM504JUHt</para>
@@ -69,7 +62,14 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string SecretKey { get; set; }
 
             /// <summary>
-            /// <para>The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.</para>
+            /// <para>The version of the signature algorithm. This parameter is required when the origin server type is S3 and the origin authentication type is private read. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><para><b>v2</b></para>
+            /// </description></item>
+            /// <item><description><para><b>v4</b></para>
+            /// </description></item>
+            /// </list>
+            /// <para>If this parameter is not passed, the default value is v4.</para>
             /// 
             /// <b>Example:</b>
             /// <para>us-east-1</para>
@@ -81,11 +81,11 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         }
 
         /// <summary>
-        /// <para>The business scenario when record acceleration is enabled. This parameter is not required for records without acceleration enabled. Valid values:</para>
+        /// <para>The business scenario when record acceleration is enabled. This parameter is not required for records that do not have acceleration enabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>video_image</b>: Video and image.</description></item>
-        /// <item><description><b>api</b>: API.</description></item>
-        /// <item><description><b>web</b>: Web page.</description></item>
+        /// <item><description><b>video_image</b>: videos and images.</description></item>
+        /// <item><description><b>api</b>: API operations.</description></item>
+        /// <item><description><b>web</b>: web pages.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string Certificate { get; set; }
 
             /// <summary>
-            /// <para>The public key fingerprint of the record. This parameter is required when you add an SSHFP record.</para>
+            /// <para>The public key fingerprint value of the record. This parameter is required when you add an SSHFP record.</para>
             /// 
             /// <b>Example:</b>
             /// <para>abcdef1234567890</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public int? KeyTag { get; set; }
 
             /// <summary>
-            /// <para>The algorithm policy used to match or verify the certificate. Valid values: <b>0</b> to <b>255</b>. This parameter is required when you add SMIMEA or TLSA records.</para>
+            /// <para>The algorithm policy used by the record to match or verify the certificate. Valid values: <b>0</b> to <b>255</b>. This parameter is required when you add SMIMEA or TLSA records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -219,7 +219,17 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string Tag { get; set; }
 
             /// <summary>
-            /// <para>The certificate type for a CERT record, or the public key type for an SSHFP record. This parameter is required when you add CERT or SSHFP records.</para>
+            /// <para>The ID of the referenced tunnel route. This parameter is required when SourceType is set to tunnel_route. In this case, Type must be set to CNAME, and Proxied must be set to true.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1234567891</para>
+            /// </summary>
+            [NameInMap("TunnelRouteId")]
+            [Validation(Required=false)]
+            public long? TunnelRouteId { get; set; }
+
+            /// <summary>
+            /// <para>The certificate type in a CERT record, or the public key type in an SSHFP record. This parameter is required when you add CERT or SSHFP records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -239,17 +249,18 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public int? Usage { get; set; }
 
             /// <summary>
-            /// <para>The record value or partial content. This parameter is required when you add A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, or URI records. The meaning of this parameter varies based on the record type:</para>
+            /// <para>The record value or partial content. This parameter is required when you add A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, or URI records. It has different meanings for different record types:</para>
             /// <list type="bullet">
-            /// <item><description><b>A/AAAA</b>: The destination IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.</description></item>
-            /// <item><description><b>CNAME</b>: The target domain name.</description></item>
-            /// <item><description><b>NS</b>: The name server of the specified domain name.</description></item>
-            /// <item><description><b>MX</b>: The valid domain name of the target mail server.</description></item>
-            /// <item><description><b>TXT</b>: A valid text string.</description></item>
-            /// <item><description><b>CAA</b>: The valid domain name of the certificate issuing authority.</description></item>
-            /// <item><description><b>SRV</b>: The valid domain name of the target host.</description></item>
-            /// <item><description><b>URI</b>: A valid URI string.</description></item>
+            /// <item><description><b>A/AAAA</b>: the destination IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.</description></item>
+            /// <item><description><b>CNAME</b>: the target domain name.</description></item>
+            /// <item><description><b>NS</b>: the name server of the specified domain name.</description></item>
+            /// <item><description><b>MX</b>: the valid domain name of the target mail server.</description></item>
+            /// <item><description><b>TXT</b>: a valid character string.</description></item>
+            /// <item><description><b>CAA</b>: the valid domain name of the certificate issuing authority.</description></item>
+            /// <item><description><b>SRV</b>: the valid domain name of the target host.</description></item>
+            /// <item><description><b>URI</b>: a valid URI string.</description></item>
             /// </list>
+            /// <para>This parameter is not required when SourceType is set to tunnel_route. The server uses the CNAME of the referenced VPC tunnel as padding.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example.com</para>
@@ -271,10 +282,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         }
 
         /// <summary>
-        /// <para>The back-to-origin host policy. This parameter takes effect when the record type is CNAME and specifies the host header policy for back-to-origin requests. Valid values:</para>
+        /// <para>The back-to-origin host policy. This parameter takes effect when the record type is CNAME. It specifies the host policy for back-to-origin requests. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>follow_hostname</b>: Follows the host record.</description></item>
-        /// <item><description><b>follow_origin_domain</b>: Follows the origin domain name.</description></item>
+        /// <item><description><b>follow_hostname</b>: follows the host record.</description></item>
+        /// <item><description><b>follow_origin_domain</b>: follows the origin domain name.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -307,8 +318,8 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>Specifies whether to enable proxy acceleration for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Enables proxy acceleration.</description></item>
-        /// <item><description><b>false</b>: Disables proxy acceleration.</description></item>
+        /// <item><description><b>true</b>: enables proxy acceleration.</description></item>
+        /// <item><description><b>false</b>: disables proxy acceleration.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -330,15 +341,16 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? RecordId { get; set; }
 
         /// <summary>
-        /// <para>The origin server type for a CNAME record. This parameter is required when you add a CNAME record. Valid values:</para>
+        /// <para>The origin server type of the CNAME record. This parameter is required when you add a CNAME record. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OSS</b>: OSS origin server.</description></item>
-        /// <item><description><b>S3</b>: S3 origin server.</description></item>
-        /// <item><description><b>LB</b>: Load balancer origin server.</description></item>
-        /// <item><description><b>OP</b>: Origin address pool origin server.</description></item>
-        /// <item><description><b>Domain</b>: Common domain name origin server.</description></item>
+        /// <item><description><b>OSS</b>: an OSS origin server.</description></item>
+        /// <item><description><b>S3</b>: an S3 origin server.</description></item>
+        /// <item><description><b>LB</b>: a load balancing origin server.</description></item>
+        /// <item><description><b>OP</b>: an IPAM pool origin server.</description></item>
+        /// <item><description><b>Domain</b>: a regular domain name origin server.</description></item>
+        /// <item><description><b>tunnel_route</b>: a tunnel routing origin server. In this case, Type must be set to CNAME, Proxied must be set to true, and an existing tunnel routing must be specified by using Data.TunnelRouteId.</description></item>
         /// </list>
-        /// <para>If this parameter is not specified or is left empty, the default value is <b>Domain</b>, which indicates a common domain name origin server.</para>
+        /// <para>If this parameter is not passed or is left empty, the default value is Domain, which indicates a regular domain name origin server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OSS</para>
@@ -348,7 +360,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The time-to-live (TTL) of the record, in seconds. Valid values: <b>30</b> to <b>86400</b>, or <b>1</b>. A value of 1 indicates that the TTL is automatic.</para>
+        /// <para>The time-to-live (TTL) of the record, in seconds. Valid values: <b>30</b> to <b>86400</b>, or <b>1</b>. A value of 1 indicates that the TTL is automatically determined.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -358,7 +370,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public int? Ttl { get; set; }
 
         /// <summary>
-        /// <para>The DNS record type. Examples include A, AAAA, CNAME, and TXT.</para>
+        /// <para>The DNS record type. Examples: A, AAAA, CNAME, and TXT.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A/AAAA</para>

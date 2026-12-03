@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>The site ID.</para>
         /// <remarks>
-        /// <para>Notice: Although this parameter is marked as optional in the schema, it is required when you call this operation. If you do not specify this parameter, an InternalError(400) error is returned. Call the ListSites operation to obtain a valid SiteId.</notice></para>
+        /// <para>Notice: Although this parameter is marked as optional in the schema, it is required for actual calls. Omitting this parameter results in an InternalError (400). Call the ListSites operation to obtain a valid SiteId.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

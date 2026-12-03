@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public GetRecordResponseBodyRecordModelAuthConf AuthConf { get; set; }
             public class GetRecordResponseBodyRecordModelAuthConf : TeaModel {
                 /// <summary>
-                /// <para>The AccessKey of the account to which the origin server belongs.</para>
+                /// <para>The AccessKey of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>VIxuvJSA2S03f******kp208dy5w7</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 public string Region { get; set; }
 
                 /// <summary>
-                /// <para>The AccessKey of the account to which the origin server belongs.</para>
+                /// <para>The secret key of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>u0Nkg5gBK*******QF5wvKMM504JUHt</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <item><description><b>v2</b></description></item>
                 /// <item><description><b>v4</b></description></item>
                 /// </list>
-                /// <para>If this parameter is not specified, the default value is <b>v4</b>.</para>
+                /// <para>If this parameter is not specified, the default value is v4.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>v2</para>
@@ -122,10 +122,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a custom port is enabled for the record. Valid values:</para>
+            /// <para>Specifies whether a custom port is enabled for the record. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>on</b>: Enabled.</description></item>
-            /// <item><description><b>off</b>: Disabled.</description></item>
+            /// <item><description>on: Enabled.</description></item>
+            /// <item><description>off: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -164,6 +164,16 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 [NameInMap("Certificate")]
                 [Validation(Required=false)]
                 public string Certificate { get; set; }
+
+                /// <summary>
+                /// <para>The identifier of the cloud resource referenced by the tunnel route, such as the instance ID, bucket name, IP address, or domain name. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>i-bp1xxxxxxxx</para>
+                /// </summary>
+                [NameInMap("Endpoint")]
+                [Validation(Required=false)]
+                public string Endpoint { get; set; }
 
                 /// <summary>
                 /// <para>The public key fingerprint of the record.</para>
@@ -249,11 +259,21 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The tags of the record.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;test\&quot;: \&quot;test val1\&quot;}</para>
+                /// <para>{&quot;test&quot;:&quot;test val1&quot;}</para>
                 /// </summary>
                 [NameInMap("Tags")]
                 [Validation(Required=false)]
                 public Dictionary<string, object> Tags { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the referenced tunnel route. This field is returned only for records whose origin server type is tunnel_route.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1234567891</para>
+                /// </summary>
+                [NameInMap("TunnelRouteId")]
+                [Validation(Required=false)]
+                public long? TunnelRouteId { get; set; }
 
                 /// <summary>
                 /// <para>The certificate type for a CERT record, or the public key type for an SSHFP record.</para>
@@ -276,16 +296,16 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 public int? Usage { get; set; }
 
                 /// <summary>
-                /// <para>The record value or partial content. This field indicates different meanings for different record types:</para>
+                /// <para>The record value or partial content. This field has different meanings for different record types:</para>
                 /// <list type="bullet">
-                /// <item><description><b>A/AAAA</b>: The destination IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.</description></item>
+                /// <item><description><b>A/AAAA</b>: The destination IP address. If multiple IP addresses are specified, separate them with the comma character (,). At least one IPv4 address is required.</description></item>
                 /// <item><description><b>CNAME</b>: The destination domain name.</description></item>
                 /// <item><description><b>NS</b>: The name server of the domain name.</description></item>
-                /// <item><description><b>MX</b>: The domain name of the destination mail server.</description></item>
-                /// <item><description><b>TXT</b>: The text string.</description></item>
-                /// <item><description><b>CAA</b>: The domain name of the certification authority (CA).</description></item>
-                /// <item><description><b>SRV</b>: The domain name of the destination host.</description></item>
-                /// <item><description><b>URI</b>: The URI string.</description></item>
+                /// <item><description><b>MX</b>: The domain name of a valid destination mail server.</description></item>
+                /// <item><description><b>TXT</b>: A valid text character string.</description></item>
+                /// <item><description><b>CAA</b>: The domain name of a valid certification authority that issues certificates.</description></item>
+                /// <item><description><b>SRV</b>: The domain name of a valid destination host.</description></item>
+                /// <item><description><b>URI</b>: A valid URI character string.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -294,6 +314,16 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 [NameInMap("Value")]
                 [Validation(Required=false)]
                 public string Value { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the parent VPC tunnel of the referenced tunnel route. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1234567890</para>
+                /// </summary>
+                [NameInMap("VpcTunnelId")]
+                [Validation(Required=false)]
+                public long? VpcTunnelId { get; set; }
 
                 /// <summary>
                 /// <para>The weight of the record. Valid values: <b>0</b> to <b>65535</b>.</para>
@@ -342,7 +372,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string HttpsPorts { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether proxy acceleration is enabled for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:</para>
+            /// <para>Specifies whether proxy acceleration is enabled for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Proxy acceleration is enabled.</description></item>
             /// <item><description><b>false</b>: Proxy acceleration is disabled.</description></item>
@@ -366,7 +396,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string RecordCname { get; set; }
 
             /// <summary>
-            /// <para>The ID of the record.</para>
+            /// <para>The record ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1234567890123</para>
@@ -376,7 +406,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public long? RecordId { get; set; }
 
             /// <summary>
-            /// <para>The name of the record.</para>
+            /// <para>The record name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>a.example.com</para>
@@ -388,13 +418,14 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <summary>
             /// <para>The origin server type of the CNAME record. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>OSS</b>: An OSS origin server.</description></item>
-            /// <item><description><b>S3</b>: An S3 origin server.</description></item>
-            /// <item><description><b>LB</b>: A load balancing origin server.</description></item>
-            /// <item><description><b>OP</b>: An IPAM pool origin server.</description></item>
-            /// <item><description><b>Domain</b>: A common domain name origin server.</description></item>
+            /// <item><description><b>OSS</b>: OSS origin server.</description></item>
+            /// <item><description><b>S3</b>: S3 origin server.</description></item>
+            /// <item><description><b>LB</b>: Load balancing origin server.</description></item>
+            /// <item><description><b>OP</b>: IPAM pool origin server.</description></item>
+            /// <item><description><b>Domain</b>: Common domain name origin server.</description></item>
+            /// <item><description><b>tunnel_route</b>: Tunnel routing origin server.</description></item>
             /// </list>
-            /// <para>If this parameter is not specified or is left empty, the default value is <b>Domain</b>, which indicates a common domain name origin server.</para>
+            /// <para>If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OSS</para>
@@ -414,7 +445,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string RecordType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the site.</para>
+            /// <para>The site ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1234567890123</para>
@@ -424,7 +455,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public long? SiteId { get; set; }
 
             /// <summary>
-            /// <para>The name of the site.</para>
+            /// <para>The site name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example.com</para>
@@ -434,7 +465,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string SiteName { get; set; }
 
             /// <summary>
-            /// <para>The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.</para>
+            /// <para>The TTL of the record, in seconds. A value of 1 indicates that the TTL is automatically determined.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

@@ -10,11 +10,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class ListOriginPoolsRequest : TeaModel {
         /// <summary>
-        /// <para>The match type for name-based queries. Valid values:</para>
+        /// <para>The match type for name-based queries. Default value: exact. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>fuzzy: fuzzy search.</description></item>
-        /// <item><description>exact: exact search.
-        /// Default value: exact.</description></item>
+        /// <item><description>fuzzy: Fuzzy search.</description></item>
+        /// <item><description>exact: Exact search.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,10 +34,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Supports ascending or descending order by ID. The ID is positively correlated with the creation time. Default value: descending order by ID. Valid values:</para>
+        /// <para>The sort order. Supports ascending or descending order by ID. Default value: descending order by ID. The ID is positively correlated with the creation time. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>id: descending order by ID.</description></item>
-        /// <item><description>id: ascending order by ID.</description></item>
+        /// <item><description>id: Descending order by ID.</description></item>
+        /// <item><description>id: Ascending order by ID.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -69,7 +68,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</para>
+        /// <para>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

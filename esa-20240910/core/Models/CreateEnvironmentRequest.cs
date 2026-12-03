@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class CreateEnvironmentRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the environment.</para>
+        /// <para>The environment name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,14 +36,14 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>(&quot;ip&quot; eq &quot;1.1.1.1&quot;)</para>
+        /// <para>(http.host eq &quot;video.example.com&quot;)</para>
         /// </summary>
         [NameInMap("Rule")]
         [Validation(Required=false)]
         public string Rule { get; set; }
 
         /// <summary>
-        /// <para>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</para>
+        /// <para>The site ID. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

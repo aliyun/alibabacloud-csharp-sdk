@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <para>The delivery configuration.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Region\&quot;: \&quot;cn-hangzhou\&quot;, \&quot;Endpoint\&quot;: \&quot;https://***.oss-cn-hangzhou.aliyuncs.com\&quot;, \&quot;BucketPath\&quot;: \&quot;hjy-test002/online-logs\&quot;}</para>
+        /// <para>{&quot;Region&quot;: &quot;cn-hangzhou&quot;, &quot;Endpoint&quot;: &quot;https://***.oss-cn-hangzhou.aliyuncs.com&quot;, &quot;BucketPath&quot;: &quot;hjy-test002/online-logs&quot;}</para>
         /// </summary>
         [NameInMap("SinkConfig")]
         [Validation(Required=false)]

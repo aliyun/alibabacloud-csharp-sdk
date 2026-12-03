@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>Indicates whether site acceleration is paused. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The site\&quot;s acceleration is paused.</para>
+        /// <item><description><para>true: The site&quot;s acceleration is paused.</para>
         /// </description></item>
         /// <item><description><para>false: The site is accelerating normally.</para>
         /// </description></item>

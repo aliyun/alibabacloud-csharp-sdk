@@ -42,12 +42,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? SiteId { get; set; }
 
         /// <summary>
-        /// <para>The certificate type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>lets_encrypt: Let\&quot;s Encrypt certificate</description></item>
-        /// <item><description>digicert_single: DigiCert single-domain certificate</description></item>
-        /// <item><description>digicert_wildcard: DigiCert wildcard certificate</description></item>
-        /// </list>
+        /// <para>The certificate type. Valid values: lets_encrypt: Let&quot;s Encrypt certificate. digicert_single: DigiCert single-domain certificate. digicert_wildcard: DigiCert wildcard certificate.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lets_encrypt</para>

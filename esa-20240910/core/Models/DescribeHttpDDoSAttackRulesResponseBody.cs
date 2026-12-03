@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <para>The rule description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The HTTP request\&quot;s Accept header contains invalid features#1</para>
+            /// <para>The HTTP request&quot;s Accept header contains invalid features#1</para>
             /// </summary>
             [NameInMap("RuleDesc")]
             [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class CreateRoutineBuildRequest : TeaModel {
         /// <summary>
-        /// <para>The URL of the OSS object. This parameter is required in upload mode but is not required in git mode.</para>
+        /// <para>The URL of the OSS object. This parameter is required in upload mode and not required in Git mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://bucket.oss-.aliyuncs.com/key">https://bucket.oss-.aliyuncs.com/key</a></para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string ArtifactUrl { get; set; }
 
         /// <summary>
-        /// <para>The name of the branch to build. This parameter is not required in upload mode but is required in git mode.</para>
+        /// <para>The name of the branch to build. This parameter is required in Git mode and not required in upload mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>main</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Branch { get; set; }
 
         /// <summary>
-        /// <para>The ER name.</para>
+        /// <para>The name of the ER.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

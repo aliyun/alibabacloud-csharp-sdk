@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <item><description>Free Edition: entranceplan</description></item>
         /// <item><description>Basic Edition: basic</description></item>
         /// <item><description>Standard Edition: medium</description></item>
-        /// <item><description>Advanced Edition: high</description></item>
+        /// <item><description>Pro Edition: high</description></item>
         /// </list>
         /// <para>&lt;props=&quot;intl&quot;&gt;</para>
         /// <list type="bullet">

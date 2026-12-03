@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 
         /// <summary>
         /// <para>The name of the custom list.</para>
-        /// <para><b>Naming rules</b>: Only letters, digits, and underscores are supported. The value must match the regular expression <c>^\\w{1,64}$</c> and be 1 to 64 characters in length.</para>
+        /// <para><b>Naming rules</b>: Only letters, digits, and underscores are supported. The value must match the regular expression <c>^\w{1,64}$</c> and be 1 to 64 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

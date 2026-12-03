@@ -263,7 +263,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                     /// <para>The HTTP request headers.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>[{\&quot;Content-Type\&quot;:\&quot;application/json</para>
+                    /// <para>[{&quot;Content-Type&quot;:&quot;application/json</para>
                     /// </summary>
                     [NameInMap("HttpHeaders")]
                     [Validation(Required=false)]

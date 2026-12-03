@@ -419,7 +419,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <para>The rule content, which uses conditional expressions to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:</para>
             /// <list type="bullet">
             /// <item><description>Match all incoming requests: Set the value to true.</description></item>
-            /// <item><description>Match specific requests: Set the value to a custom expression, such as (http.host eq \&quot;video.example.com\&quot;).</description></item>
+            /// <item><description>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

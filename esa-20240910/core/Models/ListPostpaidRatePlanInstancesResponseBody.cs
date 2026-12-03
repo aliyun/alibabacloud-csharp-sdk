@@ -17,9 +17,9 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public List<ListPostpaidRatePlanInstancesResponseBodyInstanceInfo> InstanceInfo { get; set; }
         public class ListPostpaidRatePlanInstancesResponseBodyInstanceInfo : TeaModel {
             /// <summary>
-            /// <para>The Billable methods. Valid values:</para>
+            /// <para>The billing method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>dps_month95: Monthly 95th percentile billing.</description></item>
+            /// <item><description>dps_month95: Monthly 95th Percentile.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string BillingMode { get; set; }
 
             /// <summary>
-            /// <para>The acceleration regions for sites that can be bound to the instance. Multiple regions are separated by commas (,). Valid values:</para>
+            /// <para>The acceleration regions for sites that can be bound to the instance. Separate multiple values with commas (,). Valid values:</para>
             /// <list type="bullet">
             /// <item><description>domestic: The Chinese mainland.</description></item>
             /// <item><description>overseas: Global (excluding the Chinese mainland).</description></item>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string Coverages { get; set; }
 
             /// <summary>
-            /// <para>The time when the instance was created. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.</para>
+            /// <para>The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-04-19T11:15:20Z</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The scheduled time for specification change. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.</para>
+            /// <para>The scheduled time for specification changes. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-04-19T11:15:20Z</para>
@@ -88,6 +88,8 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string InstanceId { get; set; }
 
             /// <summary>
+            /// <para>The resource ownership owner ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1234567890123456</para>
             /// </summary>
@@ -116,10 +118,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string PlanNameCn { get; set; }
 
             /// <summary>
-            /// <para>The plan type of the plan instance. Valid values:</para>
+            /// <para>The plan type corresponding to the plan instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>normal: Fixed edition plan.</description></item>
-            /// <item><description>enterprise: Enterprise edition plan.</description></item>
+            /// <item><description>normal: Fixed plan.</description></item>
+            /// <item><description>enterprise: Enterprise plan.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -130,6 +132,13 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string PlanType { get; set; }
 
             /// <summary>
+            /// <para>The sharing type. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>sharing: The current account has shared the plan instance with other accounts.</description></item>
+            /// <item><description>shared: Another account has shared the plan instance with the current account.</description></item>
+            /// <item><description>Empty: No sharing relationship.</description></item>
+            /// </list>
+            /// 
             /// <b>Example:</b>
             /// <para>sharing</para>
             /// </summary>
@@ -235,7 +244,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

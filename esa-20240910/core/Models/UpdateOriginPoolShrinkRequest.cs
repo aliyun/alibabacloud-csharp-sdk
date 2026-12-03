@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <para>Specifies whether the origin address pool is enabled. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Enabled.</description></item>
-        /// <item><description>false: Not enabled.</description></item>
+        /// <item><description>false: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The origin address pool ID. You can call the <a href="~~ListOriginPools~~">ListOriginPools</a> operation to obtain the ID.</para>
+        /// <para>The ID of the origin address pool. You can obtain the ID by calling the <a href="~~ListOriginPools~~">ListOriginPools</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,14 +35,14 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The origin server information added to the origin address pool. Use an array to pass multiple origin servers.</para>
+        /// <para>The information about the origin servers added to the origin address pool. Pass multiple origin servers as an array.</para>
         /// </summary>
         [NameInMap("Origins")]
         [Validation(Required=false)]
         public string OriginsShrink { get; set; }
 
         /// <summary>
-        /// <para>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the ID.</para>
+        /// <para>The ID of the site. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

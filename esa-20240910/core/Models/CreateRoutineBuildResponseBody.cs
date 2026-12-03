@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? RoutineBuildId { get; set; }
 
         /// <summary>
-        /// <para>The status of the build task. A value of building indicates that the task is being built. A value of pending indicates that the task is queued. When the task is queued, the run ID is 0.</para>
+        /// <para>The status of the build task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pending</para>

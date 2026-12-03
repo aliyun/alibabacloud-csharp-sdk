@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>The business scenario for record acceleration. This parameter is used as a filter condition for the query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>image_video</b>: images and videos</description></item>
-        /// <item><description><b>api</b>: APIs</description></item>
-        /// <item><description><b>web</b>: web pages</description></item>
+        /// <item><description><b>image_video</b>: video and image</description></item>
+        /// <item><description><b>api</b>: API</description></item>
+        /// <item><description><b>web</b>: web page</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,10 +25,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string BizName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether a custom port is enabled for the record. Valid values:</para>
+        /// <para>Specifies whether custom ports are enabled for the record. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>on: enabled</description></item>
-        /// <item><description>off: disabled</description></item>
+        /// <item><description><b>on</b>: Custom ports are enabled.</description></item>
+        /// <item><description><b>off</b>: Custom ports are disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public bool? Proxied { get; set; }
 
         /// <summary>
-        /// <para>The search match mode for the record name. Default value: exact. Valid values:</para>
+        /// <para>The search match mode for the record name. Default value: <b>exact</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>prefix</b>: prefix match</description></item>
         /// <item><description><b>suffix</b>: suffix match</description></item>
@@ -115,8 +115,9 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <item><description><b>OSS</b>: OSS origin server</description></item>
         /// <item><description><b>S3</b>: S3 origin server</description></item>
         /// <item><description><b>LB</b>: load balancing origin server</description></item>
-        /// <item><description><b>OP</b>: IPAM pool origin server</description></item>
-        /// <item><description><b>Domain</b>: regular domain name origin server</description></item>
+        /// <item><description><b>OP</b>: origin IPAM pool</description></item>
+        /// <item><description><b>Domain</b>: common domain name origin server</description></item>
+        /// <item><description><b>tunnel_route</b>: tunnel routing origin server</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

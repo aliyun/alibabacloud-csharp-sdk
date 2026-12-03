@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class BatchPutKvRequest : TeaModel {
         /// <summary>
-        /// <para>The list of key-value pairs to batch set. The total size cannot exceed 2 MB (2\*1000\*1000).</para>
+        /// <para>The list of key-value pairs to batch set. The total size cannot exceed 2 MB (2*1000*1000).</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("KvList")]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class CreateSiteResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of NS records assigned to the site, separated by commas (,). This field has a value only when the access type of the site is NS. You must change the DNS servers of the site to these NS records. Then, you can verify the ownership of the site and activate the site.</para>
+        /// <para>The list of name servers assigned to the site, separated by commas (,). This field has a value when the site access type is NS. You must change the DNS servers of the site to these name servers. Then, you can verify the ownership of the site and activate it.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ns1.example.com,ns2.example.com</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? SiteId { get; set; }
 
         /// <summary>
-        /// <para>The verification code of the site. When the access type of the site is CNAME, you must add a TXT record with the name <b>_esaauth.[site name]</b> and the value <b>verification code</b> in the DNS server of the site. Then, you can verify the ownership of the site and activate the site.</para>
+        /// <para>The verification code of the site. When the site access type is CNAME, you must configure a TXT record with the record name <b>_esaauth.[site name]</b> and the record value <b>verification code</b> on the DNS server of the site. Then, you can verify the ownership of the site and activate it.</para>
         /// 
         /// <b>Example:</b>
         /// <para>verify_aah9dioasmov****</para>

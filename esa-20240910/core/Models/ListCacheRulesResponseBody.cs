@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <summary>
             /// <para>Specifies whether to check the presence of specified cookies when generating a cache key. If a specified cookie exists, its name is added to the cache key. Cookie names are not case-sensitive. You can specify multiple cookie names separated by spaces. Cookie names support the following characters:</para>
             /// <list type="bullet">
-            /// <item><description>Symbols: ! # $ % &amp; \&quot; * + - . ^ _ ` | ~</description></item>
+            /// <item><description>Symbols: ! # $ % &amp; &quot; * + - . ^ _ ` | ~</description></item>
             /// <item><description>Digits: 0-9</description></item>
             /// <item><description>Letters: lowercase letters a-z</description></item>
             /// </list>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <summary>
             /// <para>Specifies whether to check the presence of specified headers when generating a cache key. If a specified header exists, its name is added to the cache key. Header names are not case-sensitive. You can specify multiple header names separated by spaces. Header names support the following characters:</para>
             /// <list type="bullet">
-            /// <item><description>Symbols: ! # $ % &amp; \&quot; * + - . ^ _ ` | ~</description></item>
+            /// <item><description>Symbols: ! # $ % &amp; &quot; * + - . ^ _ ` | ~</description></item>
             /// <item><description>Digits: 0-9</description></item>
             /// <item><description>Letters: lowercase letters a-z</description></item>
             /// </list>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <summary>
             /// <para>The cookie names and their values to be included when generating a cache key. Cookie names are not case-sensitive. Separate multiple values with spaces. Cookie names support the following characters:</para>
             /// <list type="bullet">
-            /// <item><description>Symbols: ! # $ % &amp; \&quot; * + - . ^ _ ` | ~</description></item>
+            /// <item><description>Symbols: ! # $ % &amp; &quot; * + - . ^ _ ` | ~</description></item>
             /// <item><description>Digits: 0-9</description></item>
             /// <item><description>Letters: lowercase letters a-z</description></item>
             /// </list>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <summary>
             /// <para>The header names and their values to be included when generating a cache key. Header names are not case-sensitive. You can specify multiple values separated by spaces. Header names support the following characters:</para>
             /// <list type="bullet">
-            /// <item><description>Symbols: ! # $ % &amp; \&quot; * + - . ^ _ ` | ~</description></item>
+            /// <item><description>Symbols: ! # $ % &amp; &quot; * + - . ^ _ ` | ~</description></item>
             /// <item><description>Digits: 0-9</description></item>
             /// <item><description>Letters: lowercase letters a-z</description></item>
             /// </list>
@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+            /// <para>(http.host eq &quot;video.example.com&quot;)</para>
             /// </summary>
             [NameInMap("Rule")]
             [Validation(Required=false)]

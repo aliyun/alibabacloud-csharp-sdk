@@ -13,11 +13,11 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <para>The attack type of the vulnerability prevention event. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>SQL injection</description></item>
-        /// <item><description>Cross-site scripting (XSS)</description></item>
-        /// <item><description>Code execute</description></item>
+        /// <item><description>cross-site scripting (XSS)</description></item>
+        /// <item><description>code execute</description></item>
         /// <item><description>CRLF</description></item>
-        /// <item><description>Local file inclusion (LFI)</description></item>
-        /// <item><description>Remote file inclusion (RFI)</description></item>
+        /// <item><description>local file inclusion (LFI)</description></item>
+        /// <item><description>remote file inclusion (RFI)</description></item>
         /// <item><description>webshell</description></item>
         /// <item><description>Cross-site request forgery</description></item>
         /// <item><description>Other</description></item>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The WAF instance ID.</para>
+        /// <para>The ID of the WAF instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>esa-site-awmmx25y2igw</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The language type. The response is returned in the specified language. Valid values:</para>
+        /// <para>The language type. The response is returned in this language. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>en</b>: English.</description></item>
         /// <item><description><b>zh</b>: Chinese.</description></item>
@@ -67,7 +67,8 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The managed rule set configuration in JSON string format. This parameter includes the AttackType, ProtectionLevel, Action, and ManagedRules sub-fields. If ProtectionLevel is set to -1 (custom mode), you must specify the status and action for each rule in the ManagedRules array.</para>
+        /// <para>The configuration of the managed rule set, in JSON string format.</para>
+        /// <para>This parameter includes the AttackType, ProtectionLevel, Action, and ManagedRules sub-fields. When ProtectionLevel is set to -1 (custom mode), you must specify the status and action of each rule by using the ManagedRules array.</para>
         /// </summary>
         [NameInMap("ManagedRuleset")]
         [Validation(Required=false)]
@@ -84,7 +85,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -94,15 +95,16 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The currently saved protection level, which represents the existing configuration status in the database. Valid values:</para>
+        /// <para>The currently saved protection level, which represents the existing configuration state in the database.</para>
+        /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>-1: custom mode.</description></item>
-        /// <item><description>1: loose.</description></item>
-        /// <item><description>2: medium.</description></item>
-        /// <item><description>3: strict.</description></item>
-        /// <item><description>4: super strict.
-        /// Difference from ManagedRuleset.ProtectionLevel: This field indicates the currently effective configuration, whereas ManagedRuleset.ProtectionLevel indicates the target value passed in the request.</description></item>
+        /// <item><description>-1: Custom mode.</description></item>
+        /// <item><description>1: Loose.</description></item>
+        /// <item><description>2: Medium.</description></item>
+        /// <item><description>3: Strict.</description></item>
+        /// <item><description>4: Super strict.</description></item>
         /// </list>
+        /// <para>Difference from ManagedRuleset.ProtectionLevel: This field represents the currently effective configuration, whereas ManagedRuleset.ProtectionLevel represents the target value passed in the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -115,7 +117,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <para>The query conditions.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Status\&quot;:\&quot;\&quot;,\&quot;ProtectionLevels\&quot;:[2,1],\&quot;Action\&quot;:\&quot;\&quot;,\&quot;IdNameLike\&quot;:\&quot;\&quot;}</para>
+        /// <para>{&quot;Status&quot;:&quot;on&quot;}</para>
         /// </summary>
         [NameInMap("QueryArgs")]
         [Validation(Required=false)]
@@ -123,6 +125,9 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 
         /// <summary>
         /// <para>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</para>
+        /// <remarks>
+        /// <para>You must specify SiteId when you call this operation. If you do not specify this parameter, the operation returns a 400 InvalidParameter error.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

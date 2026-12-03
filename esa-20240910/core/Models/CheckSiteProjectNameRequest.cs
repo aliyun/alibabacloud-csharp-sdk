@@ -10,10 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class CheckSiteProjectNameRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the real-time log project.</para>
-        /// <remarks>
-        /// <para>Allowed character set (hyphens only, no underscores), length limits, and naming convention examples (such as \&quot;ali-dcdn-log-56\&quot;).</para>
-        /// </remarks>
+        /// <para>The project name of the real-time log task. The name can contain only hyphens and cannot contain underscores. For the length range and naming rules, see examples such as &quot;ali-dcdn-log-56&quot;.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -24,7 +21,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</para>
+        /// <para>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation. You must specify this parameter when checking the project name of a real-time log task. If this parameter is not specified, the API returns an InvalidParameter(400) error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12312312213212</para>

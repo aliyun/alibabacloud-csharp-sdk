@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <para>Matching rule content.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+        /// <para>(http.host eq &quot;video.example.com&quot;)</para>
         /// </summary>
         [NameInMap("Rule")]
         [Validation(Required=false)]

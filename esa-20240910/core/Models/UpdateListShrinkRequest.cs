@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 
         /// <summary>
         /// <para>The updated name of the custom list. This parameter is required if you want to update the name. If you do not specify this parameter, the original name is retained.</para>
-        /// <para><b>Naming rules</b>: The name can contain only letters, digits, and underscores (<c>^\\w{1,64}$</c>) and must be 1 to 64 characters in length.</para>
+        /// <para><b>Naming rules</b>: The name can contain only letters, digits, and underscores (<c>^\w{1,64}$</c>) and must be 1 to 64 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
     public class CreateLoadBalancerRequest : TeaModel {
         /// <summary>
         /// <para>The back-to-origin configuration across origin address pools.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>true</para>
         /// </summary>
         [NameInMap("AdaptiveRouting")]
         [Validation(Required=false)]
@@ -48,9 +45,6 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>The list of default address pools.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>123</para>
         /// </summary>
         [NameInMap("DefaultPools")]
         [Validation(Required=false)]
@@ -94,9 +88,6 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <summary>
         /// <para>The monitor configuration for health checks.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>order</para>
         /// </summary>
         [NameInMap("Monitor")]
         [Validation(Required=false)]
@@ -260,9 +251,6 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 
         /// <summary>
         /// <para>The weighted round-robin configuration used to control the traffic distribution weights of different address pools.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>123</para>
         /// </summary>
         [NameInMap("RandomSteering")]
         [Validation(Required=false)]
@@ -307,17 +295,6 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 
         /// <summary>
         /// <para>The rule information.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{
-        ///   &quot;ENAM&quot;: [
-        ///     12345678****
-        ///   ],
-        ///   &quot;WNAM&quot;: [
-        ///     23456789****,
-        ///     23456789****
-        ///   ]
-        /// }</para>
         /// </summary>
         [NameInMap("Rules")]
         [Validation(Required=false)]

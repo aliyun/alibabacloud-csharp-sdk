@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         /// <para>Specifies whether the origin address pool is enabled. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Enabled.</description></item>
-        /// <item><description>false: Not enabled.</description></item>
+        /// <item><description>false: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The origin address pool ID. You can call the <a href="~~ListOriginPools~~">ListOriginPools</a> operation to obtain the ID.</para>
+        /// <para>The ID of the origin address pool. You can obtain the ID by calling the <a href="~~ListOriginPools~~">ListOriginPools</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,14 +35,14 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The origin server information added to the origin address pool. Use an array to pass multiple origin servers.</para>
+        /// <para>The information about the origin servers added to the origin address pool. Pass multiple origin servers as an array.</para>
         /// </summary>
         [NameInMap("Origins")]
         [Validation(Required=false)]
         public List<UpdateOriginPoolRequestOrigins> Origins { get; set; }
         public class UpdateOriginPoolRequestOrigins : TeaModel {
             /// <summary>
-            /// <para>The addresses of the origin server, such as <a href="http://www.example.com">www.example.com</a>.</para>
+            /// <para>The addresses of the origin server, such as <a href="http://www.example.com">www.example.com</a>. If Type is set to tunnel_route, enter the decimal character string of an existing tunnel routing ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string Address { get; set; }
 
             /// <summary>
-            /// <para>The authentication information. This parameter is required when the origin server is OSS, S3, or another origin server that requires authentication.</para>
+            /// <para>The authentication information. If the origin server is an OSS or S3 origin server that requires authentication, you must specify the authentication configuration.</para>
             /// </summary>
             [NameInMap("AuthConf")]
             [Validation(Required=false)]
@@ -71,10 +71,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <summary>
                 /// <para>The authentication type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>public: public read/write. Use this value when the origin server is OSS or S3 with public read/write access.</description></item>
-                /// <item><description>private_same_account: private same-account. Use this value when the origin server is OSS with same-account private authentication.</description></item>
-                /// <item><description>private_cross_account: private cross-account. Use this value when the origin server is OSS with cross-account private authentication.</description></item>
-                /// <item><description>private: Use this value when the origin server is S3 with private authentication.</description></item>
+                /// <item><description>public: public read/write. Used when the origin server is an OSS or S3 origin server with public read/write access.</description></item>
+                /// <item><description>private_same_account: private same-account. Used when the origin server is an OSS origin server and the authentication type is same-account private authentication.</description></item>
+                /// <item><description>private_cross_account: private cross-account. Used when the origin server is an OSS origin server and the authentication type is cross-account private authentication.</description></item>
+                /// <item><description>private: private. Used when the origin server is an S3 origin server and the authentication type is private.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <para>Specifies whether the origin server is enabled. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true: Enabled.</description></item>
-            /// <item><description>false: Not enabled.</description></item>
+            /// <item><description>false: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -147,10 +147,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             /// <summary>
             /// <para>The IP protocol version used for back-to-origin requests. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>round_robin: default policy. Randomly polls IPv4 or IPv6 origin servers.</description></item>
-            /// <item><description>ipv4_first: preferentially uses IPv4 origin servers.</description></item>
-            /// <item><description>ipv6_first: preferentially uses IPv6 origin servers.</description></item>
-            /// <item><description>follow: preferentially follows the IP version used by the client.</description></item>
+            /// <item><description>round_robin: the default policy. Randomly polls IPv4 or IPv6 origin servers.</description></item>
+            /// <item><description>ipv4_first: prioritizes IPv4 origin servers.</description></item>
+            /// <item><description>ipv6_first: prioritizes IPv6 origin servers.</description></item>
+            /// <item><description>follow: follows the IP version used by the client.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string IpVersionPolicy { get; set; }
 
             /// <summary>
-            /// <para>The origin server name. The name must be unique within an origin address pool.</para>
+            /// <para>The name of the origin server. The name must be unique within an origin address pool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>origin1</para>
@@ -171,11 +171,12 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The origin server type. Valid values:</para>
+            /// <para>The type of the origin server. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ip_domain: an IP address or domain name-based origin server.</description></item>
-            /// <item><description>OSS: an OSS address-based origin server.</description></item>
-            /// <item><description>S3: an AWS S3 origin server.</description></item>
+            /// <item><description>ip_domain: IP address or domain name origin server.</description></item>
+            /// <item><description>OSS: OSS origin server.</description></item>
+            /// <item><description>S3: AWS S3 origin server.</description></item>
+            /// <item><description>tunnel_route: tunnel route origin server. Set Address to an existing tunnel route ID. You do not need to specify InnerType or SourceInfo.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -186,7 +187,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The weight. The value is an integer from 0 to 100.</para>
+            /// <para>The weight. Valid values: integers from 0 to 100.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>
@@ -198,7 +199,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         }
 
         /// <summary>
-        /// <para>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the ID.</para>
+        /// <para>The ID of the site. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

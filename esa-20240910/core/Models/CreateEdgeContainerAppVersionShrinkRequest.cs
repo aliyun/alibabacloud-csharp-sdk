@@ -36,14 +36,14 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         ///             &quot;Command&quot;: &quot;/bin/sh&quot;,
         ///             &quot;Args&quot;: &quot;-c hello&quot;,
         ///             &quot;ProbeType&quot;: &quot;tcpSocket&quot;,
-        ///             &quot;ProbeContent&quot;: &quot;{\&quot;Port\&quot;:8080}&quot;
+        ///             &quot;ProbeContent&quot;: &quot;{&quot;Port&quot;:8080}&quot;
         ///       },
         ///       {
         ///             &quot;Name&quot;: &quot;container2&quot;,
         ///             &quot;Image&quot;: &quot;image2&quot;,
         ///             &quot;Spec&quot;: &quot;2C4G&quot;,
         ///             &quot;ProbeType&quot;: &quot;httpGet&quot;,
-        ///             &quot;ProbeContent&quot;: &quot;{\&quot;Path\&quot;:\&quot;/\&quot;,\&quot;Port\&quot;:80,\&quot;InitialDelaySeconds\&quot;:10}&quot;
+        ///             &quot;ProbeContent&quot;: &quot;{&quot;Path&quot;:&quot;/&quot;,&quot;Port&quot;:80,&quot;InitialDelaySeconds&quot;:10}&quot;
         ///       }
         /// ]</para>
         /// </summary>

@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The list of site feature information.</para>
+        /// <para>The list of site features.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("SiteFeatures")]

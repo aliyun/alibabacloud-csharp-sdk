@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of details for the free certificate applications.</para>
+        /// <para>The list of free certificate application details.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
         public List<ApplyCertificateResponseBodyResult> Result { get; set; }
         public class ApplyCertificateResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The domain name of the certificate.</para>
+            /// <para>The certificate domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>*.example.com</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string SiteName { get; set; }
 
         /// <summary>
-        /// <para>The number of certificates applied for, which is the same as the number of specified domain names.</para>
+        /// <para>The number of certificates applied for, which is equal to the number of domain names specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

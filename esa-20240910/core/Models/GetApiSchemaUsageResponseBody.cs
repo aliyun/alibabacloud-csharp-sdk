@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class GetApiSchemaUsageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The plan\&quot;s instance ID.</para>
+        /// <para>The plan&quot;s instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>esa-site-agknce3n****</para>

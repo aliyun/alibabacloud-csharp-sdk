@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                 /// <para>The container startup command.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>openresty -g \&quot;daemon off;\&quot;</para>
+                /// <para>openresty -g &quot;daemon off;&quot;</para>
                 /// </summary>
                 [NameInMap("Command")]
                 [Validation(Required=false)]
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
                     /// <para>The request headers carried in the container health check.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>{\&quot;Content-Type\&quot;:\&quot;application/json\&quot;}</para>
+                    /// <para>{&quot;Content-Type&quot;:&quot;application/json&quot;}</para>
                     /// </summary>
                     [NameInMap("HttpHeaders")]
                     [Validation(Required=false)]

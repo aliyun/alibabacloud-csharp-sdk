@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class GetOriginPoolRequest : TeaModel {
         /// <summary>
-        /// <para>The origin pool ID. To get it, call <a href="https://help.aliyun.com/document_detail/2863947.html">ListOriginPools</a>.</para>
+        /// <para>The origin address pool ID. You can call the <a href="https://help.aliyun.com/document_detail/2863947.html">ListOriginPools</a> operation to obtain the ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The site ID. To get it, call <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a>.</para>
+        /// <para>The site ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

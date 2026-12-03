@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class CreateHttpsBasicConfigurationRequest : TeaModel {
         /// <summary>
-        /// <para>Custom cipher suite, specifying the specific encryption algorithms selected when CiphersuiteGroup is set to custom.</para>
+        /// <para>The custom cipher suite, which specifies the encryption algorithm used when CiphersuiteGroup is set to custom.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Ciphersuite { get; set; }
 
         /// <summary>
-        /// <para>Cipher suite group. All cipher suites are used by default. Valid values:</para>
+        /// <para>The cipher suite group. Default value: all. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>all: all cipher suites.</description></item>
-        /// <item><description>strict: strong cipher suites.</description></item>
-        /// <item><description>custom: custom cipher suites.</description></item>
+        /// <item><description>all: all cipher suites</description></item>
+        /// <item><description>strict: strong cipher suites</description></item>
+        /// <item><description>custom: custom cipher suites</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,10 +35,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string CiphersuiteGroup { get; set; }
 
         /// <summary>
-        /// <para>Whether to enable HTTP/2. Enabled by default. Valid values:</para>
+        /// <para>Specifies whether to enable HTTP/2. Default value: on. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>on: enabled.</description></item>
-        /// <item><description>off: disabled.</description></item>
+        /// <item><description>on: enabled</description></item>
+        /// <item><description>off: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -49,10 +49,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Http2 { get; set; }
 
         /// <summary>
-        /// <para>Whether to enable HTTP/3. Enabled by default. Valid values:</para>
+        /// <para>Specifies whether to enable HTTP/3. Default value: on. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>on: enabled.</description></item>
-        /// <item><description>off: disabled.</description></item>
+        /// <item><description>on: enabled</description></item>
+        /// <item><description>off: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,10 +63,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Http3 { get; set; }
 
         /// <summary>
-        /// <para>Whether to enable HTTPS. Enabled by default. Valid values:</para>
+        /// <para>Specifies whether to enable HTTPS. Default value: on. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>on: enabled.</description></item>
-        /// <item><description>off: disabled.</description></item>
+        /// <item><description>on: enabled</description></item>
+        /// <item><description>off: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -77,10 +77,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Https { get; set; }
 
         /// <summary>
-        /// <para>Whether to enable OCSP stapling. Disabled by default. Valid values:</para>
+        /// <para>Specifies whether to enable OCSP stapling. Default value: off. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>on: enabled.</description></item>
-        /// <item><description>off: disabled.</description></item>
+        /// <item><description>on: enabled</description></item>
+        /// <item><description>off: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -91,24 +91,24 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string OcspStapling { get; set; }
 
         /// <summary>
-        /// <para>Rule content, using conditional expressions to match user requests. This parameter does not need to be set when adding a global configuration. There are two usage scenarios:</para>
+        /// <para>The content of the rule, which uses a conditional expression to match user requests. You do not need to specify this parameter when you add a global configuration. This parameter applies to two scenarios:</para>
         /// <list type="bullet">
-        /// <item><description>Match all incoming requests: set the value to true</description></item>
-        /// <item><description>Match specified requests: set the value to a custom expression, for example: (http.host eq &quot;video.example.com&quot;)</description></item>
+        /// <item><description>Match all incoming requests: Set the value to true.</description></item>
+        /// <item><description>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>(http.host eq \&quot;video.example.com\&quot;)</para>
+        /// <para>(http.host eq &quot;video.example.com&quot;)</para>
         /// </summary>
         [NameInMap("Rule")]
         [Validation(Required=false)]
         public string Rule { get; set; }
 
         /// <summary>
-        /// <para>Rule switch. This parameter does not need to be set when adding a global configuration. Valid values:</para>
+        /// <para>Specifies whether to enable the rule. You do not need to specify this parameter when you add a global configuration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>on: enabled.</description></item>
-        /// <item><description>off: disabled.</description></item>
+        /// <item><description>on: enabled</description></item>
+        /// <item><description>off: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -119,7 +119,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string RuleEnable { get; set; }
 
         /// <summary>
-        /// <para>Rule name. This parameter does not need to be set when adding a global configuration.</para>
+        /// <para>The name of the rule. You do not need to specify this parameter when you add a global configuration.</para>
+        /// <remarks>
+        /// <para>When you create a rule configuration, you must provide the RuleName, Rule, and RuleEnable parameters at the same time. You do not need to provide these three parameters when you create a global configuration. If the configuration parameters are incomplete, such as providing only SiteId, the operation returns InvalidParameter.Configs.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>rule_example</para>
@@ -129,7 +132,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>Rule execution order. A smaller value indicates a higher priority.</para>
+        /// <para>The execution sequence of the rule. A smaller value indicates a higher priority.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -139,7 +142,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public int? Sequence { get; set; }
 
         /// <summary>
-        /// <para>Site ID, which can be obtained by calling the <a href="~~ListSites~~">ListSites</a> API.</para>
+        /// <para>The site ID. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -150,10 +153,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? SiteId { get; set; }
 
         /// <summary>
-        /// <para>Whether to enable TLS 1.0. Disabled by default. Valid values:</para>
+        /// <para>Specifies whether to enable TLS 1.0. Default value: off. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>on: enabled.</description></item>
-        /// <item><description>off: disabled.</description></item>
+        /// <item><description>on: enabled</description></item>
+        /// <item><description>off: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -164,10 +167,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Tls10 { get; set; }
 
         /// <summary>
-        /// <para>Whether to enable TLS 1.1. Enabled by default. Valid values:</para>
+        /// <para>Specifies whether to enable TLS 1.1. Default value: on. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>on: enabled.</description></item>
-        /// <item><description>off: disabled.</description></item>
+        /// <item><description>on: enabled</description></item>
+        /// <item><description>off: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -178,10 +181,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Tls11 { get; set; }
 
         /// <summary>
-        /// <para>Whether to enable TLS 1.2. Enabled by default. Valid values:</para>
+        /// <para>Specifies whether to enable TLS 1.2. Default value: on. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>on: enabled.</description></item>
-        /// <item><description>off: disabled.</description></item>
+        /// <item><description>on: enabled</description></item>
+        /// <item><description>off: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -192,10 +195,10 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public string Tls12 { get; set; }
 
         /// <summary>
-        /// <para>Whether to enable TLS 1.3. Enabled by default. Valid values:</para>
+        /// <para>Specifies whether to enable TLS 1.3. Default value: on. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>on: enabled.</description></item>
-        /// <item><description>off: disabled.</description></item>
+        /// <item><description>on: enabled</description></item>
+        /// <item><description>off: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

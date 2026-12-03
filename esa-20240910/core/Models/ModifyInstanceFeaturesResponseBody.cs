@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class ModifyInstanceFeaturesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The failed site feature information.</para>
+        /// <para>The site features that failed to be modified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>loadbalance</para>

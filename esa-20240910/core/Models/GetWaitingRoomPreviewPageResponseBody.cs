@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class GetWaitingRoomPreviewPageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The preview page URL of the waiting room.</para>
+        /// <para>The URL of the waiting room preview page.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://waitingroom.myalicdn.com/testxxxx">http://waitingroom.myalicdn.com/testxxxx</a></para>

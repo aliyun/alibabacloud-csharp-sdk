@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class ReDoRoutineBuildResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the Yunxiao build task.</para>
+        /// <para>The ID of the build task in Yunxiao.</para>
         /// 
         /// <b>Example:</b>
         /// <para>70</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? RoutineBuildId { get; set; }
 
         /// <summary>
-        /// <para>The status of the build task. Valid values: building: The build is in progress. pending: The build is queued. A successful submission does not indicate that the pipeline has been created. The run ID is 0 when the task is queued.</para>
+        /// <para>The status of the build task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pending</para>
