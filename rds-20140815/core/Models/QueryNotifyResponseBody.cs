@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
                 /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;orderId\&quot;:21466****}</para>
+                /// <para>{&quot;orderId&quot;:21466****}</para>
                 /// </summary>
                 [NameInMap("NotifyElement")]
                 [Validation(Required=false)]

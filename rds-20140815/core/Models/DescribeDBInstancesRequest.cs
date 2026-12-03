@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ConnectionMode { get; set; }
 
         /// <summary>
-        /// <para>The endpoint of the instance. You can use the endpoint to query the corresponding instance.</para>
+        /// <para>The endpoint of the instance. You can use this endpoint to query the corresponding instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-uf6wjk5****.mysql.rds.aliyuncs.com</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ConnectionString { get; set; }
 
         /// <summary>
-        /// <para>The instance type. For more information, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance types</a>.</para>
+        /// <para>The instance specifications. For more information, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance specifications</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rds.mys2.small</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string Expired { get; set; }
 
         /// <summary>
-        /// <para>The filter conditions and their values in JSON format.</para>
+        /// <para>The JSON string of instance filter parameters and their values.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;babelfishEnabled&quot;:&quot;true&quot;}</para>
@@ -181,8 +181,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>Specifies whether to return the instance edition information. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: no</description></item>
-        /// <item><description><b>1</b>: yes</description></item>
+        /// <item><description><b>0</b>: The instance edition information is not returned.</description></item>
+        /// <item><description><b>1</b>: The instance edition information is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -195,8 +195,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The network type of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>VPC</b>: instances in a VPC</description></item>
-        /// <item><description><b>Classic</b>: instances in the classic network</description></item>
+        /// <item><description><b>VPC</b>: VPC</description></item>
+        /// <item><description><b>Classic</b>: classic network</description></item>
         /// </list>
         /// <para>By default, instances of all network types are returned.</para>
         /// 
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string InstanceNetworkType { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page. Valid values: <b>1</b> to <b>100</b>.</para>
+        /// <para>The number of entries per page. Valid values: <b>1</b> to <b>100</b>.</para>
         /// <para>Default value: <b>30</b>.</para>
         /// <remarks>
         /// <para>If you specify this parameter, the <b>PageSize</b> and <b>PageNumber</b> parameters become invalid.</para>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string PayType { get; set; }
 
         /// <summary>
-        /// <para>Reserved parameter. No configuration is required.</para>
+        /// <para>This parameter is reserved and does not need to be configured.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public bool? QueryAutoRenewal { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call the DescribeRegions operation to query available regions.</para>
+        /// <para>The region ID. You can call the DescribeRegions operation to query the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -325,7 +325,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string SearchKey { get; set; }
 
         /// <summary>
-        /// <para>The tags used to query instances. Each tag includes a tag key and a tag value. You can specify up to 5 tags in a single request. Format: {&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;...}. If an instance matches any of the specified tags, the instance information is returned.</para>
+        /// <para>The tags that are bound to the instances you want to query, including TagKey and TagValue. You can specify up to 5 tag key-value pairs at a time in the following format: {&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;...}. If an instance matches any of the specified tags, the instance information is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;key1&quot;:&quot;value1&quot;}</para>
@@ -365,7 +365,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ZoneId { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated and does not need to be configured.</para>
+        /// <para>This parameter is deprecated and does not need to be configured.</para>
         /// 
         /// <b>Example:</b>
         /// <para>API</para>

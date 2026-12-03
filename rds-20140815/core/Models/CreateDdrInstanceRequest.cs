@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The ID of the custom key used for cloud disk encryption for <b>SQL Server instances</b>. If you specify this parameter, cloud disk encryption is enabled and cannot be shutdown. You must also specify the <b>RoleARN</b> parameter. You can view the key ID in the KMS console or <a href="https://help.aliyun.com/document_detail/181610.html">create a key</a>.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter but specify the <b>RoleARN</b> parameter, the Settings for the instance\&quot;s cloud disk encryption type is the RDS-managed service key (Default Service CMK).</para>
+        /// <para>If you do not specify this parameter but specify the <b>RoleARN</b> parameter, the Settings for the instance&quot;s cloud disk encryption type is the RDS-managed service key (Default Service CMK).</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

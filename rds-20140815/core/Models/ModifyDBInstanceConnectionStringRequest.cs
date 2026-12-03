@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The prefix of the new endpoint. You can only modify the prefix of the <b>CurrentConnectionString</b> parameter.</para>
         /// <remarks>
-        /// <para>The prefix must be 8 to 64 characters in length and cannot contain Chinese characters or invalid characters (such as ~!#%^&amp;*=+\|{}:\&quot;&quot;,&lt;&gt;/?). We recommend that you use letters, digits, and hyphens (-).</para>
+        /// <para>The prefix must be 8 to 64 characters in length and cannot contain Chinese characters or invalid characters (such as ~!#%^&amp;*=+|{}:&quot;&quot;,&lt;&gt;/?). We recommend that you use letters, digits, and hyphens (-).</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

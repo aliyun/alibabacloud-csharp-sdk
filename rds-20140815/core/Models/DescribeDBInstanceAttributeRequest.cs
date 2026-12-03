@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeDBInstanceAttributeRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</para>
+        /// <para>The instance ID. You can call the DescribeDBInstances operation to obtain the ID.</para>
         /// <remarks>
-        /// <para>Warning: Do not specify multiple instance IDs for batch queries. Otherwise, the query times out and fails.</para>
+        /// <para><warning>Do not specify multiple instance IDs for batch queries. Otherwise, the query will time out and fail.</warning></para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -26,8 +26,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The expiration status of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>True</b>: The instance has expired.</description></item>
-        /// <item><description><b>False</b>: The instance has not expired.</description></item>
+        /// <item><description><b>True</b>: Expired.</description></item>
+        /// <item><description><b>False</b>: Not expired.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

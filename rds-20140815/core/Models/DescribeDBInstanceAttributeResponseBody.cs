@@ -75,6 +75,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
                 [Validation(Required=false)]
                 public bool? ColdDataEnabled { get; set; }
 
+                [NameInMap("ColdDataType")]
+                [Validation(Required=false)]
+                public string ColdDataType { get; set; }
+
                 [NameInMap("Collation")]
                 [Validation(Required=false)]
                 public string Collation { get; set; }

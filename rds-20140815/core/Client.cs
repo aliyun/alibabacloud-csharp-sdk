@@ -7099,7 +7099,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -7108,8 +7108,8 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
-        /// If an error occurs when you call the API operation, you can search for the error message to view the cause.</para>
+        /// <para>Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
+        /// If an error occurs when you call the API, you can search for the error message to find the cause.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/148036.html">Create an ApsaraDB RDS for MySQL instance</a></description></item>
@@ -7254,6 +7254,10 @@ namespace AlibabaCloud.SDK.Rds20140815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
             {
                 query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableLakehouse))
+            {
+                query["EnableLakehouse"] = request.EnableLakehouse;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EncryptionKey))
             {
@@ -7421,7 +7425,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -7430,8 +7434,8 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
-        /// If an error occurs when you call the API operation, you can search for the error message to view the cause.</para>
+        /// <para>Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
+        /// If an error occurs when you call the API, you can search for the error message to find the cause.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/148036.html">Create an ApsaraDB RDS for MySQL instance</a></description></item>
@@ -7576,6 +7580,10 @@ namespace AlibabaCloud.SDK.Rds20140815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
             {
                 query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableLakehouse))
+            {
+                query["EnableLakehouse"] = request.EnableLakehouse;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EncryptionKey))
             {
@@ -7743,7 +7751,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -7752,8 +7760,8 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
-        /// If an error occurs when you call the API operation, you can search for the error message to view the cause.</para>
+        /// <para>Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
+        /// If an error occurs when you call the API, you can search for the error message to find the cause.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/148036.html">Create an ApsaraDB RDS for MySQL instance</a></description></item>
@@ -7787,7 +7795,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -7796,8 +7804,8 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
-        /// If an error occurs when you call the API operation, you can search for the error message to view the cause.</para>
+        /// <para>Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
+        /// If an error occurs when you call the API, you can search for the error message to find the cause.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/148036.html">Create an ApsaraDB RDS for MySQL instance</a></description></item>
@@ -12191,14 +12199,14 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice></para>
+        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></description></item>
@@ -12286,14 +12294,14 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice></para>
+        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></description></item>
@@ -12381,14 +12389,14 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice></para>
+        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></description></item>
@@ -12416,14 +12424,14 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice></para>
+        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></description></item>
@@ -28147,12 +28155,12 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -28208,12 +28216,12 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -28269,12 +28277,12 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -28298,12 +28306,12 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -31739,7 +31747,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported database engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -31747,9 +31755,9 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/96120.html">Configure SSL encryption for ApsaraDB RDS for MySQL</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/229518.html">Configure SSL encryption for ApsaraDB RDS for PostgreSQL</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/95715.html">Configure SSL encryption for ApsaraDB RDS for SQL Server</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/96120.html">Configure SSL encryption for an ApsaraDB RDS for MySQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/229518.html">Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/95715.html">Configure SSL encryption for an ApsaraDB RDS for SQL Server instance</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -31813,7 +31821,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported database engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -31821,9 +31829,9 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/96120.html">Configure SSL encryption for ApsaraDB RDS for MySQL</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/229518.html">Configure SSL encryption for ApsaraDB RDS for PostgreSQL</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/95715.html">Configure SSL encryption for ApsaraDB RDS for SQL Server</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/96120.html">Configure SSL encryption for an ApsaraDB RDS for MySQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/229518.html">Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/95715.html">Configure SSL encryption for an ApsaraDB RDS for SQL Server instance</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -31887,7 +31895,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported database engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -31895,9 +31903,9 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/96120.html">Configure SSL encryption for ApsaraDB RDS for MySQL</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/229518.html">Configure SSL encryption for ApsaraDB RDS for PostgreSQL</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/95715.html">Configure SSL encryption for ApsaraDB RDS for SQL Server</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/96120.html">Configure SSL encryption for an ApsaraDB RDS for MySQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/229518.html">Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/95715.html">Configure SSL encryption for an ApsaraDB RDS for SQL Server instance</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -31921,7 +31929,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported database engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -31929,9 +31937,9 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/96120.html">Configure SSL encryption for ApsaraDB RDS for MySQL</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/229518.html">Configure SSL encryption for ApsaraDB RDS for PostgreSQL</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/95715.html">Configure SSL encryption for ApsaraDB RDS for SQL Server</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/96120.html">Configure SSL encryption for an ApsaraDB RDS for MySQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/229518.html">Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/95715.html">Configure SSL encryption for an ApsaraDB RDS for SQL Server instance</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -32538,17 +32546,17 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of ApsaraDB RDS instances.</para>
+        /// <para>Queries ApsaraDB RDS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32723,17 +32731,17 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of ApsaraDB RDS instances.</para>
+        /// <para>Queries ApsaraDB RDS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32908,17 +32916,17 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of ApsaraDB RDS instances.</para>
+        /// <para>Queries ApsaraDB RDS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32937,17 +32945,17 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of ApsaraDB RDS instances.</para>
+        /// <para>Queries ApsaraDB RDS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -42917,10 +42925,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -43006,10 +43014,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -43095,10 +43103,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -43124,10 +43132,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -44106,7 +44114,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the quick sale configurations of ApsaraDB RDS.</para>
+        /// <para>Queries the quick purchase configurations for ApsaraDB RDS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44156,7 +44164,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the quick sale configurations of ApsaraDB RDS.</para>
+        /// <para>Queries the quick purchase configurations for ApsaraDB RDS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44206,7 +44214,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the quick sale configurations of ApsaraDB RDS.</para>
+        /// <para>Queries the quick purchase configurations for ApsaraDB RDS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44224,7 +44232,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the quick sale configurations of ApsaraDB RDS.</para>
+        /// <para>Queries the quick purchase configurations for ApsaraDB RDS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -58990,12 +58998,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates an ApsaraDB RDS instance to a different zone.</para>
+        /// <para>Migrates an ApsaraDB RDS instance across zones.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -59003,7 +59011,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice></para>
+        /// <para>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/96053.html">Migrate an ApsaraDB RDS for MySQL instance across zones</a></description></item>
@@ -59123,12 +59131,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates an ApsaraDB RDS instance to a different zone.</para>
+        /// <para>Migrates an ApsaraDB RDS instance across zones.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -59136,7 +59144,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice></para>
+        /// <para>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/96053.html">Migrate an ApsaraDB RDS for MySQL instance across zones</a></description></item>
@@ -59256,12 +59264,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates an ApsaraDB RDS instance to a different zone.</para>
+        /// <para>Migrates an ApsaraDB RDS instance across zones.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -59269,7 +59277,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice></para>
+        /// <para>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/96053.html">Migrate an ApsaraDB RDS for MySQL instance across zones</a></description></item>
@@ -59293,12 +59301,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates an ApsaraDB RDS instance to a different zone.</para>
+        /// <para>Migrates an ApsaraDB RDS instance across zones.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -59306,7 +59314,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice></para>
+        /// <para>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/96053.html">Migrate an ApsaraDB RDS for MySQL instance across zones</a></description></item>
@@ -60963,7 +60971,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -60975,10 +60983,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/96772.html">Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/95717.html">Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/97147.html">Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Automatic backup policy settings for ApsaraDB RDS for MySQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/96772.html">Automatic backup policy settings for ApsaraDB RDS for PostgreSQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/95717.html">Automatic backup policy settings for ApsaraDB RDS for SQL Server</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/97147.html">Automatic backup policy settings for ApsaraDB RDS for MariaDB</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -61154,7 +61162,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -61166,10 +61174,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/96772.html">Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/95717.html">Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/97147.html">Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Automatic backup policy settings for ApsaraDB RDS for MySQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/96772.html">Automatic backup policy settings for ApsaraDB RDS for PostgreSQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/95717.html">Automatic backup policy settings for ApsaraDB RDS for SQL Server</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/97147.html">Automatic backup policy settings for ApsaraDB RDS for MariaDB</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -61345,7 +61353,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -61357,10 +61365,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/96772.html">Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/95717.html">Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/97147.html">Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Automatic backup policy settings for ApsaraDB RDS for MySQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/96772.html">Automatic backup policy settings for ApsaraDB RDS for PostgreSQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/95717.html">Automatic backup policy settings for ApsaraDB RDS for SQL Server</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/97147.html">Automatic backup policy settings for ApsaraDB RDS for MariaDB</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -61384,7 +61392,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -61396,10 +61404,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/96772.html">Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/95717.html">Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/97147.html">Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Automatic backup policy settings for ApsaraDB RDS for MySQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/96772.html">Automatic backup policy settings for ApsaraDB RDS for PostgreSQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/95717.html">Automatic backup policy settings for ApsaraDB RDS for SQL Server</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/97147.html">Automatic backup policy settings for ApsaraDB RDS for MariaDB</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -63274,7 +63282,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of an ApsaraDB RDS instance.</para>
+        /// <para>Modifies the configuration items of an ApsaraDB RDS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -63283,7 +63291,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
         /// <item><description>ApsaraDB RDS for SQL Server<remarks>
-        /// <para>Currently supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">PgBouncer for ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/124822.html">cloud disk encryption for ApsaraDB RDS for PostgreSQL</a>, and <a href="https://help.aliyun.com/document_detail/135391.html">cloud disk encryption for ApsaraDB RDS for SQL Server</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">simple recovery for ApsaraDB RDS for SQL Server</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">error log cleanup for ApsaraDB RDS for SQL Server</a>.</para>
+        /// <para>Supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">PgBouncer for ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/124822.html">cloud disk encryption for ApsaraDB RDS for PostgreSQL</a>, and <a href="https://help.aliyun.com/document_detail/135391.html">cloud disk encryption for ApsaraDB RDS for SQL Server</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">simple recovery model for ApsaraDB RDS for SQL Server</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">error log cleanup for ApsaraDB RDS for SQL Server</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -63368,7 +63376,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of an ApsaraDB RDS instance.</para>
+        /// <para>Modifies the configuration items of an ApsaraDB RDS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -63377,7 +63385,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
         /// <item><description>ApsaraDB RDS for SQL Server<remarks>
-        /// <para>Currently supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">PgBouncer for ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/124822.html">cloud disk encryption for ApsaraDB RDS for PostgreSQL</a>, and <a href="https://help.aliyun.com/document_detail/135391.html">cloud disk encryption for ApsaraDB RDS for SQL Server</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">simple recovery for ApsaraDB RDS for SQL Server</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">error log cleanup for ApsaraDB RDS for SQL Server</a>.</para>
+        /// <para>Supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">PgBouncer for ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/124822.html">cloud disk encryption for ApsaraDB RDS for PostgreSQL</a>, and <a href="https://help.aliyun.com/document_detail/135391.html">cloud disk encryption for ApsaraDB RDS for SQL Server</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">simple recovery model for ApsaraDB RDS for SQL Server</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">error log cleanup for ApsaraDB RDS for SQL Server</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -63462,7 +63470,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of an ApsaraDB RDS instance.</para>
+        /// <para>Modifies the configuration items of an ApsaraDB RDS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -63471,7 +63479,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
         /// <item><description>ApsaraDB RDS for SQL Server<remarks>
-        /// <para>Currently supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">PgBouncer for ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/124822.html">cloud disk encryption for ApsaraDB RDS for PostgreSQL</a>, and <a href="https://help.aliyun.com/document_detail/135391.html">cloud disk encryption for ApsaraDB RDS for SQL Server</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">simple recovery for ApsaraDB RDS for SQL Server</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">error log cleanup for ApsaraDB RDS for SQL Server</a>.</para>
+        /// <para>Supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">PgBouncer for ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/124822.html">cloud disk encryption for ApsaraDB RDS for PostgreSQL</a>, and <a href="https://help.aliyun.com/document_detail/135391.html">cloud disk encryption for ApsaraDB RDS for SQL Server</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">simple recovery model for ApsaraDB RDS for SQL Server</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">error log cleanup for ApsaraDB RDS for SQL Server</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -63492,7 +63500,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of an ApsaraDB RDS instance.</para>
+        /// <para>Modifies the configuration items of an ApsaraDB RDS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -63501,7 +63509,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
         /// <item><description>ApsaraDB RDS for SQL Server<remarks>
-        /// <para>Currently supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">PgBouncer for ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/124822.html">cloud disk encryption for ApsaraDB RDS for PostgreSQL</a>, and <a href="https://help.aliyun.com/document_detail/135391.html">cloud disk encryption for ApsaraDB RDS for SQL Server</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">simple recovery for ApsaraDB RDS for SQL Server</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">error log cleanup for ApsaraDB RDS for SQL Server</a>.</para>
+        /// <para>Supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">PgBouncer for ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/124822.html">cloud disk encryption for ApsaraDB RDS for PostgreSQL</a>, and <a href="https://help.aliyun.com/document_detail/135391.html">cloud disk encryption for ApsaraDB RDS for SQL Server</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">simple recovery model for ApsaraDB RDS for SQL Server</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">error log cleanup for ApsaraDB RDS for SQL Server</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -74314,19 +74322,19 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the instance type of an RDS Custom instance.</para>
+        /// <para>Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
         /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot modify the instance type of an expired instance. You can try again after you renew the instance.</description></item>
+        /// <item><description>You cannot change the instance type of an expired instance. You can try again after you renew the instance.</description></item>
         /// <item><description>Only <b>Standard Edition cloud disk instances</b> support instance type changes.</description></item>
         /// <item><description>When you upgrade or downgrade the instance type, take note of the following items:<list type="bullet">
         /// <item><description>The instance must be in the <b>Running</b> or <b>Stopped</b> state.</description></item>
-        /// <item><description>The price difference for a downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.</description></item>
+        /// <item><description>The price difference for the downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Before you change the instance type or system cloud disk type, call the DescribeRCResourcesModification operation to query the available inventory in the destination zone.</description></item>
@@ -74412,19 +74420,19 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the instance type of an RDS Custom instance.</para>
+        /// <para>Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
         /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot modify the instance type of an expired instance. You can try again after you renew the instance.</description></item>
+        /// <item><description>You cannot change the instance type of an expired instance. You can try again after you renew the instance.</description></item>
         /// <item><description>Only <b>Standard Edition cloud disk instances</b> support instance type changes.</description></item>
         /// <item><description>When you upgrade or downgrade the instance type, take note of the following items:<list type="bullet">
         /// <item><description>The instance must be in the <b>Running</b> or <b>Stopped</b> state.</description></item>
-        /// <item><description>The price difference for a downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.</description></item>
+        /// <item><description>The price difference for the downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Before you change the instance type or system cloud disk type, call the DescribeRCResourcesModification operation to query the available inventory in the destination zone.</description></item>
@@ -74510,19 +74518,19 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the instance type of an RDS Custom instance.</para>
+        /// <para>Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
         /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot modify the instance type of an expired instance. You can try again after you renew the instance.</description></item>
+        /// <item><description>You cannot change the instance type of an expired instance. You can try again after you renew the instance.</description></item>
         /// <item><description>Only <b>Standard Edition cloud disk instances</b> support instance type changes.</description></item>
         /// <item><description>When you upgrade or downgrade the instance type, take note of the following items:<list type="bullet">
         /// <item><description>The instance must be in the <b>Running</b> or <b>Stopped</b> state.</description></item>
-        /// <item><description>The price difference for a downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.</description></item>
+        /// <item><description>The price difference for the downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Before you change the instance type or system cloud disk type, call the DescribeRCResourcesModification operation to query the available inventory in the destination zone.</description></item>
@@ -74544,19 +74552,19 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the instance type of an RDS Custom instance.</para>
+        /// <para>Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
         /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot modify the instance type of an expired instance. You can try again after you renew the instance.</description></item>
+        /// <item><description>You cannot change the instance type of an expired instance. You can try again after you renew the instance.</description></item>
         /// <item><description>Only <b>Standard Edition cloud disk instances</b> support instance type changes.</description></item>
         /// <item><description>When you upgrade or downgrade the instance type, take note of the following items:<list type="bullet">
         /// <item><description>The instance must be in the <b>Running</b> or <b>Stopped</b> state.</description></item>
-        /// <item><description>The price difference for a downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.</description></item>
+        /// <item><description>The price difference for the downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Before you change the instance type or system cloud disk type, call the DescribeRCResourcesModification operation to query the available inventory in the destination zone.</description></item>
@@ -87698,7 +87706,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs an instance switchover to promote a disaster recovery instance to a primary instance.</para>
+        /// <para>Performs an instance switchover to switch a disaster recovery instance to a primary instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -87748,7 +87756,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs an instance switchover to promote a disaster recovery instance to a primary instance.</para>
+        /// <para>Performs an instance switchover to switch a disaster recovery instance to a primary instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -87798,7 +87806,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs an instance switchover to promote a disaster recovery instance to a primary instance.</para>
+        /// <para>Performs an instance switchover to switch a disaster recovery instance to a primary instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -87816,7 +87824,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs an instance switchover to promote a disaster recovery instance to a primary instance.</para>
+        /// <para>Performs an instance switchover to switch a disaster recovery instance to a primary instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -89414,16 +89422,16 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the replication channel of a native replication instance.</para>
+        /// <para>Updates the replication channel for a native replication instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
-        /// <para>RDS MySQL</para>
-        /// <h3>Related feature documentation</h3>
+        /// <h3>Supported engines</h3>
+        /// <para>ApsaraDB RDS for MySQL</para>
+        /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
         /// <a href="https://help.aliyun.com/document_detail/2856487.html">Native replication instances of ApsaraDB RDS for MySQL</a></para>
         /// </remarks>
         /// </description>
@@ -89499,16 +89507,16 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the replication channel of a native replication instance.</para>
+        /// <para>Updates the replication channel for a native replication instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
-        /// <para>RDS MySQL</para>
-        /// <h3>Related feature documentation</h3>
+        /// <h3>Supported engines</h3>
+        /// <para>ApsaraDB RDS for MySQL</para>
+        /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
         /// <a href="https://help.aliyun.com/document_detail/2856487.html">Native replication instances of ApsaraDB RDS for MySQL</a></para>
         /// </remarks>
         /// </description>
@@ -89584,16 +89592,16 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the replication channel of a native replication instance.</para>
+        /// <para>Updates the replication channel for a native replication instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
-        /// <para>RDS MySQL</para>
-        /// <h3>Related feature documentation</h3>
+        /// <h3>Supported engines</h3>
+        /// <para>ApsaraDB RDS for MySQL</para>
+        /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
         /// <a href="https://help.aliyun.com/document_detail/2856487.html">Native replication instances of ApsaraDB RDS for MySQL</a></para>
         /// </remarks>
         /// </description>
@@ -89613,16 +89621,16 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the replication channel of a native replication instance.</para>
+        /// <para>Updates the replication channel for a native replication instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
-        /// <para>RDS MySQL</para>
-        /// <h3>Related feature documentation</h3>
+        /// <h3>Supported engines</h3>
+        /// <para>ApsaraDB RDS for MySQL</para>
+        /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
         /// <a href="https://help.aliyun.com/document_detail/2856487.html">Native replication instances of ApsaraDB RDS for MySQL</a></para>
         /// </remarks>
         /// </description>
@@ -90099,11 +90107,11 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engine</h3>
+        /// <h3>Applicable engine</h3>
         /// <para>ApsaraDB RDS for MySQL</para>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.
+        /// <para>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
         /// <a href="https://help.aliyun.com/document_detail/96058.html">Upgrade the engine version of an ApsaraDB RDS for MySQL instance</a></para>
         /// </remarks>
         /// </description>
@@ -90180,11 +90188,11 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engine</h3>
+        /// <h3>Applicable engine</h3>
         /// <para>ApsaraDB RDS for MySQL</para>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.
+        /// <para>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
         /// <a href="https://help.aliyun.com/document_detail/96058.html">Upgrade the engine version of an ApsaraDB RDS for MySQL instance</a></para>
         /// </remarks>
         /// </description>
@@ -90261,11 +90269,11 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engine</h3>
+        /// <h3>Applicable engine</h3>
         /// <para>ApsaraDB RDS for MySQL</para>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.
+        /// <para>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
         /// <a href="https://help.aliyun.com/document_detail/96058.html">Upgrade the engine version of an ApsaraDB RDS for MySQL instance</a></para>
         /// </remarks>
         /// </description>
@@ -90290,11 +90298,11 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engine</h3>
+        /// <h3>Applicable engine</h3>
         /// <para>ApsaraDB RDS for MySQL</para>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.
+        /// <para>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
         /// <a href="https://help.aliyun.com/document_detail/96058.html">Upgrade the engine version of an ApsaraDB RDS for MySQL instance</a></para>
         /// </remarks>
         /// </description>

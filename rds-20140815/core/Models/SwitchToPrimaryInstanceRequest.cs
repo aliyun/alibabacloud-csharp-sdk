@@ -11,6 +11,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
     public class SwitchToPrimaryInstanceRequest : TeaModel {
         /// <summary>
         /// <para>The instance ID.</para>
+        /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rd-7xv8f2zcia0e4****</para>
@@ -22,8 +23,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The effective period. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Immediate</b>: Executes immediately.</description></item>
-        /// <item><description><b>MaintainTime</b>: Executes within the maintenance window.</description></item>
+        /// <item><description><b>Immediate</b>: Execute immediately.</description></item>
+        /// <item><description><b>MaintainTime</b>: Execute within the maintenance window.</description></item>
         /// </list>
         /// <para>Default value: <b>Immediate</b>.</para>
         /// 
@@ -35,9 +36,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string EffectiveTime { get; set; }
 
         /// <summary>
-        /// <para>The switchover mode. Valid values:</para>
-        /// <para><b>true</b>: Forced switchover.</para>
-        /// <para><b>false</b>: Normal switchover.</para>
+        /// <para>The switchover method. Valid values:</para>
+        /// <para><b>true</b>: forcible switchover.</para>
+        /// <para><b>false</b>: normal switchover.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

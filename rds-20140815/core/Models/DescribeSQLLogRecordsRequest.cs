@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// </description></item>
         /// <item><description><para>Separate multiple keywords with spaces. You can specify up to 10 keywords. The logical relationship between keywords is <b>AND</b>.</para>
         /// </description></item>
-        /// <item><description><para>If a field name in the SQL statement is enclosed in backticks (\<c>), you must also include the backticks when using the field name as a query keyword. For example, if the field name is \\</c>id\<c>, enter \\</c>id\` instead of id.</para>
+        /// <item><description><para>If a field name in the SQL statement is enclosed in backticks (`), you must also include the backticks when using the field name as a query keyword. For example, if the field name is `id`, enter `id` instead of id.</para>
         /// </description></item>
         /// </list>
         /// <remarks>

@@ -45,6 +45,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
                 [Validation(Required=false)]
                 public bool? ColdDataEnabled { get; set; }
 
+                [NameInMap("ColdDataType")]
+                [Validation(Required=false)]
+                public string ColdDataType { get; set; }
+
                 [NameInMap("ConnectionMode")]
                 [Validation(Required=false)]
                 public string ConnectionMode { get; set; }
@@ -270,7 +274,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The pagination token. If the response is paginated, you can pass this value to the <b>NextToken</b> parameter in the next call to retrieve the next page.</para>
+        /// <para>The pagination token. If the response is paginated, you can pass this value to the <b>NextToken</b> parameter in the next call to retrieve the next page of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>o7PORW5o2TJg****</para>

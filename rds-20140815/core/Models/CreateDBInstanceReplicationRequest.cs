@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ChannelName { get; set; }
 
         /// <summary>
-        /// <para>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</para>
+        /// <para>Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string MasterHost { get; set; }
 
         /// <summary>
-        /// <para>The password of the primary database used to authenticate the replication user. The password must be Base64-encoded in advance.</para>
+        /// <para>The password of the primary database, which is used to authenticate the replication user. The password must be Base64-encoded in advance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string MasterPassword { get; set; }
 
         /// <summary>
-        /// <para>The port number of the primary database. Typically, the port is 3306 for MySQL.</para>
+        /// <para>The port number of the primary database, which is typically 3306 for MySQL.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? MasterPort { get; set; }
 
         /// <summary>
-        /// <para>The username of the primary database used to establish a replication connection.</para>
+        /// <para>The username of the primary database, which is used to establish a replication connection.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

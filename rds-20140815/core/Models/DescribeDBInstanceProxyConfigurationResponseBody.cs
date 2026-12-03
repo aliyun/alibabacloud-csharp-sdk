@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;check_interval_seconds\&quot;:\&quot;0\&quot;,\&quot;max_failed_login_attempts\&quot;:\&quot;0\&quot;,\&quot;blocking_seconds\&quot;:\&quot;0\&quot;,\&quot;status\&quot;:\&quot;Disable\&quot;}</para>
+        /// <para>{&quot;check_interval_seconds&quot;:&quot;0&quot;,&quot;max_failed_login_attempts&quot;:&quot;0&quot;,&quot;blocking_seconds&quot;:&quot;0&quot;,&quot;status&quot;:&quot;Disable&quot;}</para>
         /// </summary>
         [NameInMap("AttacksProtectionConfiguration")]
         [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// </c></pre>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;status\&quot;:\&quot;Disable\&quot;}</para>
+        /// <para>{&quot;status&quot;:&quot;Disable&quot;}</para>
         /// </summary>
         [NameInMap("PersistentConnectionsConfiguration")]
         [Validation(Required=false)]
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// </c></pre>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;status\&quot;:\&quot;Enable\&quot;}</para>
+        /// <para>{&quot;status&quot;:&quot;Enable&quot;}</para>
         /// </summary>
         [NameInMap("TransparentSwitchConfiguration")]
         [Validation(Required=false)]

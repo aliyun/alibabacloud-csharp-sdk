@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ConnectionString { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance. If the <b>Amount</b> parameter is set to a value greater than <b>1</b>, the IDs of the corresponding number of instances are returned and separated by commas.</para>
+        /// <para>The ID of the instance. If you set the <b>Amount</b> parameter to a value greater than <b>1</b>, the IDs of the corresponding number of instances are returned and separated by commas.</para>
         /// <para>For example, if the <b>Amount</b> parameter is set to <b>3</b>, three instance IDs are returned. Example:
-        /// <c>rm-uf6wjk5*****1,rm-uf6wjk5*****2,rm-uf6wjk5*****3</c></para>
+        /// <c>rm-uf6wjk5*****1, rm-uf6wjk5*****2, rm-uf6wjk5*****3</c></para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-uf6wjk5****</para>
@@ -32,10 +32,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>Indicates that the current request requires a precheck before creating the instance.</para>
+        /// <para>Indicates that the current request requires a precheck before the instance is created.</para>
         /// <list type="bullet">
-        /// <item><description>The value is always <b>true</b>.</description></item>
-        /// <item><description>This parameter is not returned if the precheck is not performed.</description></item>
+        /// <item><description>The value is fixed to <b>true</b>.</description></item>
+        /// <item><description>If no precheck is performed, this parameter is not returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter is not returned if the precheck is not performed.</description></item>
+        /// <item><description>If no precheck is performed, this parameter is not returned.</description></item>
         /// <item><description>If the precheck fails, the corresponding error is returned.</description></item>
         /// </list>
         /// </remarks>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string OrderId { get; set; }
 
         /// <summary>
-        /// <para>The port number of the internal endpoint of the instance.</para>
+        /// <para>The port number corresponding to the internal endpoint of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3306</para>
@@ -109,13 +109,13 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the instance was successfully tagged. Valid values:</para>
+        /// <para>Indicates whether tags were successfully bound to the instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Successful.</description></item>
         /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is not returned if no tags are bound to the instance.</para>
+        /// <para>If no tags are bound to the instance, this parameter is not returned.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <para>The ID of the batch creation task.</para>
         /// <list type="bullet">
         /// <item><description>This parameter is returned only when the <b>Amount</b> parameter is greater than 1.</description></item>
-        /// <item><description>Currently, querying tasks by <b>TaskId</b> is not supported.</description></item>
+        /// <item><description>You cannot currently view the task by using the <b>TaskId</b> value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

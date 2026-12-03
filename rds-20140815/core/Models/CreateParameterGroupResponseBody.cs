@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class CreateParameterGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the parameter template. You can call the <a href="https://help.aliyun.com/document_detail/144491.html">DescribeParameterGroups</a> operation to query the ID of the parameter template.</para>
+        /// <para>The ID of the parameter template. You can call the <a href="https://help.aliyun.com/document_detail/144491.html">DescribeParameterGroups</a> operation to query the parameter template ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rpg-q488w14xvsk****</para>

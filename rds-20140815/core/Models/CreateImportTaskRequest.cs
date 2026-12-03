@@ -112,16 +112,16 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The source MySQL account. The account must have the permissions to create backups and configure replication. Refer to the following SQL statements for granting permissions:</para>
         /// <pre><c>-- MySQL 5.7
-        /// mysql&gt; CREATE USER \\&quot;myadmin\\&quot;@\\&quot;%\\&quot; IDENTIFIED BY \\&quot;s3cret\\&quot;;
+        /// mysql&gt; CREATE USER \&quot;myadmin\&quot;@\&quot;%\&quot; IDENTIFIED BY \&quot;s3cret\&quot;;
         /// mysql&gt; GRANT RELOAD, LOCK TABLES, PROCESS, REPLICATION CLIENT, REPLICATION SLAVE ON *.* TO
-        ///        \\&quot;myadmin\\&quot;@\\&quot;%\\&quot;;
+        ///        \&quot;myadmin\&quot;@\&quot;%\&quot;;
         /// mysql&gt; FLUSH PRIVILEGES;
         /// -- MySQL 8.0
-        /// mysql&gt; CREATE USER \\&quot;myadmin\\&quot;@\\&quot;%\\&quot; IDENTIFIED BY \\&quot;Test123!\\&quot;;
-        /// mysql&gt; GRANT BACKUP_ADMIN, PROCESS, RELOAD, LOCK TABLES, REPLICATION CLIENT, REPLICATION SLAVE ON *.* TO \\&quot;myadmin\\&quot;@\\&quot;%\\&quot;;
-        /// mysql&gt; GRANT SELECT ON performance_schema.log_status TO \\&quot;myadmin\\&quot;@\\&quot;%\\&quot;;
-        /// mysql&gt; GRANT SELECT ON performance_schema.keyring_component_status TO myadmin@\\&quot;%\\&quot;;
-        /// mysql&gt; GRANT SELECT ON performance_schema.replication_group_members TO myadmin@\\&quot;%\\&quot;;
+        /// mysql&gt; CREATE USER \&quot;myadmin\&quot;@\&quot;%\&quot; IDENTIFIED BY \&quot;Test123!\&quot;;
+        /// mysql&gt; GRANT BACKUP_ADMIN, PROCESS, RELOAD, LOCK TABLES, REPLICATION CLIENT, REPLICATION SLAVE ON *.* TO \&quot;myadmin\&quot;@\&quot;%\&quot;;
+        /// mysql&gt; GRANT SELECT ON performance_schema.log_status TO \&quot;myadmin\&quot;@\&quot;%\&quot;;
+        /// mysql&gt; GRANT SELECT ON performance_schema.keyring_component_status TO myadmin@\&quot;%\&quot;;
+        /// mysql&gt; GRANT SELECT ON performance_schema.replication_group_members TO myadmin@\&quot;%\&quot;;
         /// mysql&gt; FLUSH PRIVILEGES;
         /// </c></pre>
         /// <para>This parameter is required.</para>

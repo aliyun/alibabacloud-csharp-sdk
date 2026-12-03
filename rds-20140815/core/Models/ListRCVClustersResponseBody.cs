@@ -41,6 +41,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
                 [Validation(Required=false)]
                 public string DashboardPublicEndpointExpireTime { get; set; }
 
+                [NameInMap("DashboardPublicSourceCidrIps")]
+                [Validation(Required=false)]
+                public string DashboardPublicSourceCidrIps { get; set; }
+
                 [NameInMap("DashboardUsername")]
                 [Validation(Required=false)]
                 public string DashboardUsername { get; set; }

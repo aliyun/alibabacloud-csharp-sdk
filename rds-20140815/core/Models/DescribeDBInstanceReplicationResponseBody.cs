@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             /// <para>The last error message of the I/O thread.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>error connecting to master \&quot;<a href="mailto:user@192.0.2.1">user@192.0.2.1</a>:3306\&quot; - retry-time: 60  retries: 5</para>
+            /// <para>error connecting to master &quot;<a href="mailto:user@192.0.2.1">user@192.0.2.1</a>:3306&quot; - retry-time: 60  retries: 5</para>
             /// </summary>
             [NameInMap("LastIoError")]
             [Validation(Required=false)]
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             /// <para>The last error message of the SQL thread.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Coordinator stopped because there were error(s) in the worker(s). The most recent failure being: Worker 1 failed executing transaction \&quot;00000000-0000-0000-0000-000000000000:1\&quot; at source log mysql-bin.000001, end_log_pos 12345. See error log and/or performance_schema.replication_applier_status_by_worker table for more details about this failure or others, if any.</para>
+            /// <para>Coordinator stopped because there were error(s) in the worker(s). The most recent failure being: Worker 1 failed executing transaction &quot;00000000-0000-0000-0000-000000000000:1&quot; at source log mysql-bin.000001, end_log_pos 12345. See error log and/or performance_schema.replication_applier_status_by_worker table for more details about this failure or others, if any.</para>
             /// </summary>
             [NameInMap("LastSqlError")]
             [Validation(Required=false)]

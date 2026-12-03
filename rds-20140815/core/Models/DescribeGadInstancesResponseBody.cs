@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;dtsInstanceId\&quot;:\&quot;dtsm9t107c****\&quot;,\&quot;dtsRequestId\&quot;:\&quot;190F0C6C-4BE6-5676-989B-DBDE6D34CD9C\&quot;}</para>
+                /// <para>{&quot;dtsInstanceId&quot;:&quot;dtsm9t107c****&quot;,&quot;dtsRequestId&quot;:&quot;190F0C6C-4BE6-5676-989B-DBDE6D34CD9C&quot;}</para>
                 /// </summary>
                 [NameInMap("DtsInstance")]
                 [Validation(Required=false)]

@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;steps\&quot;:[{\&quot;action_info\&quot;:{\&quot;Waiting\&quot;:[\&quot;modifySwitchTime\&quot;]},\&quot;step_name\&quot;:\&quot;exec_task\&quot;}]}</para>
+            /// <para>{&quot;steps&quot;:[{&quot;action_info&quot;:{&quot;Waiting&quot;:[&quot;modifySwitchTime&quot;]},&quot;step_name&quot;:&quot;exec_task&quot;}]}</para>
             /// </summary>
             [NameInMap("ActionInfo")]
             [Validation(Required=false)]
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             /// <para>The task details.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;callerUid\&quot;:\&quot;test\&quot;}</para>
+            /// <para>{&quot;callerUid&quot;:&quot;test&quot;}</para>
             /// </summary>
             [NameInMap("TaskDetail")]
             [Validation(Required=false)]

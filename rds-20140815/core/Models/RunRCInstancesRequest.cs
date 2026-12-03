@@ -437,7 +437,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The password of the instance account. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: <c>()~!@#$%^&amp;*-_+=|{}[]:;\\&quot;&lt;&gt;,.?/</c>.</para>
+        /// <para>The password of the instance account. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: <c>()~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TestRDS123!</para>
@@ -684,8 +684,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The instance user data. The raw data can be up to 32 KB in size.</para>
         /// <para>Do not pass confidential information such as passwords and private keys in plaintext. If you must pass such information, encrypt the information, encode the characters in Base64, and then pass it. Perform decryption inside the instance before use. The following example shows how to transform a script to a Base64 string:</para>
-        /// <pre><c>echo -n \\&quot;#!/bin/sh
-        /// echo &quot;Hello World&quot;\\&quot; | base64 -w 0
+        /// <pre><c>echo -n \&quot;#!/bin/sh
+        /// echo &quot;Hello World&quot;\&quot; | base64 -w 0
         /// </c></pre>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class UpdateDBInstanceReplicationRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the replication channel, which is used to identify the replication channel.</para>
+        /// <para>The name of the replication channel, used to identify the channel.</para>
         /// 
         /// <b>Example:</b>
         /// <para>replication-channel-001</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DbInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The host address of the primary database, which supports an IP address or a domain name.</para>
+        /// <para>The host address of the primary database. Both IP addresses and domain names are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.1.100</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string MasterHost { get; set; }
 
         /// <summary>
-        /// <para>The password of the primary database, which is used to authenticate the replication user. The password must be Base64-encoded in advance.</para>
+        /// <para>The password for the primary database, which is used to authenticate the replication user. The password must be Base64-encoded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>U2VjdXJlUGFzczEyMyE=</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? MasterPort { get; set; }
 
         /// <summary>
-        /// <para>The username of the primary database, which is used to establish a replication connection. Specify this parameter only when an update is required.</para>
+        /// <para>The username for the primary database, which is used to establish a replication connection. Specify this parameter only when you need to update the username.</para>
         /// 
         /// <b>Example:</b>
         /// <para>repl_user</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string MasterUser { get; set; }
 
         /// <summary>
-        /// <para>The operation type, which specifies the operation to be performed on the replication channel.</para>
+        /// <para>The type of operation to perform on the replication channel.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

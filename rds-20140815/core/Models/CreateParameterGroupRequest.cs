@@ -27,21 +27,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The database engine version. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>MySQL:<list type="bullet">
-        /// <item><description><b>5.6</b></description></item>
-        /// <item><description><b>5.7</b></description></item>
-        /// <item><description><b>8.0</b></description></item>
-        /// </list>
-        /// </description></item>
-        /// <item><description>PostgreSQL:<list type="bullet">
-        /// <item><description><b>10.0</b></description></item>
-        /// <item><description><b>11.0</b></description></item>
-        /// <item><description><b>12.0</b></description></item>
-        /// <item><description><b>13.0</b></description></item>
-        /// <item><description><b>14.0</b></description></item>
-        /// <item><description><b>15.0</b></description></item>
-        /// </list>
-        /// </description></item>
+        /// <item><description>MySQL: <b>5.6</b>, <b>5.7</b>, <b>8.0</b>, and <b>8.4</b></description></item>
+        /// <item><description>PostgreSQL: <b>10.0</b>, <b>11.0</b>, <b>12.0</b>, <b>13.0</b>, <b>14.0</b>, and <b>15.0</b></description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -67,10 +54,11 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ParameterGroupDesc { get; set; }
 
         /// <summary>
-        /// <para>The name of the parameter template.</para>
+        /// <para>The name of the parameter template. The name must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>The name must start with a letter and can contain letters, digits, periods (.), and underscores (_).</description></item>
-        /// <item><description>The name must be 8 to 64 characters in length.</description></item>
+        /// <item><description>It must start with a letter.</description></item>
+        /// <item><description>It can contain letters, digits, periods (.), and underscores (_).</description></item>
+        /// <item><description>It must be 8 to 64 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -82,7 +70,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ParameterGroupName { get; set; }
 
         /// <summary>
-        /// <para>The JSON string of parameters and values. Format: {&quot;Parameter 1&quot;:&quot;Value 1&quot;,&quot;Parameter 2&quot;:&quot;Value 2&quot;...}. For more information about the parameters that can be modified, see <a href="https://help.aliyun.com/document_detail/96063.html">Set the parameters of an ApsaraDB RDS for MySQL instance</a> or <a href="https://help.aliyun.com/document_detail/96751.html">Set the parameters of an ApsaraDB RDS for PostgreSQL instance</a>.</para>
+        /// <para>The JSON string of parameters and their values. Format: {&quot;Parameter1&quot;:&quot;Value1&quot;,&quot;Parameter2&quot;:&quot;Value2&quot;...}. For more information about the parameters that can be modified, see <a href="https://help.aliyun.com/document_detail/96063.html">Set the parameters of an ApsaraDB RDS for MySQL instance</a> or <a href="https://help.aliyun.com/document_detail/96751.html">Set the parameters of an ApsaraDB RDS for PostgreSQL instance</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -93,7 +81,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string Parameters { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the parameter template. You can call the DescribeRegions operation to query region IDs.</para>
+        /// <para>The region ID of the parameter template. You can call the DescribeRegions operation to query the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

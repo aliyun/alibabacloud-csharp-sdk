@@ -13,9 +13,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <para>The instance edition. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Basic</b>: Basic Edition.</description></item>
-        /// <item><description><b>HighAvailability</b>: High-availability Edition.</description></item>
-        /// <item><description><b>AlwaysOn</b>: Cluster Edition for SQL Server.</description></item>
-        /// <item><description><b>cluster</b>: Cluster Edition for MySQL.</description></item>
+        /// <item><description><b>HighAvailability</b>: high-availability series.</description></item>
+        /// <item><description><b>AlwaysOn</b>: SQL Server Cluster Edition.</description></item>
+        /// <item><description><b>cluster</b>: MySQL Cluster Edition.</description></item>
         /// <item><description><b>Finance</b>: RDS Enterprise Edition.</description></item>
         /// </list>
         /// 
@@ -26,14 +26,20 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         [Validation(Required=false)]
         public string Category { get; set; }
 
+        /// <summary>
+        /// <para>The custom extended parameter, which is used to pass additional internal information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>This is an internal reserved field and does not need to be specified</para>
+        /// </summary>
         [NameInMap("CustomExtraInfo")]
         [Validation(Required=false)]
         public string CustomExtraInfo { get; set; }
 
         /// <summary>
-        /// <para>The instance type code of the destination instance. Only instance type changes are supported. Storage type changes are not supported.
-        /// When the <b>IsModifySpec</b> parameter settings are <b>true</b>, you must specify at least one of this parameter and <b>DBInstanceStorage</b>.</para>
-        /// <para>For more information about instance type codes, see <a href="https://help.aliyun.com/document_detail/276975.html">ApsaraDB RDS for MySQL primary instance types</a>.</para>
+        /// <para>The destination instance type code. You can only change the instance type, not the storage type.
+        /// When <b>IsModifySpec</b> is set to <b>true</b>, you must specify at least one of this parameter and <b>DBInstanceStorage</b>.</para>
+        /// <para>For more information about instance type codes, see <a href="https://help.aliyun.com/document_detail/276975.html">Primary ApsaraDB RDS for MySQL instance types</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mysql.x4.xlarge.2</para>
@@ -43,7 +49,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceClass { get; set; }
 
         /// <summary>
-        /// <para>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</para>
+        /// <para>The instance ID. You can call the DescribeDBInstances operation to query the ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,9 +60,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The destination storage capacity. When the <b>IsModifySpec</b> parameter settings are <b>true</b>, you must specify at least one of this parameter and <b>DBInstanceClass</b>.</para>
+        /// <para>The destination storage capacity. When <b>IsModifySpec</b> is set to <b>true</b>, you must specify at least one of this parameter and <b>DBInstanceClass</b>.</para>
         /// <para>Unit: GB.
-        /// Valid values: The storage capacity that can be expanded varies by instance type. For more information, see <a href="https://help.aliyun.com/document_detail/276975.html">ApsaraDB RDS for MySQL primary instance types</a>.</para>
+        /// Valid values: The available storage capacity varies based on the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/276975.html">Primary ApsaraDB RDS for MySQL instance types</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>500</para>
@@ -71,7 +77,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <item><description>cloud_essd: PL1 ESSD.</description></item>
         /// <item><description>cloud_essd2: PL2 ESSD.</description></item>
         /// <item><description>cloud_essd3: PL3 ESSD.</description></item>
-        /// <item><description>cloud_ssd: standard SSD. This is not recommended because standard SSDs are no longer available in some regions.</description></item>
+        /// <item><description>cloud_ssd: standard SSD. This storage type is not recommended and is no longer sold in some regions.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -82,11 +88,11 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceStorageType { get; set; }
 
         /// <summary>
-        /// <para>The effective period. Valid values:</para>
+        /// <para>The effective time. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Immediate</b>: Takes effect immediately. This is the default value.</description></item>
-        /// <item><description><b>MaintainTime</b>: Takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</description></item>
-        /// <item><description><b>ScheduleTime</b>: Takes effect at a specified time.</description></item>
+        /// <item><description><b>Immediate</b>: The migration takes effect immediately. This is the default value.</description></item>
+        /// <item><description><b>MaintainTime</b>: The migration takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</description></item>
+        /// <item><description><b>ScheduleTime</b>: The migration takes effect at a specified time.</description></item>
         /// </list>
         /// <remarks>
         /// <para>If you set this parameter to <b>ScheduleTime</b>, you must also specify the <b>SwitchTime</b> parameter.</para>
@@ -100,13 +106,13 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string EffectiveTime { get; set; }
 
         /// <summary>
-        /// <para>The Buffer Pool Extension (BPE) feature switch for premium cloud disks. Valid values:</para>
+        /// <para>Specifies whether to enable the Buffer Pool Extension (BPE) feature for premium performance disks. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Enables the feature.</description></item>
         /// <item><description><b>0</b>: Disables the feature.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>For more information about the BPE feature, see <a href="https://help.aliyun.com/document_detail/2527067.html">Buffer Pool Extension (BPE)</a>.</para>
+        /// <para>For more information about the Buffer Pool Extension (BPE) feature, see <a href="https://help.aliyun.com/document_detail/2527067.html">Buffer Pool Extension (BPE)</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -117,13 +123,13 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string IoAccelerationEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to change the specifications during zone migration. Valid values:</para>
+        /// <para>Specifies whether to change the specifications of the instance during the zone migration.</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Changes the specifications. If you set this parameter to <b>true</b>, you must specify at least one of the <b>DBInstanceClass</b> or <b>DBInstanceStorage</b> parameters.</description></item>
+        /// <item><description><b>true</b>: Changes the specifications. If you set this parameter to <b>true</b>, you must specify at least one of the <b>DBInstanceClass</b> and <b>DBInstanceStorage</b> parameters.</description></item>
         /// <item><description><b>false</b>: Does not change the specifications. This is the default value.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is only applicable to ApsaraDB RDS for MySQL instances.</para>
+        /// <para>This parameter is applicable only to ApsaraDB RDS for MySQL instances.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -150,7 +156,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The custom effective time for switching zones. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).</para>
+        /// <para>The custom effective time for zone switchover. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
         /// <remarks>
         /// <para>This parameter is used together with the <b>EffectiveTime</b> parameter and is required only when <b>EffectiveTime</b> is set to <b>ScheduleTime</b>.</para>
         /// </remarks>
@@ -163,10 +169,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string SwitchTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the virtual private cloud (VPC). The VPC cannot be changed during instance migration and must remain the same.</para>
+        /// <para>The ID of the virtual private cloud (VPC). The VPC cannot be changed during the instance migration and must remain the same.</para>
         /// <list type="bullet">
         /// <item><description>This parameter is required when you migrate a VPC-connected instance across zones.</description></item>
-        /// <item><description>If the instance runs SQL Server, the VPC can be changed during instance migration.</description></item>
+        /// <item><description>If the instance runs SQL Server, the VPC can be changed during the instance migration.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -179,8 +185,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The vSwitch ID.</para>
         /// <list type="bullet">
-        /// <item><description>This parameter is required when you migrate a VPC-connected instance across zones. You can call the DescribeVSwitches operation to query the created vSwitches.</description></item>
-        /// <item><description>When you migrate an ApsaraDB RDS for PostgreSQL or ApsaraDB RDS for SQL Server instance across zones and configure a secondary zone, you can specify multiple vSwitch IDs separated by commas (,). The vSwitch IDs must correspond to the zones.</description></item>
+        /// <item><description>This parameter is required when you migrate a VPC-connected instance across zones. You can call the DescribeVSwitches operation to query created vSwitches.</description></item>
+        /// <item><description>When you configure a secondary zone for an ApsaraDB RDS for PostgreSQL or ApsaraDB RDS for SQL Server instance during zone migration, you can specify multiple vSwitch IDs separated by commas (,). The vSwitch IDs correspond to the zones.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -204,7 +210,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The ID of secondary zone 1.</para>
         /// <remarks>
-        /// <para>This parameter is required for instances that are not Basic Edition.</para>
+        /// <para>This parameter is required for instances that are not of Basic Edition.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -217,7 +223,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The ID of secondary zone 2.</para>
         /// <remarks>
-        /// <para>This parameter is only applicable to RDS Enterprise Edition instances.</para>
+        /// <para>This parameter is valid only for instances of RDS Enterprise Edition.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

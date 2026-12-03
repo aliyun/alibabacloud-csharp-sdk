@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The prefix of the public endpoint. A complete public endpoint is in the following format: <c>Prefix.Engine name.rds.aliyuncs.com</c>. Example: <c>test1234.mysql.rds.aliyuncs.com</c>.</para>
         /// <remarks>
-        /// <para>The prefix must be 5 to 40 characters in length and cannot contain Chinese characters or invalid characters (\~!#%^&amp;*=+|{};:\&quot;&quot;,&lt;&gt;/?). Use letters, digits, and hyphens (-).</para>
+        /// <para>The prefix must be 5 to 40 characters in length and cannot contain Chinese characters or invalid characters (~!#%^&amp;*=+|{};:&quot;&quot;,&lt;&gt;/?). Use letters, digits, and hyphens (-).</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

@@ -1,3 +1,11 @@
+2026-12-03 Version: 15.11.1
+- Update API CreateDBInstance: add request parameters EnableLakehouse.
+- Update API DescribeDBInstanceAttribute: add response parameters Body.Items.$.ColdDataType.
+- Update API DescribeDBInstances: add response parameters Body.Items.$.ColdDataType.
+- Update API DescribeRCVCluster: add response parameters Body.MysqlOperator.DashboardPublicSourceCidrIps.
+- Update API ListRCVClusters: add response parameters Body.VClusters.$.MysqlOperator.DashboardPublicSourceCidrIps.
+
+
 2026-11-13 Version: 15.11.0
 - Support API SwitchToPrimaryInstance.
 
