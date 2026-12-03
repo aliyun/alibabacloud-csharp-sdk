@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListDatasetsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the dataset.</para>
+        /// <para>Filters datasets by substring of the dataset name. If omitted, no name filtering is applied. Wildcards are treated as literals.</para>
         /// 
         /// <b>Example:</b>
         /// <para>product_faq_dataset</para>
@@ -21,13 +21,18 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 
         /// <summary>
         /// <para>Filters datasets by labels.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;Agent&quot;: [&quot;Member Marketing&quot;]
+        /// }</para>
         /// </summary>
         [NameInMap("labels")]
         [Validation(Required=false)]
         public string LabelsShrink { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return.</para>
+        /// <para>The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -37,7 +42,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The next token. You do not need to set this parameter for the first request. For subsequent requests, pass the nextToken value returned in the previous response.</para>
+        /// <para>The pagination token. You do not need to specify this parameter for the first request. For subsequent requests, pass the nextToken returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RsfoUqpOJd5nd0F1e4OquY/7dKNGp1JMgsKtvCagmtY=</para>

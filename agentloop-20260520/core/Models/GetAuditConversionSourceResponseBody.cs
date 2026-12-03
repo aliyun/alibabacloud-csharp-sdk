@@ -21,10 +21,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the object is selected for the transformation list of the current type. Valid values:</para>
+        /// <para>Indicates whether the object is included in the transformation list of the current type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The object is selected.</description></item>
-        /// <item><description>false: The object is not selected. This value is also returned when no audit configuration exists. It does not indicate whether the object is online or the task is healthy.</description></item>
+        /// <item><description>true: The object is included.</description></item>
+        /// <item><description>false: The object is not included. If no audit configuration exists, false is returned. This does not indicate whether the object is online or the task is healthy.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class GetDatasetResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the agent workspace.</para>
+        /// <para>The name of the agent space.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sop-agent</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string AgentSpace { get; set; }
 
         /// <summary>
-        /// <para>The creation time.</para>
+        /// <para>The time when the resource was created, in RFC 3339 format.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
         /// 
         /// <b>Example:</b>
@@ -52,6 +52,9 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 
         /// <summary>
         /// <para>Indicates whether the dataset is added to favorites.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("isFavorite")]
         [Validation(Required=false)]
@@ -59,6 +62,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 
         /// <summary>
         /// <para>The labels of the dataset.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;Agent&quot;: [&quot;Member Marketing&quot;]
+        /// }</para>
         /// </summary>
         [NameInMap("labels")]
         [Validation(Required=false)]
@@ -86,13 +94,28 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 
         /// <summary>
         /// <para>The table schema of the dataset.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;field1&quot;: {
+        ///         &quot;chn&quot;: false,
+        ///         &quot;embedding&quot;: null,
+        ///         &quot;jsonKeys&quot;: {
+        ///             &quot;test&quot;: {
+        ///                 &quot;chn&quot;: true,
+        ///                 &quot;type&quot;: &quot;text&quot;
+        ///             }
+        ///         },
+        ///         &quot;type&quot;: &quot;json&quot;
+        ///     }
+        /// }</para>
         /// </summary>
         [NameInMap("schema")]
         [Validation(Required=false)]
         public Dictionary<string, IndexKey> Schema { get; set; }
 
         /// <summary>
-        /// <para>The update time.</para>
+        /// <para>The time when the resource was last updated, in RFC 3339 format.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
         /// 
         /// <b>Example:</b>

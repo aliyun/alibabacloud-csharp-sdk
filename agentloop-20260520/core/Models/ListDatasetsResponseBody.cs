@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListDatasetsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result set.</para>
+        /// <para>The list of datasets on the current page.</para>
         /// </summary>
         [NameInMap("datasets")]
         [Validation(Required=false)]
         public List<ListDatasetsResponseBodyDatasets> Datasets { get; set; }
         public class ListDatasetsResponseBodyDatasets : TeaModel {
             /// <summary>
-            /// <para>The name of the agent workspace.</para>
+            /// <para>The name of the AgentSpace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sop-agent</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string AgentSpace { get; set; }
 
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The time when the resource was created. The time follows the RFC 3339 format.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
             /// 
             /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the dataset is added to favorites.</para>
+            /// <para>Indicates whether the dataset is favorited.</para>
             /// </summary>
             [NameInMap("isFavorite")]
             [Validation(Required=false)]
@@ -66,6 +66,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 
             /// <summary>
             /// <para>The labels of the dataset.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{
+            ///     &quot;Agent&quot;: [&quot;Member Marketing&quot;]
+            /// }</para>
             /// </summary>
             [NameInMap("labels")]
             [Validation(Required=false)]
@@ -82,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The update time.</para>
+            /// <para>The time when the resource was last updated. The time follows the RFC 3339 format.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
             /// 
             /// <b>Example:</b>
@@ -95,7 +100,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries returned for this request.</para>
+        /// <para>The maximum number of entries to return for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -106,7 +111,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 
         /// <summary>
         /// <para>The token for the next page of query results.</para>
-        /// <para>If the total number of returned results exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.</para>
+        /// <para>If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>umaQfI7x758Ns4TgWrj8yA3fYlnk7dJgsfhMrSViRY8=</para>

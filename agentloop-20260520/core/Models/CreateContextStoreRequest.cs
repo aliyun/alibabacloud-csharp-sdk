@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public CreateContextStoreRequestConfigAudit Audit { get; set; }
             public class CreateContextStoreRequestConfigAudit : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to write item events for dropped retrieval candidates. Default value: false.</para>
+                /// <para>Specifies whether to write item events for dropped candidates during retrieval. Default value: false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public bool? DroppedCandidates { get; set; }
 
                 /// <summary>
-                /// <para>The recording mode for retrieval queries. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.</para>
+                /// <para>The recording mode for retrieved queries. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>raw</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 /// <para>The list of exclusion rules. Content that matches the rules is not extracted.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[&quot;Password&quot;,&quot;ID number&quot;]</para>
+                /// <para>[&quot;密码&quot;,&quot;证件号&quot;]</para>
                 /// </summary>
                 [NameInMap("excludeRules")]
                 [Validation(Required=false)]
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public CreateContextStoreRequestConfigExtractionPoliciesModel Model { get; set; }
                 public class CreateContextStoreRequestConfigExtractionPoliciesModel : TeaModel {
                     /// <summary>
-                    /// <para>The name of the extraction model. Currently, only qwen3.8-flash is supported, which uses internal platform credentials.</para>
+                    /// <para>The name of the extraction model. Currently, only qwen3.8-flash is supported. Internal platform credentials are used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>qwen3.8-flash</para>
@@ -142,14 +142,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string Preset { get; set; }
 
                 /// <summary>
-                /// <para>The independent storage rule for this policy. If omitted, the original value is retained. New policies use the default value. Repeatedly confirmed memories refresh the validity period by default.</para>
+                /// <para>The independent storage rules for this policy. If omitted, the original value is retained. New policies use the default value. Repeatedly confirmed memories refresh the validity period by default.</para>
                 /// </summary>
                 [NameInMap("storagePolicy")]
                 [Validation(Required=false)]
                 public CreateContextStoreRequestConfigExtractionPoliciesStoragePolicy StoragePolicy { get; set; }
                 public class CreateContextStoreRequestConfigExtractionPoliciesStoragePolicy : TeaModel {
                     /// <summary>
-                    /// <para>The allowed storage actions. Default value: all. Valid values: ADD, UPDATE, MERGE, and DELETE.</para>
+                    /// <para>The allowed storage actions. Default value: ADD, UPDATE, MERGE, and DELETE.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>[&quot;ADD&quot;,&quot;UPDATE&quot;,&quot;MERGE&quot;,&quot;DELETE&quot;]</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     public List<string> AllowedActions { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to enable deduplication in event mode. Default value: true.</para>
+                    /// <para>Specifies whether to deduplicate in event mode. Default value: true.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     public bool? Dedupe { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to enable human edit protection. Default value: true. If enabled, automatic extraction does not overwrite manually modified memories.</para>
+                    /// <para>Specifies whether to enable human edit protection. If enabled, automatic extraction does not overwrite manually modified memories. Default value: true.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     public bool? HumanEditProtection { get; set; }
 
                     /// <summary>
-                    /// <para>The upsert merge key. Valid values: factKey, semantic, and both. Default value: semantic.</para>
+                    /// <para>The merge key for upsert. Valid values: factKey, semantic, and both. Default value: semantic.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>semantic</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     public double? SimilarityThreshold { get; set; }
 
                     /// <summary>
-                    /// <para>The number of days before a memory expires. A value of 0 indicates that the memory does not expire.</para>
+                    /// <para>The number of days before memories expire. A value of 0 indicates that memories do not expire.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 }
 
                 /// <summary>
-                /// <para>The ID of the extraction policy. This parameter is optional. If omitted, the default value is default. The ID must start with a letter and can contain only letters, digits, underscores, and hyphens. It can be up to 64 characters in length. After default value processing, the ID must be unique within the same database. Modifying the name or instructions does not change this ID.</para>
+                /// <para>The ID of the extraction policy. This parameter is optional. If omitted, the default value is used. The ID must start with a letter and can contain only letters, digits, underscores, and hyphens. It can be up to 64 characters in length. After default processing, the ID must be unique within the same database. Modifying the name or instructions does not change this ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>preferences</para>
@@ -277,7 +277,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public CreateContextStoreRequestConfigExtractionPolicyModel Model { get; set; }
                 public class CreateContextStoreRequestConfigExtractionPolicyModel : TeaModel {
                     /// <summary>
-                    /// <para>The name of the extraction model. Currently, only qwen3.8-flash is supported, which uses internal platform credentials.</para>
+                    /// <para>The name of the extraction model. Currently, only qwen3.8-flash is supported. Internal platform credentials are used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>qwen3.8-flash</para>
@@ -328,7 +328,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public CreateContextStoreRequestConfigScopePolicy ScopePolicy { get; set; }
             public class CreateContextStoreRequestConfigScopePolicy : TeaModel {
                 /// <summary>
-                /// <para>The list of scope fields where at least one must be non-empty. Valid values for elements: userId, agentId, appId, and runId.</para>
+                /// <para>Specifies that at least one of the scope fields must be non-empty. Valid values for the elements: userId, agentId, appId, and runId.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;userId&quot;]</para>
@@ -340,7 +340,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The list of service names. This parameter is required and cannot be empty. It works with source.agentSpace to locate the trace data source. The trajectory extraction service uses agentSpace to query the bound CMS workspace and project/logstore, and then filters the data by serviceName. This parameter cannot be modified after creation (no modification entry is available in the current release).</para>
+            /// <para>The list of service names. This parameter is required and cannot be empty. It works with source.agentSpace to locate the trace data source. The trajectory extraction service uses agentSpace to find the bound CMS workspace and project or logstore, and then filters by service name. This parameter cannot be modified after creation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;order-service&quot;,&quot;payment-service&quot;]</para>
@@ -350,14 +350,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public List<string> ServiceNames { get; set; }
 
             /// <summary>
-            /// <para>The datasource config, which serves only as the root identity for the data source. This is an optional block.</para>
+            /// <para>The datasource config, which serves only as the root identity for the datasource. This is an optional block.</para>
             /// </summary>
             [NameInMap("source")]
             [Validation(Required=false)]
             public CreateContextStoreRequestConfigSource Source { get; set; }
             public class CreateContextStoreRequestConfigSource : TeaModel {
                 /// <summary>
-                /// <para>The AgentSpace where the trace data source resides. If this parameter is not specified, the default value is the AgentSpace in the current path. Cross-AgentSpace is not supported in the current phase. If specified, the value must be the same as the path AgentSpace. Otherwise, a 400 parameter error is returned. This parameter cannot be modified after creation.</para>
+                /// <para>The AgentSpace where the trace data source resides. If you do not specify this parameter, the AgentSpace in the current path is used by default. Cross-AgentSpace is not supported in the current phase. If specified, the value must be the same as the path AgentSpace. Otherwise, a 400 parameter error is returned. This parameter cannot be modified after creation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>my-agent-space</para>
@@ -391,7 +391,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     public List<CreateContextStoreRequestConfigSourceDatasetCustomFields> CustomFields { get; set; }
                     public class CreateContextStoreRequestConfigSourceDatasetCustomFields : TeaModel {
                         /// <summary>
-                        /// <para>The description of the field. This parameter is required when usage is set to extraction-input and is appended to the extraction prompt.</para>
+                        /// <para>The description of the field. This parameter is required when usage is set to extraction-input. The description is appended to the extraction prompt.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Customer tier</para>
@@ -401,7 +401,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                         public string Description { get; set; }
 
                         /// <summary>
-                        /// <para>Specifies whether the field is a sensitive field.</para>
+                        /// <para>Specifies whether the field is sensitive.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -482,7 +482,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     public int? PollIntervalSeconds { get; set; }
 
                     /// <summary>
-                    /// <para>The row schema contract for the dataset. In the current phase, the value is fixed to MemorySourceV1.</para>
+                    /// <para>The row schema contract of the dataset. In the current phase, the value is fixed to MemorySourceV1.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>MemorySourceV1</para>
@@ -492,14 +492,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     public string SchemaContract { get; set; }
 
                     /// <summary>
-                    /// <para>The version consumption policy for the dataset.</para>
+                    /// <para>The version consumption policy of the dataset.</para>
                     /// </summary>
                     [NameInMap("versionPolicy")]
                     [Validation(Required=false)]
                     public CreateContextStoreRequestConfigSourceDatasetVersionPolicy VersionPolicy { get; set; }
                     public class CreateContextStoreRequestConfigSourceDatasetVersionPolicy : TeaModel {
                         /// <summary>
-                        /// <para>The version consumption mode. Valid values: follow, which consumes data incrementally by __dataset_seq, and fixed, which consumes the specified ACTIVE version in full at once.</para>
+                        /// <para>The consumption mode. Valid values: follow, which consumes data incrementally by __dataset_seq, and fixed, which consumes the specified ACTIVE version in full at once.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>follow</para>
@@ -509,7 +509,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                         public string Mode { get; set; }
 
                         /// <summary>
-                        /// <para>The start __dataset_seq for the follow mode.</para>
+                        /// <para>The starting __dataset_seq for the follow mode.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0</para>
@@ -533,7 +533,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 }
 
                 /// <summary>
-                /// <para>The name of the dataset source for the experience. The dataset must reside in the current AgentSpace. This parameter is provided only when the source type is dataset for an experience.</para>
+                /// <para>The name of the experience dataset source. The dataset must reside in the current AgentSpace. This parameter is provided only when the source type is dataset for an experience.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>reviewed_trajectories</para>
@@ -543,7 +543,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string DatasetName { get; set; }
 
                 /// <summary>
-                /// <para>The input format of the dataset. For dataset sources in the experience library, only atif is supported, and the fixed columns are the same as those in optimization tasks.</para>
+                /// <para>The input format of the dataset. For experience dataset sources, only atif is supported, and the fixed columns are the same as those in optimization tasks.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>atif</para>
@@ -553,7 +553,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string Format { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number of records to read per batch from the dataset. Valid values: 1 to 1000. Default value: 1000. In manual mode, exceeding the limit causes a failure. In follow mode, bounded pagination is used to continue consumption.</para>
+                /// <para>The maximum number of records to read per dataset batch. Valid values: 1 to 1000. Default value: 1000. In manual mode, exceeding the limit causes a failure. In follow mode, bounded pagination is used to continue consumption.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -563,7 +563,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public int? MaxRecords { get; set; }
 
                 /// <summary>
-                /// <para>The start time for data backfill in ISO 8601 UTC format. If this parameter is not specified, the backfill starts from the current time.</para>
+                /// <para>The start time for data backfill in ISO 8601 UTC format. If you do not specify this parameter, the backfill starts from the current time.</para>
                 /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
                 /// 
                 /// <b>Example:</b>
@@ -581,7 +581,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public CreateContextStoreRequestConfigSourceTrajectory Trajectory { get; set; }
                 public class CreateContextStoreRequestConfigSourceTrajectory : TeaModel {
                     /// <summary>
-                    /// <para>The trajectory filter conditions. Conditions are combined with AND, and items within a list are combined with OR.</para>
+                    /// <para>The trajectory filter conditions. Conditions are combined with the AND operator, and items within a list are combined with the OR operator.</para>
                     /// </summary>
                     [NameInMap("filter")]
                     [Validation(Required=false)]
@@ -618,7 +618,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                         public int? MinStepCount { get; set; }
 
                         /// <summary>
-                        /// <para>The native Simple Log Service (SLS) query statement. It is combined with the preceding conditions using AND.</para>
+                        /// <para>The native Simple Log Service (SLS) query statement. It is combined with the preceding conditions by using the AND operator.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>tool_names:&quot;search_order&quot;</para>
@@ -667,7 +667,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     public CreateContextStoreRequestConfigSourceTrajectoryScopeMapping ScopeMapping { get; set; }
                     public class CreateContextStoreRequestConfigSourceTrajectoryScopeMapping : TeaModel {
                         /// <summary>
-                        /// <para>The JSONPath for agentId. Default value: $.agent_name.</para>
+                        /// <para>The JSONPath expression for agentId. Default value: $.agent_name.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>$.agent_name</para>
@@ -677,7 +677,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                         public string AgentId { get; set; }
 
                         /// <summary>
-                        /// <para>The JSONPath for appId. Default value: $.service_names[0].</para>
+                        /// <para>The JSONPath expression for appId. Default value: $.service_names[0].</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>$.service_names[0]</para>
@@ -687,7 +687,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                         public string AppId { get; set; }
 
                         /// <summary>
-                        /// <para>The JSONPath for runId. Default value: $.trajectory_id.</para>
+                        /// <para>The JSONPath expression for runId. Default value: $.trajectory_id.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>$.trajectory_id</para>
@@ -697,7 +697,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                         public string RunId { get; set; }
 
                         /// <summary>
-                        /// <para>The JSONPath for userId. By default, no mapping is applied.</para>
+                        /// <para>The JSONPath expression for userId. By default, no mapping is applied.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>$.trajectory_extensions.user_id</para>
@@ -709,7 +709,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     }
 
                     /// <summary>
-                    /// <para>The default mapping version for the trajectory identity. Version 1 retains the legacy rules. Version 2 reads user.id and enduser.id from agent attributes. The version is frozen upon creation.</para>
+                    /// <para>The default mapping version for trajectory identities. A value of 1 retains the legacy rules. A value of 2 reads user.id or enduser.id from agent attributes. The version is frozen upon creation.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -719,7 +719,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     public int? ScopeMappingVersion { get; set; }
 
                     /// <summary>
-                    /// <para>The start time for trajectory consumption in ISO 8601 UTC format. If this parameter is not specified, the default value is the creation time.</para>
+                    /// <para>The start time for trajectory consumption in ISO 8601 UTC format. If you do not specify this parameter, the consumption starts from the creation time.</para>
                     /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
                     /// 
                     /// <b>Example:</b>
@@ -732,7 +732,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 }
 
                 /// <summary>
-                /// <para>The data source type for the memory type. Valid values: trajectory and dataset. If this parameter is not specified, the value is manual, which means data is written only through AddContexts. This parameter cannot be modified after creation.</para>
+                /// <para>The data source type for the memory type. Valid values: trajectory and dataset. If you do not specify this parameter, the value defaults to manual, which means data is written only by using AddContexts. This parameter cannot be modified after creation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>trajectory</para>
@@ -742,7 +742,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The continuous consumption configuration for datasets in the native experience library. The default mode is manual. The follow mode only allows binding.selection.mode=all and consumes data by append sequence number. This configuration cannot be modified after creation.</para>
+                /// <para>The continuous consumption configuration for native experience datasets. The default mode is manual. The follow mode only allows binding.selection.mode=all and consumes data by append sequence number. This configuration cannot be modified after creation.</para>
                 /// </summary>
                 [NameInMap("versionPolicy")]
                 [Validation(Required=false)]
@@ -780,7 +780,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public CreateContextStoreRequestConfigStoragePolicy StoragePolicy { get; set; }
             public class CreateContextStoreRequestConfigStoragePolicy : TeaModel {
                 /// <summary>
-                /// <para>The allowed storage actions. Default value: all. Valid values: ADD, UPDATE, MERGE, and DELETE.</para>
+                /// <para>The allowed storage actions. Default value: ADD, UPDATE, MERGE, and DELETE.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;ADD&quot;,&quot;UPDATE&quot;,&quot;MERGE&quot;,&quot;DELETE&quot;]</para>
@@ -790,7 +790,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public List<string> AllowedActions { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable deduplication in event mode. Default value: true.</para>
+                /// <para>Specifies whether to deduplicate in event mode. Default value: true.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -800,7 +800,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public bool? Dedupe { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable human edit protection. Default value: true. If enabled, automatic extraction does not overwrite manually modified memories.</para>
+                /// <para>Specifies whether to enable human edit protection. If enabled, automatic extraction does not overwrite manually modified memories. Default value: true.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -810,7 +810,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public bool? HumanEditProtection { get; set; }
 
                 /// <summary>
-                /// <para>The upsert merge key. Valid values: factKey, semantic, and both. Default value: semantic.</para>
+                /// <para>The merge key for upsert. Valid values: factKey, semantic, and both. Default value: semantic.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>semantic</para>
@@ -840,7 +840,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public double? SimilarityThreshold { get; set; }
 
                 /// <summary>
-                /// <para>The number of days before a memory expires. A value of 0 indicates that the memory does not expire.</para>
+                /// <para>The number of days before memories expire. A value of 0 indicates that memories do not expire.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -865,7 +865,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ContextStoreName { get; set; }
 
         /// <summary>
-        /// <para>The type of the context store. Example values include experience (experience store) and memory (memory store).</para>
+        /// <para>The type of the context store. Valid values include experience (experience store) and memory (memory store).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -876,7 +876,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ContextType { get; set; }
 
         /// <summary>
-        /// <para>The description of the context store, which helps business users understand its purpose.</para>
+        /// <para>The description of the context store. This helps business users understand its purpose.</para>
         /// 
         /// <b>Example:</b>
         /// <para>My context store</para>
@@ -886,7 +886,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The idempotency token, a unique string generated by the client to ensure the idempotency of the creation operation.</para>
+        /// <para>The idempotency token, which is a unique string generated by the client to ensure the idempotency of the creation operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a1b2c3d4-1234-5678-90ab-cdef12345678</para>

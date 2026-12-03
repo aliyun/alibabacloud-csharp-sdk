@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class PreviewPipelineRequest : TeaModel {
         /// <summary>
-        /// <para>The start time of the preview data window, in UNIX seconds.</para>
+        /// <para>The start time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1735660800</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public long? FromTime { get; set; }
 
         /// <summary>
-        /// <para>The pipeline configuration, including node orchestration.</para>
+        /// <para>The pipeline configuration, which defines the node orchestration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;nodes&quot;:[{&quot;id&quot;:&quot;select-fields&quot;,&quot;type&quot;:&quot;project&quot;,&quot;parameters&quot;:{&quot;question&quot;:&quot;user_query&quot;}}]}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public PreviewPipelineRequestPipeline Pipeline { get; set; }
         public class PreviewPipelineRequestPipeline : TeaModel {
             /// <summary>
-            /// <para>The list of nodes. For non-OSS sources, a non-empty array must be passed. For LeRobot sources, an empty array can be passed for direct preview. For MCAP sources, an empty array must be passed.</para>
+            /// <para>The node list. For non-OSS sources, you must pass a non-empty array. For LeRobot sources, you can pass an empty array to preview directly. For MCAP sources, you must pass an empty array.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;id&quot;:&quot;select-fields&quot;,&quot;type&quot;:&quot;project&quot;,&quot;parameters&quot;:{}}]</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public List<PreviewPipelineRequestPipelineNodes> Nodes { get; set; }
             public class PreviewPipelineRequestPipelineNodes : TeaModel {
                 /// <summary>
-                /// <para>The ID of the node.</para>
+                /// <para>The node ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>node-1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The parameters of the node. This is a key-value structure and varies based on the node type.</para>
+                /// <para>The node parameters. This is a key-value structure that varies depending on the node type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;ID&quot;:&quot;ID&quot;}</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public Dictionary<string, object> Parameters { get; set; }
 
                 /// <summary>
-                /// <para>The type of the node.</para>
+                /// <para>The node type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>transform</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The data source of the pipeline.</para>
+        /// <para>The pipeline data source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;logstore&quot;,&quot;logstore&quot;:{&quot;project&quot;:&quot;my-sls-project&quot;,&quot;logstore&quot;:&quot;agent-logs&quot;},&quot;inputFields&quot;:[{&quot;name&quot;:&quot;question&quot;,&quot;type&quot;:&quot;text&quot;}]}</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public PreviewPipelineRequestSource Source { get; set; }
         public class PreviewPipelineRequestSource : TeaModel {
             /// <summary>
-            /// <para>The datasource config for the dataset in the current AgentSpace.</para>
+            /// <para>The Dataset datasource config under the current AgentSpace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;dataset&quot;:&quot;my-dataset&quot;,&quot;filter&quot;:&quot;status = &quot;pending&quot;&quot;}</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public PreviewPipelineRequestSourceDataset Dataset { get; set; }
             public class PreviewPipelineRequestSourceDataset : TeaModel {
                 /// <summary>
-                /// <para>The name of the source dataset.</para>
+                /// <para>The name of the source Dataset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>my-dataset</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string Dataset { get; set; }
 
                 /// <summary>
-                /// <para>The data filtering conditions for the dataset.</para>
+                /// <para>The data filter condition for the Dataset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>status = &quot;pending&quot;</para>
@@ -113,10 +113,20 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 [Validation(Required=false)]
                 public string Filter { get; set; }
 
+                /// <summary>
+                /// <para>The version of the source Dataset.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>v1</para>
+                /// </summary>
+                [NameInMap("version")]
+                [Validation(Required=false)]
+                public string Version { get; set; }
+
             }
 
             /// <summary>
-            /// <para>The input fields and field types. For OSS sources, the server derives input fields from metadata. Omit source.inputFields.</para>
+            /// <para>The input fields and field types. For OSS sources, the server derives input fields from metadata. Omit <c>source.inputFields</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;name&quot;:&quot;question&quot;,&quot;type&quot;:&quot;text&quot;}]</para>
@@ -126,7 +136,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public List<PreviewPipelineRequestSourceInputFields> InputFields { get; set; }
             public class PreviewPipelineRequestSourceInputFields : TeaModel {
                 /// <summary>
-                /// <para>The name of the field.</para>
+                /// <para>The field name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>question</para>
@@ -136,7 +146,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The type of the field. Valid values: text, long, double, and json.</para>
+                /// <para>The field type. Valid values: text, long, double, and json.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>text</para>
@@ -148,7 +158,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The datasource config for Simple Log Service (SLS) Logstore.</para>
+            /// <para>The SLS Logstore datasource config.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;project&quot;:&quot;my-sls-project&quot;,&quot;logstore&quot;:&quot;agent-logs&quot;}</para>
@@ -178,7 +188,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string Project { get; set; }
 
                 /// <summary>
-                /// <para>The filtered query statement, which uses the SLS query and analysis syntax.</para>
+                /// <para>The filtered query statement (SLS query and analysis syntax).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -192,7 +202,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>When source.type is oss, format, region, roleArn, and uri in source.oss are required. formatOptions can be omitted or passed as an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.</para>
+            /// <para>The OSS data source configuration. When <c>source.type</c> is <c>oss</c>, <c>format</c>, <c>region</c>, <c>roleArn</c>, and <c>uri</c> in <c>source.oss</c> are required. <c>formatOptions</c> can be omitted or passed as an empty object <c>{}</c>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;format&quot;:&quot;lerobot&quot;,&quot;region&quot;:&quot;cn-beijing&quot;,&quot;roleArn&quot;:&quot;acs:ram::1234567890123456:role/oss-reader&quot;,&quot;uri&quot;:&quot;oss://example-bucket/robot-datasets/example/&quot;}</para>
@@ -202,7 +212,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public PipelineOssSource Oss { get; set; }
 
             /// <summary>
-            /// <para>The trajectory data configuration. This parameter is optional and takes effect only when type is trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.</para>
+            /// <para>The trajectory data configuration. This parameter is optional and takes effect when <c>type</c> is <c>trace</c>. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;enrich&quot;:{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}}</para>
@@ -212,7 +222,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public PreviewPipelineRequestSourceTrajectory Trajectory { get; set; }
             public class PreviewPipelineRequestSourceTrajectory : TeaModel {
                 /// <summary>
-                /// <para>Trajectory enrichment: mounts trajectory data into the cleaning result by trace_id. When writing to a dataset, the data is carried in the fixed column agent_trajectory, where the column value is the trajectory JSON content.</para>
+                /// <para>The trajectory enrichment configuration. It mounts trajectory data into the cleaning result by <c>trace_id</c>. When writing to a dataset, it uses the fixed column <c>agent_trajectory</c> to carry the data, where the column value is the trajectory JSON content.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}</para>
@@ -222,7 +232,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public PreviewPipelineRequestSourceTrajectoryEnrich Enrich { get; set; }
                 public class PreviewPipelineRequestSourceTrajectoryEnrich : TeaModel {
                     /// <summary>
-                    /// <para>The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column agent_trajectory, and this parameter no longer affects the output.</para>
+                    /// <para>The enrichment column list. This parameter is retained for compatibility. The current implementation outputs a fixed single column <c>agent_trajectory</c>, and this parameter no longer affects the output.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>[&quot;input&quot;,&quot;output&quot;,&quot;session_id&quot;]</para>
@@ -246,7 +256,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The type of the data source. Valid values: logstore, dataset, trace, and oss. trace indicates the trajectory signal-driven processing mode. If oss is selected, specify source.oss.</para>
+            /// <para>The data source type. Valid values: <c>logstore</c>, <c>dataset</c>, <c>trace</c>, and <c>oss</c>. <c>trace</c> indicates the trajectory signal-driven processing mode. If <c>oss</c> is selected, specify <c>source.oss</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss</para>
@@ -258,7 +268,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The end time of the preview data window, in UNIX seconds.</para>
+        /// <para>The end time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1735747200</para>

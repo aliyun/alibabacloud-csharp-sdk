@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class AuditTaskState : TeaModel {
         /// <summary>
-        /// <para>The current expected sharing switch for the task.</para>
+        /// <para>The expected sharing toggle of the task.</para>
         /// </summary>
         [NameInMap("enabled")]
         [Validation(Required=false)]
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The runtime error, which is returned only when runtimeStatus is error.</para>
+        /// <para>The runtime error, which is returned only when runtimeStatus is set to error.</para>
         /// </summary>
         [NameInMap("runtimeError")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The error description.</para>
+            /// <para>The error message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>error</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The runtime status, which appears only when includeRuntimeStatus=true is requested. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The list and get operations do not return deleting.</para>
+        /// <para>The runtime status, which is returned only when includeRuntimeStatus=true is specified in the request. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The deleting value is not returned in list or get operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>running</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RuntimeStatus { get; set; }
 
         /// <summary>
-        /// <para>The time when the remote status is checked. This field appears together with runtimeStatus.</para>
+        /// <para>The time when the remote status was checked. This field is returned together with runtimeStatus.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -76,7 +76,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RuntimeStatusCheckedAt { get; set; }
 
         /// <summary>
-        /// <para>The task details in JSON format.</para>
+        /// <para>The specific JSON details of the task.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;ruleIds&quot;: [&quot;custom_r1_reverse_shell&quot;],
+        ///     &quot;customFieldIds&quot;: [],
+        ///     &quot;sources&quot;: [{
+        ///         &quot;project&quot;: &quot;agentloop-audit-example&quot;,
+        ///         &quot;logstore&quot;: &quot;agent-event&quot;
+        ///     }]
+        /// }</para>
         /// </summary>
         [NameInMap("task")]
         [Validation(Required=false)]
@@ -93,7 +103,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increment this version.</para>
+        /// <para>The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increase this version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7</para>

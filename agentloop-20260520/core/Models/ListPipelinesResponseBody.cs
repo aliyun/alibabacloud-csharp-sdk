@@ -550,6 +550,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                     [Validation(Required=false)]
                     public string Filter { get; set; }
 
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>v1</para>
+                    /// </summary>
+                    [NameInMap("version")]
+                    [Validation(Required=false)]
+                    public string Version { get; set; }
+
                 }
 
                 /// <summary>

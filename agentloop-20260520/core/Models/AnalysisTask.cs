@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class AnalysisTask : TeaModel {
         /// <summary>
-        /// <para>The task completion time as a UNIX timestamp in milliseconds.</para>
+        /// <para>The time when the task was completed. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1789747260000</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public long? CompletedAt { get; set; }
 
         /// <summary>
-        /// <para>The task creation time as a UNIX timestamp in milliseconds.</para>
+        /// <para>The time when the task was created. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1789747200000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The error code for the task failure.</para>
+        /// <para>The error code returned when the task fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NO_VALID_ATTRIBUTION_LABEL</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message for the task failure.</para>
+        /// <para>The error message returned when the task fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>No valid attribution label was found</para>
@@ -51,6 +51,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 
         /// <summary>
         /// <para>The generated analysis report. This field is typically not returned by list operations.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;rootReportId&quot;: &quot;ffwqdqwdqwdqef&quot;,
+        ///     &quot;reportUri&quot;: &quot;<a href="https://test.test.test/">https://test.test.test/</a>&quot;,
+        ///     &quot;reportSha256&quot;: &quot;adevfadcasdqwcf&quot;,
+        ///     &quot;reportBytes&quot;: 12471952812412
+        /// }</para>
         /// </summary>
         [NameInMap("report")]
         [Validation(Required=false)]
@@ -67,7 +75,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? SelectedCount { get; set; }
 
         /// <summary>
-        /// <para>The task status. Valid values: PENDING, RUNNING, SUCCEEDED, PARTIAL_SUCCEEDED, and FAILED.</para>
+        /// <para>The status of the task. Valid values: PENDING, RUNNING, SUCCEEDED, PARTIAL_SUCCEEDED, or FAILED.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCEEDED</para>
@@ -77,7 +85,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The analysis task ID.</para>
+        /// <para>The ID of the analysis task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>analysis-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25</para>
@@ -87,7 +95,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The analysis task name.</para>
+        /// <para>The name of the analysis task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Low-score sample attribution analysis</para>
@@ -97,7 +105,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string TaskName { get; set; }
 
         /// <summary>
-        /// <para>The analysis task type.</para>
+        /// <para>The type of the analysis task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ATTRIBUTION_SUMMARY</para>
