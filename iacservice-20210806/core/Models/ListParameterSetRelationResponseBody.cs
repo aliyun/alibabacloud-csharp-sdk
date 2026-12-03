@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public List<ListParameterSetRelationResponseBodyParameterSets> ParameterSets { get; set; }
         public class ListParameterSetRelationResponseBodyParameterSets : TeaModel {
             /// <summary>
-            /// <para>The time when the parameter set was created.</para>
+            /// <para>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-05-14T10:05:19Z</para>
@@ -58,6 +58,9 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 
             /// <summary>
             /// <para>The content of the parameter set.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;vpc_name&quot;:&quot;vpc-test&quot;}</para>
             /// </summary>
             [NameInMap("parameters")]
             [Validation(Required=false)]
@@ -66,7 +69,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2F24E990-E8D3-5C18-ABEA-C7A3F1831C57</para>

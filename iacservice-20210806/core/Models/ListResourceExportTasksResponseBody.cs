@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 /// <list type="bullet">
                 /// <item><description>ResourceType: required. The resource type. Example: ALIYUN::VPC::VPC.</description></item>
                 /// <item><description>RegionId: required. The region to which the resource belongs. Only one region is supported. Example: cn-chengdu.</description></item>
-                /// <item><description>\<ResourceType>:Id: the resource ID. Example: ALIYUN::VPC::VPC:Id.</description></item>
+                /// <item><description>&lt;ResourceType&gt;:Id: the resource ID. Example: ALIYUN::VPC::VPC:Id.</description></item>
                 /// <item><description>ResourceGroupId: the resource group ID. Example: rg-1234.</description></item>
                 /// <item><description>ZoneId: the zone to which the resource belongs. Only one zone is supported. Example: cn-hangzhou-h.</description></item>
                 /// </list>

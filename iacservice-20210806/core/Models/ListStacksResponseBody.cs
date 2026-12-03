@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class ListStacksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of results returned.</para>
+        /// <para>The maximum number of results to return.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. This parameter is empty if no more pages are available.</para>
+        /// <para>The pagination token. This value is empty if there is no next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LC4NJL3Ru2bIiRdnbADPQp4dD+2BRJj42DLT6GrZysw=</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public List<ListStacksResponseBodyStacks> Stacks { get; set; }
         public class ListStacksResponseBodyStacks : TeaModel {
             /// <summary>
-            /// <para>The creation time in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
+            /// <para>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-05-07T02:21:28Z</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the stack.</para>
+            /// <para>The stack description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>description of stack</para>
@@ -79,8 +79,8 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <summary>
             /// <para>The creation source. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>OSS: a template stored in Object Storage Service (OSS).</description></item>
-            /// <item><description>IAC_SERVICE_MODULE: a template created in the automation service console.</description></item>
+            /// <item><description>OSS: Templates from OSS.</description></item>
+            /// <item><description>IAC_SERVICE_MODULE: Templates created in the automation service desk.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -91,10 +91,10 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The path value of the configuration source. The value cannot exceed 1000 characters.</para>
+            /// <para>The path value of the configuration source, which cannot exceed 1,000 characters.</para>
             /// <list type="bullet">
-            /// <item><description>If the source is OSS, the value is in the format oss::<file link> and must be a zip file. Example: oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a></description></item>
-            /// <item><description>If the source is IAC_SERVICE_MODULE, the value is a template ID. Example: mod-xxxxx</description></item>
+            /// <item><description>If the source is OSS, the value is oss::<file URL>. The file must be a ZIP file, such as oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a>.</description></item>
+            /// <item><description>If the source is IAC_SERVICE_MODULE, the value is <template ID>, such as mod-xxxxx.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string SourcePath { get; set; }
 
             /// <summary>
-            /// <para>The description of the stack.</para>
+            /// <para>The stack description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>description of stack</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string StackDescription { get; set; }
 
             /// <summary>
-            /// <para>The stack ID, which is the unique identifier generated after the stack is created.</para>
+            /// <para>The unique identifier of the stack after it is created.</para>
             /// 
             /// <b>Example:</b>
             /// <para>stack-as1d4vld898ppnqxxxxxx</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string StackId { get; set; }
 
             /// <summary>
-            /// <para>The stack name (deprecated). Use name instead.</para>
+            /// <para><b>[Deprecated]</b> The stack name. Use name instead.</para>
             /// 
             /// <b>Example:</b>
             /// <para>stack-test</para>
@@ -145,39 +145,39 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// </thead>
             /// <tbody><tr>
             /// <td>Creating</td>
-            /// <td>Being created.</td>
+            /// <td>Creating</td>
             /// </tr>
             /// <tr>
             /// <td>Created</td>
-            /// <td>Created.</td>
+            /// <td>Created</td>
             /// </tr>
             /// <tr>
             /// <td>Waiting</td>
-            /// <td>Waiting for deployment.</td>
+            /// <td>Waiting for deployment</td>
             /// </tr>
             /// <tr>
             /// <td>Deploying</td>
-            /// <td>Being deployed.</td>
+            /// <td>Deploying</td>
             /// </tr>
             /// <tr>
             /// <td>Deployed</td>
-            /// <td>Deployed.</td>
+            /// <td>Deployed</td>
             /// </tr>
             /// <tr>
             /// <td>Errored</td>
-            /// <td>Deployment failed.</td>
+            /// <td>Deployment failed</td>
             /// </tr>
             /// <tr>
             /// <td>Deleting</td>
-            /// <td>Being deleted.</td>
+            /// <td>Deleting</td>
             /// </tr>
             /// <tr>
             /// <td>Deleted</td>
-            /// <td>Deleted.</td>
+            /// <td>Deleted</td>
             /// </tr>
             /// <tr>
             /// <td>DeleteFailed</td>
-            /// <td>Deletion failed.</td>
+            /// <td>Deletion failed</td>
             /// </tr>
             /// </tbody></table>
             /// 

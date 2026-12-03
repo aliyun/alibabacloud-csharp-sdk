@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class ListParameterSetsRequest : TeaModel {
         /// <summary>
-        /// <para>The keyword for exact match search. The search is case-insensitive.</para>
+        /// <para>The keyword. The search is case-insensitive and performs an exact match.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.</para>
+        /// <para>The number of entries to return on each page. Default value: 20. Minimum value: 1. Maximum value: 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

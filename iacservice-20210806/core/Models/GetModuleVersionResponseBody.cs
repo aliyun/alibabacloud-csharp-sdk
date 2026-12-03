@@ -79,12 +79,12 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <summary>
             /// <para>The source of the version. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>OSS: imported from OSS</description></item>
-            /// <item><description>Registry: created by using a template in the template center</description></item>
-            /// <item><description>ExportTask: referenced from a template exported by a resource export task</description></item>
-            /// <item><description>Upload: uploaded as a file</description></item>
-            /// <item><description>Shared: cloned from a shared template</description></item>
-            /// <item><description>Editor: edited online</description></item>
+            /// <item><description>OSS: imported from OSS.</description></item>
+            /// <item><description>Registry: created from a template in the template center.</description></item>
+            /// <item><description>ExportTask: referenced from a template exported by a resource export task.</description></item>
+            /// <item><description>Upload: uploaded as a file.</description></item>
+            /// <item><description>Shared: cloned from a shared template.</description></item>
+            /// <item><description>Editor: edited online.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string SourcePath { get; set; }
 
             /// <summary>
-            /// <para>The path value of the state file corresponding to the template. Currently, only OSS paths are supported. The value is in the oss::<OSS path of the file>/terraform.tfstate format.</para>
+            /// <para>The path value of the state file corresponding to the template. This parameter is applicable only to OSS paths. The value is in the oss::<OSS path of the file>/terraform.tfstate format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/terraform.tfstate">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/terraform.tfstate</a></para>
@@ -121,6 +121,9 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 
             /// <summary>
             /// <para>The Terraform content.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;variables&quot;:[{&quot;name&quot;:&quot;vpc_name&quot;,&quot;defaultValue&quot;:&quot;vpc-test&quot;}]}</para>
             /// </summary>
             [NameInMap("terraformContext")]
             [Validation(Required=false)]
@@ -129,8 +132,8 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <summary>
             /// <para>The version generation strategy. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Manual: manually generated version (default)</description></item>
-            /// <item><description>SourcePathUpdated: a new version is generated when sourcePath is modified</description></item>
+            /// <item><description>Manual: manually generated version. This is the default value.</description></item>
+            /// <item><description>SourcePathUpdated: a new version is generated when sourcePath is modified.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

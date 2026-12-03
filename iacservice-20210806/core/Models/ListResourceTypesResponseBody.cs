@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Route Table</para>
+            /// <para>Route table</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <para>The product name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>专有网络VPC</para>
+            /// <para>VPC</para>
             /// </summary>
             [NameInMap("productName")]
             [Validation(Required=false)]
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string ResourceListPageUrl { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud resource type in the format of ALIYUN::\<cloud service>::\<resource type>.</para>
+            /// <para>The Alibaba Cloud resource type, in the format of ALIYUN::<cloud product>::<resource type>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ALIYUN::VPC::VPC</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string StatusStartVersion { get; set; }
 
             /// <summary>
-            /// <para>The product subcategory in Terraform.</para>
+            /// <para>The subcategory of the product in Terraform.</para>
             /// 
             /// <b>Example:</b>
             /// <para>VPC</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <para>The title.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Route Table</para>
+            /// <para>Route table</para>
             /// </summary>
             [NameInMap("title")]
             [Validation(Required=false)]

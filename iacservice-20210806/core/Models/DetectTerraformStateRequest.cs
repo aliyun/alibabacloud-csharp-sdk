@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The task identifier. For stack tasks, the format is &lt;$stackId&gt;:&lt;$deploymentName&gt;. For tasks, the format is &lt;$TaskId&gt;.</para>
+        /// <para>The task identifier. For a Stack task, the value is &lt;$stackId&gt;:&lt;$deploymentName&gt;. For a Task task, the value is &lt;$TaskId&gt;.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

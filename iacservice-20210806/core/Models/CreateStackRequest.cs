@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class CreateStackRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency token. Format: [0-9a-zA-Z-]{1,64}. A UUID is recommended.</para>
+        /// <para>The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The description of the stack. The description can be up to 256 characters in length.</para>
+        /// <para>The description of the stack. The description cannot exceed 256 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Stack to create ecs and related resource for multiple enviroments.</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public List<string> ParameterSetIds { get; set; }
 
         /// <summary>
-        /// <para>The RAM role authorized for the task. This role is used to automatically resume the execution of scheduled tasks in auto-triggered or offline scenarios.</para>
+        /// <para>The RAM role that is authorized for the task. This role is used to automatically resume the execution of scheduled tasks in auto-triggered or offline scenarios.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TestIacRole</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         /// <para>The source of the stack. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>OSS: a template stored in Object Storage Service (OSS).</description></item>
-        /// <item><description>IAC_SERVICE_MODULE: a template created in the automation service console.</description></item>
+        /// <item><description>IAC_SERVICE_MODULE: a template created in the automation service desk.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -80,10 +80,10 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The path of the source. The value can be up to 1,000 characters in length.</para>
+        /// <para>The path of the configuration source. The value cannot exceed 1,000 characters in length.</para>
         /// <list type="bullet">
-        /// <item><description>If the source is OSS, the value must be in the oss::<file URL> format and the file must be a ZIP file. Example: oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a>.</description></item>
-        /// <item><description>If the source is IAC_SERVICE_MODULE, the value must be the template ID. Example: mod-xxxxx.</description></item>
+        /// <item><description>If the source is OSS, the value is in the oss::<file URL> format and must point to a ZIP file. Example: oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a>.</description></item>
+        /// <item><description>If the source is IAC_SERVICE_MODULE, the value is the template ID. Example: mod-xxxxx.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

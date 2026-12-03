@@ -77,6 +77,9 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 
             /// <summary>
             /// <para>The error code for the stack execution.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>InvalidOperation.StackStatus</para>
             /// </summary>
             [NameInMap("errorCode")]
             [Validation(Required=false)]
@@ -93,7 +96,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The unique ID of the stack.</para>
+            /// <para>The unique identifier of the stack.</para>
             /// 
             /// <b>Example:</b>
             /// <para>stack-al181av2bloah5s53hacbp4</para>
@@ -135,7 +138,12 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string TriggerId { get; set; }
 
         /// <summary>
-        /// <para>The overall execution status of the current trigger task. Valid values: Waiting (Processing), Success (Succeeded), and Errored (Failed).</para>
+        /// <para>The overall execution status of the current trigger task. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Waiting: Processing.</description></item>
+        /// <item><description>Success: Processed successfully.</description></item>
+        /// <item><description>Errored: Processing failed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>

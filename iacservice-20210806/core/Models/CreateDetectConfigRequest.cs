@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class CreateDetectConfigRequest : TeaModel {
         /// <summary>
-        /// <para>List of alerting addresses</para>
+        /// <para>The list of alert addresses.</para>
         /// </summary>
         [NameInMap("alarmConfigs")]
         [Validation(Required=false)]
         public List<CreateDetectConfigRequestAlarmConfigs> AlarmConfigs { get; set; }
         public class CreateDetectConfigRequestAlarmConfigs : TeaModel {
             /// <summary>
-            /// <para>Alerting address.</para>
+            /// <para>The alert address.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx">https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx</a></para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Address { get; set; }
 
             /// <summary>
-            /// <para>Alerting method. Currently only <c>cms</c> is supported.</para>
+            /// <para>The alert channel. Only cms is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cms</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         }
 
         /// <summary>
-        /// <para>Idempotence token, format: <c>[0-9a-zA-Z-]{1,64}</c>. It is recommended to use a UUID.</para>
+        /// <para>The idempotency token. Format: <c>[0-9a-zA-Z-]{1,64}</c>. Use a UUID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Cron expression (UTC+8). Required when trigger type is <c>Cron</c>.</para>
+        /// <para>The cron expression (UTC+8). Required when the trigger type is Cron.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0 0 0 ? * 1</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string CronExpression { get; set; }
 
         /// <summary>
-        /// <para>Description, up to 256 characters in length.</para>
+        /// <para>The description. The value cannot exceed 256 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Detection configuration Name</para>
+        /// <para>The name of the detection configuration.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -81,17 +81,17 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string DetectConfigName { get; set; }
 
         /// <summary>
-        /// <para>Whether the Detection feature is Enabled. The default value is <c>true</c>.</para>
+        /// <para>Specifies whether to enable the detection feature. Default value: true.</para>
         /// </summary>
         [NameInMap("enabled")]
         [Validation(Required=false)]
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>Trigger type  </para>
+        /// <para>The trigger type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Manual: Execute manually  </description></item>
-        /// <item><description>Cron: Trigger on a schedule</description></item>
+        /// <item><description>Manual: manual execution</description></item>
+        /// <item><description>Cron: scheduled trigger</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

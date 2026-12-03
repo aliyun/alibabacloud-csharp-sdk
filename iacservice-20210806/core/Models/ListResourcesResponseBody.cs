@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The ARN of the resource.</para>
+            /// <para>The resource ARN.</para>
             /// 
             /// <b>Example:</b>
             /// <para>acs:vpc:cn-hangzhou:12345:test</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.</para>
+        /// <para>The number of entries to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

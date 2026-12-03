@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class JobStatusDetailValue : TeaModel {
         /// <summary>
-        /// <para>The remarks.</para>
+        /// <para>The comment.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Remarks</para>
+        /// <para>Comment</para>
         /// </summary>
         [NameInMap("comment")]
         [Validation(Required=false)]

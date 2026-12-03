@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class DeleteStackRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to synchronously clean up the resources managed by the stack. Default value: false.</para>
+        /// <para>Specifies whether to clean up the resources managed by the stack. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

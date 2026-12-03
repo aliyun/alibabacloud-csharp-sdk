@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class ListDetectConfigsResponseBody : TeaModel {
         /// <summary>
-        /// <para>List of drift detection configurations</para>
+        /// <para>The list of drift detection configurations.</para>
         /// </summary>
         [NameInMap("detectConfigs")]
         [Validation(Required=false)]
         public List<ListDetectConfigsResponseBodyDetectConfigs> DetectConfigs { get; set; }
         public class ListDetectConfigsResponseBodyDetectConfigs : TeaModel {
             /// <summary>
-            /// <para>List of alerting addresses</para>
+            /// <para>The list of alert addresses.</para>
             /// </summary>
             [NameInMap("alarmConfigs")]
             [Validation(Required=false)]
             public List<ListDetectConfigsResponseBodyDetectConfigsAlarmConfigs> AlarmConfigs { get; set; }
             public class ListDetectConfigsResponseBodyDetectConfigsAlarmConfigs : TeaModel {
                 /// <summary>
-                /// <para>Alerting address.</para>
+                /// <para>The alert address.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx">https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx</a></para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string Address { get; set; }
 
                 /// <summary>
-                /// <para>Alerting method. Currently only <c>cms</c> is supported.</para>
+                /// <para>The alert channel. Only <c>cms</c> is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cms</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             }
 
             /// <summary>
-            /// <para>Creation Time.</para>
+            /// <para>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-04-10T02:30:04Z</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Cron expression (UTC+8). Required when the trigger type is Cron.</para>
+            /// <para>The cron expression in UTC+8. This parameter is required when the trigger type is Cron.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0 0 0 ? * 1</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string CronExpression { get; set; }
 
             /// <summary>
-            /// <para>Description.</para>
+            /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>this is a description</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Drift detection configuration ID</para>
+            /// <para>The ID of the drift detection configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dc-xxxx</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string DetectConfigId { get; set; }
 
             /// <summary>
-            /// <para>Name of the drift detection configuration.</para>
+            /// <para>The name of the drift detection configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string DetectConfigName { get; set; }
 
             /// <summary>
-            /// <para>Whether drift detection is enabled.</para>
+            /// <para>Specifies whether scheduled detection is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -106,10 +106,10 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>Trigger type  </para>
+            /// <para>The trigger type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Manual: Execute manually  </description></item>
-            /// <item><description>Cron: Trigger on schedule</description></item>
+            /// <item><description>Manual: manual execution.</description></item>
+            /// <item><description>Cron: scheduled trigger.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         }
 
         /// <summary>
-        /// <para>Maximum number of records to retrieve in a single request.</para>
+        /// <para>The maximum number of records to return at a time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Paging nextToken.</para>
+        /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30BaZ9ekYWXJdqshYecA++coNg7qT1Zbm3RfLyFIZeY=</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>79284133-D4BA-56B3-954C-D538256F7EAA</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Total number of records.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>82</para>

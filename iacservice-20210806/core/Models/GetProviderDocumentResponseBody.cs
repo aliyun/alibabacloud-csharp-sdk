@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class GetProviderDocumentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The Terraform provider resource document.</para>
+        /// <para>The Terraform provider resource documentation.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <h1>alicloud_route_table</h1>
+        /// <para>Terraform resource documentation.</para>
         /// </summary>
         [NameInMap("document")]
         [Validation(Required=false)]

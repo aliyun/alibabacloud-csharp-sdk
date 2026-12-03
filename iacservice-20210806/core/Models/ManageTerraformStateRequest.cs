@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class ManageTerraformStateRequest : TeaModel {
         /// <summary>
-        /// <para>The modification action for the state file. Valid values:</para>
+        /// <para>The action to modify the state file. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Import</description></item>
         /// <item><description>StateRemove</description></item>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The task identifier. For stack tasks, the format is &lt;$stackId&gt;:&lt;$deploymentName&gt;. For regular tasks, the format is &lt;$TaskId&gt;.</para>
+        /// <para>The task identifier. For Stack tasks, the value is &lt;$stackId&gt;:&lt;$deploymentName&gt;. For Task tasks, the value is &lt;$TaskId&gt;.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string ImportResourceId { get; set; }
 
         /// <summary>
-        /// <para>The identifier of the resource in the Terraform template. For stack tasks, the format is &lt;$componetName&gt;:&lt;$resourceName&gt;. For regular tasks, the format is &lt;$resourceName&gt;.</para>
+        /// <para>The identifier of the resource in the Terraform template. For Stack tasks, the value is &lt;$componetName&gt;:&lt;$resourceName&gt;. For Task tasks, the value is &lt;$resourceName&gt;.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

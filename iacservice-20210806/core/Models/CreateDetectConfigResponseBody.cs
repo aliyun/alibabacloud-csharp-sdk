@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class CreateDetectConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>Drift detection configuration ID</para>
+        /// <para>The ID of the drift detection configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dc-xxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string DetectConfigId { get; set; }
 
         /// <summary>
-        /// <para>request ID</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>String</para>

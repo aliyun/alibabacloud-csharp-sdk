@@ -726,8 +726,8 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <description>
         /// <para>After you create a parameter set, you must associate it with a resource. Valid values for the resource type:</para>
         /// <list type="bullet">
-        /// <item><description>Module: template</description></item>
-        /// <item><description>ModuleVersion: template version</description></item>
+        /// <item><description>Module: template.</description></item>
+        /// <item><description>ModuleVersion: template version.</description></item>
         /// <item><description>Task: task.</description></item>
         /// </list>
         /// </description>
@@ -790,8 +790,8 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <description>
         /// <para>After you create a parameter set, you must associate it with a resource. Valid values for the resource type:</para>
         /// <list type="bullet">
-        /// <item><description>Module: template</description></item>
-        /// <item><description>ModuleVersion: template version</description></item>
+        /// <item><description>Module: template.</description></item>
+        /// <item><description>ModuleVersion: template version.</description></item>
         /// <item><description>Task: task.</description></item>
         /// </list>
         /// </description>
@@ -854,8 +854,8 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <description>
         /// <para>After you create a parameter set, you must associate it with a resource. Valid values for the resource type:</para>
         /// <list type="bullet">
-        /// <item><description>Module: template</description></item>
-        /// <item><description>ModuleVersion: template version</description></item>
+        /// <item><description>Module: template.</description></item>
+        /// <item><description>ModuleVersion: template version.</description></item>
         /// <item><description>Task: task.</description></item>
         /// </list>
         /// </description>
@@ -883,8 +883,8 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <description>
         /// <para>After you create a parameter set, you must associate it with a resource. Valid values for the resource type:</para>
         /// <list type="bullet">
-        /// <item><description>Module: template</description></item>
-        /// <item><description>ModuleVersion: template version</description></item>
+        /// <item><description>Module: template.</description></item>
+        /// <item><description>ModuleVersion: template version.</description></item>
         /// <item><description>Task: task.</description></item>
         /// </list>
         /// </description>
@@ -1060,12 +1060,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request Description</h2>
+        /// <h2>Request notes</h2>
         /// <list type="bullet">
-        /// <item><description>When <c>triggerType</c> is set to <c>Cron</c>, a valid <c>cronExpression</c> must be provided.  </description></item>
-        /// <item><description>Each element in the <c>alarmConfigs</c> list must specify the alerting method <c>type</c> and the corresponding alerting address <c>address</c>.  </description></item>
-        /// <item><description>If the <c>enabled</c> parameter is not explicitly set, its default value is <c>true</c>, meaning newly created detection configurations are enabled by default.  </description></item>
-        /// <item><description>It is recommended to use a UUID as the value of <c>clientToken</c> to ensure request idempotence.</description></item>
+        /// <item><description>If triggerType is set to Cron, a valid cronExpression must be provided.</description></item>
+        /// <item><description>Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.</description></item>
+        /// <item><description>If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.</description></item>
+        /// <item><description>Use a UUID as the value of clientToken to ensure the idempotence of the request.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1141,12 +1141,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request Description</h2>
+        /// <h2>Request notes</h2>
         /// <list type="bullet">
-        /// <item><description>When <c>triggerType</c> is set to <c>Cron</c>, a valid <c>cronExpression</c> must be provided.  </description></item>
-        /// <item><description>Each element in the <c>alarmConfigs</c> list must specify the alerting method <c>type</c> and the corresponding alerting address <c>address</c>.  </description></item>
-        /// <item><description>If the <c>enabled</c> parameter is not explicitly set, its default value is <c>true</c>, meaning newly created detection configurations are enabled by default.  </description></item>
-        /// <item><description>It is recommended to use a UUID as the value of <c>clientToken</c> to ensure request idempotence.</description></item>
+        /// <item><description>If triggerType is set to Cron, a valid cronExpression must be provided.</description></item>
+        /// <item><description>Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.</description></item>
+        /// <item><description>If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.</description></item>
+        /// <item><description>Use a UUID as the value of clientToken to ensure the idempotence of the request.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1222,12 +1222,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request Description</h2>
+        /// <h2>Request notes</h2>
         /// <list type="bullet">
-        /// <item><description>When <c>triggerType</c> is set to <c>Cron</c>, a valid <c>cronExpression</c> must be provided.  </description></item>
-        /// <item><description>Each element in the <c>alarmConfigs</c> list must specify the alerting method <c>type</c> and the corresponding alerting address <c>address</c>.  </description></item>
-        /// <item><description>If the <c>enabled</c> parameter is not explicitly set, its default value is <c>true</c>, meaning newly created detection configurations are enabled by default.  </description></item>
-        /// <item><description>It is recommended to use a UUID as the value of <c>clientToken</c> to ensure request idempotence.</description></item>
+        /// <item><description>If triggerType is set to Cron, a valid cronExpression must be provided.</description></item>
+        /// <item><description>Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.</description></item>
+        /// <item><description>If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.</description></item>
+        /// <item><description>Use a UUID as the value of clientToken to ensure the idempotence of the request.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1252,12 +1252,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request Description</h2>
+        /// <h2>Request notes</h2>
         /// <list type="bullet">
-        /// <item><description>When <c>triggerType</c> is set to <c>Cron</c>, a valid <c>cronExpression</c> must be provided.  </description></item>
-        /// <item><description>Each element in the <c>alarmConfigs</c> list must specify the alerting method <c>type</c> and the corresponding alerting address <c>address</c>.  </description></item>
-        /// <item><description>If the <c>enabled</c> parameter is not explicitly set, its default value is <c>true</c>, meaning newly created detection configurations are enabled by default.  </description></item>
-        /// <item><description>It is recommended to use a UUID as the value of <c>clientToken</c> to ensure request idempotence.</description></item>
+        /// <item><description>If triggerType is set to Cron, a valid cronExpression must be provided.</description></item>
+        /// <item><description>Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.</description></item>
+        /// <item><description>If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.</description></item>
+        /// <item><description>Use a UUID as the value of clientToken to ensure the idempotence of the request.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2089,17 +2089,17 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a new parameter set. You can set the name, description, and parameter list.</para>
+        /// <para>Creates a parameter set.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation creates a new parameter set.</description></item>
+        /// <item><description>This operation creates a parameter set.</description></item>
         /// <item><description>The <c>name</c> field is required and can be up to 128 characters in length.</description></item>
         /// <item><description>Each element in the <c>parameters</c> array must contain the <c>name</c> field. Other fields are optional.</description></item>
-        /// <item><description>Use the <c>clientToken</c> field to ensure idempotence of the request.</description></item>
+        /// <item><description>You can use the <c>clientToken</c> field to ensure the idempotence of the request.</description></item>
         /// <item><description>The request header must contain authentication information to ensure secure access.</description></item>
         /// </list>
         /// </description>
@@ -2159,17 +2159,17 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a new parameter set. You can set the name, description, and parameter list.</para>
+        /// <para>Creates a parameter set.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation creates a new parameter set.</description></item>
+        /// <item><description>This operation creates a parameter set.</description></item>
         /// <item><description>The <c>name</c> field is required and can be up to 128 characters in length.</description></item>
         /// <item><description>Each element in the <c>parameters</c> array must contain the <c>name</c> field. Other fields are optional.</description></item>
-        /// <item><description>Use the <c>clientToken</c> field to ensure idempotence of the request.</description></item>
+        /// <item><description>You can use the <c>clientToken</c> field to ensure the idempotence of the request.</description></item>
         /// <item><description>The request header must contain authentication information to ensure secure access.</description></item>
         /// </list>
         /// </description>
@@ -2229,17 +2229,17 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a new parameter set. You can set the name, description, and parameter list.</para>
+        /// <para>Creates a parameter set.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation creates a new parameter set.</description></item>
+        /// <item><description>This operation creates a parameter set.</description></item>
         /// <item><description>The <c>name</c> field is required and can be up to 128 characters in length.</description></item>
         /// <item><description>Each element in the <c>parameters</c> array must contain the <c>name</c> field. Other fields are optional.</description></item>
-        /// <item><description>Use the <c>clientToken</c> field to ensure idempotence of the request.</description></item>
+        /// <item><description>You can use the <c>clientToken</c> field to ensure the idempotence of the request.</description></item>
         /// <item><description>The request header must contain authentication information to ensure secure access.</description></item>
         /// </list>
         /// </description>
@@ -2260,17 +2260,17 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a new parameter set. You can set the name, description, and parameter list.</para>
+        /// <para>Creates a parameter set.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation creates a new parameter set.</description></item>
+        /// <item><description>This operation creates a parameter set.</description></item>
         /// <item><description>The <c>name</c> field is required and can be up to 128 characters in length.</description></item>
         /// <item><description>Each element in the <c>parameters</c> array must contain the <c>name</c> field. Other fields are optional.</description></item>
-        /// <item><description>Use the <c>clientToken</c> field to ensure idempotence of the request.</description></item>
+        /// <item><description>You can use the <c>clientToken</c> field to ensure the idempotence of the request.</description></item>
         /// <item><description>The request header must contain authentication information to ensure secure access.</description></item>
         /// </list>
         /// </description>
@@ -4071,7 +4071,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified parameter set by its ID.</para>
+        /// <para>Deletes a specified parameter set by parameter set ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4116,7 +4116,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified parameter set by its ID.</para>
+        /// <para>Deletes a specified parameter set by parameter set ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4161,7 +4161,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified parameter set by its ID.</para>
+        /// <para>Deletes a specified parameter set by parameter set ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4185,7 +4185,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified parameter set by its ID.</para>
+        /// <para>Deletes a specified parameter set by parameter set ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5772,7 +5772,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.</para>
+        /// <para>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5827,7 +5827,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.</para>
+        /// <para>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5882,7 +5882,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.</para>
+        /// <para>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5906,7 +5906,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.</para>
+        /// <para>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6751,7 +6751,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve drift detection configuration</para>
+        /// <para>Retrieves the drift detection configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6791,7 +6791,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve drift detection configuration</para>
+        /// <para>Retrieves the drift detection configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6831,7 +6831,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve drift detection configuration</para>
+        /// <para>Retrieves the drift detection configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6850,7 +6850,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve drift detection configuration</para>
+        /// <para>Retrieves the drift detection configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7248,7 +7248,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Rate limit per user: 100 calls per second.</para>
+        /// <para>The rate limit per user is 100 calls per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7299,7 +7299,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Rate limit per user: 100 calls per second.</para>
+        /// <para>The rate limit per user is 100 calls per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7350,7 +7350,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Rate limit per user: 100 calls per second.</para>
+        /// <para>The rate limit per user is 100 calls per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7374,7 +7374,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Rate limit per user: 100 calls per second.</para>
+        /// <para>The rate limit per user is 100 calls per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7541,7 +7541,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</para>
+        /// <para>You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7587,7 +7587,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</para>
+        /// <para>You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7633,7 +7633,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</para>
+        /// <para>You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7658,7 +7658,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</para>
+        /// <para>You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7677,14 +7677,132 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a parameter set by parameter set ID.</para>
+        /// <para>Queries the download URL for the code of a template version.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModuleVersionCodeRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModuleVersionCodeResponse
+        /// </returns>
+        public GetModuleVersionCodeResponse GetModuleVersionCodeWithOptions(string moduleId, string moduleVersion, GetModuleVersionCodeRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetModuleVersionCode",
+                Version = "2021-08-06",
+                Protocol = "HTTPS",
+                Pathname = "/modules/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(moduleId) + "/versions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(moduleVersion) + "/code",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetModuleVersionCodeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the download URL for the code of a template version.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModuleVersionCodeRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModuleVersionCodeResponse
+        /// </returns>
+        public async Task<GetModuleVersionCodeResponse> GetModuleVersionCodeWithOptionsAsync(string moduleId, string moduleVersion, GetModuleVersionCodeRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetModuleVersionCode",
+                Version = "2021-08-06",
+                Protocol = "HTTPS",
+                Pathname = "/modules/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(moduleId) + "/versions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(moduleVersion) + "/code",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetModuleVersionCodeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the download URL for the code of a template version.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModuleVersionCodeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModuleVersionCodeResponse
+        /// </returns>
+        public GetModuleVersionCodeResponse GetModuleVersionCode(string moduleId, string moduleVersion, GetModuleVersionCodeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetModuleVersionCodeWithOptions(moduleId, moduleVersion, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the download URL for the code of a template version.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModuleVersionCodeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModuleVersionCodeResponse
+        /// </returns>
+        public async Task<GetModuleVersionCodeResponse> GetModuleVersionCodeAsync(string moduleId, string moduleVersion, GetModuleVersionCodeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetModuleVersionCodeWithOptionsAsync(moduleId, moduleVersion, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a single parameter set based on the parameter set ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation retrieves detailed parameter set information by specifying a <c>parameterSetId</c>.</description></item>
+        /// <item><description>This operation retrieves detailed parameter set information by using the specified <c>parameterSetId</c>.</description></item>
         /// <item><description>Authentication is required to access this operation.</description></item>
         /// <item><description>If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.</description></item>
         /// </list>
@@ -7727,14 +7845,14 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a parameter set by parameter set ID.</para>
+        /// <para>Retrieves the details of a single parameter set based on the parameter set ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation retrieves detailed parameter set information by specifying a <c>parameterSetId</c>.</description></item>
+        /// <item><description>This operation retrieves detailed parameter set information by using the specified <c>parameterSetId</c>.</description></item>
         /// <item><description>Authentication is required to access this operation.</description></item>
         /// <item><description>If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.</description></item>
         /// </list>
@@ -7777,14 +7895,14 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a parameter set by parameter set ID.</para>
+        /// <para>Retrieves the details of a single parameter set based on the parameter set ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation retrieves detailed parameter set information by specifying a <c>parameterSetId</c>.</description></item>
+        /// <item><description>This operation retrieves detailed parameter set information by using the specified <c>parameterSetId</c>.</description></item>
         /// <item><description>Authentication is required to access this operation.</description></item>
         /// <item><description>If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.</description></item>
         /// </list>
@@ -7806,14 +7924,14 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a parameter set by parameter set ID.</para>
+        /// <para>Retrieves the details of a single parameter set based on the parameter set ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation retrieves detailed parameter set information by specifying a <c>parameterSetId</c>.</description></item>
+        /// <item><description>This operation retrieves detailed parameter set information by using the specified <c>parameterSetId</c>.</description></item>
         /// <item><description>Authentication is required to access this operation.</description></item>
         /// <item><description>If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.</description></item>
         /// </list>
@@ -7953,7 +8071,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the Terraform provider resource document.</para>
+        /// <para>Retrieves the Terraform provider resource documentation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8003,7 +8121,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the Terraform provider resource document.</para>
+        /// <para>Retrieves the Terraform provider resource documentation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8053,7 +8171,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the Terraform provider resource document.</para>
+        /// <para>Retrieves the Terraform provider resource documentation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8072,7 +8190,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the Terraform provider resource document.</para>
+        /// <para>Retrieves the Terraform provider resource documentation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9129,7 +9247,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the stack trigger results.</para>
+        /// <para>Retrieves the trigger results of a stack.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9169,7 +9287,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the stack trigger results.</para>
+        /// <para>Retrieves the trigger results of a stack.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9209,7 +9327,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the stack trigger results.</para>
+        /// <para>Retrieves the trigger results of a stack.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9228,7 +9346,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the stack trigger results.</para>
+        /// <para>Retrieves the trigger results of a stack.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9385,12 +9503,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the state file detection results.</para>
+        /// <para>Retrieves the detection results of state files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.</para>
+        /// <para>This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9430,12 +9548,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the state file detection results.</para>
+        /// <para>Retrieves the detection results of state files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.</para>
+        /// <para>This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9475,12 +9593,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the state file detection results.</para>
+        /// <para>Retrieves the detection results of state files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.</para>
+        /// <para>This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9499,12 +9617,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the state file detection results.</para>
+        /// <para>Retrieves the detection results of state files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.</para>
+        /// <para>This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9523,7 +9641,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List drift detection associations</para>
+        /// <para>Lists the associations for drift detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9577,7 +9695,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List drift detection associations</para>
+        /// <para>Lists the associations for drift detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9631,7 +9749,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List drift detection associations</para>
+        /// <para>Lists the associations for drift detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9650,7 +9768,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List drift detection associations</para>
+        /// <para>Lists the associations for drift detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9669,7 +9787,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List drift detection configurations</para>
+        /// <para>Lists drift detection configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9723,7 +9841,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List drift detection configurations</para>
+        /// <para>Lists drift detection configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9777,7 +9895,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List drift detection configurations</para>
+        /// <para>Lists drift detection configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9796,7 +9914,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List drift detection configurations</para>
+        /// <para>Lists drift detection configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10699,12 +10817,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs.</para>
+        /// <para>Queries the list of jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Single-user call frequency: 100 calls per second.</para>
+        /// <para>The rate limit per user is 100 calls per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10766,12 +10884,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs.</para>
+        /// <para>Queries the list of jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Single-user call frequency: 100 calls per second.</para>
+        /// <para>The rate limit per user is 100 calls per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10833,12 +10951,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs.</para>
+        /// <para>Queries the list of jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Single-user call frequency: 100 calls per second.</para>
+        /// <para>The rate limit per user is 100 calls per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10857,12 +10975,12 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs.</para>
+        /// <para>Queries the list of jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Single-user call frequency: 100 calls per second.</para>
+        /// <para>The rate limit per user is 100 calls per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11293,7 +11411,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the parameter sets associated with a resource.</para>
+        /// <para>Queries the parameter sets associated with a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11343,7 +11461,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the parameter sets associated with a resource.</para>
+        /// <para>Queries the parameter sets associated with a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11393,7 +11511,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the parameter sets associated with a resource.</para>
+        /// <para>Queries the parameter sets associated with a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11412,7 +11530,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the parameter sets associated with a resource.</para>
+        /// <para>Queries the parameter sets associated with a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11431,17 +11549,17 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries and retrieves a paginated list of parameter sets with keyword search support.</para>
+        /// <para>Queries a paginated list of parameter sets and supports keyword search.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.</para>
-        /// <h3>Notes</h3>
+        /// <h2>Request description</h2>
+        /// <para>This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.</para>
+        /// <h3>Special notes</h3>
         /// <list type="bullet">
         /// <item><description>The <c>keyword</c> parameter can be used to fuzzy match parameter sets by name or description.</description></item>
-        /// <item><description>Pagination is controlled by <c>pageNumber</c> and <c>pageSize</c>. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.</description></item>
+        /// <item><description>Pagination is controlled by <c>pageNumber</c> and <c>pageSize</c>. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11500,17 +11618,17 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries and retrieves a paginated list of parameter sets with keyword search support.</para>
+        /// <para>Queries a paginated list of parameter sets and supports keyword search.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.</para>
-        /// <h3>Notes</h3>
+        /// <h2>Request description</h2>
+        /// <para>This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.</para>
+        /// <h3>Special notes</h3>
         /// <list type="bullet">
         /// <item><description>The <c>keyword</c> parameter can be used to fuzzy match parameter sets by name or description.</description></item>
-        /// <item><description>Pagination is controlled by <c>pageNumber</c> and <c>pageSize</c>. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.</description></item>
+        /// <item><description>Pagination is controlled by <c>pageNumber</c> and <c>pageSize</c>. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11569,17 +11687,17 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries and retrieves a paginated list of parameter sets with keyword search support.</para>
+        /// <para>Queries a paginated list of parameter sets and supports keyword search.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.</para>
-        /// <h3>Notes</h3>
+        /// <h2>Request description</h2>
+        /// <para>This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.</para>
+        /// <h3>Special notes</h3>
         /// <list type="bullet">
         /// <item><description>The <c>keyword</c> parameter can be used to fuzzy match parameter sets by name or description.</description></item>
-        /// <item><description>Pagination is controlled by <c>pageNumber</c> and <c>pageSize</c>. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.</description></item>
+        /// <item><description>Pagination is controlled by <c>pageNumber</c> and <c>pageSize</c>. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11599,17 +11717,17 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries and retrieves a paginated list of parameter sets with keyword search support.</para>
+        /// <para>Queries a paginated list of parameter sets and supports keyword search.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.</para>
-        /// <h3>Notes</h3>
+        /// <h2>Request description</h2>
+        /// <para>This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.</para>
+        /// <h3>Special notes</h3>
         /// <list type="bullet">
         /// <item><description>The <c>keyword</c> parameter can be used to fuzzy match parameter sets by name or description.</description></item>
-        /// <item><description>Pagination is controlled by <c>pageNumber</c> and <c>pageSize</c>. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.</description></item>
+        /// <item><description>Pagination is controlled by <c>pageNumber</c> and <c>pageSize</c>. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12911,13 +13029,13 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of resource types by filter conditions with pagination support.</para>
+        /// <para>Retrieves a paginated list of resource types based on specified filter conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.</para>
+        /// <h2>Request description</h2>
+        /// <para>This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -13009,13 +13127,13 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of resource types by filter conditions with pagination support.</para>
+        /// <para>Retrieves a paginated list of resource types based on specified filter conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.</para>
+        /// <h2>Request description</h2>
+        /// <para>This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -13107,13 +13225,13 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of resource types by filter conditions with pagination support.</para>
+        /// <para>Retrieves a paginated list of resource types based on specified filter conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.</para>
+        /// <h2>Request description</h2>
+        /// <para>This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13132,13 +13250,13 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of resource types by filter conditions with pagination support.</para>
+        /// <para>Retrieves a paginated list of resource types based on specified filter conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.</para>
+        /// <h2>Request description</h2>
+        /// <para>This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13319,7 +13437,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries stack configurations.</para>
+        /// <para>Queries the stack configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13377,7 +13495,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries stack configurations.</para>
+        /// <para>Queries the stack configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13435,7 +13553,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries stack configurations.</para>
+        /// <para>Queries the stack configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13454,7 +13572,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries stack configurations.</para>
+        /// <para>Queries the stack configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14044,8 +14162,8 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-        /// Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</para>
+        /// <para>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+        /// Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14116,8 +14234,8 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-        /// Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</para>
+        /// <para>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+        /// Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14188,8 +14306,8 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-        /// Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</para>
+        /// <para>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+        /// Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14213,8 +14331,8 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-        /// Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</para>
+        /// <para>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+        /// Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15919,10 +16037,10 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation allows you to modify the basic information of an existing parameter set, including the name and description.</description></item>
-        /// <item><description>If the request includes the <c>parameters</c> field, the parameter list in the parameter set is updated.</description></item>
-        /// <item><description>The <c>clientToken</c> field can be used to ensure the idempotence of the request.</description></item>
+        /// <item><description>If the request contains the <c>parameters</c> field, the parameter list in the parameter set is updated.</description></item>
+        /// <item><description>You can use the <c>clientToken</c> field to ensure the idempotence of the request.</description></item>
         /// <item><description>The update operation requires a valid <c>parameterSetId</c> as a path parameter.</description></item>
-        /// <item><description>The request must include authentication information to pass identity verification.</description></item>
+        /// <item><description>The request must carry authentication information to pass identity verification.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15985,10 +16103,10 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation allows you to modify the basic information of an existing parameter set, including the name and description.</description></item>
-        /// <item><description>If the request includes the <c>parameters</c> field, the parameter list in the parameter set is updated.</description></item>
-        /// <item><description>The <c>clientToken</c> field can be used to ensure the idempotence of the request.</description></item>
+        /// <item><description>If the request contains the <c>parameters</c> field, the parameter list in the parameter set is updated.</description></item>
+        /// <item><description>You can use the <c>clientToken</c> field to ensure the idempotence of the request.</description></item>
         /// <item><description>The update operation requires a valid <c>parameterSetId</c> as a path parameter.</description></item>
-        /// <item><description>The request must include authentication information to pass identity verification.</description></item>
+        /// <item><description>The request must carry authentication information to pass identity verification.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16051,10 +16169,10 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation allows you to modify the basic information of an existing parameter set, including the name and description.</description></item>
-        /// <item><description>If the request includes the <c>parameters</c> field, the parameter list in the parameter set is updated.</description></item>
-        /// <item><description>The <c>clientToken</c> field can be used to ensure the idempotence of the request.</description></item>
+        /// <item><description>If the request contains the <c>parameters</c> field, the parameter list in the parameter set is updated.</description></item>
+        /// <item><description>You can use the <c>clientToken</c> field to ensure the idempotence of the request.</description></item>
         /// <item><description>The update operation requires a valid <c>parameterSetId</c> as a path parameter.</description></item>
-        /// <item><description>The request must include authentication information to pass identity verification.</description></item>
+        /// <item><description>The request must carry authentication information to pass identity verification.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16082,10 +16200,10 @@ namespace AlibabaCloud.SDK.IaCService20210806
         /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation allows you to modify the basic information of an existing parameter set, including the name and description.</description></item>
-        /// <item><description>If the request includes the <c>parameters</c> field, the parameter list in the parameter set is updated.</description></item>
-        /// <item><description>The <c>clientToken</c> field can be used to ensure the idempotence of the request.</description></item>
+        /// <item><description>If the request contains the <c>parameters</c> field, the parameter list in the parameter set is updated.</description></item>
+        /// <item><description>You can use the <c>clientToken</c> field to ensure the idempotence of the request.</description></item>
         /// <item><description>The update operation requires a valid <c>parameterSetId</c> as a path parameter.</description></item>
-        /// <item><description>The request must include authentication information to pass identity verification.</description></item>
+        /// <item><description>The request must carry authentication information to pass identity verification.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16805,7 +16923,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a stack and triggers stack deployment when configuration changes occur.</para>
+        /// <para>Updates a stack and triggers stack deployment when configurations change.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16875,7 +16993,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a stack and triggers stack deployment when configuration changes occur.</para>
+        /// <para>Updates a stack and triggers stack deployment when configurations change.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16945,7 +17063,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a stack and triggers stack deployment when configuration changes occur.</para>
+        /// <para>Updates a stack and triggers stack deployment when configurations change.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16964,7 +17082,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a stack and triggers stack deployment when configuration changes occur.</para>
+        /// <para>Updates a stack and triggers stack deployment when configurations change.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17498,7 +17616,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -17506,7 +17624,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 uploadModuleReq.Url = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             UploadModuleResponse uploadModuleResp = UploadModuleWithOptions(resourceType, uploadModuleReq, headers, runtime);
@@ -17594,7 +17712,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -17602,7 +17720,7 @@ namespace AlibabaCloud.SDK.IaCService20210806
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 uploadModuleReq.Url = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             UploadModuleResponse uploadModuleResp = await UploadModuleWithOptionsAsync(resourceType, uploadModuleReq, headers, runtime);
@@ -17789,6 +17907,30 @@ namespace AlibabaCloud.SDK.IaCService20210806
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await ValidateModuleWithOptionsAsync(request, headers, runtime);
+        }
+
+        public Dictionary<string, object> _uploadOSSObject(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return PostOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return _postOSSObject(bucketName, form, runtime);
+        }
+
+        public async Task<Dictionary<string, object>> _uploadOSSObjectAsync(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return await PostOSSObjectWithURLAsync(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return await _postOSSObjectAsync(bucketName, form, runtime);
         }
 
     }

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class GetStackResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C7070EC3-DF66-58BA-A1DD-A8574FF53143</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The current configuration version number, such as v1. The initial value is v1. The version number is incremented each time the stack is updated or refreshed and the configuration is changed.</para>
+            /// <para>The current configuration version number, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v1</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string RamRole { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether to skip property constraint validation. Default value: false.</para>
+            /// <para>Specifies whether to skip property constraint validation. Default value: false.</para>
             /// </summary>
             [NameInMap("skipPropertyValidation")]
             [Validation(Required=false)]
@@ -115,8 +115,8 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <summary>
             /// <para>The configuration source of the stack. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>OSS: templates from OSS.</description></item>
-            /// <item><description>IAC_SERVICE_MODULE: templates created in the IaC service module.</description></item>
+            /// <item><description>OSS: templates stored in Object Storage Service (OSS).</description></item>
+            /// <item><description>IAC_SERVICE_MODULE: templates created in the IaC service console.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -127,9 +127,9 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The path value of the configuration source, which can be up to 1,000 characters in length.</para>
+            /// <para>The path of the configuration source. The value can be up to 1,000 characters in length.</para>
             /// <list type="bullet">
-            /// <item><description>If the source is OSS, the value is in the oss::<file URL> format and must be a ZIP file. Example: oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a>.</description></item>
+            /// <item><description>If the source is OSS, the value is in the format of oss::<file URL>. The file must be a ZIP file. Example: oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a>.</description></item>
             /// <item><description>If the source is IAC_SERVICE_MODULE, the value is the template ID. Example: mod-xxxxx.</description></item>
             /// </list>
             /// 
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string SourcePath { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the stack after creation.</para>
+            /// <para>The unique identifier of the stack.</para>
             /// 
             /// <b>Example:</b>
             /// <para>stack-as1d4vld898ppnqxxxxxx</para>
@@ -161,43 +161,43 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// </thead>
             /// <tbody><tr>
             /// <td>Creating</td>
-            /// <td>Creating</td>
+            /// <td>The stack is being created.</td>
             /// </tr>
             /// <tr>
             /// <td>Created</td>
-            /// <td>Created</td>
+            /// <td>The stack is created.</td>
             /// </tr>
             /// <tr>
             /// <td>Waiting</td>
-            /// <td>Waiting for deployment</td>
+            /// <td>The stack is waiting for deployment.</td>
             /// </tr>
             /// <tr>
             /// <td>Deploying</td>
-            /// <td>Deploying</td>
+            /// <td>The stack is being deployed.</td>
             /// </tr>
             /// <tr>
             /// <td>Deployed</td>
-            /// <td>Deployed</td>
+            /// <td>The stack is deployed.</td>
             /// </tr>
             /// <tr>
             /// <td>Errored</td>
-            /// <td>Deployment failed</td>
+            /// <td>The stack deployment failed.</td>
             /// </tr>
             /// <tr>
             /// <td>Deleting</td>
-            /// <td>Deleting</td>
+            /// <td>The stack is being deleted.</td>
             /// </tr>
             /// <tr>
             /// <td>Deleted</td>
-            /// <td>Deleted</td>
+            /// <td>The stack is deleted.</td>
             /// </tr>
             /// <tr>
             /// <td>DeleteFailed</td>
-            /// <td>Deletion failed</td>
+            /// <td>The stack deletion failed.</td>
             /// </tr>
             /// <tr>
             /// <td>DetectTriggered</td>
-            /// <td>Drift detection triggered successfully</td>
+            /// <td>Drift detection is triggered.</td>
             /// </tr>
             /// </tbody></table>
             /// 
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The trigger method for stack deployment. This field is not available to the public. Valid values:</para>
+            /// <para>The trigger strategy for stack deployment. This field is not publicly available. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>SetUpdated: triggered by file changes.</description></item>
             /// </list>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string TriggerStrategy { get; set; }
 
             /// <summary>
-            /// <para>The directory where the deployment and component configuration files of the stack are located. The value is / for the root directory.</para>
+            /// <para>The directory where the deployment and component configuration files of the stack are located. Set to / for the root directory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/</para>

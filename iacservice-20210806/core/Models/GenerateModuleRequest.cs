@@ -27,6 +27,9 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 
         /// <summary>
         /// <para>The parameter set. Pass parameters in the key:value format, such as {&quot;vpc_name&quot;:&quot;vpc-test&quot;}.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;vpc_name&quot;:&quot;vpc-test&quot;}</para>
         /// </summary>
         [NameInMap("parameters")]
         [Validation(Required=false)]
@@ -43,9 +46,9 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The syntax. Valid values:</para>
+        /// <para>The syntax.</para>
         /// <list type="bullet">
-        /// <item><description>hcl: Default value.</description></item>
+        /// <item><description>hcl (default)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

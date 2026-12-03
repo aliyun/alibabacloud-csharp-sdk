@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         /// <list type="bullet">
         /// <item><description><para>If the type is Namespace, the value is the workspace name. </para>
         /// </description></item>
-        /// <item><description><para>If the type is RegistryModule, the value is \<namespaceName>/\<ModuleName>.</para>
+        /// <item><description><para>If the type is RegistryModule, the value is &lt;namespaceName&gt;/&lt;ModuleName&gt;.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>

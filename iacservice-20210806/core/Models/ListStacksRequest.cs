@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class ListStacksRequest : TeaModel {
         /// <summary>
-        /// <para>The keyword used to perform a fuzzy search by stack name.</para>
+        /// <para>The keyword used for fuzzy search by stack name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>key</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The key ID.</para>
+        /// <para>The KMS key ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21a90f5d-a469-4ac4-a8ea-f6e1e7470e6f</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. This parameter is empty if no more pages are available.</para>
+        /// <para>The pagination token. This value is empty if there is no next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LC4NJL3Ru2bIiRdnbADPQp4dD+2BRJj42DLT6GrZysw=</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.</para>
+        /// <para>The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -80,43 +80,43 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         /// </thead>
         /// <tbody><tr>
         /// <td>Creating</td>
-        /// <td>Being created.</td>
+        /// <td>Creating</td>
         /// </tr>
         /// <tr>
         /// <td>Created</td>
-        /// <td>Created.</td>
+        /// <td>Created</td>
         /// </tr>
         /// <tr>
         /// <td>Waiting</td>
-        /// <td>Waiting for deployment.</td>
+        /// <td>Waiting for deployment</td>
         /// </tr>
         /// <tr>
         /// <td>Deploying</td>
-        /// <td>Being deployed.</td>
+        /// <td>Deploying</td>
         /// </tr>
         /// <tr>
         /// <td>Deployed</td>
-        /// <td>Deployed.</td>
+        /// <td>Deployed</td>
         /// </tr>
         /// <tr>
         /// <td>Errored</td>
-        /// <td>Deployment failed.</td>
+        /// <td>Deployment failed</td>
         /// </tr>
         /// <tr>
         /// <td>Deleting</td>
-        /// <td>Being deleted.</td>
+        /// <td>Deleting</td>
         /// </tr>
         /// <tr>
         /// <td>Deleted</td>
-        /// <td>Deleted.</td>
+        /// <td>Deleted</td>
         /// </tr>
         /// <tr>
         /// <td>DeleteFailed</td>
-        /// <td>Deletion failed.</td>
+        /// <td>Deletion failed</td>
         /// </tr>
         /// <tr>
         /// <td>DetectTriggered</td>
-        /// <td>Drift detection triggered.</td>
+        /// <td>Drift detection triggered successfully</td>
         /// </tr>
         /// </tbody></table>
         /// 

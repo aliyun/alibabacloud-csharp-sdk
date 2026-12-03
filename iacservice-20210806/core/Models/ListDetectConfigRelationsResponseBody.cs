@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class ListDetectConfigRelationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>List of associations</para>
+        /// <para>The list of associations.</para>
         /// </summary>
         [NameInMap("detectConfigRelations")]
         [Validation(Required=false)]
         public List<ListDetectConfigRelationsResponseBodyDetectConfigRelations> DetectConfigRelations { get; set; }
         public class ListDetectConfigRelationsResponseBodyDetectConfigRelations : TeaModel {
             /// <summary>
-            /// <para>Association time</para>
+            /// <para>The time when the association was created. The time follows the ISO 8601 standard and includes a UTC time zone offset. The format is YYYY-MM-DDTHH:mm:ss.SSS+00:00.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-04-08T08:53:07.000+00:00</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string AttachDate { get; set; }
 
             /// <summary>
-            /// <para>Drift detection configuration ID</para>
+            /// <para>The ID of the drift detection configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dc-xxxx</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string DetectConfigId { get; set; }
 
             /// <summary>
-            /// <para>Whether enabled</para>
+            /// <para>Indicates whether the association is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Enabled { get; set; }
 
             /// <summary>
-            /// <para>Target ID. StackId or TaskId</para>
+            /// <para>The ID of the associated target. The value is a stack ID or a task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>stack-xxxx</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string TargetId { get; set; }
 
             /// <summary>
-            /// <para>Target name</para>
+            /// <para>The name of the associated target.</para>
             /// 
             /// <b>Example:</b>
             /// <para>stack-name-xxx</para>
@@ -67,9 +67,9 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string TargetName { get; set; }
 
             /// <summary>
-            /// <para>Target type  </para>
+            /// <para>The type of the associated target. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Task: orchestration job  </description></item>
+            /// <item><description>Task: orchestration task</description></item>
             /// <item><description>Stack: resource stack</description></item>
             /// </list>
             /// 
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         }
 
         /// <summary>
-        /// <para>ID of the request</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>0D797DC3-FF04-5C21-81EB-XXXXXXXXX</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Total number of records.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

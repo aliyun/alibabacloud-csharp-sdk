@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class GetResourceTypeRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language in which the response is returned. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>zh-CN: Chinese.</description></item>
         /// <item><description>en-US: English.</description></item>

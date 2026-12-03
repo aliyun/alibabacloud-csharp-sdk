@@ -11,13 +11,16 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
     public class GetParameterSetResponseBody : TeaModel {
         /// <summary>
         /// <para>The parameter set details.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;relationList&quot;: [], &quot;parameters&quot;: [{&quot;type&quot;: &quot;string&quot;, &quot;name&quot;: &quot;name&quot;, &quot;value&quot;: &quot;name2&quot;}], &quot;createTime&quot;: &quot;2025-12-12T02:01:36Z&quot;, &quot;parameterSetId&quot;: &quot;pts-al121ol89j10unjl18d0ajt&quot;, &quot;name&quot;: &quot;FPbXlolxz&quot;}</para>
         /// </summary>
         [NameInMap("parameterSet")]
         [Validation(Required=false)]
         public GetParameterSetResponseBodyParameterSet ParameterSet { get; set; }
         public class GetParameterSetResponseBodyParameterSet : TeaModel {
             /// <summary>
-            /// <para>The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.</para>
+            /// <para>The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-01-30T02:14:16Z</para>
@@ -27,7 +30,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the parameter set.</para>
+            /// <para>The parameter set description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>This is parameterSet</para>
@@ -37,7 +40,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The name of the parameter set.</para>
+            /// <para>The parameter set name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>demo</para>
@@ -57,14 +60,27 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string ParameterSetId { get; set; }
 
             /// <summary>
-            /// <para>The parameters in the parameter set.</para>
+            /// <para>The parameter set content.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[]</para>
             /// </summary>
             [NameInMap("parameters")]
             [Validation(Required=false)]
             public List<GetParameterSetResponseBodyParameterSetParameters> Parameters { get; set; }
             public class GetParameterSetResponseBodyParameterSetParameters : TeaModel {
                 /// <summary>
-                /// <para>The name of the parameter.</para>
+                /// <para>The parameter description.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Auto created by CAP deployment.</para>
+                /// </summary>
+                [NameInMap("description")]
+                [Validation(Required=false)]
+                public string Description { get; set; }
+
+                /// <summary>
+                /// <para>The parameter name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>region</para>
@@ -74,17 +90,22 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the parameter is secret. Secret parameters are hidden in API responses and console displays, and are stored with encryption.</para>
+                /// <para>Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and the console, and are stored in an encrypted format.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
                 /// </summary>
                 [NameInMap("secret")]
                 [Validation(Required=false)]
                 public bool? Secret { get; set; }
 
                 /// <summary>
-                /// <para>The parameter set status. Valid values:</para>
+                /// <para>The parameter status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>HAS_VALUE (default): A specific value is defined.</description></item>
-                /// <item><description>EXPLICIT_NULL: Explicitly set to null.</description></item>
+                /// <item><description><para>HAS_VALUE (default): A specific value is defined.</para>
+                /// </description></item>
+                /// <item><description><para>EXPLICIT_NULL: Explicitly set to null.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -95,7 +116,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The type of the parameter (string/number/bool/map(string)/list(string)).</para>
+                /// <para>The parameter type, such as string, number, bool, map(string), or list(string).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>string</para>
@@ -105,7 +126,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The value of the parameter.</para>
+                /// <para>The parameter value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -118,13 +139,16 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 
             /// <summary>
             /// <para>The association relationships.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[]</para>
             /// </summary>
             [NameInMap("relationList")]
             [Validation(Required=false)]
             public List<GetParameterSetResponseBodyParameterSetRelationList> RelationList { get; set; }
             public class GetParameterSetResponseBodyParameterSetRelationList : TeaModel {
                 /// <summary>
-                /// <para>The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.</para>
+                /// <para>The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-04-24T22:58:50Z</para>
@@ -134,7 +158,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The resource ID. When the resource type is ModuleVersion, the ID is composed of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.</para>
+                /// <para>The resource ID. If the resource type is ModuleVersion, the ID is a combination of <moduleId> and <moduleversion> separated by a hyphen, such as mod-34535345df123fr-v3.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mod-433aead756057101546eb5d50c1</para>
@@ -146,9 +170,9 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 /// <summary>
                 /// <para>The resource type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Module: template.</description></item>
-                /// <item><description>ModuleVersion: template version.</description></item>
-                /// <item><description>Task: task.</description></item>
+                /// <item><description>Module: Template.</description></item>
+                /// <item><description>ModuleVersion: Template version.</description></item>
+                /// <item><description>Task: Node.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

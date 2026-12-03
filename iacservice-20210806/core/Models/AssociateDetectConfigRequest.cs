@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string DetectConfigId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the association target. The value is a stack ID or a task ID.</para>
+        /// <para>The ID of the association target. The value can be a stack ID or a task ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

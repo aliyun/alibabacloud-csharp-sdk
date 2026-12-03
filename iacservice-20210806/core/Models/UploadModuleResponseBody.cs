@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>If ResourceType is set to ModuleVersion, this parameter takes effect and returns the version ID after publishing.</para>
+        /// <para>The published version ID. This parameter takes effect only when ResourceType is set to ModuleVersion.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v1</para>

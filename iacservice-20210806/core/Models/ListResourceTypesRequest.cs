@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class ListResourceTypesRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language in which results are returned. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>zh-CN: Chinese.</description></item>
         /// <item><description>en-US: English.</description></item>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>The keyword for searching resource code or name. Fuzzy match is supported.</para>
+        /// <para>The keyword used to search for resource codes or names. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc</para>
@@ -67,8 +67,8 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         /// <summary>
         /// <para>The order in which resource types are returned. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Normal (default): returned in normal order.</description></item>
-        /// <item><description>Top: returned in order of popular access.</description></item>
+        /// <item><description>Normal: Returns resource types in the default order.</description></item>
+        /// <item><description>Top: Returns resource types sorted by access popularity.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -79,10 +79,10 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string Sort { get; set; }
 
         /// <summary>
-        /// <para>The status list for filtering. Valid values:</para>
+        /// <para>The list of statuses used to filter resources. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Available</description></item>
-        /// <item><description>Deprecated</description></item>
+        /// <item><description>Available: Available.</description></item>
+        /// <item><description>Deprecated: Deprecated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The product subcategory in Terraform.</para>
+        /// <para>The subcategory of the product in Terraform.</para>
         /// 
         /// <b>Example:</b>
         /// <para>compute</para>

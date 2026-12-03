@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API. Valid values:</para>
+                    /// <para>Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API calls. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>true: The parameter is sensitive.</description></item>
                     /// <item><description>false: The parameter is not sensitive.</description></item>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The actual output value after the stack is deployed.</para>
+                    /// <para>The actual output value after the stack deployment is completed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>log-test</para>
@@ -252,7 +252,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>The original definition of the output value. Currently, string or list(string) is supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.</para>
+                    /// <para>The original definition of the output value. Currently, string and list(string) are supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>deployment.production.project_name</para>
@@ -306,6 +306,9 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 
             /// <summary>
             /// <para>The error message indicating that the configuration processing failed.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>The upstream stack xxxx that this stack want to consume does not exist.</para>
             /// </summary>
             [NameInMap("failedReason")]
             [Validation(Required=false)]
@@ -358,7 +361,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// </tr>
             /// <tr>
             /// <td>DetectTriggered</td>
-            /// <td>Drift detection triggered successfully</td>
+            /// <td>Drift detection triggered</td>
             /// </tr>
             /// </tbody></table>
             /// 
@@ -370,7 +373,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.</para>
+            /// <para>The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration changes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v1</para>
@@ -382,7 +385,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records returned for the current request.</para>
+        /// <para>The maximum number of records returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>24</para>
@@ -392,7 +395,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that indicates the position up to which the current call has read. An empty value indicates that all data has been read.</para>
+        /// <para>The token that indicates the position to which the current call has read. If this parameter is empty, all data has been read.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

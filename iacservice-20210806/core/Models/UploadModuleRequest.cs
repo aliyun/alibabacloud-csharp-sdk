@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
     public class UploadModuleRequest : TeaModel {
         /// <summary>
         /// <para>The template content.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;main.tf&quot;:&quot;variable &quot;vpc_name&quot; {\n  type = string\n  default = &quot;terraform-vpc&quot;\n}\n&quot;}</para>
         /// </summary>
         [NameInMap("code")]
         [Validation(Required=false)]
@@ -47,7 +50,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string NamespaceName { get; set; }
 
         /// <summary>
-        /// <para>The local zip file to upload. The file size cannot exceed 10 MB.</para>
+        /// <para>The local ZIP file to upload. The file size cannot exceed 10 MB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>url</para>

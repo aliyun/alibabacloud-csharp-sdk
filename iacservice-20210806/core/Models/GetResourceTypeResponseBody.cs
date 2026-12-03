@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The detailed information about the resource type.</para>
+        /// <para>The detailed information of the resource type.</para>
         /// </summary>
         [NameInMap("resourceType")]
         [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string ApiVersion { get; set; }
 
                 /// <summary>
-                /// <para>The operation type. Valid values: Write, Read.</para>
+                /// <para>The operation type. Valid values: Write and Read.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Write</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <para>The product name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>专有网络VPC</para>
+            /// <para>Virtual Private Cloud (VPC)</para>
             /// </summary>
             [NameInMap("productName")]
             [Validation(Required=false)]
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string ResourceListPageUrl { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud resource type, in the format of ALIYUN::<cloud service>::<resource type>.</para>
+            /// <para>The Alibaba Cloud resource type, in the format of ALIYUN::<Cloud product>::<Resource type>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ALIYUN::VPC::VPC</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Subcategory { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether export is supported.</para>
+            /// <para>Specifies whether export is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <para>The title.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>路由表</para>
+            /// <para>Route table</para>
             /// </summary>
             [NameInMap("title")]
             [Validation(Required=false)]

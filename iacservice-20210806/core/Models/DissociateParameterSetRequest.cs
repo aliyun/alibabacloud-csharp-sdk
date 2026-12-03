@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class DissociateParameterSetRequest : TeaModel {
         /// <summary>
-        /// <para>The list of parameter set IDs to be associated with the resource. Maximum length: 5.</para>
+        /// <para>The list of parameter set IDs to associate with the resource. Maximum length: 5.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("parameterSetIds")]
@@ -31,10 +31,10 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         /// <summary>
         /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Module: template</description></item>
-        /// <item><description>ModuleVersion: template version</description></item>
-        /// <item><description>Task: task</description></item>
-        /// <item><description>Stack: stack</description></item>
+        /// <item><description>Module: template.</description></item>
+        /// <item><description>ModuleVersion: template version.</description></item>
+        /// <item><description>Task: task.</description></item>
+        /// <item><description>Stack: stack.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

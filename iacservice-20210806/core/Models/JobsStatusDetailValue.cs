@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string JobResult { get; set; }
 
         /// <summary>
-        /// <para>The time when the status was reached, in the format of YYYY-MM-DD HH:mm:ss. The returned value does not include a time zone identifier.</para>
+        /// <para>The time when the status was reached. The time is in the YYYY-MM-DD HH:mm:ss format and does not include a time zone identifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-06-13 17:11:34</para>

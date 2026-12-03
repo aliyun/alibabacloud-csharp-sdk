@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public GetJobResponseBodyJob Job { get; set; }
         public class GetJobResponseBodyJob : TeaModel {
             /// <summary>
-            /// <para>The full set of job parameters, including sensitive and non-sensitive parameters.</para>
+            /// <para>All job parameters, including sensitive and non-sensitive parameters.</para>
             /// </summary>
             [NameInMap("allParameters")]
             [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are stored in an encrypted manner.</para>
+                /// <para>Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are encrypted for storage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             }
 
             /// <summary>
-            /// <para>The list of assertion checks, applicable to scenario-based testing tasks.</para>
+            /// <para>The list of assertion checks, which applies to scenario-based testing tasks.</para>
             /// </summary>
             [NameInMap("assertCheckDetail")]
             [Validation(Required=false)]
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public bool? AutoApply { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether this job performs a compliance pre-check.</para>
+                /// <para>Specifies whether this job performs a compliance precheck.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 /// <para>Specifies whether to destroy resources.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>fales</para>
+                /// <para>false</para>
                 /// </summary>
                 [NameInMap("isDestroy")]
                 [Validation(Required=false)]
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             }
 
             /// <summary>
-            /// <para>The job creation time.</para>
+            /// <para>The time when the job was created.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-31T03:38:40Z</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <para>The download URL.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>url</para>
+            /// <para>{&quot;tf-plan.run.log&quot;:&quot;<a href="https://example.com/task/job/tf-plan.run.log%22%7D">https://example.com/task/job/tf-plan.run.log&quot;}</a></para>
             /// </summary>
             [NameInMap("downloadUrl")]
             [Validation(Required=false)]
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <para>The execution duration.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>3s</para>
+            /// <para>3000</para>
             /// </summary>
             [NameInMap("elapsedTime")]
             [Validation(Required=false)]
@@ -270,14 +270,22 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string JobType { get; set; }
 
             /// <summary>
-            /// <para>The runtime logs. Currently, the following log content (that is, the values of the key) can be returned:</para>
+            /// <para>The runtime logs. The following log content (that is, the values of the key) can be returned:</para>
             /// <list type="bullet">
-            /// <item><description>tf-init.run.error.log</description></item>
-            /// <item><description>tf-init.plan.log</description></item>
-            /// <item><description>tf-plan.run.log</description></item>
-            /// <item><description>tf-apply.run.log</description></item>
-            /// <item><description>tf-init.apply.log</description></item>
+            /// <item><description><para>tf-init.run.error.log</para>
+            /// </description></item>
+            /// <item><description><para>tf-init.plan.log</para>
+            /// </description></item>
+            /// <item><description><para>tf-plan.run.log</para>
+            /// </description></item>
+            /// <item><description><para>tf-apply.run.log</para>
+            /// </description></item>
+            /// <item><description><para>tf-init.apply.log</para>
+            /// </description></item>
             /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;tf-plan.run.log&quot;:&quot;Plan: 1 to add, 0 to change, 0 to destroy.&quot;}</para>
             /// </summary>
             [NameInMap("logFile")]
             [Validation(Required=false)]
@@ -294,7 +302,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Output { get; set; }
 
             /// <summary>
-            /// <para>The change details of the Plan phase.</para>
+            /// <para>The change details in the Plan phase.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -333,7 +341,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public object OutputJsonPlan { get; set; }
 
             /// <summary>
-            /// <para>The parameter collection.</para>
+            /// <para><b>[Deprecated]</b> The parameter set. This field contains only non-sensitive parameters and is deprecated. You can obtain all job parameters from the allParameters field.</para>
             /// </summary>
             [NameInMap("parameters")]
             [Validation(Required=false)]
@@ -345,18 +353,18 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <item><description>Pending: The initial state after the job is created.</description></item>
             /// <item><description>PlanQueued: The state where the job is queued and waiting because no workflow is available after creation.</description></item>
             /// <item><description>Planning: The state where the job is in the Plan phase.</description></item>
-            /// <item><description>ConfigProactiveInProgress: The state where the compliance pre-check is in progress. This requires the compliance pre-check feature to be enabled for the account.</description></item>
-            /// <item><description>ConfigProactiveSuccess: The state where the compliance pre-check is successful. This requires the compliance pre-check feature to be enabled for the account.</description></item>
+            /// <item><description>ConfigProactiveInProgress: The state where the compliance precheck is in progress. This requires the compliance precheck feature to be enabled for the account.</description></item>
+            /// <item><description>ConfigProactiveSuccess: The state where the compliance precheck is successful. This requires the compliance precheck feature to be enabled for the account.</description></item>
             /// <item><description>Planned: The state where the job has completed the Plan phase.</description></item>
             /// <item><description>PlannedAndFinished: The final state where no differences are found after the Plan phase is completed.</description></item>
             /// <item><description>Confirmed: The state where the job is waiting for confirmation after the Plan phase is completed.</description></item>
             /// <item><description>ApplyQueued: The state where the job is queued and waiting because no workflow is available during execution.</description></item>
             /// <item><description>Applying: The state where the job is in the Apply phase.</description></item>
             /// <item><description>Applied: The final state where the job has completed the Apply phase.</description></item>
-            /// <item><description>Errored: The final state where an error occurs during job execution.</description></item>
+            /// <item><description>Errored: The final state where an error occurred during job execution.</description></item>
             /// <item><description>Canceled: The final state where the job execution is canceled.</description></item>
             /// <item><description>Discarded: The final state where the plan of the job is discarded.</description></item>
-            /// <item><description>ConfigProactiveFailure: The state where the compliance pre-check fails. This requires the compliance pre-check feature to be enabled for the account.</description></item>
+            /// <item><description>ConfigProactiveFailure: The state where the compliance precheck fails. This requires the compliance precheck feature to be enabled for the account.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -368,6 +376,9 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 
             /// <summary>
             /// <para>The job status details.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;Planned&quot;:{&quot;jobResult&quot;:&quot;Plan: 1 to add, 0 to change, 0 to destroy.&quot;,&quot;timeStamps&quot;:&quot;2022-06-13 17:11:34&quot;}}</para>
             /// </summary>
             [NameInMap("statusDetail")]
             [Validation(Required=false)]

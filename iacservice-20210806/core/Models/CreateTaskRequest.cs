@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         /// <item><description>Manual: Manual trigger (default).</description></item>
         /// <item><description>NewVersion: Triggered when a new template version is published.</description></item>
         /// <item><description>ParameterSetUpdated: Triggered when the parameter set content changes or the parameter set binding relationship changes.</description></item>
-        /// <item><description>Auto: Automatically triggered when the task\&quot;s own properties change, such as task creation, execution version change, or job trigger strategy change (when changed from another value to Auto).</description></item>
+        /// <item><description>Auto: Automatically triggered when the task&quot;s own properties change, such as task creation, execution version change, or job trigger strategy change (when changed from another value to Auto).</description></item>
         /// </list>
         /// <para>The <b>ramRole</b> parameter is required when the trigger method is not manual.</para>
         /// 

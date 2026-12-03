@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string ResourceId { get; set; }
 
                 /// <summary>
-                /// <para>The identifier of the resource in the Terraform template. The format is &lt;$componetName&gt;:&lt;$resourceName&gt; for stack tasks and &lt;$resourceName&gt; for tasks.</para>
+                /// <para>The identifier of the resource in the Terraform template. For stack jobs, the format is &lt;$componetName&gt;:&lt;$resourceName&gt;. For task jobs, the format is &lt;$resourceName&gt;.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc:alicloud_vpc.default</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string ResourceId { get; set; }
 
                 /// <summary>
-                /// <para>The identifier of the resource in the Terraform template. The format is &lt;$componetName&gt;:&lt;$resourceName&gt; for stack tasks and &lt;$resourceName&gt; for tasks.</para>
+                /// <para>The identifier of the resource in the Terraform template. For stack jobs, the format is &lt;$componetName&gt;:&lt;$resourceName&gt;. For task jobs, the format is &lt;$resourceName&gt;.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc:alicloud_vpc.default2</para>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The job identifier. The format is &lt;$stackId&gt;:&lt;$deploymentName&gt; for stack tasks and &lt;$TaskId&gt; for tasks.</para>
+            /// <para>The job identifier. For stack jobs, the format is &lt;$stackId&gt;:&lt;$deploymentName&gt;. For task jobs, the format is &lt;$TaskId&gt;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>stack-as181axxxxxx:development_xxxx</para>
@@ -206,11 +206,11 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <para>The job status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Pending: The initial state after the job is created.</description></item>
-            /// <item><description>PlanQueued: The job is queued and waiting because no containers are available after creation.</description></item>
+            /// <item><description>PlanQueued: The state in which the job is queued and waiting because no containers are available after the job is created.</description></item>
             /// <item><description>Planning: The resource job is in the plan execution phase.</description></item>
-            /// <item><description>Planned: The resource job has completed plan execution.</description></item>
-            /// <item><description>PlannedAndFinished: The job is in the final state because no differences are found after plan execution.</description></item>
-            /// <item><description>Errored: The job has entered the final state due to an execution error.</description></item>
+            /// <item><description>Planned: The resource job has completed the plan execution.</description></item>
+            /// <item><description>PlannedAndFinished: The final state of the job when no differences are found after the plan is executed.</description></item>
+            /// <item><description>Errored: The final state of the job when an error occurs during execution.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
