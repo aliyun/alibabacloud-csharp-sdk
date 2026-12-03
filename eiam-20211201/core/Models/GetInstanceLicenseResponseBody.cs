@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class GetInstanceLicenseResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The license information.</para>
         /// </summary>
         [NameInMap("License")]
         [Validation(Required=false)]
@@ -54,6 +54,16 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string ConditionalAccessPolicyLicenseStatus { get; set; }
 
                 /// <summary>
+                /// <para>一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>enabled</para>
+                /// </summary>
+                [NameInMap("IdentityGatewayLicenseStatus")]
+                [Validation(Required=false)]
+                public string IdentityGatewayLicenseStatus { get; set; }
+
+                /// <summary>
                 /// <para>The M2M license status.</para>
                 /// 
                 /// <b>Example:</b>
@@ -94,7 +104,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public long? NetworkAccessEndpointQuota { get; set; }
 
                 /// <summary>
-                /// <para>The base quota of monthly active PAM users included in the plan, excluding additional purchases. The value is 0 if PAM is not activated.</para>
+                /// <para>The base quota of monthly active users for PAM.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>50</para>
@@ -104,7 +114,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public long? PamActiveUserBaseQuota { get; set; }
 
                 /// <summary>
-                /// <para>The number of additionally purchased monthly active PAM users. The value is 0 if no additional users are purchased or PAM is not activated.</para>
+                /// <para>The additional quota of monthly active users purchased for PAM.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -114,7 +124,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public long? PamActiveUserPurchasedQuota { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether pay-as-you-go billing for monthly PAM overages is enabled. Returns false if PAM is not activated or elastic billing is disabled.</para>
+                /// <para>Specifies whether elastic billing for PAM is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -134,7 +144,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string PamLicenseStatus { get; set; }
 
                 /// <summary>
-                /// <para>The number of active subscription users.</para>
+                /// <para>The number of active users in the subscription plan.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -196,7 +206,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string LicenseId { get; set; }
 
             /// <summary>
-            /// <para>The license status.</para>
+            /// <para>The status of the license.</para>
             /// 
             /// <b>Example:</b>
             /// <para>valid</para>
@@ -216,7 +226,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string PurchaseChannel { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the external product corresponding to the license.</para>
+            /// <para>The unique identifier of the external commodity corresponding to the license.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eiam-cn-xxxxx</para>

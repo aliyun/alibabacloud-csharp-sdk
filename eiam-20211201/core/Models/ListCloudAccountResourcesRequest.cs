@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudAccountResourceEntityType { get; set; }
 
         /// <summary>
-        /// <para>Fuzzy matches the resource name. This is equivalent to LIKE \&quot;%value%\&quot;.</para>
+        /// <para>Fuzzy matches the resource name. This is equivalent to LIKE &quot;%value%&quot;.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sso</para>

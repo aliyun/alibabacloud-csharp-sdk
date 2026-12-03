@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         /// <summary>
         /// <para>The application identity type. Default value: application. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>application: application.</description></item>
-        /// <item><description>agent: agent.</description></item>
+        /// <item><description>application: application</description></item>
+        /// <item><description>agent: agent</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,14 +35,14 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string ApplicationName { get; set; }
 
         /// <summary>
-        /// <para>The application owner.</para>
+        /// <para>The owner of the application.</para>
         /// </summary>
         [NameInMap("ApplicationOwner")]
         [Validation(Required=false)]
         public CreateApplicationRequestApplicationOwner ApplicationOwner { get; set; }
         public class CreateApplicationRequestApplicationOwner : TeaModel {
             /// <summary>
-            /// <para>The list of group IDs.</para>
+            /// <para>The list of user group IDs.</para>
             /// </summary>
             [NameInMap("GroupIds")]
             [Validation(Required=false)]
@@ -58,10 +58,20 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         }
 
         /// <summary>
+        /// <para>Common scenarios. Valid values: standard and model_service. Default value: standard. Unknown values are processed as standard. The model_service value requires the application identity to be application, the protocol to be oauth2 or m2m, and M2M to be enabled.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>standard</para>
+        /// </summary>
+        [NameInMap("ApplicationSceneType")]
+        [Validation(Required=false)]
+        public string ApplicationSceneType { get; set; }
+
+        /// <summary>
         /// <para>The source from which the application is created. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>urn:alibaba:idaas:app:source:template: application template.</description></item>
-        /// <item><description>urn:alibaba:idaas:app:source:standard: standard protocol.</description></item>
+        /// <item><description>urn:alibaba:idaas:app:source:template: application template</description></item>
+        /// <item><description>urn:alibaba:idaas:app:source:standard: standard protocol</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -73,7 +83,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string ApplicationSourceType { get; set; }
 
         /// <summary>
-        /// <para>The application template ID. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.</para>
+        /// <para>The ID of the application template. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apt_ramuser_mjqrsi</para>
@@ -83,14 +93,14 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string ApplicationTemplateId { get; set; }
 
         /// <summary>
-        /// <para>The list of application extension fields.</para>
+        /// <para>The list of extended fields for the application.</para>
         /// </summary>
         [NameInMap("CustomFields")]
         [Validation(Required=false)]
         public List<CreateApplicationRequestCustomFields> CustomFields { get; set; }
         public class CreateApplicationRequestCustomFields : TeaModel {
             /// <summary>
-            /// <para>The identifier of the application extension field.</para>
+            /// <para>The identifier of the extended field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent_type</para>
@@ -100,7 +110,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string FieldName { get; set; }
 
             /// <summary>
-            /// <para>The value of the application extension field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the relevant value.</para>
+            /// <para>The value of the application extension field. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the corresponding value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bailian</para>
@@ -143,10 +153,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string LogoUrl { get; set; }
 
         /// <summary>
-        /// <para>The single sign-on (SSO) protocol. Valid values:</para>
+        /// <para>The single sign-on protocol. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>saml2: SAML 2.0 protocol.</description></item>
-        /// <item><description>oidc: OpenID Connect protocol.</description></item>
+        /// <item><description>saml2: SAML 2.0 protocol</description></item>
+        /// <item><description>oidc: OpenID Connect protocol</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

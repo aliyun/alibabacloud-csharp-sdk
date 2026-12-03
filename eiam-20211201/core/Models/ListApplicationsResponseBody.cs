@@ -57,10 +57,20 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ApplicationName { get; set; }
 
             /// <summary>
+            /// <para>The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>standard</para>
+            /// </summary>
+            [NameInMap("ApplicationSceneType")]
+            [Validation(Required=false)]
+            public string ApplicationSceneType { get; set; }
+
+            /// <summary>
             /// <para>The source from which the application is created. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>urn:alibaba:idaas:app:source:template: application template</description></item>
-            /// <item><description>urn:alibaba:idaas:app:source:standard: standard protocol</description></item>
+            /// <item><description>urn:alibaba:idaas:app:source:template: application template.</description></item>
+            /// <item><description>urn:alibaba:idaas:app:source:standard: standard protocol.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -111,15 +121,15 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The features supported by the application, returned as a JSON array string. Valid values:</para>
+            /// <para>The features supported by the application. The value is returned as a JSON array string. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>sso: single sign-on</description></item>
-            /// <item><description>slo: single logout</description></item>
-            /// <item><description>provision: account synchronization</description></item>
-            /// <item><description>api_invoke: API publication </description></item>
-            /// <item><description>m2m_client: M2M client</description></item>
-            /// <item><description>resource_server: resource server</description></item>
-            /// <item><description>other: other</description></item>
+            /// <item><description>sso: single sign-on.</description></item>
+            /// <item><description>slo: single logout.</description></item>
+            /// <item><description>provision: account synchronization.</description></item>
+            /// <item><description>api_invoke: API publication. </description></item>
+            /// <item><description>m2m_client: M2M client capability.</description></item>
+            /// <item><description>resource_server: API service capability.</description></item>
+            /// <item><description>other: fallback.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -150,7 +160,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string LogoUrl { get; set; }
 
             /// <summary>
-            /// <para>The service code of the cloud service that manages the application template.</para>
+            /// <para>The ServiceCode of the cloud service that manages the application template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rpa</para>
@@ -202,10 +212,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The single sign-on (SSO) protocol. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>saml2: SAML 2.0 protocol</description></item>
-            /// <item><description>oidc: OpenID Connect protocol</description></item>
-            /// <item><description>oauth2/m2m: OAuth 2.0 protocol</description></item>
-            /// <item><description>oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols</description></item>
+            /// <item><description>saml2: SAML 2.0 protocol.</description></item>
+            /// <item><description>oidc: OpenID Connect protocol.</description></item>
+            /// <item><description>oauth2/m2m: OAuth 2.0 protocol.</description></item>
+            /// <item><description>oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -218,9 +228,9 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The status of the application. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>enabled: enabled</description></item>
-            /// <item><description>disabled: disabled</description></item>
-            /// <item><description>deleted: soft deleted</description></item>
+            /// <item><description>enabled: enabled.</description></item>
+            /// <item><description>disabled: disabled.</description></item>
+            /// <item><description>deleted: soft deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -253,7 +263,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of items in the list.</para>
+        /// <para>The total number of entries in the list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

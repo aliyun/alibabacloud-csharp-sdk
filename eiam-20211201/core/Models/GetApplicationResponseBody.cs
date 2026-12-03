@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class GetApplicationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned application information.</para>
+        /// <para>The application information.</para>
         /// </summary>
         [NameInMap("Application")]
         [Validation(Required=false)]
         public GetApplicationResponseBodyApplication Application { get; set; }
         public class GetApplicationResponseBodyApplication : TeaModel {
             /// <summary>
-            /// <para>The Developer API feature status of the application. Valid values:</para>
+            /// <para>The status of the Developer API feature for the application. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>enabled: Enabled.</description></item>
             /// <item><description>disabled: Disabled.</description></item>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ApiInvokeStatus { get; set; }
 
             /// <summary>
-            /// <para>The application creation type.</para>
+            /// <para>The creation type of the application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user_custom</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ApplicationId { get; set; }
 
             /// <summary>
-            /// <para>The application identity type. Valid values:</para>
+            /// <para>The identity type of the application. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>application: Application.</description></item>
             /// <item><description>agent: Agent.</description></item>
@@ -65,17 +65,17 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ApplicationIdentityType { get; set; }
 
             /// <summary>
-            /// <para>The application name.</para>
+            /// <para>The name of the application.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>SAML Application</para>
+            /// <para>SAML application</para>
             /// </summary>
             [NameInMap("ApplicationName")]
             [Validation(Required=false)]
             public string ApplicationName { get; set; }
 
             /// <summary>
-            /// <para>The application owner.</para>
+            /// <para>The owner of the application.</para>
             /// </summary>
             [NameInMap("ApplicationOwner")]
             [Validation(Required=false)]
@@ -98,7 +98,17 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             }
 
             /// <summary>
-            /// <para>The source from which the application was created. Valid values:</para>
+            /// <para>The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>standard</para>
+            /// </summary>
+            [NameInMap("ApplicationSceneType")]
+            [Validation(Required=false)]
+            public string ApplicationSceneType { get; set; }
+
+            /// <summary>
+            /// <para>The source from which the application is created. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>urn:alibaba:idaas:app:source:template: Application template.</description></item>
             /// <item><description>urn:alibaba:idaas:app:source:standard: Standard protocol.</description></item>
@@ -112,7 +122,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ApplicationSourceType { get; set; }
 
             /// <summary>
-            /// <para>The application template ID associated during creation. This value is returned only when the application was created from an application template.</para>
+            /// <para>The ID of the application template associated during creation. This value is returned only when the application is created from an application template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>apt_rpa_tdsxxx</para>
@@ -122,7 +132,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ApplicationTemplateId { get; set; }
 
             /// <summary>
-            /// <para>The application visibility.</para>
+            /// <para>The visibility of the application.</para>
             /// </summary>
             [NameInMap("ApplicationVisibility")]
             [Validation(Required=false)]
@@ -153,7 +163,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ClientId { get; set; }
 
             /// <summary>
-            /// <para>The time when the application was created, in UNIX timestamp format. Unit: milliseconds.</para>
+            /// <para>The time when the application was created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649830226000</para>
@@ -163,14 +173,14 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The list of application custom fields.</para>
+            /// <para>The list of extended fields for the application.</para>
             /// </summary>
             [NameInMap("CustomFields")]
             [Validation(Required=false)]
             public List<GetApplicationResponseBodyApplicationCustomFields> CustomFields { get; set; }
             public class GetApplicationResponseBodyApplicationCustomFields : TeaModel {
                 /// <summary>
-                /// <para>The identifier of the application custom field.</para>
+                /// <para>The identifier of the extended field for the application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>agent_source_id</para>
@@ -180,7 +190,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string FieldName { get; set; }
 
                 /// <summary>
-                /// <para>The value of the application custom field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the corresponding value.</para>
+                /// <para>The value of the extended field for the application. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the relevant value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>38899</para>
@@ -192,7 +202,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the custom Subject field in the token is enabled. After this feature is enabled, the issued Access Token changes from <clientId> to <clientId>:&lt;client.activeSubjectUrn&gt;, where client.activeSubjectUrn is configured in the attribute mapping of the federated identity credential of the application.</para>
+            /// <para>Indicates whether the Subject field in the custom token is enabled. After this feature is enabled, the issued access token changes from <clientld> to <clientld>:&lt;client.activeSubjectUrn&gt;, where client.activeSubjectUrn is configured in the attribute mapping of the federated credential for the application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>enabled</para>
@@ -202,7 +212,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CustomSubjectStatus { get; set; }
 
             /// <summary>
-            /// <para>The application description.</para>
+            /// <para>The description of the application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>An application for the test environment</para>
@@ -212,11 +222,11 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The features supported by the application, returned as a JSON array string. Valid values:</para>
+            /// <para>The features supported by the application. The value is returned as a JSON array string. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>sso: Single sign-on.</description></item>
             /// <item><description>provision: Account synchronization.</description></item>
-            /// <item><description>api_invoke: API access.</description></item>
+            /// <item><description>api_invoke: API publication.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -247,7 +257,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string LogoUrl { get; set; }
 
             /// <summary>
-            /// <para>The M2MClient status.</para>
+            /// <para>The status of the M2M client.</para>
             /// 
             /// <b>Example:</b>
             /// <para>enabled</para>
@@ -257,7 +267,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string M2MClientStatus { get; set; }
 
             /// <summary>
-            /// <para>The ServiceCode of the cloud service that manages the application template.</para>
+            /// <para>The service code of the cloud service that manages the application template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rpa</para>
@@ -267,7 +277,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ManagedServiceCode { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the ResourceServer, corresponding to the ResourceServer audience.</para>
+            /// <para>The unique identifier of the resource server, which corresponds to the audience of the resource server.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://www.example.com">https://www.example.com</a></para>
@@ -277,7 +287,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ResourceServerIdentifier { get; set; }
 
             /// <summary>
-            /// <para>The resource server source type.</para>
+            /// <para>The source type of the resource server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>urn:cloud:idaas:resourceserver:source:custom</para>
@@ -287,7 +297,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ResourceServerSourceType { get; set; }
 
             /// <summary>
-            /// <para>The ResourceServer status.</para>
+            /// <para>The status of the resource server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>enabled</para>
@@ -307,7 +317,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public bool? ServiceManaged { get; set; }
 
             /// <summary>
-            /// <para>The list of capabilities configured through smart configuration.</para>
+            /// <para>The list of smart configuration capabilities.</para>
             /// </summary>
             [NameInMap("SmartConfigCapabilities")]
             [Validation(Required=false)]
@@ -330,7 +340,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string SsoType { get; set; }
 
             /// <summary>
-            /// <para>The application status. Valid values:</para>
+            /// <para>The status of the application. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>enabled: Enabled.</description></item>
             /// <item><description>disabled: Disabled.</description></item>
@@ -344,7 +354,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the application was last updated, in UNIX timestamp format. Unit: milliseconds.</para>
+            /// <para>The time when the application was last updated. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649830226000</para>

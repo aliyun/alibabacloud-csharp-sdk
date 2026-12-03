@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public List<string> ApplicationIds { get; set; }
 
         /// <summary>
-        /// <para>The application name. Only left-fuzzy matching is supported.</para>
+        /// <para>The application name. Only left-side fuzzy matching is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ram Account SSO</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string ApplicationTemplateId { get; set; }
 
         /// <summary>
-        /// <para>The access authorization type of the application. Valid values:</para>
+        /// <para>The application access authorization type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>authorize_required: Explicit authorization is required for access.</description></item>
         /// <item><description>default_all: All members have access permissions by default.</description></item>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The extended field identifier. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>agent_type: The agent type.</description></item>
+            /// <item><description>agent_type: Agent type.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string M2MClientStatus { get; set; }
 
         /// <summary>
-        /// <para>The service code of the cloud service that manages the application template.</para>
+        /// <para>The ServiceCode of the cloud service that manages the application template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>waf</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public bool? ServiceManaged { get; set; }
 
         /// <summary>
-        /// <para>The SSO type search condition. You can specify multiple types separated by commas (,). Example: oauth2/m2m,oidc+oauth2/m2m.</para>
+        /// <para>The SSO type search condition. Multiple types can be separated by commas (example: oauth2/m2m,oidc+oauth2/m2m).</para>
         /// 
         /// <b>Example:</b>
         /// <para>oauth2/m2m</para>

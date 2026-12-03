@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <para>The third-party account association information.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;userId\&quot;:\&quot;xxxx\&quot;,\&quot;name\&quot;:\&quot;xxx\&quot;,\&quot;bindTime\&quot;:\&quot;1766050298872\&quot;,\&quot;description\&quot;:\&quot;bind request id: reqpre_xxx\&quot;}</para>
+            /// <para>{&quot;userId&quot;:&quot;xxxx&quot;,&quot;name&quot;:&quot;xxx&quot;,&quot;bindTime&quot;:&quot;1766050298872&quot;,&quot;description&quot;:&quot;bind request id: reqpre_xxx&quot;}</para>
             /// </summary>
             [NameInMap("ExternalData")]
             [Validation(Required=false)]

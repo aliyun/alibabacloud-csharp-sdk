@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 /// </description></item>
                 /// <item><description><para>inclusion_lower_case: The password must contain lowercase letters.</para>
                 /// </description></item>
-                /// <item><description><para>inclusion_special_case: The password must contain at least one of the following special characters: \<c> @ % + \\ / \\&quot; ! # $ ^ ? : , ( ) { } [ ] \\~ - _ . \\</c>.</para>
+                /// <item><description><para>inclusion_special_case: The password must contain at least one of the following special characters: ` @ % + \ / &quot; ! # $ ^ ? : , ( ) { } [ ] ~ - _ . `.</para>
                 /// </description></item>
                 /// <item><description><para>inclusion_number: The password must contain digits.</para>
                 /// </description></item>

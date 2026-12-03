@@ -2950,12 +2950,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.</para>
+        /// <para>Creates an application resource in a specified EIAM instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.</para>
+        /// <para>EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2983,6 +2983,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationOwner))
             {
                 query["ApplicationOwner"] = request.ApplicationOwner;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationSceneType))
+            {
+                query["ApplicationSceneType"] = request.ApplicationSceneType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationSourceType))
             {
@@ -3033,12 +3037,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.</para>
+        /// <para>Creates an application resource in a specified EIAM instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.</para>
+        /// <para>EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3066,6 +3070,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationOwner))
             {
                 query["ApplicationOwner"] = request.ApplicationOwner;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationSceneType))
+            {
+                query["ApplicationSceneType"] = request.ApplicationSceneType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationSourceType))
             {
@@ -3116,12 +3124,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.</para>
+        /// <para>Creates an application resource in a specified EIAM instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.</para>
+        /// <para>EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3139,12 +3147,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.</para>
+        /// <para>Creates an application resource in a specified EIAM instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.</para>
+        /// <para>EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21679,7 +21687,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.</para>
+        /// <para>Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21730,7 +21738,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.</para>
+        /// <para>Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21781,7 +21789,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.</para>
+        /// <para>Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21804,7 +21812,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.</para>
+        /// <para>Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25962,7 +25970,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the inbound synchronization configuration of an Identity Provider (IdP).</para>
+        /// <para>Retrieves the IdP inbound synchronization configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26008,7 +26016,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the inbound synchronization configuration of an Identity Provider (IdP).</para>
+        /// <para>Retrieves the IdP inbound synchronization configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26054,7 +26062,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the inbound synchronization configuration of an Identity Provider (IdP).</para>
+        /// <para>Retrieves the IdP inbound synchronization configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26072,7 +26080,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the inbound synchronization configuration of an Identity Provider (IdP).</para>
+        /// <para>Retrieves the IdP inbound synchronization configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26586,12 +26594,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the active license information of an instance.</para>
+        /// <para>Queries the active license information for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
+        /// <para>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26633,12 +26641,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the active license information of an instance.</para>
+        /// <para>Queries the active license information for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
+        /// <para>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26680,12 +26688,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the active license information of an instance.</para>
+        /// <para>Queries the active license information for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
+        /// <para>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26703,12 +26711,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the active license information of an instance.</para>
+        /// <para>Queries the active license information for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
+        /// <para>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30302,7 +30310,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more EIAM applications by using paging.</para>
+        /// <para>Queries the details of one or more EIAM applications by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30404,7 +30412,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more EIAM applications by using paging.</para>
+        /// <para>Queries the details of one or more EIAM applications by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30506,7 +30514,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more EIAM applications by using paging.</para>
+        /// <para>Queries the details of one or more EIAM applications by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30524,7 +30532,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more EIAM applications by using paging.</para>
+        /// <para>Queries the details of one or more EIAM applications by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">

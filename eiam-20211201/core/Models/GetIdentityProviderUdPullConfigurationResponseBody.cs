@@ -29,10 +29,8 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The group synchronization status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>disabled: Disabled.</para>
-            /// </description></item>
-            /// <item><description><para>enabled: Enabled.</para>
-            /// </description></item>
+            /// <item><description>disabled: Disabled.</description></item>
+            /// <item><description>enabled: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -53,12 +51,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string IdentityProviderId { get; set; }
 
             /// <summary>
-            /// <para>The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:</para>
+            /// <para>The incremental callback status, which indicates whether to process incremental callback data from the IdP. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>disabled: Disabled.</para>
-            /// </description></item>
-            /// <item><description><para>enabled: Enabled.</para>
-            /// </description></item>
+            /// <item><description>disabled: Disabled.</description></item>
+            /// <item><description>enabled: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -86,7 +82,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationLdapUdPullConfig LdapUdPullConfig { get; set; }
             public class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationLdapUdPullConfig : TeaModel {
                 /// <summary>
-                /// <para>The group member attribute name.</para>
+                /// <para>The group member identifier.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>group</para>
@@ -96,7 +92,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string GroupMemberAttributeName { get; set; }
 
                 /// <summary>
-                /// <para>The group ObjectClass.</para>
+                /// <para>The group object class.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>member</para>
@@ -106,7 +102,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string GroupObjectClass { get; set; }
 
                 /// <summary>
-                /// <para>The custom filter for groups.</para>
+                /// <para>The custom group filter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>(|(cn=test)(group=<a href="mailto:test@test.com">test@test.com</a>))</para>
@@ -116,7 +112,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string GroupObjectClassCustomFilter { get; set; }
 
                 /// <summary>
-                /// <para>The organization ObjectClass.</para>
+                /// <para>The organization object class.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ou,top</para>
@@ -126,7 +122,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string OrganizationUnitObjectClass { get; set; }
 
                 /// <summary>
-                /// <para>The user ObjectClass.</para>
+                /// <para>The user object class.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ou,top</para>
@@ -136,7 +132,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string UserObjectClass { get; set; }
 
                 /// <summary>
-                /// <para>The custom filter for users.</para>
+                /// <para>The custom user filter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>(|(cn=test)(mail=<a href="mailto:test@test.com">test@test.com</a>))</para>
@@ -165,17 +161,17 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string PeriodicSyncCron { get; set; }
 
                 /// <summary>
-                /// <para>The execution time points. For example, [3, 5] indicates that the task runs once between 3:00 and 4:00 and once between 5:00 and 6:00.</para>
+                /// <para>The execution time points. For example, [3, 5] indicates that the task is executed once from 03:00 to 04:00 and once from 05:00 to 06:00.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[3,5]</para>
+                /// <para>3</para>
                 /// </summary>
                 [NameInMap("PeriodicSyncTimes")]
                 [Validation(Required=false)]
                 public int? PeriodicSyncTimes { get; set; }
 
                 /// <summary>
-                /// <para>The periodic synchronization type.</para>
+                /// <para>The type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cron</para>
@@ -187,12 +183,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             }
 
             /// <summary>
-            /// <para>The periodic verification status, which specifies whether to periodically verify data differences between IDaaS and the identity provider. Valid values:</para>
+            /// <para>The periodic verification status, which indicates whether to periodically verify data differences between IDaaS and the identity provider. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>disabled: Disabled.</para>
-            /// </description></item>
-            /// <item><description><para>enabled: Enabled.</para>
-            /// </description></item>
+            /// <item><description>disabled: Disabled.</description></item>
+            /// <item><description>enabled: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -220,7 +214,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public int? GroupDeletedThreshold { get; set; }
 
                 /// <summary>
-                /// <para>The threshold for the number of deleted organizational units. If the number of deleted organizational units exceeds this value, the synchronization task is terminated.</para>
+                /// <para>The threshold for the number of deleted organizations. If the number of deleted organizations exceeds this value, the synchronization task is terminated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -249,14 +243,14 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationUdSyncScopeConfig UdSyncScopeConfig { get; set; }
             public class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationUdSyncScopeConfig : TeaModel {
                 /// <summary>
-                /// <para>The list of source scope nodes.</para>
+                /// <para>The list of source synchronization nodes.</para>
                 /// </summary>
                 [NameInMap("SourceScopes")]
                 [Validation(Required=false)]
                 public List<string> SourceScopes { get; set; }
 
                 /// <summary>
-                /// <para>The target scope node.</para>
+                /// <para>The target synchronization node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ou_asjdfhaskfhw213mnsj33sXXX</para>
