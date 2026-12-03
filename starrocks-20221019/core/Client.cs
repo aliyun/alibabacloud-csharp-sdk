@@ -2202,20 +2202,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an elastic scaling rule.</para>
+        /// <para>Deletes a scaling rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
         /// Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
         /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support adding disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2252,6 +2252,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             {
                 query["TriggerType"] = request.TriggerType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SchemaVersion))
+            {
+                query["schemaVersion"] = request.SchemaVersion;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -2274,20 +2278,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an elastic scaling rule.</para>
+        /// <para>Deletes a scaling rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
         /// Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
         /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support adding disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2324,6 +2328,10 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             {
                 query["TriggerType"] = request.TriggerType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SchemaVersion))
+            {
+                query["schemaVersion"] = request.SchemaVersion;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -2346,20 +2354,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an elastic scaling rule.</para>
+        /// <para>Deletes a scaling rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
         /// Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
         /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support adding disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2379,20 +2387,20 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an elastic scaling rule.</para>
+        /// <para>Deletes a scaling rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
         /// Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
         /// <item><description>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</description></item>
-        /// <item><description>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</description></item>
+        /// <item><description>Only instances whose compute group specification type is Standard (standard) support adding disks.</description></item>
         /// <item><description>The instance must be in the Running state.
         /// After you modify the number of CUs, the billing changes are as follows:</description></item>
         /// <item><description>Pay-as-you-go: You are billed based on the new number of CUs.</description></item>
-        /// <item><description>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
+        /// <item><description>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4696,7 +4704,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of time-triggered scaling rules.</para>
+        /// <para>Retrieves the information about time-triggered scaling rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4720,6 +4728,18 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             {
                 query["NodeGroupId"] = request.NodeGroupId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["instanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PreviewRule))
+            {
+                query["previewRule"] = request.PreviewRule;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SchemaVersion))
+            {
+                query["schemaVersion"] = request.SchemaVersion;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -4742,7 +4762,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of time-triggered scaling rules.</para>
+        /// <para>Retrieves the information about time-triggered scaling rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4766,6 +4786,18 @@ namespace AlibabaCloud.SDK.Starrocks20221019
             {
                 query["NodeGroupId"] = request.NodeGroupId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["instanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PreviewRule))
+            {
+                query["previewRule"] = request.PreviewRule;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SchemaVersion))
+            {
+                query["schemaVersion"] = request.SchemaVersion;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -4788,7 +4820,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of time-triggered scaling rules.</para>
+        /// <para>Retrieves the information about time-triggered scaling rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4807,7 +4839,7 @@ namespace AlibabaCloud.SDK.Starrocks20221019
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of time-triggered scaling rules.</para>
+        /// <para>Retrieves the information about time-triggered scaling rules.</para>
         /// </summary>
         /// 
         /// <param name="request">

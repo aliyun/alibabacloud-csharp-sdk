@@ -1,3 +1,17 @@
+2026-12-03 Version: 1.6.8
+- Update API DeleteScalingRule: add request parameters schemaVersion.
+- Update API DescribeTimeTriggerScalingRules: add request parameters instanceId.
+- Update API DescribeTimeTriggerScalingRules: add request parameters previewRule.
+- Update API DescribeTimeTriggerScalingRules: add request parameters schemaVersion.
+- Update API DescribeTimeTriggerScalingRules: add response parameters Body.previewWindows.
+- Update API DescribeTimeTriggerScalingRules: add response parameters Body.Data.$.currentWindowEnd.
+- Update API DescribeTimeTriggerScalingRules: add response parameters Body.Data.$.currentWindowStart.
+- Update API DescribeTimeTriggerScalingRules: add response parameters Body.Data.$.nextWindowEnd.
+- Update API DescribeTimeTriggerScalingRules: add response parameters Body.Data.$.nextWindowStart.
+- Update API DescribeTimeTriggerScalingRules: add response parameters Body.Data.$.schedule.
+- Update API DescribeTimeTriggerScalingRules: add response parameters Body.Data.$.schemaVersion.
+
+
 2026-12-02 Version: 1.6.7
 - Update API CreateInstanceV1: add request parameters body.BackendNodeGroups.$.nodeGroupName.
 - Update API CreateInstanceV1: add request parameters body.BackendNodeGroups.$.walDiskNumber.
