@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string CatalogUuid { get; set; }
 
         /// <summary>
-        /// <para>The database type. This parameter filters the results exactly by the database type of the data source associated with the catalog. The value is the uppercase name of the database type, such as MYSQL.</para>
+        /// <para>The database type. This parameter filters the results by the database type of the data source associated with the catalog. The value must be an uppercase database type name, such as MYSQL.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MYSQL</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string DbType { get; set; }
 
         /// <summary>
-        /// <para>The environment type. This parameter filters the results exactly by the environment of the associated data source. Valid values: product, pre, dev, test, sit, uat, pet, and stag.</para>
+        /// <para>The environment type. This parameter filters the results by the environment of the associated data source. Valid values: product, pre, dev, test, sit, uat, pet, stag.</para>
         /// 
         /// <b>Example:</b>
         /// <para>product</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. It matches the name, fully qualified name, and search name of the database, as well as the name or data source alias of the associated catalog.</para>
+        /// <para>The search keyword. This parameter matches the name, fully qualified name, and search name of the database, as well as the name or data source alias of the associated catalog.</para>
         /// 
         /// <b>Example:</b>
         /// <para>order</para>

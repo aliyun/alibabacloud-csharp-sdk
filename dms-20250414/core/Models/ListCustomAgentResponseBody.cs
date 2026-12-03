@@ -205,6 +205,24 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public ListCustomAgentResponseBodyDataContentExecutionConfig ExecutionConfig { get; set; }
                 public class ListCustomAgentResponseBodyDataContentExecutionConfig : TeaModel {
                     /// <summary>
+                    /// <para>The tendency of the agent to ask follow-up questions to clarify requirements. <b>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</b>. Valid values: [0, 1].
+                    /// The following are descriptions of some tendency values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</description></item>
+                    /// <item><description>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</description></item>
+                    /// <item><description>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</description></item>
+                    /// <item><description>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.</description></item>
+                    /// <item><description>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</description></item>
+                    /// </list>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1.0</para>
+                    /// </summary>
+                    [NameInMap("ClarificationTendency")]
+                    [Validation(Required=false)]
+                    public double? ClarificationTendency { get; set; }
+
+                    /// <summary>
                     /// <para>Specifies whether to prohibit appending data sources during the session.</para>
                     /// 
                     /// <b>Example:</b>

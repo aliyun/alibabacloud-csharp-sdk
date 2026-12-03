@@ -7878,7 +7878,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a database in Agentic DMS based on the database UUID.</para>
+        /// <para>Queries the details of a database in Agentic DMS by database UUID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7920,7 +7920,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a database in Agentic DMS based on the database UUID.</para>
+        /// <para>Queries the details of a database in Agentic DMS by database UUID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7962,7 +7962,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a database in Agentic DMS based on the database UUID.</para>
+        /// <para>Queries the details of a database in Agentic DMS by database UUID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7980,7 +7980,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a database in Agentic DMS based on the database UUID.</para>
+        /// <para>Queries the details of a database in Agentic DMS by database UUID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11626,7 +11626,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.</para>
+        /// <para>Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11688,7 +11688,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.</para>
+        /// <para>Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11750,7 +11750,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.</para>
+        /// <para>Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11768,7 +11768,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.</para>
+        /// <para>Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18502,7 +18502,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.</para>
+        /// <para>Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18564,7 +18564,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.</para>
+        /// <para>Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18626,7 +18626,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.</para>
+        /// <para>Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18644,7 +18644,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.</para>
+        /// <para>Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.</para>
         /// </summary>
         /// 
         /// <param name="request">

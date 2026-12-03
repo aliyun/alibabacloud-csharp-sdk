@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 {
     public class GetAgenticDatabaseResponseBody : TeaModel {
         /// <summary>
-        /// <para>The database details.</para>
+        /// <para>The details of the database.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public AgenticDatabase Data { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when an exception occurs during the request.</para>
+        /// <para>The error code returned when an exception occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the API call fails.</para>
+        /// <para>The error message returned when the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>67E910F2-4B62-5B0C-ACA3-7547695C****</para>
@@ -47,9 +47,9 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
         /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 

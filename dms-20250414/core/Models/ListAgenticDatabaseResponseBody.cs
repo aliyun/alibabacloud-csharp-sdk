@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public List<AgenticDatabase> Data { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when a request exception occurs.</para>
+        /// <para>The error code returned when an exception occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries returned per page in the current query.</para>
+        /// <para>The maximum number of entries returned per page in this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

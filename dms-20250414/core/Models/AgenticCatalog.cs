@@ -10,22 +10,25 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 {
     public class AgenticCatalog : TeaModel {
         /// <summary>
-        /// <para>The business attributes of the catalog, returned as key-value pairs. The following keys may be included:</para>
+        /// <para>The business property of the catalog, returned as key-value pairs. The following keys may be included:</para>
         /// <list type="bullet">
-        /// <item><description><b>ALIAS</b>: the alias of the data source</description></item>
-        /// <item><description><b>HOST</b>: the endpoint of the data source</description></item>
-        /// <item><description><b>PORT</b>: the connection port of the data source</description></item>
-        /// <item><description><b>ENV_TYPE</b>: the environment type of the data source</description></item>
-        /// <item><description><b>VERSION</b>: the database version of the data source</description></item>
-        /// <item><description><b>SYNC_ALIAS</b>: whether automatic synchronization of instance aliases is enabled</description></item>
+        /// <item><description><b>ALIAS</b>: The alias of the data source.</description></item>
+        /// <item><description><b>HOST</b>: The endpoint of the data source.</description></item>
+        /// <item><description><b>PORT</b>: The connection port of the data source.</description></item>
+        /// <item><description><b>ENV_TYPE</b>: The environment type of the data source.</description></item>
+        /// <item><description><b>VERSION</b>: The database version of the data source.</description></item>
+        /// <item><description><b>SYNC_ALIAS</b>: Specifies whether automatic synchronization of the instance alias is enabled.</description></item>
         /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;ALIAS&quot;:&quot;prod&quot;,&quot;SYNC_ALIAS&quot;:1}</para>
         /// </summary>
         [NameInMap("CatalogBizAttrs")]
         [Validation(Required=false)]
         public Dictionary<string, object> CatalogBizAttrs { get; set; }
 
         /// <summary>
-        /// <para>The type of the catalog. Valid values:</para>
+        /// <para>The catalog type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>JDBC</b>: relational database catalog</description></item>
         /// <item><description><b>DataLake</b>: data lake catalog</description></item>
@@ -91,6 +94,9 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>The extended properties of the catalog, returned as key-value pairs.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;env&quot;:&quot;prod&quot;}</para>
         /// </summary>
         [NameInMap("Properties")]
         [Validation(Required=false)]
@@ -107,12 +113,12 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The status of the catalog. Valid values:</para>
+        /// <para>The catalog state. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Normal. This value is set when the data source is created.</description></item>
         /// <item><description><b>-1</b>: Deleted. This value is set when the data source is deleted.</description></item>
         /// </list>
-        /// <para>Disabling a data source does not change the status of the catalog.</para>
+        /// <para>Disabling the data source does not change the catalog state.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

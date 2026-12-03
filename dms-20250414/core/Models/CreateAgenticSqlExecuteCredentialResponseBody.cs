@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <para>The AccessKey of the credential.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>ak_xxxxxxxx</para>
+            /// <para>0AHZ****</para>
             /// </summary>
             [NameInMap("AccessKey")]
             [Validation(Required=false)]
             public string AccessKey { get; set; }
 
             /// <summary>
-            /// <para>The AccessSecret of the credential. This value is returned only once when the credential is created. Keep it secure.</para>
+            /// <para>The AccessKey secret of the credential. This value is returned only once when the credential is created. Keep it secure.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxxxxxx</para>
+            /// <para>4nG8R****</para>
             /// </summary>
             [NameInMap("AccessSecret")]
             [Validation(Required=false)]
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>34E01EDD-6A16-4CF0-9541-C644D1BE01AA</para>
