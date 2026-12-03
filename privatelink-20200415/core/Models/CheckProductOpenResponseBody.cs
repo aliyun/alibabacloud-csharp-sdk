@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether PrivateLink is activated.</para>
-        /// <para>Only <b>true</b> is returned. The value indicates that PrivateLink is activated.</para>
+        /// <para>The activation status of PrivateLink.</para>
+        /// <para>The value can only be <b>true</b>, which indicates that PrivateLink is activated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

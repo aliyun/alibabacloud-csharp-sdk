@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class ListVpcEndpointConnectionsRequest : TeaModel {
         /// <summary>
-        /// <para>The state of the endpoint connection. Valid values:</para>
+        /// <para>The endpoint connection status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Pending</b>: The endpoint connection is being modified.</para>
+        /// <item><description><para><b>Pending</b>: Being modified.</para>
         /// </description></item>
-        /// <item><description><para><b>Connecting</b>: The endpoint connection is being established.</para>
+        /// <item><description><para><b>Connecting</b>: Connecting.</para>
         /// </description></item>
-        /// <item><description><para><b>Connected</b>: The endpoint is connected to the endpoint service.</para>
+        /// <item><description><para><b>Connected</b>: Connected.</para>
         /// </description></item>
-        /// <item><description><para><b>Disconnecting</b>: The endpoint is being disconnected from the endpoint service.</para>
+        /// <item><description><para><b>Disconnecting</b>: Disconnecting.</para>
         /// </description></item>
-        /// <item><description><para><b>Disconnected</b>: The endpoint is disconnected from the endpoint service.</para>
+        /// <item><description><para><b>Disconnected</b>: Disconnected.</para>
         /// </description></item>
-        /// <item><description><para><b>Deleting</b>: The endpoint connection is being deleted.</para>
+        /// <item><description><para><b>Deleting</b>: Being deleted.</para>
         /// </description></item>
-        /// <item><description><para><b>ServiceDeleted</b>: The corresponding endpoint service is deleted.</para>
+        /// <item><description><para><b>ServiceDeleted</b>: The corresponding endpoint service has been deleted.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string EndpointId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account to which the endpoint belongs.</para>
+        /// <para>The ID of the account to which the endpoint belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25346073170691****</para>
@@ -76,10 +76,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used for the next query. Valid values:</para>
+        /// <para>Specifies whether to include a token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>You do not need to specify this parameter for the first query or if no next query is to be sent.</description></item>
-        /// <item><description>If a next query is to be sent, set the value to the value of <b>NextToken</b> that is returned from the last API call.</description></item>
+        /// <item><description>Leave this parameter empty for the first query or if no next query exists.</description></item>
+        /// <item><description>If a next query exists, set this parameter to the NextToken value returned by the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -90,8 +90,8 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the endpoint connections that you want to query.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the region ID.</para>
+        /// <para>The region ID of the endpoint connections to query.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the service resource that is replaced in the smooth migration scenario.</para>
+        /// <para>The ID of the service resource that is replaced in a smooth migration of EPS resource scenario.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lb-hp32z1wp5peaoox2q****</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ReplacedResourceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the endpoint belongs.</para>
+        /// <para>The resource group ID of the endpoint to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmy*****</para>

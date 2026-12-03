@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class ListVpcEndpointServicesRequest : TeaModel {
         /// <summary>
-        /// <para>The IP address version. Valid values:</para>
+        /// <para>The IP version. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>IPv4</b>: IPv4 type.</para>
-        /// </description></item>
-        /// <item><description><para><b>DualStack</b>: Dual-stack type.</para>
-        /// </description></item>
+        /// <item><description><b>IPv4</b>: IPv4.</description></item>
+        /// <item><description><b>DualStack</b>: Dual-stack.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,9 +26,9 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>Specifies whether to automatically accept endpoint connections. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Automatically accept endpoint connections.</para>
+        /// <item><description><para><b>true</b>: Automatically accepts endpoint connections.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: Do not automatically accept endpoint connections.</para>
+        /// <item><description><para><b>false</b>: Does not automatically accept endpoint connections.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -42,7 +40,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? AutoAcceptEnabled { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page. Valid values: <b>1</b> to <b>1000</b>. Default value: <b>50</b>.</para>
+        /// <para>The number of entries to return on each page. Valid values: <b>1</b> to <b>1000</b>. Default value: <b>50</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -52,12 +50,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token for the next query. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Leave this parameter empty for the first query or when no further results exist.</para>
-        /// </description></item>
-        /// <item><description><para>If another query is needed, set this parameter to the NextToken value returned in the previous API call.</para>
-        /// </description></item>
+        /// <item><description>If this is the first query or no next query is to be sent, you do not need to specify this parameter.</description></item>
+        /// <item><description>If a next query is to be sent, set the value to the NextToken value returned from the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -68,8 +64,8 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the endpoint service is deployed.</para>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</para>
+        /// <para>The region ID of the endpoint service.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -102,9 +98,9 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>The business status of the endpoint service. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Normal</b>: The endpoint service is running as expected.</para>
+        /// <item><description><para><b>Normal</b>: Normal.</para>
         /// </description></item>
-        /// <item><description><para><b>FinancialLocked</b>: The endpoint service is locked due to an overdue payment.</para>
+        /// <item><description><para><b>FinancialLocked</b>: Locked due to overdue payment.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -136,15 +132,15 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceName { get; set; }
 
         /// <summary>
-        /// <para>The type of the service resource. Valid values:</para>
+        /// <para>The service resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>slb</b>: The service resource is a Classic Load Balancer (CLB) instance.</para>
+        /// <item><description><para><b>slb</b>: Classic Load Balancer (CLB) for traditional load balancing.</para>
         /// </description></item>
-        /// <item><description><para><b>alb</b>: The service resource is an Application Load Balancer (ALB) instance.</para>
+        /// <item><description><para><b>alb</b>: Application Load Balancer (ALB) for application load balancing.</para>
         /// </description></item>
-        /// <item><description><para><b>nlb</b>: The service resource is a Network Load Balancer (NLB) instance.</para>
+        /// <item><description><para><b>nlb</b>: Network Load Balancer (NLB) for network load balancing.</para>
         /// </description></item>
-        /// <item><description><para><b>gwlb</b>: The service resource is a Gateway Load Balancer (GWLB) instance.</para>
+        /// <item><description><para><b>gwlb</b>: Gateway Load Balancer (GWLB) for gateway load balancing.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -183,8 +179,8 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public List<ListVpcEndpointServicesRequestTag> Tag { get; set; }
         public class ListVpcEndpointServicesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the instance. You can specify up to 20 tag keys. The key cannot be an empty string.</para>
-            /// <para>The key can be up to 64 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.</para>
+            /// <para>The tag key can be up to 64 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceDept</para>
@@ -194,8 +190,8 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the instance. You can specify up to 20 tag values. The value can be an empty string.</para>
-            /// <para>The value can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.</para>
+            /// <para>The tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceJoshua</para>
@@ -207,12 +203,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether zonal affinity is enabled for domain name resolution. Valid values:</para>
+        /// <para>Specifies whether to support zone affinity for the endpoint domain name of the connected service. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Yes.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: No.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

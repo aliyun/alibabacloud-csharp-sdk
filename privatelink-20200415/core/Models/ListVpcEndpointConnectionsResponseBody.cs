@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class ListVpcEndpointConnectionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the endpoint connections.</para>
+        /// <para>The endpoint connection information.</para>
         /// </summary>
         [NameInMap("Connections")]
         [Validation(Required=false)]
@@ -27,21 +27,21 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public int? Bandwidth { get; set; }
 
             /// <summary>
-            /// <para>The state of the endpoint connection. Valid values:</para>
+            /// <para>The endpoint connection status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Pending</b>: The endpoint connection is being modified.</para>
+            /// <item><description><para><b>Pending</b>: Being modified.</para>
             /// </description></item>
-            /// <item><description><para><b>Connecting</b>: The endpoint connection is being established.</para>
+            /// <item><description><para><b>Connecting</b>: Connecting.</para>
             /// </description></item>
-            /// <item><description><para><b>Connected</b>: The endpoint is connected to the endpoint service.</para>
+            /// <item><description><para><b>Connected</b>: Connected.</para>
             /// </description></item>
-            /// <item><description><para><b>Disconnecting</b>: The endpoint is being disconnected from the endpoint service.</para>
+            /// <item><description><para><b>Disconnecting</b>: Disconnecting.</para>
             /// </description></item>
-            /// <item><description><para><b>Disconnected</b>: The endpoint is disconnected from the endpoint service.</para>
+            /// <item><description><para><b>Disconnected</b>: Disconnected.</para>
             /// </description></item>
-            /// <item><description><para><b>Deleting</b>: The endpoint connection is being deleted.</para>
+            /// <item><description><para><b>Deleting</b>: Being deleted.</para>
             /// </description></item>
-            /// <item><description><para><b>ServiceDeleted</b>: The corresponding endpoint service is deleted.</para>
+            /// <item><description><para><b>ServiceDeleted</b>: The corresponding endpoint service has been deleted.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string EndpointId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account to which the endpoint belongs.</para>
+            /// <para>The ID of the account to which the endpoint belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>25346073170691****</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string EndpointRegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the virtual private cloud (VPC) to which the endpoint belongs.</para>
+            /// <para>The VPC to which the endpoint belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-hp356stwkxg3fn2xe****</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string EndpointVpcId { get; set; }
 
             /// <summary>
-            /// <para>The time when the connection was modified.</para>
+            /// <para>The time when the connection was modified. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-09-28T10:34:46Z</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the resource group to which the endpoint belongs.</para>
+            /// <para>The resource group ID of the endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-acfmw353z35v***</para>
@@ -113,11 +113,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:</para>
+            /// <para>Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b></para>
+            /// <item><description><para><b>true</b>: Yes.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b></para>
+            /// <item><description><para><b>false</b>: No.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -150,9 +150,9 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 
             /// <summary>
             /// <list type="bullet">
-            /// <item><description><para>Scalability: automatic scaling. In this mode, the bandwidth configured for the endpoint connection does not take effect.</para>
+            /// <item><description><para>Scalability: automatic elastic scaling. In this mode, the connection bandwidth configured for the endpoint connection does not take effect.</para>
             /// </description></item>
-            /// <item><description><para>BandwidthLimit: the bandwidth limit of the endpoint connection. The bandwidth limit is the value of Bandwidth.</para>
+            /// <item><description><para>BandwidthLimit: the bandwidth limit of the endpoint connection. The bandwidth limit is the Bandwidth value.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public List<ListVpcEndpointConnectionsResponseBodyConnectionsZones> Zones { get; set; }
             public class ListVpcEndpointConnectionsResponseBodyConnectionsZones : TeaModel {
                 /// <summary>
-                /// <para>The endpoint ENI ID.</para>
+                /// <para>The endpoint elastic network interface (ENI) ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>eni-hp32lk0pyv6o94hs****</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
                 public string EniId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the endpoint ENI that is replaced in the smooth migration scenario.</para>
+                /// <para>The ID of the endpoint network interface controller (NIC) that is replaced in a smooth migration of EPS resource scenario.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>eni-hp32lk0pyv6o94hs****</para>
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
                 public string ReplacedEniId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the service resource that is replaced in the smooth migration scenario.</para>
+                /// <para>The ID of the service resource that is replaced in a smooth migration of EPS resource scenario.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>lb-hp32z1wp5peaoox2q****</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
                 public string VSwitchId { get; set; }
 
                 /// <summary>
-                /// <para>The domain name of the zone.</para>
+                /// <para>The zone domain name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ep-hp34jaz8ykl0exwt****-cn-huhehaote.epsrv-hp3vpx8yqxblby3i****.cn-huhehaote-b.privatelink.aliyuncs.com</para>
@@ -241,17 +241,17 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
                 public string ZoneId { get; set; }
 
                 /// <summary>
-                /// <para>The state of the zone. Valid values:</para>
+                /// <para>The status of the zone. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>Creating</b>: The zone is being created.</description></item>
-                /// <item><description><b>Wait</b>: The zone is waiting to be connected.</description></item>
-                /// <item><description><b>Connected</b>: The zone is connected.</description></item>
-                /// <item><description><b>Deleting</b>: The zone is being deleted.</description></item>
-                /// <item><description><b>Disconnecting</b>: The zone is being disconnected.</description></item>
-                /// <item><description><b>Disconnected</b>: The zone is disconnected.</description></item>
-                /// <item><description><b>Connecting</b>: The zone is being connected.</description></item>
-                /// <item><description><b>Migrating</b>: The zone is being migrated.</description></item>
-                /// <item><description><b>Migrated</b>: The zone is migrated.</description></item>
+                /// <item><description><b>Creating</b>: Being created.</description></item>
+                /// <item><description><b>Wait</b>: Waiting for connection.</description></item>
+                /// <item><description><b>Connected</b>: Connected.</description></item>
+                /// <item><description><b>Deleting</b>: Being deleted.</description></item>
+                /// <item><description><b>Disconnecting</b>: Disconnecting.</description></item>
+                /// <item><description><b>Disconnected</b>: Disconnected.</description></item>
+                /// <item><description><b>Connecting</b>: Connecting.</description></item>
+                /// <item><description><b>Migrating</b>: Being migrated.</description></item>
+                /// <item><description><b>Migrated</b>: Migrated.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -276,10 +276,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used for the next query. Valid values:</para>
+        /// <para>Indicates whether a token exists for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no next query is to be sent.</description></item>
-        /// <item><description>If a value of <b>NextToken</b> is returned, the value is the token that is used for the next query.</description></item>
+        /// <item><description>If NextToken is empty, no next query exists.</description></item>
+        /// <item><description>If NextToken is returned, the value indicates the token for the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -300,7 +300,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries returned in the endpoint connection list.</para>
+        /// <para>The total number of entries in the endpoint connection list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

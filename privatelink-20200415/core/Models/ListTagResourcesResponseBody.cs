@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class ListTagResourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</para>
+        /// <para>Specifies whether a next query token is available. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>If this is your first request and no next requests are to be performed, you do not need to specify this parameter.</para>
+        /// <item><description><para>If this is the first query or no next query is available, you do not need to specify this parameter.</para>
         /// </description></item>
-        /// <item><description><para>If a next request is to be performed, set the parameter to the value of NextToken that is returned from the last call.</para>
+        /// <item><description><para>If a next query is available, set the value to the <b>NextToken</b> value returned in the previous API call.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The resources to which the tags are added.</para>
+        /// <para>The information about the resources to which tags are bound.</para>
         /// </summary>
         [NameInMap("TagResources")]
         [Validation(Required=false)]
@@ -53,11 +53,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The type of the resource. Valid values:</para>
+            /// <para>The resource type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>vpcendpoint</b>: endpoint</para>
+            /// <item><description><para><b>vpcendpoint</b>: endpoint.                                </para>
             /// </description></item>
-            /// <item><description><para><b>vpcendpointservice</b>: endpoint service</para>
+            /// <item><description><para><b>vpcendpointservice</b>: endpoint service.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string ResourceType { get; set; }
 
             /// <summary>
-            /// <para>The key of tag N added to the resource.</para>
+            /// <para>The tag key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>endpoint</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string TagKey { get; set; }
 
             /// <summary>
-            /// <para>The value of tag N added to the resource.</para>
+            /// <para>The tag value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceJoshua</para>

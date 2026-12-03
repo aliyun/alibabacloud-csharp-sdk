@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class ListVpcEndpointSecurityGroupsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the endpoint that you want to query.</para>
+        /// <para>The ID of the endpoint to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string EndpointId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Valid values:<b>1</b> to <b>50</b>. Default value: <b>50</b>.</para>
+        /// <para>The number of entries per page. Valid values: <b>1</b> to <b>50</b>. Default value: <b>50</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -31,12 +31,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</para>
+        /// <para>Specifies whether there is a next query token. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>If this is your first request and no next requests are to be performed, you do not need to specify this parameter.</para>
-        /// </description></item>
-        /// <item><description><para>If a next request is to be performed, set the parameter to the value of <b>NextToken</b> that is returned from the last call.</para>
-        /// </description></item>
+        /// <item><description>Leave this parameter empty for the first query or when no next query exists.</description></item>
+        /// <item><description>If a next query exists, set this parameter to the <b>NextToken</b> value returned by the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,8 +45,8 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the endpoint that you want to query.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The region ID of the endpoint to query.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

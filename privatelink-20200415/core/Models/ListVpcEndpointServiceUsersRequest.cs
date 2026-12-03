@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class ListVpcEndpointServiceUsersRequest : TeaModel {
         /// <summary>
-        /// <para>The number of entries to return on each page. Valid values: <b>1 to 50</b>. Default value: <b>50</b>.</para>
+        /// <para>The number of entries per page. Valid values: <b>1</b> to <b>1000</b>. Default value: <b>50</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>If this is your first request and no next requests are to be performed, you do not need to specify this parameter.</para>
-        /// </description></item>
-        /// <item><description><para>If a next request is to be performed, set the value to the value of <b>NextToken</b> that is returned from the last call.</para>
-        /// </description></item>
+        /// <item><description>If this is the first query or no next query is required, leave this parameter empty.</description></item>
+        /// <item><description>If a next query is required, set this parameter to the <b>NextToken</b> value returned by the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,8 +34,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the endpoint service that you want to query.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The region ID of the endpoint service to query. You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,7 +45,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The endpoint service ID.</para>
+        /// <para>The ID of the endpoint service.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -59,20 +56,42 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account in the whitelist of the endpoint service.</para>
+        /// <para>Retrieves the service whitelist by Alibaba Cloud account ARN. This parameter takes effect only when UserListType is set to UserARNs. If you do not specify this parameter, all service whitelist entries in the UserARN format are returned. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><list type="bullet">
+        /// <item><description></description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>acs:ram:<em>:<Alibaba Cloud account UID>:</em>
+        /// Note: If you enter an Alibaba Cloud account UID for UserARN, the system automatically converts it to the ARN format. For example, if you enter 1234567890, the system automatically converts it to acs:ram:<em>:1234567890:</em>.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>12345678</para>
+        /// <para>acs:ram:<em>:1234567890:</em></para>
+        /// </summary>
+        [NameInMap("UserARN")]
+        [Validation(Required=false)]
+        public string UserARN { get; set; }
+
+        /// <summary>
+        /// <para>Retrieves the service whitelist by Alibaba Cloud account UID. This parameter takes effect only when UserListType is set to Users. If you do not specify this parameter, all service whitelist entries in the UID format are returned.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1234567890</para>
         /// </summary>
         [NameInMap("UserId")]
         [Validation(Required=false)]
         public long? UserId { get; set; }
 
         /// <summary>
-        /// <para>The type of the user list in the whitelist of the endpoint service.</para>
+        /// <para>The type of the service whitelist. We recommend that you use UserARNs. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Users: Filters by user ID and returns the Users list. This is the default value.</description></item>
+        /// <item><description>UserARNs: Filters by user ARN and returns the UserARNs list.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>Users</para>
+        /// <para>UserARNs</para>
         /// </summary>
         [NameInMap("UserListType")]
         [Validation(Required=false)]

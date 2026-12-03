@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class ListVpcEndpointServicesByEndUserRequest : TeaModel {
         /// <summary>
-        /// <para>The number of entries to return on each page. Valid values: <b>1</b> to <b>1000</b>. Default value: <b>50</b>.</para>
+        /// <para>The number of entries to return per page. Valid values: <b>1</b> to <b>1000</b>. Default value: <b>50</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token.</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>If this is your first request, do not specify this parameter.</para>
-        /// </description></item>
-        /// <item><description><para>If more results are available, set this parameter to the <b>NextToken</b> value from the previous response to retrieve the next page.</para>
-        /// </description></item>
+        /// <item><description>If this is the first query or no next query is to be sent, leave this parameter empty.</description></item>
+        /// <item><description>If a next query is to be sent, set this parameter to the <b>NextToken</b> value returned from the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -48,7 +46,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmy*****</para>
@@ -78,7 +76,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceName { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the endpoint service.</para>
+        /// <para>The ID of the region to which the endpoint service belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-beijing</para>
@@ -88,8 +86,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceRegionId { get; set; }
 
         /// <summary>
-        /// <para>The type of the endpoint service.</para>
-        /// <para>Only <b>Interface</b> is supported. An interface endpoint allows you to use Application Load Balancers (ALBs), Classic Load Balancers (CLBs), and Network Load Balancers (NLBs) as service resources.</para>
+        /// <para>The endpoint type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>Interface</b>: interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) service resource types.</description></item>
+        /// <item><description><b>GatewayLoadBalancer</b>: Gateway Load Balancer endpoint. You can add Gateway Load Balancer (GWLB) as a service resource.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Interface</para>
@@ -99,15 +100,15 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceType { get; set; }
 
         /// <summary>
-        /// <para>A list of tags to filter resources. You can specify up to 20 tags.</para>
+        /// <para>The list of tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<ListVpcEndpointServicesByEndUserRequestTag> Tag { get; set; }
         public class ListVpcEndpointServicesByEndUserRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag. The tag key cannot be an empty string.</para>
-            /// <para>The tag key can be up to 64 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c> and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.</para>
+            /// <para>The tag key can be up to 64 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceDept</para>
@@ -117,8 +118,8 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag. The tag value can be an empty string.</para>
-            /// <para>The tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c> and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.</para>
+            /// <para>The tag value can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceJoshua</para>

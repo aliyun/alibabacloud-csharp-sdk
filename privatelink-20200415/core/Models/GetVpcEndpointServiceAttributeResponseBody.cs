@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class GetVpcEndpointServiceAttributeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The IP address version. Valid values:</para>
+        /// <para>The IP version. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>IPv4</b>: The IPv4 address family.</para>
-        /// </description></item>
-        /// <item><description><para><b>DualStack</b>: The dual stack IP address family.</para>
-        /// </description></item>
+        /// <item><description><b>IPv4</b>: IPv4.</description></item>
+        /// <item><description><b>DualStack</b>: Dual-stack.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,9 +26,9 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>Specifies whether to automatically accept endpoint connections. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Endpoint connections are automatically accepted.</para>
+        /// <item><description><para><b>true</b>: Automatically accepts endpoint connections.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: Endpoint connections are not automatically accepted.</para>
+        /// <item><description><para><b>false</b>: Does not automatically accept endpoint connections.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -42,7 +40,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? AutoAcceptEnabled { get; set; }
 
         /// <summary>
-        /// <para>The default maximum bandwidth of an endpoint connection, in Mbps. Valid values are <b>100 to 10,240</b>.</para>
+        /// <para>The default connection bandwidth. Unit: Mbps. Valid values: <b>100 to 10240</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3072</para>
@@ -52,7 +50,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public int? ConnectBandwidth { get; set; }
 
         /// <summary>
-        /// <para>The time the service was created.</para>
+        /// <para>The time when the endpoint service was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-01-02T19:11:12Z</para>
@@ -62,7 +60,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The maximum bandwidth of the endpoint connection, in Mbps.</para>
+        /// <para>The maximum bandwidth of the endpoint connection. Unit: Mbps.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1024</para>
@@ -72,7 +70,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public int? MaxBandwidth { get; set; }
 
         /// <summary>
-        /// <para>The minimum bandwidth of the endpoint connection, in Mbps.</para>
+        /// <para>The minimum bandwidth of the endpoint connection. Unit: Mbps.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -82,12 +80,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public int? MinBandwidth { get; set; }
 
         /// <summary>
-        /// <para>The party that pays for the service. Valid values:</para>
+        /// <para>The payer. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Endpoint</b>: The service consumer.</para>
-        /// </description></item>
-        /// <item><description><para><b>EndpointService</b>: The service provider.</para>
-        /// </description></item>
+        /// <item><description><b>Endpoint</b>: The service consumer.</description></item>
+        /// <item><description><b>EndpointService</b>: The service provider.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -98,7 +94,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string Payer { get; set; }
 
         /// <summary>
-        /// <para>The region where the service is deployed.</para>
+        /// <para>The region to which the endpoint service belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-huhehaote</para>
@@ -128,11 +124,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The business status of the service. Valid values:</para>
+        /// <para>The business status of the endpoint service. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Normal</b>: The service is operating normally.</para>
+        /// <item><description><para><b>Normal</b>: Normal.</para>
         /// </description></item>
-        /// <item><description><para><b>FinancialLocked</b>: The endpoint service is locked due to an overdue payment.</para>
+        /// <item><description><para><b>FinancialLocked</b>: Locked due to overdue payments.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -144,7 +140,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceBusinessStatus { get; set; }
 
         /// <summary>
-        /// <para>The description of the service.</para>
+        /// <para>The description of the endpoint service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is my EndpointService.</para>
@@ -154,7 +150,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceDescription { get; set; }
 
         /// <summary>
-        /// <para>The domain name of the service.</para>
+        /// <para>The service domain name of the endpoint service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>epsrv-hp3vpx8yqxblby3i****.cn-huhehaote.privatelink.aliyuncs.com</para>
@@ -164,7 +160,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceDomain { get; set; }
 
         /// <summary>
-        /// <para>The ID of the service.</para>
+        /// <para>The ID of the endpoint service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>epsrv-hp3vpx8yqxblby3i****</para>
@@ -174,7 +170,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the service.</para>
+        /// <para>The name of the endpoint service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****</para>
@@ -184,16 +180,12 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceName { get; set; }
 
         /// <summary>
-        /// <para>The type of the service resource. Valid values:</para>
+        /// <para>The service resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>slb</b>: The service resource is a Classic Load Balancer (CLB).</para>
-        /// </description></item>
-        /// <item><description><para><b>alb</b>: The service resource is an Application Load Balancer (ALB).</para>
-        /// </description></item>
-        /// <item><description><para><b>nlb</b>: The service resource is a Network Load Balancer (NLB).</para>
-        /// </description></item>
-        /// <item><description><para><b>gwlb</b>: The service resource is a Gateway Load Balancer (GWLB).</para>
-        /// </description></item>
+        /// <item><description><b>slb</b>: The service resource type is Classic Load Balancer (CLB).</description></item>
+        /// <item><description><b>alb</b>: The service resource type is Application Load Balancer (ALB).</description></item>
+        /// <item><description><b>nlb</b>: The service resource type is Network Load Balancer (NLB).</description></item>
+        /// <item><description><b>gwlb</b>: The service resource type is Gateway Load Balancer (GWLB).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -204,15 +196,15 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceResourceType { get; set; }
 
         /// <summary>
-        /// <para>The status of the service. Valid values:</para>
+        /// <para>The status of the endpoint service. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Creating</b>: The service is being created.</para>
+        /// <item><description><para><b>Creating</b>: Creating.</para>
         /// </description></item>
-        /// <item><description><para><b>Pending</b>: The service is being updated.</para>
+        /// <item><description><para><b>Pending</b>: Updating.</para>
         /// </description></item>
-        /// <item><description><para><b>Active</b>: The service is available.</para>
+        /// <item><description><para><b>Active</b>: Active.</para>
         /// </description></item>
-        /// <item><description><para><b>Deleting</b>: The service is being deleted.</para>
+        /// <item><description><para><b>Deleting</b>: Deleting.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -226,12 +218,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>Specifies whether the service supports IPv6. Valid values:</para>
+        /// <para>Specifies whether the endpoint service supports IPv6. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The service supports IPv6.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b> (default): The service does not support IPv6.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b> (default): No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -243,12 +233,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? ServiceSupportIPv6 { get; set; }
 
         /// <summary>
-        /// <para>The endpoint type.</para>
+        /// <para>The endpoint type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Interface</b>: An interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) instances as service resources.</para>
-        /// </description></item>
-        /// <item><description><para><b>GatewayLoadBalancer</b>: A gateway endpoint. You can add Gateway Load Balancer (GWLB) instances as service resources.</para>
-        /// </description></item>
+        /// <item><description><b>Interface</b>: Interface endpoint. You can add service resource types such as Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB).</description></item>
+        /// <item><description><b>GatewayLoadBalancer</b>: Gateway Load Balancer endpoint (GWLBe). You can add Gateway Load Balancer (GWLB) as a service resource.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -259,19 +247,17 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceType { get; set; }
 
         /// <summary>
-        /// <para>The regions where the service is supported. Service consumers can create endpoint connections to the service from these regions.</para>
+        /// <para>The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.</para>
         /// </summary>
         [NameInMap("SupportedRegionSet")]
         [Validation(Required=false)]
         public List<GetVpcEndpointServiceAttributeResponseBodySupportedRegionSet> SupportedRegionSet { get; set; }
         public class GetVpcEndpointServiceAttributeResponseBodySupportedRegionSet : TeaModel {
             /// <summary>
-            /// <para>The business status of the endpoint service in the supported region. Valid values:</para>
+            /// <para>The business status of the region supported by the endpoint service. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Normal</b>: The service is operating normally in the supported region.</para>
-            /// </description></item>
-            /// <item><description><para><b>FinancialLocked</b>: The endpoint service is locked due to an overdue payment.</para>
-            /// </description></item>
+            /// <item><description><b>Normal</b>: Normal.</description></item>
+            /// <item><description><b>FinancialLocked</b>: Locked due to overdue payments.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -282,18 +268,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string RegionBusinessStatus { get; set; }
 
             /// <summary>
-            /// <para>The status of the endpoint service in the supported region. Valid values:</para>
+            /// <para>The status of the region supported by the endpoint service. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Pending</b>: The supported region is being modified.</para>
-            /// </description></item>
-            /// <item><description><para><b>Available</b>: The service is available in the supported region.</para>
-            /// </description></item>
-            /// <item><description><para><b>Deleting</b>: The supported region is being deleted.</para>
-            /// </description></item>
-            /// <item><description><para><b>Failed</b>: The service failed to be deployed in the supported region.</para>
-            /// </description></item>
-            /// <item><description><para><b>Closed</b>: The endpoint service is not available in the supported region.</para>
-            /// </description></item>
+            /// <item><description><b>Pending</b>: Updating.</description></item>
+            /// <item><description><b>Available</b>: Available.</description></item>
+            /// <item><description><b>Deleting</b>: Deleting.</description></item>
+            /// <item><description><b>Failed</b>: Failed.</description></item>
+            /// <item><description><b>Closed</b>: Closed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -304,13 +285,20 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string RegionServiceStatus { get; set; }
 
             /// <term><b>Obsolete</b></term>
+            /// 
+            /// <summary>
+            /// <para><b>[Deprecated]</b> This field is deprecated. To obtain the ID of the region supported by the endpoint service, refer to SupportedRegionId.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>cn-wulanchabu</para>
+            /// </summary>
             [NameInMap("ServiceRegionId")]
             [Validation(Required=false)]
             [Obsolete]
             public string ServiceRegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the supported region.</para>
+            /// <para>The ID of the region supported by the endpoint service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -322,12 +310,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether zone affinity is enabled. Valid values:</para>
+        /// <para>Specifies whether zone affinity is enabled for the endpoint domain name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b> (default): Zone affinity is enabled.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Zone affinity is disabled.</para>
-        /// </description></item>
+        /// <item><description><b>true</b> (default): Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -338,7 +324,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? ZoneAffinityEnabled { get; set; }
 
         /// <summary>
-        /// <para>The zones where the service is available.</para>
+        /// <para>The list of zones to which the service resources belong.</para>
         /// </summary>
         [NameInMap("Zones")]
         [Validation(Required=false)]

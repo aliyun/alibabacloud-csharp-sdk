@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class AddUserToVpcEndpointServiceRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. <b>ClientToken</b> can contain only ASCII characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c593ea1-3bea-11e9-b96b-88e9fe637760</para>
@@ -21,12 +20,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</para>
+        /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: performs a dry run and does not add the account to the service whitelist. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the check, the corresponding error is returned. If the request passes the check, the <c>DryRunOperation</c> error code is returned.</description></item>
+        /// <item><description><b>false</b> (default): sends a regular request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,7 +34,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the endpoint service. You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The ID of the region where you want to add an account to the service whitelist. You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,7 +45,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The endpoint service ID.</para>
+        /// <para>The ID of the endpoint service.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -59,20 +56,35 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceId { get; set; }
 
         /// <summary>
-        /// <para>The whitelist in the format of Aliyun Resource Name (ARN).</para>
+        /// <para>The service whitelist in ARN format. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><c>*</c>: grants permissions to all Alibaba Cloud accounts.</description></item>
+        /// <item><description><c>acs:ram:*:&lt;Alibaba Cloud account UID&gt;:*</c> (the Alibaba Cloud account UID is the UID of the Alibaba Cloud account): grants permissions to a specified Alibaba Cloud account, including all RAM users, groups, and roles under the account. Currently, only authorization at the Alibaba Cloud account granularity is supported, and granular access control for RAM users, groups, or roles is not supported.</description></item>
+        /// </list>
+        /// <para>Specify either UserARN or UserId. We recommend that you use UserARN.</para>
+        /// <remarks>
+        /// <para>Notice: If the input for UserARN is an Alibaba Cloud account UID, the system will automatically transform it to the ARN format. For example, if you enter 1234567890, the system will automatically transform it to <c>acs:ram:*:1234567890:*</c>.</para>
+        /// </remarks>
+        /// <remarks>
+        /// <para>Notice: If you specify the Settings for both UserId and UserARN, their semantics must be consistent. For example, if the UserId Settings is 1234567890 and you also specify the UserARN Settings, the UserARN Settings must be <c>acs:ram:*:1234567890:*</c> or 1234567890.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>acs:ram:<em>:<account-id>:</em></para>
+        /// <para>acs:ram:<em>:1234567890:</em></para>
         /// </summary>
         [NameInMap("UserARN")]
         [Validation(Required=false)]
         public string UserARN { get; set; }
 
         /// <summary>
-        /// <para>The account ID that you want to add to the whitelist.</para>
+        /// <para>The service whitelist in UID format. Enter the UID of the Alibaba Cloud account.</para>
+        /// <para>Specify either UserARN or UserId. We recommend that you use UserARN.</para>
+        /// <remarks>
+        /// <para>Notice: If both UserId and UserARN are specified, they must be semantically consistent. For example, if UserId is set to 1234567890 and UserARN is also specified, UserARN must be <c>acs:ram:*:1234567890:*</c> or 1234567890.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>132193271328****</para>
+        /// <para>1234567890</para>
         /// </summary>
         [NameInMap("UserId")]
         [Validation(Required=false)]

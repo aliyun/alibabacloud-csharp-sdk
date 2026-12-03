@@ -18,53 +18,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "Privatelink";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
-            this._endpointMap = new Dictionary<string, string>
-            {
-                {"cn-beijing", "privatelink.cn-beijing.aliyuncs.com"},
-                {"cn-zhengzhou-jva", "privatelink.cn-zhengzhou-jva.aliyuncs.com"},
-                {"cn-heyuan", "privatelink.cn-heyuan.aliyuncs.com"},
-                {"cn-zhangjiakou", "privatelink.cn-zhangjiakou.aliyuncs.com"},
-                {"ap-northeast-2", "privatelink.ap-northeast-2.aliyuncs.com"},
-                {"ap-northeast-1", "privatelink.ap-northeast-1.aliyuncs.com"},
-                {"ap-southeast-1", "privatelink.ap-southeast-1.aliyuncs.com"},
-                {"ap-southeast-2", "privatelink.ap-southeast-2.aliyuncs.com"},
-                {"ap-southeast-3", "privatelink.ap-southeast-3.aliyuncs.com"},
-                {"ap-southeast-5", "privatelink.ap-southeast-5.aliyuncs.com"},
-                {"ap-southeast-6", "privatelink.ap-southeast-6.aliyuncs.com"},
-                {"ap-southeast-7", "privatelink.ap-southeast-7.aliyuncs.com"},
-                {"ap-southeast-8", "privatelink.ap-southeast-8.aliyuncs.com"},
-                {"cn-zhongwei", "privatelink.cn-zhongwei.aliyuncs.com"},
-                {"cn-wulanchabu", "privatelink.cn-wulanchabu.aliyuncs.com"},
-                {"cn-qingdao", "privatelink.cn-qingdao.aliyuncs.com"},
-                {"cn-wuhan-lr", "privatelink.cn-wuhan-lr.aliyuncs.com"},
-                {"cn-shanghai", "privatelink.cn-shanghai.aliyuncs.com"},
-                {"cn-hongkong", "privatelink.cn-hongkong.aliyuncs.com"},
-                {"cn-shenzhen", "privatelink.cn-shenzhen.aliyuncs.com"},
-                {"cn-nanjing", "privatelink.cn-nanjing.aliyuncs.com"},
-                {"cn-fuzhou", "privatelink.cn-fuzhou.aliyuncs.com"},
-                {"cn-chengdu", "privatelink.cn-chengdu.aliyuncs.com"},
-                {"cn-guangzhou", "privatelink.cn-guangzhou.aliyuncs.com"},
-                {"cn-huhehaote", "privatelink.cn-huhehaote.aliyuncs.com"},
-                {"cn-hangzhou", "privatelink.cn-hangzhou.aliyuncs.com"},
-                {"us-southeast-1", "privatelink.us-southeast-1.aliyuncs.com"},
-                {"eu-west-1", "privatelink.eu-west-1.aliyuncs.com"},
-                {"eu-west-2", "privatelink.eu-west-2.aliyuncs.com"},
-                {"eu-central-1", "privatelink.eu-central-1.aliyuncs.com"},
-                {"us-east-1", "privatelink.us-east-1.aliyuncs.com"},
-                {"sa-east-1", "privatelink.sa-east-1.aliyuncs.com"},
-                {"us-west-1", "privatelink.us-west-1.aliyuncs.com"},
-                {"na-south-1", "privatelink.na-south-1.aliyuncs.com"},
-                {"me-east-1", "privatelink.me-east-1.aliyuncs.com"},
-                {"ap-south-1", "privatelink.ap-south-1.aliyuncs.com"},
-                {"me-central-1", "privatelink.me-central-1.aliyuncs.com"},
-                {"cn-shenzhen-finance-1", "privatelink.cn-shenzhen-finance-1.aliyuncs.com"},
-                {"cn-beijing-finance-1", "privatelink.cn-beijing-finance-1.aliyuncs.com"},
-                {"cn-shanghai-finance-1", "privatelink.cn-shanghai-finance-1.aliyuncs.com"},
-                {"cn-wulanchabu-gic-1", "privatelink.cn-wulanchabu-gic-1.aliyuncs.com"},
-                {"cn-heyuan-acdr-1", "privatelink.cn-heyuan-acdr-1.aliyuncs.com"},
-                {"cn-north-2-gov-1", "privatelink.cn-north-2-gov-1.aliyuncs.com"},
-            };
             CheckConfig(config);
             this._endpoint = GetEndpoint("privatelink", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -85,14 +42,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an account ID to the whitelist of an endpoint service.</para>
+        /// <para>Adds an account to the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you add an account ID to the whitelist of an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
-        /// <item><description>You cannot repeatedly call the <b>AddUserToVpcEndpointService</b> operation to add the ID of an Alibaba Cloud account to the whitelist of an endpoint service within a specified period of time.</description></item>
+        /// <item><description>Before adding an account to the service whitelist, ensure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>AddUserToVpcEndpointService</b> operation does not support concurrent additions of accounts to the service whitelist within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -159,14 +116,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an account ID to the whitelist of an endpoint service.</para>
+        /// <para>Adds an account to the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you add an account ID to the whitelist of an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
-        /// <item><description>You cannot repeatedly call the <b>AddUserToVpcEndpointService</b> operation to add the ID of an Alibaba Cloud account to the whitelist of an endpoint service within a specified period of time.</description></item>
+        /// <item><description>Before adding an account to the service whitelist, ensure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>AddUserToVpcEndpointService</b> operation does not support concurrent additions of accounts to the service whitelist within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -233,14 +190,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an account ID to the whitelist of an endpoint service.</para>
+        /// <para>Adds an account to the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you add an account ID to the whitelist of an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
-        /// <item><description>You cannot repeatedly call the <b>AddUserToVpcEndpointService</b> operation to add the ID of an Alibaba Cloud account to the whitelist of an endpoint service within a specified period of time.</description></item>
+        /// <item><description>Before adding an account to the service whitelist, ensure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>AddUserToVpcEndpointService</b> operation does not support concurrent additions of accounts to the service whitelist within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -259,14 +216,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an account ID to the whitelist of an endpoint service.</para>
+        /// <para>Adds an account to the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you add an account ID to the whitelist of an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
-        /// <item><description>You cannot repeatedly call the <b>AddUserToVpcEndpointService</b> operation to add the ID of an Alibaba Cloud account to the whitelist of an endpoint service within a specified period of time.</description></item>
+        /// <item><description>Before adding an account to the service whitelist, ensure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>AddUserToVpcEndpointService</b> operation does not support concurrent additions of accounts to the service whitelist within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -291,12 +248,12 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AddZoneToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the state of the zone.<list type="bullet">
-        /// <item><description>If the zone is in the <b>Creating</b> state, the zone is being added.</description></item>
-        /// <item><description>If the zone is in the Wait state, the zone is added.</description></item>
+        /// <item><description><b>AddZoneToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint zone has not been added yet. The system adds the zone in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the status of the endpoint zone:<list type="bullet">
+        /// <item><description>If the endpoint zone is in the <b>Creating</b> state, the endpoint zone is being added.</description></item>
+        /// <item><description>If you can find the zone in the endpoint, the endpoint zone has been added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>AddZoneToVpcEndpoint</b> operation to add a zone to an endpoint within a specified period of time.</description></item>
+        /// <item><description><b>AddZoneToVpcEndpoint</b> does not support concurrently adding zones to the same endpoint instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -377,12 +334,12 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AddZoneToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the state of the zone.<list type="bullet">
-        /// <item><description>If the zone is in the <b>Creating</b> state, the zone is being added.</description></item>
-        /// <item><description>If the zone is in the Wait state, the zone is added.</description></item>
+        /// <item><description><b>AddZoneToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint zone has not been added yet. The system adds the zone in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the status of the endpoint zone:<list type="bullet">
+        /// <item><description>If the endpoint zone is in the <b>Creating</b> state, the endpoint zone is being added.</description></item>
+        /// <item><description>If you can find the zone in the endpoint, the endpoint zone has been added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>AddZoneToVpcEndpoint</b> operation to add a zone to an endpoint within a specified period of time.</description></item>
+        /// <item><description><b>AddZoneToVpcEndpoint</b> does not support concurrently adding zones to the same endpoint instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -463,12 +420,12 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AddZoneToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the state of the zone.<list type="bullet">
-        /// <item><description>If the zone is in the <b>Creating</b> state, the zone is being added.</description></item>
-        /// <item><description>If the zone is in the Wait state, the zone is added.</description></item>
+        /// <item><description><b>AddZoneToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint zone has not been added yet. The system adds the zone in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the status of the endpoint zone:<list type="bullet">
+        /// <item><description>If the endpoint zone is in the <b>Creating</b> state, the endpoint zone is being added.</description></item>
+        /// <item><description>If you can find the zone in the endpoint, the endpoint zone has been added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>AddZoneToVpcEndpoint</b> operation to add a zone to an endpoint within a specified period of time.</description></item>
+        /// <item><description><b>AddZoneToVpcEndpoint</b> does not support concurrently adding zones to the same endpoint instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -493,12 +450,12 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AddZoneToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the state of the zone.<list type="bullet">
-        /// <item><description>If the zone is in the <b>Creating</b> state, the zone is being added.</description></item>
-        /// <item><description>If the zone is in the Wait state, the zone is added.</description></item>
+        /// <item><description><b>AddZoneToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint zone has not been added yet. The system adds the zone in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the status of the endpoint zone:<list type="bullet">
+        /// <item><description>If the endpoint zone is in the <b>Creating</b> state, the endpoint zone is being added.</description></item>
+        /// <item><description>If you can find the zone in the endpoint, the endpoint zone has been added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>AddZoneToVpcEndpoint</b> operation to add a zone to an endpoint within a specified period of time.</description></item>
+        /// <item><description><b>AddZoneToVpcEndpoint</b> does not support concurrently adding zones to the same endpoint instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -517,13 +474,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a service resource to an endpoint service.</para>
+        /// <para>Adds a service resource to an endpoint service by calling the AttachResourceToVpcEndpointService operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you add a service resource to an endpoint service, ensure that the endpoint service is in the <b>Active</b> state. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
+        /// <item><description>Before you add a service resource to an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
         /// <item><description>The <b>AttachResourceToVpcEndpointService</b> operation does not support concurrently adding service resources to the same endpoint service instance.</description></item>
         /// </list>
         /// </description>
@@ -595,13 +552,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a service resource to an endpoint service.</para>
+        /// <para>Adds a service resource to an endpoint service by calling the AttachResourceToVpcEndpointService operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you add a service resource to an endpoint service, ensure that the endpoint service is in the <b>Active</b> state. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
+        /// <item><description>Before you add a service resource to an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
         /// <item><description>The <b>AttachResourceToVpcEndpointService</b> operation does not support concurrently adding service resources to the same endpoint service instance.</description></item>
         /// </list>
         /// </description>
@@ -673,13 +630,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a service resource to an endpoint service.</para>
+        /// <para>Adds a service resource to an endpoint service by calling the AttachResourceToVpcEndpointService operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you add a service resource to an endpoint service, ensure that the endpoint service is in the <b>Active</b> state. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
+        /// <item><description>Before you add a service resource to an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
         /// <item><description>The <b>AttachResourceToVpcEndpointService</b> operation does not support concurrently adding service resources to the same endpoint service instance.</description></item>
         /// </list>
         /// </description>
@@ -699,13 +656,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a service resource to an endpoint service.</para>
+        /// <para>Adds a service resource to an endpoint service by calling the AttachResourceToVpcEndpointService operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you add a service resource to an endpoint service, ensure that the endpoint service is in the <b>Active</b> state. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
+        /// <item><description>Before you add a service resource to an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
         /// <item><description>The <b>AttachResourceToVpcEndpointService</b> operation does not support concurrently adding service resources to the same endpoint service instance.</description></item>
         /// </list>
         /// </description>
@@ -725,18 +682,18 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates an endpoint with a security group.</para>
+        /// <para>Calls the AttachSecurityGroupToVpcEndpoint operation to add an endpoint to a security group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> operation to query the state of the endpoint.<list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being associated with the security group.</description></item>
-        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is associated with the security group.</description></item>
+        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the status of the endpoint:<list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being added.</description></item>
+        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>AttachSecurityGroupToVpcEndpoint</b> operation to associate an endpoint with a security group within a specified period of time.</description></item>
+        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> does not support concurrently adding the same endpoint instance to a security group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -799,18 +756,18 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates an endpoint with a security group.</para>
+        /// <para>Calls the AttachSecurityGroupToVpcEndpoint operation to add an endpoint to a security group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> operation to query the state of the endpoint.<list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being associated with the security group.</description></item>
-        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is associated with the security group.</description></item>
+        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the status of the endpoint:<list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being added.</description></item>
+        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>AttachSecurityGroupToVpcEndpoint</b> operation to associate an endpoint with a security group within a specified period of time.</description></item>
+        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> does not support concurrently adding the same endpoint instance to a security group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -873,18 +830,18 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates an endpoint with a security group.</para>
+        /// <para>Calls the AttachSecurityGroupToVpcEndpoint operation to add an endpoint to a security group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> operation to query the state of the endpoint.<list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being associated with the security group.</description></item>
-        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is associated with the security group.</description></item>
+        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the status of the endpoint:<list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being added.</description></item>
+        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>AttachSecurityGroupToVpcEndpoint</b> operation to associate an endpoint with a security group within a specified period of time.</description></item>
+        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> does not support concurrently adding the same endpoint instance to a security group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -903,18 +860,18 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates an endpoint with a security group.</para>
+        /// <para>Calls the AttachSecurityGroupToVpcEndpoint operation to add an endpoint to a security group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> operation to query the state of the endpoint.<list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being associated with the security group.</description></item>
-        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is associated with the security group.</description></item>
+        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the status of the endpoint:<list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being added.</description></item>
+        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>AttachSecurityGroupToVpcEndpoint</b> operation to associate an endpoint with a security group within a specified period of time.</description></item>
+        /// <item><description><b>AttachSecurityGroupToVpcEndpoint</b> does not support concurrently adding the same endpoint instance to a security group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -933,7 +890,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a resource group.</para>
+        /// <para>Changes the resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -983,7 +940,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a resource group.</para>
+        /// <para>Changes the resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1033,7 +990,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a resource group.</para>
+        /// <para>Changes the resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1051,7 +1008,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a resource group.</para>
+        /// <para>Changes the resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1069,7 +1026,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether PrivateLink is activated.</para>
+        /// <para>Calls the CheckProductOpen operation to query whether PrivateLink is activated.</para>
         /// </summary>
         /// 
         /// <param name="runtime">
@@ -1099,7 +1056,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether PrivateLink is activated.</para>
+        /// <para>Calls the CheckProductOpen operation to query whether PrivateLink is activated.</para>
         /// </summary>
         /// 
         /// <param name="runtime">
@@ -1129,7 +1086,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether PrivateLink is activated.</para>
+        /// <para>Calls the CheckProductOpen operation to query whether PrivateLink is activated.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -1143,7 +1100,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether PrivateLink is activated.</para>
+        /// <para>Calls the CheckProductOpen operation to query whether PrivateLink is activated.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -1162,7 +1119,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>CreateVpcEndpoint</em>* is an asynchronous operation. After you send a request, the system returns an instance ID, but the endpoint is not yet created. The background node is still in progress. You can invoke <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the creation status of the endpoint:</para>
+        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
+        /// <list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
+        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -1289,7 +1250,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>CreateVpcEndpoint</em>* is an asynchronous operation. After you send a request, the system returns an instance ID, but the endpoint is not yet created. The background node is still in progress. You can invoke <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the creation status of the endpoint:</para>
+        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
+        /// <list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
+        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -1416,7 +1381,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>CreateVpcEndpoint</em>* is an asynchronous operation. After you send a request, the system returns an instance ID, but the endpoint is not yet created. The background node is still in progress. You can invoke <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the creation status of the endpoint:</para>
+        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
+        /// <list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
+        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -1439,7 +1408,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>CreateVpcEndpoint</em>* is an asynchronous operation. After you send a request, the system returns an instance ID, but the endpoint is not yet created. The background node is still in progress. You can invoke <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the creation status of the endpoint:</para>
+        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
+        /// <list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
+        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -1464,7 +1437,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you create an endpoint service, make sure that you have created a load balancing resource that supports PrivateLink. For more information, see <a href="https://help.aliyun.com/document_detail/174064.html">Create a load balancer instance</a>.</description></item>
-        /// <item><description><b>CreateVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns an instance ID, but the endpoint service is not yet created. The background node is still running. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<list type="bullet">
+        /// <item><description><b>CreateVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns an instance ID while the endpoint service is being created as a background node. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<list type="bullet">
         /// <item><description>If the endpoint service is in the <b>Creating</b> state, the endpoint service is being created.</description></item>
         /// <item><description>If the endpoint service is in the <b>Active</b> state, the endpoint service is created.</description></item>
         /// </list>
@@ -1574,7 +1547,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you create an endpoint service, make sure that you have created a load balancing resource that supports PrivateLink. For more information, see <a href="https://help.aliyun.com/document_detail/174064.html">Create a load balancer instance</a>.</description></item>
-        /// <item><description><b>CreateVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns an instance ID, but the endpoint service is not yet created. The background node is still running. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<list type="bullet">
+        /// <item><description><b>CreateVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns an instance ID while the endpoint service is being created as a background node. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<list type="bullet">
         /// <item><description>If the endpoint service is in the <b>Creating</b> state, the endpoint service is being created.</description></item>
         /// <item><description>If the endpoint service is in the <b>Active</b> state, the endpoint service is created.</description></item>
         /// </list>
@@ -1684,7 +1657,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you create an endpoint service, make sure that you have created a load balancing resource that supports PrivateLink. For more information, see <a href="https://help.aliyun.com/document_detail/174064.html">Create a load balancer instance</a>.</description></item>
-        /// <item><description><b>CreateVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns an instance ID, but the endpoint service is not yet created. The background node is still running. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<list type="bullet">
+        /// <item><description><b>CreateVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns an instance ID while the endpoint service is being created as a background node. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<list type="bullet">
         /// <item><description>If the endpoint service is in the <b>Creating</b> state, the endpoint service is being created.</description></item>
         /// <item><description>If the endpoint service is in the <b>Active</b> state, the endpoint service is created.</description></item>
         /// </list>
@@ -1714,7 +1687,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you create an endpoint service, make sure that you have created a load balancing resource that supports PrivateLink. For more information, see <a href="https://help.aliyun.com/document_detail/174064.html">Create a load balancer instance</a>.</description></item>
-        /// <item><description><b>CreateVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns an instance ID, but the endpoint service is not yet created. The background node is still running. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<list type="bullet">
+        /// <item><description><b>CreateVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns an instance ID while the endpoint service is being created as a background node. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<list type="bullet">
         /// <item><description>If the endpoint service is in the <b>Creating</b> state, the endpoint service is being created.</description></item>
         /// <item><description>If the endpoint service is in the <b>Active</b> state, the endpoint service is created.</description></item>
         /// </list>
@@ -1743,10 +1716,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete an endpoint, make sure that all zones associated with the endpoint have been deleted.</description></item>
-        /// <item><description><b>DeleteVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and deletes the endpoint in the background. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint.<list type="bullet">
-        /// <item><description>If the endpoint status is <b>Deleting</b>, the endpoint is being deleted.</description></item>
-        /// <item><description>If the endpoint cannot be queried, the endpoint has been deleted.</description></item>
+        /// <item><description>Before deleting an endpoint, delete the zones that have been added to the endpoint.</description></item>
+        /// <item><description><b>DeleteVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the deletion status of the endpoint:<list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Deleting</b> state, the endpoint is being deleted.</description></item>
+        /// <item><description>If the specified endpoint cannot be found, the endpoint is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -1813,10 +1786,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete an endpoint, make sure that all zones associated with the endpoint have been deleted.</description></item>
-        /// <item><description><b>DeleteVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and deletes the endpoint in the background. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint.<list type="bullet">
-        /// <item><description>If the endpoint status is <b>Deleting</b>, the endpoint is being deleted.</description></item>
-        /// <item><description>If the endpoint cannot be queried, the endpoint has been deleted.</description></item>
+        /// <item><description>Before deleting an endpoint, delete the zones that have been added to the endpoint.</description></item>
+        /// <item><description><b>DeleteVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the deletion status of the endpoint:<list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Deleting</b> state, the endpoint is being deleted.</description></item>
+        /// <item><description>If the specified endpoint cannot be found, the endpoint is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -1883,10 +1856,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete an endpoint, make sure that all zones associated with the endpoint have been deleted.</description></item>
-        /// <item><description><b>DeleteVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and deletes the endpoint in the background. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint.<list type="bullet">
-        /// <item><description>If the endpoint status is <b>Deleting</b>, the endpoint is being deleted.</description></item>
-        /// <item><description>If the endpoint cannot be queried, the endpoint has been deleted.</description></item>
+        /// <item><description>Before deleting an endpoint, delete the zones that have been added to the endpoint.</description></item>
+        /// <item><description><b>DeleteVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the deletion status of the endpoint:<list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Deleting</b> state, the endpoint is being deleted.</description></item>
+        /// <item><description>If the specified endpoint cannot be found, the endpoint is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -1913,10 +1886,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete an endpoint, make sure that all zones associated with the endpoint have been deleted.</description></item>
-        /// <item><description><b>DeleteVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and deletes the endpoint in the background. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint.<list type="bullet">
-        /// <item><description>If the endpoint status is <b>Deleting</b>, the endpoint is being deleted.</description></item>
-        /// <item><description>If the endpoint cannot be queried, the endpoint has been deleted.</description></item>
+        /// <item><description>Before deleting an endpoint, delete the zones that have been added to the endpoint.</description></item>
+        /// <item><description><b>DeleteVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the deletion status of the endpoint:<list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Deleting</b> state, the endpoint is being deleted.</description></item>
+        /// <item><description>If the specified endpoint cannot be found, the endpoint is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -1943,13 +1916,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete an endpoint service, you must disconnect the endpoint from the endpoint service and remove the service resources.</description></item>
-        /// <item><description><b>DeleteVpcEndpointService</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> operation to check whether the endpoint service is deleted.<list type="bullet">
+        /// <item><description>Before you delete an endpoint service, disconnect endpoint connections and remove service resources.</description></item>
+        /// <item><description><b>DeleteVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the deletion status of the endpoint service:<list type="bullet">
         /// <item><description>If the endpoint service is in the <b>Deleting</b> state, the endpoint service is being deleted.</description></item>
-        /// <item><description>If the endpoint service cannot be queried, the endpoint service is deleted.</description></item>
+        /// <item><description>If the endpoint service cannot be found, the endpoint service is deleted.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DeleteVpcEndpointService</b> operation to delete an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.</description></item>
+        /// <item><description><b>DeleteVpcEndpointService</b> does not support concurrent deletion of endpoint services within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2014,13 +1987,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete an endpoint service, you must disconnect the endpoint from the endpoint service and remove the service resources.</description></item>
-        /// <item><description><b>DeleteVpcEndpointService</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> operation to check whether the endpoint service is deleted.<list type="bullet">
+        /// <item><description>Before you delete an endpoint service, disconnect endpoint connections and remove service resources.</description></item>
+        /// <item><description><b>DeleteVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the deletion status of the endpoint service:<list type="bullet">
         /// <item><description>If the endpoint service is in the <b>Deleting</b> state, the endpoint service is being deleted.</description></item>
-        /// <item><description>If the endpoint service cannot be queried, the endpoint service is deleted.</description></item>
+        /// <item><description>If the endpoint service cannot be found, the endpoint service is deleted.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DeleteVpcEndpointService</b> operation to delete an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.</description></item>
+        /// <item><description><b>DeleteVpcEndpointService</b> does not support concurrent deletion of endpoint services within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2085,13 +2058,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete an endpoint service, you must disconnect the endpoint from the endpoint service and remove the service resources.</description></item>
-        /// <item><description><b>DeleteVpcEndpointService</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> operation to check whether the endpoint service is deleted.<list type="bullet">
+        /// <item><description>Before you delete an endpoint service, disconnect endpoint connections and remove service resources.</description></item>
+        /// <item><description><b>DeleteVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the deletion status of the endpoint service:<list type="bullet">
         /// <item><description>If the endpoint service is in the <b>Deleting</b> state, the endpoint service is being deleted.</description></item>
-        /// <item><description>If the endpoint service cannot be queried, the endpoint service is deleted.</description></item>
+        /// <item><description>If the endpoint service cannot be found, the endpoint service is deleted.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DeleteVpcEndpointService</b> operation to delete an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.</description></item>
+        /// <item><description><b>DeleteVpcEndpointService</b> does not support concurrent deletion of endpoint services within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2116,13 +2089,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete an endpoint service, you must disconnect the endpoint from the endpoint service and remove the service resources.</description></item>
-        /// <item><description><b>DeleteVpcEndpointService</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> operation to check whether the endpoint service is deleted.<list type="bullet">
+        /// <item><description>Before you delete an endpoint service, disconnect endpoint connections and remove service resources.</description></item>
+        /// <item><description><b>DeleteVpcEndpointService</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the deletion status of the endpoint service:<list type="bullet">
         /// <item><description>If the endpoint service is in the <b>Deleting</b> state, the endpoint service is being deleted.</description></item>
-        /// <item><description>If the endpoint service cannot be queried, the endpoint service is deleted.</description></item>
+        /// <item><description>If the endpoint service cannot be found, the endpoint service is deleted.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DeleteVpcEndpointService</b> operation to delete an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.</description></item>
+        /// <item><description><b>DeleteVpcEndpointService</b> does not support concurrent deletion of endpoint services within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2141,7 +2114,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support PrivateLink.</para>
+        /// <para>Queries the regions supported by PrivateLink.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2191,7 +2164,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support PrivateLink.</para>
+        /// <para>Queries the regions supported by PrivateLink.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2241,7 +2214,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support PrivateLink.</para>
+        /// <para>Queries the regions supported by PrivateLink.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2259,7 +2232,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support PrivateLink.</para>
+        /// <para>Queries the regions supported by PrivateLink.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2429,14 +2402,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a service resource from an endpoint service.</para>
+        /// <para>Calls the DetachResourceFromVpcEndpointService operation to remove a service resource from an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <b>Active</b> status. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
-        /// <item><description>The <b>DetachResourceFromVpcEndpointService</b> operation does not support the concurrent removal of service resources from the same endpoint service instance.</description></item>
+        /// <item><description>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>DetachResourceFromVpcEndpointService</b> operation does not support concurrent removal of service resources from the same endpoint service instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2507,14 +2480,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a service resource from an endpoint service.</para>
+        /// <para>Calls the DetachResourceFromVpcEndpointService operation to remove a service resource from an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <b>Active</b> status. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
-        /// <item><description>The <b>DetachResourceFromVpcEndpointService</b> operation does not support the concurrent removal of service resources from the same endpoint service instance.</description></item>
+        /// <item><description>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>DetachResourceFromVpcEndpointService</b> operation does not support concurrent removal of service resources from the same endpoint service instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2585,14 +2558,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a service resource from an endpoint service.</para>
+        /// <para>Calls the DetachResourceFromVpcEndpointService operation to remove a service resource from an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <b>Active</b> status. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
-        /// <item><description>The <b>DetachResourceFromVpcEndpointService</b> operation does not support the concurrent removal of service resources from the same endpoint service instance.</description></item>
+        /// <item><description>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>DetachResourceFromVpcEndpointService</b> operation does not support concurrent removal of service resources from the same endpoint service instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2611,14 +2584,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a service resource from an endpoint service.</para>
+        /// <para>Calls the DetachResourceFromVpcEndpointService operation to remove a service resource from an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <b>Active</b> status. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</description></item>
-        /// <item><description>The <b>DetachResourceFromVpcEndpointService</b> operation does not support the concurrent removal of service resources from the same endpoint service instance.</description></item>
+        /// <item><description>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <b>Active</b> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>DetachResourceFromVpcEndpointService</b> operation does not support concurrent removal of service resources from the same endpoint service instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2637,18 +2610,20 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates an endpoint from a security group.</para>
+        /// <para>Removes an endpoint from a security group by calling the DetachSecurityGroupFromVpcEndpoint operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>DetachSecurityGroupFromVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to check whether the endpoint is disassociated from the security group.<list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being disassociated from the security group.</description></item>
-        /// <item><description>If you cannot query the endpoint in the security group, the endpoint is disassociated from the security group.</description></item>
+        /// <item><description><para><b>DetachSecurityGroupFromVpcEndpoint</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint has not yet been removed from the security group. The removal task continues in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the removal status of the endpoint:</para>
+        /// <list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being removed.</description></item>
+        /// <item><description>If the endpoint cannot be found in the security group, the endpoint has been removed.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DetachSecurityGroupFromVpcEndpoint</b> operation to disassociate an endpoint from a security group within a specified period of time.</description></item>
+        /// <item><description><para><b>DetachSecurityGroupFromVpcEndpoint</b> does not support concurrently removing the same endpoint instance from a security group.</para>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -2711,18 +2686,20 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates an endpoint from a security group.</para>
+        /// <para>Removes an endpoint from a security group by calling the DetachSecurityGroupFromVpcEndpoint operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>DetachSecurityGroupFromVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to check whether the endpoint is disassociated from the security group.<list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being disassociated from the security group.</description></item>
-        /// <item><description>If you cannot query the endpoint in the security group, the endpoint is disassociated from the security group.</description></item>
+        /// <item><description><para><b>DetachSecurityGroupFromVpcEndpoint</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint has not yet been removed from the security group. The removal task continues in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the removal status of the endpoint:</para>
+        /// <list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being removed.</description></item>
+        /// <item><description>If the endpoint cannot be found in the security group, the endpoint has been removed.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DetachSecurityGroupFromVpcEndpoint</b> operation to disassociate an endpoint from a security group within a specified period of time.</description></item>
+        /// <item><description><para><b>DetachSecurityGroupFromVpcEndpoint</b> does not support concurrently removing the same endpoint instance from a security group.</para>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -2785,18 +2762,20 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates an endpoint from a security group.</para>
+        /// <para>Removes an endpoint from a security group by calling the DetachSecurityGroupFromVpcEndpoint operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>DetachSecurityGroupFromVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to check whether the endpoint is disassociated from the security group.<list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being disassociated from the security group.</description></item>
-        /// <item><description>If you cannot query the endpoint in the security group, the endpoint is disassociated from the security group.</description></item>
+        /// <item><description><para><b>DetachSecurityGroupFromVpcEndpoint</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint has not yet been removed from the security group. The removal task continues in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the removal status of the endpoint:</para>
+        /// <list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being removed.</description></item>
+        /// <item><description>If the endpoint cannot be found in the security group, the endpoint has been removed.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DetachSecurityGroupFromVpcEndpoint</b> operation to disassociate an endpoint from a security group within a specified period of time.</description></item>
+        /// <item><description><para><b>DetachSecurityGroupFromVpcEndpoint</b> does not support concurrently removing the same endpoint instance from a security group.</para>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -2815,18 +2794,20 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates an endpoint from a security group.</para>
+        /// <para>Removes an endpoint from a security group by calling the DetachSecurityGroupFromVpcEndpoint operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>DetachSecurityGroupFromVpcEndpoint</b> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to check whether the endpoint is disassociated from the security group.<list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being disassociated from the security group.</description></item>
-        /// <item><description>If you cannot query the endpoint in the security group, the endpoint is disassociated from the security group.</description></item>
+        /// <item><description><para><b>DetachSecurityGroupFromVpcEndpoint</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint has not yet been removed from the security group. The removal task continues in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the removal status of the endpoint:</para>
+        /// <list type="bullet">
+        /// <item><description>If the endpoint is in the <b>Pending</b> state, the endpoint is being removed.</description></item>
+        /// <item><description>If the endpoint cannot be found in the security group, the endpoint has been removed.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DetachSecurityGroupFromVpcEndpoint</b> operation to disassociate an endpoint from a security group within a specified period of time.</description></item>
+        /// <item><description><para><b>DetachSecurityGroupFromVpcEndpoint</b> does not support concurrently removing the same endpoint instance from a security group.</para>
+        /// </description></item>
         /// </list>
         /// </description>
         /// 
@@ -3053,19 +3034,19 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Closes connections in an endpoint zone.</para>
+        /// <para>Calls the DisableVpcEndpointZoneConnection operation to disconnect an endpoint zone connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only when the state of the endpoint is <b>Connected</b> and the state of the zone associated with the endpoint is <b>Connected</b> or <b>Migrated</b>.</description></item>
-        /// <item><description><b>DisableVpcEndpointZoneConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the status of the task.<list type="bullet">
-        /// <item><description>If the zone is in the <b>Disconnecting</b> state, the task is running.</description></item>
-        /// <item><description>If the zone is in the <b>Disconnected</b> state, the task is successful.</description></item>
+        /// <item><description>You can call this operation only when the endpoint connection is in the <b>Connected</b> state and the endpoint zone is in the <b>Connected</b> or <b>Migrated</b> state.</description></item>
+        /// <item><description><b>DisableVpcEndpointZoneConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the disconnection of the endpoint zone connection is not yet complete and the task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the connection status of the endpoint zone:<list type="bullet">
+        /// <item><description>If the endpoint zone is in the <b>Disconnecting</b> state, the connection is being disconnected.</description></item>
+        /// <item><description>If the endpoint zone is in the <b>Disconnected</b> state, the connection is disconnected.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DisableVpcEndpointZoneConnection</b> operation to allow an endpoint service to reject a connection request from the endpoint in the zone within a specified period of time.</description></item>
+        /// <item><description><b>DisableVpcEndpointZoneConnection</b> does not support concurrent disconnection requests for the same endpoint instance in the same zone.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3136,19 +3117,19 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Closes connections in an endpoint zone.</para>
+        /// <para>Calls the DisableVpcEndpointZoneConnection operation to disconnect an endpoint zone connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only when the state of the endpoint is <b>Connected</b> and the state of the zone associated with the endpoint is <b>Connected</b> or <b>Migrated</b>.</description></item>
-        /// <item><description><b>DisableVpcEndpointZoneConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the status of the task.<list type="bullet">
-        /// <item><description>If the zone is in the <b>Disconnecting</b> state, the task is running.</description></item>
-        /// <item><description>If the zone is in the <b>Disconnected</b> state, the task is successful.</description></item>
+        /// <item><description>You can call this operation only when the endpoint connection is in the <b>Connected</b> state and the endpoint zone is in the <b>Connected</b> or <b>Migrated</b> state.</description></item>
+        /// <item><description><b>DisableVpcEndpointZoneConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the disconnection of the endpoint zone connection is not yet complete and the task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the connection status of the endpoint zone:<list type="bullet">
+        /// <item><description>If the endpoint zone is in the <b>Disconnecting</b> state, the connection is being disconnected.</description></item>
+        /// <item><description>If the endpoint zone is in the <b>Disconnected</b> state, the connection is disconnected.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DisableVpcEndpointZoneConnection</b> operation to allow an endpoint service to reject a connection request from the endpoint in the zone within a specified period of time.</description></item>
+        /// <item><description><b>DisableVpcEndpointZoneConnection</b> does not support concurrent disconnection requests for the same endpoint instance in the same zone.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3219,19 +3200,19 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Closes connections in an endpoint zone.</para>
+        /// <para>Calls the DisableVpcEndpointZoneConnection operation to disconnect an endpoint zone connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only when the state of the endpoint is <b>Connected</b> and the state of the zone associated with the endpoint is <b>Connected</b> or <b>Migrated</b>.</description></item>
-        /// <item><description><b>DisableVpcEndpointZoneConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the status of the task.<list type="bullet">
-        /// <item><description>If the zone is in the <b>Disconnecting</b> state, the task is running.</description></item>
-        /// <item><description>If the zone is in the <b>Disconnected</b> state, the task is successful.</description></item>
+        /// <item><description>You can call this operation only when the endpoint connection is in the <b>Connected</b> state and the endpoint zone is in the <b>Connected</b> or <b>Migrated</b> state.</description></item>
+        /// <item><description><b>DisableVpcEndpointZoneConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the disconnection of the endpoint zone connection is not yet complete and the task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the connection status of the endpoint zone:<list type="bullet">
+        /// <item><description>If the endpoint zone is in the <b>Disconnecting</b> state, the connection is being disconnected.</description></item>
+        /// <item><description>If the endpoint zone is in the <b>Disconnected</b> state, the connection is disconnected.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DisableVpcEndpointZoneConnection</b> operation to allow an endpoint service to reject a connection request from the endpoint in the zone within a specified period of time.</description></item>
+        /// <item><description><b>DisableVpcEndpointZoneConnection</b> does not support concurrent disconnection requests for the same endpoint instance in the same zone.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3250,19 +3231,19 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Closes connections in an endpoint zone.</para>
+        /// <para>Calls the DisableVpcEndpointZoneConnection operation to disconnect an endpoint zone connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only when the state of the endpoint is <b>Connected</b> and the state of the zone associated with the endpoint is <b>Connected</b> or <b>Migrated</b>.</description></item>
-        /// <item><description><b>DisableVpcEndpointZoneConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the status of the task.<list type="bullet">
-        /// <item><description>If the zone is in the <b>Disconnecting</b> state, the task is running.</description></item>
-        /// <item><description>If the zone is in the <b>Disconnected</b> state, the task is successful.</description></item>
+        /// <item><description>You can call this operation only when the endpoint connection is in the <b>Connected</b> state and the endpoint zone is in the <b>Connected</b> or <b>Migrated</b> state.</description></item>
+        /// <item><description><b>DisableVpcEndpointZoneConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the disconnection of the endpoint zone connection is not yet complete and the task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the connection status of the endpoint zone:<list type="bullet">
+        /// <item><description>If the endpoint zone is in the <b>Disconnecting</b> state, the connection is being disconnected.</description></item>
+        /// <item><description>If the endpoint zone is in the <b>Disconnected</b> state, the connection is disconnected.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot repeatedly call the <b>DisableVpcEndpointZoneConnection</b> operation to allow an endpoint service to reject a connection request from the endpoint in the zone within a specified period of time.</description></item>
+        /// <item><description><b>DisableVpcEndpointZoneConnection</b> does not support concurrent disconnection requests for the same endpoint instance in the same zone.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3281,18 +3262,18 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the EnableVpcEndpointConnection operation, and the endpoint service accepts the connection request from the endpoint.</para>
+        /// <para>Accepts an endpoint connection request for an endpoint service by calling the EnableVpcEndpointConnection operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>EnableVpcEndpointConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID. However, the endpoint service connection is not yet established, and the connection task is still being run in the background. You can call the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint service connection:<list type="bullet">
+        /// <item><description><b>EnableVpcEndpointConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint service connection is not yet established and the connection node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the endpoint service connection status:<list type="bullet">
         /// <item><description>If the connection is in the <b>Connecting</b> state, the endpoint service connection is being established.</description></item>
         /// <item><description>If the connection is in the <b>Connected</b> state, the endpoint service connection is established.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>EnableVpcEndpointConnection</b> operation does not support concurrently accepting endpoint connection requests under the same Alibaba Cloud account (primary account).</description></item>
+        /// <item><description><b>EnableVpcEndpointConnection</b> does not support concurrent requests to accept endpoint connections within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3363,18 +3344,18 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the EnableVpcEndpointConnection operation, and the endpoint service accepts the connection request from the endpoint.</para>
+        /// <para>Accepts an endpoint connection request for an endpoint service by calling the EnableVpcEndpointConnection operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>EnableVpcEndpointConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID. However, the endpoint service connection is not yet established, and the connection task is still being run in the background. You can call the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint service connection:<list type="bullet">
+        /// <item><description><b>EnableVpcEndpointConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint service connection is not yet established and the connection node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the endpoint service connection status:<list type="bullet">
         /// <item><description>If the connection is in the <b>Connecting</b> state, the endpoint service connection is being established.</description></item>
         /// <item><description>If the connection is in the <b>Connected</b> state, the endpoint service connection is established.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>EnableVpcEndpointConnection</b> operation does not support concurrently accepting endpoint connection requests under the same Alibaba Cloud account (primary account).</description></item>
+        /// <item><description><b>EnableVpcEndpointConnection</b> does not support concurrent requests to accept endpoint connections within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3445,18 +3426,18 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the EnableVpcEndpointConnection operation, and the endpoint service accepts the connection request from the endpoint.</para>
+        /// <para>Accepts an endpoint connection request for an endpoint service by calling the EnableVpcEndpointConnection operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>EnableVpcEndpointConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID. However, the endpoint service connection is not yet established, and the connection task is still being run in the background. You can call the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint service connection:<list type="bullet">
+        /// <item><description><b>EnableVpcEndpointConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint service connection is not yet established and the connection node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the endpoint service connection status:<list type="bullet">
         /// <item><description>If the connection is in the <b>Connecting</b> state, the endpoint service connection is being established.</description></item>
         /// <item><description>If the connection is in the <b>Connected</b> state, the endpoint service connection is established.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>EnableVpcEndpointConnection</b> operation does not support concurrently accepting endpoint connection requests under the same Alibaba Cloud account (primary account).</description></item>
+        /// <item><description><b>EnableVpcEndpointConnection</b> does not support concurrent requests to accept endpoint connections within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3475,18 +3456,18 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the EnableVpcEndpointConnection operation, and the endpoint service accepts the connection request from the endpoint.</para>
+        /// <para>Accepts an endpoint connection request for an endpoint service by calling the EnableVpcEndpointConnection operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>EnableVpcEndpointConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID. However, the endpoint service connection is not yet established, and the connection task is still being run in the background. You can call the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint service connection:<list type="bullet">
+        /// <item><description><b>EnableVpcEndpointConnection</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint service connection is not yet established and the connection node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the endpoint service connection status:<list type="bullet">
         /// <item><description>If the connection is in the <b>Connecting</b> state, the endpoint service connection is being established.</description></item>
         /// <item><description>If the connection is in the <b>Connected</b> state, the endpoint service connection is established.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>EnableVpcEndpointConnection</b> operation does not support concurrently accepting endpoint connection requests under the same Alibaba Cloud account (primary account).</description></item>
+        /// <item><description><b>EnableVpcEndpointConnection</b> does not support concurrent requests to accept endpoint connections within the same Alibaba Cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3725,7 +3706,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attributes of an endpoint.</para>
+        /// <para>Retrieves the attributes of an endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3775,7 +3756,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attributes of an endpoint.</para>
+        /// <para>Retrieves the attributes of an endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3825,7 +3806,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attributes of an endpoint.</para>
+        /// <para>Retrieves the attributes of an endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3843,7 +3824,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attributes of an endpoint.</para>
+        /// <para>Retrieves the attributes of an endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3861,7 +3842,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>GetVpcEndpointServiceAttribute</c> to retrieve the properties of an endpoint service in your account.</para>
+        /// <para>Queries the attributes of an endpoint service that belongs to the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3911,7 +3892,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>GetVpcEndpointServiceAttribute</c> to retrieve the properties of an endpoint service in your account.</para>
+        /// <para>Queries the attributes of an endpoint service that belongs to the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3961,7 +3942,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>GetVpcEndpointServiceAttribute</c> to retrieve the properties of an endpoint service in your account.</para>
+        /// <para>Queries the attributes of an endpoint service that belongs to the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3979,7 +3960,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>GetVpcEndpointServiceAttribute</c> to retrieve the properties of an endpoint service in your account.</para>
+        /// <para>Queries the attributes of an endpoint service that belongs to the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3997,16 +3978,16 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to resources.</para>
+        /// <para>Queries the tags that are bound to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You must specify <b>ResourceId.N</b> or <b>Tag.N</b> in the request to specify the object that you want to query.</description></item>
-        /// <item><description><b>Tag.N</b> is a resource tag that consists of a key-value pair (Tag.N.Key and Tag.N.Value). If you specify only <b>Tag.N.Key</b>, all tag values that are associated with the specified key are returned. If you specify only <b>Tag.N.Value</b>, an error message is returned.</description></item>
-        /// <item><description>If you specify <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified key-value pairs.</description></item>
-        /// <item><description>If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.</description></item>
+        /// <item><description>Specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in the request to determine the objects to query.</description></item>
+        /// <item><description><b>Tag.N</b> is a tag of a resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is returned.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the resources that contain all specified key-value pairs are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4069,16 +4050,16 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to resources.</para>
+        /// <para>Queries the tags that are bound to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You must specify <b>ResourceId.N</b> or <b>Tag.N</b> in the request to specify the object that you want to query.</description></item>
-        /// <item><description><b>Tag.N</b> is a resource tag that consists of a key-value pair (Tag.N.Key and Tag.N.Value). If you specify only <b>Tag.N.Key</b>, all tag values that are associated with the specified key are returned. If you specify only <b>Tag.N.Value</b>, an error message is returned.</description></item>
-        /// <item><description>If you specify <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified key-value pairs.</description></item>
-        /// <item><description>If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.</description></item>
+        /// <item><description>Specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in the request to determine the objects to query.</description></item>
+        /// <item><description><b>Tag.N</b> is a tag of a resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is returned.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the resources that contain all specified key-value pairs are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4141,16 +4122,16 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to resources.</para>
+        /// <para>Queries the tags that are bound to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You must specify <b>ResourceId.N</b> or <b>Tag.N</b> in the request to specify the object that you want to query.</description></item>
-        /// <item><description><b>Tag.N</b> is a resource tag that consists of a key-value pair (Tag.N.Key and Tag.N.Value). If you specify only <b>Tag.N.Key</b>, all tag values that are associated with the specified key are returned. If you specify only <b>Tag.N.Value</b>, an error message is returned.</description></item>
-        /// <item><description>If you specify <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified key-value pairs.</description></item>
-        /// <item><description>If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.</description></item>
+        /// <item><description>Specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in the request to determine the objects to query.</description></item>
+        /// <item><description><b>Tag.N</b> is a tag of a resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is returned.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the resources that contain all specified key-value pairs are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4169,16 +4150,16 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to resources.</para>
+        /// <para>Queries the tags that are bound to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You must specify <b>ResourceId.N</b> or <b>Tag.N</b> in the request to specify the object that you want to query.</description></item>
-        /// <item><description><b>Tag.N</b> is a resource tag that consists of a key-value pair (Tag.N.Key and Tag.N.Value). If you specify only <b>Tag.N.Key</b>, all tag values that are associated with the specified key are returned. If you specify only <b>Tag.N.Value</b>, an error message is returned.</description></item>
-        /// <item><description>If you specify <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified key-value pairs.</description></item>
-        /// <item><description>If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.</description></item>
+        /// <item><description>Specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in the request to determine the objects to query.</description></item>
+        /// <item><description><b>Tag.N</b> is a tag of a resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is returned.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the resources that contain all specified key-value pairs are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4405,7 +4386,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the security group that is associated with an endpoint.</para>
+        /// <para>Calls the ListVpcEndpointSecurityGroups operation to query the security groups that are associated with an endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4463,7 +4444,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the security group that is associated with an endpoint.</para>
+        /// <para>Calls the ListVpcEndpointSecurityGroups operation to query the security groups that are associated with an endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4521,7 +4502,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the security group that is associated with an endpoint.</para>
+        /// <para>Calls the ListVpcEndpointSecurityGroups operation to query the security groups that are associated with an endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4539,7 +4520,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the security group that is associated with an endpoint.</para>
+        /// <para>Calls the ListVpcEndpointSecurityGroups operation to query the security groups that are associated with an endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4709,7 +4690,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the whitelist of an endpoint service.</para>
+        /// <para>Queries the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4746,6 +4727,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
             {
                 query["ServiceId"] = request.ServiceId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserARN))
+            {
+                query["UserARN"] = request.UserARN;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
             {
                 query["UserId"] = request.UserId;
@@ -4775,7 +4760,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the whitelist of an endpoint service.</para>
+        /// <para>Queries the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4812,6 +4797,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
             {
                 query["ServiceId"] = request.ServiceId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserARN))
+            {
+                query["UserARN"] = request.UserARN;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
             {
                 query["UserId"] = request.UserId;
@@ -4841,7 +4830,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the whitelist of an endpoint service.</para>
+        /// <para>Queries the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4859,7 +4848,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the whitelist of an endpoint service.</para>
+        /// <para>Queries the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4877,7 +4866,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the ListVpcEndpointServices operation to query the endpoint services owned by your account.</para>
+        /// <para>Queries the endpoint services that belong to the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4975,7 +4964,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the ListVpcEndpointServices operation to query the endpoint services owned by your account.</para>
+        /// <para>Queries the endpoint services that belong to the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5073,7 +5062,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the ListVpcEndpointServices operation to query the endpoint services owned by your account.</para>
+        /// <para>Queries the endpoint services that belong to the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5091,7 +5080,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the ListVpcEndpointServices operation to query the endpoint services owned by your account.</para>
+        /// <para>Queries the endpoint services that belong to the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5109,7 +5098,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the ListVpcEndpointServicesByEndUser operation to retrieve a list of endpoint services for which the current account is whitelisted. This list includes services that you can connect to by creating new endpoints, as well as services that are already connected to your existing ones.</para>
+        /// <para>Calls the ListVpcEndpointServicesByEndUser operation to query the endpoint service information in the authorization whitelist of the current account, including services under the current account and other accounts. This covers services that you can use to create an endpoint for association, and services that are already associated with created endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5187,7 +5176,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the ListVpcEndpointServicesByEndUser operation to retrieve a list of endpoint services for which the current account is whitelisted. This list includes services that you can connect to by creating new endpoints, as well as services that are already connected to your existing ones.</para>
+        /// <para>Calls the ListVpcEndpointServicesByEndUser operation to query the endpoint service information in the authorization whitelist of the current account, including services under the current account and other accounts. This covers services that you can use to create an endpoint for association, and services that are already associated with created endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5265,7 +5254,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the ListVpcEndpointServicesByEndUser operation to retrieve a list of endpoint services for which the current account is whitelisted. This list includes services that you can connect to by creating new endpoints, as well as services that are already connected to your existing ones.</para>
+        /// <para>Calls the ListVpcEndpointServicesByEndUser operation to query the endpoint service information in the authorization whitelist of the current account, including services under the current account and other accounts. This covers services that you can use to create an endpoint for association, and services that are already associated with created endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5283,7 +5272,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the ListVpcEndpointServicesByEndUser operation to retrieve a list of endpoint services for which the current account is whitelisted. This list includes services that you can connect to by creating new endpoints, as well as services that are already connected to your existing ones.</para>
+        /// <para>Calls the ListVpcEndpointServicesByEndUser operation to query the endpoint service information in the authorization whitelist of the current account, including services under the current account and other accounts. This covers services that you can use to create an endpoint for association, and services that are already associated with created endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5453,7 +5442,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of endpoints.</para>
+        /// <para>Queries endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5551,7 +5540,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of endpoints.</para>
+        /// <para>Queries endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5649,7 +5638,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of endpoints.</para>
+        /// <para>Queries endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5667,7 +5656,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of endpoints.</para>
+        /// <para>Queries endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5685,8 +5674,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates PrivateLink.</para>
+        /// <para>Enables the PrivateLink service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is used only to enable PrivateLink for the first time. Before you call this operation, call CheckProductOpen to query the activation status. If Success is true, the service is already enabled and you do not need to call this operation again. If you call this operation for an account that has already enabled the service, the OrderOpend error is returned.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// OpenPrivateLinkServiceRequest
@@ -5727,8 +5721,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates PrivateLink.</para>
+        /// <para>Enables the PrivateLink service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is used only to enable PrivateLink for the first time. Before you call this operation, call CheckProductOpen to query the activation status. If Success is true, the service is already enabled and you do not need to call this operation again. If you call this operation for an account that has already enabled the service, the OrderOpend error is returned.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// OpenPrivateLinkServiceRequest
@@ -5769,8 +5768,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates PrivateLink.</para>
+        /// <para>Enables the PrivateLink service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is used only to enable PrivateLink for the first time. Before you call this operation, call CheckProductOpen to query the activation status. If Success is true, the service is already enabled and you do not need to call this operation again. If you call this operation for an account that has already enabled the service, the OrderOpend error is returned.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// OpenPrivateLinkServiceRequest
@@ -5787,8 +5791,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates PrivateLink.</para>
+        /// <para>Enables the PrivateLink service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is used only to enable PrivateLink for the first time. Before you call this operation, call CheckProductOpen to query the activation status. If Success is true, the service is already enabled and you do not need to call this operation again. If you call this operation for an account that has already enabled the service, the OrderOpend error is returned.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// OpenPrivateLinkServiceRequest
@@ -5805,14 +5814,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the RemoveUserFromVpcEndpointService operation to remove a user account from the service whitelist of an endpoint service.</para>
+        /// <para>Removes a user account from the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before removing a user account from the service whitelist, make sure the endpoint service is in the <b>Active</b> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
-        /// <item><description>The <b>RemoveUserFromVpcEndpointService</b> operation does not support concurrent removal of user accounts from the service whitelist of the same endpoint service.</description></item>
+        /// <item><description>Before removing a user from the service whitelist, make sure that the endpoint service is in the <b>Active</b> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>RemoveUserFromVpcEndpointService</b> operation does not support concurrent requests to remove users from the service whitelist of the same endpoint service.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5879,14 +5888,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the RemoveUserFromVpcEndpointService operation to remove a user account from the service whitelist of an endpoint service.</para>
+        /// <para>Removes a user account from the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before removing a user account from the service whitelist, make sure the endpoint service is in the <b>Active</b> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
-        /// <item><description>The <b>RemoveUserFromVpcEndpointService</b> operation does not support concurrent removal of user accounts from the service whitelist of the same endpoint service.</description></item>
+        /// <item><description>Before removing a user from the service whitelist, make sure that the endpoint service is in the <b>Active</b> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>RemoveUserFromVpcEndpointService</b> operation does not support concurrent requests to remove users from the service whitelist of the same endpoint service.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5953,14 +5962,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the RemoveUserFromVpcEndpointService operation to remove a user account from the service whitelist of an endpoint service.</para>
+        /// <para>Removes a user account from the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before removing a user account from the service whitelist, make sure the endpoint service is in the <b>Active</b> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
-        /// <item><description>The <b>RemoveUserFromVpcEndpointService</b> operation does not support concurrent removal of user accounts from the service whitelist of the same endpoint service.</description></item>
+        /// <item><description>Before removing a user from the service whitelist, make sure that the endpoint service is in the <b>Active</b> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>RemoveUserFromVpcEndpointService</b> operation does not support concurrent requests to remove users from the service whitelist of the same endpoint service.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5979,14 +5988,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the RemoveUserFromVpcEndpointService operation to remove a user account from the service whitelist of an endpoint service.</para>
+        /// <para>Removes a user account from the service whitelist of an endpoint service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before removing a user account from the service whitelist, make sure the endpoint service is in the <b>Active</b> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
-        /// <item><description>The <b>RemoveUserFromVpcEndpointService</b> operation does not support concurrent removal of user accounts from the service whitelist of the same endpoint service.</description></item>
+        /// <item><description>Before removing a user from the service whitelist, make sure that the endpoint service is in the <b>Active</b> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</description></item>
+        /// <item><description>The <b>RemoveUserFromVpcEndpointService</b> operation does not support concurrent requests to remove users from the service whitelist of the same endpoint service.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6606,7 +6615,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes within the same Alibaba Cloud account.</para>
+        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6697,7 +6706,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes within the same Alibaba Cloud account.</para>
+        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6788,7 +6797,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes within the same Alibaba Cloud account.</para>
+        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6811,7 +6820,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes within the same Alibaba Cloud account.</para>
+        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</para>
         /// </description>
         /// 
         /// <param name="request">

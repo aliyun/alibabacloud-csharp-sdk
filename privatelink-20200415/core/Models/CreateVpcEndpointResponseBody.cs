@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class CreateVpcEndpointResponseBody : TeaModel {
         /// <summary>
-        /// <para>The protocol version. Valid values:</para>
+        /// <para>The IP version. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>IPv4</b>: IPv4 (default).</description></item>
+        /// <item><description><b>DualStack</b>: dual-stack.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>IPv4</para>
@@ -20,7 +24,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string AddressIpVersion { get; set; }
 
         /// <summary>
-        /// <para>The connection bandwidth of the endpoint. Unit: Mbps.</para>
+        /// <para>The connection bandwidth of the endpoint. Unit: Mbit/s.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -31,6 +35,20 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 
         /// <summary>
         /// <para>The endpoint connection status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para><b>Pending</b>: Updating.</para>
+        /// </description></item>
+        /// <item><description><para><b>Connecting</b>: Connecting.</para>
+        /// </description></item>
+        /// <item><description><para><b>Connected</b>: Connected.</para>
+        /// </description></item>
+        /// <item><description><para><b>Disconnecting</b>: Disconnecting.</para>
+        /// </description></item>
+        /// <item><description><para><b>Disconnected</b>: Disconnected.</para>
+        /// </description></item>
+        /// <item><description><para><b>Deleting</b>: Deleting.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Disconnected</para>
@@ -40,7 +58,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ConnectionStatus { get; set; }
 
         /// <summary>
-        /// <para>The time when the endpoint was created.</para>
+        /// <para>The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-01-02T19:11:12Z</para>
@@ -50,7 +68,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The cross-region bandwidth value of the endpoint. This parameter is applicable only when the endpoint and the endpoint service are in different regions. Unit: Mbps.</para>
+        /// <para>The cross-region bandwidth of the endpoint. This parameter is returned only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -61,6 +79,12 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 
         /// <summary>
         /// <para>The business status of the endpoint. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para><b>Normal</b>: Normal.</para>
+        /// </description></item>
+        /// <item><description><para><b>FinancialLocked</b>: Locked due to overdue payment.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Normal</para>
@@ -110,7 +134,17 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string EndpointName { get; set; }
 
         /// <summary>
-        /// <para>The endpoint status. Valid values:</para>
+        /// <para>The status of the endpoint. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para><b>Creating</b>: Creating.</para>
+        /// </description></item>
+        /// <item><description><para><b>Active</b>: Active.</para>
+        /// </description></item>
+        /// <item><description><para><b>Pending</b>: Updating.</para>
+        /// </description></item>
+        /// <item><description><para><b>Deleting</b>: Deleting.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Active</para>
@@ -170,7 +204,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to support zone affinity for the endpoint domain name when connecting to the service. Valid values:</para>
+        /// <para>Indicates whether nearest resolution is supported for the endpoint domain name of the connected service. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para><b>true</b>: Yes.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: No.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

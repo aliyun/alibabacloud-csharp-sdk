@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? AutoAcceptEnabled { get; set; }
 
         /// <summary>
-        /// <para>The time when the endpoint service was created.</para>
+        /// <para>The time when the endpoint service was created. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-01-02T19:11:12Z</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>The business status of the endpoint service. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Normal</b>: normal.</para>
+        /// <item><description><para><b>Normal</b>: Normal.</para>
         /// </description></item>
         /// <item><description><para><b>FinancialLocked</b>: financial lock.</para>
         /// </description></item>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? ServiceSupportIPv6 { get; set; }
 
         /// <summary>
-        /// <para>The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.</para>
+        /// <para>The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.</para>
         /// </summary>
         [NameInMap("SupportedRegionSet")]
         [Validation(Required=false)]
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             /// <summary>
             /// <para>The business status of the region supported by the endpoint service. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Normal</b>: normal.</description></item>
+            /// <item><description><b>Normal</b>: Normal.</description></item>
             /// <item><description><b>FinancialLocked</b>: financial lock.</description></item>
             /// </list>
             /// 
@@ -201,13 +201,17 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string RegionServiceStatus { get; set; }
 
             /// <term><b>Obsolete</b></term>
+            /// 
+            /// <summary>
+            /// <para><b>[Deprecated]</b> The region ID supported by the endpoint service. Use SupportedRegionId instead.</para>
+            /// </summary>
             [NameInMap("ServiceRegionId")]
             [Validation(Required=false)]
             [Obsolete]
             public string ServiceRegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the region supported by the endpoint service.</para>
+            /// <para>The ID of a region supported by the endpoint service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>

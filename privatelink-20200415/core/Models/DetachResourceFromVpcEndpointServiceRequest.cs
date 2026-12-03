@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
     public class DetachResourceFromVpcEndpointServiceRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>Generate a unique token for each request. The token can contain only ASCII characters.</para>
+        /// <para>You can use the client to generate the token, but you must make sure that the token is unique among different requests. <b>ClientToken</b> supports only ASCII characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c593ea1-3bea-11e9-b96b-88e9fe637760</para>
@@ -23,10 +23,8 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>Specifies whether to perform a dry run. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Performs a dry run. The system checks the request for potential issues, including missing required parameters, incorrect request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b> (default): Sends the request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: performs a dry run without removing the service resource. The system checks the required parameters, request syntax, and business restrictions. If the check fails, the corresponding error is returned. If the check succeeds, the error code <c>DryRunOperation</c> is returned.</description></item>
+        /// <item><description><b>false</b> (default): performs a dry run and sends the request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,7 +35,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the endpoint service is deployed. Call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to get a region ID.</para>
+        /// <para>The region ID of the endpoint service from which you want to remove a service resource. You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,7 +46,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the service resource.</para>
+        /// <para>The service resource ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -59,7 +57,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the service resource.</para>
+        /// <para>The type of the service resource. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>slb</b>: Classic Load Balancer (CLB).</para>
         /// </description></item>
@@ -79,7 +77,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the endpoint service from which you want to remove the service resource.</para>
+        /// <para>The ID of the endpoint service from which you want to remove a service resource.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -90,7 +88,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the zone. This parameter is required if the service resource is an ALB, a NLB, or a GWLB. Call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to get a zone ID.</para>
+        /// <para>The zone of the endpoint service from which you want to remove a service resource. You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the region ID. ZoneId is required when the service resource type is ALB, NLB, or GWLB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-c</para>

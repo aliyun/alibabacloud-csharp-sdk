@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class ChangeResourceGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the target resource group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The resource IDs. You can specify up to 50 resource IDs.</para>
+        /// <para>The ID of the PrivateLink resource for which you want to change the resource group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,11 +32,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of resource. Valid values:</para>
+        /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>VpcEndpoint</b>: endpoint</para>
+        /// <item><description><para><b>VpcEndpoint</b> (default): endpoint.</para>
         /// </description></item>
-        /// <item><description><para><b>VpcEndpointService</b>: endpoint service</para>
+        /// <item><description><para><b>VpcEndpointService</b>: endpoint service.</para>
         /// </description></item>
         /// </list>
         /// 

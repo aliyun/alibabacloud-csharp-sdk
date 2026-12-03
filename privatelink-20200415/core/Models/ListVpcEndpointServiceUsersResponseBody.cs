@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class ListVpcEndpointServiceUsersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of entries returned on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>If no value is returned for <b>NextToken</b>, no next requests are performed.</para>
-        /// </description></item>
-        /// <item><description><para>If a value is returned for <b>NextToken</b>, the value can be used in the next request to retrieve a new page of results.</para>
-        /// </description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no next query is required.</description></item>
+        /// <item><description>If <b>NextToken</b> has a return value, the value indicates the token for the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,7 +44,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -56,14 +54,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The whitelists in the format of Aliyun Resource Name (ARN).</para>
+        /// <para>The list of service whitelist entries in the Alibaba Cloud account ARN format. This parameter is returned only when UserListType is set to UserARNs.</para>
         /// </summary>
         [NameInMap("UserARNs")]
         [Validation(Required=false)]
         public List<ListVpcEndpointServiceUsersResponseBodyUserARNs> UserARNs { get; set; }
         public class ListVpcEndpointServiceUsersResponseBodyUserARNs : TeaModel {
             /// <summary>
-            /// <para>The whitelist in the format of ARN.</para>
+            /// <para>The user whitelist entry in the ARN format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>acs:ram:<em>::</em></para>
@@ -75,14 +73,28 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         }
 
         /// <summary>
-        /// <para>The Alibaba Cloud accounts in the whitelist of the endpoint service.</para>
+        /// <para>The type of the service whitelist. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Users: Returns only the Users list.</description></item>
+        /// <item><description>UserARNs: Returns only the UserARNs list.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Users</para>
+        /// </summary>
+        [NameInMap("UserListType")]
+        [Validation(Required=false)]
+        public string UserListType { get; set; }
+
+        /// <summary>
+        /// <para>The list of service whitelist entries in the Alibaba Cloud account UID format. This parameter is returned only when UserListType is set to Users or left empty.</para>
         /// </summary>
         [NameInMap("Users")]
         [Validation(Required=false)]
         public List<ListVpcEndpointServiceUsersResponseBodyUsers> Users { get; set; }
         public class ListVpcEndpointServiceUsersResponseBodyUsers : TeaModel {
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account in the whitelist of the endpoint service.</para>
+            /// <para>The Alibaba Cloud account ID in the service whitelist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12345678</para>

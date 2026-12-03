@@ -1,3 +1,10 @@
+2026-12-03 Version: 4.0.10
+- Update API AddUserToVpcEndpointService: add response parameters Body.userARN.
+- Update API AddUserToVpcEndpointService: add response parameters Body.userId.
+- Update API ListVpcEndpointServiceUsers: add request parameters UserARN.
+- Update API ListVpcEndpointServiceUsers: add response parameters Body.UserListType.
+
+
 2026-08-18 Version: 4.0.9
 - Update API GetVpcEndpointAttribute: add response parameters Body.ProtectedEnabled.
 - Update API ListVpcEndpoints: add response parameters Body.Endpoints.$.ProtectedEnabled.

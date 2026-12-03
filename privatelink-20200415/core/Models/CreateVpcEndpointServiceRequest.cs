@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <list type="bullet">
         /// <item><description><b>IPv4</b>: IPv4 (default).</description></item>
         /// <item><description><b>DualStack</b>: dual-stack.<remarks>
-        /// <para>Only endpoint services whose backend resource type is nlb or gwlb support the DualStack IP address protocol. If the endpoint service supports dual-stack, the backend resources must also support dual-stack.</para>
+        /// <para>Only endpoint services whose backend resource type is nlb or gwlb support DualStack. If the endpoint service supports dual-stack, the backend resources must also support dual-stack.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 
         /// <summary>
         /// <para>The region ID of the endpoint service.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/469325.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>You can call <a href="https://help.aliyun.com/document_detail/469325.html">DescribeRegions</a> to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The service resources of the endpoint service. You can add up to 10 resources during creation. After creation, you can add more resources by adding service resources to the endpoint.</para>
+        /// <para>The service resources of the endpoint service. You can add up to 10 resources during creation. After creation, you can add more resources to the endpoint service.</para>
         /// </summary>
         [NameInMap("Resource")]
         [Validation(Required=false)]
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>Access to TCPSSL listeners of NLB is not supported.</para>
+        /// <para>TCPSSL listeners of NLB are not supported for access.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? ServiceSupportIPv6 { get; set; }
 
         /// <summary>
-        /// <para>The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.</para>
+        /// <para>The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.</para>
         /// </summary>
         [NameInMap("SupportedRegionList")]
         [Validation(Required=false)]

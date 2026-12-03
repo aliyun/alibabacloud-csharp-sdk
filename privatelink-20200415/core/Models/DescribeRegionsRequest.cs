@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The EPS resource type supported by PrivateLink. The available regions vary based on the service resource type. You can specify a service resource type when querying the regions where PrivateLink is available. Valid values:</para>
+        /// <para>The EPS resource type. The regions supported by PrivateLink vary based on the EPS resource type. You can specify an EPS resource type when you query the regions supported by PrivateLink. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>slb</b> (default): the service resource type is Classic Load Balancer (CLB).</para>
+        /// <item><description><para><b>slb</b> (default): Classic Load Balancer (CLB) for load balancing.</para>
         /// </description></item>
-        /// <item><description><para><b>alb</b>: the service resource type is Application Load Balancer (ALB).</para>
+        /// <item><description><para><b>alb</b>: Application Load Balancer (ALB) for load balancing.</para>
         /// </description></item>
-        /// <item><description><para><b>nlb</b>: the service resource type is Network Load Balancer (NLB).</para>
+        /// <item><description><para><b>nlb</b>: Network Load Balancer (NLB) for load balancing.</para>
         /// </description></item>
-        /// <item><description><para><b>gwlb</b>: the service resource type is Gateway Load Balancer (GWLB).</para>
+        /// <item><description><para><b>gwlb</b>: Gateway Load Balancer (GWLB) for load balancing.</para>
         /// </description></item>
-        /// <item><description><para><b>ALL</b>: all of the preceding types.</para>
+        /// <item><description><para><b>ALL</b>: All the preceding EPS resource types.</para>
         /// </description></item>
         /// </list>
         /// 
