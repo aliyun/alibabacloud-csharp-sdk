@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 {
     public class DescribeDataFlowTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The next token. If the returned results of a request are truncated, you can use NextToken to initiate another request and obtain the remaining results.</para>
+        /// <para>The token used to retrieve the next page of results when the returned results are truncated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TGlzdFJlc291cmNlU****mVzJjE1MTI2NjY4NzY5MTAzOTEmMiZORnI4NDhVeEtrUT0=</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2D69A58F-345C-4FDE-88E4-BF518948****</para>
@@ -136,6 +136,10 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
                     [NameInMap("RemainTime")]
                     [Validation(Required=false)]
                     public long? RemainTime { get; set; }
+
+                    [NameInMap("ScanFinished")]
+                    [Validation(Required=false)]
+                    public bool? ScanFinished { get; set; }
 
                 }
 

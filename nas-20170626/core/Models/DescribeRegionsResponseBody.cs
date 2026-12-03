@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of regions per page.</para>
+        /// <para>The number of regions returned on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

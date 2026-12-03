@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 {
     public class DescribeDataFlowTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The file system ID.</para>
+        /// <para>The ID of the file system.</para>
         /// <list type="bullet">
         /// <item><description><para>General-purpose CPFS: must start with <c>cpfs-</c>, for example, cpfs-099394bd928c****.</para>
         /// </description></item>
@@ -64,9 +64,9 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             /// <summary>
             /// <para>The value of the filter key. This parameter does not support wildcards.</para>
             /// <list type="bullet">
-            /// <item><description>When Key is set to DataFlowIds, Value is set to the data flow ID or a part of the data flow ID. It can be a single DataFlowId or a list of DataFlowIds. You can specify up to 10 data flow IDs. Example: <c>df-194433a5be31****</c> or <c>df-194433a512a2****,df-234533a5be31****</c>.</description></item>
-            /// <item><description>When Key is set to TaskIds, Value is set to the data flow task ID or a part of the data flow task ID. It can be a single task ID or a list of task IDs. You can specify up to 10 data flow task IDs. Example: <c>task-38aa8e890f45****</c> or <c>task-38aa8e890f45****,task-29ae8e890f45****</c>.</description></item>
-            /// <item><description>When Key is set to TaskActions, Value is set to the task type of the data flow. Valid values: <b>Import</b>, <b>Export</b>, <b>Evict</b>, <b>Inventory</b>, <b>StreamImport</b>, and <b>StreamExport</b>. Combined queries are supported. Currently, CPFS for Lingjun only supports Import, Export, StreamImport, and StreamExport. StreamImport and StreamExport are supported only in CPFS for Lingjun 2.6.0 and later.</description></item>
+            /// <item><description>When Key is set to DataFlowIds, Value is set to a data flow ID or a part of a data flow ID. You can specify one or more data flow IDs. A maximum of 10 data flow IDs can be specified. Example: <c>df-194433a5be31****</c> or <c>df-194433a512a2****,df-234533a5be31****</c>.</description></item>
+            /// <item><description>When Key is set to TaskId, Value is set to a data flow task ID or a part of a data flow task ID. You can specify one or more data flow task IDs. A maximum of 10 data flow task IDs can be specified. Example: <c>task-38aa8e890f45****</c> or <c>task-38aa8e890f45****,task-29ae8e890f45****</c>.</description></item>
+            /// <item><description>When Key is set to TaskActions, Value is set to the type of the data flow task. Valid values: <b>Import</b>, <b>Export</b>, <b>Evict</b>, <b>Inventory</b>, <b>StreamImport</b>, and <b>StreamExport</b>. Combined queries are supported. Currently, CPFS for Lingjun supports only Import, Export, StreamImport, and StreamExport. StreamImport and StreamExport are supported only in CPFS for Lingjun 2.6.0 and later.</description></item>
             /// <item><description>When Key is set to DataTypes, Value is set to the data type of the data flow task. Valid values: MetaAndData, Metadata, and Data. Combined queries are supported.</description></item>
             /// <item><description>When Key is set to Originator, Value is set to the originator of the data flow task. Valid values: User and System.</description></item>
             /// <item><description>When Key is set to Status, Value is set to the status of the data flow task. Valid values: Pending, Executing, Failed, Completed, Canceling, and Canceled. Combined queries are supported.</description></item>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return for a single request.</para>
+        /// <para>The maximum number of results to return per query.</para>
         /// <para>Valid values: 10 to 100.</para>
         /// <para>Default value: 20.</para>
         /// 
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The next token. If the returned results of a request are truncated, you can use NextToken to initiate another request and obtain the remaining results.</para>
+        /// <para>The token used to retrieve the next page of results when the returned results are truncated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TGlzdFJlc291cmNlU****mVzJjE1MTI2NjY4NzY5MTAzOTEmMiZORnI4NDhVeEtrUT0=</para>
@@ -111,15 +111,14 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 
         /// <summary>
         /// <para>Specifies whether to query report information.</para>
-        /// <para>Valid values:</para>
         /// <list type="bullet">
         /// <item><description>True: Queries reports. This is the default value.</description></item>
         /// <item><description>False: Does not query reports.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Setting this parameter to false can accelerate the query speed.</description></item>
-        /// <item><description>Only CPFS for Lingjun supports this parameter.</description></item>
+        /// <item><description>Setting this parameter to false can speed up the query.</description></item>
+        /// <item><description>This parameter is supported only by CPFS for Lingjun.</description></item>
         /// </list>
         /// </remarks>
         /// 
