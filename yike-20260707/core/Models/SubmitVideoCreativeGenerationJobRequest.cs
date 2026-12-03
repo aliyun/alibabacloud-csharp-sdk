@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;AvatarPortrait\&quot;:\&quot;xxxxxxx\&quot;,\&quot;AvatarVoice\&quot;:\&quot;<a href="https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx%5C%5C%22%7D">https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx\\&quot;}</a></para>
+        /// <para>{&quot;AvatarPortrait&quot;:&quot;xxxxxxx&quot;,&quot;AvatarVoice&quot;:&quot;<a href="https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx%5C%22%7D">https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx\&quot;}</a></para>
         /// </summary>
         [NameInMap("AvatarData")]
         [Validation(Required=false)]
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;TextType&quot;:2,&quot;TextContent&quot;:&quot;Today, Beijing held a press conference to announce plans to further optimize the city\&quot;s transportation network, including adding three new subway lines within the next three years....&quot;,&quot;SceneImage&quot;:{&quot;Prompt&quot;:&quot;Real shot of a modern minimalist home kitchen, built-in steam oven and under-counter water purifier, warm white soft lighting, light gray marble countertop with white cabinets, clean and transparent picture with a real life atmosphere, vertical screen composition&quot;,&quot;BackgroundMediaId&quot;:&quot;<media asset ID>&quot;,&quot;BackgroundMediaUrl&quot;:&quot;<a href="https://example.com/bg.jpg%22%7D%7D">https://example.com/bg.jpg&quot;}}</a></para>
+        /// <para>{&quot;TextType&quot;:2,&quot;TextContent&quot;:&quot;Today, Beijing held a press conference to announce plans to further optimize the city&quot;s transportation network, including adding three new subway lines within the next three years....&quot;,&quot;SceneImage&quot;:{&quot;Prompt&quot;:&quot;Real shot of a modern minimalist home kitchen, built-in steam oven and under-counter water purifier, warm white soft lighting, light gray marble countertop with white cabinets, clean and transparent picture with a real life atmosphere, vertical screen composition&quot;,&quot;BackgroundMediaId&quot;:&quot;<media asset ID>&quot;,&quot;BackgroundMediaUrl&quot;:&quot;<a href="https://example.com/bg.jpg%22%7D%7D">https://example.com/bg.jpg&quot;}}</a></para>
         /// </summary>
         [NameInMap("JobParams")]
         [Validation(Required=false)]
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         /// <para>The output language. The value is a JSON array string. Valid values: CN, EN, and YUE. The <c>avatar-broadcast</c> and <c>creator-sales</c> scenes only support Chinese.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;CN\&quot;,\&quot;EN\&quot;,\&quot;YUE\&quot;]</para>
+        /// <para>[&quot;CN&quot;,&quot;EN&quot;,&quot;YUE&quot;]</para>
         /// </summary>
         [NameInMap("OutputLanguages")]
         [Validation(Required=false)]
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;Type\&quot;:\&quot;video\&quot;,\&quot;MediaId\&quot;:\&quot;xxxxxxxx\&quot;,\&quot;Action\&quot;:\&quot;match\&quot;}]</para>
+        /// <para>[{&quot;Type&quot;:&quot;video&quot;,&quot;MediaId&quot;:&quot;xxxxxxxx&quot;,&quot;Action&quot;:&quot;match&quot;}]</para>
         /// </summary>
         [NameInMap("UserMaterials")]
         [Validation(Required=false)]

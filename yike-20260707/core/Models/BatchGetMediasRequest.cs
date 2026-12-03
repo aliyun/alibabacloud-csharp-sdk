@@ -19,6 +19,10 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         [Validation(Required=false)]
         public long? AuthTimeout { get; set; }
 
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>{&quot;test&quot;:&quot;codex&quot;}</para>
+        /// </summary>
         [NameInMap("BizConfig")]
         [Validation(Required=false)]
         public string BizConfig { get; set; }

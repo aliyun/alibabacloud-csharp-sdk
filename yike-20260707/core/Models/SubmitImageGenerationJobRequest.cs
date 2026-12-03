@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
     public class SubmitImageGenerationJobRequest : TeaModel {
         /// <summary>
         /// <para>The aspect ratio. Valid values: 16:9 (default), 9:16, 4:3, 3:4, 1:1, and 21:9.</para>
-        /// <list type="bullet">
-        /// <item><description>The qwen-image-3.0 model also supports the following values: 4:5, 5:4, 2:3, and 3:2.</description></item>
-        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>4:3</para>
@@ -23,7 +20,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string AspectRatio { get; set; }
 
         /// <summary>
-        /// <para>The idempotency parameter. A unique, case-sensitive, 32-character random string used to ensure that the request is completed only once. This prevents duplicate operations caused by multiple retries.</para>
+        /// <para>The idempotency parameter. A unique, case-sensitive, 32-character random string. It ensures that the request is completed no more than once, preventing duplicate operations caused by multiple retries.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>3e761e9d11edba640c42a1b7</b></b></para>
@@ -33,11 +30,11 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The task input. Required. A JSON string that contains the following fields:</para>
+        /// <para>The task input. This parameter is required and must be a JSON string that contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description>Prompt: the prompt. String. Required.</description></item>
-        /// <item><description>Medias: the list of media files. Required when the task type is <c>image_to_image</c>. Up to 9 files.<remarks>
-        /// <para>The Media structure contains the following fields: Type, the media type. String. Valid value: image. URL, the download URL of the media file. String. MediaId, the media asset ID. String.</para>
+        /// <item><description>Prompt: the prompt. Data type: String. Required.</description></item>
+        /// <item><description>Medias: the list of media files. Required when the task type is <c>image_to_image</c>. You can specify up to 9 media files.<remarks>
+        /// <para>The Media structure contains the following fields: Type, the media type. Data type: String. Valid value: image. URL, the download URL of the media file. Data type: String. MediaId, the media asset ID. Data type: String.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -50,10 +47,10 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string Input { get; set; }
 
         /// <summary>
-        /// <para>The task feature parameters. A JSON string that contains the following fields:</para>
+        /// <para>The feature parameters of the task. Must be a JSON string that contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description>PromptExtend: specifies whether to optimize the prompt. Boolean. Valid values: <c>true</c> and <c>false</c>.</description></item>
-        /// <item><description>PromptExtendMode: the prompt optimization mode. Valid values: <c>direct</c> (default) and <c>agent</c> (supported only for text-to-image). Only the qwen-image-3.0 model supports this parameter.</description></item>
+        /// <item><description>PromptExtend: specifies whether to optimize the prompt. Data type: Boolean. Valid values: <c>true</c> and <c>false</c>.</description></item>
+        /// <item><description>PromptExtendMode: the prompt optimization mode. Valid values: <c>direct</c> (default) and <c>agent</c> (supported for text-to-image).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,7 +61,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string JobParameters { get; set; }
 
         /// <summary>
-        /// <para>The type of the generation task. Required. Valid values:</para>
+        /// <para>The type of the generation task. This parameter is required. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>text_to_image: text-to-image</description></item>
         /// <item><description>image_to_image: image-to-image</description></item>
@@ -78,19 +75,15 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string JobType { get; set; }
 
         /// <summary>
-        /// <para>The name of the model. Required. Valid values:</para>
+        /// <para>The name of the model. This parameter is required. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Wonder-Image-2.5-Pro</description></item>
         /// <item><description>Wonder-Image-2.5-Fast</description></item>
         /// <item><description>Wonder-Image-2</description></item>
-        /// <item><description>qwen-image-3.0</description></item>
-        /// <item><description>qwen-image-2.0-pro</description></item>
-        /// <item><description>qwen-image-2.0</description></item>
-        /// <item><description>wan2.7-image</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>wan2.7-image</para>
+        /// <para>Wonder-Image-2</para>
         /// </summary>
         [NameInMap("Model")]
         [Validation(Required=false)]
@@ -117,7 +110,10 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string Resolution { get; set; }
 
         /// <summary>
-        /// <para>The scene. Valid values: <c>general</c>.</para>
+        /// <para>The scene. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>general</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>general</para>
@@ -127,7 +123,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string Scene { get; set; }
 
         /// <summary>
-        /// <para>The user business data in JSON format.</para>
+        /// <para>The custom business data in JSON format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;env&quot;:&quot;prd&quot;}</para>

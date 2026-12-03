@@ -8,7 +8,7 @@ using Tea;
 
 namespace AlibabaCloud.SDK.Yike20260707.Models
 {
-    public class GetRemakeScriptJobResponse : TeaModel {
+    public class SubmitVideoRemakeRenderJobResponse : TeaModel {
         [NameInMap("headers")]
         [Validation(Required=false)]
         public Dictionary<string, string> Headers { get; set; }
@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 
         [NameInMap("body")]
         [Validation(Required=false)]
-        public GetRemakeScriptJobResponseBody Body { get; set; }
+        public SubmitVideoRemakeRenderJobResponseBody Body { get; set; }
 
     }
 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class SubmitVideoGenerationJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The task ID.</para>
+        /// <para>The job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ag_3e761e9d1140c42a1b7****</para>

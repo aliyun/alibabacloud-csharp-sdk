@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             /// OutputUrl: String. The media URL, including the authentication string.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;Medias\&quot;:[{\&quot;MediaId\&quot;:\&quot;<em><b><b>470732171f1bfcaf7f6d44</b></b></em>\&quot;,\&quot;OutputUrl\&quot;:\&quot;<a href="https://xxxxxxx/.../xxxxx.mp4?Expires=xxxx&OSSAccessKeyId=xxx&Signature=xxxx%5C%5C%22%7D%5D%7D">https://xxxxxxx/.../xxxxx.mp4?Expires=xxxx&amp;OSSAccessKeyId=xxx&amp;Signature=xxxx\\&quot;}]}</a></para>
+            /// <para>{&quot;Medias&quot;:[{&quot;MediaId&quot;:&quot;<em><b><b>470732171f1bfcaf7f6d44</b></b></em>&quot;,&quot;OutputUrl&quot;:&quot;<a href="https://xxxxxxx/.../xxxxx.mp4?Expires=xxxx&OSSAccessKeyId=xxx&Signature=xxxx%5C%22%7D%5D%7D">https://xxxxxxx/.../xxxxx.mp4?Expires=xxxx&amp;OSSAccessKeyId=xxx&amp;Signature=xxxx\&quot;}]}</a></para>
             /// </summary>
             [NameInMap("Output")]
             [Validation(Required=false)]

@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         /// <para>The media asset metadata in JSON string format. This parameter is required when you create a media asset. It can contain the following fields: <b>Title</b> (title, defaults to FileInfo.Name if not specified), <b>Description</b>, <b>CateId</b> (category ID), <b>Tags</b> (comma-separated), <b>BusinessType</b> (falls back to general for invalid values), <b>CoverURL</b>, <b>DynamicMetaData</b> (JSON string, such as ProductionId), <b>ReferenceId</b> (external reference ID), and <b>RegisterConfig</b> (object containing SearchLibName to specify the search library). This parameter can be omitted when you overwrite an existing media asset.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;Title&quot;:&quot;demo&quot;,&quot;Description&quot;:&quot;test&quot;,&quot;Tags&quot;:&quot;test,demo&quot;,&quot;BusinessType&quot;:&quot;general&quot;,&quot;DynamicMetaData&quot;:&quot;{\&quot;ProductionId\&quot;:\&quot;pd_123456\&quot;}&quot;}</para>
+        /// <para>{&quot;Title&quot;:&quot;demo&quot;,&quot;Description&quot;:&quot;test&quot;,&quot;Tags&quot;:&quot;test,demo&quot;,&quot;BusinessType&quot;:&quot;general&quot;,&quot;DynamicMetaData&quot;:&quot;{&quot;ProductionId&quot;:&quot;pd_123456&quot;}&quot;}</para>
         /// </summary>
         [NameInMap("MediaMetaData")]
         [Validation(Required=false)]

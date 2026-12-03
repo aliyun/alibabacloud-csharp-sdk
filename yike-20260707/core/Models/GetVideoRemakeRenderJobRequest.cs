@@ -8,12 +8,12 @@ using Tea;
 
 namespace AlibabaCloud.SDK.Yike20260707.Models
 {
-    public class GetVideoRenderJobRequest : TeaModel {
+    public class GetVideoRemakeRenderJobRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the job returned by SubmitVideoRenderJob.</para>
+        /// <para>Required. The job ID returned by SubmitVideoRemakeRenderJob.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>68ca759e798b40b4903b255*******</para>
+        /// <para>0123456789abcdef0123456789abcdef</para>
         /// </summary>
         [NameInMap("JobId")]
         [Validation(Required=false)]

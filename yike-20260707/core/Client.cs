@@ -1282,6 +1282,206 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateStoryboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateStoryboardResponse
+        /// </returns>
+        public CreateStoryboardResponse CreateStoryboardWithOptions(CreateStoryboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AspectRatio))
+            {
+                query["AspectRatio"] = request.AspectRatio;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomParams))
+            {
+                query["CustomParams"] = request.CustomParams;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Language))
+            {
+                query["Language"] = request.Language;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Resolution))
+            {
+                query["Resolution"] = request.Resolution;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScriptType))
+            {
+                query["ScriptType"] = request.ScriptType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScriptUrl))
+            {
+                query["ScriptUrl"] = request.ScriptUrl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardType))
+            {
+                query["StoryboardType"] = request.StoryboardType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Style))
+            {
+                query["Style"] = request.Style;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
+            {
+                query["UserData"] = request.UserData;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VideoModel))
+            {
+                query["VideoModel"] = request.VideoModel;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateStoryboard",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateStoryboardResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateStoryboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateStoryboardResponse
+        /// </returns>
+        public async Task<CreateStoryboardResponse> CreateStoryboardWithOptionsAsync(CreateStoryboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AspectRatio))
+            {
+                query["AspectRatio"] = request.AspectRatio;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomParams))
+            {
+                query["CustomParams"] = request.CustomParams;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Language))
+            {
+                query["Language"] = request.Language;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Resolution))
+            {
+                query["Resolution"] = request.Resolution;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScriptType))
+            {
+                query["ScriptType"] = request.ScriptType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScriptUrl))
+            {
+                query["ScriptUrl"] = request.ScriptUrl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardType))
+            {
+                query["StoryboardType"] = request.StoryboardType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Style))
+            {
+                query["Style"] = request.Style;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
+            {
+                query["UserData"] = request.UserData;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VideoModel))
+            {
+                query["VideoModel"] = request.VideoModel;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateStoryboard",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateStoryboardResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateStoryboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateStoryboardResponse
+        /// </returns>
+        public CreateStoryboardResponse CreateStoryboard(CreateStoryboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateStoryboardWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateStoryboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateStoryboardResponse
+        /// </returns>
+        public async Task<CreateStoryboardResponse> CreateStoryboardAsync(CreateStoryboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateStoryboardWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates or overwrites a media asset for upload and obtains upload credentials.</para>
         /// </summary>
         /// 
@@ -2434,7 +2634,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an intelligent workflow task.</para>
+        /// <para>Retrieves an AI workflow task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2480,7 +2680,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an intelligent workflow task.</para>
+        /// <para>Retrieves an AI workflow task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2526,7 +2726,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an intelligent workflow task.</para>
+        /// <para>Retrieves an AI workflow task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2544,7 +2744,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an intelligent workflow task.</para>
+        /// <para>Retrieves an AI workflow task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3518,20 +3718,20 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a creative script generation task.</para>
+        /// <para>Queries the status of storyboard generation tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
-        /// GetRemakeScriptJobRequest
+        /// GetStoryboardTaskStatusRequest
         /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
         /// 
         /// <returns>
-        /// GetRemakeScriptJobResponse
+        /// GetStoryboardTaskStatusResponse
         /// </returns>
-        public GetRemakeScriptJobResponse GetRemakeScriptJobWithOptions(GetRemakeScriptJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetStoryboardTaskStatusResponse GetStoryboardTaskStatusWithOptions(GetStoryboardTaskStatusRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
@@ -3545,7 +3745,7 @@ namespace AlibabaCloud.SDK.Yike20260707
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
-                Action = "GetRemakeScriptJob",
+                Action = "GetStoryboardTaskStatus",
                 Version = "2026-07-07",
                 Protocol = "HTTPS",
                 Pathname = "/",
@@ -3555,25 +3755,25 @@ namespace AlibabaCloud.SDK.Yike20260707
                 ReqBodyType = "formData",
                 BodyType = "json",
             };
-            return TeaModel.ToObject<GetRemakeScriptJobResponse>(CallApi(params_, req, runtime));
+            return TeaModel.ToObject<GetStoryboardTaskStatusResponse>(CallApi(params_, req, runtime));
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a creative script generation task.</para>
+        /// <para>Queries the status of storyboard generation tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
-        /// GetRemakeScriptJobRequest
+        /// GetStoryboardTaskStatusRequest
         /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
         /// 
         /// <returns>
-        /// GetRemakeScriptJobResponse
+        /// GetStoryboardTaskStatusResponse
         /// </returns>
-        public async Task<GetRemakeScriptJobResponse> GetRemakeScriptJobWithOptionsAsync(GetRemakeScriptJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetStoryboardTaskStatusResponse> GetStoryboardTaskStatusWithOptionsAsync(GetStoryboardTaskStatusRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
@@ -3587,7 +3787,7 @@ namespace AlibabaCloud.SDK.Yike20260707
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
-                Action = "GetRemakeScriptJob",
+                Action = "GetStoryboardTaskStatus",
                 Version = "2026-07-07",
                 Protocol = "HTTPS",
                 Pathname = "/",
@@ -3597,43 +3797,43 @@ namespace AlibabaCloud.SDK.Yike20260707
                 ReqBodyType = "formData",
                 BodyType = "json",
             };
-            return TeaModel.ToObject<GetRemakeScriptJobResponse>(await CallApiAsync(params_, req, runtime));
+            return TeaModel.ToObject<GetStoryboardTaskStatusResponse>(await CallApiAsync(params_, req, runtime));
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a creative script generation task.</para>
+        /// <para>Queries the status of storyboard generation tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
-        /// GetRemakeScriptJobRequest
+        /// GetStoryboardTaskStatusRequest
         /// </param>
         /// 
         /// <returns>
-        /// GetRemakeScriptJobResponse
+        /// GetStoryboardTaskStatusResponse
         /// </returns>
-        public GetRemakeScriptJobResponse GetRemakeScriptJob(GetRemakeScriptJobRequest request)
+        public GetStoryboardTaskStatusResponse GetStoryboardTaskStatus(GetStoryboardTaskStatusRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetRemakeScriptJobWithOptions(request, runtime);
+            return GetStoryboardTaskStatusWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a creative script generation task.</para>
+        /// <para>Queries the status of storyboard generation tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
-        /// GetRemakeScriptJobRequest
+        /// GetStoryboardTaskStatusRequest
         /// </param>
         /// 
         /// <returns>
-        /// GetRemakeScriptJobResponse
+        /// GetStoryboardTaskStatusResponse
         /// </returns>
-        public async Task<GetRemakeScriptJobResponse> GetRemakeScriptJobAsync(GetRemakeScriptJobRequest request)
+        public async Task<GetStoryboardTaskStatusResponse> GetStoryboardTaskStatusAsync(GetStoryboardTaskStatusRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetRemakeScriptJobWithOptionsAsync(request, runtime);
+            return await GetStoryboardTaskStatusWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4170,25 +4370,25 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a content understanding and creative script generation task.</para>
+        /// <para>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.</para>
+        /// <para>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</para>
         /// </description>
         /// 
         /// <param name="request">
-        /// GetVideoRemakeJobRequest
+        /// GetVideoRemakeRenderJobRequest
         /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
         /// 
         /// <returns>
-        /// GetVideoRemakeJobResponse
+        /// GetVideoRemakeRenderJobResponse
         /// </returns>
-        public GetVideoRemakeJobResponse GetVideoRemakeJobWithOptions(GetVideoRemakeJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetVideoRemakeRenderJobResponse GetVideoRemakeRenderJobWithOptions(GetVideoRemakeRenderJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
@@ -4202,7 +4402,7 @@ namespace AlibabaCloud.SDK.Yike20260707
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
-                Action = "GetVideoRemakeJob",
+                Action = "GetVideoRemakeRenderJob",
                 Version = "2026-07-07",
                 Protocol = "HTTPS",
                 Pathname = "/",
@@ -4212,30 +4412,30 @@ namespace AlibabaCloud.SDK.Yike20260707
                 ReqBodyType = "formData",
                 BodyType = "json",
             };
-            return TeaModel.ToObject<GetVideoRemakeJobResponse>(CallApi(params_, req, runtime));
+            return TeaModel.ToObject<GetVideoRemakeRenderJobResponse>(CallApi(params_, req, runtime));
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a content understanding and creative script generation task.</para>
+        /// <para>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.</para>
+        /// <para>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</para>
         /// </description>
         /// 
         /// <param name="request">
-        /// GetVideoRemakeJobRequest
+        /// GetVideoRemakeRenderJobRequest
         /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
         /// 
         /// <returns>
-        /// GetVideoRemakeJobResponse
+        /// GetVideoRemakeRenderJobResponse
         /// </returns>
-        public async Task<GetVideoRemakeJobResponse> GetVideoRemakeJobWithOptionsAsync(GetVideoRemakeJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetVideoRemakeRenderJobResponse> GetVideoRemakeRenderJobWithOptionsAsync(GetVideoRemakeRenderJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
@@ -4249,7 +4449,7 @@ namespace AlibabaCloud.SDK.Yike20260707
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
-                Action = "GetVideoRemakeJob",
+                Action = "GetVideoRemakeRenderJob",
                 Version = "2026-07-07",
                 Protocol = "HTTPS",
                 Pathname = "/",
@@ -4259,173 +4459,53 @@ namespace AlibabaCloud.SDK.Yike20260707
                 ReqBodyType = "formData",
                 BodyType = "json",
             };
-            return TeaModel.ToObject<GetVideoRemakeJobResponse>(await CallApiAsync(params_, req, runtime));
+            return TeaModel.ToObject<GetVideoRemakeRenderJobResponse>(await CallApiAsync(params_, req, runtime));
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a content understanding and creative script generation task.</para>
+        /// <para>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.</para>
+        /// <para>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</para>
         /// </description>
         /// 
         /// <param name="request">
-        /// GetVideoRemakeJobRequest
+        /// GetVideoRemakeRenderJobRequest
         /// </param>
         /// 
         /// <returns>
-        /// GetVideoRemakeJobResponse
+        /// GetVideoRemakeRenderJobResponse
         /// </returns>
-        public GetVideoRemakeJobResponse GetVideoRemakeJob(GetVideoRemakeJobRequest request)
+        public GetVideoRemakeRenderJobResponse GetVideoRemakeRenderJob(GetVideoRemakeRenderJobRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetVideoRemakeJobWithOptions(request, runtime);
+            return GetVideoRemakeRenderJobWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a content understanding and creative script generation task.</para>
+        /// <para>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.</para>
+        /// <para>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</para>
         /// </description>
         /// 
         /// <param name="request">
-        /// GetVideoRemakeJobRequest
+        /// GetVideoRemakeRenderJobRequest
         /// </param>
         /// 
         /// <returns>
-        /// GetVideoRemakeJobResponse
+        /// GetVideoRemakeRenderJobResponse
         /// </returns>
-        public async Task<GetVideoRemakeJobResponse> GetVideoRemakeJobAsync(GetVideoRemakeJobRequest request)
+        public async Task<GetVideoRemakeRenderJobResponse> GetVideoRemakeRenderJobAsync(GetVideoRemakeRenderJobRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetVideoRemakeJobWithOptionsAsync(request, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Submits a video rendering and compositing job.</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetVideoRenderJobRequest
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetVideoRenderJobResponse
-        /// </returns>
-        public GetVideoRenderJobResponse GetVideoRenderJobWithOptions(GetVideoRenderJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
-            {
-                query["JobId"] = request.JobId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetVideoRenderJob",
-                Version = "2026-07-07",
-                Protocol = "HTTPS",
-                Pathname = "/",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "RPC",
-                ReqBodyType = "formData",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetVideoRenderJobResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Submits a video rendering and compositing job.</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetVideoRenderJobRequest
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetVideoRenderJobResponse
-        /// </returns>
-        public async Task<GetVideoRenderJobResponse> GetVideoRenderJobWithOptionsAsync(GetVideoRenderJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
-            {
-                query["JobId"] = request.JobId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetVideoRenderJob",
-                Version = "2026-07-07",
-                Protocol = "HTTPS",
-                Pathname = "/",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "RPC",
-                ReqBodyType = "formData",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetVideoRenderJobResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Submits a video rendering and compositing job.</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetVideoRenderJobRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetVideoRenderJobResponse
-        /// </returns>
-        public GetVideoRenderJobResponse GetVideoRenderJob(GetVideoRenderJobRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetVideoRenderJobWithOptions(request, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Submits a video rendering and compositing job.</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetVideoRenderJobRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetVideoRenderJobResponse
-        /// </returns>
-        public async Task<GetVideoRenderJobResponse> GetVideoRenderJobAsync(GetVideoRenderJobRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetVideoRenderJobWithOptionsAsync(request, runtime);
+            return await GetVideoRemakeRenderJobWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6182,7 +6262,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an intelligent workflow.</para>
+        /// <para>Starts an AI application task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6202,6 +6282,10 @@ namespace AlibabaCloud.SDK.Yike20260707
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
             {
                 query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppVersion))
+            {
+                query["AppVersion"] = request.AppVersion;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
@@ -6238,7 +6322,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an intelligent workflow.</para>
+        /// <para>Starts an AI application task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6258,6 +6342,10 @@ namespace AlibabaCloud.SDK.Yike20260707
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
             {
                 query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppVersion))
+            {
+                query["AppVersion"] = request.AppVersion;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
@@ -6294,7 +6382,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an intelligent workflow.</para>
+        /// <para>Starts an AI application task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6312,7 +6400,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an intelligent workflow.</para>
+        /// <para>Starts an AI application task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6850,39 +6938,62 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a creative script generation task.</para>
+        /// <para>Submits a storyboard shot script generation task.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.</para>
-        /// </description>
-        /// 
         /// <param name="request">
-        /// SubmitRemakeScriptJobRequest
+        /// SubmitStoryboardScriptGenerateRequest
         /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
         /// 
         /// <returns>
-        /// SubmitRemakeScriptJobResponse
+        /// SubmitStoryboardScriptGenerateResponse
         /// </returns>
-        public SubmitRemakeScriptJobResponse SubmitRemakeScriptJobWithOptions(SubmitRemakeScriptJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SubmitStoryboardScriptGenerateResponse SubmitStoryboardScriptGenerateWithOptions(SubmitStoryboardScriptGenerateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemakeParams))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AvatarPortrait))
             {
-                query["RemakeParams"] = request.RemakeParams;
+                query["AvatarPortrait"] = request.AvatarPortrait;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemakeType))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DurationTargetSeconds))
             {
-                query["RemakeType"] = request.RemakeType;
+                query["DurationTargetSeconds"] = request.DurationTargetSeconds;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableAvatar))
             {
-                query["UserData"] = request.UserData;
+                query["EnableAvatar"] = request.EnableAvatar;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OverwriteShots))
+            {
+                query["OverwriteShots"] = request.OverwriteShots;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScriptParams))
+            {
+                query["ScriptParams"] = request.ScriptParams;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScriptType))
+            {
+                query["ScriptType"] = request.ScriptType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TextContent))
+            {
+                query["TextContent"] = request.TextContent;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TextType))
+            {
+                query["TextType"] = request.TextType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserMaterials))
+            {
+                query["UserMaterials"] = request.UserMaterials;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -6890,7 +7001,7 @@ namespace AlibabaCloud.SDK.Yike20260707
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
-                Action = "SubmitRemakeScriptJob",
+                Action = "SubmitStoryboardScriptGenerate",
                 Version = "2026-07-07",
                 Protocol = "HTTPS",
                 Pathname = "/",
@@ -6900,44 +7011,67 @@ namespace AlibabaCloud.SDK.Yike20260707
                 ReqBodyType = "formData",
                 BodyType = "json",
             };
-            return TeaModel.ToObject<SubmitRemakeScriptJobResponse>(CallApi(params_, req, runtime));
+            return TeaModel.ToObject<SubmitStoryboardScriptGenerateResponse>(CallApi(params_, req, runtime));
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a creative script generation task.</para>
+        /// <para>Submits a storyboard shot script generation task.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.</para>
-        /// </description>
-        /// 
         /// <param name="request">
-        /// SubmitRemakeScriptJobRequest
+        /// SubmitStoryboardScriptGenerateRequest
         /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
         /// 
         /// <returns>
-        /// SubmitRemakeScriptJobResponse
+        /// SubmitStoryboardScriptGenerateResponse
         /// </returns>
-        public async Task<SubmitRemakeScriptJobResponse> SubmitRemakeScriptJobWithOptionsAsync(SubmitRemakeScriptJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SubmitStoryboardScriptGenerateResponse> SubmitStoryboardScriptGenerateWithOptionsAsync(SubmitStoryboardScriptGenerateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemakeParams))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AvatarPortrait))
             {
-                query["RemakeParams"] = request.RemakeParams;
+                query["AvatarPortrait"] = request.AvatarPortrait;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemakeType))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DurationTargetSeconds))
             {
-                query["RemakeType"] = request.RemakeType;
+                query["DurationTargetSeconds"] = request.DurationTargetSeconds;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableAvatar))
             {
-                query["UserData"] = request.UserData;
+                query["EnableAvatar"] = request.EnableAvatar;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OverwriteShots))
+            {
+                query["OverwriteShots"] = request.OverwriteShots;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScriptParams))
+            {
+                query["ScriptParams"] = request.ScriptParams;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScriptType))
+            {
+                query["ScriptType"] = request.ScriptType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TextContent))
+            {
+                query["TextContent"] = request.TextContent;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TextType))
+            {
+                query["TextType"] = request.TextType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserMaterials))
+            {
+                query["UserMaterials"] = request.UserMaterials;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -6945,7 +7079,7 @@ namespace AlibabaCloud.SDK.Yike20260707
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
-                Action = "SubmitRemakeScriptJob",
+                Action = "SubmitStoryboardScriptGenerate",
                 Version = "2026-07-07",
                 Protocol = "HTTPS",
                 Pathname = "/",
@@ -6955,53 +7089,43 @@ namespace AlibabaCloud.SDK.Yike20260707
                 ReqBodyType = "formData",
                 BodyType = "json",
             };
-            return TeaModel.ToObject<SubmitRemakeScriptJobResponse>(await CallApiAsync(params_, req, runtime));
+            return TeaModel.ToObject<SubmitStoryboardScriptGenerateResponse>(await CallApiAsync(params_, req, runtime));
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a creative script generation task.</para>
+        /// <para>Submits a storyboard shot script generation task.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.</para>
-        /// </description>
-        /// 
         /// <param name="request">
-        /// SubmitRemakeScriptJobRequest
+        /// SubmitStoryboardScriptGenerateRequest
         /// </param>
         /// 
         /// <returns>
-        /// SubmitRemakeScriptJobResponse
+        /// SubmitStoryboardScriptGenerateResponse
         /// </returns>
-        public SubmitRemakeScriptJobResponse SubmitRemakeScriptJob(SubmitRemakeScriptJobRequest request)
+        public SubmitStoryboardScriptGenerateResponse SubmitStoryboardScriptGenerate(SubmitStoryboardScriptGenerateRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return SubmitRemakeScriptJobWithOptions(request, runtime);
+            return SubmitStoryboardScriptGenerateWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a creative script generation task.</para>
+        /// <para>Submits a storyboard shot script generation task.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.</para>
-        /// </description>
-        /// 
         /// <param name="request">
-        /// SubmitRemakeScriptJobRequest
+        /// SubmitStoryboardScriptGenerateRequest
         /// </param>
         /// 
         /// <returns>
-        /// SubmitRemakeScriptJobResponse
+        /// SubmitStoryboardScriptGenerateResponse
         /// </returns>
-        public async Task<SubmitRemakeScriptJobResponse> SubmitRemakeScriptJobAsync(SubmitRemakeScriptJobRequest request)
+        public async Task<SubmitStoryboardScriptGenerateResponse> SubmitStoryboardScriptGenerateAsync(SubmitStoryboardScriptGenerateRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await SubmitRemakeScriptJobWithOptionsAsync(request, runtime);
+            return await SubmitStoryboardScriptGenerateWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7738,25 +7862,25 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a content understanding and creative script generation task.</para>
+        /// <para>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.</para>
+        /// <para>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</para>
         /// </description>
         /// 
         /// <param name="request">
-        /// SubmitVideoRemakeJobRequest
+        /// SubmitVideoRemakeRenderJobRequest
         /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
         /// 
         /// <returns>
-        /// SubmitVideoRemakeJobResponse
+        /// SubmitVideoRemakeRenderJobResponse
         /// </returns>
-        public SubmitVideoRemakeJobResponse SubmitVideoRemakeJobWithOptions(SubmitVideoRemakeJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SubmitVideoRemakeRenderJobResponse SubmitVideoRemakeRenderJobWithOptions(SubmitVideoRemakeRenderJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
@@ -7768,6 +7892,14 @@ namespace AlibabaCloud.SDK.Yike20260707
             {
                 query["RemakeParams"] = request.RemakeParams;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemakeType))
+            {
+                query["RemakeType"] = request.RemakeType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RenderParams))
+            {
+                query["RenderParams"] = request.RenderParams;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
             {
                 query["UserData"] = request.UserData;
@@ -7778,7 +7910,7 @@ namespace AlibabaCloud.SDK.Yike20260707
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
-                Action = "SubmitVideoRemakeJob",
+                Action = "SubmitVideoRemakeRenderJob",
                 Version = "2026-07-07",
                 Protocol = "HTTPS",
                 Pathname = "/",
@@ -7788,30 +7920,30 @@ namespace AlibabaCloud.SDK.Yike20260707
                 ReqBodyType = "formData",
                 BodyType = "json",
             };
-            return TeaModel.ToObject<SubmitVideoRemakeJobResponse>(CallApi(params_, req, runtime));
+            return TeaModel.ToObject<SubmitVideoRemakeRenderJobResponse>(CallApi(params_, req, runtime));
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a content understanding and creative script generation task.</para>
+        /// <para>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.</para>
+        /// <para>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</para>
         /// </description>
         /// 
         /// <param name="request">
-        /// SubmitVideoRemakeJobRequest
+        /// SubmitVideoRemakeRenderJobRequest
         /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
         /// 
         /// <returns>
-        /// SubmitVideoRemakeJobResponse
+        /// SubmitVideoRemakeRenderJobResponse
         /// </returns>
-        public async Task<SubmitVideoRemakeJobResponse> SubmitVideoRemakeJobWithOptionsAsync(SubmitVideoRemakeJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SubmitVideoRemakeRenderJobResponse> SubmitVideoRemakeRenderJobWithOptionsAsync(SubmitVideoRemakeRenderJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
@@ -7823,6 +7955,14 @@ namespace AlibabaCloud.SDK.Yike20260707
             {
                 query["RemakeParams"] = request.RemakeParams;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemakeType))
+            {
+                query["RemakeType"] = request.RemakeType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RenderParams))
+            {
+                query["RenderParams"] = request.RenderParams;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
             {
                 query["UserData"] = request.UserData;
@@ -7833,7 +7973,7 @@ namespace AlibabaCloud.SDK.Yike20260707
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
-                Action = "SubmitVideoRemakeJob",
+                Action = "SubmitVideoRemakeRenderJob",
                 Version = "2026-07-07",
                 Protocol = "HTTPS",
                 Pathname = "/",
@@ -7843,199 +7983,63 @@ namespace AlibabaCloud.SDK.Yike20260707
                 ReqBodyType = "formData",
                 BodyType = "json",
             };
-            return TeaModel.ToObject<SubmitVideoRemakeJobResponse>(await CallApiAsync(params_, req, runtime));
+            return TeaModel.ToObject<SubmitVideoRemakeRenderJobResponse>(await CallApiAsync(params_, req, runtime));
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a content understanding and creative script generation task.</para>
+        /// <para>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.</para>
+        /// <para>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</para>
         /// </description>
         /// 
         /// <param name="request">
-        /// SubmitVideoRemakeJobRequest
+        /// SubmitVideoRemakeRenderJobRequest
         /// </param>
         /// 
         /// <returns>
-        /// SubmitVideoRemakeJobResponse
+        /// SubmitVideoRemakeRenderJobResponse
         /// </returns>
-        public SubmitVideoRemakeJobResponse SubmitVideoRemakeJob(SubmitVideoRemakeJobRequest request)
+        public SubmitVideoRemakeRenderJobResponse SubmitVideoRemakeRenderJob(SubmitVideoRemakeRenderJobRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return SubmitVideoRemakeJobWithOptions(request, runtime);
+            return SubmitVideoRemakeRenderJobWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a content understanding and creative script generation task.</para>
+        /// <para>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.</para>
+        /// <para>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</para>
         /// </description>
         /// 
         /// <param name="request">
-        /// SubmitVideoRemakeJobRequest
+        /// SubmitVideoRemakeRenderJobRequest
         /// </param>
         /// 
         /// <returns>
-        /// SubmitVideoRemakeJobResponse
+        /// SubmitVideoRemakeRenderJobResponse
         /// </returns>
-        public async Task<SubmitVideoRemakeJobResponse> SubmitVideoRemakeJobAsync(SubmitVideoRemakeJobRequest request)
+        public async Task<SubmitVideoRemakeRenderJobResponse> SubmitVideoRemakeRenderJobAsync(SubmitVideoRemakeRenderJobRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await SubmitVideoRemakeJobWithOptionsAsync(request, runtime);
+            return await SubmitVideoRemakeRenderJobWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a video rendering and compositing task.</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SubmitVideoRenderJobRequest
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// SubmitVideoRenderJobResponse
-        /// </returns>
-        public SubmitVideoRenderJobResponse SubmitVideoRenderJobWithOptions(SubmitVideoRenderJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Script))
-            {
-                query["Script"] = request.Script;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Settings))
-            {
-                query["Settings"] = request.Settings;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
-            {
-                query["UserData"] = request.UserData;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "SubmitVideoRenderJob",
-                Version = "2026-07-07",
-                Protocol = "HTTPS",
-                Pathname = "/",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "RPC",
-                ReqBodyType = "formData",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<SubmitVideoRenderJobResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Submits a video rendering and compositing task.</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SubmitVideoRenderJobRequest
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// SubmitVideoRenderJobResponse
-        /// </returns>
-        public async Task<SubmitVideoRenderJobResponse> SubmitVideoRenderJobWithOptionsAsync(SubmitVideoRenderJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Script))
-            {
-                query["Script"] = request.Script;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Settings))
-            {
-                query["Settings"] = request.Settings;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
-            {
-                query["UserData"] = request.UserData;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "SubmitVideoRenderJob",
-                Version = "2026-07-07",
-                Protocol = "HTTPS",
-                Pathname = "/",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "RPC",
-                ReqBodyType = "formData",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<SubmitVideoRenderJobResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Submits a video rendering and compositing task.</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SubmitVideoRenderJobRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// SubmitVideoRenderJobResponse
-        /// </returns>
-        public SubmitVideoRenderJobResponse SubmitVideoRenderJob(SubmitVideoRenderJobRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return SubmitVideoRenderJobWithOptions(request, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Submits a video rendering and compositing task.</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SubmitVideoRenderJobRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// SubmitVideoRenderJobResponse
-        /// </returns>
-        public async Task<SubmitVideoRenderJobResponse> SubmitVideoRenderJobAsync(SubmitVideoRenderJobRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await SubmitVideoRenderJobWithOptionsAsync(request, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.</para>
+        /// <para>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.</para>
+        /// <para>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8105,12 +8109,12 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.</para>
+        /// <para>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.</para>
+        /// <para>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8180,12 +8184,12 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.</para>
+        /// <para>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.</para>
+        /// <para>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8203,12 +8207,12 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.</para>
+        /// <para>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.</para>
+        /// <para>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.</para>
         /// </description>
         /// 
         /// <param name="request">

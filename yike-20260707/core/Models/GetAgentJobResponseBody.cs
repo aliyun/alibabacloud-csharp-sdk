@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             /// <para>The output JSON string of the job. The returned structure varies by job and is defined by the service provider.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;OssUri\&quot;:\&quot;oss://ice-ai-saas/ice-ai-saas-prd/1123668546389636/210606863/generate/ag_3a506706a33f44008aec6274d2e38d58/\&quot;}</para>
+            /// <para>{&quot;OssUri&quot;:&quot;oss://ice-ai-saas/ice-ai-saas-prd/1123668546389636/210606863/generate/ag_3a506706a33f44008aec6274d2e38d58/&quot;}</para>
             /// </summary>
             [NameInMap("Output")]
             [Validation(Required=false)]

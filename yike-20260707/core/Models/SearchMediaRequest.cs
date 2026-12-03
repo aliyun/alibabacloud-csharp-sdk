@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         /// <para>The filter conditions. For syntax rules, see <a href="https://www.alibabacloud.com/help/en/ims/developer-reference/media-asset-search-filter-description">Media asset search protocol</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>title = \&quot;China\&quot; and utcCreate = [\&quot;1693367158561\&quot;,\&quot;1693367158562\&quot;]</para>
+        /// <para>title = &quot;China&quot; and utcCreate = [&quot;1693367158561&quot;,&quot;1693367158562&quot;]</para>
         /// </summary>
         [NameInMap("Match")]
         [Validation(Required=false)]

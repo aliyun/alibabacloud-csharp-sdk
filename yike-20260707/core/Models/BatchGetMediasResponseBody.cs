@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     /// <para>The profile of the codec.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>{\&quot;ApiKey\&quot;:\&quot;c0358c6e51c1013b446fdeb21a3a5d1c\&quot;,\&quot;AppId\&quot;:\&quot;5b347bfb\&quot;,\&quot;ApiSecret\&quot;:\&quot;a9872e2342952e248727798f642936b6\&quot;}</para>
+                    /// <para>{&quot;ApiKey&quot;:&quot;c0358c6e51c1013b446fdeb21a3a5d1c&quot;,&quot;AppId&quot;:&quot;5b347bfb&quot;,&quot;ApiSecret&quot;:&quot;a9872e2342952e248727798f642936b6&quot;}</para>
                     /// </summary>
                     [NameInMap("Profile")]
                     [Validation(Required=false)]
@@ -642,7 +642,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     /// <para>The profile of the codec.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>{\&quot;ApiKey\&quot;:\&quot;c0358c6e51c1013b446fdeb21a3a5d1c\&quot;,\&quot;AppId\&quot;:\&quot;5b347bfb\&quot;,\&quot;ApiSecret\&quot;:\&quot;a9872e2342952e248727798f642936b6\&quot;}</para>
+                    /// <para>{&quot;ApiKey&quot;:&quot;c0358c6e51c1013b446fdeb21a3a5d1c&quot;,&quot;AppId&quot;:&quot;5b347bfb&quot;,&quot;ApiSecret&quot;:&quot;a9872e2342952e248727798f642936b6&quot;}</para>
                     /// </summary>
                     [NameInMap("Profile")]
                     [Validation(Required=false)]
@@ -709,6 +709,10 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             [Validation(Required=false)]
             public BatchGetMediasResponseBodyMediaInfosMediaBasicInfo MediaBasicInfo { get; set; }
             public class BatchGetMediasResponseBodyMediaInfosMediaBasicInfo : TeaModel {
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>814</para>
+                /// </summary>
                 [NameInMap("CategoryId")]
                 [Validation(Required=false)]
                 public long? CategoryId { get; set; }

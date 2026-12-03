@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class GetVideoCreativeGenerationJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot; format.</para>
+        /// <para>The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot; format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-02-06T18:53:34.001+08:00</para>

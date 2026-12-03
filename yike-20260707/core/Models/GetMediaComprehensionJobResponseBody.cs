@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             /// <para>The analysis result, which is a JSON string.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>&quot;{\&quot;source_video_url\&quot;:\&quot;<a href="http://xxx.mp4%5C%5C%22,%5C%5C%22narrative_overview%5C%5C%22:%7B******%7D%7D">http://xxx.mp4\\&quot;,\\&quot;narrative_overview\\&quot;:{******}}</a>&quot;</para>
+            /// <para>&quot;{&quot;source_video_url&quot;:&quot;<a href="http://xxx.mp4%5C%22,%5C%22narrative_overview%5C%22:%7B******%7D%7D">http://xxx.mp4\&quot;,\&quot;narrative_overview\&quot;:{******}}</a>&quot;</para>
             /// </summary>
             [NameInMap("Result")]
             [Validation(Required=false)]

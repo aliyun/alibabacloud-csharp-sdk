@@ -411,7 +411,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     /// <para>The content of the dynamic metadata.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>&quot;{\&quot;ThirdPartyAssetStatus\&quot;:\&quot;Success\&quot;}&quot;</para>
+                    /// <para>&quot;{&quot;ThirdPartyAssetStatus&quot;:&quot;Success&quot;}&quot;</para>
                     /// </summary>
                     [NameInMap("Data")]
                     [Validation(Required=false)]

@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return only the task results. If you set this parameter to true, the response does not include the results of each node.</para>
+        /// <para>Specifies whether to return only task results. If you set this parameter to true, the response does not include the results of each node.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

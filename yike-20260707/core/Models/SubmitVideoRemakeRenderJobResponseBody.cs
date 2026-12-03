@@ -8,19 +8,9 @@ using Tea;
 
 namespace AlibabaCloud.SDK.Yike20260707.Models
 {
-    public class SubmitVideoRemakeJobResponseBody : TeaModel {
+    public class SubmitVideoRemakeRenderJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>InvalidParameter</para>
-        /// </summary>
-        [NameInMap("ErrorCode")]
-        [Validation(Required=false)]
-        public string ErrorCode { get; set; }
-
-        /// <summary>
-        /// <para>The job ID.</para>
+        /// <para>The ID of the unified video remake task. You can use GetVideoRemakeRenderJob to query the progress and obtain the final video.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0123456789abcdef0123456789abcdef</para>
@@ -30,7 +20,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The tracking identifier for this submission request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345678-1234-4321-ABCD-123456789012</para>

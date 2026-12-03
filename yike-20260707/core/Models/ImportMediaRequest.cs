@@ -9,6 +9,10 @@ using Tea;
 namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class ImportMediaRequest : TeaModel {
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>{&quot;UrlType&quot;:&quot;raw&quot;}</para>
+        /// </summary>
         [NameInMap("BizConfig")]
         [Validation(Required=false)]
         public string BizConfig { get; set; }
@@ -127,7 +131,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         /// <para>The configuration for registering the media asset.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;SearchLibName\&quot;:\&quot;AiSaasLib_34140718_MA\&quot;}</para>
+        /// <para>{&quot;SearchLibName&quot;:&quot;AiSaasLib_34140718_MA&quot;}</para>
         /// </summary>
         [NameInMap("RegisterConfig")]
         [Validation(Required=false)]

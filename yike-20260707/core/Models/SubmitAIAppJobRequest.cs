@@ -20,7 +20,17 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string AppId { get; set; }
 
         /// <summary>
-        /// <para>Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</para>
+        /// <para>The application version.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>6414082205852633601002</para>
+        /// </summary>
+        [NameInMap("AppVersion")]
+        [Validation(Required=false)]
+        public string AppVersion { get; set; }
+
+        /// <summary>
+        /// <para>Ensures the idempotence of the request. You can generate the value on the client side and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>***<em><b>20b48fb04</b></em></para>
@@ -30,7 +40,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The task inputs.</para>
+        /// <para>The task input.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -45,7 +55,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         /// <para>The custom fields.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Key\&quot;:\&quot;Value\&quot;}</para>
+        /// <para>{&quot;Key&quot;:&quot;Value&quot;}</para>
         /// </summary>
         [NameInMap("UserData")]
         [Validation(Required=false)]

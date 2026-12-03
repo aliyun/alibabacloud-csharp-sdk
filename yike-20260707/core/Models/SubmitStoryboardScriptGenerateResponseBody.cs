@@ -8,19 +8,9 @@ using Tea;
 
 namespace AlibabaCloud.SDK.Yike20260707.Models
 {
-    public class SubmitRemakeScriptJobResponseBody : TeaModel {
+    public class SubmitStoryboardScriptGenerateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. This parameter is an empty string if the submission is successful.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>&quot;&quot;</para>
-        /// </summary>
-        [NameInMap("ErrorCode")]
-        [Validation(Required=false)]
-        public string ErrorCode { get; set; }
-
-        /// <summary>
-        /// <para>The task ID.</para>
+        /// <para>The job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>68ca759e798b40b4903b255********</para>
