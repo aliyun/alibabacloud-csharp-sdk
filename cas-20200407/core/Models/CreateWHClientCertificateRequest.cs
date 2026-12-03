@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class CreateWHClientCertificateRequest : TeaModel {
         /// <summary>
-        /// <para>The expiration time of the client certificate, specified as a Unix timestamp in seconds.</para>
+        /// <para>The expiration time of the client certificate. The value is a UNIX timestamp. Unit: seconds.</para>
         /// <remarks>
-        /// <para>The <c>BeforeTime</c> and <c>AfterTime</c> parameters must be specified together or not at all.</para>
+        /// <para>The BeforeTime and AfterTime parameters must be both empty or both specified.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,24 +23,17 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? AfterTime { get; set; }
 
         /// <summary>
-        /// <para>The key algorithm for the client certificate. The format is <c>&lt;encryption_algorithm&gt;_&lt;key_length&gt;</c>. Valid values:</para>
+        /// <para>The key algorithm of the client certificate. The key algorithm is in the <c>&lt;Encryption algorithm&gt;_&lt;Key length&gt;</c> format. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>RSA_1024</b>: The corresponding signature algorithm is Sha256WithRSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>RSA_2048</b>: The corresponding signature algorithm is Sha256WithRSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>RSA_4096</b>: The corresponding signature algorithm is Sha256WithRSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>ECC_256</b>: The corresponding signature algorithm is Sha256WithECDSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>ECC_384</b>: The corresponding signature algorithm is Sha256WithECDSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>ECC_512</b>: The corresponding signature algorithm is Sha256WithECDSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>SM2_256</b>: The corresponding signature algorithm is SM3WithSM2.</para>
-        /// </description></item>
+        /// <item><description><b>RSA_1024</b>: The signature algorithm is Sha256WithRSA.</description></item>
+        /// <item><description><b>RSA_2048</b>: The signature algorithm is Sha256WithRSA.</description></item>
+        /// <item><description><b>RSA_4096</b>: The signature algorithm is Sha256WithRSA.</description></item>
+        /// <item><description><b>ECC_256</b>: The signature algorithm is Sha256WithECDSA.</description></item>
+        /// <item><description><b>ECC_384</b>: The signature algorithm is Sha256WithECDSA.</description></item>
+        /// <item><description><b>ECC_512</b>: The signature algorithm is Sha256WithECDSA.</description></item>
+        /// <item><description><b>SM2_256</b>: The signature algorithm is SM3WithSM2.</description></item>
         /// </list>
-        /// <para>The encryption algorithm of the client certificate must match that of the issuing subordinate CA certificate, but the key lengths can differ. For example, if the key algorithm of the subordinate CA certificate is RSA_2048, the key algorithm for the client certificate must be one of RSA_1024, RSA_2048, or RSA_4096.</para>
+        /// <para>The encryption algorithm of the client certificate must be the same as that of the subordinate CA certificate, but the key length can be different. For example, if the key algorithm of the subordinate CA certificate is RSA_2048, the key algorithm of the client certificate must be RSA_1024, RSA_2048, or RSA_4096.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RSA_2048</para>
@@ -50,9 +43,9 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>The issuance time of the client certificate, as a Unix timestamp in seconds. If omitted, this defaults to the time of the API call.</para>
+        /// <para>The issuance time of the client certificate. The value is a UNIX timestamp. Default value: the time when you call this operation. Unit: seconds.</para>
         /// <remarks>
-        /// <para>The <c>BeforeTime</c> and <c>AfterTime</c> parameters must be specified together or not at all.</para>
+        /// <para>The BeforeTime and AfterTime parameters must be both empty or both specified.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -63,7 +56,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? BeforeTime { get; set; }
 
         /// <summary>
-        /// <para>The common name of the client certificate. Supports Chinese, English, and other characters.</para>
+        /// <para>The common name of the client certificate. Chinese and English characters are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aliyun</para>
@@ -73,7 +66,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CommonName { get; set; }
 
         /// <summary>
-        /// <para>The country where the organization is located.</para>
+        /// <para>The country where the company or organization of the user who purchases the certificate is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CN</para>
@@ -83,7 +76,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Country { get; set; }
 
         /// <summary>
-        /// <para>The content of the certificate signing request (CSR). You can generate a CSR with tools like OpenSSL or Keytool.</para>
+        /// <para>The content of the certificate signing request (CSR). You can use OpenSSL or Keytool to generate a CSR.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN CERTIFICATE REQUEST----- ...... -----END CERTIFICATE REQUEST-----</para>
@@ -93,16 +86,14 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Csr { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the client certificate, in days.</para>
-        /// <para>You cannot leave the <c>Days</c>, <c>BeforeTime</c>, and <c>AfterTime</c> parameters all empty. The <c>BeforeTime</c> and <c>AfterTime</c> parameters must be specified together or not at all.</para>
+        /// <para>The validity period of the client certificate. Unit: days.</para>
+        /// <para>The Days, BeforeTime, and AfterTime parameters cannot be left empty at the same time. The BeforeTime and AfterTime parameters must be both empty or both specified. The configuration rules are as follows:</para>
         /// <list type="bullet">
-        /// <item><description><para>If you specify the <c>Days</c> parameter, specifying <c>BeforeTime</c> and <c>AfterTime</c> is optional.</para>
-        /// </description></item>
-        /// <item><description><para>If you do not specify the <c>Days</c> parameter, you must specify both <c>BeforeTime</c> and <c>AfterTime</c>.</para>
-        /// </description></item>
+        /// <item><description>If you specify the Days parameter, you can choose to specify or not specify the BeforeTime and AfterTime parameters.</description></item>
+        /// <item><description>If you do not specify the Days parameter, you must specify the BeforeTime and AfterTime parameters.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you specify <c>Days</c>, <c>BeforeTime</c>, and <c>AfterTime</c> simultaneously, the <c>Days</c> parameter takes precedence in determining the validity period.</para>
+        /// <para>If you specify the Days, BeforeTime, and AfterTime parameters at the same time, the validity period of the client certificate is subject to the value of the Days parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -113,14 +104,11 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? Days { get; set; }
 
         /// <summary>
-        /// <para>Specifies which certificate content to return in the response.</para>
+        /// <para>Specifies whether to immediately return the digital certificate. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: Does not return the certificate (default).</para>
-        /// </description></item>
-        /// <item><description><para><b>1</b>: Returns the certificate.</para>
-        /// </description></item>
-        /// <item><description><para><b>2</b>: Returns the certificate and its certificate chain.</para>
-        /// </description></item>
+        /// <item><description><b>0</b>: No. This is the default value.</description></item>
+        /// <item><description><b>1</b>: Yes, return the certificate.</description></item>
+        /// <item><description><b>2</b>: Yes, return the certificate and its certificate chain.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -131,7 +119,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? Immediately { get; set; }
 
         /// <summary>
-        /// <para>The city where the organization is located. Chinese, English, and other characters are supported.</para>
+        /// <para>The name of the city where the organization is located. Chinese and English characters are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Hangzhou</para>
@@ -141,7 +129,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Locality { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the certificate, in months.</para>
+        /// <para>The certificate validity period. Unit: months.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -151,17 +139,17 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? Months { get; set; }
 
         /// <summary>
-        /// <para>The organization name associated with the root CA certificate, typically your company or enterprise name. Supports Chinese, English, and other characters.</para>
+        /// <para>The name of the organization associated with the root CA certificate. The organization corresponds to your enterprise or institution. Chinese and English characters are supported.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里巴巴网络技术有限公司</para>
+        /// <para>Alibaba Network Technology Co., Ltd</para>
         /// </summary>
         [NameInMap("Organization")]
         [Validation(Required=false)]
         public string Organization { get; set; }
 
         /// <summary>
-        /// <para>The name of the department or business unit within the organization.</para>
+        /// <para>The name of the company or organization to which the certificate belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>IT</para>
@@ -171,7 +159,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string OrganizationUnit { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the issuing subordinate CA certificate.</para>
+        /// <para>The unique identifier of the subordinate CA certificate that issues the client certificate.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -182,16 +170,12 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string ParentIdentifier { get; set; }
 
         /// <summary>
-        /// <para>The type of the subject alternative name (SAN) for the client certificate. Valid values:</para>
+        /// <para>The Subject Alternative Name (SAN) type supported by the client certificate. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>1</b>: email address.</para>
-        /// </description></item>
-        /// <item><description><para><b>2</b>: domain name.</para>
-        /// </description></item>
-        /// <item><description><para><b>6</b>: Uniform Resource Identifier (URI).</para>
-        /// </description></item>
-        /// <item><description><para><b>7</b>: IP address.</para>
-        /// </description></item>
+        /// <item><description><b>1</b>: Email address.</description></item>
+        /// <item><description><b>2</b>: Domain name.</description></item>
+        /// <item><description><b>6</b>: Uniform Resource Identifier (URI).</description></item>
+        /// <item><description><b>7</b>: IP address.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -202,7 +186,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? SanType { get; set; }
 
         /// <summary>
-        /// <para>The value of the SAN extension. To specify multiple values, separate them with commas (,).</para>
+        /// <para>The specific SAN of the client certificate. You can specify multiple SANs. Separate multiple SANs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -212,7 +196,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string SanValue { get; set; }
 
         /// <summary>
-        /// <para>The province, municipality, or autonomous region where the organization is located. Chinese, English, and other characters are supported.</para>
+        /// <para>The name of the province, municipality, or autonomous region where the organization is located. Chinese and English characters are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Zhejiang</para>
@@ -222,7 +206,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the certificate, in years.</para>
+        /// <para>The certificate validity period. Unit: years.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

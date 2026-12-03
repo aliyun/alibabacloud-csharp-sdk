@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             /// <para>The list of SSL certificates.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;Type\&quot;: \&quot;Server\&quot;, \&quot;Id\&quot;: \&quot;22803164-cn-hangzhou\&quot;}]</para>
+            /// <para>[{&quot;Type&quot;: &quot;Server&quot;, &quot;Id&quot;: &quot;22803164-cn-hangzhou&quot;}]</para>
             /// </summary>
             [NameInMap("Certificates")]
             [Validation(Required=false)]

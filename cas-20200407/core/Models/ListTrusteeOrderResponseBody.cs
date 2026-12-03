@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class ListTrusteeOrderResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of records to return in this request.</para>
+        /// <para>The maximum number of results to return.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. If NextToken is empty, no more results are available.</para>
+        /// <para>The pagination token for the next query. If this parameter is empty, no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1d2db86sca4384811e0b5e8707e68181f</para>

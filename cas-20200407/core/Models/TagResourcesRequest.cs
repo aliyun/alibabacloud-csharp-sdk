@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tag information of the resource.</para>
+        /// <para>The tags of the resource.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<TagResourcesRequestTag> Tag { get; set; }
         public class TagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. Valid values of n: 1 to 20, which specifies multiple tag keys. A maximum of 20 tag keys are supported. For example: tag.1.key, tag.2.key, ..., tag.20.key.</para>
+            /// <para>The tag key. Valid values of N: 1 to 20. You can specify up to 20 tag keys. Example: tag.1.key, tag.2.key, ..., tag.20.key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testKey1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. Valid values of n: 1 to 20.</para>
+            /// <para>The tag value. Valid values of N: 1 to 20.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testValue1</para>

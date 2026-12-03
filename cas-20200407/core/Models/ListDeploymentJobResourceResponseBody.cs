@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             /// <para>Other metadata about the cloud product resource.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;camera_model\&quot;:\&quot;GIFSHOW [1267087617][OnePlus</para>
+            /// <para>{&quot;camera_model&quot;:&quot;GIFSHOW [1267087617][OnePlus</para>
             /// </summary>
             [NameInMap("Remark")]
             [Validation(Required=false)]

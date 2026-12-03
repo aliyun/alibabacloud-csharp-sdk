@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class CreateRollbackTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the deployment task.</para>
+        /// <para>The ID of the deployment job.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

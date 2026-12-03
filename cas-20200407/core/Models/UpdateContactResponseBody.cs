@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class UpdateContactResponseBody : TeaModel {
         /// <summary>
-        /// <para>The contact ID.</para>
+        /// <para>The ID of the contact.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1352570</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? ContactId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>71CE8C5B-3737-52A9-97D0-2A9746059A45</para>

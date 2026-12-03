@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             /// <para>The webhook URL.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;<a href="https://open.feishu.cn/open-apis/bot/v2/hook/XXX%5C%5C%22,%5C%5C%22https://oapi.dingtalk.com/robot/send?access_token=XXX%5C%5C%22,%5C%5C%22https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=XXX%5C%5C%22%5D">https://open.feishu.cn/open-apis/bot/v2/hook/XXX\\&quot;,\\&quot;https://oapi.dingtalk.com/robot/send?access_token=XXX\\&quot;,\\&quot;https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=XXX\\&quot;]</a></para>
+            /// <para>[&quot;<a href="https://open.feishu.cn/open-apis/bot/v2/hook/XXX%5C%22,%5C%22https://oapi.dingtalk.com/robot/send?access_token=XXX%5C%22,%5C%22https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=XXX%5C%22%5D">https://open.feishu.cn/open-apis/bot/v2/hook/XXX\&quot;,\&quot;https://oapi.dingtalk.com/robot/send?access_token=XXX\&quot;,\&quot;https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=XXX\&quot;]</a></para>
             /// </summary>
             [NameInMap("Webhooks")]
             [Validation(Required=false)]

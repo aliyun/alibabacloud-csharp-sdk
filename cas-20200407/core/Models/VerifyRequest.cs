@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <summary>
         /// <para>The unique identifier of the certificate. To get this parameter, call the <a href="https://help.aliyun.com/document_detail/455806.html">ListCert</a> operation.</para>
         /// <list type="bullet">
-        /// <item><description><para>The identifier for an SSL certificate is typically in the format \<c>{Certificate ID}-cn-hangzhou\\</c>.</para>
+        /// <item><description><para>The identifier for an SSL certificate is typically in the format `{Certificate ID}-cn-hangzhou`.</para>
         /// </description></item>
-        /// <item><description><para>For a PCA certificate, this is the value of the \<c>Identifier\\</c> field.</para>
+        /// <item><description><para>For a PCA certificate, this is the value of the `Identifier` field.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -36,11 +36,11 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CustomIdentifier { get; set; }
 
         /// <summary>
-        /// <para>The data to verify. The data must be Base64-encoded. For example, if the hexadecimal content of the data to sign is \<c>[0x31, 0x32, 0x33, 0x34]\\</c>, the Base64-encoded value is \<c>MTIzNA==\\</c>. If you set \<c>MessageType\\</c> to \<c>RAW\\</c>, the data size must be less than 4 KB. If the data to sign is larger than 4 KB, set \<c>MessageType\\</c> to \<c>DIGEST\\</c>. Then, set \<c>Message\\</c> to the message digest, or hash, that you calculate locally. The hashing algorithm for the digest must be compatible with the signature algorithm:<br></para>
+        /// <para>The data to verify. The data must be Base64-encoded. For example, if the hexadecimal content of the data to sign is `[0x31, 0x32, 0x33, 0x34]`, the Base64-encoded value is `MTIzNA==`. If you set `MessageType` to `RAW`, the data size must be less than 4 KB. If the data to sign is larger than 4 KB, set `MessageType` to `DIGEST`. Then, set `Message` to the message digest, or hash, that you calculate locally. The hashing algorithm for the digest must be compatible with the signature algorithm:<br></para>
         /// <list type="bullet">
-        /// <item><description><para>The hashing algorithm for \<c>SHA256withRSA\\</c>, \<c>SHA256withRSA/PSS\\</c>, and \<c>SHA256withECDSA\\</c> is SHA-256.</para>
+        /// <item><description><para>The hashing algorithm for `SHA256withRSA`, `SHA256withRSA/PSS`, and `SHA256withECDSA` is SHA-256.</para>
         /// </description></item>
-        /// <item><description><para>The hashing algorithm for \<c>SM3withSM2\\</c> is SM3.</para>
+        /// <item><description><para>The hashing algorithm for `SM3withSM2` is SM3.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>

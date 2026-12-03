@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class CreateDeploymentJobRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the certificate. Separate multiple certificate IDs with commas (,). You can call the <a href="https://help.aliyun.com/document_detail/455804.html">ListUserCertificateOrder</a> operation to obtain the IDs of certificates from the <b>CertificateId</b> parameter.</para>
+        /// <para>The certificate IDs. Separate multiple IDs with commas (,). The ID is the <b>CertificateId</b> returned by <a href="https://help.aliyun.com/document_detail/455804.html">ListUserCertificateOrder</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CertIds { get; set; }
 
         /// <summary>
-        /// <para>The ID of the contact. Separate multiple contact IDs with commas (,). You can call the <a href="https://help.aliyun.com/document_detail/2712221.html">ListContact</a> operation to obtain the IDs of contacts from the <b>ContactId</b> parameter.</para>
+        /// <para>The contact IDs. Separate multiple IDs with commas (,). The ID is the primary key <b>Id</b> returned by <a href="https://help.aliyun.com/document_detail/2712221.html">ListContact</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,14 +32,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string ContactIds { get; set; }
 
         /// <summary>
-        /// <para>The type of the deployment task.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>cloud: multi-cloud deployment task.</para>
-        /// </description></item>
-        /// <item><description><para>user: cloud service deployment task. This type of task does not support cloud servers.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The type of the task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,7 +54,8 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cloud resource. Separate multiple resource IDs with commas (,). You can call the <a href="https://help.aliyun.com/document_detail/2712230.html">ListCloudResources</a> operation to obtain the IDs of cloud resources from the <b>Id</b> parameter.</para>
+        /// <para>The IDs of the cloud service resources. Separate multiple IDs with commas (,). The ID is the primary key <b>Id</b> returned by <a href="https://help.aliyun.com/document_detail/2712230.html">ListCloudResources</a>.</para>
+        /// <para><a href="https://help.aliyun.com/document_detail/2712230.html">ListCloudResources</a> returns the existing cloud infrastructure resources (such as SLB, ALB, CDN, WAF, and DCDN instances) under your account. Certificate Management Service does not provide operations to create these resources. You must create the resources by using the API operations (such as CreateLoadBalancer) or the console of the corresponding cloud service before you can query them by calling <a href="https://help.aliyun.com/document_detail/2712230.html">ListCloudResources</a> and use them in this operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -72,7 +66,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string ResourceIds { get; set; }
 
         /// <summary>
-        /// <para>The time when the task starts. The value is a UNIX timestamp. If you do not specify this parameter, the system immediately starts the task after the task is in the pending state.</para>
+        /// <para>The time when the task is scheduled to start. The value is a UNIX timestamp. If you do not specify this parameter, the deployment is immediately executed when the task enters the pending execution state.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1706613560008</para>

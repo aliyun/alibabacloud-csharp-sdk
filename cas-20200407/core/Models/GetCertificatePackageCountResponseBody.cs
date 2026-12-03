@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string NoticeCountDetail { get; set; }
 
         /// <summary>
-        /// <para>The product details of certificate brands.</para>
+        /// <para>The product details for certificate brands.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of domain names bound to the certificates.</para>
+        /// <para>The total number of domain names bound to certificates.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{TotalCount=573, RemainCount=243, FreeQuota=10, UsedCount=330}</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string TotalCountDetail { get; set; }
 
         /// <summary>
-        /// <para>The usage of the hosting quota.</para>
+        /// <para>The usage of the managed quota.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{TotalCount=177, ValidCount=6, RemainCount=129, UsedCount=48}</para>

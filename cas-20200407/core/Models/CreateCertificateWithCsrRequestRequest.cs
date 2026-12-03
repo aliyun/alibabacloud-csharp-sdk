@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class CreateCertificateWithCsrRequestRequest : TeaModel {
         /// <summary>
-        /// <para>The content of the CSR file.<br> The key algorithm in the CSR file must be Rivest-Shamir-Adleman (RSA) or elliptic-curve cryptography (ECC), and the key length of the RSA algorithm must be greater than or equal to 2,048 characters. For more information about how to create a CSR file, see <a href="https://help.aliyun.com/document_detail/42218.html">How do I create a CSR file?</a><br> A CSR file contains the information about your server and company. When you apply for a certificate, you must submit the CSR file to the CA. The CA signs the CSR file by using the private key of the root certificate and generates a public key file to issue your certificate.<br><br></para>
+        /// <para>The content of the existing CSR file.<br>The key type of the CSR file must be RSA or ECC. If the RSA algorithm is used, the key length must be greater than or equal to 2048 bits. For more information about how to create a CSR file, see <a href="https://help.aliyun.com/document_detail/42218.html">How to create a CSR file</a>.  &lt;props=&quot;china&quot;&gt;You can also create a CSR in the <a href="https://yundunnext.console.aliyun.com/?&p=cas">Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/313297.html">Create a CSR</a>.<br>A CSR is digital certificate signing request file that contains your server and company information. When you apply for digital certificate, you must submit the CSR file to the CA for review. After the CA signs the CSR file with the private key of the root certificate, digital certificate public key file (the SSL certificate issued to you) is generated.</para>
         /// <remarks>
-        /// <para>The <b>CN</b> field in the CSR file specifies the domain name that is bound to the certificate.</para>
+        /// <para>The <b>CN</b> field in the CSR specifies the domain name bound to the certificate.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Csr { get; set; }
 
         /// <summary>
-        /// <para>The contact email address of the applicant.</para>
+        /// <para>The email address of the contact for the application.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Email { get; set; }
 
         /// <summary>
-        /// <para>The phone number of the applicant.</para>
+        /// <para>The mobile phone number of the contact for the application.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -46,21 +46,21 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Phone { get; set; }
 
         /// <summary>
-        /// <para>The specifications of the certificate that you want to apply for. Valid values:</para>
+        /// <para>The certificate specification for which you want to apply. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>digicert-free-1-free</b> (default): DigiCert single-domain DV certificate in a three-month free trial, available only on the China site (aliyun.com).</para>
+        /// <item><description><para><b>digicert-free-1-free</b> (default): a 3-month free DV certificate for individual testing. Available only on the China site.</para>
         /// </description></item>
-        /// <item><description><para><b>symantec-free-1-free</b>: DigiCert single-domain DV certificate in a one-year free trial, available only on the China site (aliyun.com).</para>
+        /// <item><description><para><b>symantec-free-1-free</b>: a 12-month pro DV certificate for individual testing. Available only on the China site.</para>
         /// </description></item>
-        /// <item><description><para><b>symantec-dv-1-starter</b>: DigiCert wildcard DV certificate.</para>
+        /// <item><description><para><b>symantec-dv-1-starter</b>: a DigiCert DV wildcard certificate.</para>
         /// </description></item>
-        /// <item><description><para><b>geotrust-dv-1-starter</b>: GeoTrust single-domain DV certificate.</para>
+        /// <item><description><para><b>geotrust-dv-1-starter</b>: a GeoTrust DV single-domain certificate.</para>
         /// </description></item>
-        /// <item><description><para><b>geotrust-dv-w-starter</b>: GeoTrust wildcard DV certificate.</para>
+        /// <item><description><para><b>geotrust-dv-w-starter</b>: a GeoTrust DV wildcard certificate.</para>
         /// </description></item>
-        /// <item><description><para><b>globalsign-dv-1-personal</b>: GlobalSign single-domain DV certificate.</para>
+        /// <item><description><para><b>globalsign-dv-1-personal</b>: a GlobalSign DV single-domain certificate.</para>
         /// </description></item>
-        /// <item><description><para><b>globalsign-dv-w-advanced</b>: GlobalSign wildcard DV certificate.</para>
+        /// <item><description><para><b>globalsign-dv-w-advanced</b>: a GlobalSign DV wildcard certificate.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -72,14 +72,14 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>A list of tags.</para>
+        /// <para>The list of tags.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]
         public List<CreateCertificateWithCsrRequestRequestTags> Tags { get; set; }
         public class CreateCertificateWithCsrRequestRequestTags : TeaModel {
             /// <summary>
-            /// <para>The tag key. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with <c>acs:</c> or <c>aliyun</c>. The tag key cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>database</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag.</para>
+            /// <para>The tag value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         }
 
         /// <summary>
-        /// <para>The name of the applicant.</para>
+        /// <para>The name of the contact for the application.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -112,14 +112,12 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Username { get; set; }
 
         /// <summary>
-        /// <para>The method to verify the ownership of a domain name. Valid values:</para>
+        /// <para>The validation method for domain name ownership. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>DNS</b>: DNS verification. If you use this method, you must add a TXT record to the DNS records of the domain name in the management platform of the domain name. You must have operation permissions on domain name resolution to verify the ownership of the domain name.</para>
-        /// </description></item>
-        /// <item><description><para><b>FILE</b>: file verification. If you use this method, you must create a specified file on the DNS server. You must have administrative rights on the DNS server to verify the ownership of the domain name.</para>
-        /// </description></item>
+        /// <item><description><b>DNS</b>: DNS validation. You can validate the ownership of the domain name by adding a TXT DNS record for the domain name on the DNS management platform. You must have the management permissions on DNS resolution to complete the validation.</description></item>
+        /// <item><description><b>FILE</b>: file validation. You can validate the ownership of the domain name by creating a specified file on the domain name server. You must have the administrator permissions on the domain name server to complete the validation.</description></item>
         /// </list>
-        /// <para>For more information about the verification methods, see <a href="https://help.aliyun.com/document_detail/48016.html">Verify the ownership of a domain name</a>.</para>
+        /// <para>For more information about the two validation methods, see <a href="https://help.aliyun.com/document_detail/48016.html">How do I configure domain name ownership validation?</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

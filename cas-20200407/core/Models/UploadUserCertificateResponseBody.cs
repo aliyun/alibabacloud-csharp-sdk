@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the certificate to operate on.</para>
+        /// <para>The instance ID of the certificate to be operated on.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cas-upload-xki1d0</para>
@@ -38,6 +38,26 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
         public string ResourceId { get; set; }
+
+        /// <summary>
+        /// <para>The primary key of the upload instance.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>888</para>
+        /// </summary>
+        [NameInMap("UploadInstanceId")]
+        [Validation(Required=false)]
+        public long? UploadInstanceId { get; set; }
+
+        /// <summary>
+        /// <para>The identifier of the upload instance.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cas-upload-566ecc695fe349829e29</para>
+        /// </summary>
+        [NameInMap("UploadInstanceInstanceId")]
+        [Validation(Required=false)]
+        public string UploadInstanceInstanceId { get; set; }
 
     }
 

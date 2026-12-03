@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class GetMatchedResourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>请求接口返回的数据。</para>
+        /// <para>The data returned by the API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public object Data { get; set; }
 
         /// <summary>
-        /// <para>分页参数：结果集的最大数量，默认值为 20。</para>
+        /// <para>The maximum number of entries in the result set. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>下一个查询开始 Token，NextToken 为空说明没有下一个。</para>
+        /// <para>The token for the next query. If the value is empty, no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1d2db86sca4384811e0b5e8707e68181f</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>本次请求的 ID。</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>26F62CED-1E0E-51AA-B8EB-BCD61C5B0C50</para>

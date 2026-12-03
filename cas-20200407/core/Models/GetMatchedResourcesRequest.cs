@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CertIds { get; set; }
 
         /// <summary>
-        /// <para>Because of the large number of matched resources, the backend uses aggregation and does not support pagination. This parameter is reserved. By default, a maximum of 2,000 entries are returned.</para>
+        /// <para>The maximum number of entries to return. Because the number of matched resources is extremely large, the backend uses aggregation and does not support pagination. This parameter is reserved. By default, a maximum of 2,000 entries are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2000</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Because of the large number of matched resources, the backend uses aggregation and does not support pagination. This parameter is reserved.</para>
+        /// <para>The pagination token. Because the number of matched resources is extremely large, the backend uses aggregation and does not support pagination. This parameter is reserved.</para>
         /// 
         /// <b>Example:</b>
         /// <para>666</para>
@@ -41,10 +41,10 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The resource match scope. This parameter can be empty.</para>
+        /// <para>The resource matching scope. This parameter can be left empty.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>目前支持全部云产品</para>
+        /// <para>All cloud services are currently supported</para>
         /// </summary>
         [NameInMap("ResourceScope")]
         [Validation(Required=false)]

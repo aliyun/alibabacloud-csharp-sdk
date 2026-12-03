@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class UploadUserCertificateRequest : TeaModel {
         /// <summary>
-        /// <para>The content of the non-SM certificate in PEM format.</para>
+        /// <para>The content of a non-ShangMi certificate in PEM format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN CERTIFICATE----- MIIF...... -----END CERTIFICATE-----</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Cert { get; set; }
 
         /// <summary>
-        /// <para>The client token used to ensure the idempotence of the request.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>XXX</para>
+        /// <para>upload-cert-20261110-9b7c4d2e</para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The content of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.</para>
+        /// <para>The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN CERTIFICATE-----
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string EncryptCert { get; set; }
 
         /// <summary>
-        /// <para>The private key of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.</para>
+        /// <para>The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN EC PRIVATE KEY-----
@@ -54,7 +54,17 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string EncryptPrivateKey { get; set; }
 
         /// <summary>
-        /// <para>The private key of the non-SM certificate in PEM format.</para>
+        /// <para>The identifier of the upload instance after certificate upload hosting is enabled.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cas-upload-566ecc695fe349829e29</para>
+        /// </summary>
+        [NameInMap("InstanceId")]
+        [Validation(Required=false)]
+        public string InstanceId { get; set; }
+
+        /// <summary>
+        /// <para>The private key content of a non-ShangMi certificate in PEM format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN CERTIFICATE-----
@@ -66,7 +76,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Key { get; set; }
 
         /// <summary>
-        /// <para>The custom name of the certificate. Maximum length: 63 characters. Supports all character types, including letters, digits, and underscores.</para>
+        /// <para>The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.</para>
         /// <remarks>
         /// <para>Certificate names must be unique within the same account.</para>
         /// </remarks>
@@ -80,7 +90,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-ae****vty</para>
@@ -90,7 +100,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The content of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.</para>
+        /// <para>The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN CERTIFICATE-----
@@ -102,7 +112,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string SignCert { get; set; }
 
         /// <summary>
-        /// <para>The private key of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.</para>
+        /// <para>The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN EC PRIVATE KEY-----

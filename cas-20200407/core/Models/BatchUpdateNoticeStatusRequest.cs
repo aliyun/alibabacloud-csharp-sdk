@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class BatchUpdateNoticeStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The list of primary key identifiers to be synchronized to Certificate Management Service. Separate multiple IDs with commas (,).</para>
+        /// <para>The list of primary key identifiers to be synchronized to Certificate Service. Separate multiple IDs with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,12 +21,10 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Ids { get; set; }
 
         /// <summary>
-        /// <para>The language type for the request and the received message. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,7 +35,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The business code of message notification. The value is fixed as ssl.</para>
+        /// <para>The business code for message notifications. The value is fixed to ssl.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ssl</para>
@@ -47,9 +45,11 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string NoticeBiz { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable message notification.
-        /// \--enable: enables message notification.
-        /// \--disable: disables message notification.</para>
+        /// <para>Specifies whether to enable message notifications. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>--enable: Enabled.</description></item>
+        /// <item><description>--disable: Disabled.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string NoticeStatus { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>Specifies the source IP address of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>47.98.242.200</para>

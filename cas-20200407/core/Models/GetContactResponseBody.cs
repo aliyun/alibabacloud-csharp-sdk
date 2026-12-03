@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class GetContactResponseBody : TeaModel {
         /// <summary>
-        /// <para>The contact ID.</para>
+        /// <para>The ID of the contact.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1352570</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public int? EmailStatus { get; set; }
 
         /// <summary>
-        /// <para>The ID card number of the contact. This is required for the CFCA certificate brand and not required for other brands.</para>
+        /// <para>The ID card number of the contact. This parameter is required for the CFCA certificate brand and is not required for other brands.</para>
         /// 
         /// <b>Example:</b>
         /// <para>142***************</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Mobile { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the phone number is verified.</para>
+        /// <para>Indicates whether the mobile phone number is verified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EECA10D5-BD0F-4EF1-B3EA-B4578E5C6F8E</para>
@@ -97,10 +97,10 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public List<string> WebhookList { get; set; }
 
         /// <summary>
-        /// <para>The webhook URLs of DingTalk, WeCom, or Lark chatbots, in list format as a string.</para>
+        /// <para>The webhook URLs of DingTalk, WeCom, or Lark chatbots, formatted as a string in list format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;<a href="https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5%5C%5C%22%5D">https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5\\&quot;]</a></para>
+        /// <para>[&quot;<a href="https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5%5C%22%5D">https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5\&quot;]</a></para>
         /// </summary>
         [NameInMap("Webhooks")]
         [Validation(Required=false)]

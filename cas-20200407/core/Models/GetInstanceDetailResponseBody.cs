@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string AutoReissue { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the current version includes automatic hosting. Valid values:</para>
+        /// <para>Indicates whether the current version includes automatic hosting. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>1: Included.</description></item>
         /// <item><description>0: Not included.</description></item>
@@ -36,6 +36,20 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         [NameInMap("AutoReissueFlag")]
         [Validation(Required=false)]
         public int? AutoReissueFlag { get; set; }
+
+        /// <summary>
+        /// <para>The auto-renewal status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>enable</b>: Auto-renewal.</description></item>
+        /// <item><description><b>disable</b>: Manual renewal. An internal message is sent to remind you before the instance expires.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>enable</para>
+        /// </summary>
+        [NameInMap("AutoRenewalStatus")]
+        [Validation(Required=false)]
+        public string AutoRenewalStatus { get; set; }
 
         /// <summary>
         /// <para>The average waiting time for issuing a certificate of this specification, in seconds.</para>
@@ -58,12 +72,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Brand { get; set; }
 
         /// <summary>
-        /// <para>The global certificate ID. The format is Certificate ID + &quot;-&quot; + Site region ID. This ID is commonly used across Alibaba Cloud services.</para>
-        /// <list type="bullet">
-        /// <item><description>For the Chinese site, the format is Certificate ID + &quot;-cn-hangzhou&quot;.</description></item>
-        /// <item><description>For the international site, the format is Certificate ID + &quot;-ap-southeast-1&quot;.
-        /// For example, if the certificate ID is 123, the CertIdentifier for the Chinese site is &quot;123-cn-hangzhou&quot;, and for the international site, it is &quot;123-ap-southeast-1&quot;.</description></item>
-        /// </list>
+        /// <para>The global certificate ID. The format is Certificate ID + &quot;-&quot; + Site region ID. This ID is commonly used across various Alibaba Cloud services. For the China site, the format is Certificate ID + &quot;-cn-hangzhou&quot;. For the international site, the format is Certificate ID + &quot;-ap-southeast-1&quot;. For example, if the certificate ID is 123, the CertIdentifier for the China site is &quot;123-cn-hangzhou&quot;, and for the international site, it is &quot;123-ap-southeast-1&quot;.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22783111-cn-hangzhou</para>
@@ -93,7 +102,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CertificateName { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate is issued, this parameter is empty.</para>
+        /// <para>The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1801324800000</para>
@@ -103,7 +112,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? CertificateNotAfter { get; set; }
 
         /// <summary>
-        /// <para>The start time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate is issued, this parameter is empty.</para>
+        /// <para>The start time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1781568000000</para>
@@ -113,7 +122,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? CertificateNotBefore { get; set; }
 
         /// <summary>
-        /// <para>The revocation time of the latest certificate. The value is a UNIX timestamp accurate to seconds.</para>
+        /// <para>The revocation time of the latest certificate. The value is a timestamp accurate to seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1801324800000</para>
@@ -206,7 +215,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public int? DeploymentResourceCount { get; set; }
 
         /// <summary>
-        /// <para>The used quota for deployment to cloud servers.</para>
+        /// <para>The used quota for cloud server deployment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -286,7 +295,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public List<GetInstanceDetailResponseBodyDomainValidationList> DomainValidationList { get; set; }
         public class GetInstanceDetailResponseBodyDomainValidationList : TeaModel {
             /// <summary>
-            /// <para>The CNAME record value for verification-free authorization. This parameter may be empty.</para>
+            /// <para>The CNAME record value for validation-free authorization. This value may be empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123.com</para>
@@ -296,7 +305,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Cname { get; set; }
 
             /// <summary>
-            /// <para>The prefix used for CNAME validation.</para>
+            /// <para>The prefix for CNAME validation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>abc</para>
@@ -382,7 +391,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string GenerateCsrMethod { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.</para>
+        /// <para>The expiration time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1801324800000</para>
@@ -402,7 +411,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.</para>
+        /// <para>The start time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1801324800000</para>
@@ -443,7 +452,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string KeyAlgorithm { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the quota for domain name monitoring can be expanded. Valid values:</para>
+        /// <para>Indicates whether the domain name monitoring quota can be expanded. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>1: Yes.</description></item>
         /// <item><description>0: No.</description></item>
@@ -467,7 +476,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public int? MonitorUseCount { get; set; }
 
         /// <summary>
-        /// <para>The end time of the instance purchase. The value is a UNIX timestamp used to determine the purchase duration of the instance.</para>
+        /// <para>The end time of the instance purchase. The value is a timestamp used to determine the purchase duration of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1801324800000</para>
@@ -501,7 +510,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string OrderProgress { get; set; }
 
         /// <summary>
-        /// <para>The start time of the instance purchase. The value is a UNIX timestamp accurate to seconds, used to determine the time limit for refunds.</para>
+        /// <para>The start time of the instance purchase. The value is a timestamp accurate to seconds, used to determine the time limit for refunds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1801324800000</para>
@@ -511,7 +520,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? OrderStartTime { get; set; }
 
         /// <summary>
-        /// <para>The result returned by the CA during the last operation on the certificate.</para>
+        /// <para>The result returned by the CA during the last certificate operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pending</para>
@@ -531,7 +540,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Province { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B2CE1D02-6D5E-56E5-A9BD-EE288255C7F9</para>
@@ -565,8 +574,8 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <list type="bullet">
         /// <item><description><b>inactive</b>: Pending use.</description></item>
         /// <item><description><b>pending</b>: Under review. The latest certificate is committed for review.</description></item>
-        /// <item><description><b>willExpire</b>: Expiring soon.</description></item>
-        /// <item><description><b>expired</b>: Expired.</description></item>
+        /// <item><description><b>willExpire</b>: The instance is expiring soon.</description></item>
+        /// <item><description><b>expired</b>: The instance has expired.</description></item>
         /// <item><description><b>refund</b>: Refunded.</description></item>
         /// <item><description><b>normal</b>: Normal.</description></item>
         /// <item><description><b>closed</b>: Shutdown and unavailable.</description></item>
@@ -609,7 +618,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         }
 
         /// <summary>
-        /// <para>The total quota for deployment to cloud servers.</para>
+        /// <para>The total quota for cloud server deployment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -631,9 +640,12 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <summary>
         /// <para>The upgrade status of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>none: The instance is not upgraded.</description></item>
-        /// <item><description>payed: The instance upgrade is paid.</description></item>
-        /// <item><description>issued: The latest certificate is issued for the instance upgrade.</description></item>
+        /// <item><description><para>none: The instance is not upgraded.</para>
+        /// </description></item>
+        /// <item><description><para>payed: The instance upgrade has been paid.</para>
+        /// </description></item>
+        /// <item><description><para>issued: The latest certificate has been issued for the instance upgrade.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

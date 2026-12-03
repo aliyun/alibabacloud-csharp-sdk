@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? CompanyId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page. Default value: 1.</para>
+        /// <para>The current page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. For example, a keyword for the company name, province, country code, or city.</para>
+        /// <para>The search keyword, such as the company name, province, country code, or city.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The number of contacts to display per page in a paged query.</para>
+        /// <para>The number of contacts to display on each page during paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

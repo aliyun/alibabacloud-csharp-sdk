@@ -12,12 +12,9 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <summary>
         /// <para>The encryption algorithm. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>RSAES_OAEP_SHA_1</b></para>
-        /// </description></item>
-        /// <item><description><para><b>RSAES_OAEP_SHA_256</b></para>
-        /// </description></item>
-        /// <item><description><para><b>SM2PKE</b></para>
-        /// </description></item>
+        /// <item><description><b>RSAES_OAEP_SHA_1</b></description></item>
+        /// <item><description><b>RSAES_OAEP_SHA_256</b></description></item>
+        /// <item><description><b>SM2PKE</b></description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -29,12 +26,10 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the certificate. Call <a href="https://help.aliyun.com/document_detail/455806.html">ListCert</a> to obtain this parameter.</para>
+        /// <para>The unique identifier of the certificate. You can obtain this parameter by calling the <a href="https://help.aliyun.com/document_detail/455806.html">ListCert</a> operation.</para>
         /// <list type="bullet">
-        /// <item><description><para>The identifier of an SSL certificate is typically in the format {Certificate ID}-cn-hangzhou.</para>
-        /// </description></item>
-        /// <item><description><para>For a private certificate authority (PCA) certificate, this is the value of the Identifier field of the private certificate.</para>
-        /// </description></item>
+        /// <item><description>The identifier of an SSL certificate is typically in the {Certificate ID}-cn-hangzhou format.</description></item>
+        /// <item><description>The identifier of a PCA certificate is the Identifier field of the corresponding private certificate.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -45,7 +40,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CertIdentifier { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded data to decrypt.</para>
+        /// <para>The data to be decrypted. The data is Base64-encoded.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -56,7 +51,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CiphertextBlob { get; set; }
 
         /// <summary>
-        /// <para>A custom identifier that serves as a unique key.</para>
+        /// <para>The custom user identifier, which is a unique key.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>6bb538d538c70c01f81jh2</b></b></para>
@@ -68,10 +63,8 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <summary>
         /// <para>The message type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>RAW: The response returns the plaintext in UTF-8 encoding.</para>
-        /// </description></item>
-        /// <item><description><para>Base64 (default): The response returns the Base64-encoded plaintext.</para>
-        /// </description></item>
+        /// <item><description>RAW: The plaintext result encoded in UTF-8 is returned.</description></item>
+        /// <item><description>Base64: The Base64-encoded result is returned. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -82,9 +75,9 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string MessageType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the repository.</para>
+        /// <para>The repository ID.</para>
         /// <remarks>
-        /// <para>Call <a href="https://help.aliyun.com/document_detail/455805.html">ListCertWarehouse</a> to obtain this ID.</para>
+        /// <para>You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/455805.html">ListCertWarehouse</a> operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

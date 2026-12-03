@@ -10,10 +10,11 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class CancelOrderRequestRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the certificate order to cancel.</para>
+        /// <para>The order ID.</para>
         /// <remarks>
-        /// <para>Obtain this ID by calling <a href="https://help.aliyun.com/document_detail/455804.html">ListUserCertificateOrder</a>.</para>
+        /// <para>You can obtain this ID by calling <a href="https://help.aliyun.com/document_detail/455804.html">ListUserCertificateOrder</a>.</para>
         /// </remarks>
+        /// <para>OrderId is the certificate application order ID, not CertificateId. Only orders in the CHECKING state can be withdrawn. To obtain a withdrawable order, you must first create a certificate application by calling CreateCertificateForPackageRequest, which requires a purchased certificate resource plan.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             /// <para>The company code.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>91330100MA00000000</para>
             /// </summary>
             [NameInMap("CompanyCode")]
             [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? CompanyId { get; set; }
 
             /// <summary>
-            /// <para>The name of the company or organization.</para>
+            /// <para>The company or organization name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testYanwen045</para>
@@ -87,10 +87,10 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string CompanyPhone { get; set; }
 
             /// <summary>
-            /// <para>The company code.</para>
+            /// <para>The company type.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("CompanyType")]
             [Validation(Required=false)]
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         }
 
         /// <summary>
-        /// <para>Settings the page number of the current page in a paged query for paging. Default value: 1.</para>
+        /// <para>The current page number during paging. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of certificates to display per page in a paged query. Default value: 10.</para>
+        /// <para>The number of certificates to display on each page during paging. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

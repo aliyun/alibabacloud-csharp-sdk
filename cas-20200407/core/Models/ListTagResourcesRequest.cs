@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class ListTagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries to return. Default value: 20.</para>
+        /// <para>The maximum number of results to return. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query. If this parameter is empty, no more results exist.</para>
+        /// <para>The token for the next query. An empty value indicates that no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1d2db86sca4384811e0b5e8707e68181f</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource ID. ResourceId and Tag cannot both be empty. At least one of ResourceId.N or (Tag.N.Key, Tag.N.Value) must be specified.</para>
+        /// <para>The resource ID. ResourceId and Tag cannot be both empty. At least one of ResourceId.N and the combination of Tag.N.Key and Tag.N.Value must be specified.</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The information about instances and tags. ResourceId and Tag cannot both be empty. At least one of ResourceId.N or (Tag.N.Key, Tag.N.Value) must be specified.</para>
+        /// <para>The information about the queried instances and tags. ResourceId and Tag cannot be both empty. At least one of ResourceId.N and the combination of Tag.N.Key and Tag.N.Value must be specified.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]

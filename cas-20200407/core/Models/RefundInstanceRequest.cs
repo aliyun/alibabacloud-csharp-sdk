@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class RefundInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID.</para>
+        /// <para>The instance ID. You must first purchase a subscription instance in the console and then call ListInstances to obtain the instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

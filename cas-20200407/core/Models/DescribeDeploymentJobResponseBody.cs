@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <para>The configurations of the deployment task.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;shareCertIds\&quot;:[],\&quot;certIds\&quot;:[12342649,12304338,12067351,9957285]}</para>
+        /// <para>{&quot;shareCertIds&quot;:[],&quot;certIds&quot;:[12342649,12304338,12067351,9957285]}</para>
         /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]

@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>91330100MA00000000</para>
         /// </summary>
         [NameInMap("CompanyCode")]
         [Validation(Required=false)]

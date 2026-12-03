@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class AddCloudAccessRequest : TeaModel {
         /// <summary>
-        /// <para>The cloud service provider. This API supports multiple providers as detailed in the SecretKey parameter description. For example, to add credentials for Tencent Cloud, set this parameter to <b>Tencent</b>.</para>
+        /// <para>The cloud service provider. Currently, only Tencent Cloud (<b>Tencent</b>) is supported. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Tencent</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CloudName { get; set; }
 
         /// <summary>
-        /// <para>The Secret ID for accessing the cloud resource set.</para>
+        /// <para>The secret ID for accessing the cloud resource set. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xcxx</para>
@@ -30,29 +30,20 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string SecretId { get; set; }
 
         /// <summary>
-        /// <para>The secret corresponding to the AccessKey. The value is determined by the <c>AkType</c> parameter as follows:</para>
-        /// <para>1\. If <c>AkType</c> is set to <c>primary</c>:</para>
+        /// <para>The access key secret. Valid values:</para>
+        /// <ol>
+        /// <item><description>If AkType is set to primary:</description></item>
+        /// </ol>
         /// <list type="bullet">
-        /// <item><description><para><b>Tencent</b>: The SecretAccessKey of the primary account.</para>
-        /// </description></item>
-        /// <item><description><para><b>HUAWEI CLOUD</b>: The SecretAccessKey of the primary account.</para>
-        /// </description></item>
-        /// <item><description><para><b>Azure</b>: The ClientSecret.</para>
-        /// </description></item>
-        /// <item><description><para><b>AWS</b>: The SecretAccessKey of the primary account.</para>
-        /// </description></item>
+        /// <item><description><b>Tencent</b>: The SecretAccessKey of the primary account.</description></item>
         /// </list>
-        /// <para>2\. If <c>AkType</c> is set to <c>sub</c>:</para>
+        /// <ol start="2">
+        /// <item><description>If AkType is set to sub:</description></item>
+        /// </ol>
         /// <list type="bullet">
-        /// <item><description><para><b>Tencent</b>: The SecretAccessKey of the sub-account.</para>
-        /// </description></item>
-        /// <item><description><para><b>HUAWEI CLOUD</b>: The SecretAccessKey of the sub-account.</para>
-        /// </description></item>
-        /// <item><description><para><b>Azure</b>: The ClientSecret.</para>
-        /// </description></item>
-        /// <item><description><para><b>AWS</b>: The SecretAccessKey of the sub-account.</para>
-        /// </description></item>
+        /// <item><description><b>Tencent</b>: The SecretAccessKey of the sub-account.</description></item>
         /// </list>
+        /// <para>Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx</para>

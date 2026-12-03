@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class DeleteCsrRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the CSR.</para>
+        /// <para>The CSR ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

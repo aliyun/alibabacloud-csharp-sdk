@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class GetContactRequest : TeaModel {
         /// <summary>
-        /// <para>The contact ID.</para>
+        /// <para>The ID of the contact.
+        /// This parameter is required. If this parameter is not specified, a MissingParameter (400) error is returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

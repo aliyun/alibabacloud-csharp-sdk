@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class ListUserCertificateOrderResponseBody : TeaModel {
         /// <summary>
-        /// <para>The certificate and order list.</para>
+        /// <para>The list of certificates and orders.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;CertificateOrderList&quot;: [{&quot;Status&quot;: &quot;PAYED&quot;,&quot;ProductName&quot;: &quot;专业版通配符 OV SSL&quot;,&quot;InstanceId&quot;: &quot;cert-instanceId&quot;,&quot;ProductCode&quot;: &quot;globalsign-xxxx&quot;,&quot;SourceType&quot;: &quot;buy&quot;,&quot;WildDomainCount&quot;: 1,&quot;CertType&quot;: &quot;OV&quot;,&quot;PartnerOrderId&quot;: &quot;&quot;,&quot;OrderId&quot;: 3451111,&quot;Algorithm&quot;: &quot;RSA&quot;,&quot;RootBrand&quot;: &quot;GlobalSign&quot;,&quot;AliyunOrderId&quot;: 21xxxxxx40655,&quot;DomainType&quot;: &quot;WILDCARD&quot;,&quot;TrusteeStatus&quot;: &quot;trustee&quot;,&quot;Domain&quot;: &quot;&quot;,&quot;BuyDate&quot;: 1632649385000,&quot;DomainCount&quot;: 1}]}</para>
+        /// <para>{&quot;CertificateOrderList&quot;: [{&quot;Status&quot;: &quot;PAYED&quot;,&quot;ProductName&quot;: &quot;Professional Wildcard OV SSL&quot;,&quot;InstanceId&quot;: &quot;cert-instanceId&quot;,&quot;ProductCode&quot;: &quot;globalsign-xxxx&quot;,&quot;SourceType&quot;: &quot;buy&quot;,&quot;WildDomainCount&quot;: 1,&quot;CertType&quot;: &quot;OV&quot;,&quot;PartnerOrderId&quot;: &quot;&quot;,&quot;OrderId&quot;: 3451111,&quot;Algorithm&quot;: &quot;RSA&quot;,&quot;RootBrand&quot;: &quot;GlobalSign&quot;,&quot;AliyunOrderId&quot;: 21xxxxxx40655,&quot;DomainType&quot;: &quot;WILDCARD&quot;,&quot;TrusteeStatus&quot;: &quot;trustee&quot;,&quot;Domain&quot;: &quot;&quot;,&quot;BuyDate&quot;: 1632649385000,&quot;DomainCount&quot;: 1}]}</para>
         /// </summary>
         [NameInMap("CertificateOrderList")]
         [Validation(Required=false)]
         public List<ListUserCertificateOrderResponseBodyCertificateOrderList> CertificateOrderList { get; set; }
         public class ListUserCertificateOrderResponseBodyCertificateOrderList : TeaModel {
             /// <summary>
-            /// <para>The algorithm. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The algorithm. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RSA</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Algorithm { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud order ID. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The Alibaba Cloud order ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>234567</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? AliyunOrderId { get; set; }
 
             /// <summary>
-            /// <para>The purchase time. Unit: milliseconds. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The purchase time. Unit: milliseconds. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1634283958000</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? BuyDate { get; set; }
 
             /// <summary>
-            /// <para>The certificate expiration time. Unit: milliseconds. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The certificate expiration time. Unit: milliseconds. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1665819958000</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? CertEndTime { get; set; }
 
             /// <summary>
-            /// <para>The certificate start time. Unit: milliseconds. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The certificate start time. Unit: milliseconds. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1665819958000</para>
@@ -70,12 +70,12 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? CertStartTime { get; set; }
 
             /// <summary>
-            /// <para>The certificate type. Returned when OrderType is set to CPACK or BUY. Valid values:</para>
+            /// <para>The certificate type. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>DV</b>: DV certificate.</description></item>
             /// <item><description><b>EV</b>: EV certificate.</description></item>
             /// <item><description><b>OV</b>: OV certificate.</description></item>
-            /// <item><description><b>FREE</b>: personal test certificate (supported only on the China site).</description></item>
+            /// <item><description><b>FREE</b>: Personal test certificate (supported only on the China site).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string CertType { get; set; }
 
             /// <summary>
-            /// <para>The certificate ID. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The certificate ID. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>896521</para>
@@ -96,17 +96,17 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? CertificateId { get; set; }
 
             /// <summary>
-            /// <para>The city. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The city. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>杭州市</para>
+            /// <para>Hangzhou</para>
             /// </summary>
             [NameInMap("City")]
             [Validation(Required=false)]
             public string City { get; set; }
 
             /// <summary>
-            /// <para>The common name of the certificate. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The primary domain name of the certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aliyun.com</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string CommonName { get; set; }
 
             /// <summary>
-            /// <para>The country code. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The country code. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CN</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Country { get; set; }
 
             /// <summary>
-            /// <para>The domain name. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The domain name. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aliyundoc.com</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>The total number of purchased domain names. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The total number of purchased domain names. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -146,13 +146,13 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? DomainCount { get; set; }
 
             /// <summary>
-            /// <para>The domain name type. Returned when OrderType is set to CPACK or BUY. Valid values:</para>
+            /// <para>The domain name type. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ONE</b>: single domain name.</description></item>
-            /// <item><description><b>MULTIPLE</b>: multiple domain names.</description></item>
-            /// <item><description><b>WILDCARD</b>: single wildcard domain name.</description></item>
-            /// <item><description><b>M_WILDCARD</b>: multiple wildcard domain names.</description></item>
-            /// <item><description><b>MIX</b>: hybrid domain names.</description></item>
+            /// <item><description><b>ONE</b>: Single domain name.</description></item>
+            /// <item><description><b>MULTIPLE</b>: Multiple domain names.</description></item>
+            /// <item><description><b>WILDCARD</b>: Single wildcard domain name.</description></item>
+            /// <item><description><b>M_WILDCARD</b>: Multiple wildcard domain names.</description></item>
+            /// <item><description><b>MIX</b>: Mixed domain names.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string DomainType { get; set; }
 
             /// <summary>
-            /// <para>The certificate end date. Returned when OrderType is set to CERT or UPLOAD. The date is in the YYYY-MM-DD format.</para>
+            /// <para>The certificate end time. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD. The date format is YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-11-17</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string EndDate { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the certificate has expired. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>Indicates whether the certificate has expired. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public bool? Expired { get; set; }
 
             /// <summary>
-            /// <para>The certificate fingerprint. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The certificate fingerprint. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CC6B3696E7C7CA715BD26E28E45FF3E3DF435C03</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The certificate issuer. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The certificate issuer. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MyIssuer</para>
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Issuer { get; set; }
 
             /// <summary>
-            /// <para>The certificate name. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The certificate name. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cert-name</para>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The order ID. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The order ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2345687</para>
@@ -233,17 +233,17 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? OrderId { get; set; }
 
             /// <summary>
-            /// <para>The organization name of the certificate. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The organization name in the certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>阿里云</para>
+            /// <para>Alibaba Cloud</para>
             /// </summary>
             [NameInMap("OrgName")]
             [Validation(Required=false)]
             public string OrgName { get; set; }
 
             /// <summary>
-            /// <para>The third-party CA order ID. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The third-party CA order ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ca-123456</para>
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string PartnerOrderId { get; set; }
 
             /// <summary>
-            /// <para>The order specification ID. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The order specification ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bykj123456</para>
@@ -263,7 +263,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string ProductCode { get; set; }
 
             /// <summary>
-            /// <para>The order specification name. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The order specification name. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CFCA</para>
@@ -273,17 +273,17 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string ProductName { get; set; }
 
             /// <summary>
-            /// <para>The province or autonomous region. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The province or autonomous region. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>浙江省</para>
+            /// <para>Zhejiang</para>
             /// </summary>
             [NameInMap("Province")]
             [Validation(Required=false)]
             public string Province { get; set; }
 
             /// <summary>
-            /// <para>The resource group ID. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The resource group ID. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-ae******4wia</para>
@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The brand (such as WoSign, CFCA, DigiCert, and vTrus). Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The brand, such as WoSign, CFCA, DigiCert, and vTrus. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CFCA</para>
@@ -303,7 +303,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string RootBrand { get; set; }
 
             /// <summary>
-            /// <para>All domain names bound to the certificate. Multiple domain names are separated by commas (,). Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>All domain names bound to the certificate. Multiple domain names are separated by commas (,). This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aliyun.com</para>
@@ -313,7 +313,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Sans { get; set; }
 
             /// <summary>
-            /// <para>The certificate serial number. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The certificate serial number. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>040a6e493cffdda6d744acf99b6576cf</para>
@@ -323,7 +323,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string SerialNo { get; set; }
 
             /// <summary>
-            /// <para>The SHA-2 value of the certificate. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>The SHA-2 value of the certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>56B4DED2243A81DD909D7C39824FFE4DDBD87F91BFA46CD333FF212FE0E7CB11</para>
@@ -333,10 +333,10 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Sha2 { get; set; }
 
             /// <summary>
-            /// <para>The order type. Returned when OrderType is set to CPACK or BUY. Valid values:</para>
+            /// <para>The order type. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>cpack</b>: resource virtual order.</description></item>
-            /// <item><description><b>buy</b>: purchase order.</description></item>
+            /// <item><description><b>cpack</b>: Virtual resource order.</description></item>
+            /// <item><description><b>buy</b>: Sales order.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -347,7 +347,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string SourceType { get; set; }
 
             /// <summary>
-            /// <para>The certificate start date. Returned when OrderType is set to CERT or UPLOAD. The date is in the YYYY-MM-DD format.</para>
+            /// <para>The certificate start time. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD. The date format is YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-11-16</para>
@@ -357,13 +357,13 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string StartDate { get; set; }
 
             /// <summary>
-            /// <para>The order or certificate status. Returned when OrderType is set to CPACK or BUY. Valid values:</para>
+            /// <para>The order or certificate status. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>PAYED</b>: Pending application.</description></item>
             /// <item><description><b>CHECKING</b>: Under review.</description></item>
             /// <item><description><b>CHECKED_FAIL</b>: Review failed.</description></item>
             /// <item><description><b>ISSUED</b>: Issued.</description></item>
-            /// <item><description><b>WILLEXPIRED</b>: About to expire.</description></item>
+            /// <item><description><b>WILLEXPIRED</b>: Expiring soon.</description></item>
             /// <item><description><b>EXPIRED</b>: Expired.</description></item>
             /// <item><description><b>NOTACTIVATED</b>: Not activated.</description></item>
             /// <item><description><b>REVOKED</b>: Revoked.</description></item>
@@ -377,7 +377,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The hosting status. Returned when OrderType is set to CPACK or BUY. Valid values:</para>
+            /// <para>The hosting status. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>unTrustee</b>: Not hosted.</description></item>
             /// <item><description><b>trustee</b>: Hosted.</description></item>
@@ -391,7 +391,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string TrusteeStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the certificate is an uploaded certificate. Returned when OrderType is set to CERT or UPLOAD.</para>
+            /// <para>Indicates whether the certificate is an uploaded certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -401,7 +401,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public bool? Upload { get; set; }
 
             /// <summary>
-            /// <para>The number of purchased wildcard domain names. Returned when OrderType is set to CPACK or BUY.</para>
+            /// <para>The number of purchased wildcard domain names. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -413,7 +413,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -423,7 +423,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The request ID. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The request ID. This ID is generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15C66C7B-671A-4297-9187-2C4477247A74</para>
@@ -433,7 +433,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -443,7 +443,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? ShowSize { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of queried entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

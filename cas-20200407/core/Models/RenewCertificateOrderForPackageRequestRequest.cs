@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public class RenewCertificateOrderForPackageRequestRequestTags : TeaModel {
             /// <summary>
             /// <para>The tag key. You can specify at most 20 tag keys. The tag key cannot be an empty string.</para>
-            /// <para>A tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http\:// or https\://.</para>
+            /// <para>A tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>account</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 
             /// <summary>
             /// <para>The value of the resource tag. A maximum of 20 tag values can be entered. If this value needs to be passed in, an empty string can be entered.</para>
-            /// <para>A maximum of 128 characters are supported, it cannot start with \&quot;aliyun\&quot; or \&quot;acs:\&quot;, and it cannot contain \&quot;http\://\&quot; or \&quot;https\://\&quot;.</para>
+            /// <para>A maximum of 128 characters are supported, it cannot start with &quot;aliyun&quot; or &quot;acs:&quot;, and it cannot contain &quot;http://&quot; or &quot;https://&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>

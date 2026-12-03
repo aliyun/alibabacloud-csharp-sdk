@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string City { get; set; }
 
         /// <summary>
-        /// <para>The address of the company.</para>
+        /// <para>The company address.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,14 +36,14 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>91330100MA00000000</para>
         /// </summary>
         [NameInMap("CompanyCode")]
         [Validation(Required=false)]
         public string CompanyCode { get; set; }
 
         /// <summary>
-        /// <para>The email address of the company.</para>
+        /// <para>The company email address.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:test@123.com">test@123.com</a></para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CompanyName { get; set; }
 
         /// <summary>
-        /// <para>The phone number of the company.</para>
+        /// <para>The company phone number.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

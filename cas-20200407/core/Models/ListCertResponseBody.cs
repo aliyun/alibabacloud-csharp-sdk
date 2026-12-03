@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Algorithm { get; set; }
 
             /// <summary>
-            /// <para>The start date of the certificate\&quot;s validity period. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The start date of the certificate&quot;s validity period. This value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1665819958000</para>

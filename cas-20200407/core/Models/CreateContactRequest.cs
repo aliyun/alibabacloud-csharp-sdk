@@ -52,10 +52,10 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The webhook URLs of DingTalk, WeCom, or Lark chatbots. The value is a string in list format.</para>
+        /// <para>The webhook URLs for DingTalk, WeCom, or Lark chatbots. The value is a string in list format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;<a href="https://open.feishu.cn/open-apis/bot/v2/hook/XXX%5C%5C%22%5D">https://open.feishu.cn/open-apis/bot/v2/hook/XXX\\&quot;]</a></para>
+        /// <para>[&quot;<a href="https://open.feishu.cn/open-apis/bot/v2/hook/XXX%5C%22%5D">https://open.feishu.cn/open-apis/bot/v2/hook/XXX\&quot;]</a></para>
         /// </summary>
         [NameInMap("Webhooks")]
         [Validation(Required=false)]
