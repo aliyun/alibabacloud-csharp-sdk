@@ -35890,6 +35890,218 @@ namespace AlibabaCloud.SDK.Aliding20230426
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>InvokeDesktopService2</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// InvokeDesktopServiceRequest
+        /// </param>
+        /// <param name="headers">
+        /// InvokeDesktopServiceHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// InvokeDesktopServiceResponse
+        /// </returns>
+        public InvokeDesktopServiceResponse InvokeDesktopServiceWithOptions(string serviceCode, InvokeDesktopServiceRequest request, InvokeDesktopServiceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccountId))
+            {
+                query["accountId"] = request.AccountId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContentType))
+            {
+                query["contentType"] = request.ContentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HeaderJson))
+            {
+                query["headerJson"] = request.HeaderJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Host))
+            {
+                query["host"] = request.Host;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Method))
+            {
+                query["method"] = request.Method;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParamJson))
+            {
+                query["paramJson"] = request.ParamJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Path))
+            {
+                query["path"] = request.Path;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SandboxId))
+            {
+                query["sandboxId"] = request.SandboxId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.AgentIdentityToken))
+            {
+                realHeaders["Agent-Identity-Token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AgentIdentityToken);
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.AgentProofToken))
+            {
+                realHeaders["Agent-Proof-Token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AgentProofToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "InvokeDesktopService",
+                Version = "2023-04-26",
+                Protocol = "HTTPS",
+                Pathname = "/ai/v1/desktop/service/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(serviceCode) + "/invoke",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "none",
+            };
+            return TeaModel.ToObject<InvokeDesktopServiceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>InvokeDesktopService2</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// InvokeDesktopServiceRequest
+        /// </param>
+        /// <param name="headers">
+        /// InvokeDesktopServiceHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// InvokeDesktopServiceResponse
+        /// </returns>
+        public async Task<InvokeDesktopServiceResponse> InvokeDesktopServiceWithOptionsAsync(string serviceCode, InvokeDesktopServiceRequest request, InvokeDesktopServiceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccountId))
+            {
+                query["accountId"] = request.AccountId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContentType))
+            {
+                query["contentType"] = request.ContentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HeaderJson))
+            {
+                query["headerJson"] = request.HeaderJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Host))
+            {
+                query["host"] = request.Host;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Method))
+            {
+                query["method"] = request.Method;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParamJson))
+            {
+                query["paramJson"] = request.ParamJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Path))
+            {
+                query["path"] = request.Path;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SandboxId))
+            {
+                query["sandboxId"] = request.SandboxId;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.AgentIdentityToken))
+            {
+                realHeaders["Agent-Identity-Token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AgentIdentityToken);
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.AgentProofToken))
+            {
+                realHeaders["Agent-Proof-Token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AgentProofToken);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "InvokeDesktopService",
+                Version = "2023-04-26",
+                Protocol = "HTTPS",
+                Pathname = "/ai/v1/desktop/service/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(serviceCode) + "/invoke",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "none",
+            };
+            return TeaModel.ToObject<InvokeDesktopServiceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>InvokeDesktopService2</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// InvokeDesktopServiceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// InvokeDesktopServiceResponse
+        /// </returns>
+        public InvokeDesktopServiceResponse InvokeDesktopService(string serviceCode, InvokeDesktopServiceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            InvokeDesktopServiceHeaders headers = new InvokeDesktopServiceHeaders();
+            return InvokeDesktopServiceWithOptions(serviceCode, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>InvokeDesktopService2</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// InvokeDesktopServiceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// InvokeDesktopServiceResponse
+        /// </returns>
+        public async Task<InvokeDesktopServiceResponse> InvokeDesktopServiceAsync(string serviceCode, InvokeDesktopServiceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            InvokeDesktopServiceHeaders headers = new InvokeDesktopServiceHeaders();
+            return await InvokeDesktopServiceWithOptionsAsync(serviceCode, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>调用页面操作</para>
         /// </summary>
         /// 
@@ -36115,6 +36327,14 @@ namespace AlibabaCloud.SDK.Aliding20230426
             {
                 realHeaders["AccountContext"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AccountContextShrink);
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.AgentIdentityToken))
+            {
+                realHeaders["Agent-Identity-Token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AgentIdentityToken);
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.AgentProofToken))
+            {
+                realHeaders["Agent-Proof-Token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AgentProofToken);
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = realHeaders,
@@ -36193,6 +36413,14 @@ namespace AlibabaCloud.SDK.Aliding20230426
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.AccountContextShrink))
             {
                 realHeaders["AccountContext"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AccountContextShrink);
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.AgentIdentityToken))
+            {
+                realHeaders["Agent-Identity-Token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AgentIdentityToken);
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.AgentProofToken))
+            {
+                realHeaders["Agent-Proof-Token"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AgentProofToken);
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
