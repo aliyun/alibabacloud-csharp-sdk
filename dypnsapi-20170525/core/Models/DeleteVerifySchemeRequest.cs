@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class DeleteVerifySchemeRequest : TeaModel {
         /// <summary>
-        /// <para>The user ID.</para>
+        /// <para>The customer ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345678</para>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The service code.</para>
+        /// <para>The scheme code. You can obtain the value of this parameter from the SchemeCode response parameter of the <a href="~~CreateVerifyScheme~~">CreateVerifyScheme</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

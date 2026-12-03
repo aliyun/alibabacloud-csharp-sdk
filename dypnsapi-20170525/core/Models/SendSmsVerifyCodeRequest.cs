@@ -10,15 +10,23 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class SendSmsVerifyCodeRequest : TeaModel {
         /// <summary>
+        /// <para>Specifies whether to automatically replace the signature and retry. This feature is enabled by default. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para>1: Enable automatic retry. After this feature is enabled, if the carrier returns a clear failure status within the validity period of the verification code, Alibaba Cloud tries to use other methods to send the verification code to improve the delivery success rate. Other methods include but are not limited to retrying through other carriers and replacing the signature.</para>
+        /// </description></item>
+        /// <item><description><para>0: Disable automatic retry.</para>
+        /// </description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
-        /// <para>是否自动重试</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("AutoRetry")]
         [Validation(Required=false)]
         public long? AutoRetry { get; set; }
 
         /// <summary>
-        /// <para>The length of the verification code. Default value: 4. Valid values: 4 to 8.</para>
+        /// <para>The length of the verification code. Valid values: 4 to 8. Default value: 4.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>
@@ -28,15 +36,15 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? CodeLength { get; set; }
 
         /// <summary>
-        /// <para>The type of the generated verification code. Default value: 1. Valid values:</para>
+        /// <para>The type of the generated verification code. This parameter is required when a placeholder is passed for the TemplateParam parameter. The system generates the verification code based on the specified rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1: digits only</description></item>
-        /// <item><description>2: uppercase letters only</description></item>
-        /// <item><description>3: lowercase letters only</description></item>
-        /// <item><description>4: uppercase and lowercase letters</description></item>
-        /// <item><description>5: digits and uppercase letters</description></item>
-        /// <item><description>6: digits and lowercase letters</description></item>
-        /// <item><description>7: digits and uppercase and lowercase letters</description></item>
+        /// <item><description>1: Digits only (default).</description></item>
+        /// <item><description>2: Uppercase letters only.</description></item>
+        /// <item><description>3: Lowercase letters only.</description></item>
+        /// <item><description>4: Mixed uppercase and lowercase letters.</description></item>
+        /// <item><description>5: Mixed digits and uppercase letters.</description></item>
+        /// <item><description>6: Mixed digits and lowercase letters.</description></item>
+        /// <item><description>7: Mixed digits, uppercase letters, and lowercase letters.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,7 +55,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? CodeType { get; set; }
 
         /// <summary>
-        /// <para>The country code of the phone number. SMS verification codes can be sent only by using phone numbers in the Chinese mainland. Default value: 86.</para>
+        /// <para>The country code of the phone number. Default value: 86. Currently, only domestic phone numbers are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>86</para>
@@ -57,10 +65,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string CountryCode { get; set; }
 
         /// <summary>
-        /// <para>Specifies how to handle the verification codes received earlier in a case where verification codes are sent to the same phone number for the same scenario within the validity period.</para>
+        /// <para>The verification rule that specifies how to handle old verification codes when duplicate verification codes are sent to the same phone number in the same scenario within the validity period. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1 (default): The latest verification code overwrites the verification codes received earlier. In this case, verification codes received earlier expire.</description></item>
-        /// <item><description>2: Verification codes within their validity period are valid and can be used for verification.</description></item>
+        /// <item><description><para>1: Overwrite (default). The old verification code becomes invalid.</para>
+        /// </description></item>
+        /// <item><description><para>2: Retain. Multiple verification codes remain valid and can be verified within their validity periods.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -71,7 +81,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? DuplicatePolicy { get; set; }
 
         /// <summary>
-        /// <para>The time interval. Unit: seconds. Default value: 60. This parameter specifies how often you can send a verification code.</para>
+        /// <para>The time interval for sending verification codes. Unit: seconds. This parameter is used for frequency control. Default value: 60.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -81,10 +91,10 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? Interval { get; set; }
 
         /// <summary>
-        /// <para>The external ID.</para>
+        /// <para>The external serial number.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>12358794Aqzaq</para>
+        /// <para>External serial number (pass-through)</para>
         /// </summary>
         [NameInMap("OutId")]
         [Validation(Required=false)]
@@ -95,11 +105,11 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The phone number.</para>
+        /// <para>The phone number of the SMS recipient.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>86130****0000</para>
+        /// <para>130****0000</para>
         /// </summary>
         [NameInMap("PhoneNumber")]
         [Validation(Required=false)]
@@ -114,44 +124,44 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return a verification code.</para>
+        /// <para>Specifies whether to return the verification code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: Return the verification code.</description></item>
+        /// <item><description><b>false</b>: Do not return the verification code.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>false</para>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("ReturnVerifyCode")]
         [Validation(Required=false)]
         public bool? ReturnVerifyCode { get; set; }
 
         /// <summary>
-        /// <para>The verification service name. If this parameter is not specified, the default service is used. The name can be up to 20 characters in length.</para>
+        /// <para>The scheme name. If you do not specify this parameter, the default value &quot;Default Scheme&quot; is used. The name can be up to 20 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Aliyun</para>
+        /// <para>Test scheme</para>
         /// </summary>
         [NameInMap("SchemeName")]
         [Validation(Required=false)]
         public string SchemeName { get; set; }
 
         /// <summary>
-        /// <para>The signature.</para>
+        /// <para>The signature name. Custom signatures are not supported. Use a complimentary signature provided by the system. You can select the signature to be delivered on the <a href="https://dypns.console.aliyun.com/smsCertParamsConfig/sign">Complimentary Signature Configuration</a> page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Aliyun Test</para>
+        /// <para>Hengchuanglianzhong</para>
         /// </summary>
         [NameInMap("SignName")]
         [Validation(Required=false)]
         public string SignName { get; set; }
 
         /// <summary>
-        /// <para>The extension code of the upstream text message. Upstream text messages are text messages sent to the communication service provider. Upstream text messages are used to customize a service, complete an inquiry, or send a request. You are charged for sending upstream text messages based on the billing standards of the service provider.</para>
+        /// <para>The extension code for upstream SMS messages. Upstream SMS messages are sent to communication service providers to customize services, complete queries, or handle business operations. These messages are charged based on the standard SMS rates of carriers.</para>
         /// <remarks>
-        /// <para> The extension code is automatically generated by the system when the signature is generated. You do not need to specify the extension code. You can skip this parameter based on your business requirements. If you want to use custom extension codes, contact your account manager.</para>
+        /// <para>The extension code is automatically generated by the system when a signature is created and cannot be manually specified. Ignore this field unless you have special requirements. To use this field, contact your account manager.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -162,36 +172,46 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string SmsUpExtendCode { get; set; }
 
         /// <summary>
-        /// <para>The code of the text message template.</para>
-        /// <para>Log on to the <a href="https://dysms.console.aliyun.com/dysms.htm?spm=5176.12818093.categories-n-products.ddysms.3b2816d0xml2NA#/overview">SMS console</a>. In the left-side navigation pane, click <b>Go China</b> or <b>Go Globe</b>. You can view the text message template code in the <b>Template Code</b> column on the <b>Message Templates</b> tab.</para>
-        /// <remarks>
-        /// <para> The text message templates must be created on the Go Globe page and approved.</para>
-        /// </remarks>
+        /// <para>The SMS template code. If you select a complimentary signature for the <c>SignName</c> parameter, you must use a complimentary template to send the SMS. You can select a template that suits your business scenario on the <a href="https://dypns.console.aliyun.com/smsCertParamsConfig/template">Complimentary Template Configuration</a> page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>azsq_*****</para>
+        /// <para>100001</para>
         /// </summary>
         [NameInMap("TemplateCode")]
         [Validation(Required=false)]
         public string TemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The value of the variable in the text message template. The verification code is replaced with &quot;##code##&quot;.</para>
-        /// <para>Example 1: For a system-defined template that contains variables, if the template content is &quot;Your verification code is ${code} and valid for 5 minutes. Do not disclose the verification code to others.&quot;, specify the value of this parameter as {&quot;code&quot;:&quot;##code##&quot;}</para>
-        /// <para>Example 2: For a custom template, if the template content is ${content}, specify the value of this parameter as {&quot;content&quot;:&quot;Your verification code is ##code## and must be used within 5 minutes.&quot;}.</para>
-        /// <remarks>
-        /// </remarks>
+        /// <para>The SMS template parameters. You can pass values for the verification code position in two ways:</para>
         /// <list type="bullet">
-        /// <item><description><para>If line breaks are required in JSON-formatted data, they must meet the relevant requirements that are specified in the standard JSON protocol.</para>
+        /// <item><description>Use &quot;##code##&quot; as a placeholder and specify the verification code generation rule by using the CodeType parameter.</description></item>
+        /// <item><description>Pass a specific verification code value to send it directly to the recipient.</description></item>
+        /// </list>
+        /// <para>Example: If the template content is &quot;Your verification code is ${code}. It is valid for ${min} minutes. Do not disclose it to others.&quot;.
+        /// <notice>Replace code in the preceding text with the actual parameter name in your applied verification code template.</notice></para>
+        /// <list type="bullet">
+        /// <item><description><para>You can pass <c>{&quot;code&quot;:&quot;##code##&quot;,&quot;min&quot;:&quot;5&quot;}</c> for this field to let the system generate a verification code based on the rule.</para>
         /// </description></item>
-        /// <item><description><para>For more information about template variables, see <a href="https://help.aliyun.com/document_detail/108253.html">SMS template specifications</a>.</para>
+        /// <item><description><para>Alternatively, you can pass a specific verification code value such as <c>{&quot;code&quot;:&quot;123456&quot;,&quot;min&quot;:&quot;5&quot;}</c>.</para>
         /// </description></item>
         /// </list>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>For <c>{&quot;code&quot;:&quot;##code##&quot;,&quot;min&quot;:&quot;5&quot;}</c>, the verification code is dynamically generated by the API and can be verified by Alibaba Cloud API operations.</description></item>
+        /// <item><description>For <c>{&quot;code&quot;:&quot;123456&quot;,&quot;min&quot;:&quot;5&quot;}</c>, the verification code is configured by the user and not dynamically generated by the API. Alibaba Cloud API operations cannot verify it.</description></item>
+        /// </list>
+        /// </remarks>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>If you need to include line breaks in the JSON string, handle them according to the standard JSON protocol.</description></item>
+        /// <item><description>For template variable specifications, refer to <a href="https://help.aliyun.com/document_detail/108253.html">SMS template specifications</a>.</description></item>
+        /// </list>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;code&quot;:&quot;##code##&quot;}</para>
+        /// <para>{&quot;code&quot;:&quot;##code##&quot;,&quot;min&quot;:&quot;5&quot;}</para>
         /// </summary>
         [NameInMap("TemplateParam")]
         [Validation(Required=false)]

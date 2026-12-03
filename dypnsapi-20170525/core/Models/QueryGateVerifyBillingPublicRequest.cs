@@ -10,13 +10,18 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class QueryGateVerifyBillingPublicRequest : TeaModel {
         /// <summary>
-        /// <para>The verification method. Valid values:</para>
+        /// <para>The authentication method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: phone number verification</description></item>
-        /// <item><description><b>1</b>: one-click logon</description></item>
-        /// <item><description><b>2</b>: all</description></item>
-        /// <item><description><b>3</b>: facial recognition</description></item>
-        /// <item><description><b>4</b>: SMS verification</description></item>
+        /// <item><description><para><b>0</b>: Local phone number verification.</para>
+        /// </description></item>
+        /// <item><description><para><b>1</b>: One-click logon.</para>
+        /// </description></item>
+        /// <item><description><para><b>2</b>: All.</para>
+        /// </description></item>
+        /// <item><description><para><b>3</b>: Liveness verification.</para>
+        /// </description></item>
+        /// <item><description><para><b>4</b>: SMS verification.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -28,7 +33,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public int? AuthenticationType { get; set; }
 
         /// <summary>
-        /// <para>The month in which the bill is generated. Specify this parameter in the YYYYMM format. Example: 202111.</para>
+        /// <para>The billing month. The format is YYYYMM. Example: 202111.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

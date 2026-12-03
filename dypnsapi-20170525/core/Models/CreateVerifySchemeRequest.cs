@@ -10,21 +10,23 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class CreateVerifySchemeRequest : TeaModel {
         /// <summary>
-        /// <para>The app name.</para>
+        /// <para>The name of the app.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Alibaba Cloud Communications</para>
+        /// <para>Alibaba Cloud Communication</para>
         /// </summary>
         [NameInMap("AppName")]
         [Validation(Required=false)]
         public string AppName { get; set; }
 
         /// <summary>
-        /// <para>The verification type. You can select multiple types only when the phone number verification is supported. Separate multiple types with commas (,).</para>
+        /// <para>The authentication type. By default, this parameter is left empty. You can specify multiple values separated by commas (,) only when phone number authentication is supported. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: phone number verification</description></item>
-        /// <item><description><b>2</b>: SMS verification</description></item>
+        /// <item><description><para><b>1</b>: Phone number authentication.</para>
+        /// </description></item>
+        /// <item><description><para><b>2</b>: SMS authentication.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,7 +37,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string AuthType { get; set; }
 
         /// <summary>
-        /// <para>The bundle ID. This parameter is required when OsType is set to iOS. The bundle ID must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</para>
+        /// <para>The bundle ID. This parameter is required when OsType is set to iOS. The value must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.aliyundoc.com</para>
@@ -45,7 +47,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string BundleId { get; set; }
 
         /// <summary>
-        /// <para>The channel code of China Mobile.</para>
+        /// <para>The code for the China Mobile channel. By default, this parameter is left empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -55,7 +57,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? CmApiCode { get; set; }
 
         /// <summary>
-        /// <para>The channel code of China Telecom.</para>
+        /// <para>The code for the China Telecom channel. By default, this parameter is left empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -65,7 +67,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? CtApiCode { get; set; }
 
         /// <summary>
-        /// <para>The channel code of China Unicom.</para>
+        /// <para>The code for the China Unicom channel. By default, this parameter is left empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -75,7 +77,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? CuApiCode { get; set; }
 
         /// <summary>
-        /// <para>The email address that receives the key.</para>
+        /// <para>The email address used to receive the key. By default, this parameter is left empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:username@aliyundoc.com">username@aliyundoc.com</a></para>
@@ -84,32 +86,50 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         [Validation(Required=false)]
         public string Email { get; set; }
 
+        /// <summary>
+        /// <para>The app ID. This parameter is required when OsType is set to <c>Harmony</c>. The value must be a 19-digit number.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>57658*********34905</para>
+        /// </summary>
         [NameInMap("HmAppIdentifier")]
         [Validation(Required=false)]
         public string HmAppIdentifier { get; set; }
 
+        /// <summary>
+        /// <para>The package name. This parameter is required when OsType is set to <c>Harmony</c>. The value must be 7 to 127 characters in length, start with a letter, and can contain digits, letters, underscores (_), and periods (.).</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>com.aliyun.harmonydemo</para>
+        /// </summary>
         [NameInMap("HmPackageName")]
         [Validation(Required=false)]
         public string HmPackageName { get; set; }
 
+        /// <summary>
+        /// <para>The package signature. This parameter is required when OsType is set to <c>Harmony</c>. The value must be 64 characters in length and can contain digits and letters.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>65C0B**********D4E80A135636F9A17AFFB540E4E9D2520DC095B68120EA812</para>
+        /// </summary>
         [NameInMap("HmSignName")]
         [Validation(Required=false)]
         public string HmSignName { get; set; }
 
         /// <summary>
-        /// <para>The IP address whitelist.</para>
+        /// <para>The IP address whitelist. By default, this parameter is left empty.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>139.9.167.181
-        /// 122.112.210.205
-        /// 139.9.172.0/24</para>
+        /// <para>139.9.xx.xx
+        /// 122.112.xx.xx
+        /// 139.9.xx.xx/24</para>
         /// </summary>
         [NameInMap("IpWhiteList")]
         [Validation(Required=false)]
         public string IpWhiteList { get; set; }
 
         /// <summary>
-        /// <para>The source URL of the HTML5 app page. We recommend that you specify this parameter as a domain name.</para>
+        /// <para>The origin address of the H5 scheme page. We recommend that you specify a domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://h5.minexiot.com">https://h5.minexiot.com</a></para>
@@ -119,7 +139,13 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Origin { get; set; }
 
         /// <summary>
-        /// <para>The type of the operating system for the terminal. Valid values: iOS and Android.</para>
+        /// <para>The type of the terminal operating system. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>iOS</description></item>
+        /// <item><description>Android</description></item>
+        /// <item><description>Harmony</description></item>
+        /// <item><description>Web</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -134,7 +160,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The package name. This parameter is required when OsType is set to Android. The name must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</para>
+        /// <para>The package name. This parameter is required when OsType is set to Android. The value must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</para>
         /// 
         /// <b>Example:</b>
         /// <para>com.aliyun</para>
@@ -144,10 +170,10 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string PackName { get; set; }
 
         /// <summary>
-        /// <para>The package signature. This parameter is required when OsType is set to Android. The signature must be 32 characters in length and can contain digits and letters.</para>
+        /// <para>The package signature. This parameter is required when OsType is set to Android. The value must be 32 characters in length and can contain digits and letters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>123aliyun</para>
+        /// <para>ecf65**********8ea68eda4c4a084cb</para>
         /// </summary>
         [NameInMap("PackSign")]
         [Validation(Required=false)]
@@ -162,7 +188,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The service type.</para>
+        /// <para>The scheme type. By default, this parameter is left empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -172,31 +198,31 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string SceneType { get; set; }
 
         /// <summary>
-        /// <para>The service name.</para>
+        /// <para>The name of the scheme.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Aliyun</para>
+        /// <para>One-tap logon authentication scheme</para>
         /// </summary>
         [NameInMap("SchemeName")]
         [Validation(Required=false)]
         public string SchemeName { get; set; }
 
         /// <summary>
-        /// <para>The bound SMS signature. This parameter is valid only when AuthType is set to 2. The signature must be approved.</para>
+        /// <para>The bound SMS signature. This parameter takes effect only when AuthType includes 2 (SMS authentication). The signature must be created under the Phone Number Authentication product and approved.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Aliyun Test</para>
+        /// <para>Alibaba Cloud SMS test dedicated</para>
         /// </summary>
         [NameInMap("SmsSignName")]
         [Validation(Required=false)]
         public string SmsSignName { get; set; }
 
         /// <summary>
-        /// <para>The URL of the HTML5 app page.</para>
+        /// <para>The URL of the page used for the H5 scheme.</para>
         /// 
         /// <b>Example:</b>
-        /// <para><a href="https://h5.minexiot.com/index.html">https://h5.minexiot.com/index.html</a></para>
+        /// <para><a href="https://h5.minexiot.com/">https://h5.minexiot.com/</a></para>
         /// </summary>
         [NameInMap("Url")]
         [Validation(Required=false)]

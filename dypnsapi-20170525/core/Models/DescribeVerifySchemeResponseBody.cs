@@ -10,7 +10,13 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class DescribeVerifySchemeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. OK indicates that the request is successful. For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</para>
+        /// <para>The status code.</para>
+        /// <list type="bullet">
+        /// <item><description><para>A value of OK indicates that the request is successful.</para>
+        /// </description></item>
+        /// <item><description><para>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API response codes</a>.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,7 +26,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -40,14 +46,14 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The response parameters.</para>
+        /// <para>The struct.</para>
         /// </summary>
         [NameInMap("SchemeQueryResultDTO")]
         [Validation(Required=false)]
         public DescribeVerifySchemeResponseBodySchemeQueryResultDTO SchemeQueryResultDTO { get; set; }
         public class DescribeVerifySchemeResponseBodySchemeQueryResultDTO : TeaModel {
             /// <summary>
-            /// <para>The key generated when you create a service in the console.</para>
+            /// <para>The key generated when you create a scheme code in the console.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ZDMARqPkyQzWVJjB/sB/+fCp5TA4lNsRnY7rEC+HfGsOIOk1Brj8UyXFW2RBYIWqLieCSo8ZypEaEj+h9rLd3FgpXAjGYDfmOperod6jPUUwFHhBObxK+HuKVoi2jOqN7aDOlyPyGcATyq3BDdlf922JmnFLT8Hvnu4qgzzCZk0LXWTb0XVPnm5/fHUGHEA2Q+aTrGkaWcHjmTDqQ7BtvrAIIcJJkCJu4i1aeU++/0EzGWap4mcb2VhKROBs****</para>

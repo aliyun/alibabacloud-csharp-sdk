@@ -10,7 +10,13 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class VerifyMobileRequest : TeaModel {
         /// <summary>
-        /// <para>The token obtained by the SDK for your app.</para>
+        /// <para>The value of the AccessCode parameter obtained by the client SDK, which is the token for local mobile phone number verification.
+        /// Token validity period and usage limits:</para>
+        /// <list type="bullet">
+        /// <item><description>China Telecom: 10 minutes. The token can be used only once.</description></item>
+        /// <item><description>China Unicom: 30 minutes. The token can be used only once.</description></item>
+        /// <item><description>China Mobile: 2 minutes. The token can be used only once.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +27,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string AccessCode { get; set; }
 
         /// <summary>
-        /// <para>The external ID.</para>
+        /// <para>The external serial number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -35,7 +41,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The phone number.</para>
+        /// <para>The mobile phone number to be verified.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string BundleId { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the token. Unit: seconds. Valid values: 900 to 43200.</para>
+        /// <para>The validity period of the token. Unit: seconds. Minimum value: 900. Maximum value: 43200.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string PackageSign { get; set; }
 
         /// <summary>
-        /// <para>The platform type. Valid values: Android and iOS.</para>
+        /// <para>The platform. Valid values: Android and iOS.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The service code.</para>
+        /// <para>The scheme code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

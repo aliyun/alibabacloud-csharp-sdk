@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class QueryGateVerifyBillingPublicResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. Valid values:</para>
+        /// <para>The status code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If OK is returned, the request is successful.</description></item>
-        /// <item><description>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</description></item>
+        /// <item><description><para>OK: The request is successful.</para>
+        /// </description></item>
+        /// <item><description><para>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API response codes</a>.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,14 +26,14 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The billing information about each verification service.</para>
+        /// <para>The billable quantity and amount for each solution code.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QueryGateVerifyBillingPublicResponseBodyData Data { get; set; }
         public class QueryGateVerifyBillingPublicResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The fees generated for all verification services. Unitrogen: CNY.</para>
+            /// <para>The total billing amount for the solution. Unit: CNY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1234</para>
@@ -41,14 +43,14 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             public string AmountSum { get; set; }
 
             /// <summary>
-            /// <para>The details of fees.</para>
+            /// <para>The list of billing details.</para>
             /// </summary>
             [NameInMap("SceneBillingList")]
             [Validation(Required=false)]
             public List<QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList> SceneBillingList { get; set; }
             public class QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList : TeaModel {
                 /// <summary>
-                /// <para>The billable items.</para>
+                /// <para>The billable quantity.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>74</para>
@@ -58,7 +60,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
                 public string Add { get; set; }
 
                 /// <summary>
-                /// <para>The fees generated for the verification service. Unitrogen: CNY.</para>
+                /// <para>The total billing amount for the solution. Unit: CNY.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.48</para>
@@ -68,27 +70,27 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
                 public string Amount { get; set; }
 
                 /// <summary>
-                /// <para>The application name.</para>
+                /// <para>The app name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Aliyun</para>
+                /// <para>Alibaba Cloud</para>
                 /// </summary>
                 [NameInMap("AppName")]
                 [Validation(Required=false)]
                 public string AppName { get; set; }
 
                 /// <summary>
-                /// <para>The verification method.</para>
+                /// <para>The authentication method.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Verification of local phone number</para>
+                /// <para>Local phone number verification</para>
                 /// </summary>
                 [NameInMap("ItemName")]
                 [Validation(Required=false)]
                 public string ItemName { get; set; }
 
                 /// <summary>
-                /// <para>The service code.</para>
+                /// <para>The solution code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FC100000038194004</para>
@@ -98,7 +100,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
                 public string SceneCode { get; set; }
 
                 /// <summary>
-                /// <para>The service name.</para>
+                /// <para>The solution name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Alibaba Cloud Communications</para>
@@ -122,7 +124,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>

@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The unified verification token that is returned by the client SDKs.</para>
+        /// <para>The unified authentication token returned by the client SDK.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

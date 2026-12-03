@@ -10,7 +10,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class GetMobileRequest : TeaModel {
         /// <summary>
-        /// <para>The logon token obtained by the SDK for your app.</para>
+        /// <para>The logon token obtained by the client SDK. The validity period and usage limits of the token are as follows:</para>
+        /// <list type="bullet">
+        /// <item><description>China Telecom: 10 minutes, can be used only once.</description></item>
+        /// <item><description>China Unicom: 30 minutes, can be used only once.</description></item>
+        /// <item><description>China Mobile: 2 minutes, can be used only once.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +26,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string AccessToken { get; set; }
 
         /// <summary>
-        /// <para>The external ID.</para>
+        /// <para>The external serial number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22345****</para>

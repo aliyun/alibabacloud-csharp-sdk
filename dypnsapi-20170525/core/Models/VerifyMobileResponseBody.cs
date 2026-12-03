@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class VerifyMobileResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The status code.</para>
         /// <list type="bullet">
-        /// <item><description>If OK is returned, the request is successful.</description></item>
-        /// <item><description>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</description></item>
+        /// <item><description><para>A value of OK indicates that the request is successful.</para>
+        /// </description></item>
+        /// <item><description><para>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API return codes</a>.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,14 +26,14 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response parameters.</para>
+        /// <para>The struct.</para>
         /// </summary>
         [NameInMap("GateVerifyResultDTO")]
         [Validation(Required=false)]
         public VerifyMobileResponseBodyGateVerifyResultDTO GateVerifyResultDTO { get; set; }
         public class VerifyMobileResponseBodyGateVerifyResultDTO : TeaModel {
             /// <summary>
-            /// <para>The verification ID.</para>
+            /// <para>The serial number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>121343241</para>
@@ -41,11 +43,14 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             public string VerifyId { get; set; }
 
             /// <summary>
-            /// <para>The verification results. Valid values:</para>
+            /// <para>The verification result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>PASS: The input phone number is consistent with the phone number that you use.</b></description></item>
-            /// <item><description><b>REJECT: The input phone number is different from the phone number that you use.</b></description></item>
-            /// <item><description>**UNKNOWN: The system cannot judge whether the input phone number is consistent with the phone number that you use.</description></item>
+            /// <item><description><para><b>PASS</b>: Consistent.</para>
+            /// </description></item>
+            /// <item><description><para><b>REJECT</b>: Inconsistent.</para>
+            /// </description></item>
+            /// <item><description><para><b>UNKNOWN</b>: Unable to determine.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -58,10 +63,10 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Success</para>
+        /// <para>The request is successful</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

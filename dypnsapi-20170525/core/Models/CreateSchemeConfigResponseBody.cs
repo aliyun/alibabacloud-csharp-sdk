@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class CreateSchemeConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The status code.</para>
         /// <list type="bullet">
-        /// <item><description>If OK is returned, the request is successful.</description></item>
-        /// <item><description>For more information about other error codes, see <a href="https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11186623.0.0.5c3a662fbgeAuk">API response codes</a>.</description></item>
+        /// <item><description><para>A value of OK indicates that the request is successful.</para>
+        /// </description></item>
+        /// <item><description><para>For other error codes, see <a href="https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code">API return codes</a>.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +26,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -34,14 +36,14 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The returned results.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("Model")]
         [Validation(Required=false)]
         public CreateSchemeConfigResponseBodyModel Model { get; set; }
         public class CreateSchemeConfigResponseBodyModel : TeaModel {
             /// <summary>
-            /// <para>The service code.</para>
+            /// <para>The scheme code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FA100000168468035</para>
@@ -63,10 +65,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><para><b>true</b>: The request is successful.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: The request fails.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

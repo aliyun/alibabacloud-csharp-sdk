@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class GetAuthTokenResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The status code.</para>
         /// <list type="bullet">
-        /// <item><description>If OK is returned, the request is successful.</description></item>
-        /// <item><description>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</description></item>
+        /// <item><description><para>A value of OK indicates that the request is successful.</para>
+        /// </description></item>
+        /// <item><description><para>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API response codes</a>.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,10 +26,10 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Success</para>
+        /// <para>The request is successful</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -44,7 +46,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The response parameters.</para>
+        /// <para>The struct.</para>
         /// </summary>
         [NameInMap("TokenInfo")]
         [Validation(Required=false)]
@@ -53,7 +55,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             /// <summary>
             /// <para>The business authentication token.</para>
             /// <remarks>
-            /// <para> AccessToken is valid for 10 minutes and can be used repeatedly within its validity period.</para>
+            /// <para>The AccessToken is valid for 10 minutes and can be reused within the validity period.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -66,7 +68,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             /// <summary>
             /// <para>The API authentication token.</para>
             /// <remarks>
-            /// <para> JwtToken is valid for 1 hour and can be used repeatedly within its validity period.</para>
+            /// <para>The JwtToken is valid for 1 hour and can be reused within the validity period.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

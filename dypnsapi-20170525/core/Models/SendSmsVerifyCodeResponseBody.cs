@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class SendSmsVerifyCodeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details about the access denial.</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>The response code. If OK is returned, the request is successful. For more information, see <a href="https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11174283.0.0.70c5616bkj38Wa">Response codes</a>.</para>
+        /// <para>The request status code. A value of OK indicates that the request is successful. For other error codes, refer to <a href="https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code">List of return codes</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The request result data.</para>
         /// </summary>
         [NameInMap("Model")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             public string BizId { get; set; }
 
             /// <summary>
-            /// <para>The external ID.</para>
+            /// <para>The external serial number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1231231313</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             /// <para>The request ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>API-reqelekrqkllkkewrlwrjlsdfsdf</para>
+            /// <para>a3671ccf-0102-4c8e-8797-a3678e091d09</para>
             /// </summary>
             [NameInMap("RequestId")]
             [Validation(Required=false)]
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             /// <para>The verification code.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>42324</para>
+            /// <para>4232</para>
             /// </summary>
             [NameInMap("VerifyCode")]
             [Validation(Required=false)]
@@ -88,6 +88,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 
         }
 
+        /// <summary>
+        /// <para>The request ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>CC3BB6D2-2FDF-4321-9DCE-B38165CE4C47</para>
+        /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
@@ -95,8 +101,10 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         /// <summary>
         /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><para><b>true</b>: The request is successful.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: The request fails.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

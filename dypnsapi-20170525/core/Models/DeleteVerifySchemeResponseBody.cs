@@ -10,7 +10,13 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class DeleteVerifySchemeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request is successful. For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</para>
+        /// <para>The status code.</para>
+        /// <list type="bullet">
+        /// <item><description><para>A value of OK indicates that the request is successful.</para>
+        /// </description></item>
+        /// <item><description><para>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API response codes</a>.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,7 +26,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -40,10 +46,10 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result of the operation. Valid values:</para>
+        /// <para>The result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The verification service is deleted.</description></item>
-        /// <item><description><b>false</b>: The verification service failed to be deleted.</description></item>
+        /// <item><description><b>true</b>: The scheme is deleted.</description></item>
+        /// <item><description><b>false</b>: The scheme fails to be deleted.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class GetSmsAuthTokensResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description>If OK is returned, the request is successful.</description></item>
-        /// <item><description>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</description></item>
+        /// <item><description><para>A value of OK indicates that the request is successful.</para>
+        /// </description></item>
+        /// <item><description><para>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API response codes</a>.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +26,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response parameters.</para>
+        /// <para>The struct.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -41,7 +43,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             public string BizToken { get; set; }
 
             /// <summary>
-            /// <para>The time when the token expired. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+            /// <para>The expiration time. The value is a timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1631526326000</para>
@@ -51,7 +53,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             public long? ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The AccessKey ID.</para>
+            /// <para>The access key ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>STS.NSqC****</para>
@@ -61,7 +63,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             public string StsAccessKeyId { get; set; }
 
             /// <summary>
-            /// <para>The AccessKey secret.</para>
+            /// <para>The access key secret.</para>
             /// 
             /// <b>Example:</b>
             /// <para>VboZ4xbZ****</para>
@@ -83,10 +85,10 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Success</para>
+        /// <para>Request succeeded</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

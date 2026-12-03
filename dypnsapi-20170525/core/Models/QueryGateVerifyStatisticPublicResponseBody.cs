@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class QueryGateVerifyStatisticPublicResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. Valid values:</para>
+        /// <para>The status code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If OK is returned, the request is successful.</description></item>
-        /// <item><description>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</description></item>
+        /// <item><description><para>OK: The request succeeded.</para>
+        /// </description></item>
+        /// <item><description><para>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API error codes</a>.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,21 +26,21 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The information about the calls of Phone Number Verification Service, including the total calls, the successful calls, failed calls, unknown calls, and daily calls within the statistical date range.</para>
+        /// <para>The data that includes the total call volume, successful calls, failed calls, and unknown calls within the specified date range, along with daily usage statistics.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QueryGateVerifyStatisticPublicResponseBodyData Data { get; set; }
         public class QueryGateVerifyStatisticPublicResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The information about the daily calls.</para>
+            /// <para>The daily call details.</para>
             /// </summary>
             [NameInMap("DayStatistic")]
             [Validation(Required=false)]
             public List<QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic> DayStatistic { get; set; }
             public class QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic : TeaModel {
                 /// <summary>
-                /// <para>The date. This field is accurate to the day. The value of this field is in the YYYYMMDD format. Example: 20220103.</para>
+                /// <para>The date, accurate to the day. The format is YYYYMMDD, such as 20220103.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20220103</para>
@@ -48,7 +50,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
                 public string StatisticDateStr { get; set; }
 
                 /// <summary>
-                /// <para>The failed calls on the day.</para>
+                /// <para>The number of failed calls on the date.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -58,7 +60,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
                 public long? TotalFail { get; set; }
 
                 /// <summary>
-                /// <para>The successful calls on the day.</para>
+                /// <para>The number of successful calls on the date.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -68,7 +70,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
                 public long? TotalSuccess { get; set; }
 
                 /// <summary>
-                /// <para>The unknown calls on the day.</para>
+                /// <para>The number of unknown calls on the date.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -80,7 +82,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             }
 
             /// <summary>
-            /// <para>The total calls.</para>
+            /// <para>The total number of calls within the date range.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -90,7 +92,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             public long? Total { get; set; }
 
             /// <summary>
-            /// <para>The failed calls.</para>
+            /// <para>The number of failed calls within the date range.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -100,7 +102,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             public long? TotalFail { get; set; }
 
             /// <summary>
-            /// <para>The successful calls.</para>
+            /// <para>The number of successful calls within the date range.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -110,7 +112,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             public long? TotalSuccess { get; set; }
 
             /// <summary>
-            /// <para>The unknown calls.</para>
+            /// <para>The number of unknown calls within the date range.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -122,10 +124,10 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>successful</para>
+        /// <para>The request succeeded</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

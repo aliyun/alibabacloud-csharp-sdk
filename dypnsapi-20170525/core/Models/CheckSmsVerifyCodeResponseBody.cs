@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class CheckSmsVerifyCodeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details about the access denial.</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -20,10 +20,13 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The status code of the API request.</para>
         /// <list type="bullet">
-        /// <item><description>If OK is returned, the request is successful.</description></item>
-        /// <item><description>For more information about other error codes, see <a href="https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11174283.0.0.70c5616bkj38Wa">Response codes</a>.</description></item>
+        /// <item><description><para>A value of OK indicates that the request succeeded.</para>
+        /// </description></item>
+        /// <item><description><para>For other error codes, see <a href="https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code">Return codes</a>.
+        /// <notice>A successful API request does not mean that the SMS verification code verification succeeded. The verification result is subject only to the return value of the <c>Model.VerifyResult</c> parameter.</notice></para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +37,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -44,14 +47,14 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The request result data.</para>
         /// </summary>
         [NameInMap("Model")]
         [Validation(Required=false)]
         public CheckSmsVerifyCodeResponseBodyModel Model { get; set; }
         public class CheckSmsVerifyCodeResponseBodyModel : TeaModel {
             /// <summary>
-            /// <para>The external ID.</para>
+            /// <para>The external serial number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1212312</para>
@@ -61,10 +64,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
             public string OutId { get; set; }
 
             /// <summary>
-            /// <para>The verification results. Valid values:</para>
+            /// <para>The SMS verification code verification result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>PASS: The verification is successful.</description></item>
-            /// <item><description>UNKNOWN: The verification failed.</description></item>
+            /// <item><description><para>PASS: The SMS verification code verification succeeded.</para>
+            /// </description></item>
+            /// <item><description><para>UNKNOWN: The SMS verification code verification failed.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -77,14 +82,27 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>The request ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>CF8854E5-DB21-3E5D-A9B1-DDC752FD7384</para>
+        /// </summary>
+        [NameInMap("RequestId")]
+        [Validation(Required=false)]
+        public string RequestId { get; set; }
+
+        /// <summary>
+        /// <para>Indicates whether the API call succeeded. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true</description></item>
-        /// <item><description>false</description></item>
+        /// <item><description><para>true: The API call succeeded.</para>
+        /// </description></item>
+        /// <item><description><para>false: The API call failed.
+        /// <notice>A successful API call does not mean that the SMS verification code verification succeeded. The verification result is subject only to the return value of the <c>Model.VerifyResult</c> parameter.</notice></para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>false</para>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

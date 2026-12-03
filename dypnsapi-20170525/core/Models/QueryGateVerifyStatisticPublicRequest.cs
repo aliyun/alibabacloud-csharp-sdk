@@ -10,12 +10,16 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class QueryGateVerifyStatisticPublicRequest : TeaModel {
         /// <summary>
-        /// <para>The verification method. Valid values:</para>
+        /// <para>The authentication method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: one-click logon</description></item>
-        /// <item><description><b>2</b>: phone number verification, including the verification of the phone number used in HTML5 pages</description></item>
-        /// <item><description><b>3</b>: SMS verification</description></item>
-        /// <item><description><b>4</b>: facial recognition</description></item>
+        /// <item><description><para><b>1</b>: One-click logon.</para>
+        /// </description></item>
+        /// <item><description><para><b>2</b>: Local phone number verification (including H5 local phone number verification).</para>
+        /// </description></item>
+        /// <item><description><para><b>3</b>: SMS authentication.</para>
+        /// </description></item>
+        /// <item><description><para><b>4</b>: Liveness detection.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -27,7 +31,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public int? AuthenticationType { get; set; }
 
         /// <summary>
-        /// <para>The end date. Specify this parameter in the YYYYMMDD format. Example: 20220106.</para>
+        /// <para>The end date. The format is YYYYMMDD, such as 20220106.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,10 +42,12 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The type of the operating system. Valid values:</para>
+        /// <para>The operating system type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Android</b></description></item>
-        /// <item><description><b>iOS</b></description></item>
+        /// <item><description><para><b>Android</b></para>
+        /// </description></item>
+        /// <item><description><para><b>iOS</b></para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -60,7 +66,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The service code.</para>
+        /// <para>The solution code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FC100000038194004</para>
@@ -70,7 +76,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string SceneCode { get; set; }
 
         /// <summary>
-        /// <para>The start date. Specify this parameter in the YYYYMMDD format. Example: 20220101.</para>
+        /// <para>The start date. The format is YYYYMMDD, such as 20220101.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

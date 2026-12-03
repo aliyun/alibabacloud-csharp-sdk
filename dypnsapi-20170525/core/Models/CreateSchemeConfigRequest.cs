@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class CreateSchemeConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The package name. This parameter is required when Platform is set to Android. The name must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</para>
+        /// <para>The package name. This parameter is required when Platform is set to Android. The package name can contain digits, letters, hyphens (-), underscores (_), and periods (.) and must be 1 to 128 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>com.aliyun.android</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string AndroidPackageName { get; set; }
 
         /// <summary>
-        /// <para>The package signature. This parameter is required when Platform is set to Android. The signature must be 32 characters in length and can contain digits and letters.</para>
+        /// <para>The package signature. This parameter is required when Platform is set to Android. The signature can contain digits and letters and must be 32 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dfsfaawklll1*<em><b>olkweklk</b></em></para>
@@ -30,17 +30,17 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string AndroidPackageSign { get; set; }
 
         /// <summary>
-        /// <para>The app name, which can be up to 20 characters in length and can contain letters.</para>
+        /// <para>The name of the app for the scheme. The name can contain only Chinese and English letters and must be up to 20 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Alibaba Cloud Communications</para>
+        /// <para>Alibaba Cloud Communication</para>
         /// </summary>
         [NameInMap("AppName")]
         [Validation(Required=false)]
         public string AppName { get; set; }
 
         /// <summary>
-        /// <para>The reserved field. HTML5 apps are not supported.</para>
+        /// <para>Reserved. H5 schemes are not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string H5Origin { get; set; }
 
         /// <summary>
-        /// <para>The reserved field. HTML5 apps are not supported.</para>
+        /// <para>Reserved. H5 schemes are not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string H5Url { get; set; }
 
         /// <summary>
-        /// <para>The bundle ID. This parameter is required when OsType is set to iOS. The bundle ID must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</para>
+        /// <para>The bundle ID. This parameter is required when osType is set to iOS. The bundle ID can contain digits, letters, hyphens (-), underscores (_), and periods (.) and must be 1 to 128 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>com.aliyun.ios</para>
@@ -78,12 +78,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The app platform.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Android</description></item>
-        /// <item><description>iOS</description></item>
-        /// </list>
+        /// <para>The platform to which the scheme applies.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -102,11 +97,11 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The service name, which can be up to 10 characters in length and can contain letters.</para>
+        /// <para>The scheme name. The name can contain only Chinese and English letters and must be up to 10 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Aliyun</para>
+        /// <para>App test scheme</para>
         /// </summary>
         [NameInMap("SchemeName")]
         [Validation(Required=false)]

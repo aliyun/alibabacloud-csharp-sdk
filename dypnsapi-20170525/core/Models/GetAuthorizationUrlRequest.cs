@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class GetAuthorizationUrlRequest : TeaModel {
         /// <summary>
-        /// <para>The authorization end date, which is in the yyyy-MM-dd format. This parameter is required for services of contract type.</para>
+        /// <para>The end date of the authorization. This parameter is required for contract-based schemes. Format: yyyy-MM-dd.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020–12–28</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the authorization scenario. You can view the ID of the authorization scenario on the <b>Authorization Scenario Management</b> page in the <b>Phone Number Verification Service console</b>.</para>
+        /// <para>The ID of the authorization scenario. You can view the authorization scenario ID on the <b>Authorization Scenario Management</b> page in the <b>Phone  Number Verification Service</b> console.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

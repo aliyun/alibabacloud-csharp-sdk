@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
 {
     public class GetSmsAuthTokensRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the iOS application. This parameter is required if OsType is set to <b>iOS</b>.</para>
+        /// <para>The iOS application ID. Required when OsType is set to <b>iOS</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string BundleId { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the token. Unit: seconds. Valid values: 900 to 43200.</para>
+        /// <para>The validity period of the token, in seconds. Minimum value: 900. Maximum value: 43200.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? Expire { get; set; }
 
         /// <summary>
-        /// <para>The type of the operating system. Valid values: <b>Android</b> and <b>iOS</b>.</para>
+        /// <para>The operating system type. Valid values: <b>Android</b> and <b>iOS</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The package name. This parameter is required if OsType is set to <b>Android</b>.</para>
+        /// <para>The package name. Required when OsType is set to <b>Android</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>com.aliqin.mytel.test</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The service code.</para>
+        /// <para>The scheme code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string SceneCode { get; set; }
 
         /// <summary>
-        /// <para>The signature. This parameter is required if OsType is set to <b>Android</b>.</para>
+        /// <para>The signature. Required when OsType is set to <b>Android</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>47fcc6615485e83b4100433****</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public string SignName { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the SMS verification code. Unit: seconds. Default value: 180.</para>
+        /// <para>The validity period of the SMS verification code, in seconds. Default value: 180.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Dypnsapi20170525.Models
         public int? SmsCodeExpire { get; set; }
 
         /// <summary>
-        /// <para>The code of the text message template.</para>
+        /// <para>The SMS template code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
