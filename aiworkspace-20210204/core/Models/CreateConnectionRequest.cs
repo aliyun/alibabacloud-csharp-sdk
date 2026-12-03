@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public bool? SupportReasoning { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the model supports structured output in the OpenAI API\&quot;s JSON Schema format.</para>
+            /// <para>Specifies whether the model supports structured output in the OpenAI API&quot;s JSON Schema format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>

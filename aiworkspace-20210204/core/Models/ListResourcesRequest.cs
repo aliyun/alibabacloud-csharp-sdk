@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 {
     public class ListResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the resource group. To get the resource group name, see <a href="https://help.aliyun.com/document_detail/449143.html">ListResources</a>.</para>
+        /// <para>The name of the resource group. For more information about how to obtain the name of a resource group, see <a href="https://help.aliyun.com/document_detail/449143.html">ListResources</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>group</para>
@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>A comma-separated list of labels. This operation returns only the resources that have all the specified labels.</para>
-        /// <para>This parameter is available only for resources whose <c>ResourceTypes</c> is set to <c>ACS</c>.</para>
+        /// <para>The collection of label filter conditions, separated by commas. Only resources that meet all these label conditions are returned.</para>
+        /// <para>Currently, only resources whose ProductType is set to ACS support filtering by this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>system.supported.dsw=true,system.supported.dlc=true</para>
@@ -31,12 +31,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string Labels { get; set; }
 
         /// <summary>
-        /// <para>The option to query resources. Valid values:</para>
+        /// <para>The option. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>ListResourceByWorkspace</c> (Default): lists the resources in a workspace.</para>
-        /// </description></item>
-        /// <item><description><para><c>ListResource</c>: lists the resources of the current user.</para>
-        /// </description></item>
+        /// <item><description>ListResourceByWorkspace (default): Retrieves the list of resources in a workspace.</description></item>
+        /// <item><description>ListResource: Retrieves the list of resources of a user.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,7 +45,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string Option { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value must be greater than or equal to 1. Default value: 1.</para>
+        /// <para>The page number of the resources. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -57,7 +55,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 20.</para>
+        /// <para>The number of entries to return on each page in a paged query. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -67,7 +65,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para><b>Deprecated.</b> This parameter is deprecated. Use the <c>ResourceType</c> parameter instead.</para>
+        /// <para><b>[Deprecated]</b> This field is deprecated and will be removed. Use the ResourceType field instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MaxCompute</para>
@@ -77,9 +75,9 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string ProductTypes { get; set; }
 
         /// <summary>
-        /// <para>A comma-separated list of quota IDs. This operation returns only the resources that are associated with all the specified quota IDs.</para>
+        /// <para>The collection of quota IDs, separated by commas. Only resources that have all these quota IDs are returned.</para>
         /// <remarks>
-        /// <para>This parameter is available only for resources whose <c>ResourceTypes</c> is set to <c>ACS</c>.</para>
+        /// <para>Currently, only resources whose ResourceTypes is set to ACS support filtering by this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -90,12 +88,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string QuotaIds { get; set; }
 
         /// <summary>
-        /// <para>The resource name. The name must meet the following requirements:</para>
+        /// <para>The name of the resource. The name must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description><para>The name must be 3 to 28 characters in length.</para>
-        /// </description></item>
-        /// <item><description><para>The name must be unique within a region.</para>
-        /// </description></item>
+        /// <item><description>The name must be 3 to 28 characters in length.</description></item>
+        /// <item><description>The name must be unique within the same region.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -106,23 +102,23 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string ResourceName { get; set; }
 
         /// <summary>
-        /// <para>The resource types. Valid values:</para>
+        /// <para>The list of resource types. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>MaxCompute</c>: MaxCompute resources.</para>
+        /// <item><description><para>MaxCompute: MaxCompute resources</para>
         /// </description></item>
-        /// <item><description><para><c>ECS</c>: ECS resources.</para>
+        /// <item><description><para>ECS: general computing resources</para>
         /// </description></item>
-        /// <item><description><para><c>Lingjun</c>: Lingjun computing resources.</para>
+        /// <item><description><para>Lingjun: Lingjun AI computing resources</para>
         /// </description></item>
-        /// <item><description><para><c>ACS</c>: ACS computing resources.</para>
+        /// <item><description><para>ACS: ACS compute resources</para>
         /// </description></item>
-        /// <item><description><para><c>Flink</c>: Flink resources.</para>
+        /// <item><description><para>FLINK: Flink resources</para>
         /// </description></item>
-        /// <item><description><para><c>SelfManagedAckPro</c>: self-managed AckPro cluster resources.</para>
+        /// <item><description><para>SelfManagedAckPro: ACK Pro unified management cluster resources</para>
         /// </description></item>
-        /// <item><description><para><c>SelfManagedAckLingjun</c>: self-managed AckLingjun cluster resources.</para>
+        /// <item><description><para>SelfManagedAckLingjun: ACK Lingjun unified management cluster resources</para>
         /// </description></item>
-        /// <item><description><para><c>SelfManagedASI</c>: self-managed ASI cluster resources from a third-party cloud.</para>
+        /// <item><description><para>SelfManagedASI: ASI unified management cluster resources (third-party cloud)</para>
         /// </description></item>
         /// </list>
         /// 
@@ -134,12 +130,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string ResourceTypes { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return detailed information. The detailed information includes the <c>Quotas</c> field. Valid values:</para>
+        /// <para>Specifies whether to display detailed information. Currently, the detailed information includes the Quotas field. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>true</c> (Default): returns detailed information.</para>
-        /// </description></item>
-        /// <item><description><para><c>false</c>: does not return detailed information.</para>
-        /// </description></item>
+        /// <item><description>true (default): Displays detailed information.</description></item>
+        /// <item><description>false: Does not display detailed information.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -150,14 +144,11 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public bool? Verbose { get; set; }
 
         /// <summary>
-        /// <para>A comma-separated list of fields that you want to return. Valid values:</para>
+        /// <para>The collection of fields to return, separated by commas. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>Quota</c></para>
-        /// </description></item>
-        /// <item><description><para><c>Label</c></para>
-        /// </description></item>
-        /// <item><description><para><c>IsDefault</c></para>
-        /// </description></item>
+        /// <item><description>Quota</description></item>
+        /// <item><description>Label</description></item>
+        /// <item><description>IsDefault</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -168,12 +159,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string VerboseFields { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workspace. To get the workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</para>
+        /// <para>The workspace ID. For more information about how to obtain a workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</para>
         /// <list type="bullet">
-        /// <item><description><para>This parameter is required if <c>Option</c> is set to <c>ListResourceByWorkspace</c>.</para>
-        /// </description></item>
-        /// <item><description><para>This parameter is not required if <c>Option</c> is set to <c>ListResource</c>.</para>
-        /// </description></item>
+        /// <item><description>If the Option parameter is set to ListResourceByWorkspace, this parameter is required.</description></item>
+        /// <item><description>If the Option parameter is set to ListResource, you do not need to specify this parameter.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

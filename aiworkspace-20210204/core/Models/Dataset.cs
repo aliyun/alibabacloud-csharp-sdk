@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <summary>
         /// <para>The visibility of the dataset in the workspace. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>PRIVATE</c>: Visible only to the dataset\&quot;s owner and administrators.</para>
+        /// <item><description><para><c>PRIVATE</c>: Visible only to the dataset&quot;s owner and administrators.</para>
         /// </description></item>
         /// <item><description><para><c>PUBLIC</c>: The dataset is visible to all users in the workspace.</para>
         /// </description></item>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 {
     public class DatasetShareRelationship : TeaModel {
         /// <summary>
-        /// <para>The allowed permissions for the shared dataset. When a user accesses the shared dataset, their permissions are limited to this list. The default value is \<c>[&quot;RO&quot;]\\</c>.</para>
+        /// <para>The allowed permissions for the shared dataset. When a user accesses the shared dataset, their permissions are limited to this list. The default value is `[&quot;RO&quot;]`.</para>
         /// <list type="bullet">
         /// <item><description><para>RO: Read-only permission. The recipient can only read the dataset.</para>
         /// </description></item>

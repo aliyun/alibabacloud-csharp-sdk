@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 {
     public class ListImageLabelsRequest : TeaModel {
         /// <summary>
-        /// <para>The image ID. For more information about how to obtain an image ID, see <a href="https://help.aliyun.com/document_detail/449118.html">ListImages</a>.</para>
+        /// <para>The image ID. For information about how to obtain an image ID, see <a href="https://help.aliyun.com/document_detail/449118.html">ListImages</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>image-4c62******53uor</para>
@@ -20,9 +20,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string ImageId { get; set; }
 
         /// <summary>
-        /// <para>The filter conditions for labels. Separate multiple conditions with commas.
-        /// The format for a single condition is <c>key=value</c>.
-        /// This parameter works independently of the LabelKeys parameter.</para>
+        /// <para>The label filter conditions. Multiple conditions are separated by commas (,). The format of a single condition is <c>key=value</c>. This parameter takes effect independently of LabelKeys.</para>
         /// 
         /// <b>Example:</b>
         /// <para>system.framework=XGBoost 1.6.0,system.official=true</para>
@@ -32,8 +30,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string LabelFilter { get; set; }
 
         /// <summary>
-        /// <para>The list of tag keys. Separate multiple keys with commas (,).
-        /// System tags start with &quot;system&quot;. This parameter works independently of the LabelFilter parameter.</para>
+        /// <para>The list of label keys, separated by commas (,). System labels start with system and take effect independently of LabelFilter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>system.framework,system.official</para>
@@ -43,7 +40,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string LabelKeys { get; set; }
 
         /// <summary>
-        /// <para>The region where the image resides.</para>
+        /// <para>The region to which the image belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>
@@ -53,7 +50,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID. For more information about how to obtain a workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</para>
+        /// <para>The workspace ID. For information about how to obtain a workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345</para>

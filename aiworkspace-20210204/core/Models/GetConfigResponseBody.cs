@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 {
     public class GetConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The category of the configuration item. The following categories are supported:</para>
+        /// <para>The categorization of the configuration item. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CommonResourceConfig: common resource configuration</description></item>
-        /// <item><description>DLCAutoRecycle: DLC automatic reclamation</description></item>
+        /// <item><description>CommonResourceConfig: general resource configuration</description></item>
+        /// <item><description>DLCAutoRecycle: automatic DLC revoke</description></item>
         /// <item><description>DLCPriorityConfig: DLC priority settings</description></item>
         /// <item><description>DSWPriorityConfig: DSW priority settings</description></item>
-        /// <item><description>QuotaMaximumDuration: maximum runtime duration configuration for DLC jobs in a quota</description></item>
-        /// <item><description>CommonTagConfig: tag settings</description></item>
+        /// <item><description>QuotaMaximumDuration: maximum runtime of DLC nodes for a quota</description></item>
+        /// <item><description>CommonTagConfig: label settings</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,13 +28,13 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string CategoryName { get; set; }
 
         /// <summary>
-        /// <para>The key of the configuration item. The following keys are supported:</para>
+        /// <para>The key of the configuration item. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>tempStoragePath: the temporary storage path. This key is valid only when CategoryName is set to CommonResourceConfig.</description></item>
-        /// <item><description>isAutoRecycle: the automatic reclamation configuration. This key is valid only when CategoryName is set to DLCAutoRecycle.</description></item>
-        /// <item><description>priorityConfig: the priority configuration. This key is valid only when CategoryName is set to DLCPriorityConfig or DSWPriorityConfig.</description></item>
-        /// <item><description>quotaMaximumDuration: the maximum runtime duration configuration for DLC jobs in a quota. This key is valid only when CategoryName is set to QuotaMaximumDuration.</description></item>
-        /// <item><description>predefinedTags: the preset tags for the workspace. Resources created in the workspace must include these tags.</description></item>
+        /// <item><description>tempStoragePath: temporary storage path, which can be used only when CategoryName is set to CommonResourceConfig</description></item>
+        /// <item><description>isAutoRecycle: automatic revoke configuration, which can be used only when CategoryName is set to DLCAutoRecycle</description></item>
+        /// <item><description>priorityConfig: priority configuration, which can be used only when CategoryName is set to DLCPriorityConfig or DSWPriorityConfig</description></item>
+        /// <item><description>quotaMaximumDuration: maximum runtime of DLC nodes for a quota, which can be used only when CategoryName is set to QuotaMaximumDuration</description></item>
+        /// <item><description>predefinedTags: preset labels for the workspace, which must be added to created resources</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string ConfigValue { get; set; }
 
         /// <summary>
-        /// <para>The time when the configuration item was created, in UTC.</para>
+        /// <para>The UTC time when the configuration item was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-07-17T06:53:04.000Z</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string GmtCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the configuration item was last modified, in UTC.</para>
+        /// <para>The UTC time when the configuration item was modified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-07-17T06:55:04.000Z</para>

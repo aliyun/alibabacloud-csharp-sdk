@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 {
     public class GetMemberRequest : TeaModel {
         /// <summary>
-        /// <para>The member UID. You must specify either UserId or MemberId. You cannot specify both at the same time.</para>
+        /// <para>The member ID. You must specify either UserId or MemberId, but not both.</para>
         /// 
         /// <b>Example:</b>
         /// <para>145883-21513926******88039</para>
@@ -20,8 +20,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string MemberId { get; set; }
 
         /// <summary>
-        /// <para>The user UID. For information about how to view the user UID, see <a href="https://help.aliyun.com/document_detail/449133.html">ListWorkspaceUsers</a>.
-        /// You must specify either UserId or MemberId. You cannot specify both at the same time.</para>
+        /// <para>The user ID. For more information about how to view a user ID, see <a href="https://help.aliyun.com/document_detail/449133.html">ListWorkspaceUsers</a>. You must specify either UserId or MemberId, but not both.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21513926******88039</para>

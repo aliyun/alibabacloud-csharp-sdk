@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 {
     public class CreateProductOrdersRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether automatic payment is applied to all products specified in the Products parameter. Valid values:</para>
+        /// <para>Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: automatic payment</description></item>
-        /// <item><description>false: no automatic payment</description></item>
+        /// <item><description>true: Enables automatic payment.</description></item>
+        /// <item><description>false: Disables automatic payment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -33,8 +33,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             /// <summary>
             /// <para>Specifies whether to enable auto-renewal. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Auto-renewal is enabled.</description></item>
-            /// <item><description>false: Auto-renewal is disabled.</description></item>
+            /// <item><description>true: Enables auto-renewal.</description></item>
+            /// <item><description>false: Disables auto-renewal.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public long? Duration { get; set; }
 
             /// <summary>
-            /// <para>The list of instance property information.</para>
+            /// <para>The list of instance properties.</para>
             /// <list type="bullet">
             /// <item><description>DataWorks_share:
             /// [ {
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             /// {
             /// &quot;Code&quot;: &quot;ord_time&quot;,
             /// &quot;Value&quot;: &quot;1:Hour&quot;,
-            /// &quot;Name&quot;: &quot;1 hour&quot;
+            /// &quot;Name&quot;: &quot;1 Hour&quot;
             /// }
             /// ]</description></item>
             /// <item><description>PAI_share: None</description></item>
@@ -163,8 +163,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             /// <summary>
             /// <para>The pricing unit. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Month: Monthly pricing. Only DataWorks_share supports this value.</description></item>
-            /// <item><description>Hour: Hourly pricing. Only OSS_share and MaxCompute_share support this value.</description></item>
+            /// <item><description>Month: billed by month. Only DataWorks_share supports Month.</description></item>
+            /// <item><description>Hour: billed by hour. Only OSS_share and MaxCompute_share support Hour.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -177,10 +177,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             /// <summary>
             /// <para>The product code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>DataWorks_share: Pay-as-you-go DataWorks.</description></item>
-            /// <item><description>MaxCompute_share: Pay-as-you-go MaxCompute.</description></item>
-            /// <item><description>PAI_share: Pay-as-you-go PAI.</description></item>
-            /// <item><description>OSS_share: Pay-as-you-go OSS.</description></item>
+            /// <item><description>DataWorks_share: pay-as-you-go DataWorks.</description></item>
+            /// <item><description>MaxCompute_share: pay-as-you-go MaxCompute.</description></item>
+            /// <item><description>PAI_share: pay-as-you-go PAI.</description></item>
+            /// <item><description>OSS_share: pay-as-you-go OSS.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

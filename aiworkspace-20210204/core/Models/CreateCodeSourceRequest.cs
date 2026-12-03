@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <summary>
         /// <para>The clone mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0 (default): creates a new subdirectory.</description></item>
-        /// <item><description>1: tiles to the current directory.</description></item>
+        /// <item><description>0: Create a subdirectory. This is the default value.</description></item>
+        /// <item><description>1: Tile to the current directory.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string CodeBranch { get; set; }
 
         /// <summary>
-        /// <para>The CommitID of the code. CodeCommit takes priority over CodeBranch. If you specify CodeCommit, CodeBranch does not take effect.</para>
+        /// <para>The commit ID of the code. CodeCommit has a higher priority than CodeBranch. If you specify CodeCommit, CodeBranch does not take effect.</para>
         /// 
         /// <b>Example:</b>
         /// <para>171de********a9d900d</para>
@@ -64,17 +64,17 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string CodeRepo { get; set; }
 
         /// <summary>
-        /// <para>The access token of the code repository.</para>
+        /// <para>The access token for the code repository.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>RAT01*********</para>
         /// </summary>
         [NameInMap("CodeRepoAccessToken")]
         [Validation(Required=false)]
         public string CodeRepoAccessToken { get; set; }
 
         /// <summary>
-        /// <para>The username of the code repository.</para>
+        /// <para>The username for the code repository.</para>
         /// 
         /// <b>Example:</b>
         /// <para>use***</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string CodeRepoUserName { get; set; }
 
         /// <summary>
-        /// <para>The description of the code configuration, which helps distinguish different code configurations.</para>
+        /// <para>The description of the code configuration. This helps you distinguish between different code configurations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>code source of dlc examples</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string MountPath { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID. For information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</para>
+        /// <para>The workspace ID. For more information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

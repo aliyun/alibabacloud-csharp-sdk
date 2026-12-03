@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <list type="bullet">
         /// <item><description><para>To specify roles: [&quot;PAI.AlgoOperator&quot;, &quot;role-hiuwpd01ncrokkgp21&quot;]</para>
         /// </description></item>
-        /// <item><description><para>To specify all roles: [&quot;\*&quot;]</para>
+        /// <item><description><para>To specify all roles: [&quot;*&quot;]</para>
         /// </description></item>
         /// <item><description><para>To specify only the dataset creator: []</para>
         /// </description></item>

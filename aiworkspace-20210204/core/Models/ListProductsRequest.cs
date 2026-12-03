@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 {
     public class ListProductsRequest : TeaModel {
         /// <summary>
-        /// <para>The product codes, separated by commas.</para>
+        /// <para>The comma-separated commodity codes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PAI_isolate</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string ProductCodes { get; set; }
 
         /// <summary>
-        /// <para>The service codes, separated by commas.</para>
+        /// <para>The comma-separated service codes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss</para>
@@ -29,6 +29,12 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         [Validation(Required=false)]
         public string ServiceCodes { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to return detailed information. Default value: false.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
         [NameInMap("Verbose")]
         [Validation(Required=false)]
         public bool? Verbose { get; set; }

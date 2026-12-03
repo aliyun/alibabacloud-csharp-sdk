@@ -10,7 +10,12 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 {
     public class GetMemberResponseBody : TeaModel {
         /// <summary>
-        /// <para>The account type of the member. Valid values: 1: primary account. 5: sub-account. 6: role account.</para>
+        /// <para>The account type of the member. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>1: Alibaba Cloud account.</description></item>
+        /// <item><description>5: RAM user.</description></item>
+        /// <item><description>6: RAM role.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -30,7 +35,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The creation time in UTC, in ISO 8601 format.</para>
+        /// <para>The creation time in UTC. The time is in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-01-21T17:12:35.232Z</para>
@@ -70,7 +75,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of roles.</para>
+        /// <para>The roles.</para>
         /// </summary>
         [NameInMap("Roles")]
         [Validation(Required=false)]

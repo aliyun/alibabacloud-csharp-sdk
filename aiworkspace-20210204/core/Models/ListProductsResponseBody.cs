@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public List<ListProductsResponseBodyProducts> Products { get; set; }
         public class ListProductsResponseBodyProducts : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the user has permission to purchase the product.</para>
+            /// <para>Whether user has permission to purchase</para>
             /// </summary>
             [NameInMap("HasPermissionToPurchase")]
             [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public bool? IsPurchased { get; set; }
 
             /// <summary>
-            /// <para>The product code.</para>
+            /// <para>The commodity code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DataWorks_isolate</para>
@@ -43,6 +43,12 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             [Validation(Required=false)]
             public string ProductCode { get; set; }
 
+            /// <summary>
+            /// <para>The product ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>PAI_share</para>
+            /// </summary>
             [NameInMap("ProductId")]
             [Validation(Required=false)]
             public string ProductId { get; set; }
@@ -88,6 +94,9 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 
             /// <summary>
             /// <para>The activation URL.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://common-buy.aliyun.com/?commodityCode=oss">https://common-buy.aliyun.com/?commodityCode=oss</a></para>
             /// </summary>
             [NameInMap("OpenUrl")]
             [Validation(Required=false)]

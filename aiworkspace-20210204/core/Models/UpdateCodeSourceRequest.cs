@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <summary>
         /// <para>The clone mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0 (default): Create a subdirectory.</description></item>
-        /// <item><description>1: Tile to the current directory.</description></item>
+        /// <item><description>0 (default): Creates a subdirectory.</description></item>
+        /// <item><description>1: Tiles to the current directory.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string CodeCommit { get; set; }
 
         /// <summary>
-        /// <para>The URL of the code repository.</para>
+        /// <para>The address of the code repository.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://code.aliyun.com/">https://code.aliyun.com/</a>******</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <para>The access token corresponding to the username.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>RAT01********</para>
         /// </summary>
         [NameInMap("CodeRepoAccessToken")]
         [Validation(Required=false)]

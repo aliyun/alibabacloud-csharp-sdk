@@ -872,7 +872,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.</para>
+        /// <para>Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -958,7 +958,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.</para>
+        /// <para>Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1044,7 +1044,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.</para>
+        /// <para>Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1063,7 +1063,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.</para>
+        /// <para>Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2804,7 +2804,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.</para>
+        /// <para>Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2849,6 +2849,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ImageBuildJobName))
             {
                 body["ImageBuildJobName"] = request.ImageBuildJobName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ImageBuildJobTags))
+            {
+                body["ImageBuildJobTags"] = request.ImageBuildJobTags;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OverwriteImageTag))
             {
@@ -2897,7 +2901,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.</para>
+        /// <para>Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2942,6 +2946,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ImageBuildJobName))
             {
                 body["ImageBuildJobName"] = request.ImageBuildJobName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ImageBuildJobTags))
+            {
+                body["ImageBuildJobTags"] = request.ImageBuildJobTags;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OverwriteImageTag))
             {
@@ -2990,7 +2998,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.</para>
+        /// <para>Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3014,7 +3022,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.</para>
+        /// <para>Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5510,7 +5518,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a dataset Job.</para>
+        /// <para>Deletes a dataset task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5550,7 +5558,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a dataset Job.</para>
+        /// <para>Deletes a dataset task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5590,7 +5598,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a dataset Job.</para>
+        /// <para>Deletes a dataset task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5609,7 +5617,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a dataset Job.</para>
+        /// <para>Deletes a dataset task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7956,7 +7964,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a code source configuration.</para>
+        /// <para>Retrieves the details of a code configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7996,7 +8004,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a code source configuration.</para>
+        /// <para>Retrieves the details of a code configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8036,7 +8044,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a code source configuration.</para>
+        /// <para>Retrieves the details of a code configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8055,7 +8063,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a code source configuration.</para>
+        /// <para>Retrieves the details of a code configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8074,7 +8082,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the workspace configuration.</para>
+        /// <para>Retrieves workspace configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8128,7 +8136,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the workspace configuration.</para>
+        /// <para>Retrieves workspace configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8182,7 +8190,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the workspace configuration.</para>
+        /// <para>Retrieves workspace configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8201,7 +8209,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the workspace configuration.</para>
+        /// <para>Retrieves workspace configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9552,6 +9560,124 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await GetImageWithOptionsAsync(ImageId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of an image build.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetImageBuildRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetImageBuildResponse
+        /// </returns>
+        public GetImageBuildResponse GetImageBuildWithOptions(string ImageBuildId, GetImageBuildRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetImageBuild",
+                Version = "2021-02-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/imagebuilds/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(ImageBuildId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetImageBuildResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of an image build.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetImageBuildRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetImageBuildResponse
+        /// </returns>
+        public async Task<GetImageBuildResponse> GetImageBuildWithOptionsAsync(string ImageBuildId, GetImageBuildRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetImageBuild",
+                Version = "2021-02-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/imagebuilds/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(ImageBuildId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetImageBuildResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of an image build.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetImageBuildRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetImageBuildResponse
+        /// </returns>
+        public GetImageBuildResponse GetImageBuild(string ImageBuildId, GetImageBuildRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetImageBuildWithOptions(ImageBuildId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of an image build.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetImageBuildRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetImageBuildResponse
+        /// </returns>
+        public async Task<GetImageBuildResponse> GetImageBuildAsync(string ImageBuildId, GetImageBuildRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetImageBuildWithOptionsAsync(ImageBuildId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -12840,7 +12966,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of features.</para>
+        /// <para>Lists attributes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12886,7 +13012,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of features.</para>
+        /// <para>Lists attributes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12932,7 +13058,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of features.</para>
+        /// <para>Lists attributes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12951,7 +13077,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of features.</para>
+        /// <para>Lists attributes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12970,7 +13096,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of image labels.</para>
+        /// <para>Retrieves a list of image labels.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13032,7 +13158,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of image labels.</para>
+        /// <para>Retrieves a list of image labels.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13094,7 +13220,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of image labels.</para>
+        /// <para>Retrieves a list of image labels.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13113,7 +13239,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of image labels.</para>
+        /// <para>Retrieves a list of image labels.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13992,7 +14118,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of user permissions in a workspace.</para>
+        /// <para>Queries the permissions of a user in a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14032,7 +14158,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of user permissions in a workspace.</para>
+        /// <para>Queries the permissions of a user in a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14072,7 +14198,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of user permissions in a workspace.</para>
+        /// <para>Queries the permissions of a user in a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14091,7 +14217,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of user permissions in a workspace.</para>
+        /// <para>Queries the permissions of a user in a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14556,7 +14682,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists resources associated with a workspace.</para>
+        /// <para>Lists the resources associated with a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14646,7 +14772,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists resources associated with a workspace.</para>
+        /// <para>Lists the resources associated with a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14736,7 +14862,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists resources associated with a workspace.</para>
+        /// <para>Lists the resources associated with a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14755,7 +14881,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists resources associated with a workspace.</para>
+        /// <para>Lists the resources associated with a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17186,7 +17312,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the code configuration.</para>
+        /// <para>Updates a code configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17264,7 +17390,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the code configuration.</para>
+        /// <para>Updates a code configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17342,7 +17468,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the code configuration.</para>
+        /// <para>Updates a code configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17361,7 +17487,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the code configuration.</para>
+        /// <para>Updates a code configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18158,7 +18284,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a dataset job.</para>
+        /// <para>Updates a dataset task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18212,7 +18338,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a dataset job.</para>
+        /// <para>Updates a dataset task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18266,7 +18392,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a dataset job.</para>
+        /// <para>Updates a dataset task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18285,7 +18411,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a dataset job.</para>
+        /// <para>Updates a dataset task.</para>
         /// </summary>
         /// 
         /// <param name="request">

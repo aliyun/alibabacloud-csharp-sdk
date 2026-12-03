@@ -23,18 +23,42 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         [Validation(Required=false)]
         public string Accessibility { get; set; }
 
+        /// <summary>
+        /// <para>The AccessKey ID of the caller.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>STS.7kSgAcasuEWQ5FsaoxZXiO0****gSLCA7kSgAcA6UEWQJFsAOX7xIO</para>
+        /// </summary>
         [NameInMap("CallerAccessKeyId")]
         [Validation(Required=false)]
         public string CallerAccessKeyId { get; set; }
 
+        /// <summary>
+        /// <para>The security token of the caller.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>BN******=</para>
+        /// </summary>
         [NameInMap("CallerSecurityToken")]
         [Validation(Required=false)]
         public string CallerSecurityToken { get; set; }
 
+        /// <summary>
+        /// <para>The type of the caller.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>sub</para>
+        /// </summary>
         [NameInMap("CallerType")]
         [Validation(Required=false)]
         public string CallerType { get; set; }
 
+        /// <summary>
+        /// <para>The user ID of the caller.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>175820559832225071</para>
+        /// </summary>
         [NameInMap("CallerUid")]
         [Validation(Required=false)]
         public string CallerUid { get; set; }
@@ -51,6 +75,9 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 
         /// <summary>
         /// <para>The labels.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;Key&quot;: &quot;system.chipType&quot;,&quot;Value&quot;: &quot;GPU&quot;}</para>
         /// </summary>
         [NameInMap("Labels")]
         [Validation(Required=false)]
@@ -59,8 +86,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <summary>
         /// <para>The optional configurations. Separate multiple configurations with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ResourceEmpty: The resource is empty. If Resource is not specified, this value is empty.</description></item>
-        /// <item><description>DisableRam: Disables RAM checks.</description></item>
+        /// <item><description>ResourceEmpty: The resource is empty. If Resource is not set, it is empty.</description></item>
+        /// <item><description>DisableRam: RAM checks are not performed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

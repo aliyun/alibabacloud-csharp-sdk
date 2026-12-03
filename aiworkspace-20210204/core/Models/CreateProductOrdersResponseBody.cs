@@ -41,6 +41,9 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 
         /// <summary>
         /// <para>The list of IDs of the successfully purchased products.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;PAI_share&quot;]</para>
         /// </summary>
         [NameInMap("ProductIds")]
         [Validation(Required=false)]

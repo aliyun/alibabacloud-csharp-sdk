@@ -22,27 +22,27 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             /// <list type="bullet">
             /// <item><description><para>system.chipType</para>
             /// </description></item>
-            /// <item><description><para>system.dsw\.cudaVersion</para>
+            /// <item><description><para>system.dsw.cudaVersion</para>
             /// </description></item>
-            /// <item><description><para>system.dsw\.fromImageId</para>
+            /// <item><description><para>system.dsw.fromImageId</para>
             /// </description></item>
-            /// <item><description><para>system.dsw\.fromInstanceId</para>
+            /// <item><description><para>system.dsw.fromInstanceId</para>
             /// </description></item>
-            /// <item><description><para>system.dsw\.id</para>
+            /// <item><description><para>system.dsw.id</para>
             /// </description></item>
-            /// <item><description><para>system.dsw\.os</para>
+            /// <item><description><para>system.dsw.os</para>
             /// </description></item>
-            /// <item><description><para>system.dsw\.osVersion</para>
+            /// <item><description><para>system.dsw.osVersion</para>
             /// </description></item>
-            /// <item><description><para>system.dsw\.resourceType</para>
+            /// <item><description><para>system.dsw.resourceType</para>
             /// </description></item>
-            /// <item><description><para>system.dsw\.rootImageId</para>
+            /// <item><description><para>system.dsw.rootImageId</para>
             /// </description></item>
-            /// <item><description><para>system.dsw\.stage</para>
+            /// <item><description><para>system.dsw.stage</para>
             /// </description></item>
-            /// <item><description><para>system.dsw\.tag</para>
+            /// <item><description><para>system.dsw.tag</para>
             /// </description></item>
-            /// <item><description><para>system.dsw\.type</para>
+            /// <item><description><para>system.dsw.type</para>
             /// </description></item>
             /// <item><description><para>system.framework</para>
             /// </description></item>

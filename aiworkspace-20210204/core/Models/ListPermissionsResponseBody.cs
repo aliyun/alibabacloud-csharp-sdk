@@ -17,8 +17,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public List<ListPermissionsResponseBodyPermissions> Permissions { get; set; }
         public class ListPermissionsResponseBodyPermissions : TeaModel {
             /// <summary>
-            /// <para>The name of the permission point. The name is unique within the same region. For more information about permission points, see <a href="https://help.aliyun.com/document_detail/2840449.html">Appendix: Roles and permissions</a>.
-            /// For example, the value PaiDLC:GetTensorboard grants the permission to view Tensorboard details for the DLC feature.</para>
+            /// <para>The name of the permission point, which is unique within a region. For more information about permission points, see <a href="https://help.aliyun.com/document_detail/2840449.html">Appendix: Roles and permissions</a>. For example, the sample value PaiDLC:GetTensorboard indicates the permission to view TensorBoard details in the DLC module.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PaiDLC:GetTensorboard</para>
@@ -37,12 +36,9 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 /// <summary>
                 /// <para>The access type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>PUBLIC: All members in the current workspace can perform the operation.</para>
-                /// </description></item>
-                /// <item><description><para>PRIVATE: Only the creator can perform the operation.</para>
-                /// </description></item>
-                /// <item><description><para>ANY: Both the creator and non-creators can perform the operation.</para>
-                /// </description></item>
+                /// <item><description>PUBLIC: All members in the current workspace can perform operations.</description></item>
+                /// <item><description>PRIVATE: Only the creator can perform operations.</description></item>
+                /// <item><description>ANY: Both the creator and non-creators can perform operations.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -53,14 +49,12 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 public string Accessibility { get; set; }
 
                 /// <summary>
-                /// <para>The entity access type.
-                /// This parameter is invalid if Accessibility is set to PUBLIC. In this case, all users can perform the operation.
-                /// If Accessibility is set to PRIVATE, the permission is determined by the value of EntityAccessType. Valid values:</para>
+                /// <para>The access type.
+                /// If Accessibility is set to PUBLIC, all users can perform operations and this parameter does not take effect.
+                /// If Accessibility is set to PRIVATE, the permissions are determined by the value of EntityAccessType. Valid values of EntityAccessType:</para>
                 /// <list type="bullet">
-                /// <item><description><para>CREATOR: Only the creator can perform the operation.</para>
-                /// </description></item>
-                /// <item><description><para>ANY: Both the creator and non-creators can perform the operation.</para>
-                /// </description></item>
+                /// <item><description>CREATOR: Only the creator can perform operations.</description></item>
+                /// <item><description>ANY: Both the creator and non-creators can perform operations.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -85,7 +79,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries that meet the filter conditions.</para>
+        /// <para>The total number of entries that meet the filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

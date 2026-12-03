@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <para>The job details.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;modelId\&quot;:\&quot;xxx\&quot;}</para>
+        /// <para>{&quot;modelId&quot;:&quot;xxx&quot;}</para>
         /// </summary>
         [NameInMap("JobSpec")]
         [Validation(Required=false)]

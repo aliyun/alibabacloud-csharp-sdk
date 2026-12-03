@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 {
     public class ListFeaturesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of features.</para>
+        /// <para>The list of attributes.</para>
         /// </summary>
         [NameInMap("Features")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of features.</para>
+        /// <para>The total number of attributes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

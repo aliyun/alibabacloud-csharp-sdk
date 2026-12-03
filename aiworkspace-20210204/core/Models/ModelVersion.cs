@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <summary>
         /// <para>The model version, unique within the model. If not specified, the first version defaults to <c>0.1.0</c>, and subsequent versions increment the minor version number by 1. For example, the second version defaults to <c>0.2.0</c>.</para>
         /// <para>The version number consists of a major version number, a minor version number, and a stage version number, separated by <c>.</c>. The major and minor version numbers are numeric. The stage version number starts with a digit, followed by <c>_</c> and letters. Examples: 1.1.0 or 2.3.4_beta.</para>
-        /// <para>Regular expression reference: <c>&quot;^\\d+\\.\\d+\\.\\d+(_\\w+)?$&quot;</c></para>
+        /// <para>Regular expression reference: <c>&quot;^\d+\.\d+\.\d+(_\w+)?$&quot;</c></para>
         /// 
         /// <b>Example:</b>
         /// <para>0.1.0</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The visibility. Valid values:</para>
+        /// <para>The visibility.</para>
         /// <list type="bullet">
         /// <item><description><b>PUBLIC</b>: Public.</description></item>
         /// <item><description><b>PRIVATE</b>: Private.</description></item>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string Accessibility { get; set; }
 
         /// <summary>
-        /// <para><b>The build configuration, which specifies the content of the Dockerfile to be built.</b></para>
+        /// <para><b>The build configuration. Specifies the content of the Dockerfile to be built.</b></para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("BuildConfig")]
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 public string MountPath { get; set; }
 
                 /// <summary>
-                /// <para>The mount property for the custom dataset. Only OSS is supported. Example: {&quot;fs.oss.download.thread.concurrency&quot;:&quot;10&quot;}.</para>
+                /// <para>The custom mount property for the custom dataset. Only OSS is supported. Example: {&quot;fs.oss.download.thread.concurrency&quot;:&quot;10&quot;}.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;fs.oss.download.thread.concurrency&quot;:&quot;10&quot;}</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 public string Options { get; set; }
 
                 /// <summary>
-                /// <para>The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: OSS storage path oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.</para>
+                /// <para>The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string DockerfilePath { get; set; }
 
             /// <summary>
-            /// <para>The authentication information for private image repositories. You can specify the authentication information for an ACR image repository that does not belong to the current user. Format: {&quot;user_registry_domain&quot;:{&quot;Auth&quot;:&quot;base64 encoded auth&quot;}}.</para>
+            /// <para>The authentication information for a private image registry. You can specify the authentication information for an ACR image registry that does not belong to the current user. Format: {&quot;user_registry_domain&quot;:{&quot;Auth&quot;:&quot;base64 encoded auth&quot;}}.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             }
 
             /// <summary>
-            /// <para>The image name. The naming rules are as follows:</para>
+            /// <para>The naming rules are as follows:</para>
             /// <list type="bullet">
             /// <item><description>The name must be 1 to 50 characters in length.</description></item>
             /// <item><description>The name can contain lowercase letters, digits, and hyphens (-), and must start with a letter.</description></item>
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         }
 
         /// <summary>
-        /// <para>The name of the image build task.</para>
+        /// <para>The name of the image build job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>build-my-image</para>
@@ -249,7 +249,17 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string ImageBuildJobName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to overwrite the existing image version in the image repository.</para>
+        /// <para>The custom tags for the image build job.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;labelKey&quot;:&quot;labelValue&quot;}</para>
+        /// </summary>
+        [NameInMap("ImageBuildJobTags")]
+        [Validation(Required=false)]
+        public Dictionary<string, object> ImageBuildJobTags { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to overwrite an existing image version in the image repository.</para>
         /// </summary>
         [NameInMap("OverwriteImageTag")]
         [Validation(Required=false)]
@@ -266,7 +276,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resources used to run the task.</para>
+        /// <para>The runtime resources for the task.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Resource")]
@@ -274,7 +284,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public CreateImageBuildRequestResource Resource { get; set; }
         public class CreateImageBuildRequestResource : TeaModel {
             /// <summary>
-            /// <para>The pay-as-you-go resource specifications. This parameter is required when you use a public resource group.</para>
+            /// <para>The pay-as-you-go resource specification. This parameter is required when you use a public resource group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs.c6.large</para>
@@ -313,7 +323,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             }
 
             /// <summary>
-            /// <para>The resource quota ID. This parameter applies only to subscription resources and must not be specified when you use pay-as-you-go resources.</para>
+            /// <para>The resource quota ID. This parameter applies only to subscription resources. Do not set this parameter when you use pay-as-you-go resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>quotaadzoqup693z</para>
@@ -335,7 +345,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         }
 
         /// <summary>
-        /// <para><b>The target registry configuration.</b></para>
+        /// <para><b>The target image service configuration.</b></para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("TargetRegistry")]
@@ -343,7 +353,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public CreateImageBuildRequestTargetRegistry TargetRegistry { get; set; }
         public class CreateImageBuildRequestTargetRegistry : TeaModel {
             /// <summary>
-            /// <para>The registry instance ID. This parameter is required when you use Container Registry (ACR) as the image service.</para>
+            /// <para>The image service instance ID. This parameter is required when you use ACR as the image service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cri-**abcd</para>
@@ -353,7 +363,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The registry type. Only Container Registry Enterprise Edition is supported as the target registry.</para>
+            /// <para>Only ACR Enterprise Edition is supported as the target image service.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -373,9 +383,9 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public CreateImageBuildRequestUserVpc UserVpc { get; set; }
         public class CreateImageBuildRequestUserVpc : TeaModel {
             /// <summary>
-            /// <para>The default routing of the network interface controller (NIC). Valid values:</para>
+            /// <para>The default routing.</para>
             /// <list type="bullet">
-            /// <item><description>eth1: Uses the user\&quot;s elastic network interfaces (ENIs) to access external networks through a private NAT gateway. For the configuration method, refer to <a href="https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway">Configure a DSW instance to access the Internet through a private NAT gateway</a>.</description></item>
+            /// <item><description>eth1: Uses the user elastic network interfaces (ENIs) as the network interface controller (NIC) to access external networks through a private NAT gateway. For the specific configuration method, refer to <a href="https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway">Configure a DSW instance to access the Internet through a private NAT gateway</a>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -417,7 +427,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string SwitchId { get; set; }
 
             /// <summary>
-            /// <para>The VPC ID. When the build task accesses a user\&quot;s Container Registry Enterprise Edition instance, you must specify a VPC that is added to the access control list of the instance.</para>
+            /// <para>The VPC ID. When the build task accesses an ACR Enterprise Edition instance, you must specify a VPC that is added to the access control list of the ACR instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-abcdef**</para>

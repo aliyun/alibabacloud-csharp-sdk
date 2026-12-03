@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 {
     public class GetPermissionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the permission. The name is unique within a region. For more information about permissions, see <a href="https://help.aliyun.com/document_detail/2840449.html">Appendix: Roles and permissions</a>.</para>
+        /// <para>The name of the permission. The name is unique within the same region. For more information about permissions, see <a href="https://help.aliyun.com/document_detail/2840449.html">Appendix: Roles and permissions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PaiDLC:ListJobs</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string Accessibility { get; set; }
 
             /// <summary>
-            /// <para>The entity access type.
+            /// <para>The access type.
             /// If Accessibility is set to PUBLIC, all users can perform operations and this parameter does not take effect.
             /// If Accessibility is set to PRIVATE, EntityAccessType supports the following values:</para>
             /// <list type="bullet">

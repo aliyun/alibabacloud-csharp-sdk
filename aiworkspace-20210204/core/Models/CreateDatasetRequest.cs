@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <summary>
         /// <para>The workspace visibility. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PRIVATE: Visible only to the creator and administrators in the workspace. This is the default value.</description></item>
+        /// <item><description>PRIVATE: Visible only to you and administrators in the workspace. This is the default value.</description></item>
         /// <item><description>PUBLIC: Visible to all users in the workspace.</description></item>
-        /// <item><description>ROLE_PUBLIC: Visible to specified workspace roles. For the role list, refer to AccessibleRoleIdList. The dataset owner and administrators always have visibility regardless of the specified roles.</description></item>
+        /// <item><description>ROLE_PUBLIC: Visible to specified workspace roles. For the role list, refer to AccessibleRoleIdList. The dataset owner and administrators always have visibility under this condition.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string Accessibility { get; set; }
 
         /// <summary>
-        /// <para>Takes effect only when Accessibility is set to ROLE_PUBLIC. The list of workspace role names that have visibility to the dataset. Role IDs starting with PAI are basic role IDs, and those starting with role- are custom role IDs.</para>
+        /// <para>Takes effect when Accessibility is set to ROLE_PUBLIC. The list of workspace role names that have visibility to the dataset. Role IDs starting with PAI are basic role IDs, and those starting with role- are custom role IDs.</para>
         /// </summary>
         [NameInMap("AccessibleRoleIdList")]
         [Validation(Required=false)]
@@ -54,13 +54,13 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <summary>
         /// <para>The data source type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>OSS: Alibaba Cloud Object Storage Service (OSS).</description></item>
-        /// <item><description>NAS: Alibaba Cloud File Storage NAS (General-purpose).</description></item>
-        /// <item><description>EXTREMENAS: Alibaba Cloud File Storage NAS (Extreme).</description></item>
-        /// <item><description>CPFS: Alibaba Cloud Cloud Paralleled File System (CPFS) (General-purpose).</description></item>
-        /// <item><description>BMCPFS: Alibaba Cloud Cloud Paralleled File System (CPFS) (AI-optimized). </description></item>
-        /// <item><description>MAXCOMPUTE: Alibaba Cloud MaxCompute.</description></item>
-        /// <item><description>URL: A public HTTP or HTTPS URL.</description></item>
+        /// <item><description>OSS: Object Storage Service (OSS).</description></item>
+        /// <item><description>NAS: File Storage NAS (General-purpose).</description></item>
+        /// <item><description>EXTREMENAS: File Storage NAS (Extreme).</description></item>
+        /// <item><description>CPFS: Cloud Paralleled File System (CPFS) (General-purpose).</description></item>
+        /// <item><description>BMCPFS: Cloud Paralleled File System (CPFS) (AI-optimized). </description></item>
+        /// <item><description>MAXCOMPUTE: MaxCompute.</description></item>
+        /// <item><description>URL: Public HTTP or HTTPS URL.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -74,11 +74,11 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <summary>
         /// <para>The data type of the dataset. Default value: COMMON. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>COMMON: Common data.</description></item>
-        /// <item><description>PIC: Image data.</description></item>
-        /// <item><description>TEXT: Text data.</description></item>
-        /// <item><description>VIDEO: Video data.</description></item>
-        /// <item><description>AUDIO: Audio data.</description></item>
+        /// <item><description>COMMON: Common.</description></item>
+        /// <item><description>PIC: Image.</description></item>
+        /// <item><description>TEXT: Text.</description></item>
+        /// <item><description>VIDEO: Video.</description></item>
+        /// <item><description>AUDIO: Audio.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string DatasetTaskRamRole { get; set; }
 
         /// <summary>
-        /// <para>The custom description of the dataset, which is used to distinguish it from other datasets.</para>
+        /// <para>The custom description of the dataset to distinguish it from other datasets.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is a description of the dataset.</para>
@@ -109,7 +109,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run without actually creating the dataset.</para>
+        /// <para>Specifies whether to perform a dry run without actually creating the dataset.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]
@@ -119,8 +122,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <para>The dataset edition. Default value: BASIC. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>BASIC: Basic edition. Does not support file metadata management for the dataset.</description></item>
-        /// <item><description>ADVANCED: Advanced edition. Only OSS datasets are supported. Each version supports metadata management for up to 1 million files.</description></item>
-        /// <item><description>LOGICAL: Logical edition. Only OSS datasets are supported. Each version supports metadata management for up to 3 million files.</description></item>
+        /// <item><description>ADVANCED: Advanced edition. Only supported for OSS datasets. Supports file metadata management for up to 1 million files per version.</description></item>
+        /// <item><description>LOGICAL: Logical edition. Only supported for OSS datasets. Supports file metadata management for up to 3 million files per version.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -222,7 +225,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The extended fields in JSON string format. When DLC uses the dataset, you can configure the mountPath field to specify the default mount path of the dataset.</para>
+        /// <para>The extended field in JSON string format. When Deep Learning Containers (DLC) uses the dataset, you can configure the mountPath field to specify the default mount path of the dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -273,7 +276,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string ProviderType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source dataset from which the labeled dataset is generated.</para>
+        /// <para>The ID of the source dataset for the labeled dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d-bvfasdfxxxxj8o411</para>
@@ -283,7 +286,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string SourceDatasetId { get; set; }
 
         /// <summary>
-        /// <para>The version of the source dataset from which the labeled dataset is generated.</para>
+        /// <para>The version of the source dataset for the labeled dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v2</para>
@@ -296,8 +299,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <para>The ID of the data source.</para>
         /// <list type="bullet">
         /// <item><description>When SourceType is set to USER, SourceId can be customized.</description></item>
-        /// <item><description>When SourceType is set to ITAG, which indicates that the dataset is generated from the labeling results of the iTAG module, SourceId is the iTAG task ID.</description></item>
-        /// <item><description>When SourceType is set to PAI_PUBLIC_DATASET, which indicates that the dataset is created from a PAI public dataset, SourceId is empty by default.</description></item>
+        /// <item><description>When SourceType is set to ITAG, which indicates a dataset generated from iTAG labeling results, SourceId is the iTAG task ID.</description></item>
+        /// <item><description>When SourceType is set to PAI_PUBLIC_DATASET, which indicates a dataset created from a PAI public dataset, SourceId is empty by default.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

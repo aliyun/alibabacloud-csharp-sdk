@@ -1,3 +1,6 @@
+2026-12-03 Version: 6.4.0
+- Generated csharp 2021-02-04 for AIWorkSpace.
+
 2026-11-23 Version: 6.3.6
 - Update API CreateImageBuild: add request parameters body.BuildConfig.DataSources.
 - Update API CreateImageBuild: add request parameters body.BuildConfig.DockerfilePath.

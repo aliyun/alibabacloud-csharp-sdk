@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
 {
     public class CodeSourceItem : TeaModel {
         /// <summary>
-        /// <para>The visibility of the code configuration.</para>
+        /// <para>The visibility of the code source configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PUBLIC</para>
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <summary>
         /// <para>The clone mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: Create a subdirectory.</description></item>
-        /// <item><description>1: Tile to the current directory.</description></item>
+        /// <item><description>0: Creates a subdirectory.</description></item>
+        /// <item><description>1: Tiles to the current directory.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string CodeCommit { get; set; }
 
         /// <summary>
-        /// <para>The address of the code repository.</para>
+        /// <para>The URL of the code repository.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://code.aliyun.com/">https://code.aliyun.com/</a>****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         /// <para>The token used to access code in the repository.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>RAT01F**********</para>
         /// </summary>
         [NameInMap("CodeRepoAccessToken")]
         [Validation(Required=false)]
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string CodeRepoUserName { get; set; }
 
         /// <summary>
-        /// <para>The code configuration ID.</para>
+        /// <para>The code source configuration ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>code-202**********</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string GmtCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The modification time.</para>
+        /// <para>The update time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-01-18T12:52:15Z</para>

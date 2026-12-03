@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of resources.</para>
+        /// <para>The resources.</para>
         /// </summary>
         [NameInMap("Resources")]
         [Validation(Required=false)]
         public List<ListResourcesResponseBodyResources> Resources { get; set; }
         public class ListResourcesResponseBodyResources : TeaModel {
             /// <summary>
-            /// <para>The encryption details. This parameter is valid only for MaxCompute resources.</para>
+            /// <para>The encryption information. This field is valid only for MaxCompute resources.</para>
             /// </summary>
             [NameInMap("Encryption")]
             [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 public bool? Enabled { get; set; }
 
                 /// <summary>
-                /// <para>The encryption key.</para>
+                /// <para>The encryption master key.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DEFAULT</para>
@@ -68,10 +68,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             /// <summary>
             /// <para>The environment type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>dev</c>: development environment</para>
-            /// </description></item>
-            /// <item><description><para><c>prod</c>: production environment</para>
-            /// </description></item>
+            /// <item><description>dev: development environment</description></item>
+            /// <item><description>prod: production environment</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -82,14 +80,14 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string EnvType { get; set; }
 
             /// <summary>
-            /// <para><b>Deprecated.</b> This parameter is no longer used.</para>
+            /// <para><b>[Deprecated]</b> This field is invalid and has been deprecated.</para>
             /// </summary>
             [NameInMap("Executor")]
             [Validation(Required=false)]
             public ListResourcesResponseBodyResourcesExecutor Executor { get; set; }
             public class ListResourcesResponseBodyResourcesExecutor : TeaModel {
                 /// <summary>
-                /// <para><b>Deprecated.</b> This parameter is no longer used.</para>
+                /// <para><b>[Deprecated]</b> This field is invalid and has been deprecated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>110973******7793</para>
@@ -101,7 +99,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             }
 
             /// <summary>
-            /// <para>The time when the resource was created. The time is displayed in UTC and is formatted in ISO 8601.</para>
+            /// <para>The creation time in UTC. The time format is ISO 8601.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-01-21T17:12:35.232Z</para>
@@ -111,7 +109,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string GmtCreateTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the resource group. The name must be unique within an Alibaba Cloud account.</para>
+            /// <para>The resource group name, which is unique within the Alibaba Cloud account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>groupName</para>
@@ -131,12 +129,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the resource is the default resource of its type. Each resource type has only one default resource. Valid values:</para>
+            /// <para>Indicates whether the resource is the default resource. Each resource type has a default resource. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>true</c>: The resource is the default resource.</para>
-            /// </description></item>
-            /// <item><description><para><c>false</c>: The resource is not the default resource.</para>
-            /// </description></item>
+            /// <item><description>true: The resource is the default resource.</description></item>
+            /// <item><description>false: The resource is not the default resource.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -147,7 +143,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public bool? IsDefault { get; set; }
 
             /// <summary>
-            /// <para>The list of labels.</para>
+            /// <para>The set of labels.</para>
             /// </summary>
             [NameInMap("Labels")]
             [Validation(Required=false)]
@@ -186,7 +182,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para><b>Deprecated.</b> This parameter is deprecated and will be removed in a future release. Use the <c>ResourceType</c> parameter instead.</para>
+            /// <para><b>[Deprecated]</b> This field is deprecated and will be removed. Use the ResourceType field instead.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MaxCompute</para>
@@ -196,7 +192,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string ProductType { get; set; }
 
             /// <summary>
-            /// <para>The list of quotas.</para>
+            /// <para>The quotas.</para>
             /// </summary>
             [NameInMap("Quotas")]
             [Validation(Required=false)]
@@ -205,10 +201,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 /// <summary>
                 /// <para>The card type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>CPU</c></para>
-                /// </description></item>
-                /// <item><description><para><c>GPU</c></para>
-                /// </description></item>
+                /// <item><description>CPU</description></item>
+                /// <item><description>GPU</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -219,17 +213,17 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 public string CardType { get; set; }
 
                 /// <summary>
-                /// <para>The display name of the quota.</para>
+                /// <para>The alias of the resource quota.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>默认后付费Quota</para>
+                /// <para>Default pay-as-you-go quota</para>
                 /// </summary>
                 [NameInMap("DisplayName")]
                 [Validation(Required=false)]
                 public string DisplayName { get; set; }
 
                 /// <summary>
-                /// <para>The quota ID.</para>
+                /// <para>The resource quota ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123</para>
@@ -239,12 +233,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The billing method. Valid values:</para>
+                /// <para>The billing mode. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>isolate</c>: subscription</para>
-                /// </description></item>
-                /// <item><description><para><c>share</c>: pay-as-you-go</para>
-                /// </description></item>
+                /// <item><description>isolate: subscription</description></item>
+                /// <item><description>share: pay-as-you-go</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -265,22 +257,15 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The product code. Valid values:</para>
+                /// <para>The product name. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>PAI_isolate</c>: PAI subscription resource group (PAI CPU)</para>
-                /// </description></item>
-                /// <item><description><para><c>PAI_share</c>: PAI pay-as-you-go resource group (PAI GPU)</para>
-                /// </description></item>
-                /// <item><description><para><c>MaxCompute_share</c>: MaxCompute pay-as-you-go resource group</para>
-                /// </description></item>
-                /// <item><description><para><c>MaxCompute_isolate</c>: MaxCompute subscription resource group</para>
-                /// </description></item>
-                /// <item><description><para><c>DataWorks_isolate</c>: DataWorks subscription resource group</para>
-                /// </description></item>
-                /// <item><description><para><c>DataWorks_share</c>: DataWorks pay-as-you-go resource group</para>
-                /// </description></item>
-                /// <item><description><para><c>DLC_share</c>: DLC pay-as-you-go resource group</para>
-                /// </description></item>
+                /// <item><description>PAI_isolate: subscription resource group for PAI (PAI CPU)</description></item>
+                /// <item><description>PAI_share: pay-as-you-go resource group for PAI (PAI GPU)</description></item>
+                /// <item><description>MaxCompute_share: pay-as-you-go resource group for MaxCompute</description></item>
+                /// <item><description>MaxCompute_isolate: subscription resource group for MaxCompute</description></item>
+                /// <item><description>DataWorks_isolate: subscription resource group for DataWorks</description></item>
+                /// <item><description>DataWorks_share: pay-as-you-go resource group for DataWorks</description></item>
+                /// <item><description>DLC_share: pay-as-you-go resource group for DLC</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -291,14 +276,11 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 public string ProductCode { get; set; }
 
                 /// <summary>
-                /// <para>The quota type. Valid values:</para>
+                /// <para>The resource quota type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>PAI</c></para>
-                /// </description></item>
-                /// <item><description><para><c>MaxCompute</c></para>
-                /// </description></item>
-                /// <item><description><para><c>DLC</c></para>
-                /// </description></item>
+                /// <item><description>PAI</description></item>
+                /// <item><description>MaxCompute</description></item>
+                /// <item><description>DLC</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -309,10 +291,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 public string QuotaType { get; set; }
 
                 /// <summary>
-                /// <para>The list of specifications.</para>
+                /// <para>The list of specification descriptions.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;cu\&quot;:\&quot;11500\&quot;,\&quot;minCu\&quot;:\&quot;2300\&quot;,\&quot;parentId\&quot;:\&quot;0\&quot;}</para>
+                /// <para>{&quot;cu&quot;:&quot;11500&quot;,&quot;minCu&quot;:&quot;2300&quot;,&quot;parentId&quot;:&quot;0&quot;}</para>
                 /// </summary>
                 [NameInMap("Specs")]
                 [Validation(Required=false)]
@@ -329,7 +311,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The specification value.</para>
+                    /// <para>The specification description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>11500</para>
@@ -343,24 +325,16 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             }
 
             /// <summary>
-            /// <para>The type of the resource. Valid values:</para>
+            /// <para>The resource type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>MaxCompute</c>: MaxCompute resources</para>
-            /// </description></item>
-            /// <item><description><para><c>ECS</c>: ECS resources</para>
-            /// </description></item>
-            /// <item><description><para><c>Lingjun</c>: Lingjun intelligent computing resources</para>
-            /// </description></item>
-            /// <item><description><para><c>ACS</c>: ACS computing resources</para>
-            /// </description></item>
-            /// <item><description><para><c>Flink</c>: Flink resources</para>
-            /// </description></item>
-            /// <item><description><para><c>SelfManagedAckPro</c>: self-managed cluster resources for AckPro</para>
-            /// </description></item>
-            /// <item><description><para><c>SelfManagedAckLingjun</c>: self-managed cluster resources for AckLingjun</para>
-            /// </description></item>
-            /// <item><description><para><c>SelfManagedASI</c>: self-managed cluster resources for ASI (third-party cloud)</para>
-            /// </description></item>
+            /// <item><description>MaxCompute: big data computing EPS resource</description></item>
+            /// <item><description>ECS: general-purpose compute resource</description></item>
+            /// <item><description>Lingjun: Lingjun AI computing resource</description></item>
+            /// <item><description>ACS: ACS compute resource</description></item>
+            /// <item><description>FLINK: Flink resource</description></item>
+            /// <item><description>SelfManagedAckPro: ACK Pro unified management cluster resource</description></item>
+            /// <item><description>SelfManagedAckLingjun: ACK Lingjun unified management cluster resource</description></item>
+            /// <item><description>SelfManagedASI: ASI unified management cluster resource (third-party cloud)</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -371,7 +345,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string ResourceType { get; set; }
 
             /// <summary>
-            /// <para>The resource specifications.</para>
+            /// <para>The specification description.</para>
+            /// <para>This example applies to MaxCompute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;Endpoint&quot;:&quot;odps.alibaba-inc.com&quot;,&quot;Project&quot;:&quot;mignshi&quot;}</para>
@@ -381,7 +356,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public Dictionary<string, object> Spec { get; set; }
 
             /// <summary>
-            /// <para>The ID of the workspace to which the resource belongs.</para>
+            /// <para>The ID of the workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -393,7 +368,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         }
 
         /// <summary>
-        /// <para>The total number of entries that match the filter criteria.</para>
+        /// <para>The number of resources that meet the filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

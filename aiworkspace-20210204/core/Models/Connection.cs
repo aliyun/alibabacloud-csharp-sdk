@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public List<ConnectionModels> Models { get; set; }
         public class ConnectionModels : TeaModel {
             /// <summary>
-            /// <para>The model\&quot;s display name.</para>
+            /// <para>The model&quot;s display name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>BGE model deploy.</para>

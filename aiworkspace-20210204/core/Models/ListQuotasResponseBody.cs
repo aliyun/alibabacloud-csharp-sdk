@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             /// <para>The alias of the resource quota.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>默认Quota。</para>
+            /// <para>Default quota</para>
             /// </summary>
             [NameInMap("DisplayName")]
             [Validation(Required=false)]
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The quota ID.</para>
+            /// <para>The ID of the quota.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1828233</para>
@@ -37,12 +37,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The billing method. Valid values:</para>
+            /// <para>The billing mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>isolate: subscription.</para>
-            /// </description></item>
-            /// <item><description><para>share: pay-as-you-go.</para>
-            /// </description></item>
+            /// <item><description>isolate: subscription.</description></item>
+            /// <item><description>share: pay-as-you-go.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -53,7 +51,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string Mode { get; set; }
 
             /// <summary>
-            /// <para>The quota name.</para>
+            /// <para>The name of the quota.</para>
             /// 
             /// <b>Example:</b>
             /// <para>quota-name</para>
@@ -65,10 +63,8 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             /// <summary>
             /// <para>The product name. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>PAI_isolate: a subscription PAI resource group (PAI CPU).</para>
-            /// </description></item>
-            /// <item><description><para>PAI_share: a pay-as-you-go PAI resource group (PAI GPU).</para>
-            /// </description></item>
+            /// <item><description>PAI_isolate: PAI subscription resource group (PAI CPU).</description></item>
+            /// <item><description>PAI_share: PAI pay-as-you-go resource group (PAI GPU).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -79,8 +75,10 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             public string ProductCode { get; set; }
 
             /// <summary>
-            /// <para>The type of the resource quota. Valid value:</para>
-            /// <para>PAI: a GPU resource group cluster of MaxCompute.</para>
+            /// <para>The type of the resource quota. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>PAI: MaxCompute GPU resource group clusters.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>PAI</para>
@@ -93,14 +91,14 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
             /// <para>The list of specification descriptions.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;cu\&quot;:\&quot;11500\&quot;,\&quot;minCu\&quot;:\&quot;2300\&quot;,\&quot;parentId\&quot;:\&quot;0\&quot;}</para>
+            /// <para>{&quot;cu&quot;:&quot;11500&quot;,&quot;minCu&quot;:&quot;2300&quot;,&quot;parentId&quot;:&quot;0&quot;}</para>
             /// </summary>
             [NameInMap("Specs")]
             [Validation(Required=false)]
             public List<ListQuotasResponseBodyQuotasSpecs> Specs { get; set; }
             public class ListQuotasResponseBodyQuotasSpecs : TeaModel {
                 /// <summary>
-                /// <para>The specification name.</para>
+                /// <para>The name of the specification.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cu</para>
@@ -110,7 +108,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The type. This parameter can be empty.</para>
+                /// <para>The type. This field can be empty.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>string</para>
@@ -120,7 +118,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The specification value.</para>
+                /// <para>The value of the specification.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>11500</para>
@@ -134,7 +132,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -144,7 +142,7 @@ namespace AlibabaCloud.SDK.AIWorkSpace20210204.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of resource quotas that meet the filter condition.</para>
+        /// <para>The number of resource quotas that meet the filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
