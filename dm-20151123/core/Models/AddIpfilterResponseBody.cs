@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class AddIpfilterResponseBody : TeaModel {
         /// <summary>
-        /// <para>ID corresponding to the IP</para>
+        /// <para>The ID of the IP filter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10795</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string IpFilterId { get; set; }
 
         /// <summary>
-        /// <para>Request ID</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0E9282E8-DC08-5445-8FB0-B9F0CA28B249</para>

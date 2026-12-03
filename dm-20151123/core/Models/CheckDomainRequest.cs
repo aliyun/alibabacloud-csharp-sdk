@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class CheckDomainRequest : TeaModel {
         /// <summary>
-        /// <para>Domain ID.</para>
+        /// <para>The domain name ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

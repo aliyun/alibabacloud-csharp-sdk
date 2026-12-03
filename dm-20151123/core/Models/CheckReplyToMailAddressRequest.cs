@@ -10,18 +10,22 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class CheckReplyToMailAddressRequest : TeaModel {
         /// <summary>
-        /// <para>Language.</para>
-        /// <para>en is English, and any other value or an empty value defaults to Chinese.</para>
+        /// <para>The language.</para>
+        /// <para>Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>en: English.</description></item>
+        /// <item><description>Empty or other values: Chinese.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>en</para>
         /// </summary>
         [NameInMap("Lang")]
         [Validation(Required=false)]
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Sender Address ID</para>
+        /// <para>The ID of the sender address.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,7 +40,8 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>Region</para>
+        /// <para>The region ID.</para>
+        /// <para>For more information about other regions, see <a href="https://help.aliyun.com/document_detail/2862356.html">service registration endpoints</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

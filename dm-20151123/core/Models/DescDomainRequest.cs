@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class DescDomainRequest : TeaModel {
         /// <summary>
-        /// <para>The domain ID. Call <c>QueryDomainByParam</c> to obtain it.</para>
+        /// <para>The domain name ID. You can call the QueryDomainByParam operation to obtain the ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform real-time DNS resolution.</para>
+        /// <para>Specifies whether real-time DNS resolution is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

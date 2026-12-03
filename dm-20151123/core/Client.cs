@@ -18,14 +18,13 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "Dm";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
-                {"ap-southeast-1", "dm.ap-southeast-1.aliyuncs.com"},
-                {"ap-southeast-2", "dm.ap-southeast-2.aliyuncs.com"},
                 {"cn-hangzhou", "dm.aliyuncs.com"},
-                {"us-east-1", "dm.us-east-1.aliyuncs.com"},
-                {"eu-central-1", "dm.eu-central-1.aliyuncs.com"},
             };
             CheckConfig(config);
             this._endpoint = GetEndpoint("dm", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -254,7 +253,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Add IP Protection Information</para>
+        /// <para>Adds an IP address whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -308,7 +307,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Add IP Protection Information</para>
+        /// <para>Adds an IP address whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -362,7 +361,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Add IP Protection Information</para>
+        /// <para>Adds an IP address whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -380,7 +379,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Add IP Protection Information</para>
+        /// <para>Adds an IP address whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -398,7 +397,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Verify Reply Address</para>
+        /// <para>Verifies a reply-to address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -452,7 +451,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Verify Reply Address</para>
+        /// <para>Verifies a reply-to address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -506,7 +505,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Verify Reply Address</para>
+        /// <para>Verifies a reply-to address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -524,7 +523,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Verify Reply Address</para>
+        /// <para>Verifies a reply-to address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -542,7 +541,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends emails in batches.</para>
+        /// <para>Sends bulk emails.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -664,7 +663,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends emails in batches.</para>
+        /// <para>Sends bulk emails.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -786,7 +785,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends emails in batches.</para>
+        /// <para>Sends bulk emails.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -804,7 +803,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends emails in batches.</para>
+        /// <para>Sends bulk emails.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -995,6 +994,10 @@ namespace AlibabaCloud.SDK.Dm20151123
             {
                 query["Email"] = request.Email;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Timeout))
+            {
+                query["Timeout"] = request.Timeout;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -1036,6 +1039,10 @@ namespace AlibabaCloud.SDK.Dm20151123
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Email))
             {
                 query["Email"] = request.Email;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Timeout))
+            {
+                query["Timeout"] = request.Timeout;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -1094,7 +1101,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Check Domain Status</para>
+        /// <para>Verifies a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1148,7 +1155,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Check Domain Status</para>
+        /// <para>Verifies a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1202,7 +1209,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Check Domain Status</para>
+        /// <para>Verifies a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1220,7 +1227,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Check Domain Status</para>
+        /// <para>Verifies a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1236,9 +1243,13 @@ namespace AlibabaCloud.SDK.Dm20151123
             return await CheckDomainWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI CheckReplyToMailAddress is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validate Reply-To Address</para>
+        /// <para>Verifies a reply-to address by sending an email.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1251,6 +1262,8 @@ namespace AlibabaCloud.SDK.Dm20151123
         /// <returns>
         /// CheckReplyToMailAddressResponse
         /// </returns>
+        [Obsolete("OpenAPI CheckReplyToMailAddress is deprecated")]
+        // Deprecated
         public CheckReplyToMailAddressResponse CheckReplyToMailAddressWithOptions(CheckReplyToMailAddressRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1298,9 +1311,13 @@ namespace AlibabaCloud.SDK.Dm20151123
             return TeaModel.ToObject<CheckReplyToMailAddressResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI CheckReplyToMailAddress is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validate Reply-To Address</para>
+        /// <para>Verifies a reply-to address by sending an email.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1313,6 +1330,8 @@ namespace AlibabaCloud.SDK.Dm20151123
         /// <returns>
         /// CheckReplyToMailAddressResponse
         /// </returns>
+        [Obsolete("OpenAPI CheckReplyToMailAddress is deprecated")]
+        // Deprecated
         public async Task<CheckReplyToMailAddressResponse> CheckReplyToMailAddressWithOptionsAsync(CheckReplyToMailAddressRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1360,9 +1379,13 @@ namespace AlibabaCloud.SDK.Dm20151123
             return TeaModel.ToObject<CheckReplyToMailAddressResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI CheckReplyToMailAddress is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validate Reply-To Address</para>
+        /// <para>Verifies a reply-to address by sending an email.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1372,15 +1395,21 @@ namespace AlibabaCloud.SDK.Dm20151123
         /// <returns>
         /// CheckReplyToMailAddressResponse
         /// </returns>
+        [Obsolete("OpenAPI CheckReplyToMailAddress is deprecated")]
+        // Deprecated
         public CheckReplyToMailAddressResponse CheckReplyToMailAddress(CheckReplyToMailAddressRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return CheckReplyToMailAddressWithOptions(request, runtime);
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI CheckReplyToMailAddress is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validate Reply-To Address</para>
+        /// <para>Verifies a reply-to address by sending an email.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1390,6 +1419,8 @@ namespace AlibabaCloud.SDK.Dm20151123
         /// <returns>
         /// CheckReplyToMailAddressResponse
         /// </returns>
+        [Obsolete("OpenAPI CheckReplyToMailAddress is deprecated")]
+        // Deprecated
         public async Task<CheckReplyToMailAddressResponse> CheckReplyToMailAddressAsync(CheckReplyToMailAddressRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
@@ -1398,7 +1429,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a sender address from a configuration set.</para>
+        /// <para>Dissociates a sender address from a configuration set.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1444,7 +1475,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a sender address from a configuration set.</para>
+        /// <para>Dissociates a sender address from a configuration set.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1490,7 +1521,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a sender address from a configuration set.</para>
+        /// <para>Dissociates a sender address from a configuration set.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1508,7 +1539,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a sender address from a configuration set.</para>
+        /// <para>Dissociates a sender address from a configuration set.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1526,7 +1557,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a configuration set. A maximum of 100 configuration sets can be created.</para>
+        /// <para>Creates a configuration set. The maximum number of configuration sets is 100.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1590,7 +1621,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a configuration set. A maximum of 100 configuration sets can be created.</para>
+        /// <para>Creates a configuration set. The maximum number of configuration sets is 100.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1654,7 +1685,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a configuration set. A maximum of 100 configuration sets can be created.</para>
+        /// <para>Creates a configuration set. The maximum number of configuration sets is 100.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1672,7 +1703,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a configuration set. A maximum of 100 configuration sets can be created.</para>
+        /// <para>Creates a configuration set. The maximum number of configuration sets is 100.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1690,7 +1721,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes configuration sets.</para>
+        /// <para>Deletes one or more configuration sets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1736,7 +1767,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes configuration sets.</para>
+        /// <para>Deletes one or more configuration sets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1782,7 +1813,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes configuration sets.</para>
+        /// <para>Deletes one or more configuration sets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1800,7 +1831,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes configuration sets.</para>
+        /// <para>Deletes one or more configuration sets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1938,7 +1969,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists configuration sets.</para>
+        /// <para>Lists the configuration sets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1992,7 +2023,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists configuration sets.</para>
+        /// <para>Lists the configuration sets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2046,7 +2077,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists configuration sets.</para>
+        /// <para>Lists the configuration sets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2064,7 +2095,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists configuration sets.</para>
+        /// <para>Lists the configuration sets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2382,7 +2413,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Domain</para>
+        /// <para>Creates a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2440,7 +2471,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Domain</para>
+        /// <para>Creates a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2498,7 +2529,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Domain</para>
+        /// <para>Creates a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2516,7 +2547,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Domain</para>
+        /// <para>Creates a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2702,7 +2733,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Receiver List</para>
+        /// <para>Creates a recipient list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2764,7 +2795,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Receiver List</para>
+        /// <para>Creates a recipient list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2826,7 +2857,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Receiver List</para>
+        /// <para>Creates a recipient list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2844,7 +2875,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Receiver List</para>
+        /// <para>Creates a recipient list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3014,17 +3045,17 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new mail template in DirectMail.</para>
+        /// <para>Creates a new email template in DirectMail.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Set the <b>templateType</b> parameter to <c>0</c> to create a mail template.</description></item>
-        /// <item><description>For a mail template, specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender name), and <c>templateText</c> (email HTML body).</description></item>
-        /// <item><description>The template name (<c>templateName</c>) must be unique within an account.</description></item>
-        /// <item><description>Newly created templates have a default status of <c>pending approval</c>.</description></item>
+        /// <item><description>The <b>templateType</b> field specifies the type of the template to create. A value of 0 indicates an email template.</description></item>
+        /// <item><description>For an email template, you must specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender nickname), and <c>templateText</c> (HTML body of the email).</description></item>
+        /// <item><description>The template name (<c>templateName</c>) must be unique within the same account.</description></item>
+        /// <item><description>The default status of a newly created template is Pending Review.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3111,17 +3142,17 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new mail template in DirectMail.</para>
+        /// <para>Creates a new email template in DirectMail.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Set the <b>templateType</b> parameter to <c>0</c> to create a mail template.</description></item>
-        /// <item><description>For a mail template, specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender name), and <c>templateText</c> (email HTML body).</description></item>
-        /// <item><description>The template name (<c>templateName</c>) must be unique within an account.</description></item>
-        /// <item><description>Newly created templates have a default status of <c>pending approval</c>.</description></item>
+        /// <item><description>The <b>templateType</b> field specifies the type of the template to create. A value of 0 indicates an email template.</description></item>
+        /// <item><description>For an email template, you must specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender nickname), and <c>templateText</c> (HTML body of the email).</description></item>
+        /// <item><description>The template name (<c>templateName</c>) must be unique within the same account.</description></item>
+        /// <item><description>The default status of a newly created template is Pending Review.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3208,17 +3239,17 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new mail template in DirectMail.</para>
+        /// <para>Creates a new email template in DirectMail.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Set the <b>templateType</b> parameter to <c>0</c> to create a mail template.</description></item>
-        /// <item><description>For a mail template, specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender name), and <c>templateText</c> (email HTML body).</description></item>
-        /// <item><description>The template name (<c>templateName</c>) must be unique within an account.</description></item>
-        /// <item><description>Newly created templates have a default status of <c>pending approval</c>.</description></item>
+        /// <item><description>The <b>templateType</b> field specifies the type of the template to create. A value of 0 indicates an email template.</description></item>
+        /// <item><description>For an email template, you must specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender nickname), and <c>templateText</c> (HTML body of the email).</description></item>
+        /// <item><description>The template name (<c>templateName</c>) must be unique within the same account.</description></item>
+        /// <item><description>The default status of a newly created template is Pending Review.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3237,17 +3268,17 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new mail template in DirectMail.</para>
+        /// <para>Creates a new email template in DirectMail.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Set the <b>templateType</b> parameter to <c>0</c> to create a mail template.</description></item>
-        /// <item><description>For a mail template, specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender name), and <c>templateText</c> (email HTML body).</description></item>
-        /// <item><description>The template name (<c>templateName</c>) must be unique within an account.</description></item>
-        /// <item><description>Newly created templates have a default status of <c>pending approval</c>.</description></item>
+        /// <item><description>The <b>templateType</b> field specifies the type of the template to create. A value of 0 indicates an email template.</description></item>
+        /// <item><description>For an email template, you must specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender nickname), and <c>templateText</c> (HTML body of the email).</description></item>
+        /// <item><description>The template name (<c>templateName</c>) must be unique within the same account.</description></item>
+        /// <item><description>The default status of a newly created template is Pending Review.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3410,7 +3441,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets auto-renewal for a dedicated IP address.</para>
+        /// <para>Configures auto-renewal for an IP address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3456,7 +3487,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets auto-renewal for a dedicated IP address.</para>
+        /// <para>Configures auto-renewal for an IP address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3502,7 +3533,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets auto-renewal for a dedicated IP address.</para>
+        /// <para>Configures auto-renewal for an IP address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3520,7 +3551,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets auto-renewal for a dedicated IP address.</para>
+        /// <para>Configures auto-renewal for an IP address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3538,7 +3569,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the prefetch method for a dedicated IP address.</para>
+        /// <para>Updates the warm-up method for a purchased IP address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3584,7 +3615,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the prefetch method for a dedicated IP address.</para>
+        /// <para>Updates the warm-up method for a purchased IP address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3630,7 +3661,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the prefetch method for a dedicated IP address.</para>
+        /// <para>Updates the warm-up method for a purchased IP address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3648,7 +3679,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the prefetch method for a dedicated IP address.</para>
+        /// <para>Updates the warm-up method for a purchased IP address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3666,7 +3697,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists purchased IPs.</para>
+        /// <para>Lists the purchased IP addresses.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3716,7 +3747,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists purchased IPs.</para>
+        /// <para>Lists the purchased IP addresses.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3766,7 +3797,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists purchased IPs.</para>
+        /// <para>Lists the purchased IP addresses.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3784,7 +3815,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists purchased IPs.</para>
+        /// <para>Lists the purchased IP addresses.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3802,7 +3833,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.</para>
+        /// <para>Lists the IP addresses that are not added to the IP pool for IP pool configuration.</para>
         /// </summary>
         /// 
         /// <param name="runtime">
@@ -3832,7 +3863,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.</para>
+        /// <para>Lists the IP addresses that are not added to the IP pool for IP pool configuration.</para>
         /// </summary>
         /// 
         /// <param name="runtime">
@@ -3862,7 +3893,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.</para>
+        /// <para>Lists the IP addresses that are not added to the IP pool for IP pool configuration.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3876,7 +3907,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.</para>
+        /// <para>Lists the IP addresses that are not added to the IP pool for IP pool configuration.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3890,7 +3921,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dedicated IP pool.</para>
+        /// <para>Creates an IP address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3936,7 +3967,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dedicated IP pool.</para>
+        /// <para>Creates an IP address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3982,7 +4013,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dedicated IP pool.</para>
+        /// <para>Creates an IP address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4000,7 +4031,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dedicated IP pool.</para>
+        /// <para>Creates an IP address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4018,7 +4049,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a dedicated IP pool.</para>
+        /// <para>Deletes an IP pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4060,7 +4091,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a dedicated IP pool.</para>
+        /// <para>Deletes an IP pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4102,7 +4133,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a dedicated IP pool.</para>
+        /// <para>Deletes an IP pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4120,7 +4151,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a dedicated IP pool.</para>
+        /// <para>Deletes an IP pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4290,7 +4321,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an IP pool.</para>
+        /// <para>Updates an IP address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4340,7 +4371,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an IP pool.</para>
+        /// <para>Updates an IP address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4390,7 +4421,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an IP pool.</para>
+        /// <para>Updates an IP address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4408,7 +4439,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an IP pool.</para>
+        /// <para>Updates an IP address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4714,7 +4745,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete IP Protection Information</para>
+        /// <para>Deletes IP protection information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4772,7 +4803,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete IP Protection Information</para>
+        /// <para>Deletes IP protection information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4830,7 +4861,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete IP Protection Information</para>
+        /// <para>Deletes IP protection information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4848,7 +4879,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete IP Protection Information</para>
+        /// <para>Deletes IP protection information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5602,7 +5633,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the verification file after the verification process is complete.</para>
+        /// <para>Deletes the check file after the check is complete.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5644,7 +5675,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the verification file after the verification process is complete.</para>
+        /// <para>Deletes the check file after the check is complete.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5686,7 +5717,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the verification file after the verification process is complete.</para>
+        /// <para>Deletes the check file after the check is complete.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5704,7 +5735,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the verification file after the verification process is complete.</para>
+        /// <para>Deletes the check file after the check is complete.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5858,7 +5889,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configure the domain name.</para>
+        /// <para>Configures a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5916,7 +5947,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configure the domain name.</para>
+        /// <para>Configures a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5974,7 +6005,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configure the domain name.</para>
+        /// <para>Configures a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5992,7 +6023,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configure the domain name.</para>
+        /// <para>Configures a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7030,7 +7061,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Email Tracking retrieves data on sent emails.</para>
+        /// <para>Retrieves sending data for email tracking.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7140,7 +7171,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Email Tracking retrieves data on sent emails.</para>
+        /// <para>Retrieves sending data for email tracking.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7250,7 +7281,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Email Tracking retrieves data on sent emails.</para>
+        /// <para>Retrieves sending data for email tracking.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7268,7 +7299,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Email Tracking retrieves data on sent emails.</para>
+        /// <para>Retrieves sending data for email tracking.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7286,7 +7317,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves email tracking data that meets specified conditions.</para>
+        /// <para>Retrieves the sending data for email tracking under specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7392,7 +7423,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves email tracking data that meets specified conditions.</para>
+        /// <para>Retrieves the sending data for email tracking under specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7498,7 +7529,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves email tracking data that meets specified conditions.</para>
+        /// <para>Retrieves the sending data for email tracking under specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7516,7 +7547,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves email tracking data that meets specified conditions.</para>
+        /// <para>Retrieves the sending data for email tracking under specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9418,12 +9449,12 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>NextStart changed to string</para>
+        /// <para>Retrieves invalid address information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.</para>
+        /// <para>Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9493,12 +9524,12 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>NextStart changed to string</para>
+        /// <para>Retrieves invalid address information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.</para>
+        /// <para>Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9568,12 +9599,12 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>NextStart changed to string</para>
+        /// <para>Retrieves invalid address information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.</para>
+        /// <para>Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9591,12 +9622,12 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>NextStart changed to string</para>
+        /// <para>Retrieves invalid address information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.</para>
+        /// <para>Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10118,7 +10149,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call QueryTagByParam to retrieve tags.</para>
+        /// <para>Retrieves tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10180,7 +10211,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call QueryTagByParam to retrieve tags.</para>
+        /// <para>Retrieves tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10242,7 +10273,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call QueryTagByParam to retrieve tags.</para>
+        /// <para>Retrieves tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10260,7 +10291,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call QueryTagByParam to retrieve tags.</para>
+        /// <para>Retrieves tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10278,7 +10309,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries tasks based on specified parameters.</para>
+        /// <para>Queries tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10344,7 +10375,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries tasks based on specified parameters.</para>
+        /// <para>Queries tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10410,7 +10441,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries tasks based on specified parameters.</para>
+        /// <para>Queries tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10428,7 +10459,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries tasks based on specified parameters.</para>
+        /// <para>Queries tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10446,12 +10477,12 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries template list information by paging.</para>
+        /// <para>Queries the template list information by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries template list information by paging.</para>
+        /// <para>Queries the template list information by using paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10521,12 +10552,12 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries template list information by paging.</para>
+        /// <para>Queries the template list information by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries template list information by paging.</para>
+        /// <para>Queries the template list information by using paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10596,12 +10627,12 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries template list information by paging.</para>
+        /// <para>Queries the template list information by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries template list information by paging.</para>
+        /// <para>Queries the template list information by using paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10619,12 +10650,12 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries template list information by paging.</para>
+        /// <para>Queries the template list information by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries template list information by paging.</para>
+        /// <para>Queries the template list information by using paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10642,7 +10673,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes system-identified and manually added addresses from the user-level suppression list.</para>
+        /// <para>Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10696,7 +10727,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes system-identified and manually added addresses from the user-level suppression list.</para>
+        /// <para>Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10750,7 +10781,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes system-identified and manually added addresses from the user-level suppression list.</para>
+        /// <para>Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10768,7 +10799,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes system-identified and manually added addresses from the user-level suppression list.</para>
+        /// <para>Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10786,7 +10817,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a single recipient.</para>
+        /// <para>Creates a single recipient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10848,7 +10879,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a single recipient.</para>
+        /// <para>Creates a single recipient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10910,7 +10941,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a single recipient.</para>
+        /// <para>Creates a single recipient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10928,7 +10959,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a single recipient.</para>
+        /// <para>Creates a single recipient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11385,7 +11416,7 @@ namespace AlibabaCloud.SDK.Dm20151123
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -11393,7 +11424,7 @@ namespace AlibabaCloud.SDK.Dm20151123
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 sendValidateFileReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             SendValidateFileResponse sendValidateFileResp = SendValidateFileWithOptions(sendValidateFileReq, runtime);
@@ -11481,7 +11512,7 @@ namespace AlibabaCloud.SDK.Dm20151123
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -11489,7 +11520,7 @@ namespace AlibabaCloud.SDK.Dm20151123
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 sendValidateFileReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             SendValidateFileResponse sendValidateFileResp = await SendValidateFileWithOptionsAsync(sendValidateFileReq, runtime);
@@ -11698,7 +11729,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries sending details.</para>
+        /// <para>Retrieves email sending details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11788,7 +11819,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries sending details.</para>
+        /// <para>Retrieves email sending details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11878,7 +11909,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries sending details.</para>
+        /// <para>Retrieves email sending details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11896,7 +11927,7 @@ namespace AlibabaCloud.SDK.Dm20151123
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries sending details.</para>
+        /// <para>Retrieves email sending details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12454,7 +12485,7 @@ namespace AlibabaCloud.SDK.Dm20151123
                         };
                         ossHeader = new Dictionary<string, object>
                         {
-                            {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                            {"host", authResponseBody.Get("Endpoint")},
                             {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                             {"policy", authResponseBody.Get("EncodedPolicy")},
                             {"Signature", authResponseBody.Get("Signature")},
@@ -12462,7 +12493,7 @@ namespace AlibabaCloud.SDK.Dm20151123
                             {"file", fileObj},
                             {"success_action_status", "201"},
                         };
-                        _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                        _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                         SingleSendMailRequest.SingleSendMailRequestAttachments tmp = singleSendMailReq.Attachments[i0.Value];
                         tmp.AttachmentUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
                         i0 = AlibabaCloud.DarabonbaNumber.NumberUtil.Ltoi(AlibabaCloud.DarabonbaNumber.NumberUtil.Add(AlibabaCloud.DarabonbaNumber.NumberUtil.Itol(i0), AlibabaCloud.DarabonbaNumber.NumberUtil.Itol(1)));
@@ -12559,7 +12590,7 @@ namespace AlibabaCloud.SDK.Dm20151123
                         };
                         ossHeader = new Dictionary<string, object>
                         {
-                            {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                            {"host", authResponseBody.Get("Endpoint")},
                             {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                             {"policy", authResponseBody.Get("EncodedPolicy")},
                             {"Signature", authResponseBody.Get("Signature")},
@@ -12567,7 +12598,7 @@ namespace AlibabaCloud.SDK.Dm20151123
                             {"file", fileObj},
                             {"success_action_status", "201"},
                         };
-                        await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                        await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                         SingleSendMailRequest.SingleSendMailRequestAttachments tmp = singleSendMailReq.Attachments[i0.Value];
                         tmp.AttachmentUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
                         i0 = AlibabaCloud.DarabonbaNumber.NumberUtil.Ltoi(AlibabaCloud.DarabonbaNumber.NumberUtil.Add(AlibabaCloud.DarabonbaNumber.NumberUtil.Itol(i0), AlibabaCloud.DarabonbaNumber.NumberUtil.Itol(1)));
@@ -13132,6 +13163,30 @@ namespace AlibabaCloud.SDK.Dm20151123
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ValidateEmailWithOptionsAsync(request, runtime);
+        }
+
+        public Dictionary<string, object> _uploadOSSObject(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return PostOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return _postOSSObject(bucketName, form, runtime);
+        }
+
+        public async Task<Dictionary<string, object>> _uploadOSSObjectAsync(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return await PostOSSObjectWithURLAsync(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return await _postOSSObjectAsync(bucketName, form, runtime);
         }
 
     }

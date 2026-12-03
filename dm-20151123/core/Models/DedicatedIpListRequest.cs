@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class DedicatedIpListRequest : TeaModel {
         /// <summary>
-        /// <para>The search keyword for IP addresses.</para>
+        /// <para>The keyword used to search for IP addresses.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>192.0.2</para>
         /// </summary>
         [NameInMap("Keyword")]
         [Validation(Required=false)]
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The page index, starting from 1.</para>
+        /// <para>The page number. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public int? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>The page size.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

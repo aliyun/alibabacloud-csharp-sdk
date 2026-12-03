@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class DedicatedIpPoolListRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to return all entries.</para>
+        /// <para>Specifies whether to query all data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public bool? All { get; set; }
 
         /// <summary>
-        /// <para>The keyword to search for IP pools by name.</para>
+        /// <para>The keyword used to search by name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>demo</para>
         /// </summary>
         [NameInMap("Keyword")]
         [Validation(Required=false)]
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The page number to return, starting from 1.</para>
+        /// <para>The page number, starting from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,6 +50,8 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the IP pool.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>44fb3ec8-1f87-42e4-866d-e23dad9e7c9a</para>
         /// </summary>

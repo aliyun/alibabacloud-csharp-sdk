@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class QueryTaskByParamRequest : TeaModel {
         /// <summary>
-        /// <para>The keyword for the query. If you leave this blank, all tasks are returned.</para>
+        /// <para>The keyword. Default value: all.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mesh-notification-788717</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The task status. If you leave this blank, tasks in all states are returned.</para>
+        /// <para>The status. Default value: all.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

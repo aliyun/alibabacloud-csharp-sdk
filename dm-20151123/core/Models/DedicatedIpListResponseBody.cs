@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether another page of results is available.</para>
+        /// <para>Indicates whether more pages are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public bool? HasMore { get; set; }
 
         /// <summary>
-        /// <para>The list of IPs.</para>
+        /// <para>The list of IP addresses.</para>
         /// </summary>
         [NameInMap("Ips")]
         [Validation(Required=false)]
         public List<DedicatedIpListResponseBodyIps> Ips { get; set; }
         public class DedicatedIpListResponseBodyIps : TeaModel {
             /// <summary>
-            /// <para>The expiration time.</para>
+            /// <para>The expiration time. The time is in the ISO 8601 standard in UTC and accurate to seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-06-12T09:19:20Z</para>
@@ -47,37 +47,37 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
             public string ExpiredTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the IP address, which is the same as the ID of the purchased instance.</para>
+            /// <para>The IP address ID, which is the same as the purchased instance ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>dmipsg15cdc5517xxxxxx696b25f47xxx8627f</para>
             /// </summary>
             [NameInMap("Id")]
             [Validation(Required=false)]
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The ID of the purchased instance.</para>
+            /// <para>The purchased instance ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>dmipsg15cdc5517xxxxxx696b25f47xxx8627f</para>
             /// </summary>
             [NameInMap("InstanceId")]
             [Validation(Required=false)]
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The IP address.</para>
+            /// <para>IP</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>121.77.140.211</para>
             /// </summary>
             [NameInMap("Ip")]
             [Validation(Required=false)]
             public string Ip { get; set; }
 
             /// <summary>
-            /// <para>Extended properties.</para>
+            /// <para>The extended information.</para>
             /// </summary>
             [NameInMap("IpExt")]
             [Validation(Required=false)]
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
                 public bool? AutoRenewal { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether an email has been sent.</para>
+                /// <para>Indicates whether emails have been sent.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
                 public bool? HasSendMail { get; set; }
 
                 /// <summary>
-                /// <para>The last time the warm-up status changed.</para>
+                /// <para>The time when the warm-up status was changed. The time is in the ISO 8601 standard in UTC and accurate to milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-08-07T07:23:49.329Z</para>
@@ -116,17 +116,17 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
             }
 
             /// <summary>
-            /// <para>The name of the IP pool to which the IP belongs.</para>
+            /// <para>The name of the IP pool to which the IP address belongs.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>demo-ip-pool</para>
             /// </summary>
             [NameInMap("IpPoolName")]
             [Validation(Required=false)]
             public string IpPoolName { get; set; }
 
             /// <summary>
-            /// <para>The time when the IP was purchased.</para>
+            /// <para>The time when the IP address was purchased. The time is in the ISO 8601 standard in UTC and accurate to seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-05-12T09:19:20Z</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The status of the IP.</para>
+            /// <para>The status of the IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sold</para>
@@ -166,24 +166,16 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
             public string WarmupType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the zone where the IP address is located.</para>
+            /// <para>The zone ID of the IP address.</para>
             /// <list type="bullet">
-            /// <item><description><para>ap-southeast-1a</para>
-            /// </description></item>
-            /// <item><description><para>ap-southeast-1b</para>
-            /// </description></item>
-            /// <item><description><para>cn-hangzhou-k</para>
-            /// </description></item>
-            /// <item><description><para>cn-shanghai-l</para>
-            /// </description></item>
-            /// <item><description><para>eu-central-1a</para>
-            /// </description></item>
-            /// <item><description><para>eu-central-1b</para>
-            /// </description></item>
-            /// <item><description><para>us-east-1a</para>
-            /// </description></item>
-            /// <item><description><para>us-east-1b</para>
-            /// </description></item>
+            /// <item><description>ap-southeast-1a</description></item>
+            /// <item><description>ap-southeast-1b</description></item>
+            /// <item><description>cn-hangzhou-k</description></item>
+            /// <item><description>cn-shanghai-l</description></item>
+            /// <item><description>eu-central-1a</description></item>
+            /// <item><description>eu-central-1b</description></item>
+            /// <item><description>us-east-1a</description></item>
+            /// <item><description>us-east-1b</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -196,7 +188,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         }
 
         /// <summary>
-        /// <para>The page size.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -209,14 +201,14 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>3F6950C8-BF20-5E72-9D01-3DF908520C01</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of purchased IPs.</para>
+        /// <para>The total number of purchased IP addresses.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

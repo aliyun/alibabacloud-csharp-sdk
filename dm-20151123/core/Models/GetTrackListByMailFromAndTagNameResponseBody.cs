@@ -10,20 +10,20 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class GetTrackListByMailFromAndTagNameResponseBody : TeaModel {
         /// <summary>
-        /// <para>Used for paging. Do not set this parameter for the first query. For subsequent queries, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated)</para>
+        /// <para><b>[Deprecated]</b> Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>(This field is deprecated.)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// </summary>
         [NameInMap("OffsetCreateTime")]
         [Validation(Required=false)]
         public string OffsetCreateTime { get; set; }
 
         /// <summary>
-        /// <para>(This field is deprecated)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// 
         /// <b>Example:</b>
-        /// <para>(This field is deprecated.)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// </summary>
         [NameInMap("OffsetCreateTimeDesc")]
         [Validation(Required=false)]
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>(This field is deprecated)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>

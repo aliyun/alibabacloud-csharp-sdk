@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class CreateDomainRequest : TeaModel {
         /// <summary>
-        /// <para>Domain name, length 1-50, can include numbers, uppercase letters, lowercase letters, ., and -.</para>
+        /// <para>The domain name. The value must be 1 to 50 characters in length and can contain digits, uppercase letters, lowercase letters, periods (.), and hyphens (-).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -33,19 +33,16 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The selector field in the DKIM protocol, used to identify a specific public key. It is recommended to leave it blank, as the system will automatically generate it based on cluster information. If the user specifies it manually, for example, if the sending domain is &quot;sub.example.com&quot; and dkimSelector is set to &quot;default&quot;, then the host record will be &quot;default._domainkey.sub&quot;
-        /// Constraints:</para>
+        /// <para>The selector field in the DomainKeys Identified Mail (DKIM) protocol, which is used to identify a specific public key.
+        /// Leave this parameter empty. The system automatically generates a value based on the cluster information.
+        /// If you manually specify a value, for example, if the sending domain name is sub.example.com and the dkimSelector is set to default, the host record is default._domainkey.sub.</para>
+        /// <para>Constraints:</para>
         /// <ol>
-        /// <item><description><para>The length must not exceed 60 characters.</para>
-        /// </description></item>
-        /// <item><description><para>It must consist of visible characters only.</para>
-        /// </description></item>
-        /// <item><description><para>It cannot start with a hyphen (-).</para>
-        /// </description></item>
-        /// <item><description><para>It cannot end with a hyphen (-).</para>
-        /// </description></item>
-        /// <item><description><para>It cannot contain any of the following characters: _ :;/!\*\~.@#$%^&amp;()+=[{]}|?&lt;&gt;,\&quot;&quot;</para>
-        /// </description></item>
+        /// <item><description>The value can be up to 60 characters in length.</description></item>
+        /// <item><description>The value must consist of visible characters.</description></item>
+        /// <item><description>The value cannot start with a hyphen (-).</description></item>
+        /// <item><description>The value cannot end with a hyphen (-).</description></item>
+        /// <item><description>The value cannot contain the following characters: _ :;/!*~.@#$%^&amp;()+=[{]}|?&lt;&gt;,&quot;&quot;\</description></item>
         /// </ol>
         /// 
         /// <b>Example:</b>

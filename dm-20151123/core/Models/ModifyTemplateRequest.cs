@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         /// <para>The subject of the email template. This parameter is required only when the templatetype is email. Maximum length: 256 characters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>REAL\&quot;EN OPEN TONNAGE</para>
+        /// <para>REAL&quot;EN OPEN TONNAGE</para>
         /// </summary>
         [NameInMap("TemplateSubject")]
         [Validation(Required=false)]

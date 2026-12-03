@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class CreateMailAddressResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the sender address.</para>
+        /// <para>The sender address ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15123</para>

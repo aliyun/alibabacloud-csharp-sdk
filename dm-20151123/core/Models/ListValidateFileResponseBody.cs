@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public List<ListValidateFileResponseBodyFiles> Files { get; set; }
         public class ListValidateFileResponseBodyFiles : TeaModel {
             /// <summary>
-            /// <para>The number of addresses with the validation result \&quot;CatchAll\&quot;.</para>
+            /// <para>The number of addresses with the validation result &quot;CatchAll&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
             public string CompleteTime { get; set; }
 
             /// <summary>
-            /// <para>The number of addresses with the validation result \&quot;DoNotMail\&quot;.</para>
+            /// <para>The number of addresses with the validation result &quot;DoNotMail&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
             /// <para>The file ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>29c8d740-6a15-4e93-b057-f1025a7c9d36</para>
             /// </summary>
             [NameInMap("FileId")]
             [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The number of addresses with the validation result \&quot;Invalid\&quot;.</para>
+            /// <para>The number of addresses with the validation result &quot;Invalid&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
             public string TotalNum { get; set; }
 
             /// <summary>
-            /// <para>The number of addresses with the validation result \&quot;Unknown\&quot;.</para>
+            /// <para>The number of addresses with the validation result &quot;Unknown&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
             public string UploadTime { get; set; }
 
             /// <summary>
-            /// <para>The number of addresses with the validation result \&quot;Valid\&quot;.</para>
+            /// <para>The number of addresses with the validation result &quot;Valid&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>10A1AD70-E48E-476D-98D9-39BD92193837</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

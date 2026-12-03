@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string TagDescription { get; set; }
 
         /// <summary>
-        /// <para>The tag name. The name must be 1 to 128 characters long and can contain letters, digits, and underscores (_).</para>
+        /// <para>The name of the tag. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

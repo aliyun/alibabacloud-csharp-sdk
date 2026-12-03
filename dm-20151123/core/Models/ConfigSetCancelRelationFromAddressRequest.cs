@@ -10,20 +10,20 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class ConfigSetCancelRelationFromAddressRequest : TeaModel {
         /// <summary>
-        /// <para>The sender address. This parameter is required.</para>
+        /// <para>The sender address. Required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para><a href="mailto:xxx@xxx.com">xxx@xxx.com</a></para>
+        /// <para><a href="mailto:test@example.com">test@example.com</a></para>
         /// </summary>
         [NameInMap("FromAddress")]
         [Validation(Required=false)]
         public string FromAddress { get; set; }
 
         /// <summary>
-        /// <para>The ID of the configuration set. This parameter is required.</para>
+        /// <para>The ID of the configuration set. Required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]

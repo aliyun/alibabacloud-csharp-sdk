@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class CreateTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>Deprecated. This parameter is retained for backward compatibility.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and retained for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Abandoned, historical reasons for compatibility</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("FromType")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>Deprecated. This parameter is retained for backward compatibility.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and retained for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Abandoned, historical reasons for compatibility</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>Deprecated. This parameter is retained for backward compatibility.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and retained for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Abandoned, historical reasons for compatibility</para>
@@ -52,10 +52,10 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string SmsContent { get; set; }
 
         /// <summary>
-        /// <para>Deprecated. This parameter is retained for backward compatibility.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and retained for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Abandoned, historical reasons for compatibility</para>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("SmsType")]
         [Validation(Required=false)]
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string TemplateName { get; set; }
 
         /// <summary>
-        /// <para>The sender name.</para>
+        /// <para>The sender nickname.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Tom</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string TemplateSubject { get; set; }
 
         /// <summary>
-        /// <para>The email HTML body.</para>
+        /// <para>The email body.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string TemplateText { get; set; }
 
         /// <summary>
-        /// <para>The template type.</para>
+        /// <para>The templatetype.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

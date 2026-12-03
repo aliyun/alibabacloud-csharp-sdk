@@ -17,6 +17,14 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         [Validation(Required=false)]
         public string Email { get; set; }
 
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>5</para>
+        /// </summary>
+        [NameInMap("Timeout")]
+        [Validation(Required=false)]
+        public long? Timeout { get; set; }
+
     }
 
 }

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class QueryInvalidAddressRequest : TeaModel {
         /// <summary>
-        /// <para>End time, with a span from the start time that cannot exceed 30 days, in the format yyyy-MM-dd.</para>
+        /// <para>The end time. The time span between the start time and the end time cannot exceed 30 days. Format: yyyy-MM-dd.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-09-29</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>Keyword. If not provided, it represents all invalid addresses.</para>
+        /// <para>The keyword. If left empty, all invalid addresses are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>info</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string KeyWord { get; set; }
 
         /// <summary>
-        /// <para>Number of items per request.</para>
+        /// <para>The number of items to return per request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public int? Length { get; set; }
 
         /// <summary>
-        /// <para>Request starting position.</para>
+        /// <para>The starting position of the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>e2a6100001#102#1619601108#<a href="mailto:toaddress@example.com">toaddress@example.com</a></para>
         /// </summary>
         [NameInMap("NextStart")]
         [Validation(Required=false)]
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>Start time, which cannot be earlier than 30 days ago, in the format yyyy-MM-dd.</para>
+        /// <para>The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-09-29</para>

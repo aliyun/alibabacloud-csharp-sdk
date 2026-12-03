@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class CreateReceiverRequest : TeaModel {
         /// <summary>
-        /// <para>List description.</para>
+        /// <para>The description of the list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Description</para>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>List alias, an email address less than 30 characters long.</para>
+        /// <para>The alias of the list. The alias must be an email address less than 30 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string ReceiversAlias { get; set; }
 
         /// <summary>
-        /// <para>List name, must be unique, with a length of 1-30 characters.</para>
+        /// <para>The name of the list. The name must be unique and 1 to 30 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

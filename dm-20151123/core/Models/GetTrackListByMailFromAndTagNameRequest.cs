@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         /// <summary>
         /// <para>The sender address.</para>
         /// <remarks>
-        /// <para>If you leave this parameter empty, data for all addresses is returned. This parameter is required if you specify TagName.</para>
+        /// <para>If you do not specify this parameter, all addresses are queried. If TagName is specified, this parameter cannot be empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,39 +23,39 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string AccountName { get; set; }
 
         /// <summary>
-        /// <para>The configuration set ID.</para>
+        /// <para>The ID of the configuration set.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</para>
         /// </summary>
         [NameInMap("ConfigSetId")]
         [Validation(Required=false)]
         public string ConfigSetId { get; set; }
 
         /// <summary>
-        /// <para>The dedicated IP address. This parameter is available only for users of dedicated IPs.</para>
-        /// <para>If you do not specify this parameter, data for all IPs is returned.</para>
+        /// <para>The dedicated IP address. For users with dedicated IP addresses, this parameter is used to query data for a specific dedicated IP address.</para>
+        /// <para>If you do not specify this parameter, all data is queried by default.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx.xxx.xxx.xxx</para>
+        /// <para>115.124.21.89</para>
         /// </summary>
         [NameInMap("DedicatedIp")]
         [Validation(Required=false)]
         public string DedicatedIp { get; set; }
 
         /// <summary>
-        /// <para>The ID of the dedicated IP pool. This parameter is available only for users of dedicated IPs.</para>
-        /// <para>If you do not specify this parameter, data for all IP pools is returned.</para>
+        /// <para>The ID of the dedicated IP pool. For users with dedicated IP addresses, this parameter is used to query data for a specific dedicated IP pool.</para>
+        /// <para>If you do not specify this parameter, all data is queried by default.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</para>
         /// </summary>
         [NameInMap("DedicatedIpPoolId")]
         [Validation(Required=false)]
         public string DedicatedIpPoolId { get; set; }
 
         /// <summary>
-        /// <para>The end time. The time span between the start time and end time cannot exceed 15 days. The format is yyyy-MM-dd.</para>
+        /// <para>The end time. The time span between the start time and the end time cannot exceed 15 days. Format: yyyy-MM-dd.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -66,20 +66,15 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The Email Service Provider (ESP). This parameter is available only for users of dedicated IPs. Valid values:</para>
+        /// <para>The Email Service Provider (ESP). For users with dedicated IP addresses, this parameter is used to query data for a specific ESP. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>gmail.com</para>
-        /// </description></item>
-        /// <item><description><para>yahoo.com</para>
-        /// </description></item>
-        /// <item><description><para>outlook.com</para>
-        /// </description></item>
-        /// <item><description><para>icloud.com</para>
-        /// </description></item>
-        /// <item><description><para>others (data for ESPs other than the ones listed above)</para>
-        /// </description></item>
+        /// <item><description>gmail.com</description></item>
+        /// <item><description>yahoo.com</description></item>
+        /// <item><description>outlook.com</description></item>
+        /// <item><description>icloud.com</description></item>
+        /// <item><description>others: Data of ESPs other than the preceding ones.</description></item>
         /// </list>
-        /// <para>If you do not specify this parameter, data for all ESPs is returned.</para>
+        /// <para>If you do not specify this parameter, all data is queried by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gmail.com</para>
@@ -89,30 +84,30 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string Esp { get; set; }
 
         /// <summary>
-        /// <para>The value is 0 for the first query and 1 for subsequent queries. A value of 1 indicates a paged query in chronological order. (This field is deprecated)</para>
+        /// <para><b>[Deprecated]</b> The value is 0 for the first query and fixed to 1 for subsequent queries. A value of 1 indicates a paging query in chronological order.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>(This field is deprecated.)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// </summary>
         [NameInMap("Offset")]
         [Validation(Required=false)]
         public string Offset { get; set; }
 
         /// <summary>
-        /// <para>Used for paging. Do not set this parameter for the first query. For subsequent queries, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated)</para>
+        /// <para><b>[Deprecated]</b> Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>(This field is deprecated.)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// </summary>
         [NameInMap("OffsetCreateTime")]
         [Validation(Required=false)]
         public string OffsetCreateTime { get; set; }
 
         /// <summary>
-        /// <para>(This field is deprecated)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// 
         /// <b>Example:</b>
-        /// <para>(This field is deprecated.)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// </summary>
         [NameInMap("OffsetCreateTimeDesc")]
         [Validation(Required=false)]
@@ -151,7 +146,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The start time. The time cannot be earlier than 30 days ago. The format is yyyy-MM-dd.</para>
+        /// <para>The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -162,7 +157,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The email tag. If you leave this parameter empty, data for all tags is returned.</para>
+        /// <para>The email tag. If you do not specify this parameter, all tags are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Subscription</para>
@@ -172,10 +167,10 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string TagName { get; set; }
 
         /// <summary>
-        /// <para>(This field is deprecated)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// 
         /// <b>Example:</b>
-        /// <para>(This field is deprecated.)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// </summary>
         [NameInMap("Total")]
         [Validation(Required=false)]

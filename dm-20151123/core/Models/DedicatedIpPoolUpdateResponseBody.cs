@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class DedicatedIpPoolUpdateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the IP pool.</para>
+        /// <para>The ID of the IP address pool.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>A9724682-1A02-5B00-9644-E13F5FE95556</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

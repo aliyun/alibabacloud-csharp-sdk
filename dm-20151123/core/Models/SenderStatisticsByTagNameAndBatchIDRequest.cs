@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class SenderStatisticsByTagNameAndBatchIDRequest : TeaModel {
         /// <summary>
-        /// <para>The sender address. If this parameter is not specified, data for all addresses is returned.</para>
+        /// <para>The sender address. If you do not specify this parameter, all addresses are included.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx</para>
@@ -20,8 +20,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string AccountName { get; set; }
 
         /// <summary>
-        /// <para>For dedicated IP users, specifies a dedicated IP address to query data for.</para>
-        /// <para>If this parameter is not specified, data for all dedicated IP addresses is returned.</para>
+        /// <para>For users with dedicated IP addresses, the dedicated IP address for which you want to query data. If you do not specify this parameter, data for all dedicated IP addresses is queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx.xxx.xxx.xxx</para>
@@ -31,8 +30,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DedicatedIp { get; set; }
 
         /// <summary>
-        /// <para>For dedicated IP users, specifies the ID of a dedicated IP pool to query data for.</para>
-        /// <para>If this parameter is not specified, data for all dedicated IP pools is returned.</para>
+        /// <para>For users with dedicated IP addresses, the ID of the dedicated IP pool for which you want to query data. If you do not specify this parameter, data for all dedicated IP pools is queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx</para>
@@ -52,7 +50,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The end time. The time span between the start time and end time cannot exceed 31 days. Format: yyyy-MM-dd.</para>
+        /// <para>The end time. The time span between the start time and the end time cannot exceed 31 days. Format: yyyy-MM-dd.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,15 +61,15 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>For dedicated IP users, specifies a particular ESP to query data for. Valid values:</para>
+        /// <para>For users with dedicated IP addresses, the email service provider (ESP) for which you want to query data. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>gmail.com</description></item>
         /// <item><description>yahoo.com</description></item>
         /// <item><description>outlook.com</description></item>
         /// <item><description>icloud.com</description></item>
-        /// <item><description>others: data for ESPs other than the ones listed above.</description></item>
+        /// <item><description>others: data for ESPs other than the preceding ones.</description></item>
         /// </list>
-        /// <para>If this parameter is not specified, data for all ESPs is returned.</para>
+        /// <para>If you do not specify this parameter, data for all ESPs is queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gmail.com</para>
@@ -93,7 +91,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The start time. The time cannot be earlier than 90 days ago. Format: yyyy-MM-dd.</para>
+        /// <para>The start time. The time cannot be more than 90 days in the past. Format: yyyy-MM-dd.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -104,7 +102,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The email tag. If this parameter is not specified, data for all tags is returned.</para>
+        /// <para>The email tag. If you do not specify this parameter, all tags are included.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx</para>

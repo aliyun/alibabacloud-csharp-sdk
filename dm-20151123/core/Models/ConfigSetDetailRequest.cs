@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class ConfigSetDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration set ID. This parameter is required.</para>
+        /// <para>The ID of the configuration set. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class ValidateEmailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The domain part of the email address parsed from syntax validation (converted to lowercase).</para>
+        /// <para>The domain part of the email address parsed through syntax validation. The value is converted to lowercase.</para>
         /// 
         /// <b>Example:</b>
         /// <para>yyy.com</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DomainPart { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the address is a free mailbox.</para>
+        /// <para>Indicates whether the address is a free email address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public bool? IsFreeMail { get; set; }
 
         /// <summary>
-        /// <para>The local part of the email address parsed from syntax validation (converted to lowercase with the plus-sign portion removed).</para>
+        /// <para>The local part of the email address parsed through syntax validation. The value is converted to lowercase and the plus sign part is removed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string LocalPart { get; set; }
 
         /// <summary>
-        /// <para>The email provider classification of the address.</para>
+        /// <para>The email provider category of the address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Gmail</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The email address status obtained from validation.</para>
+        /// <para>The status of the validated email address.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The email address sub-status obtained from validation, which provides a detailed description of the status.</para>
+        /// <para>The substatus of the validated email address, which provides a detailed description of the status.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

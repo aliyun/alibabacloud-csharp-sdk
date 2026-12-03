@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class AddIpfilterRequest : TeaModel {
         /// <summary>
-        /// <para>IP Address/IP Range/IP Segment</para>
+        /// <para>The IP address, IP address range, or CIDR block.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

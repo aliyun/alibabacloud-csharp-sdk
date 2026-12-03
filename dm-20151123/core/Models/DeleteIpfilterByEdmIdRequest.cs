@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class DeleteIpfilterByEdmIdRequest : TeaModel {
         /// <summary>
-        /// <para>Deprecated, kept for historical compatibility.</para>
+        /// <para><b>[Deprecated]</b> Retained for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Deprecated. Kept for backward compatibility.</para>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("FromType")]
         [Validation(Required=false)]
         public int? FromType { get; set; }
 
         /// <summary>
-        /// <para>Record ID</para>
+        /// <para>The record ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10120</para>

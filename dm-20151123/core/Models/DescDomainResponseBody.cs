@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class DescDomainResponseBody : TeaModel {
         /// <summary>
-        /// <para>The CNAME verification status. Valid values: <c>0</c> (Success), <c>1</c> (Failure).</para>
+        /// <para>The CNAME verification status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0: Successful.</description></item>
+        /// <item><description>1: Failed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +24,11 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string CnameAuthStatus { get; set; }
 
         /// <summary>
-        /// <para>Indicates if the CNAME host record has been modified. A value of <c>1</c> indicates a change, including reverting to the original value. A value of <c>0</c> indicates no change.</para>
+        /// <para>Indicates whether the host record of the CNAME record is modified. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>1: Modified. Changing the value back to the original value is also considered a modification.</description></item>
+        /// <item><description>0: Not modified.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -30,7 +38,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string CnameConfirmStatus { get; set; }
 
         /// <summary>
-        /// <para>The CNAME host record.</para>
+        /// <para>The custom part of the CNAME host record.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dmtrace</para>
@@ -40,7 +48,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string CnameRecord { get; set; }
 
         /// <summary>
-        /// <para>The time the domain name was created.</para>
+        /// <para>The creation time in ISO 8601 UTC format, accurate to the minute.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-03-19T12:49Z</para>
@@ -50,8 +58,10 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>Indicates if this is the default domain name.</para>
-        /// <para>This parameter is deprecated and always returns <c>0</c> (No).</para>
+        /// <para>Indicates whether the domain name is the default domain name. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0: No. <b>[Deprecated]</b></description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -61,7 +71,11 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DefaultDomain { get; set; }
 
         /// <summary>
-        /// <para>The DKIM verification status. Valid values: <c>0</c> (Verified), <c>1</c> (Not verified).</para>
+        /// <para>The DKIM verification status, which indicates whether the DKIM record configured in DNS has passed the verification. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0: Passed.</description></item>
+        /// <item><description>1: Failed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -71,7 +85,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DkimAuthStatus { get; set; }
 
         /// <summary>
-        /// <para>The public key for the DKIM record.</para>
+        /// <para>The DKIM public key value, which is the value of the DKIM record that you need to configure in DNS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v=DKIM1; k=rsa; p=MIGfMA0GCSqGSI...</para>
@@ -81,7 +95,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DkimPublicKey { get; set; }
 
         /// <summary>
-        /// <para>The DKIM host record.</para>
+        /// <para>The DKIM host record, which is the key of the DKIM record that you need to configure in DNS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aliyun-cn-hangzhou._domainkey.hangzhou26</para>
@@ -91,7 +105,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DkimRR { get; set; }
 
         /// <summary>
-        /// <para>The length of the DKIM RSA key, such as <c>1024</c> or <c>2048</c>.</para>
+        /// <para>The length of the RSA key used for DKIM, such as 1024 or 2048.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1024</para>
@@ -101,7 +115,11 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public int? DkimRsaLength { get; set; }
 
         /// <summary>
-        /// <para>The DMARC verification status. Valid values: <c>0</c> (Verified), <c>1</c> (Not verified).</para>
+        /// <para>The DMARC verification status, which indicates whether the DMARC record configured in DNS has passed the verification. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0: Passed.</description></item>
+        /// <item><description>1: Failed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -111,10 +129,10 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public int? DmarcAuthStatus { get; set; }
 
         /// <summary>
-        /// <para>The DMARC host record.</para>
+        /// <para>The DMARC host record value.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>_dmarc.xxx</para>
+        /// <para>_dmarc.example</para>
         /// </summary>
         [NameInMap("DmarcHostRecord")]
         [Validation(Required=false)]
@@ -131,7 +149,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DmarcRecord { get; set; }
 
         /// <summary>
-        /// <para>The DMARC record value resolved from public DNS.</para>
+        /// <para>The DMARC record value resolved through the public domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v=DMARC1;p=none;rua=mailto:<a href="mailto:dmarc_report@service.aliyun.com">dmarc_report@service.aliyun.com</a></para>
@@ -141,7 +159,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DnsDmarc { get; set; }
 
         /// <summary>
-        /// <para>The MX record value resolved from public DNS.</para>
+        /// <para>The MX record value resolved through the public domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mx01.dm.aliyun.com</para>
@@ -151,17 +169,17 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DnsMx { get; set; }
 
         /// <summary>
-        /// <para>The SPF record value resolved from public DNS.</para>
+        /// <para>The SPF record value resolved through the public domain name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>v=xxxx</para>
+        /// <para>v=spf1 include:spf1.dm.aliyun.com -all</para>
         /// </summary>
         [NameInMap("DnsSpf")]
         [Validation(Required=false)]
         public string DnsSpf { get; set; }
 
         /// <summary>
-        /// <para>The ownership record value resolved from public DNS.</para>
+        /// <para>The ownership record value resolved through the public domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c40d5f125af4e42892a</para>
@@ -171,7 +189,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DnsTxt { get; set; }
 
         /// <summary>
-        /// <para>The domain ID.</para>
+        /// <para>The domain name ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>158910</para>
@@ -191,12 +209,10 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The verification status of the domain name. Valid values:</para>
+        /// <para>The domain name status, which indicates whether the verification is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: Available. The domain name is verified.</para>
-        /// </description></item>
-        /// <item><description><para><b>1</b>: Unavailable. The domain name failed verification.</para>
-        /// </description></item>
+        /// <item><description><b>0</b>: Available. The verification is successful.</description></item>
+        /// <item><description><b>1</b>: Unavailable. The verification fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -207,7 +223,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DomainStatus { get; set; }
 
         /// <summary>
-        /// <para>The required value for the domain ownership verification record, from the Direct Mail console.</para>
+        /// <para>The ownership record provided by the DirectMail console.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c40d5f125af4e42892a</para>
@@ -216,22 +232,28 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         [Validation(Required=false)]
         public string DomainType { get; set; }
 
+        /// <summary>
+        /// <para>The domain name version. A value of 0 indicates the legacy version, and a value of 1 indicates the new version. The configuration items required to pass the verification vary based on the version.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>0</para>
+        /// </summary>
         [NameInMap("DomainVersion")]
         [Validation(Required=false)]
         public int? DomainVersion { get; set; }
 
         /// <summary>
-        /// <para>The host record for domain ownership verification.</para>
+        /// <para>The host record.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>example</para>
         /// </summary>
         [NameInMap("HostRecord")]
         [Validation(Required=false)]
         public string HostRecord { get; set; }
 
         /// <summary>
-        /// <para>The ICP filing status. <b>1</b> indicates the filing is complete. <b>0</b> indicates no filing is found.</para>
+        /// <para>The ICP filing status. A value of <b>1</b> indicates that the domain name is filed. A value of <b>0</b> indicates that the domain name is not filed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -241,7 +263,11 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string IcpStatus { get; set; }
 
         /// <summary>
-        /// <para>The MX verification status. Valid values: <c>0</c> (Success), <c>1</c> (Failure).</para>
+        /// <para>The MX verification status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0: Successful.</description></item>
+        /// <item><description>1: Failed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -251,7 +277,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string MxAuthStatus { get; set; }
 
         /// <summary>
-        /// <para>The MX record value from the Direct Mail console.</para>
+        /// <para>The MX record value provided by the DirectMail console.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mx01.dm.aliyun.com</para>
@@ -271,7 +297,11 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The SPF verification status. Valid values: <c>0</c> (Success), <c>1</c> (Failure).</para>
+        /// <para>The SPF verification status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0: Successful.</description></item>
+        /// <item><description>1: Failed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -281,7 +311,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string SpfAuthStatus { get; set; }
 
         /// <summary>
-        /// <para>The SPF record value from the Direct Mail console.</para>
+        /// <para>The SPF record value provided by the DirectMail console.</para>
         /// 
         /// <b>Example:</b>
         /// <para>include:spf1.dm.aliyun.com</para>
@@ -291,7 +321,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string SpfRecord { get; set; }
 
         /// <summary>
-        /// <para>The complete SPF record. This parameter replaces <c>SpfRecord</c>. You can directly use the value of <c>SpfRecordV2</c> without constructing it from the value of <c>SpfRecord</c>.</para>
+        /// <para>The SPF record. Previously, the SPF display content needed to be calculated by the client based on the spfRecord field in the response. The new spfRecordV2 field replaces spfRecord, and the client can directly display the value of this field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v=spf1 include:spf1.dm.aliyun.com -all</para>
@@ -301,7 +331,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string SpfRecordV2 { get; set; }
 
         /// <summary>
-        /// <para>The root domain.</para>
+        /// <para>The primary domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -311,7 +341,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string TlDomainName { get; set; }
 
         /// <summary>
-        /// <para>The CNAME record value from the Direct Mail console.</para>
+        /// <para>The CNAME record value provided by the DirectMail console.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tracedm.aliyuncs.com</para>

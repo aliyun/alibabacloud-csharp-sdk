@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class ConfigSetCancelRelationFromAddressResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>01A1570A-760E-5A3A-9F97-89C2FCFCDC10</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result of the request.</para>
+        /// <para>The request result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

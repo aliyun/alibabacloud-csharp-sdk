@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         /// <para>The event ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>600000353132708528</para>
         /// </summary>
         [NameInMap("EnvId")]
         [Validation(Required=false)]

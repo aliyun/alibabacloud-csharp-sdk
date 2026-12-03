@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>Email address Ticket credential, part of the string in the verification email\&quot;s URL.</para>
+        /// <para>The ticket credential for the email address, which is a partial string included in the URL of the verification email.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

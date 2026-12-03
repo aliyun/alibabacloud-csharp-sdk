@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class ConfigSetDeleteResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>01A012AB-BDE6-57FD-AE7D-74E8599D0DB0</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class SenderStatisticsDetailByParamRequest : TeaModel {
         /// <summary>
-        /// <para>The sender address. If you leave this parameter empty, emails from all sender addresses are queried.</para>
+        /// <para>The sender address. If you do not specify this parameter, all sender addresses are queried.</para>
         /// <remarks>
-        /// <para>You can leave <b>AccountName</b>, <b>TagName</b>, and <b>ToAddress</b> empty. You can specify a value for only one of these parameters at a time.</para>
+        /// <para>You can leave <b>AccountName</b>, <b>TagName</b>, and <b>ToAddress</b> unspecified. If you specify any of these parameters, you can pass only one of them. You cannot pass a combination of two or more parameters.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string ConfigSetId { get; set; }
 
         /// <summary>
-        /// <para>The end time. The time range between the start time and the end time cannot exceed 30 days. The format is yyyy-MM-dd HH:mm.</para>
+        /// <para>The end time. The time span between the start time and the end time cannot exceed 30 days. Format: yyyy-MM-dd HH:mm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-04-29 00:00</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the independent IP address pool.</para>
+        /// <para>The ID of the dedicated IP address pool.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e42a4d8e-66e0-4ea3-88aa-74c66c661cef</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string IpPoolId { get; set; }
 
         /// <summary>
-        /// <para>The number of results to return. The value can range from 1 to 100.</para>
+        /// <para>Specifies the number of results to return for the current request. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public int? Length { get; set; }
 
         /// <summary>
-        /// <para>The offset for this request, used for paging. If more results are available, set the \<c>NextStart\\</c> parameter in your next request to this return value.</para>
+        /// <para>The offset for pagination. If more results are available, set the return value to the NextStart parameter in the next request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>90f0243616#203#a***@example.net-1658817837#a***@example.net.247475288187</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The start time. The time range between the start time and the end time cannot exceed 30 days. The format is yyyy-MM-dd HH:mm.</para>
+        /// <para>The start time. The time span between the start time and the end time cannot exceed 30 days. Format: yyyy-MM-dd HH:mm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-04-28 00:00</para>
@@ -101,16 +101,12 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The delivery status. If you leave this parameter empty, emails in all delivery statuses are queried. Valid values:</para>
+        /// <para>The delivery result. If you do not specify this parameter, all statuses are queried. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: delivered successfully</para>
-        /// </description></item>
-        /// <item><description><para>2: invalid address</para>
-        /// </description></item>
-        /// <item><description><para>3: spam</para>
-        /// </description></item>
-        /// <item><description><para>4: failed</para>
-        /// </description></item>
+        /// <item><description>0: Success.</description></item>
+        /// <item><description>2: Invalid address.</description></item>
+        /// <item><description>3: Spam.</description></item>
+        /// <item><description>4: Failure.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -121,8 +117,8 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The email tag. If you leave this parameter empty, emails with all tags are queried.
-        /// When you send an email using SMTP, specify the \<c>TagName\\</c> and its value for the \<c>X-AliDM-Trace\\</c> field. For more information, see the examples for email tracking.</para>
+        /// <para>The email tag. If you do not specify this parameter, all tags are queried.
+        /// When you send emails over SMTP, refer to the email tracking example to specify the TagName field and its corresponding value for the X-AliDM-Trace field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EmailQuestionnaireHelioscam</para>
@@ -132,7 +128,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string TagName { get; set; }
 
         /// <summary>
-        /// <para>The recipient address. If you leave this parameter empty, emails sent to all recipient addresses are queried.</para>
+        /// <para>The recipient address. If you do not specify this parameter, all recipient addresses are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b***@example.net</para>

@@ -10,20 +10,20 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class GetTrackListResponseBody : TeaModel {
         /// <summary>
-        /// <para>Used for pagination. Do not set this parameter for the first request. For subsequent requests, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated.)</para>
+        /// <para><b>[Deprecated]</b> Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>(This field is deprecated.)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// </summary>
         [NameInMap("OffsetCreateTime")]
         [Validation(Required=false)]
         public string OffsetCreateTime { get; set; }
 
         /// <summary>
-        /// <para>(This field is deprecated.)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// 
         /// <b>Example:</b>
-        /// <para>(This field is deprecated.)</para>
+        /// <para><b>[Deprecated]</b></para>
         /// </summary>
         [NameInMap("OffsetCreateTimeDesc")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries returned per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier for the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10A1AD70-E48E-476D-98D9-39BD92193837</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of matching records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

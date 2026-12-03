@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public bool? All { get; set; }
 
         /// <summary>
-        /// <para>The keyword for searching by name.</para>
+        /// <para>The keyword used to search by name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>demo</para>
         /// </summary>
         [NameInMap("Keyword")]
         [Validation(Required=false)]
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The page number, starting from 1. Required.</para>
+        /// <para>The page number. Pages start from 1. Required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

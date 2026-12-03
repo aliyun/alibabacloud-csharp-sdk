@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class CreateTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>idoftherequest</para>
         /// 
         /// <b>Example:</b>
         /// <para>D1C7F6E1-6A4D-50B5-B864-640E9FCA8D0A</para>

@@ -1,3 +1,7 @@
+2026-12-03 Version: 1.11.4
+- Update API CheckDisposable: add request parameters Timeout.
+
+
 2026-08-24 Version: 1.11.3
 - Update API ConfigSetCreate: add request parameters ValidationOption.
 - Update API ConfigSetDetail: add response parameters Body.Detail.ValidationOption.

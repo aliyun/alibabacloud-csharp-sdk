@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class QueryTemplateByParamRequest : TeaModel {
         /// <summary>
-        /// <para>Deprecated. Retained for backward compatibility.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and retained only for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Abandoned, historical reasons for compatibility</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public int? FromType { get; set; }
 
         /// <summary>
-        /// <para>The keyword of the template name. By default, a paging query is performed on all templates.</para>
+        /// <para>Specifies the keyword for the template name. By default, a paging query is performed for all templates.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>Deprecated. Retained for backward compatibility.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and retained only for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Abandoned, historical reasons for compatibility</para>

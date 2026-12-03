@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Account+@+domain</para>
+        /// <para>account@domain</para>
         /// </summary>
         [NameInMap("AccountName")]
         [Validation(Required=false)]
@@ -22,8 +22,11 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 
         /// <summary>
         /// <para>The type of the address to create. Valid values:
-        /// EXTERNAL: The domain name of the address to create has not been created in this system.
-        /// INTERNAL: The domain name of the address to create has already been created in this system.</para>
+        /// EXTERNAL: The domain name to which the address belongs is not created in the system.
+        /// INTERNAL: The domain name to which the address belongs is already created in the system.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>EXTERNAL</para>
         /// </summary>
         [NameInMap("AddressType")]
         [Validation(Required=false)]
@@ -34,7 +37,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The reply-to address.</para>
+        /// <para>The reply address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test1***@example.net</para>
@@ -52,11 +55,11 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The type of email. Valid values:</para>
+        /// <para>The sending type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>batch: batch email</para>
+        /// <item><description><para>batch: Batch emails.</para>
         /// </description></item>
-        /// <item><description><para>trigger: triggered email</para>
+        /// <item><description><para>trigger: Triggered emails.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>

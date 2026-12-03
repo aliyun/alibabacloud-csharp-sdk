@@ -10,20 +10,20 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class ConfigSetUpdateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The configuration set ID.</para>
+        /// <para>The ID of the configuration set.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>01A17B27-D521-50DB-872A-2C4C786A304E</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         /// <para>Deprecated. Retained for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Abandoned, historical reasons for compatibility</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("FromType")]
         [Validation(Required=false)]
