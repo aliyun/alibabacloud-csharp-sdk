@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public List<ListArtifactsResponseBodyArtifacts> Artifacts { get; set; }
         public class ListArtifactsResponseBodyArtifacts : TeaModel {
             /// <summary>
-            /// <para>Specifies whether the item is a directory. A value of <c>true</c> indicates a directory and <c>false</c> indicates a file.</para>
+            /// <para>Specifies whether the artifact is a directory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public bool? IsDirectory { get; set; }
 
             /// <summary>
-            /// <para>The time the artifact was last modified, in UTC.</para>
+            /// <para>The last modified time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-04-30T16:03:54Z</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string LastModified { get; set; }
 
             /// <summary>
-            /// <para>The path of the artifact.</para>
+            /// <para>The path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>missions/mission-xxx/artifacts/2026-05/05-01/xxxx.md</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Path { get; set; }
 
             /// <summary>
-            /// <para>The size of the artifact in bytes.</para>
+            /// <para>The size.</para>
             /// 
             /// <b>Example:</b>
             /// <para>21950</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of results returned on the current page.</para>
+        /// <para>The maximum number of results to return.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -72,10 +72,10 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page of results. This parameter is returned only if more results are available. To retrieve the next page, use this token in the <c>nextToken</c> query parameter of your next request.</para>
+        /// <para>The pagination token for the next page. An empty string indicates that no more results are available. To query the next page, pass this value as is in the request for the same directory.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>agents/1234567890123456/test/home/starops/missions/mission-xxx/artifacts/2026-05/05-01/xxxx.md</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]

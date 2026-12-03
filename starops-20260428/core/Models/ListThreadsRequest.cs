@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
 {
     public class ListThreadsRequest : TeaModel {
         /// <summary>
-        /// <para>The filter conditions for the query. If this parameter is not specified, all topics under the instance are queried.</para>
+        /// <para>The filter conditions for the query. If you do not specify this parameter, all threads under the instance are queried.</para>
         /// </summary>
         [NameInMap("filter")]
         [Validation(Required=false)]
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value to set.</para>
+            /// <para>The filter value.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to include threads created by mission.</para>
+        /// <para>Specifies whether to include threads created by missions.</para>
         /// </summary>
         [NameInMap("includeMission")]
         [Validation(Required=false)]
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxx</para>
+        /// <para>OPqV5N0bjgAu****</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The session ID.</para>
+        /// <para>The thread ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>thread-123123</para>

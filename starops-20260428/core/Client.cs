@@ -1000,6 +1000,370 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Creates an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateSatelliteRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateSatelliteResponse
+        /// </returns>
+        public CreateSatelliteResponse CreateSatelliteWithOptions(string name, CreateSatelliteRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SatelliteName))
+            {
+                body["satelliteName"] = request.SatelliteName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateSatellite",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateSatelliteResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateSatelliteRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateSatelliteResponse
+        /// </returns>
+        public async Task<CreateSatelliteResponse> CreateSatelliteWithOptionsAsync(string name, CreateSatelliteRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SatelliteName))
+            {
+                body["satelliteName"] = request.SatelliteName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateSatellite",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateSatelliteResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateSatelliteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateSatelliteResponse
+        /// </returns>
+        public CreateSatelliteResponse CreateSatellite(string name, CreateSatelliteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateSatelliteWithOptions(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateSatelliteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateSatelliteResponse
+        /// </returns>
+        public async Task<CreateSatelliteResponse> CreateSatelliteAsync(string name, CreateSatelliteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateSatelliteWithOptionsAsync(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateSatelliteExtensionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateSatelliteExtensionResponse
+        /// </returns>
+        public CreateSatelliteExtensionResponse CreateSatelliteExtensionWithOptions(string name, string satelliteId, CreateSatelliteExtensionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DefaultToolMode))
+            {
+                body["defaultToolMode"] = request.DefaultToolMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
+            {
+                body["enabled"] = request.Enabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtensionName))
+            {
+                body["extensionName"] = request.ExtensionName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mcp))
+            {
+                body["mcp"] = request.Mcp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ToolPolicies))
+            {
+                body["toolPolicies"] = request.ToolPolicies;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                body["type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateSatelliteExtension",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extensions",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateSatelliteExtensionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateSatelliteExtensionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateSatelliteExtensionResponse
+        /// </returns>
+        public async Task<CreateSatelliteExtensionResponse> CreateSatelliteExtensionWithOptionsAsync(string name, string satelliteId, CreateSatelliteExtensionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DefaultToolMode))
+            {
+                body["defaultToolMode"] = request.DefaultToolMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
+            {
+                body["enabled"] = request.Enabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtensionName))
+            {
+                body["extensionName"] = request.ExtensionName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mcp))
+            {
+                body["mcp"] = request.Mcp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ToolPolicies))
+            {
+                body["toolPolicies"] = request.ToolPolicies;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                body["type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateSatelliteExtension",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extensions",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateSatelliteExtensionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateSatelliteExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateSatelliteExtensionResponse
+        /// </returns>
+        public CreateSatelliteExtensionResponse CreateSatelliteExtension(string name, string satelliteId, CreateSatelliteExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateSatelliteExtensionWithOptions(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateSatelliteExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateSatelliteExtensionResponse
+        /// </returns>
+        public async Task<CreateSatelliteExtensionResponse> CreateSatelliteExtensionAsync(string name, string satelliteId, CreateSatelliteExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateSatelliteExtensionWithOptionsAsync(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates a thread.</para>
         /// </summary>
         /// 
@@ -1816,6 +2180,282 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteSatelliteRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSatelliteResponse
+        /// </returns>
+        public DeleteSatelliteResponse DeleteSatelliteWithOptions(string name, string satelliteId, DeleteSatelliteRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteSatellite",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteSatelliteResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteSatelliteRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSatelliteResponse
+        /// </returns>
+        public async Task<DeleteSatelliteResponse> DeleteSatelliteWithOptionsAsync(string name, string satelliteId, DeleteSatelliteRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteSatellite",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteSatelliteResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteSatelliteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSatelliteResponse
+        /// </returns>
+        public DeleteSatelliteResponse DeleteSatellite(string name, string satelliteId, DeleteSatelliteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DeleteSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteSatelliteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSatelliteResponse
+        /// </returns>
+        public async Task<DeleteSatelliteResponse> DeleteSatelliteAsync(string name, string satelliteId, DeleteSatelliteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DeleteSatelliteWithOptionsAsync(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes the extension configuration and tool policies under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteSatelliteExtensionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSatelliteExtensionResponse
+        /// </returns>
+        public DeleteSatelliteExtensionResponse DeleteSatelliteExtensionWithOptions(string name, string satelliteId, string extensionName, DeleteSatelliteExtensionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteSatelliteExtension",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extension/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(extensionName),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteSatelliteExtensionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes the extension configuration and tool policies under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteSatelliteExtensionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSatelliteExtensionResponse
+        /// </returns>
+        public async Task<DeleteSatelliteExtensionResponse> DeleteSatelliteExtensionWithOptionsAsync(string name, string satelliteId, string extensionName, DeleteSatelliteExtensionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteSatelliteExtension",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extension/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(extensionName),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteSatelliteExtensionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes the extension configuration and tool policies under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteSatelliteExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSatelliteExtensionResponse
+        /// </returns>
+        public DeleteSatelliteExtensionResponse DeleteSatelliteExtension(string name, string satelliteId, string extensionName, DeleteSatelliteExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DeleteSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes the extension configuration and tool policies under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteSatelliteExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSatelliteExtensionResponse
+        /// </returns>
+        public async Task<DeleteSatelliteExtensionResponse> DeleteSatelliteExtensionAsync(string name, string satelliteId, string extensionName, DeleteSatelliteExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DeleteSatelliteExtensionWithOptionsAsync(name, satelliteId, extensionName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>This operation deletes a thread.</para>
         /// </summary>
         /// 
@@ -2108,6 +2748,164 @@ namespace AlibabaCloud.SDK.STAROps20260428
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await FetchRemoteMcpToolsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// FetchSatelliteExtensionToolsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// FetchSatelliteExtensionToolsResponse
+        /// </returns>
+        public FetchSatelliteExtensionToolsResponse FetchSatelliteExtensionToolsWithOptions(string name, string satelliteId, FetchSatelliteExtensionToolsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mcp))
+            {
+                body["mcp"] = request.Mcp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                body["type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "FetchSatelliteExtensionTools",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extensionTools",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<FetchSatelliteExtensionToolsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// FetchSatelliteExtensionToolsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// FetchSatelliteExtensionToolsResponse
+        /// </returns>
+        public async Task<FetchSatelliteExtensionToolsResponse> FetchSatelliteExtensionToolsWithOptionsAsync(string name, string satelliteId, FetchSatelliteExtensionToolsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mcp))
+            {
+                body["mcp"] = request.Mcp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                body["type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "FetchSatelliteExtensionTools",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extensionTools",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<FetchSatelliteExtensionToolsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// FetchSatelliteExtensionToolsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// FetchSatelliteExtensionToolsResponse
+        /// </returns>
+        public FetchSatelliteExtensionToolsResponse FetchSatelliteExtensionTools(string name, string satelliteId, FetchSatelliteExtensionToolsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return FetchSatelliteExtensionToolsWithOptions(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// FetchSatelliteExtensionToolsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// FetchSatelliteExtensionToolsResponse
+        /// </returns>
+        public async Task<FetchSatelliteExtensionToolsResponse> FetchSatelliteExtensionToolsAsync(string name, string satelliteId, FetchSatelliteExtensionToolsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await FetchSatelliteExtensionToolsWithOptionsAsync(name, satelliteId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3156,6 +3954,282 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the details of a specified environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration information and binding token of an environment agent under a specified digital worker.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetSatelliteRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSatelliteResponse
+        /// </returns>
+        public GetSatelliteResponse GetSatelliteWithOptions(string name, string satelliteId, GetSatelliteRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSatellite",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSatelliteResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration information and binding token of an environment agent under a specified digital worker.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetSatelliteRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSatelliteResponse
+        /// </returns>
+        public async Task<GetSatelliteResponse> GetSatelliteWithOptionsAsync(string name, string satelliteId, GetSatelliteRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSatellite",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSatelliteResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration information and binding token of an environment agent under a specified digital worker.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetSatelliteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSatelliteResponse
+        /// </returns>
+        public GetSatelliteResponse GetSatellite(string name, string satelliteId, GetSatelliteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration information and binding token of an environment agent under a specified digital worker.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetSatelliteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSatelliteResponse
+        /// </returns>
+        public async Task<GetSatelliteResponse> GetSatelliteAsync(string name, string satelliteId, GetSatelliteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetSatelliteWithOptionsAsync(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a Satellite extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetSatelliteExtensionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSatelliteExtensionResponse
+        /// </returns>
+        public GetSatelliteExtensionResponse GetSatelliteExtensionWithOptions(string name, string satelliteId, string extensionName, GetSatelliteExtensionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSatelliteExtension",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extension/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(extensionName),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSatelliteExtensionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a Satellite extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetSatelliteExtensionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSatelliteExtensionResponse
+        /// </returns>
+        public async Task<GetSatelliteExtensionResponse> GetSatelliteExtensionWithOptionsAsync(string name, string satelliteId, string extensionName, GetSatelliteExtensionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSatelliteExtension",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extension/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(extensionName),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSatelliteExtensionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a Satellite extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetSatelliteExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSatelliteExtensionResponse
+        /// </returns>
+        public GetSatelliteExtensionResponse GetSatelliteExtension(string name, string satelliteId, string extensionName, GetSatelliteExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a Satellite extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetSatelliteExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSatelliteExtensionResponse
+        /// </returns>
+        public async Task<GetSatelliteExtensionResponse> GetSatelliteExtensionAsync(string name, string satelliteId, string extensionName, GetSatelliteExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetSatelliteExtensionWithOptionsAsync(name, satelliteId, extensionName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves a session.</para>
         /// </summary>
         /// 
@@ -3452,12 +4526,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists artifacts.</para>
+        /// <para>Lists the artifacts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists the artifacts for a specified digital employee.</para>
+        /// <para>Lists the artifacts.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3511,12 +4585,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists artifacts.</para>
+        /// <para>Lists the artifacts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists the artifacts for a specified digital employee.</para>
+        /// <para>Lists the artifacts.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3570,12 +4644,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists artifacts.</para>
+        /// <para>Lists the artifacts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists the artifacts for a specified digital employee.</para>
+        /// <para>Lists the artifacts.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3594,12 +4668,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists artifacts.</para>
+        /// <para>Lists the artifacts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists the artifacts for a specified digital employee.</para>
+        /// <para>Lists the artifacts.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4298,6 +5372,460 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Lists all extensions under the environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatelliteExtensionsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatelliteExtensionsResponse
+        /// </returns>
+        public ListSatelliteExtensionsResponse ListSatelliteExtensionsWithOptions(string name, string satelliteId, ListSatelliteExtensionsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListSatelliteExtensions",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extensions",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListSatelliteExtensionsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists all extensions under the environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatelliteExtensionsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatelliteExtensionsResponse
+        /// </returns>
+        public async Task<ListSatelliteExtensionsResponse> ListSatelliteExtensionsWithOptionsAsync(string name, string satelliteId, ListSatelliteExtensionsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListSatelliteExtensions",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extensions",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListSatelliteExtensionsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists all extensions under the environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatelliteExtensionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatelliteExtensionsResponse
+        /// </returns>
+        public ListSatelliteExtensionsResponse ListSatelliteExtensions(string name, string satelliteId, ListSatelliteExtensionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListSatelliteExtensionsWithOptions(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists all extensions under the environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatelliteExtensionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatelliteExtensionsResponse
+        /// </returns>
+        public async Task<ListSatelliteExtensionsResponse> ListSatelliteExtensionsAsync(string name, string satelliteId, ListSatelliteExtensionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListSatelliteExtensionsWithOptionsAsync(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the machines bound to an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatelliteMachinesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatelliteMachinesResponse
+        /// </returns>
+        public ListSatelliteMachinesResponse ListSatelliteMachinesWithOptions(string name, string satelliteId, ListSatelliteMachinesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListSatelliteMachines",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/machines",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListSatelliteMachinesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the machines bound to an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatelliteMachinesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatelliteMachinesResponse
+        /// </returns>
+        public async Task<ListSatelliteMachinesResponse> ListSatelliteMachinesWithOptionsAsync(string name, string satelliteId, ListSatelliteMachinesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListSatelliteMachines",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/machines",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListSatelliteMachinesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the machines bound to an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatelliteMachinesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatelliteMachinesResponse
+        /// </returns>
+        public ListSatelliteMachinesResponse ListSatelliteMachines(string name, string satelliteId, ListSatelliteMachinesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListSatelliteMachinesWithOptions(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the machines bound to an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatelliteMachinesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatelliteMachinesResponse
+        /// </returns>
+        public async Task<ListSatelliteMachinesResponse> ListSatelliteMachinesAsync(string name, string satelliteId, ListSatelliteMachinesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListSatelliteMachinesWithOptionsAsync(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the environment agents of a digital worker.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatellitesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatellitesResponse
+        /// </returns>
+        public ListSatellitesResponse ListSatellitesWithOptions(string name, ListSatellitesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListSatellites",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListSatellitesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the environment agents of a digital worker.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatellitesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatellitesResponse
+        /// </returns>
+        public async Task<ListSatellitesResponse> ListSatellitesWithOptionsAsync(string name, ListSatellitesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListSatellites",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListSatellitesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the environment agents of a digital worker.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatellitesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatellitesResponse
+        /// </returns>
+        public ListSatellitesResponse ListSatellites(string name, ListSatellitesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListSatellitesWithOptions(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the environment agents of a digital worker.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListSatellitesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListSatellitesResponse
+        /// </returns>
+        public async Task<ListSatellitesResponse> ListSatellitesAsync(string name, ListSatellitesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListSatellitesWithOptionsAsync(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Lists sessions.</para>
         /// </summary>
         /// 
@@ -4496,6 +6024,282 @@ namespace AlibabaCloud.SDK.STAROps20260428
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await ListThreadsWithOptionsAsync(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Triggers a recheck of the environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RecheckSatelliteExtensionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RecheckSatelliteExtensionResponse
+        /// </returns>
+        public RecheckSatelliteExtensionResponse RecheckSatelliteExtensionWithOptions(string name, string satelliteId, string extensionName, RecheckSatelliteExtensionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RecheckSatelliteExtension",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extension/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(extensionName) + "/recheck",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RecheckSatelliteExtensionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Triggers a recheck of the environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RecheckSatelliteExtensionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RecheckSatelliteExtensionResponse
+        /// </returns>
+        public async Task<RecheckSatelliteExtensionResponse> RecheckSatelliteExtensionWithOptionsAsync(string name, string satelliteId, string extensionName, RecheckSatelliteExtensionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RecheckSatelliteExtension",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extension/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(extensionName) + "/recheck",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RecheckSatelliteExtensionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Triggers a recheck of the environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RecheckSatelliteExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RecheckSatelliteExtensionResponse
+        /// </returns>
+        public RecheckSatelliteExtensionResponse RecheckSatelliteExtension(string name, string satelliteId, string extensionName, RecheckSatelliteExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return RecheckSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Triggers a recheck of the environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RecheckSatelliteExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RecheckSatelliteExtensionResponse
+        /// </returns>
+        public async Task<RecheckSatelliteExtensionResponse> RecheckSatelliteExtensionAsync(string name, string satelliteId, string extensionName, RecheckSatelliteExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await RecheckSatelliteExtensionWithOptionsAsync(name, satelliteId, extensionName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates a machine from an environment proxy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Dissociates the specified machine from the environment proxy.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UnbindSatelliteMachineRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindSatelliteMachineResponse
+        /// </returns>
+        public UnbindSatelliteMachineResponse UnbindSatelliteMachineWithOptions(string name, string satelliteId, string machineId, UnbindSatelliteMachineRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UnbindSatelliteMachine",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/machine/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(machineId),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UnbindSatelliteMachineResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates a machine from an environment proxy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Dissociates the specified machine from the environment proxy.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UnbindSatelliteMachineRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindSatelliteMachineResponse
+        /// </returns>
+        public async Task<UnbindSatelliteMachineResponse> UnbindSatelliteMachineWithOptionsAsync(string name, string satelliteId, string machineId, UnbindSatelliteMachineRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UnbindSatelliteMachine",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/machine/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(machineId),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UnbindSatelliteMachineResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates a machine from an environment proxy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Dissociates the specified machine from the environment proxy.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UnbindSatelliteMachineRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindSatelliteMachineResponse
+        /// </returns>
+        public UnbindSatelliteMachineResponse UnbindSatelliteMachine(string name, string satelliteId, string machineId, UnbindSatelliteMachineRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UnbindSatelliteMachineWithOptions(name, satelliteId, machineId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates a machine from an environment proxy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Dissociates the specified machine from the environment proxy.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UnbindSatelliteMachineRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindSatelliteMachineResponse
+        /// </returns>
+        public async Task<UnbindSatelliteMachineResponse> UnbindSatelliteMachineAsync(string name, string satelliteId, string machineId, UnbindSatelliteMachineRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UnbindSatelliteMachineWithOptionsAsync(name, satelliteId, machineId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5204,6 +7008,370 @@ namespace AlibabaCloud.SDK.STAROps20260428
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await UpdateMcpServiceWithOptionsAsync(name, mcpServiceName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the name and description of an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateSatelliteRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSatelliteResponse
+        /// </returns>
+        public UpdateSatelliteResponse UpdateSatelliteWithOptions(string name, string satelliteId, UpdateSatelliteRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SatelliteName))
+            {
+                body["satelliteName"] = request.SatelliteName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateSatellite",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateSatelliteResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the name and description of an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateSatelliteRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSatelliteResponse
+        /// </returns>
+        public async Task<UpdateSatelliteResponse> UpdateSatelliteWithOptionsAsync(string name, string satelliteId, UpdateSatelliteRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SatelliteName))
+            {
+                body["satelliteName"] = request.SatelliteName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateSatellite",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateSatelliteResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the name and description of an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateSatelliteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSatelliteResponse
+        /// </returns>
+        public UpdateSatelliteResponse UpdateSatellite(string name, string satelliteId, UpdateSatelliteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UpdateSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the name and description of an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateSatelliteRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSatelliteResponse
+        /// </returns>
+        public async Task<UpdateSatelliteResponse> UpdateSatelliteAsync(string name, string satelliteId, UpdateSatelliteRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UpdateSatelliteWithOptionsAsync(name, satelliteId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Fully updates the configuration of an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateSatelliteExtensionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSatelliteExtensionResponse
+        /// </returns>
+        public UpdateSatelliteExtensionResponse UpdateSatelliteExtensionWithOptions(string name, string satelliteId, string extensionName, UpdateSatelliteExtensionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DefaultToolMode))
+            {
+                body["defaultToolMode"] = request.DefaultToolMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
+            {
+                body["enabled"] = request.Enabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtensionName))
+            {
+                body["extensionName"] = request.ExtensionName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mcp))
+            {
+                body["mcp"] = request.Mcp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ToolPolicies))
+            {
+                body["toolPolicies"] = request.ToolPolicies;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                body["type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateSatelliteExtension",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extension/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(extensionName),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateSatelliteExtensionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Fully updates the configuration of an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateSatelliteExtensionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSatelliteExtensionResponse
+        /// </returns>
+        public async Task<UpdateSatelliteExtensionResponse> UpdateSatelliteExtensionWithOptionsAsync(string name, string satelliteId, string extensionName, UpdateSatelliteExtensionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DefaultToolMode))
+            {
+                body["defaultToolMode"] = request.DefaultToolMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
+            {
+                body["enabled"] = request.Enabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtensionName))
+            {
+                body["extensionName"] = request.ExtensionName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mcp))
+            {
+                body["mcp"] = request.Mcp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ToolPolicies))
+            {
+                body["toolPolicies"] = request.ToolPolicies;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                body["type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateSatelliteExtension",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/digitalEmployee/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/satellites/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(satelliteId) + "/extension/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(extensionName),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateSatelliteExtensionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Fully updates the configuration of an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateSatelliteExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSatelliteExtensionResponse
+        /// </returns>
+        public UpdateSatelliteExtensionResponse UpdateSatelliteExtension(string name, string satelliteId, string extensionName, UpdateSatelliteExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UpdateSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Fully updates the configuration of an environment agent extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateSatelliteExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSatelliteExtensionResponse
+        /// </returns>
+        public async Task<UpdateSatelliteExtensionResponse> UpdateSatelliteExtensionAsync(string name, string satelliteId, string extensionName, UpdateSatelliteExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UpdateSatelliteExtensionWithOptionsAsync(name, satelliteId, extensionName, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

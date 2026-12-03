@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Channel { get; set; }
 
             /// <summary>
-            /// <para>The creation time in RFC 3339 format. The time zone is UTC.</para>
+            /// <para>The creation time, in RFC 3339 format. The time zone is UTC.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
             /// 
             /// <b>Example:</b>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                     public string Attributes { get; set; }
 
                     /// <summary>
-                    /// <para>The Model Studio index ID.</para>
+                    /// <para>The ID of the Model Studio index.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>index-xxxx</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                     public string Region { get; set; }
 
                     /// <summary>
-                    /// <para>The Model Studio workspace ID.</para>
+                    /// <para>The ID of the Model Studio workspace.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>llm-xxxx</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The resource group ID.</para>
+            /// <para>The ID of the resource group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-ae******ey</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string RoleArn { get; set; }
 
             /// <summary>
-            /// <para>The status of the digital employee. Valid values: 0: Normal. 1: Disabled.</para>
+            /// <para>The status of the digital employee.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public List<Tag> Tags { get; set; }
 
             /// <summary>
-            /// <para>The update time in RFC 3339 format. The time zone is UTC.</para>
+            /// <para>The update time, in RFC 3339 format. The time zone is UTC.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
             /// 
             /// <b>Example:</b>
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of results returned.</para>
+        /// <para>The maximum number of returned results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         /// <para>The token for the next query.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>OPqV5N0bjgAu****</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string Channel { get; set; }
 
         /// <summary>
-        /// <para>The creation time in RFC 3339 format. The time zone is UTC.</para>
+        /// <para>The creation time in RFC 3339 format and the UTC time zone.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The default rules of the digital employee.</para>
+        /// <para>The default rule of the digital employee.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the resource.</para>
+        /// <para>The resource property field that represents the region ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-beijing</para>
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>The status of the digital employee. Valid values: 0 (normal) and 1 (disabled).</para>
+        /// <para>The status of the digital employee. Valid values: 0: Normal. 1: Disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public GetDigitalEmployeeResponseBodyToolPolicy ToolPolicy { get; set; }
         public class GetDigitalEmployeeResponseBodyToolPolicy : TeaModel {
             /// <summary>
-            /// <para>The security policy configuration for Alibaba Cloud CLI tool invocation.</para>
+            /// <para>The security policy configuration for Aliyun CLI tool invocation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;enable&quot;:true,&quot;statements&quot;:[{&quot;decision&quot;:&quot;user_ack&quot;,&quot;product&quot;:&quot;Sls&quot;,&quot;apiVersion&quot;:&quot;2020-12-30&quot;,&quot;actions&quot;:[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]}]}</para>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public List<string> AutoPassPolicy { get; set; }
 
                 /// <summary>
-                /// <para>The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are explicitly denied. If a STAROps operation matches the policy, it is directly denied. The POP side provides a secondary fallback.</para>
+                /// <para>The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are actively denied. If a STAROps operation matches the policy, it is directly denied. The POP side provides a secondary fallback mechanism.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;ecs:RunCommand&quot;,&quot;ecs:Delete*&quot;]</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 /// <term><b>Obsolete</b></term>
                 /// 
                 /// <summary>
-                /// <para>The list of policy statements for Alibaba Cloud CLI tools.</para>
+                /// <para>The list of Aliyun CLI tool policy statements.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[{&quot;decision&quot;:&quot;user_ack&quot;,&quot;product&quot;:&quot;Sls&quot;,&quot;apiVersion&quot;:&quot;2020-12-30&quot;,&quot;actions&quot;:[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]}]</para>
@@ -384,7 +384,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>The update time in RFC 3339 format. The time zone is UTC.</para>
+        /// <para>The update time in RFC 3339 format and the UTC time zone.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
         /// 
         /// <b>Example:</b>

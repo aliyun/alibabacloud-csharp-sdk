@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>.entity with(type=\&quot;deployment\&quot;, domain=\&quot;k8s\&quot;) | limit 100</para>
+        /// <para>.entity with(type=&quot;deployment&quot;, domain=&quot;k8s&quot;) | limit 100</para>
         /// </summary>
         [NameInMap("query")]
         [Validation(Required=false)]

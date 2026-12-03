@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string EmployeeType { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page. Default value: 20. Maximum value: 100.</para>
+        /// <para>The number of entries per page. Default value: 20. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -63,14 +63,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         /// <para>The token for the next query.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxx</para>
+        /// <para>OPqV5N0bjgAu****</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-ae******ey</para>

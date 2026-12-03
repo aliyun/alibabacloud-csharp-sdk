@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxxxxxx</para>
+        /// <para>OPqV5N0bjgAuAaDs5yTUQ9XcQ0YC8o1Nj6An4XifSiTaGL2vv-GzKgQ74QQilG_q</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CD8BA7D6-995D-578D-9941-xxxx</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The session ID.</para>
+        /// <para>The thread ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>thread-123123</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public Dictionary<string, string> Attributes { get; set; }
 
             /// <summary>
-            /// <para>The creation time in RFC 3339 format, including the time zone offset.</para>
+            /// <para>The creation time. The time follows the RFC 3339 standard and includes the time zone offset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-12-19T15:19:55.040403272+08:00</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The session ID.</para>
+            /// <para>The thread ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>thread-123123</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Title { get; set; }
 
             /// <summary>
-            /// <para>The update time in RFC 3339 format, including the time zone offset.</para>
+            /// <para>The update time. The time follows the RFC 3339 standard and includes the time zone offset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-12-19T15:19:55.040403272+08:00</para>
@@ -124,14 +124,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>The session properties.</para>
+            /// <para>The session variables.</para>
             /// </summary>
             [NameInMap("variables")]
             [Validation(Required=false)]
             public ListThreadsResponseBodyThreadsVariables Variables { get; set; }
             public class ListThreadsResponseBodyThreadsVariables : TeaModel {
                 /// <summary>
-                /// <para>SLS project。</para>
+                /// <para>The SLS project.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>project</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>The total number of sessions.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
